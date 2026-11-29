@@ -10415,6 +10415,7 @@
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
@@ -10446,10 +10447,9 @@
         "copyfast_admin_security_posture.py",
         "copyfast_api.py",
         "copyfast_audio_asset_operations.py",
-        "copyfast_audio_change_requests.py",
-        "copyfast_auth.py"
+        "copyfast_audio_change_requests.py"
       ],
-      "occurrences": 1259,
+      "occurrences": 1262,
       "provider": "PayOS"
     },
     {
@@ -10665,6 +10665,7 @@
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
         "KIEM-THU/PHIEN-CUSTOMER-NATURAL-20261128.md",
         "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
         "README.md",
@@ -10698,10 +10699,9 @@
         "copyfast_guide_center.py",
         "copyfast_image_generation_job_bridge.py",
         "copyfast_image_operations.py",
-        "copyfast_image_studio.py",
-        "copyfast_media_factory.py"
+        "copyfast_image_studio.py"
       ],
-      "occurrences": 2419,
+      "occurrences": 2455,
       "provider": "Telegram"
     }
   ],
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 763,
-  "source_files_scanned": 763,
-  "source_fingerprint_sha256": "a8cfc92f65417fcacfecc94c064cc1f709cdb9da9e9d4c18218c592103039d88",
+  "source_files_discovered": 765,
+  "source_files_scanned": 765,
+  "source_fingerprint_sha256": "5d3d695f92b78d38dfe96a551dc8618b1dc07f1c7fa349590d8dc3c79a0fc832",
   "source_root": "repository-root",
   "ui_path_references": [
     {
