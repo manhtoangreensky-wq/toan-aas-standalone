@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {documentTranslationHistoricalSource, documentTranslationHistoricalSnapshot} from "./document-translation-copy-historical.mjs";
 
 const fail = "Unreviewed customer language history";
 const sha = value => createHash("sha256").update(value).digest("hex");
@@ -25,6 +26,7 @@ const added = new Set(fixture.new_keys);
 
 export function customerLanguageHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail + " source");
+  source = documentTranslationHistoricalSource(source, file);
   if (!files.has(file)) return source;
   const ending = source.includes("\r\n") ? "\r\n" : "\n";
   const records = fixture.records.filter(row => row.file === file).map(row => ({
@@ -42,6 +44,7 @@ export function customerLanguageHistoricalSource(source, file) {
 
 export function customerLanguageHistoricalSnapshot(entries, locale) {
   assert(Array.isArray(entries) && locales.includes(locale), fail + " snapshot input");
+  entries = documentTranslationHistoricalSnapshot(entries, locale);
   if (!entries.some(row => Array.isArray(row) && (row[0] === "chrome.newWorkflow" || added.has(row[0])))) return entries;
   const found = entries.filter(row => Array.isArray(row) && owned.has(row[0]));
   if (!found.some(row => added.has(row[0]))) {

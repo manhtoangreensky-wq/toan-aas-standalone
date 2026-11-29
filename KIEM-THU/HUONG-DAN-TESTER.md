@@ -1,5 +1,12 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — Dịch tài liệu29/11/2026
+
+Đọc `PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md` và bốn case DTC trong
+`DANH-SACH-CASE.md`. Chỉ kiểm lời, bố cục và thao tác biểu mẫu; không gửi
+tệp hoặc xác nhận dịch thật. Kiểm tại máy đã khép; chờ bản trên kho và
+bằng chứng phát hành. Các phiên dưới là lịch sử, không mở lại việc đã giao.
+
 ## Tài khoản và chọn ngôn ngữ — 28/11/2026
 
 Dùng PHIEN-CUSTOMER-LANGUAGE-CLEANUP-20261128 và năm caseCLC.

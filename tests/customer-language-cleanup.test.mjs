@@ -56,8 +56,11 @@ for(const locale of ["vi","en","zh"])for(const item of cases)test(`${locale}/${i
    assert(!next.html.includes("<em>"),"Do not repeat the catalogue-review caption on each choice");
  }
 });
-test("only the declared existing dictionary values and one new three-language key can change",()=>{
- const before=old("vi","/account",{}).messages,after=current("vi","/account",{}).messages;
+test("only the declared existing dictionary values and one new three-language key can change",async()=>{
+ const {documentTranslationHistoricalSnapshot}=await import("./helpers/document-translation-copy-historical.mjs");
+ const before=old("vi","/account",{}).messages,raw=current("vi","/account",{}).messages;
+ const after=Object.fromEntries(["vi","en","zh"].map(locale=>[locale,
+   Object.fromEntries(documentTranslationHistoricalSnapshot(Object.entries(raw[locale]),locale))]));
  const allowed=new Set(["page.account.description","page.workspaceSetup.description","setup.webNative","accountCenter.profile.upgradeEmailHelp",
   "accountCenter.profile.unlinkedBody","accountCenter.profile.profileFact","accountCenter.profile.dataControlsLink","accountCenter.profile.sessionFact",
   "accountCenter.profile.sessionLabel","accountCenter.profile.canonicalFact","page.interfaceLocale.description","interfaceLocale.formLegend",
