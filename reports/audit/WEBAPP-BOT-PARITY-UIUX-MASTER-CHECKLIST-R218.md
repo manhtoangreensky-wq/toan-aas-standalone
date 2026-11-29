@@ -3812,3 +3812,29 @@ Issue/PRrỗng,khôngdùngGitHublàkholưutạmđềxuấtchưakiểm.
   merge/Webdeploy/runtime/assets/publicrender/receipt cho MFAfeedback.
 - [ ] RealMFAfactor/Telegram/fullauth/draft/race/responsive/AX/device/
   Safari/offline/signedproduction còn mở;motion làm cuối.
+
+### Thông báo đăng nhập đã giao; lời Telegram hiển thị — 30/11/2026
+
+- [x] PR832 CI46284364909 đúngHEAD611351ac,18trang/456bản ghi/
+ 456PNGthật;merge/runtimeace84172/treeba945204đúngsource.
+- [x] Webdeploy46289842938SUCCESS,8sourcehash/services/health,
+ assets8direct+8versioned+17cache,3publicloginview/3PNGVIENZH0lỗi.
+ Receipt689/7258216101 vàPR832/7259775900exactreadback/4boxes.
+- [x] HaiAG4ExtraHighR1choTGvisibleerrors/toasts,exact9pairs,
+ 210oldvalues/orderheld,new6=216. Candidate42PASS,reviewNOFINDINGS.
+ Rootwrongtargetenvattempt21/21excluded,khôngworkerfailure.
+- [x] NativeTGfailure6HTTP/extractedUIapi-resume-toast/6PNG đạt,
+ DBtạm0account/session/challenge,0app errors/unexpected,hostexit0.
+ Expiredcookie chỉRAM/fakesecret,khôngrealTelegramproof.
+- [x] ChờPR832deliveredrồighépbyteexactd6d4a2a8từBASEace84172,
+ không tự viếtlogicngoài9pairs.
+- [x] TGhistory9record/9marker/103Node102Python,oneaggregate,
+ oldpins/assertionsheld;primary42/native6giữtheohash.
+- [x] Aggregate895Node/520Python đạt,2sameBASEstaticfail,0new;
+ 4popuporderđạt,historyreviewNOFINDINGS,116oldfixturesheld.
+- [x] Vận hành/gốc/Tester/metadata169tệp32pass1POSIXcũ/compile5exit0,
+ remotedirectmain/Issue/22labels/PRemptyđúng.
+- [ ] Prepushsource/provenance/onePR/
+ exactCI/merge/Webdeploy/runtime/assets/publicviews/receipts.
+- [ ] Fullauth/realTelegram/nativevalidation/draft/race/responsive/AX/
+ devices/Safari/offline/signedproductionvẫnmở;motioncuối.

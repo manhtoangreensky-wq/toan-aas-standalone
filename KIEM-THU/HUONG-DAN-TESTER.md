@@ -1,6 +1,31 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
-## Phiên hiện tại — lời xác minh và đăng nhập, 29/11/2026
+## Phiên hiện tại — lời Telegram, 30/11/2026
+
+Đọc `PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md`, sáu case TG,
+cùng Issue689/comment7259135886. Dùng luồng Tester hiện có, không tạo
+Issue/Projects mới. Không xác minh Telegram/Bot thật, gửi callback,
+dùng tài khoản khách hoặc tạo phiên production.
+
+Chỉ hai lỗi đã biết ở đúng endpoint được dịch. Start thành công phải
+hướng dẫn mở Telegram, xác nhận rồi quay lại tiếp tục đăng nhập;
+không nói đã đăng nhập. Complete dùng câu loginSuccess đã có.
+Giữ request/payload/popup/URL/polling/cleanup và điều hướng.
+
+Giữ42case candidate đúng nguồn và6HTTP lỗi/6PNG theo hashd6d4a2a8.
+Lượt Root đọc nhầm BASE21/21 không tính vào kết quả candidate, không
+quy lỗi worker; không sửa ứng dụng hoặc gọi lại worker từ lần đó.
+Native dùng api/resumeTelegram/toast thật trích vào login DOM, không
+user-driven popup. Cookie expired chỉ RAM với secret giả của child,
+DBtạm0account/session/challenge. Success chỉ boundary doubles.
+
+History9record/9marker dự kiến103Node/102Python, chưa chạy.
+Regression/compile/metadata/remote/CI còn PENDING, chờ Root ghi số thực.
+PR832 đã giao đủ, không mở lại batch MFA. Unknown resume/hidden pending
+không đổi; lifecycle/draft/race/responsive/AX/thiết bị/Safari/offline/
+signed-production vẫn mở, motion làm cuối.
+
+## Lịch sử — lời xác minh và đăng nhập, 29/11/2026
 
 Đọc `PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md`, sáu case MFA,
 cùng Issue689/comment7258216101. Không tạo Issue/Projects hoặc luồng

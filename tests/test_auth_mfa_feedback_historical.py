@@ -6,13 +6,14 @@ import subprocess
 import pytest
 
 from tests.helpers.auth_mfa_feedback_historical import auth_mfa_feedback_historical_source as inverse
+from tests.helpers.auth_telegram_feedback_historical import auth_telegram_feedback_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "static/portal/portal-auth.js"
 BASE = "966d4a2b4d4e6b1bb6b50880152e4c57f114956d"
 FIXTURE = json.loads((ROOT / "tests/fixtures/auth-mfa-feedback-history.json").read_text(encoding="utf-8"))
 BEFORE = subprocess.check_output(["git", "show", BASE + ":" + FILE], cwd=ROOT).decode().replace("\r\n", "\n")
-AFTER = (ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n")
+AFTER = auth_telegram_feedback_historical_source((ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n"), FILE)
 
 
 @pytest.mark.parametrize("ending", ["\n", "\r\n"])

@@ -518,3 +518,16 @@ reviewmột lần;Rootghépbyteexact39137968,khôngsửalogicngoàiproposal.
 History/regression/Tester/sourceCI/deliveryriêng còn mở. Không nhận
 realMFAfactor hoặc signeddestination từ doubles/toast trước navigation.
 Phần còn lại của goal giữ theo checklist;motion vẫn là bước cuối.
+
+### Lời Telegram nhìn thấy — 30/11/2026
+
+PR832đãgiaoCI46284364909/Web46289842938/runtimeace84172,
+18trang/456PNG và3publicviews;receipt689/7258216101/PR832/7259775900.
+Spec `2026-11-30-telegram-feedback-locale.md` chỉ2visibleerrorcases,
+startinstruction+completiontoast:twoAG4ExtraHighR1/exact9pairs,
+42candidate+6isolatedfailureHTTP/DOMPASS,reviewNOFINDINGS.
+210oldvalues/orderheld,6newvalues,total216;Rootghépbyteexactd6d4a2a8.
+Hiddenpending/refreshfalse/unknownresumecatchgiữ. History/regression/
+Tester/sourceCI/delivery củaTGriêngcònmở;khôngnhậnBot/Telegram
+verificationthật. Goalgiữnguyênphạmvi,khôngprovider/ví/ENV/data,
+motioncuối.

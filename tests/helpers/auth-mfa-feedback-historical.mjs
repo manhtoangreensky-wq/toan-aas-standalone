@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {authTelegramFeedbackHistoricalSource} from "./auth-telegram-feedback-historical.mjs";
 const hash = value => createHash("sha256").update(value).digest("hex");
 const raw = fs.readFileSync(new URL("../fixtures/auth-mfa-feedback-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const fail = "Unreviewed auth MFA feedback history";
@@ -16,6 +17,7 @@ for (const row of fixture.records) {
 }
 export function authMfaFeedbackHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail);
+  source = authTelegramFeedbackHistoricalSource(source, file);
   if (file !== fixture.file) return source;
   const normalized = source.replace(/\r\n/g, "\n");
   if (!fixture.records.some(row => normalized.includes(row.after))

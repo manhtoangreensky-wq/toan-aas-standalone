@@ -1,5 +1,23 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-TELEGRAM-FEEDBACK-20261130 — Issue #689/comment7259135886
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| TG-ERRORS | nặng | Đọc lỗi hết hạn/status và chưa sẵn sàng/start, VI/EN/ZH | Chỉ đúng hai cặp endpoint/code được dịch, giữ payload | Raw candidate đúng target và 6 HTTP lỗi/DOM |
+| TG-TOASTS | nặng | Start thành công và complete thành công | Hướng dẫn mở/xác nhận/quay lại; complete dùng loginSuccess, giữ route | Boundary doubles, không Telegram/Bot thật |
+| TG-GUARDS | nặng | Lỗi lạ/endpoint khác/unknown resume và auth cũ | Không dịch đoán hoặc thêm thông báo; hidden pending giữ | Candidate42/42, review không finding; hồi quy sau ghép PENDING |
+| TG-REAL | nặng | Xem lời HTTP qua api/resumeTelegram/toast thật trong login DOM | Phân biệt HTTP/DOM với user-driven popup hoặc auth thật | 6 ca/6 PNG, host0, 0 account/session/challenge DBtạm |
+| TG-HISTORY | nặng | Thiếu/đổi/lặp/cắt dở/EOL/byte ngoài vùng | Chỉ bóc đúng9record/9marker, pin/assertion cũ giữ | Pinc958f795…; dự kiến103Node/102Python, chưa chạy |
+| TG-DELIVERY | nặng | Nguồn→hồi quy→CI/ảnh→merge→Web/runtime/assets/receipt | Có bằng chứng mới đúng nguồn ở từng bước | LOCAL_BUILD_REGRESSION_PENDING; phiên TG riêng |
+
+PR832/MFA đã giao: CI46284364909, Web46289842938, runtime
+ace841722e7618420bdd4a063762f35789bb620f. Receipt Issue689/7258216101
+và PR832/7259775900 đọc lại đúng, 4 ô delivery đã tick.
+Các dòng PENDING của phiên MFA bên dưới là lịch sử trước giao.
+Lượt Root nhầm target21/21 không tính candidate/workerfail; chỉ42PASS
+đúng target được giữ. Chưa real Telegram/production; toàn goal mở, motion cuối.
+
 ## AUTH-MFA-FEEDBACK-20261129 — Issue #689/comment7258216101
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

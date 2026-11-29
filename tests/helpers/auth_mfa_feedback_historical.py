@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from tests.helpers.auth_telegram_feedback_historical import auth_telegram_feedback_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures/auth-mfa-feedback-history.json").read_text(encoding="utf-8").replace("\r\n", "\n")
 assert hashlib.sha256(_raw.encode()).hexdigest() == "7569fac1df65e815bcdacac759ec24e6744cdb22125e5c0a14ce6da2262747e0"
@@ -18,6 +19,7 @@ for _row in _fixture["records"]:
 def auth_mfa_feedback_historical_source(source: str, file: str) -> str:
     failure = "Unreviewed auth MFA feedback history"
     assert isinstance(source, str), failure
+    source = auth_telegram_feedback_historical_source(source, file)
     if file != _fixture["file"]:
         return source
     normalized = source.replace("\r\n", "\n")

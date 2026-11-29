@@ -1,5 +1,27 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 30/11/2026 — Lời Telegram, không đổi luồng xác minh
+
+Đối chiếu spec/plan Telegram30/11 và BASEace84172 đã giao quaPR832.
+Receipt MFA Issue7258216101/PR7259775900 đọc lại đúng; các dòng MFA
+PENDING bên dưới là lịch sử trước giao.
+
+| Trước | Ứng viên Telegram hiện tại | Giữ nguyên / giới hạn |
+|---|---|---|
+| Hai lỗi hiển thị còn dùng lời máy chủ | Status+expired dùng telegramExpired; start+configuration-required dùng telegramUnavailable | Strict literal guard, lỗi lạ/endpoint khác/error.payload/HTTP giữ |
+| Start và complete toast có thể hiện raw message | Start hướng dẫn mở/xác nhận/quay lại; complete dùng loginSuccess | Popup/opener/safeURL/fallback/state/polling/navigation không đổi |
+| Resume lỗi lạ và missing challenge có cách xử lý cũ | Chỉ expired đã có chỗ hiển thị được dịch | Unknown vẫn throw, missing vẫn im lặng; hidden pending/refreshfalse không mở rộng |
+| Cần đối chiếu lời lỗi với phản hồi thật | 6 HTTP lỗi/6 PNG, api/resumeTelegram/toast thật trích trong login DOM | 0account/session/challenge; expiredcookie RAM/dummychild, không Bot callback/real Telegram/popup người dùng |
+| Old-reader chưa nhận epoch mới | Thiết kế history9record/9marker,pinc958f795… | Dự kiến103Node/102Python,chưa chạy; comparator pin/assertion cũ PENDING |
+
+Hai worker R1,9cặp/6giá trị mới trong một tệp,210giá trị cũ/thứ tự giữ.
+42case đúng candidate đã đạt; lượt Root đọc nhầm BASE21/21 bị loại,
+không workerfail/appdelta/recall. Success start/complete chỉ doubles,
+không phải xác minh Telegram thật hoặc auth production.
+Regression/compile/metadata/remote/CI/merge/deploy vẫn PENDING.
+Không thêm phương thức đăng nhập hoặc đổi backend/quyền/dữ liệu;
+toàn goal mở, motion cuối.
+
 ## 29/11/2026 — Lời xác minh/đăng nhập, không đổi xác thực
 
 Đối chiếu spec/plan MFA cùng ngày và BASE966d4a2b đã giao quaPR831.
