@@ -10415,6 +10415,7 @@
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
         "KIEM-THU/PHIEN-CUSTOMER-LANGUAGE-CLEANUP-20261128.md",
+        "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
         "KIEM-THU/PHIEN-FAMILY-CHROME-NATIVE-20261127.md",
         "KIEM-THU/PHIEN-IMAGE-COMPOSER-NATIVE-LOCALE-20261126.md",
         "KIEM-THU/PHIEN-IMAGE-RESIZE-POLISH-20261117.md",
@@ -10446,10 +10447,9 @@
         "copyfast_autopilot.py",
         "copyfast_capability_hub.py",
         "copyfast_channel_strategy.py",
-        "copyfast_community_trust.py",
-        "copyfast_customer_crm_policy.py"
+        "copyfast_community_trust.py"
       ],
-      "occurrences": 1247,
+      "occurrences": 1248,
       "provider": "PayOS"
     },
     {
@@ -10664,6 +10664,7 @@
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-CUSTOMER-NATURAL-20261128.md",
+        "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
         "README.md",
         "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
         "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
@@ -10698,10 +10699,9 @@
         "copyfast_image_studio.py",
         "copyfast_media_factory.py",
         "copyfast_memory.py",
-        "copyfast_mfa.py",
-        "copyfast_music_library_bridge.py"
+        "copyfast_mfa.py"
       ],
-      "occurrences": 2391,
+      "occurrences": 2407,
       "provider": "Telegram"
     }
   ],
@@ -18853,39 +18853,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 751,
-  "source_files_scanned": 751,
-  "source_fingerprint_sha256": "99bf3dffce8a4e89b86b098a3688f609b65c917779c09d30d7d0f342c9c753a5",
+  "source_files_discovered": 753,
+  "source_files_scanned": 753,
+  "source_fingerprint_sha256": "e9f21580599adfbab149f5d0cf707e697eb70523472321e1a230c41b6cfebfce",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36237,
+      "line": 36450,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36553,
+      "line": 36766,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35901,
+      "line": 36114,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36150,
+      "line": 36363,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35522,
+      "line": 35735,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35814,
+      "line": 36027,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19125,7 +19125,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37673,
+      "line": 37886,
       "path": "/features"
     },
     {
