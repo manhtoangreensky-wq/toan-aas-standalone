@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-PUBLIC-NATURAL-20261129 — Issue689/comment7254081691
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| APN-COPY | nặng | Đọc lời đăng nhập/tạo tài khoảnVI/EN/ZH | Không câu triển khai/nội dung lẫn ngôn ngữ;giữ tên dịch vụ |49giá trị/177chuỗi;rawprimarytheoledger |
+| APN-NOTICES | nặng | Năm thông báo xác minh và lý do lạ | Tiêu đề tự nhiên,hướng dẫn/cảnh báo đúng;allowlist/escaping giữ |actualqueryNoticerawtests vàbrowser |
+| APN-REGISTER | nặng | Mở thông báo sau đăng ký | Vẫn xác nhận có điều kiện,không hứa thành công mọi trường hợp |raw3locale/actualHTTP |
+| APN-TELEGRAM | nặng | Đọc nút và hướng dẫnTelegram | Giữ tên/handle/cách dùng/cảnh báo,không đổi đăng nhập |sourcebytecomparator/nativeviews |
+| APN-BRAND | vừa | Đọc đầu trangVI/EN/ZH | Không lặpTOAN AAS hai dòng;nhãn phụ đúngngônngữ |3headerRED→GREEN+3desktopdelta |
+| APN-LOCALE | nặng | BấmVI→EN/EN→ZH/ZH→VI | ĐúngURL/HTMLlang,form/fields còn đủ |3clickHTTPthật,0error/egress |
+| APN-HISTORY | nặng | Thiếu/đổi/lặp/mixedEOL/unknownbytes | Chỉbóc2recordđúng;khôngnớipin/assertioncũ |73Node/72Pythonuniqueledger |
+| APN-DELIVERY | nặng | Đúngnguồn→CI/ảnh→merge→Web→runtime/assets | Mỗi bước bằngchứngriêng |Chưa phát hành;phiênTester APN |
+
+PR828 đã giao runtimece312020;phần chưapháthành SDM dưới là lịch sử.
+
 ## AUTH-DRAFT-SUBDUB-20261129 — Issue689, kiểm tại máy đã khép
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

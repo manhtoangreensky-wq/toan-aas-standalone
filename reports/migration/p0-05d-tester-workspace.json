@@ -45,105 +45,97 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-11-29",
-  "local_files_refresh_scope": "AUTH-DRAFT-SUBDUB:1app/2exactlogoutedits;9primaryledger;15mountedAC/12PNG;finitehistory17Node15Python;no backend/provider/money/data/motion change.",
+  "local_files_refresh_scope": "AUTH-PUBLIC-NATURAL:49values1title/1app;30primaryledger;96publicviews3brand3locale;finitehistory73Node72Python;noauthlogic/money/provider/ENV/data/motionchange.",
   "current_verification_session": {
-    "id": "AUTH-DRAFT-SUBDUB-20261129",
-    "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
-    "branch": "codex/subdub-mounted-lifecycle-20261129",
+    "id": "AUTH-PUBLIC-NATURAL-20261129",
+    "base_sha": "ce312020d8bd90b69a215b9d060bbef2297b95bd",
+    "branch": "codex/public-auth-natural-20261129",
     "tracker_issue": 689,
-    "build_contract": 7253371352,
-    "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+    "build_contract": 7254081691,
+    "manifest": "KIEM-THU/PHIEN-AUTH-PUBLIC-NATURAL-20261129.md",
     "case_ids": [
-      "SDM-MODES",
-      "SDM-AUDIO",
-      "SDM-RETURN-RELOAD",
-      "SDM-ACCOUNT",
-      "LOGOUT-LANGUAGE",
-      "LOGOUT-PROTECTED",
-      "SDM-DELIVERY"
+      "APN-COPY",
+      "APN-NOTICES",
+      "APN-REGISTER",
+      "APN-TELEGRAM",
+      "APN-BRAND",
+      "APN-LOCALE",
+      "APN-HISTORY",
+      "APN-DELIVERY"
     ],
     "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "model": "gemini-4-hydrogen-xhigh",
-    "worker_invocations": 1,
+    "proposal_streams": 3,
+    "worker_invocations": 4,
     "worker_failures": 0,
     "application_files": 1,
-    "exact_application_edits": 2,
-    "coordinator_application_logic_authored": 0,
+    "changed_locale_values": 49,
+    "existing_strings": 177,
+    "title_edits": 1,
+    "source_records": 2,
     "application_lf_sha256": {
-      "static/portal/integration.js": "462f5c6fd514dc37b59528b086c08b24586b399024d890bdcc83b5705afb07a3"
+      "static/portal/portal-auth.js": "dd7c37574c3dfaadd90257f4ffe5f126d2c5f4ce86d919eed6a5413c5b3d290a"
     },
-    "primary_unique_passed": 9,
+    "coordinator_application_logic_authored": 0,
+    "primary_unique_passed": 30,
     "primary_is_one_fresh_full_run": false,
-    "primary_ledger": "8 held + 1 affected-only after external rejection recorder",
-    "mounted_unique_acceptances": 15,
-    "mounted_locales": [
-      "vi",
-      "en",
-      "zh"
-    ],
-    "mounted_viewport": {
-      "width": 390,
-      "height": 844
-    },
-    "mounted_png_hashes_verified": 12,
-    "mounted_errors": 0,
-    "mounted_unexpected_requests": 0,
-    "mounted_host_blocks": 0,
-    "mounted_host_exits": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "mounted_ledger": "auth-draft-subdub-three-locales-ledger-nov29.json",
-    "narrow_disposable_profile_locale_write": true,
-    "real_ui_logout_401_same_context_account_switch": true,
-    "new_node_pressure_passed": 17,
-    "new_python_pressure_passed": 15,
-    "related_original_passed_held": 208,
-    "related_failed_only_recovered": 3,
-    "related_source_inventory_log": "logout-locale-source-impact-nov29.json",
-    "counts_overlap_do_not_sum": true,
-    "history_fixture_sha256": "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d",
+    "primary_ledger": "27 copy via26held+1affected Root CJKoracle correction;3newbrand;3copyaffected afterbrand preservesother24",
+    "public_rendered_unique_views": 96,
+    "public_rendered_png_verified": 12,
+    "brand_delta_views": 3,
+    "brand_delta_png": 3,
+    "native_locale_click_cases": 3,
+    "public_errors": 0,
+    "public_overflows": 0,
+    "public_external_requests": 0,
+    "public_browser_ledger": "public-auth-natural-browser-ledger-nov29.json",
+    "related_node_unique_passed": 404,
+    "related_node_ledger": "384 held +20 failed-only recovered",
+    "related_python_unique_passed": 139,
+    "related_python_ledger": "135 held +4 failed-only recovered",
+    "related_python_baseline_equivalent_failures": 4,
+    "related_python_new_failures": 0,
+    "new_node_pressure_unique_passed": 73,
+    "new_python_pressure_unique_passed": 72,
+    "pressure_root_note": "Node negative filter reran73;Python49held+23affected,countsnotduplicated",
+    "fixture_sha256": "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe",
     "old_pins_fixtures_assertions_held": true,
-    "independent_application_review": "NO_CRITICAL_IMPORTANT_MINOR_TEST_RECORDER_RESOLVED",
+    "independent_application_review": "46NONBRAND_VALUES_AND_TITLE_NO_FINDINGS_3BRAND_EXACT_DELTA_HELD",
     "independent_history_review": "NO_FINDINGS",
+    "counts_overlap_do_not_sum": true,
     "remote_revalidation": {
-      "at": "2026-11-29T09:31:25.565Z",
+      "at": "2026-11-29T10:53:04.925Z",
       "repo": "manhtoangreensky-wq/toan-aas-standalone",
-      "main": "65a58a9292ffed64729e3005c480aa2a991f6397",
+      "main": "ce312020d8bd90b69a215b9d060bbef2297b95bd",
       "issue": 689,
       "issueState": "open",
       "labelCount": 22,
-      "branch": "codex/subdub-mounted-lifecycle-20261129",
+      "branch": "codex/public-auth-natural-20261129",
       "existingBranchPR": [],
-      "contractComment": 7253371352,
-      "contractCharacters": 8172,
+      "contractComment": 7254081691,
       "githubMutations": 0
     },
     "ci": "PENDING_EXACT_HEAD",
     "merge": "NO",
     "deploy": "NO",
     "signed_production_ui": "NOT_TESTED",
+    "server_returned_message_locale": "OPEN",
     "full_auth_draft_races": "OPEN",
     "remaining_responsive_ax": "OPEN",
     "device_safari": "OPEN",
     "client_offline_cache": "OPEN",
     "motion": "LAST_STEP_OPEN",
     "whole_goal_complete": false,
+    "realtime_extension_audit": "SEPARATE_READONLY_NOT_IN_THIS_RELEASE",
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0,
-    "related_source_node_unique_passed": 891,
-    "related_source_node_ledger": "296 observed complete records +595 remainder-only; root aggregate deadline retained",
-    "related_source_python_passed": 466,
-    "metadata_files_measured": 113,
+    "metadata_files_measured": 127,
     "metadata_passed": 32,
     "metadata_windows_baseline_equivalent_failures": 1,
     "metadata_new_failures": 0,
-    "linux_ci_still_required": true
+    "compiled_python_files": 4,
+    "compile_exit": 0
   },
   "prior_gallery_customer_copy_verification_session": {
     "id": "GALLERY-CUSTOMER-COPY-20261127",
@@ -1076,21 +1068,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 413,
-      "bytes": 28760,
-      "sha256": "00a2f5b303282926c999b2422490c59ccbf62c040430208c756eb14c3061af40"
+      "lines": 415,
+      "bytes": 29027,
+      "sha256": "eadae21948db64173e99b59cb14a9b53bcecb384c24fe699371c3e76ed107df9"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2289,
-      "bytes": 237594,
-      "sha256": "974504de0817132d9172f0f03f9b22be87286d2c50ed529f8dbdf209ccf5b3c0"
+      "lines": 2304,
+      "bytes": 239162,
+      "sha256": "448e99cfc05f8dc400e58621f77753e7d53a2782f9201594e75adf1166aae8d7"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 846,
-      "bytes": 64078,
-      "sha256": "7ae12196dc58cee61319776cebd5e38d69bf5011e4037fa65f2dd02a60996018"
+      "lines": 859,
+      "bytes": 64875,
+      "sha256": "bcf6280e4f257e136be29afc041b7b34fb9df48ff0a9d47d291f71df8e2c326e"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1103,6 +1095,12 @@
       "lines": 66,
       "bytes": 4118,
       "sha256": "d46f060a807610279eebeee0400e93856f423e70586d7e46d49a1d8d74d3f4a7"
+    },
+    {
+      "path": "KIEM-THU/PHIEN-AUTH-PUBLIC-NATURAL-20261129.md",
+      "lines": 65,
+      "bytes": 3735,
+      "sha256": "1840dc10af3d4e42da96b5046495cdce841d83bb077be2fa7be10ed8179c6be9"
     },
     {
       "path": "KIEM-THU/PHIEN-AUTH-RETURN-20261128.md",
@@ -1172,15 +1170,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4429,
-      "bytes": 319303,
-      "sha256": "407807aa2843d8c96edacc770d2eed60359fcda8c2bb4159678cfceb4cb90f27"
+      "lines": 4450,
+      "bytes": 320762,
+      "sha256": "777b891f3b520e4615f701e5343eea52aa919cfe34e999f25566b43039707795"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3356,
-      "bytes": 281560,
-      "sha256": "7066f1c056b284bbb613a9db12e7996ced22257b63326054169f9971c13e73b4"
+      "lines": 3373,
+      "bytes": 283043,
+      "sha256": "f2da57f6004f7c0429b37ff4d549c77e25d8b13ca6cbf0bce67ebb6a9d6c1772"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -1226,9 +1224,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 439,
-      "bytes": 27662,
-      "sha256": "d7ebdff6d1d98feb6f31be1c623791519ba1d91d122f0a2a8417966472dc8ef6"
+      "lines": 466,
+      "bytes": 29275,
+      "sha256": "61018efb8db1302eb740ef581797c2ef68ed0c8b354e73bec52e1e03868d2fef"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -1301,6 +1299,12 @@
       "lines": 70,
       "bytes": 3887,
       "sha256": "96cfbb4303731de0da2a73c2c8fe2adb6c8f2a76033c46a0e2953364c6195da7"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-29-public-auth-natural-copy.md",
+      "lines": 56,
+      "bytes": 3062,
+      "sha256": "b9c1313edfa66bdb3e656f652e53394c0843e8bbe3697540ac8d10499cf9191a"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -1411,10 +1415,28 @@
       "sha256": "fd9026b73c2f4be5492efeb592c52488bebfb9e932bee581056a82302bca7293"
     },
     {
+      "path": "docs/superpowers/specs/2026-11-29-public-auth-natural-copy.md",
+      "lines": 101,
+      "bytes": 5820,
+      "sha256": "85979367824bc78c5b9f27c1a2722c0b4e48f40d2652aa53e8045ea2e893a065"
+    },
+    {
+      "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
+      "lines": 3749,
+      "bytes": 289109,
+      "sha256": "555956729229e06670e9cbbb8fdab50b7360b7f33b4df82b7ff0e4cae0f5b383"
+    },
+    {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
       "lines": 65,
       "bytes": 3569,
       "sha256": "6041177945edfa388550823378994ea77e55357d8bb4c1ca8f605e00818a3489"
+    },
+    {
+      "path": "reports/prepush/AUTH-PUBLIC-NATURAL-20261129.md",
+      "lines": 58,
+      "bytes": 2999,
+      "sha256": "e6312bf3d6539168a81374dde3cc58ad34a110a83f7024b3447e192892d8bb98"
     },
     {
       "path": "reports/prepush/AUTH-RETURN-20261128.md",
@@ -1513,6 +1535,12 @@
       "sha256": "462f5c6fd514dc37b59528b086c08b24586b399024d890bdcc83b5705afb07a3"
     },
     {
+      "path": "static/portal/portal-auth.js",
+      "lines": 675,
+      "bytes": 45591,
+      "sha256": "dd7c37574c3dfaadd90257f4ffe5f126d2c5f4ce86d919eed6a5413c5b3d290a"
+    },
+    {
       "path": "static/portal/portal-i18n.js",
       "lines": 26471,
       "bytes": 2823114,
@@ -1609,6 +1637,12 @@
       "sha256": "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d"
     },
     {
+      "path": "tests/fixtures/public-auth-natural-history.json",
+      "lines": 69,
+      "bytes": 28178,
+      "sha256": "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe"
+    },
+    {
       "path": "tests/gallery-readability.test.mjs",
       "lines": 55,
       "bytes": 4154,
@@ -1652,9 +1686,9 @@
     },
     {
       "path": "tests/helpers/document-translation-copy-historical.mjs",
-      "lines": 47,
-      "bytes": 2802,
-      "sha256": "e1c40ca8d48b6b310abb421ba77ce939be5ff382f5edaa35e0231373953426df"
+      "lines": 49,
+      "bytes": 2950,
+      "sha256": "65898d71494048f75c4e022e3863b7afde3de0be73b1d574f093f1adfac0fc22"
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
@@ -1664,9 +1698,9 @@
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
-      "lines": 42,
-      "bytes": 2030,
-      "sha256": "d0ab7047aa2fab19bdf3ebd584c0ae39150bf707e500472394519ebd2ac189b2"
+      "lines": 44,
+      "bytes": 2190,
+      "sha256": "872b81ff10b7e4d9f04ce8a4eaa82fb8b9565fbb73194a5815cbe331ba907657"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
@@ -1687,6 +1721,18 @@
       "sha256": "d409af9926b4ea5bbfcccd7ef0551a547f97524b1a853e2130cd32afa1699555"
     },
     {
+      "path": "tests/helpers/public-auth-natural-historical.mjs",
+      "lines": 33,
+      "bytes": 1814,
+      "sha256": "45bddc2f2ea4e54069f2781f156a9f70718fb067a7050002d12988c6bd8c1ba4"
+    },
+    {
+      "path": "tests/helpers/public_auth_natural_historical.py",
+      "lines": 34,
+      "bytes": 1651,
+      "sha256": "4a174aacfc87ab93fb0c6e3ec5922224a1856bd98d6c7195f3cbb4612e950c39"
+    },
+    {
       "path": "tests/logout-locale-historical.test.mjs",
       "lines": 67,
       "bytes": 3221,
@@ -1699,10 +1745,34 @@
       "sha256": "0ef9ad6e4ba6ae9e8330c8916a9629eba072a927ea6ba0e55642f050dffadc4d"
     },
     {
+      "path": "tests/public-auth-brand-subtitle.test.mjs",
+      "lines": 20,
+      "bytes": 1218,
+      "sha256": "c347f8f7049354ac6b4fb267eda042d558f9636493c1b5133af0f522ec6f56a4"
+    },
+    {
+      "path": "tests/public-auth-natural-copy.test.mjs",
+      "lines": 65,
+      "bytes": 4081,
+      "sha256": "612a2150c34ee06071941eb4a25ae1e14c366b2876e8ae520c11183b640c071a"
+    },
+    {
+      "path": "tests/public-auth-natural-history.test.mjs",
+      "lines": 61,
+      "bytes": 3499,
+      "sha256": "4fddfc6273d5a98309532f5dd650c5efe13ac842f6e4e6bb36d94c78e6057752"
+    },
+    {
       "path": "tests/test_account_center_locale_contracts.py",
       "lines": 239,
       "bytes": 7832,
       "sha256": "ff683b3bc1317db6d5c787335be93da9c1c6a5e4c8114c00fd2708cdb8276e2b"
+    },
+    {
+      "path": "tests/test_auth_bundle_split_contracts.py",
+      "lines": 134,
+      "bytes": 6307,
+      "sha256": "626c8a639c5c2ad70e90085360d29648606592c186c408562e736de111770417"
     },
     {
       "path": "tests/test_customer_language_cleanup_historical.py",
@@ -1735,6 +1805,12 @@
       "sha256": "33edaabf3c31e006f72638e0eb6f38473fb68572b8716b3e10f36d6b4e764b46"
     },
     {
+      "path": "tests/test_public_auth_natural_historical.py",
+      "lines": 64,
+      "bytes": 3011,
+      "sha256": "6fe7ebdb74198a9260eb4f369108d4a616812a2d3f8059b6a5a19cf961adcb13"
+    },
+    {
       "path": "tests/test_shared_select_historical_static.py",
       "lines": 59,
       "bytes": 2813,
@@ -1749,20 +1825,21 @@
     "github_mutations": 0
   },
   "active_release": {
-    "id": "AUTH-DRAFT-SUBDUB-20261129",
-    "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
-    "case_count": 7,
+    "id": "AUTH-PUBLIC-NATURAL-20261129",
+    "base_sha": "ce312020d8bd90b69a215b9d060bbef2297b95bd",
+    "case_count": 8,
     "case_ids": [
-      "SDM-MODES",
-      "SDM-AUDIO",
-      "SDM-RETURN-RELOAD",
-      "SDM-ACCOUNT",
-      "LOGOUT-LANGUAGE",
-      "LOGOUT-PROTECTED",
-      "SDM-DELIVERY"
+      "APN-COPY",
+      "APN-NOTICES",
+      "APN-REGISTER",
+      "APN-TELEGRAM",
+      "APN-BRAND",
+      "APN-LOCALE",
+      "APN-HISTORY",
+      "APN-DELIVERY"
     ],
     "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
-    "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+    "manifest": "KIEM-THU/PHIEN-AUTH-PUBLIC-NATURAL-20261129.md",
     "signed_ui_live": "NOT_TESTED"
   },
   "prior_media_audio_read_feedback_session": {
@@ -3444,6 +3521,135 @@
     ],
     "status": "LOCAL_GATES_CLOSED_EXACT_HEAD_CI_PENDING",
     "manifest": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
+    "signed_ui_live": "NOT_TESTED"
+  },
+  "prior_auth_draft_subdub_verification_session": {
+    "id": "AUTH-DRAFT-SUBDUB-20261129",
+    "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
+    "branch": "codex/subdub-mounted-lifecycle-20261129",
+    "tracker_issue": 689,
+    "build_contract": 7253371352,
+    "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+    "case_ids": [
+      "SDM-MODES",
+      "SDM-AUDIO",
+      "SDM-RETURN-RELOAD",
+      "SDM-ACCOUNT",
+      "LOGOUT-LANGUAGE",
+      "LOGOUT-PROTECTED",
+      "SDM-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "model": "gemini-4-hydrogen-xhigh",
+    "worker_invocations": 1,
+    "worker_failures": 0,
+    "application_files": 1,
+    "exact_application_edits": 2,
+    "coordinator_application_logic_authored": 0,
+    "application_lf_sha256": {
+      "static/portal/integration.js": "462f5c6fd514dc37b59528b086c08b24586b399024d890bdcc83b5705afb07a3"
+    },
+    "primary_unique_passed": 9,
+    "primary_is_one_fresh_full_run": false,
+    "primary_ledger": "8 held + 1 affected-only after external rejection recorder",
+    "mounted_unique_acceptances": 15,
+    "mounted_locales": [
+      "vi",
+      "en",
+      "zh"
+    ],
+    "mounted_viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "mounted_png_hashes_verified": 12,
+    "mounted_errors": 0,
+    "mounted_unexpected_requests": 0,
+    "mounted_host_blocks": 0,
+    "mounted_host_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mounted_ledger": "auth-draft-subdub-three-locales-ledger-nov29.json",
+    "narrow_disposable_profile_locale_write": true,
+    "real_ui_logout_401_same_context_account_switch": true,
+    "new_node_pressure_passed": 17,
+    "new_python_pressure_passed": 15,
+    "related_original_passed_held": 208,
+    "related_failed_only_recovered": 3,
+    "related_source_inventory_log": "logout-locale-source-impact-nov29.json",
+    "counts_overlap_do_not_sum": true,
+    "history_fixture_sha256": "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d",
+    "old_pins_fixtures_assertions_held": true,
+    "independent_application_review": "NO_CRITICAL_IMPORTANT_MINOR_TEST_RECORDER_RESOLVED",
+    "independent_history_review": "NO_FINDINGS",
+    "remote_revalidation": {
+      "at": "2026-11-29T09:31:25.565Z",
+      "repo": "manhtoangreensky-wq/toan-aas-standalone",
+      "main": "65a58a9292ffed64729e3005c480aa2a991f6397",
+      "issue": 689,
+      "issueState": "open",
+      "labelCount": 22,
+      "branch": "codex/subdub-mounted-lifecycle-20261129",
+      "existingBranchPR": [],
+      "contractComment": 7253371352,
+      "contractCharacters": 8172,
+      "githubMutations": 0
+    },
+    "ci": "PENDING_EXACT_HEAD",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_production_ui": "NOT_TESTED",
+    "full_auth_draft_races": "OPEN",
+    "remaining_responsive_ax": "OPEN",
+    "device_safari": "OPEN",
+    "client_offline_cache": "OPEN",
+    "motion": "LAST_STEP_OPEN",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "related_source_node_unique_passed": 891,
+    "related_source_node_ledger": "296 observed complete records +595 remainder-only; root aggregate deadline retained",
+    "related_source_python_passed": 466,
+    "metadata_files_measured": 113,
+    "metadata_passed": 32,
+    "metadata_windows_baseline_equivalent_failures": 1,
+    "metadata_new_failures": 0,
+    "linux_ci_still_required": true,
+    "final_delivery": {
+      "pr": 828,
+      "tested_head": "3c09503999a73f0aaf3b28297239f0db8e38c33f",
+      "runtime_sha": "ce312020d8bd90b69a215b9d060bbef2297b95bd",
+      "tree": "db2029d522b8a5e0aca7b6a1cd938cdca4f4dc9b",
+      "ci": 46248839211,
+      "deploy": 46251761181,
+      "authenticated_records_passed": 456,
+      "png_hashes_verified": 456,
+      "issue_receipt": 7253371352,
+      "pr_receipt": 7254384413,
+      "signed_production_ui": "NOT_TESTED"
+    }
+  },
+  "prior_auth_draft_subdub_active_release": {
+    "id": "AUTH-DRAFT-SUBDUB-20261129",
+    "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
+    "case_count": 7,
+    "case_ids": [
+      "SDM-MODES",
+      "SDM-AUDIO",
+      "SDM-RETURN-RELOAD",
+      "SDM-ACCOUNT",
+      "LOGOUT-LANGUAGE",
+      "LOGOUT-PROTECTED",
+      "SDM-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
     "signed_ui_live": "NOT_TESTED"
   }
 }

@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Câu chữ đăng nhập, không đổi cách truy cập
+
+Nguồn:Auth Bundle Split/i18n contracts,portal-auth.js tạiBASEce312020,
+spec public-auth-natural-copy cùngngày. BảnlogoutPR828 đã giao.
+
+| Hợp đồng trước | Ứng viên hiện tại | Giữ nguyên |
+|---|---|---|
+| Đăng nhập/tạo tài khoản bằng biểu mẫu riêng | Lời giới thiệu tự nhiên,một nhãn thương hiệu không lặp | Form/fields/giới hạn/action/route/query |
+| Sau đăng ký chỉ xác nhận có điều kiện | Vẫn nói “nếu chưa đăng ký”,rồi hướng dẫn đăng nhập | Không hứa thành công vô điều kiện |
+| Năm lý do xác minh trong query có thông báo riêng | Bỏ tên giao thức,dùng lời hướng dẫn cùng ngôn ngữ | Allowlist/ưu tiênregistered/escaping/lý do lạ |
+| Telegram tạo mã và mở đúng địa chỉ | Gọi bằngTelegram,giữ@toanaasbot vàcảnh báo chưa dùng được | Không đổi mã/polling/liên kết/đăng nhập |
+| Tiêu đề hiện tên kỹ thuật | Dùng nhãn Đăng nhập đã có | Mọi markup/logic ngoàiđúngmộttitle |
+
+49locale/keyvalues và1title,không thêm khóa hoặc phương thức đăng nhập.
+30rawcase theoledger,96view+3branddelta+3click đãđạt,khôngsuy
+auth/session hoặc server-message locale đúngtừ việc đổi câu chữ.
+Ứng viên chưa phát hành;khôngmởprovider/quyền hoặc dùng dữ liệu khách.
 ## 29/11/2026 — Phụ đề & Lồng tiếng, bản nháp và đăng xuất
 
 Nguồn đối chiếu:spec Shared Draft21/10 và Original Audio Toggle24/10,

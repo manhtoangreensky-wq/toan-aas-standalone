@@ -1,5 +1,18 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — Lời đăng nhập29/11/2026
+
+Đọc `PHIEN-AUTH-PUBLIC-NATURAL-20261129.md` và tám caseAPN trong
+danh sách. Kiểm lời như khách đọc thật,không chỉ tìm vài từ viết tắt.
+GiữGoogle,Apple ID,Gmail,Telegram,@toanaasbot vàtênTOAN AAS.
+Không hứa tạo tài khoản nếu thông báo gốc vẫn có điều kiện.
+
+Kiểm năm thông báo xác minh,đăng ký,ba liên kết ngôn ngữ và đầu trang
+không lặp tên. Chỉ mở trang,các ô và nút vẫn còn đủ;không đăng nhập
+hoặc gửi mã/thông tin thật trong phiên chỉ kiểm lời này.
+Không suy việc dịch trực tiếpChrome chạy được từlời đăng nhập đã gọn.
+PR828/giữ ngôn ngữ sau logout đã giao;không chạy lại batch đó.
+
 ## Phiên hiện tại — Phụ đề & Lồng tiếng và đăng xuất29/11/2026
 
 Đọc `PHIEN-AUTH-DRAFT-SUBDUB-20261129.md` và bảy caseSDM/LOGOUT
