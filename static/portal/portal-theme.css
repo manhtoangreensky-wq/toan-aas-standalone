@@ -898,6 +898,10 @@ body {
   color: var(--portal-action);
 }
 
+html[data-portal-theme="dark"] .portal-auth-page--access .portal-password-toggle:is(:hover, :focus-visible) {
+  color: var(--portal-ink);
+}
+
 .portal-auth-page--access .portal-notice {
   border-color: color-mix(in srgb, var(--portal-context) 30%, var(--portal-border));
   background: color-mix(in srgb, var(--portal-context) 8%, var(--portal-surface-light));
