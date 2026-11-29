@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-MFA-FEEDBACK-20261129 — Issue #689/comment7258216101
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| MFA-ERRORS | nặng | Đọc bảy lỗi đã biết ở VI/EN/ZH | Đúng endpoint/locale; unavailable nói rõ chưa đăng nhập | 30 raw candidate; 3 unavailable HTTP/DOM, không form MFA |
+| MFA-SUCCESS | nặng | Yêu cầu mã, hoàn tất MFA, đăng nhập mật khẩu | Required chỉ hướng dẫn; success dùng câu đúng locale, giữ cleanup/route | 9 raw candidate; 3 password-login form thật trên DB tạm |
+| MFA-GUARDS | nặng | Lỗi lạ/prototype/endpoint khác và login/register cũ | Không dịch đoán, không đổi request/error.payload/quyền | Aggregate candidate 39/39, review không finding; hồi quy sau ghép PENDING |
+| MFA-REAL | nặng | Xem lời thật trong DOM và toast trước điều hướng | Ghi đúng phạm vi HTTP/DOM, không nhận MFA factor hoặc trang đích đã đạt | 6 lượt/6 PNG, host exit 0; unavailable qua api/toast trích thật, dashboard chủ động chặn |
+| MFA-HISTORY | nặng | Thiếu/đổi/lặp/cắt dở/EOL/byte ngoài vùng | Chỉ bóc đúng 10 record/10 marker, giữ pin/fixture/assertion cũ | Pin7569fac1…; dự kiến114Node/113Python, chưa chạy |
+| MFA-DELIVERY | nặng | Nguồn→hồi quy→CI/ảnh→merge→Web/runtime/assets/receipt | Mỗi bước có bằng chứng mới đúng nguồn | LOCAL_BUILD_REGRESSION_PENDING; phiên MFA riêng |
+
+PR831/Register đã giao: CI46278339100, Web46281970042, runtime
+966d4a2b4d4e6b1bb6b50880152e4c57f114956d. Receipt Issue689/7256220861
+và PR831/7258670638 đọc lại đúng, 4 ô delivery đã tick.
+Các dòng “chưa phát hành” trong phiên Register bên dưới là lịch sử.
+MFA thật/production/signed destination chưa thử; toàn goal mở, motion cuối.
+
 ## AUTH-REGISTER-FEEDBACK-LOCALE-20261129 — Issue689/comment7256220861
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
