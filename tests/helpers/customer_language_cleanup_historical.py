@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from tests.helpers.document_translation_copy_historical import document_translation_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures" / "customer-language-cleanup-history.json").read_text(encoding="utf-8").replace("\r\n", "\n")
 assert hashlib.sha256(_raw.encode()).hexdigest() == "7b7447e638ed9f9dbf250ec4b544f7dd786758009fceb2c4c7b2746befd3dacd"
@@ -18,6 +19,7 @@ for _row in _fixture["records"]:
 
 def customer_language_historical_source(source: str, file: str) -> str:
     """Peel only complete approved records; foreign content stays visible."""
+    source = document_translation_historical_source(source, file)
     if file not in _files:
         return source
     ending = "\r\n" if "\r\n" in source else "\n"

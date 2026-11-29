@@ -1,5 +1,17 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## DOCUMENT-TRANSLATION-COPY-20261129 — Issue689, đang kiểm tại máy
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| DTC-LANGUAGE | nặng | Biểu mẫu/trạng thái/kết quả/theo dõi VI/EN/ZH | Lời tự nhiên, giữ dữ liệu và nội dung khách | 106 bài riêng biệt:103 gộp+3 sửa đúng phần sai |
+| DTC-CONTROLS | nặng | Lưu nháp/cập nhật/báo giá/xác nhận/mã theo dõi | Nút/quyền/giá trị/liên kết/giới hạn giữ | So BASE trước kiểm lời; 12 màn sản phẩm khác giữ nguyên |
+| DTC-READABLE | nặng | 390/1440 sáng/tối, nhập/chọn/Tab | Ô nhập16px, chữ>=4,5:1, không cột trống/tràn |72màn/24ảnh;min5,522:1;0lỗi/tràn/kết nối ngoài |
+| DTC-DELIVERY | nặng | Kiểm nguồn→gộp→cập nhật riêng Web→đối chiếu | Có bằng chứng từng bước; không suy từ HTTP200 | Chưa phát hành; PHIEN-DOCUMENT-TRANSLATION-COPY-20261129 |
+
+PR825 của CUSTOMER-LANGUAGE-CLEANUP dưới đã giao, bản đang chạy
+`70a8fe9f`; các dòng chưa phát hành của đợt cũ là lịch sử.
+
 ## CUSTOMER-LANGUAGE-CLEANUP-20261128 — Issue689
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

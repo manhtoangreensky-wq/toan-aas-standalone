@@ -1,5 +1,26 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Đang làm gọn trang Dịch tài liệu
+
+PR825 đã giao: bản Web đang chạy `70a8fe9f`, kiểm46188045613,
+cập nhật Web46190673688 và biên nhận Issue689/7238953042,
+PR825/7245915553 đã đối chiếu. Các câu “chưa phát hành” của CLC
+bên dưới là lịch sử, không phải hiện trạng.
+
+Ứng viên mới chỉ đổi lời và hiển thị của `/documents/translate`.
+Ba trường tài liệu/ngôn ngữ/yêu cầu, mọi nút và điều kiện sẵn sàng giữ
+nguyên. Bỏ thẻ giải thích nội bộ không có thao tác; giữ Dự án và các
+nút Telegram thật khi có. Không mở dịch vụ dịch hoặc tự tạo kết quả.
+
+Đã kiểm 106 bài riêng biệt theo ledger103+3; 158 khóa mới đủ VI/EN/ZH.
+Hiển thị đã được sửa riêng Documents và ghép đúng nguồn đã kiểm:
+72màn VI/EN/ZH,390/1440,sáng/tối;ô nhập16px,min5,522:1;
+không cột trống/tràn/lỗi/kết nối ngoài. Chưa phát hành hoặc kiểm
+phiên khách production trong đợt này.
+Chi tiết ở PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.
+Không đọc/đếm dữ liệu khách trong đợt câu chữ; không đổi quyền, tiền,
+dịch vụ xử lý, đăng nhập hoặc dữ liệu. Toàn goal và motion cuối vẫn mở.
+
 ## 28/11/2026 — Tài khoản và chọn ngôn ngữ: lời gọn, dễ dùng
 
 Đợt CUSTOMER-NATURAL bên dưới đã giao qua PR824: bản đang chạy

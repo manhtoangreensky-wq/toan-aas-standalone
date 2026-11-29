@@ -1,5 +1,23 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Trang Dịch tài liệu, không đổi khả năng xử lý
+
+Nguồn đối chiếu: đăng ký `documents_translate` và mã tại BASE70a8fe9f.
+R218-06C Documents/PDF trước đây liệt kê các công cụ PDF/đọc chữ và
+ghi rõ chưa đóng runtime parity; tài liệu đó không chứng minh công cụ
+dịch tài liệu đã sẵn sàng. Không dùng tên route để suy có đầu ra thật.
+
+| Trước | Ứng viên hiện tại | Giữ nguyên |
+|---|---|---|
+| Trang dịch dùng khung lời chung, trộn nhiều từ nội bộ | 158 khóa riêng VI/EN/ZH cho các trạng thái thật | Ba trường, giá trị, dữ liệu, controls và điều kiện |
+| Thẻ tóm tắt/tích hợp chỉ giải thích triển khai | Bỏ riêng thẻ không có thao tác | Liên kết Dự án, nút/lệnh Telegram thật |
+| Kết quả dùng nhãn dùng chung | Trình bày riêng, dịch khóa đã biết, giữ giá trị/khóa lạ | Giới hạn, bộ lọc, dấu thoát và xác minh mã theo dõi |
+| Chữ nhập15px/nhãn sáng nhạt và lưới thừa cột | Riêng Documents:16px,min5,522:1,một cột;72màn đã kiểm | Theme, trang khác, dữ liệu/quyền/chức năng |
+
+106 bài riêng biệt đạt trong phạm vi lời;browser72màn đã đạt, phát hành
+chưa hoàn tất. Không thay đổi danh sách ngôn ngữ hoặc thêm cách xử lý thật.
+Mọi tên bản địa, định dạng tệp, nội dung khách và lệnh thật phải giữ.
+
 ## 28/11/2026 — Tài khoản và chọn ngôn ngữ, giữ cách dùng
 
 Nguồn đối chiếu: Account Center Locale Clarity03/08, hợp đồng

@@ -24209,3 +24209,19 @@ html:not([data-portal-theme="dark"]) .portal-page.portal-free-prompt-gallery .po
 :root .portal-page.portal-free-prompt-gallery > .portal-content-prompt-pack-intro:not(:has(> dl)) {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Readable document translation form; other workspaces remain unchanged. */
+:root .portal-page.portal-document-translate > .portal-work-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root .portal-page.portal-document-translate :is(.portal-field > label, .portal-field-help, .portal-field-staged, .portal-form-note, .portal-card-subtitle) {
+  color: var(--portal-text);
+}
+:root .portal-page.portal-document-translate :is(.portal-input, .portal-select, .portal-textarea) {
+  font-size: 16px;
+  color: var(--portal-text);
+}
+:root .portal-page.portal-document-translate :is(.portal-input, .portal-textarea)::placeholder {
+  color: var(--portal-muted-strong);
+  opacity: 1;
+}

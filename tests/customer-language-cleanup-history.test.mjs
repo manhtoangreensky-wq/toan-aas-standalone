@@ -4,6 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
+import {documentTranslationHistoricalSource} from "./helpers/document-translation-copy-historical.mjs";
 import {
   customerLanguageHistoricalSource as inverse,
   customerLanguageHistoricalSnapshot as snapshot
@@ -16,7 +17,7 @@ const files = ["static/portal/portal.js", "static/portal/portal-i18n.js"];
 const baseline = file => lf(execFileSync("git", ["show", fixture.base_sha + ":" + file], {encoding: "utf8", maxBuffer: 30e6}));
 const sources = new Map(files.map(file => [file, {
   before: baseline(file),
-  after: lf(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8"))
+  after: documentTranslationHistoricalSource(lf(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8")), file)
 }]));
 
 for (const file of files) {

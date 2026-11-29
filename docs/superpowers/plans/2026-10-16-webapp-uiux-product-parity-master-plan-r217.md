@@ -5,6 +5,51 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Cập nhật 29/11/2026 — Đã giao PR #825; rà phần trang công cụ
+
+Tiếp nối cùng ngày: Dịch tài liệu đã được ghép cơ học đúng ba tệp ứng
+dụng từ đề xuất Antigravity4ExtraHigh.158khóa mới/18record lời;thêm
+riêng một lớp Documents và bốn rule hiển thị.106bài lời theo ledger
+103+3;72màn/24ảnh,16px,min5,522:1,0lỗi/tràn/cột trống/kết nối ngoài.
+218Nodeconsumer theo ledger195+2+21;50pressureNode/31Python đạt.
+Pythonliên quan80PASS/15staticFAIL cùng15ID ởBASE,0mới;oldleaf2đạt
+giữ và2sai khép. Reviewứng dụng khôngfinding;history Important đã
+tái hiện/sửa/khép,leafPython khôngfinding. Đang chốt metadata/nguồn
+để một PR,kiểm đúngHEAD,rồi cập nhật riêngWeb;chưamerge/deploy/LIVE.
+Các dòng “chưa sửa ứng dụng” trong lượt READ dưới là lịch sử đầu ngày.
+
+Phần Tài khoản và Ngôn ngữ đã được đưa lên web qua PR #825. Lượt kiểm
+tra `46188045613` đạt cả hai nhóm: 18 trang, 456 bản ghi và 456 ảnh thực
+tế đã được đối chiếu. Lượt cập nhật riêng Web `46190673688` thành công.
+Bản đang chạy là `70a8fe9fd96005e034e5923588ddc6f63961340a`, cây
+`b0d3d8d4ed921da0fe36458db53d15e003a595b7`, đúng bản đã kiểm.
+
+Bảy tệp nguồn, tám tệp trực tiếp, tám tệp theo phiên bản và 17 tài nguyên
+bộ nhớ đệm đều khớp. Web, Bot và nginx đang hoạt động. Biên nhận tại
+Issue #689/comment `7238953042` và PR #825/comment `7245915553` đã
+được đọc lại đúng 1.831 ký tự; bốn bước giao hàng của PR đã đánh dấu.
+Tám tệp của PR #826 được giữ nguyên, không sửa phần đó. Các mốc
+“chưa phát hành PR825” bên dưới là lịch sử, không mở lại việc đã giao.
+
+Nhánh tiếp theo `codex/customer-workspace-wording-20261129` bắt đầu từ
+đúng bản đang chạy, dùng cùng chỗ làm việc đã cô lập và giữ nguyên mười
+tệp trạng thái cũ. Lượt rà mới dùng phần dựng giao diện thật trên
+`/documents/translate` ở VI/EN/ZH: mỗi màn hình có 29 thành phần biểu
+mẫu/liên kết; vẫn còn lời giải thích nội bộ ở biểu mẫu, ghi chú, trạng
+thái và khối kết nối cuối trang. Trang đã có trong danh sách đăng ký;
+chưa dùng điều đó thay bằng chứng mở trang bằng phiên đăng nhập thật.
+
+Phải chốt đủ lời cố định đang hiện trên trang này trước khi giao việc,
+không chỉ sửa mười vị trí đã chọn trước rồi để sót phần khác. Chưa sửa
+mã ứng dụng trong lượt rà này. Các phần độc lập sẽ được giao bằng ít
+nhất ba đề xuất riêng, không cùng ghi vào mã ứng dụng. Giữ nguyên nút,
+quyền, giá trị và nội dung khách.
+
+Sau đó mới tiếp tục bản nháp Phụ đề & Lồng tiếng, đăng nhập/đăng xuất,
+đổi tài khoản, kết quả trả về, bàn phím/trình đọc màn hình và các cỡ
+màn hình; rồi thiết bị thật, Safari, mất mạng và phiên khách trên web.
+Chuyển động vẫn là bước cuối. Toàn bộ mục tiêu chưa hoàn thành.
+
 ### Cập nhật28/11/2026 — PR824đãgiao;tiếptụcgọnlờivàngônngữ
 
 CUSTOMER-NATURALđãgiaoPR824:CI46139279275haiSUCCESS,18trang/

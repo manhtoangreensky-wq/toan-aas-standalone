@@ -1,0 +1,1418 @@
+{
+  "base_sha": "70a8fe9fd96005e034e5923588ddc6f63961340a",
+  "records": [
+    {
+      "file": "static/portal/portal.js",
+      "before": "      const descriptionIds = [];\n      const help = fieldHelp ? (descriptionIds.push(`${id}-help`), `<span id=\"${id}-help\" class=\"portal-field-help\">${safeText(fieldHelp)}</span>`) : \"\";\n      const staged = stagedUploadCount ? (descriptionIds.push(`${id}-staged`), `<span id=\"${id}-staged\" class=\"portal-field-staged\">${safeText(String(stagedUploadCount))} tệp đã vào staging canonical; không cần chọn lại để estimate/confirm.</span>`) : \"\";\n      const describedBy = descriptionIds.length ? ` aria-describedby=\"${descriptionIds.join(\" \")}\"` : \"\";",
+      "after": "      const descriptionIds = [];\n      const help = fieldHelp ? (descriptionIds.push(`${id}-help`), `<span id=\"${id}-help\" class=\"portal-field-help\">${safeText(fieldHelp)}</span>`) : \"\";\n      const staged = stagedUploadCount ? (descriptionIds.push(`${id}-staged`), `<span id=\"${id}-staged\" class=\"portal-field-staged\">${field.stagedHelpKey ? safeText(uiText(field.stagedHelpKey, `Đã chọn ${stagedUploadCount} tệp. Bạn không cần chọn lại khi tiếp tục.`, { count: stagedUploadCount })) : `${safeText(String(stagedUploadCount))} tệp đã vào staging canonical; không cần chọn lại để estimate/confirm.`}</span>`) : \"\";\n      const describedBy = descriptionIds.length ? ` aria-describedby=\"${descriptionIds.join(\" \")}\"` : \"\";",
+      "before_sha256": "10bb73857f55c7ce6e590fddd71891ffbc770cc9c8299b7df8abaa6ffe66a4ce",
+      "after_sha256": "291bd29c6adcd53d5d7cd3e07afaa7fb4157c76b6ddaf4ca5c2512c08bf35028"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const imageTask = route === \"/image/create\" || route === \"/image/new\";\n    const videoTask = route === \"/video/create\" || route === \"/video/multiscene\";\n    const voiceTask = [\"/voice/tts\", \"/voice/stt\", \"/voice/saved\", \"/voice/clone\"].includes(route);\n    const voiceCopyPrefix = route === \"/voice/stt\" ? \"stt\" : route === \"/voice/clone\" ? \"clone\" : \"\";\n    const voiceFormText = (key, fallback) => voiceUiText(voiceCopyPrefix ? `${voiceCopyPrefix}.${key}` : key, voiceUiText(key, fallback));\n    const videoText = (key, fallback) => uiText(`videoUi.${key}`, fallback);",
+      "after": "    const imageTask = route === \"/image/create\" || route === \"/image/new\";\n    const videoTask = route === \"/video/create\" || route === \"/video/multiscene\";\n    const voiceTask = [\"/voice/tts\", \"/voice/stt\", \"/voice/saved\", \"/voice/clone\"].includes(route);\n    const voiceCopyPrefix = route === \"/voice/stt\" ? \"stt\" : route === \"/voice/clone\" ? \"clone\" : \"\";\n    const voiceFormText = (key, fallback) => voiceUiText(voiceCopyPrefix ? `${voiceCopyPrefix}.${key}` : key, voiceUiText(key, fallback));\n    const videoText = (key, fallback) => uiText(`videoUi.${key}`, fallback);\n    const docTranslateTask = route === \"/documents/translate\";\n    const docTranslateText = (key, fallback, params) => uiText(`docTranslate.${key}`, fallback, params);",
+      "before_sha256": "dd87f395068e983821e81eb14d0b94222da46fd9fc6e86e9a26fd99910ee0e10",
+      "after_sha256": "3ca0998d4b6240819c10b7f954225509c2790fe02aff524cf13eb8b348460f55"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const localDraftLabel = videoTask\n      ? videoText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : voiceTask ? voiceUiText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : imageTask ? imageUiText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : musicTask ? musicProductText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : (workspaceDraftId ? \"Cập nhật bản nháp Web\" : \"Lưu bản nháp Web\");\n    const formAction = localAuthoringOnly ? localDraftAction : page.action;\n    const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly\n      ? (workspaceDraftId\n        ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-update\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-workspace-draft-id=\"${safeText(workspaceDraftId)}\">${voiceTask ? safeText(voiceUiText(\"draft.update\", \"\")) : imageTask ? safeText(imageUiText(\"draft.update\", \"\")) : musicTask ? safeText(musicProductText(\"draft.update\", \"\")) : \"Cập nhật bản nháp Web\"}</button><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.saveNew\", \"\")) : imageTask ? safeText(imageUiText(\"draft.saveNew\", \"\")) : musicTask ? safeText(musicProductText(\"draft.saveNew\", \"\")) : \"Lưu thành bản mới\"}</button>`\n        : `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.save\", \"\")) : imageTask ? safeText(imageUiText(\"draft.save\", \"\")) : musicTask ? safeText(musicProductText(\"draft.save\", \"\")) : \"Lưu bản nháp Web\"}</button>`)\n      : \"\";\n    const estimateControl = canEstimate && page.action !== \"feature-estimate\"\n      ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"feature-estimate\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"action.estimate\", \"Ước tính Xu\")) : imageTask ? safeText(imageUiText(\"action.estimate\", \"\")) : musicTask ? safeText(musicProductText(\"action.estimate\", \"\")) : \"Ước tính Xu\"}</button>`\n      : \"\";",
+      "after": "    const localDraftLabel = videoTask\n      ? videoText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : voiceTask ? voiceUiText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : imageTask ? imageUiText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : musicTask ? musicProductText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : docTranslateTask ? docTranslateText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : (workspaceDraftId ? \"Cập nhật bản nháp Web\" : \"Lưu bản nháp Web\");\n    const formAction = localAuthoringOnly ? localDraftAction : page.action;\n    const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly\n      ? (workspaceDraftId\n        ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-update\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-workspace-draft-id=\"${safeText(workspaceDraftId)}\">${voiceTask ? safeText(voiceUiText(\"draft.update\", \"\")) : imageTask ? safeText(imageUiText(\"draft.update\", \"\")) : musicTask ? safeText(musicProductText(\"draft.update\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.update\", \"Cập nhật bản nháp\")) : \"Cập nhật bản nháp Web\"}</button><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.saveNew\", \"\")) : imageTask ? safeText(imageUiText(\"draft.saveNew\", \"\")) : musicTask ? safeText(musicProductText(\"draft.saveNew\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.saveNew\", \"Lưu thành bản mới\")) : \"Lưu thành bản mới\"}</button>`\n        : `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.save\", \"\")) : imageTask ? safeText(imageUiText(\"draft.save\", \"\")) : musicTask ? safeText(musicProductText(\"draft.save\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.save\", \"Lưu bản nháp\")) : \"Lưu bản nháp Web\"}</button>`)\n      : \"\";\n    const estimateControl = canEstimate && page.action !== \"feature-estimate\"\n      ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"feature-estimate\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"action.estimate\", \"Ước tính Xu\")) : imageTask ? safeText(imageUiText(\"action.estimate\", \"\")) : musicTask ? safeText(musicProductText(\"action.estimate\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.estimate\", \"Xem chi phí dự kiến\")) : \"Ước tính Xu\"}</button>`\n      : \"\";",
+      "before_sha256": "a90b6af3b528fafc9a4b416af2a5f99379712635b71b61e8da16090261516798",
+      "after_sha256": "cf5af4bf2665793504457726509db277ab28af5d690ea19497c9e0f2046a99fd"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const confirmControl = hasFreshEstimate\n      ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible\n        ? `<button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"feature-confirm\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-portal-confirm=\"${voiceTask ? safeText(voiceFormText(\"action.confirmPrompt\", \"\")) : imageTask ? safeText(imageUiText(\"action.confirmPrompt\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirmPrompt\", \"\")) : \"Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định.\"}\">${voiceTask ? safeText(voiceFormText(\"action.confirm\", \"Xác nhận chạy\")) : imageTask ? safeText(imageUiText(\"action.confirm\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirm\", \"\")) : \"Xác nhận chạy\"}</button>`\n        : `<span class=\"portal-flow-note\" role=\"status\">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"Chưa thể xác nhận khi báo giá chưa rõ.\")) : \"Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu.\"}</span>`)\n      : \"\";\n    const flowControls = estimateControl || confirmControl ? `<div class=\"portal-flow-actions\">${estimateControl}${confirmControl}</div>` : \"\";\n    const fieldValues = { ...(flow && flow.input && typeof flow.input === \"object\" ? flow.input : {}), ...transientFormValues(route) };\n    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText(\"action.continue\", \"Tiếp tục\") : voiceTask ? voiceUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : imageTask ? imageUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : musicTask ? musicProductText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : (page.actionLabel || \"Tiếp tục\"));",
+      "after": "    const confirmControl = hasFreshEstimate\n      ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible\n        ? `<button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"feature-confirm\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-portal-confirm=\"${voiceTask ? safeText(voiceFormText(\"action.confirmPrompt\", \"\")) : imageTask ? safeText(imageUiText(\"action.confirmPrompt\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirmPrompt\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?\")) : \"Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định.\"}\">${voiceTask ? safeText(voiceFormText(\"action.confirm\", \"Xác nhận chạy\")) : imageTask ? safeText(imageUiText(\"action.confirm\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirm\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirm\", \"Xác nhận dịch\")) : \"Xác nhận chạy\"}</button>`\n        : `<span class=\"portal-flow-note\" role=\"status\">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"Chưa thể xác nhận khi báo giá chưa rõ.\")) : docTranslateTask ? safeText(docTranslateText(\"action.waiting\", \"Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.\")) : \"Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu.\"}</span>`)\n      : \"\";\n    const flowControls = estimateControl || confirmControl ? `<div class=\"portal-flow-actions\">${estimateControl}${confirmControl}</div>` : \"\";\n    const fieldValues = { ...(flow && flow.input && typeof flow.input === \"object\" ? flow.input : {}), ...transientFormValues(route) };\n    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText(\"action.continue\", \"Tiếp tục\") : voiceTask ? voiceUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : imageTask ? imageUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : musicTask ? musicProductText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : docTranslateTask ? docTranslateText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : (page.actionLabel || \"Tiếp tục\"));",
+      "before_sha256": "755d68d1641db091e42210428accd593b479e4e6abfbc1c3f9bb83d3137134c7",
+      "after_sha256": "7d428dac5f06b20b7bb95d27a042125659cfc637c1a2e7e2663d5e602c6c41e4"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const genericFields = musicTask ? musicProductFields(page.fields, route) : page.fields;",
+      "after": "    const docTranslateFieldFallbacks = {\n      document: { label: \"Tài liệu nguồn\", help: \"Chọn tệp PDF, DOCX, TXT, SRT hoặc VTT.\" },\n      target_language: { label: \"Dịch sang\", empty: \"Chọn ngôn ngữ\" },\n      notes: { label: \"Yêu cầu dịch\", placeholder: \"Ví dụ: giữ tên thương hiệu và cách trình bày.\" }\n    };\n    const genericFields = musicTask\n      ? musicProductFields(page.fields, route)\n      : docTranslateTask\n        ? (Array.isArray(page.fields) ? page.fields : []).map((field) => {\n          const name = String(field.name || \"\");\n          const defaults = docTranslateFieldFallbacks[name] || {};\n          return {\n            ...field,\n            label: defaults.label || field.label,\n            labelKey: `docTranslate.field.${name}.label`,\n            placeholder: field.placeholder ? (defaults.placeholder || field.placeholder) : field.placeholder,\n            placeholderKey: field.placeholder ? `docTranslate.field.${name}.placeholder` : undefined,\n            help: field.help ? (defaults.help || field.help) : field.help,\n            helpKey: field.help ? `docTranslate.field.${name}.help` : undefined,\n            emptyLabel: field.emptyLabel ? docTranslateText(`field.${name}.empty`, defaults.empty || field.emptyLabel) : undefined,\n            stagedHelpKey: field.type === \"file\" ? \"docTranslate.form.staged\" : undefined,\n            options: Array.isArray(field.options)\n              ? field.options.map((option) => {\n                const value = Array.isArray(option) ? option[0] : (option && typeof option === \"object\" ? option.value : option);\n                return value === \"auto\"\n                  ? { value: \"auto\", label: docTranslateText(\"field.language.auto\", \"Tự nhận diện\") }\n                  : option;\n              })\n              : field.options\n          };\n        })\n        : page.fields;",
+      "before_sha256": "e45364084caf02ea1d43e6fa27dfa4f875f37a1761713f432f3536af9bcbaac3",
+      "after_sha256": "2cd72e3fb04b1318a22caf8d5f2107dbec8d43bc5bb3c16652235da9f76cee56"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${page.layout === \"auth\" ? \"Thông tin xác thực\" : musicTask ? safeText(musicCopy(musicMode === \"song\" ? \"form.songTitle\" : \"form.backgroundTitle\", \"Chuẩn bị yêu cầu âm nhạc\")) : \"Chuẩn bị yêu cầu\"}</h2><p class=\"portal-card-subtitle\">${musicTask ? safeText(enabled ? musicCopy(\"form.integrationReady\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draft\", \"\") : reason)) : (enabled ? \"Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI.\" : (workspaceDraftEnabled ? \"Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng.\" : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>",
+      "after": "    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${page.layout === \"auth\" ? \"Thông tin xác thực\" : musicTask ? safeText(musicCopy(musicMode === \"song\" ? \"form.songTitle\" : \"form.backgroundTitle\", \"Chuẩn bị yêu cầu âm nhạc\")) : docTranslateTask ? safeText(docTranslateText(\"form.title\", \"Yêu cầu dịch tài liệu\")) : \"Chuẩn bị yêu cầu\"}</h2><p class=\"portal-card-subtitle\">${musicTask ? safeText(enabled ? musicCopy(\"form.integrationReady\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draft\", \"\") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.ready\", \"Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draft\", \"Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.\") : reason)) : (enabled ? \"Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI.\" : (workspaceDraftEnabled ? \"Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng.\" : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>",
+      "before_sha256": "03c9ccecb75049a933914d8d905da34cddec3c114adfbd0e3076d516bd0f929b",
+      "after_sha256": "20f4f490070462fbafc85f26a1eff4e3f9039b4c9416ce306e0d506af9b201c2"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "        <div class=\"portal-form-footer\"><span class=\"portal-form-note\">${musicTask ? safeText(enabled ? musicCopy(\"form.processingNote\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draftNote\", \"\") : musicCopy(\"form.guardedNote\", \"\"))) : (enabled ? \"Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency.\" : (workspaceDraftEnabled ? \"Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider.\" : \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\"))}</span>${musicTask ? `<span class=\"portal-form-note portal-music-quote-freshness\" data-music-quote-freshness hidden role=\"status\" aria-live=\"polite\"></span>` : \"\"}",
+      "after": "        <div class=\"portal-form-footer\"><span class=\"portal-form-note\">${musicTask ? safeText(enabled ? musicCopy(\"form.processingNote\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draftNote\", \"\") : musicCopy(\"form.guardedNote\", \"\"))) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.readyNote\", \"Kiểm tra thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draftNote\", \"Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.\") : docTranslateText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng này sẵn sàng.\"))) : (enabled ? \"Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency.\" : (workspaceDraftEnabled ? \"Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider.\" : \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\"))}</span>${musicTask ? `<span class=\"portal-form-note portal-music-quote-freshness\" data-music-quote-freshness hidden role=\"status\" aria-live=\"polite\"></span>` : \"\"}",
+      "before_sha256": "1c80f49e50de5cb3e7e6f3463cdd68360cd9127ca98c6bae1f97051fb88d8e20",
+      "after_sha256": "731c0ba1a194e28b2f093d336d840873a9030e0b36c89230c08eed7395717685"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function localizedPageTitle(page, context) {\n    const fallback = displayPageTitle(page, context);\n    const path = normalizePath(page && (page.routePath || page.path));\n    if (path === \"/reminders\") return uiText(\"shellNav.reminders\", fallback);",
+      "after": "  function localizedPageTitle(page, context) {\n    const fallback = displayPageTitle(page, context);\n    const path = normalizePath(page && (page.routePath || page.path));\n    if (path === \"/documents/translate\") return uiText(\"docTranslate.page.title\", \"Dịch tài liệu\");\n    if (path === \"/reminders\") return uiText(\"shellNav.reminders\", fallback);",
+      "before_sha256": "1dcdd14b4fae3987ef64e2e1a0b2c72de0a75e6264cd65ea562703368366ee81",
+      "after_sha256": "86aadd3860f41a6c9835cd5e6ff2900047399492f0e82bf21d219e811eec2c2f"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function localizedPageDescription(page) {\n    const fallback = typeof page.description === \"string\" ? page.description : \"\";\n    const path = normalizePath(page && (page.routePath || page.path));\n    if (path === \"/free-prompt-gallery\") return freePromptGalleryText(\"intro.body\", fallback);",
+      "after": "  function localizedPageDescription(page) {\n    const fallback = typeof page.description === \"string\" ? page.description : \"\";\n    const path = normalizePath(page && (page.routePath || page.path));\n    if (path === \"/documents/translate\") return uiText(\"docTranslate.page.description\", \"Chọn tài liệu và ngôn ngữ bạn muốn dịch, rồi kiểm tra yêu cầu trước khi tiếp tục.\");\n    if (path === \"/free-prompt-gallery\") return freePromptGalleryText(\"intro.body\", fallback);",
+      "before_sha256": "5dcc9907191574b8f7a42519d733eaeac9a8b6f5f4b9fbd348f969c32ecd3b41",
+      "after_sha256": "4e9f9e456f01c2c36026176977ab5b5e98e66745d7eeae3cd15acfc3758547a0"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function supportTicketHeroSection(page) {\n    const routeKey = supportTicketHeroRouteKey(page);\n    const route = normalizePath(page && (page.routePath || page.path) || \"/\");",
+      "after": "  function supportTicketHeroSection(page) {\n    const routeKey = supportTicketHeroRouteKey(page);\n    const route = normalizePath(page && (page.routePath || page.path) || \"/\");\n    if (route === \"/documents/translate\") return uiText(\"docTranslate.page.section\", \"Tài liệu\");",
+      "before_sha256": "bc27846cedf1828cbca4f37ab6fdd723c991b918fad6a6fadef9c88f88cd10ce",
+      "after_sha256": "9bd6e7a3fcd92e7e49bac8bc53acff05124c6101593eb00b4ad4be37c8b48d23"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function statusMessage(page, status, context) {\n    const webSupportDesk = [\"support-desk\", \"support-cases\", \"support-case-detail\", \"support-admin\", \"support-admin-case-detail\"].includes(page.layout);",
+      "after": "  function statusMessage(page, status, context) {\n    if (page && (page.routePath || page.path) && normalizePath(page.routePath || page.path) === \"/documents/translate\") {\n      const docTranslateStates = {\n        ready: [\"✓\", \"Sẵn sàng tiếp tục\", \"Chọn tài liệu và kiểm tra yêu cầu của bạn.\"],\n        empty: [\"○\", \"Chưa có dữ liệu\", \"Yêu cầu và kết quả của bạn sẽ xuất hiện tại đây.\"],\n        error: [\"!\", \"Chưa thể tải trạng thái\", \"Hãy tải lại trang và thử lại.\"],\n        failed: [\"!\", \"Chưa thể hoàn tất yêu cầu\", \"Mở công việc để xem chi tiết và thử lại khi phù hợp.\"],\n        queued: [\"◌\", \"Yêu cầu đang chờ xử lý\", \"Bạn có thể theo dõi tiến độ trong danh sách công việc.\"],\n        processing: [\"◌\", \"Đang xử lý yêu cầu\", \"Kết quả sẽ xuất hiện khi quá trình xử lý hoàn tất.\"],\n        draft: [\"◇\", \"Đã có bản nháp\", \"Kiểm tra yêu cầu và chi phí dự kiến trước khi xác nhận.\"],\n        awaiting_confirm: [\"◇\", \"Chờ bạn xác nhận\", \"Kiểm tra yêu cầu và chi phí dự kiến trước khi tiếp tục.\"],\n        completed: [\"✓\", \"Yêu cầu đã hoàn tất\", \"Mở công việc để xem kết quả hiện có.\"],\n        failed_no_charge: [\"!\", \"Yêu cầu chưa hoàn tất · chưa trừ Xu\", \"Kiểm tra chi tiết công việc trước khi thử lại.\"],\n        cancelled: [\"—\", \"Yêu cầu đã hủy\", \"Mở công việc để xem thông tin chi tiết.\"],\n        refunded: [\"↺\", \"Đã ghi nhận hoàn Xu\", \"Mở công việc để xem thông tin hoàn Xu.\"],\n        read_only: [\"i\", \"Chỉ xem thông tin\", \"Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây.\"],\n        disabled: [\"—\", \"Chức năng đang tạm dừng\", \"Hãy thử lại sau.\"]\n      };\n      if (Object.prototype.hasOwnProperty.call(docTranslateStates, status)) {\n        const [docTranslateIcon, docTranslateTitleFallback, docTranslateTextFallback] = docTranslateStates[status];\n        return {\n          icon: docTranslateIcon,\n          title: uiText(`docTranslate.state.${status}.title`, docTranslateTitleFallback),\n          text: uiText(`docTranslate.state.${status}.body`, docTranslateTextFallback)\n        };\n      }\n      const docTranslateFeature = page.type === \"feature\" ? featureKeyForPage(page, context) : \"\";\n      const docTranslatePlanningAvailable = Boolean(\n        docTranslateFeature && page.action !== \"none\" && context && context.session && context.session.authenticated === true\n        && context.session.csrfReady === true && context.capabilities\n        && context.capabilities[\"workspace-draft-save\"] === true\n        && Array.isArray(context.workspaceDraftFeatures) && context.workspaceDraftFeatures.includes(docTranslateFeature)\n      );\n      if (docTranslatePlanningAvailable) {\n        return {\n          icon: \"◇\",\n          title: uiText(\"docTranslate.state.planning.title\", \"Bạn có thể lưu yêu cầu\"),\n          text: uiText(\"docTranslate.state.planning.body\", \"Soạn và lưu bản nháp để tiếp tục sau. Chức năng dịch hiện chưa sẵn sàng.\")\n        };\n      }\n      return {\n        icon: \"⌁\",\n        title: uiText(\"docTranslate.state.guarded.title\", \"Chức năng dịch chưa sẵn sàng\"),\n        text: uiText(\"docTranslate.state.guarded.body\", \"Hãy thử lại sau. Các lựa chọn đang nhập chưa được gửi để dịch.\")\n      };\n    }\n    const webSupportDesk = [\"support-desk\", \"support-cases\", \"support-case-detail\", \"support-admin\", \"support-admin-case-detail\"].includes(page.layout);",
+      "before_sha256": "b691fc7f19134d743fceb0091356aa8a698a5c2c171c67054a3db892cb3c065f",
+      "after_sha256": "92ba2b4506dd10b959606cb09014f772329b6a9df00c7f09a834376f9e474460"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function renderFeatureBotHandoff(page, context, flow) {\n    // Planning may be available before an execution adapter is approved. The\n    // default next step is Web authoring, not Telegram. A Bot companion stays\n    // available as a clearly optional, no-data handoff for existing customers.\n    const executionReady = featureConfirmExecutionReady(page, context);\n    const flowGuarded = Boolean(flow && [\"guarded\", \"failed\"].includes(String(flow.status || \"\").toLowerCase()));\n    if (page.type !== \"feature\" || (executionReady && !flowGuarded)) return \"\";\n    const connection = context.telegramConnection && typeof context.telegramConnection === \"object\" ? context.telegramConnection : {};\n    const botUrl = safeTelegramLink(connection.bot_chat_url || \"\");\n    const feature = featureKeyForPage(page, context) || \"workflow\";\n    const musicHandoff = [\"/music/create\", \"/music/song\"].includes(normalizePath(page.routePath || page.path));\n    const handoffText = (key, fallback) => musicHandoff ? musicProductText(`handoff.${key}`, fallback) : fallback;\n    const handoff = FEATURE_BOT_HANDOFFS[feature] || null;\n    const handoffCommand = handoff ? handoff.command : \"/menu\";\n    const handoffLabel = handoff ? handoff.label : \"Mở Bot menu\";",
+      "after": "  function renderFeatureBotHandoff(page, context, flow) {\n    // Planning may be available before an execution adapter is approved. The\n    // default next step is Web authoring, not Telegram. A Bot companion stays\n    // available as a clearly optional, no-data handoff for existing customers.\n    const executionReady = featureConfirmExecutionReady(page, context);\n    const flowGuarded = Boolean(flow && [\"guarded\", \"failed\"].includes(String(flow.status || \"\").toLowerCase()));\n    if (page.type !== \"feature\" || (executionReady && !flowGuarded)) return \"\";\n    const connection = context.telegramConnection && typeof context.telegramConnection === \"object\" ? context.telegramConnection : {};\n    const botUrl = safeTelegramLink(connection.bot_chat_url || \"\");\n    const feature = featureKeyForPage(page, context) || \"workflow\";\n    const musicHandoff = [\"/music/create\", \"/music/song\"].includes(normalizePath(page.routePath || page.path));\n    const handoffText = (key, fallback) => musicHandoff ? musicProductText(`handoff.${key}`, fallback) : fallback;\n    const handoff = FEATURE_BOT_HANDOFFS[feature] || null;\n    const handoffCommand = handoff ? handoff.command : \"/menu\";\n    const handoffLabel = handoff ? handoff.label : \"Mở Bot menu\";\n    if ((page.routePath || page.path) && normalizePath(page.routePath || page.path) === \"/documents/translate\") {\n      const docTranslateCompanion = botUrl\n        ? `<div class=\"portal-form-footer\"><span class=\"portal-form-note\">${safeText(uiText(\"docTranslate.handoff.telegramNote\", \"Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tài liệu hay yêu cầu đang nhập.\"))}</span><a class=\"portal-button portal-button--quiet\" href=\"${safeText(botUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">${safeText(uiText(\"docTranslate.handoff.telegram\", \"Mở Telegram\"))}</a><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"copy-bot-companion-command\" data-copy-text=\"${safeText(handoffCommand)}\">${safeText(uiText(\"docTranslate.handoff.command\", \"Sao chép lệnh mở công cụ tài liệu\"))}</button></div>`\n        : \"\";\n      return `<section class=\"portal-card portal-card-pad\" data-feature-bot-handoff><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(uiText(\"docTranslate.handoff.navigation\", \"Tiếp tục công việc\"))}</h2></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--primary\" href=\"/projects\">${safeText(uiText(\"docTranslate.handoff.projects\", \"Mở Dự án\"))}</a></div>${docTranslateCompanion}</section>`;\n    }",
+      "before_sha256": "123aacdceb3fc12281e87e2e184a0d8a26cc9a2656a403c0582a54d4eea177bc",
+      "after_sha256": "4ee29d3e5cc7cd396e685028873e2a28f62aa1eebc7ebe054b371a234ff065e1"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function renderWorkspace(page, context) {\n    const route = page.routePath || page.path;\n    if (route === \"/image/create\" || route === \"/image/new\") return renderImageCreateWorkspace(page, context);\n    const videoTask = route === \"/video/create\" || route === \"/video/multiscene\";\n    const voiceTask = [\"/voice/tts\", \"/voice/stt\", \"/voice/saved\", \"/voice/clone\", \"/voice/outputs\"].includes(route);\n    const musicTask = [\"/music/create\", \"/music/song\"].includes(String(route || \"\").split(\"?\")[0].replace(/\\/$/, \"\") || \"/\");",
+      "after": "  function renderWorkspace(page, context) {\n    const route = page.routePath || page.path;\n    if (route === \"/image/create\" || route === \"/image/new\") return renderImageCreateWorkspace(page, context);\n    const videoTask = route === \"/video/create\" || route === \"/video/multiscene\";\n    const voiceTask = [\"/voice/tts\", \"/voice/stt\", \"/voice/saved\", \"/voice/clone\", \"/voice/outputs\"].includes(route);\n    const musicTask = [\"/music/create\", \"/music/song\"].includes(String(route || \"\").split(\"?\")[0].replace(/\\/$/, \"\") || \"/\");\n    const docTranslateTask = Boolean(route && normalizePath(route) === \"/documents/translate\");",
+      "before_sha256": "d4b89212e5d67240d325e1bd1e1bf271230f76dcd4b16e810da379128cc1b24f",
+      "after_sha256": "24fbeacfa2fcaa0b6051e94935be4293e9529e08b60ce00d09de3204acb5fe33"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "      : renderEmpty(videoTask ? uiText(\"videoUi.output.empty\", \"Chưa có kết quả video\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.empty\" : \"output.empty\", \"Chưa có kết quả\") : musicTask ? musicProductText(\"output.empty\", \"Chưa có kết quả\") : \"Chờ Engine Web hoặc integration tùy chọn\", videoTask ? uiText(\"videoUi.output.waiting\", \"\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.waiting\" : \"output.waiting\", \"\") : musicTask ? musicProductText(\"output.waiting\", \"\") : \"Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.\", \"○\");",
+      "after": "      : renderEmpty(videoTask ? uiText(\"videoUi.output.empty\", \"Chưa có kết quả video\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.empty\" : \"output.empty\", \"Chưa có kết quả\") : musicTask ? musicProductText(\"output.empty\", \"Chưa có kết quả\") : docTranslateTask ? uiText(\"docTranslate.output.empty\", \"Chưa có kết quả dịch\") : \"Chờ Engine Web hoặc integration tùy chọn\", videoTask ? uiText(\"videoUi.output.waiting\", \"\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.waiting\" : \"output.waiting\", \"\") : musicTask ? musicProductText(\"output.waiting\", \"\") : docTranslateTask ? uiText(\"docTranslate.output.waiting\", \"Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.\") : \"Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.\", \"○\");",
+      "before_sha256": "e184ba269303ca45d61f582f6a21ca593e09789996e6aa05287b4c1d8b785179",
+      "after_sha256": "d2b4c754c0cf33edf88f7bf002f220f66804c864020e606c923dc991aab9dbfd"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const outputTitle = videoTask ? safeText(uiText(\"videoUi.output.title\", \"\")) : voiceTask ? safeText(voiceUiText(\"output.title\", \"\")) : musicTask ? safeText(musicProductText(\"output.title\", \"Kết quả và trạng thái\")) : \"Output & trạng thái\";\n    const outputSubtitle = videoTask || voiceTask ? \"\" : musicTask ? safeText(musicProductText(\"output.subtitle\", \"Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.\")) : \"Không tạo text, media, transcript hoặc file giả để thay thế engine thật.\";",
+      "after": "    const outputTitle = videoTask ? safeText(uiText(\"videoUi.output.title\", \"\")) : voiceTask ? safeText(voiceUiText(\"output.title\", \"\")) : musicTask ? safeText(musicProductText(\"output.title\", \"Kết quả và trạng thái\")) : docTranslateTask ? safeText(uiText(\"docTranslate.output.title\", \"Kết quả dịch\")) : \"Output & trạng thái\";\n    const outputSubtitle = videoTask || voiceTask || docTranslateTask ? \"\" : musicTask ? safeText(musicProductText(\"output.subtitle\", \"Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.\")) : \"Không tạo text, media, transcript hoặc file giả để thay thế engine thật.\";",
+      "before_sha256": "f1365a7c39ff497f4abd42e10717dba2670bb272d4010a5793b3ac6eb16c1478",
+      "after_sha256": "d6e358d9044482db6b3837ddcbf8217f8035ebf6fed685c72d34be1be9b7ac9a"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    return `<article class=\"portal-page${videoTask ? \" portal-feature-workspace--video-task\" : voiceTask ? \" portal-feature-workspace--voice-task\" : musicTask ? \" portal-feature-workspace--music-task\" : \"\"}\">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? \"\" : `<div class=\"portal-status-grid\">${renderStatusCard(page, context)}${renderSummary(page, context)}</div>`}\n      ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : \"\"}\n      <div class=\"portal-work-grid\"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask ? \"\" : `<aside class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">Tích hợp an toàn</h2><p class=\"portal-card-subtitle\">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>",
+      "after": "    return `<article class=\"portal-page${videoTask ? \" portal-feature-workspace--video-task\" : voiceTask ? \" portal-feature-workspace--voice-task\" : musicTask ? \" portal-feature-workspace--music-task\" : \"\"}\">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? \"\" : `<div class=\"portal-status-grid\">${renderStatusCard(page, context)}${docTranslateTask ? \"\" : renderSummary(page, context)}</div>`}\n      ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : \"\"}\n      <div class=\"portal-work-grid\"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask ? \"\" : `<aside class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">Tích hợp an toàn</h2><p class=\"portal-card-subtitle\">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>",
+      "before_sha256": "3b5fdd34a29130a325001cbbea8cf35ed511e834eb5daf3dfe396fd1b2b4b15f",
+      "after_sha256": "b2a4ac023efe96f71b3b2270f229865c3282febc3e74dd4f505e5ea3327fce3f"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "  function renderCanonicalFlow(flow, route) {\n    const data = flow && flow.data && typeof flow.data === \"object\" ? flow.data : {};\n    const payload = data.draft || data.estimate;\n    if (!payload || typeof payload !== \"object\") return \"\";",
+      "after": "  function docTranslateStateLabel(status) {\n    const raw = status || \"guarded\";\n    const mapped = raw === \"read_only\" ? \"ready\" : raw;\n    return ALLOWED_STATES.has(mapped) ? stateLabel(raw) : String(raw);\n  }\n\n  function docTranslateResultLabel(key) {\n    if (typeof key === \"string\" && Object.prototype.hasOwnProperty.call(RESULT_LABELS, key)) {\n      return uiText(\"docTranslate.result.\" + key, RESULT_LABELS[key]);\n    }\n    return String(key || uiText(\"docTranslate.value.data\", \"Dữ liệu\")).replace(/_/g, \" \");\n  }\n\n  function renderDocTranslateValue(value, depth) {\n    const level = Number(depth || 0);\n    if (value === null || value === undefined || value === \"\") return \"<span class=\\\"portal-result-empty\\\">—</span>\";\n    if (typeof value === \"boolean\") {\n      return `<span>${safeText(value ? uiText(\"docTranslate.value.yes\", \"Có\") : uiText(\"docTranslate.value.no\", \"Không\"))}</span>`;\n    }\n    if (typeof value === \"number\") return `<span>${safeText(String(value))}</span>`;\n    if (typeof value === \"string\") {\n      const text = safeText(value);\n      return value.includes(\"\\n\") || value.length > 160\n        ? `<div class=\"portal-result-text\">${text}</div>`\n        : `<span>${text}</span>`;\n    }\n    if (level >= 3) return `<span>${safeText(JSON.stringify(value).slice(0, 500))}</span>`;\n    if (Array.isArray(value)) {\n      if (!value.length) return `<span class=\"portal-result-empty\">${safeText(uiText(\"docTranslate.value.empty\", \"Chưa có dữ liệu\"))}</span>`;\n      return `<ol class=\"portal-result-list\">${value.slice(0, 8).map((item) => `<li>${renderDocTranslateValue(item, level + 1)}</li>`).join(\"\")}</ol>`;\n    }\n    if (typeof value === \"object\") {\n      const entries = Object.entries(value).filter(([key]) => ![\"available\", \"provider_called\", \"charged_xu\", \"requires_confirm\"].includes(key)).slice(0, 14);\n      return `<div class=\"portal-result-grid\">${entries.map(([key, item]) => `<section class=\"portal-result-item\"><strong>${safeText(docTranslateResultLabel(key))}</strong>${renderDocTranslateValue(item, level + 1)}</section>`).join(\"\")}</div>`;\n    }\n    return `<span>${safeText(String(value))}</span>`;\n  }\n\n  function renderDocTranslateSuggestions(value, route, field) {\n    if (!Array.isArray(value) || !value.length) return \"\";\n    const kindText = uiText(\"docTranslate.suggestion.kind\", \"Gợi ý\");\n    const cards = value.slice(0, 3).map((raw, index) => {\n      const item = raw && typeof raw === \"object\" ? raw : {};\n      const prompt = canonicalDraftText(item.prompt);\n      const itemName = item.name || uiText(\"docTranslate.suggestion.fallback\", `Gợi ý ${index + 1}`, { number: index + 1 });\n      const meta = [\n        [docTranslateResultLabel(\"mood\"), item.mood],\n        [docTranslateResultLabel(\"tempo\"), item.tempo],\n        [docTranslateResultLabel(\"instrument\"), item.instrument],\n        [docTranslateResultLabel(\"duration\"), item.duration],\n        [docTranslateResultLabel(\"vocal\"), item.vocal],\n        [docTranslateResultLabel(\"use_case\"), item.use_case]\n      ].filter(([, text]) => typeof text === \"string\" && text.trim());\n      return `<article class=\"portal-suggestion-card\"><div class=\"portal-suggestion-card-head\"><strong>${safeText(String(itemName))}</strong><span>${safeText(kindText)}</span></div>${meta.length ? `<dl class=\"portal-suggestion-meta\">${meta.map(([label, text]) => `<div><dt>${safeText(label)}</dt><dd>${safeText(String(text))}</dd></div>`).join(\"\")}</dl>` : \"\"}${prompt ? `<div class=\"portal-result-text\">${safeText(prompt)}</div>${canonicalDraftActions(prompt, route, field, \"prompt\")}` : \"\"}</article>`;\n    }).join(\"\");\n    const title = uiText(\"docTranslate.suggestion.title\", \"Các phương án\");\n    const body = uiText(\"docTranslate.suggestion.body\", \"Xem lại các phương án trước khi tiếp tục.\");\n    return `<section class=\"portal-canonical-suggestions\"><div class=\"portal-section-heading\"><div><span class=\"portal-section-kicker\">${safeText(kindText)}</span><h4>${safeText(title)}</h4><p>${safeText(body)}</p></div></div><div class=\"portal-suggestion-grid\">${cards}</div></section>`;\n  }\n\n  function renderDocTranslateCanonicalFlow(flow, route) {\n    const data = flow && flow.data && typeof flow.data === \"object\" ? flow.data : {};\n    const payload = data.draft || data.estimate;\n    if (!payload || typeof payload !== \"object\") return \"\";\n    if (payload.available === false) {\n      const unavailableTitle = uiText(\"docTranslate.flow.unavailable\", \"Chưa thể hiển thị chi tiết\");\n      const reason = payload.reason || uiText(\"docTranslate.flow.unavailableBody\", \"Chi tiết yêu cầu hiện chưa có. Hãy thử lại sau.\");\n      return `<div class=\"portal-notice\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(unavailableTitle)}</strong><p>${safeText(reason)}</p></div></div>`;\n    }\n    const content = payload.content || payload;\n    const heading = data.draft\n      ? uiText(\"docTranslate.flow.draft\", \"Bản nháp\")\n      : uiText(\"docTranslate.flow.estimate\", \"Chi phí dự kiến\");\n    const rawSource = !payload.source || payload.source === \"canonical_bot\"\n      ? uiText(\"docTranslate.flow.sourceDefault\", \"Dịch tài liệu\")\n      : String(payload.source);\n    const subtitle = uiText(\"docTranslate.flow.source\", `Nguồn: ${rawSource}`, { source: rawSource });\n    const selectionRequired = data.estimate && (data.estimate.tier_required === true || data.estimate.scene_count_required === true);\n    const selectionNotice = selectionRequired\n      ? `<div class=\"portal-notice portal-notice--info\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(uiText(\"docTranslate.flow.selection\", \"Cần chọn thêm thông tin\"))}</strong><p>${safeText(uiText(\"docTranslate.flow.selectionBody\", \"Chọn các thông tin còn thiếu trong biểu mẫu rồi xem lại chi phí trước khi xác nhận.\"))}</p></div></div>`\n      : \"\";\n    const targetField = featureDraftTarget(flow, route);\n    const preferred = canonicalPreferredText(content);\n    const genericContent = content && typeof content === \"object\" && !Array.isArray(content)\n      ? Object.entries(content).reduce((result, [key, value]) => {\n        if (key !== \"suggestions\") result[key] = value;\n        return result;\n      }, Object.create(null))\n      : content;\n    const suggestions = content && typeof content === \"object\" && !Array.isArray(content) ? content.suggestions : [];\n    const applyAction = canonicalDraftActions(preferred, route, targetField, \"planning\");\n    return `<section class=\"portal-canonical-result\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${safeText(heading)}</h3><p class=\"portal-card-subtitle\">${safeText(subtitle)}</p></div>${badge(flow.status || \"draft\")}</div>${selectionNotice}${renderDocTranslateValue(genericContent, 0)}${renderDocTranslateSuggestions(suggestions, route, targetField)}${applyAction}</section>`;\n  }\n\n  function renderDocTranslateTracking(flow) {\n    if (!flow || flow.phase !== \"confirm\" || !FEATURE_TRACKING_JOB_STATES.has(String(flow.status || \"\").toLowerCase())) return \"\";\n    const tracking = safeFeatureTracking(flow);\n    const title = uiText(\"docTranslate.tracking.title\", \"Theo dõi công việc\");\n    if (!tracking) {\n      const pendingTitle = uiText(\"docTranslate.tracking.pending\", \"Chưa có mã theo dõi\");\n      const pendingBody = uiText(\"docTranslate.tracking.pendingBody\", \"Mở danh sách công việc để kiểm tra yêu cầu của bạn.\");\n      const openList = uiText(\"docTranslate.tracking.openList\", \"Mở danh sách công việc\");\n      return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${safeText(title)}</h3><p class=\"portal-card-subtitle\">${safeText(pendingTitle)}</p></div>${badge(\"guarded\")}</div><div class=\"portal-notice\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(pendingTitle)}</strong><p>${safeText(pendingBody)}</p></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--quiet\" href=\"/jobs\">${safeText(openList)}</a></div></section>`;\n    }\n    const href = `/jobs/${encodeURIComponent(tracking.id)}`;\n    const readySubtitle = uiText(\"docTranslate.tracking.ready\", \"Mở công việc để theo dõi yêu cầu của bạn.\");\n    const codeLabel = uiText(\"docTranslate.tracking.code\", \"Mã công việc\");\n    const stateKeyLabel = uiText(\"docTranslate.tracking.state\", \"Trạng thái\");\n    const noteText = uiText(\"docTranslate.tracking.note\", \"Thông tin chi tiết và kết quả hiện có được hiển thị trong công việc.\");\n    const openLabel = uiText(\"docTranslate.tracking.open\", \"Xem công việc\");\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${safeText(title)}</h3><p class=\"portal-card-subtitle\">${safeText(readySubtitle)}</p></div>${badge(tracking.status)}</div><div class=\"portal-summary-list\"><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(codeLabel)}</span><code class=\"portal-link-code\">${safeText(tracking.id)}</code></div><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(stateKeyLabel)}</span><span class=\"portal-summary-value\">${safeText(stateLabel(tracking.status))}</span></div></div><div class=\"portal-form-footer\"><span class=\"portal-form-note\">${safeText(noteText)}</span><a class=\"portal-button portal-button--primary\" href=\"${safeText(href)}\">${safeText(openLabel)}</a></div></section>`;\n  }\n\n  function renderDocumentTranslateFlow(flow, route) {\n    if (!flow || typeof flow !== \"object\") return \"\";\n    const message = flow.message || uiText(\"docTranslate.flow.updated\", \"Trạng thái yêu cầu đã được cập nhật.\");\n    const statusText = docTranslateStateLabel(flow.status);\n    const statusLine = uiText(\"docTranslate.flow.status\", `Trạng thái: ${statusText}.`, { status: statusText });\n    const guidance = flow.status === \"completed\"\n      ? uiText(\"docTranslate.flow.complete\", \"Mở công việc để xem kết quả hiện có.\")\n      : uiText(\"docTranslate.flow.pending\", \"Bạn có thể xem lại yêu cầu và theo dõi kết quả tại đây.\");\n    return `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(message)}</h3><p>${safeText(statusLine)} ${safeText(guidance)}</p></div></div>${renderDocTranslateCanonicalFlow(flow, route)}${renderDocTranslateTracking(flow)}`;\n  }\n\n  function renderCanonicalFlow(flow, route) {\n    const data = flow && flow.data && typeof flow.data === \"object\" ? flow.data : {};\n    const payload = data.draft || data.estimate;\n    if (!payload || typeof payload !== \"object\") return \"\";",
+      "before_sha256": "3f39b95d0696d10ea7ee3f2f8d0e0c91cd452ba12844e90ace43f075238b8b9e",
+      "after_sha256": "e9844f1cfb6d82338b19761a01d4a1ef56888dcd240cf5759ae5f8283568e7e1"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : flow\n      ? `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(flow.message || \"Core Bridge đã cập nhật trạng thái.\")}</h3><p>Trạng thái canonical: ${safeText(STATE_LABELS[flow.status] || flow.status || \"guarded\")}. ${flow.status === \"completed\" ? \"Output chỉ được cấp qua asset đã xác minh.\" : \"Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ.\"}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`",
+      "after": "    const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : (route === \"/documents/translate\" || (route && normalizePath(route) === \"/documents/translate\")) && flow ? renderDocumentTranslateFlow(flow, route) : flow\n      ? `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(flow.message || \"Core Bridge đã cập nhật trạng thái.\")}</h3><p>Trạng thái canonical: ${safeText(STATE_LABELS[flow.status] || flow.status || \"guarded\")}. ${flow.status === \"completed\" ? \"Output chỉ được cấp qua asset đã xác minh.\" : \"Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ.\"}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`",
+      "before_sha256": "c56b0753c998d338449caaff081b64ceee2e279ee39d3bdcdaee9b1dcaf01662",
+      "after_sha256": "d73edbf8c3bc54cc868637dfb0ca30cecd3ef8aa2e1256fdf5fd321fe96ec42e"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": ": musicTask ? \" portal-feature-workspace--music-task\" : \"\"}",
+      "after": ": musicTask ? \" portal-feature-workspace--music-task\" : docTranslateTask ? \" portal-document-translate\" : \"\"}",
+      "before_sha256": "9bd675c7ff42ff380e16631e4f64b0b45a156cdde47ddbfd2be4bda1d22fdcf1",
+      "after_sha256": "5b95c9084831eedcc8162cfd203caef04c81a4f4ecfc5816e0e907106e539836"
+    },
+    {
+      "file": "static/portal/portal-theme.css",
+      "before": ":root .portal-page.portal-free-prompt-gallery > .portal-content-prompt-pack-intro:not(:has(> dl)) {\n  grid-template-columns: minmax(0, 1fr);\n}",
+      "after": ":root .portal-page.portal-free-prompt-gallery > .portal-content-prompt-pack-intro:not(:has(> dl)) {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n/* Readable document translation form; other workspaces remain unchanged. */\n:root .portal-page.portal-document-translate > .portal-work-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n:root .portal-page.portal-document-translate :is(.portal-field > label, .portal-field-help, .portal-field-staged, .portal-form-note, .portal-card-subtitle) {\n  color: var(--portal-text);\n}\n:root .portal-page.portal-document-translate :is(.portal-input, .portal-select, .portal-textarea) {\n  font-size: 16px;\n  color: var(--portal-text);\n}\n:root .portal-page.portal-document-translate :is(.portal-input, .portal-textarea)::placeholder {\n  color: var(--portal-muted-strong);\n  opacity: 1;\n}",
+      "before_sha256": "3de1513d504cd2abc4fe1a820a950970e0be06edcccdd9cda89dd1772cf65982",
+      "after_sha256": "0d50541e81226fa202d7c66368bb8fa9029c5d576c11263d6ee4bf62645be6a3"
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "  verifyEqualKeysets();",
+      "after": "  // Customer-facing document translation wording.\n  Object.assign(MESSAGES.vi, {\n    \"docTranslate.field.document.label\": \"Tài liệu nguồn\",\n    \"docTranslate.field.document.help\": \"Chọn tệp PDF, DOCX, TXT, SRT hoặc VTT.\",\n    \"docTranslate.field.target_language.label\": \"Dịch sang\",\n    \"docTranslate.field.target_language.empty\": \"Chọn ngôn ngữ\",\n    \"docTranslate.field.notes.label\": \"Yêu cầu dịch\",\n    \"docTranslate.field.notes.placeholder\": \"Ví dụ: giữ tên thương hiệu và cách trình bày.\",\n    \"docTranslate.field.language.auto\": \"Tự nhận diện\",\n    \"docTranslate.form.title\": \"Yêu cầu dịch tài liệu\",\n    \"docTranslate.form.ready\": \"Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.\",\n    \"docTranslate.form.draft\": \"Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.\",\n    \"docTranslate.form.readyNote\": \"Kiểm tra thông tin trước khi gửi yêu cầu.\",\n    \"docTranslate.form.draftNote\": \"Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.\",\n    \"docTranslate.form.guardedNote\": \"Hãy thử lại sau khi chức năng này sẵn sàng.\",\n    \"docTranslate.form.staged\": \"Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.\",\n    \"docTranslate.draft.save\": \"Lưu bản nháp\",\n    \"docTranslate.draft.update\": \"Cập nhật bản nháp\",\n    \"docTranslate.draft.saveNew\": \"Lưu thành bản mới\",\n    \"docTranslate.action.continue\": \"Tiếp tục\",\n    \"docTranslate.action.estimate\": \"Xem chi phí dự kiến\",\n    \"docTranslate.action.confirm\": \"Xác nhận dịch\",\n    \"docTranslate.action.confirmPrompt\": \"Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?\",\n    \"docTranslate.action.waiting\": \"Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.\",\n    \"docTranslate.page.title\": \"Dịch tài liệu\",\n    \"docTranslate.page.section\": \"Tài liệu\",\n    \"docTranslate.page.description\": \"Chọn tài liệu và ngôn ngữ bạn muốn dịch, rồi kiểm tra yêu cầu trước khi tiếp tục.\",\n    \"docTranslate.output.title\": \"Kết quả dịch\",\n    \"docTranslate.output.empty\": \"Chưa có kết quả dịch\",\n    \"docTranslate.output.waiting\": \"Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.\",\n    \"docTranslate.handoff.navigation\": \"Tiếp tục công việc\",\n    \"docTranslate.handoff.projects\": \"Mở Dự án\",\n    \"docTranslate.handoff.telegramNote\": \"Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tài liệu hay yêu cầu đang nhập.\",\n    \"docTranslate.handoff.telegram\": \"Mở Telegram\",\n    \"docTranslate.handoff.command\": \"Sao chép lệnh mở công cụ tài liệu\",\n    \"docTranslate.state.ready.title\": \"Sẵn sàng tiếp tục\",\n    \"docTranslate.state.ready.body\": \"Chọn tài liệu và kiểm tra yêu cầu của bạn.\",\n    \"docTranslate.state.empty.title\": \"Chưa có dữ liệu\",\n    \"docTranslate.state.empty.body\": \"Yêu cầu và kết quả của bạn sẽ xuất hiện tại đây.\",\n    \"docTranslate.state.error.title\": \"Chưa thể tải trạng thái\",\n    \"docTranslate.state.error.body\": \"Hãy tải lại trang và thử lại.\",\n    \"docTranslate.state.failed.title\": \"Chưa thể hoàn tất yêu cầu\",\n    \"docTranslate.state.failed.body\": \"Mở công việc để xem chi tiết và thử lại khi phù hợp.\",\n    \"docTranslate.state.queued.title\": \"Yêu cầu đang chờ xử lý\",\n    \"docTranslate.state.queued.body\": \"Bạn có thể theo dõi tiến độ trong danh sách công việc.\",\n    \"docTranslate.state.processing.title\": \"Đang xử lý yêu cầu\",\n    \"docTranslate.state.processing.body\": \"Kết quả sẽ xuất hiện khi quá trình xử lý hoàn tất.\",\n    \"docTranslate.state.draft.title\": \"Đã có bản nháp\",\n    \"docTranslate.state.draft.body\": \"Kiểm tra yêu cầu và chi phí dự kiến trước khi xác nhận.\",\n    \"docTranslate.state.awaiting_confirm.title\": \"Chờ bạn xác nhận\",\n    \"docTranslate.state.awaiting_confirm.body\": \"Kiểm tra yêu cầu và chi phí dự kiến trước khi tiếp tục.\",\n    \"docTranslate.state.completed.title\": \"Yêu cầu đã hoàn tất\",\n    \"docTranslate.state.completed.body\": \"Mở công việc để xem kết quả hiện có.\",\n    \"docTranslate.state.failed_no_charge.title\": \"Yêu cầu chưa hoàn tất · chưa trừ Xu\",\n    \"docTranslate.state.failed_no_charge.body\": \"Kiểm tra chi tiết công việc trước khi thử lại.\",\n    \"docTranslate.state.cancelled.title\": \"Yêu cầu đã hủy\",\n    \"docTranslate.state.cancelled.body\": \"Mở công việc để xem thông tin chi tiết.\",\n    \"docTranslate.state.refunded.title\": \"Đã ghi nhận hoàn Xu\",\n    \"docTranslate.state.refunded.body\": \"Mở công việc để xem thông tin hoàn Xu.\",\n    \"docTranslate.state.read_only.title\": \"Chỉ xem thông tin\",\n    \"docTranslate.state.read_only.body\": \"Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây.\",\n    \"docTranslate.state.disabled.title\": \"Chức năng đang tạm dừng\",\n    \"docTranslate.state.disabled.body\": \"Hãy thử lại sau.\",\n    \"docTranslate.state.planning.title\": \"Bạn có thể lưu yêu cầu\",\n    \"docTranslate.state.planning.body\": \"Soạn và lưu bản nháp để tiếp tục sau. Chức năng dịch hiện chưa sẵn sàng.\",\n    \"docTranslate.state.guarded.title\": \"Chức năng dịch chưa sẵn sàng\",\n    \"docTranslate.state.guarded.body\": \"Hãy thử lại sau. Các lựa chọn đang nhập chưa được gửi để dịch.\",\n    \"docTranslate.flow.updated\": \"Trạng thái yêu cầu đã được cập nhật.\",\n    \"docTranslate.flow.status\": \"Trạng thái: {status}.\",\n    \"docTranslate.flow.complete\": \"Mở công việc để xem kết quả hiện có.\",\n    \"docTranslate.flow.pending\": \"Bạn có thể xem lại yêu cầu và theo dõi kết quả tại đây.\",\n    \"docTranslate.flow.unavailable\": \"Chưa thể hiển thị chi tiết\",\n    \"docTranslate.flow.unavailableBody\": \"Chi tiết yêu cầu hiện chưa có. Hãy thử lại sau.\",\n    \"docTranslate.flow.draft\": \"Bản nháp\",\n    \"docTranslate.flow.estimate\": \"Chi phí dự kiến\",\n    \"docTranslate.flow.selection\": \"Cần chọn thêm thông tin\",\n    \"docTranslate.flow.selectionBody\": \"Chọn các thông tin còn thiếu trong biểu mẫu rồi xem lại chi phí trước khi xác nhận.\",\n    \"docTranslate.flow.source\": \"Nguồn: {source}\",\n    \"docTranslate.flow.sourceDefault\": \"Dịch tài liệu\",\n    \"docTranslate.value.yes\": \"Có\",\n    \"docTranslate.value.no\": \"Không\",\n    \"docTranslate.value.empty\": \"Chưa có dữ liệu\",\n    \"docTranslate.value.data\": \"Dữ liệu\",\n    \"docTranslate.suggestion.fallback\": \"Gợi ý {number}\",\n    \"docTranslate.suggestion.kind\": \"Gợi ý\",\n    \"docTranslate.suggestion.title\": \"Các phương án\",\n    \"docTranslate.suggestion.body\": \"Xem lại các phương án trước khi tiếp tục.\",\n    \"docTranslate.tracking.title\": \"Theo dõi công việc\",\n    \"docTranslate.tracking.pending\": \"Chưa có mã theo dõi\",\n    \"docTranslate.tracking.pendingBody\": \"Mở danh sách công việc để kiểm tra yêu cầu của bạn.\",\n    \"docTranslate.tracking.openList\": \"Mở danh sách công việc\",\n    \"docTranslate.tracking.ready\": \"Mở công việc để theo dõi yêu cầu của bạn.\",\n    \"docTranslate.tracking.code\": \"Mã công việc\",\n    \"docTranslate.tracking.state\": \"Trạng thái\",\n    \"docTranslate.tracking.note\": \"Thông tin chi tiết và kết quả hiện có được hiển thị trong công việc.\",\n    \"docTranslate.tracking.open\": \"Xem công việc\",\n    \"docTranslate.result.title\": \"Tiêu đề\",\n    \"docTranslate.result.topic\": \"Chủ đề\",\n    \"docTranslate.result.prompt\": \"Mô tả\",\n    \"docTranslate.result.meta_prompts\": \"Các mô tả\",\n    \"docTranslate.result.captions\": \"Chú thích\",\n    \"docTranslate.result.hook\": \"Câu mở đầu\",\n    \"docTranslate.result.hooks\": \"Các câu mở đầu\",\n    \"docTranslate.result.body\": \"Nội dung\",\n    \"docTranslate.result.cta\": \"Lời kêu gọi hành động\",\n    \"docTranslate.result.hashtags\": \"Nhãn chủ đề\",\n    \"docTranslate.result.video_ideas\": \"Ý tưởng video\",\n    \"docTranslate.result.post_ideas\": \"Ý tưởng bài đăng\",\n    \"docTranslate.result.recommended_first\": \"Hướng nên làm trước\",\n    \"docTranslate.result.image_video_prompts\": \"Mô tả ảnh và video\",\n    \"docTranslate.result.variants\": \"Các phương án\",\n    \"docTranslate.result.script_15s\": \"Kịch bản 15 giây\",\n    \"docTranslate.result.script_30s\": \"Kịch bản 30 giây\",\n    \"docTranslate.result.shots\": \"Danh sách cảnh\",\n    \"docTranslate.result.shot\": \"Cảnh\",\n    \"docTranslate.result.shot_count\": \"Số cảnh\",\n    \"docTranslate.result.image_prompt\": \"Mô tả ảnh\",\n    \"docTranslate.result.video_prompt\": \"Mô tả video\",\n    \"docTranslate.result.scene_goal\": \"Mục tiêu cảnh\",\n    \"docTranslate.result.main_action\": \"Hành động chính\",\n    \"docTranslate.result.estimated_xu\": \"Chi phí dự kiến\",\n    \"docTranslate.result.pricing_rule\": \"Cách tính chi phí\",\n    \"docTranslate.result.choices\": \"Các lựa chọn\",\n    \"docTranslate.result.tier_required\": \"Cần chọn gói\",\n    \"docTranslate.result.scene_count_required\": \"Cần chọn số cảnh\",\n    \"docTranslate.result.label\": \"Tên gói\",\n    \"docTranslate.result.cost_xu\": \"Chi phí\",\n    \"docTranslate.result.note\": \"Ghi chú\",\n    \"docTranslate.result.source\": \"Nguồn\",\n    \"docTranslate.result.display_name\": \"Tên hiển thị\",\n    \"docTranslate.result.sample_staged\": \"Đã chọn mẫu âm thanh\",\n    \"docTranslate.result.consent_confirmed\": \"Đã xác nhận quyền sử dụng\",\n    \"docTranslate.result.next_step\": \"Bước tiếp theo\",\n    \"docTranslate.result.mode\": \"Chế độ\",\n    \"docTranslate.result.target_language\": \"Ngôn ngữ đích\",\n    \"docTranslate.result.output_format\": \"Định dạng kết quả\",\n    \"docTranslate.result.voice_speed\": \"Tốc độ giọng\",\n    \"docTranslate.result.ready\": \"Sẵn sàng\",\n    \"docTranslate.result.missing\": \"Thông tin còn thiếu\",\n    \"docTranslate.result.mux\": \"Ghép âm thanh và hình ảnh\",\n    \"docTranslate.result.capability\": \"Chức năng được phép sử dụng\",\n    \"docTranslate.result.operation\": \"Thao tác\",\n    \"docTranslate.result.page_count\": \"Số trang\",\n    \"docTranslate.result.local_tool_status\": \"Trạng thái công cụ\",\n    \"docTranslate.result.duration_seconds\": \"Thời lượng\",\n    \"docTranslate.result.product_kind\": \"Loại sản phẩm\",\n    \"docTranslate.result.billing\": \"Chi tiết tính phí\",\n    \"docTranslate.result.invoice\": \"Chi phí dự kiến\",\n    \"docTranslate.result.processing_quote\": \"Chi phí xử lý dự kiến\",\n    \"docTranslate.result.tts_quote\": \"Chi phí đọc văn bản dự kiến\",\n    \"docTranslate.result.name\": \"Tên gợi ý\",\n    \"docTranslate.result.mood\": \"Cảm xúc\",\n    \"docTranslate.result.tempo\": \"Nhịp độ\",\n    \"docTranslate.result.instrument\": \"Nhạc cụ\",\n    \"docTranslate.result.duration\": \"Thời lượng\",\n    \"docTranslate.result.vocal\": \"Giọng hát\",\n    \"docTranslate.result.use_case\": \"Mục đích sử dụng\",\n    \"docTranslate.result.copyright_safe_request\": \"Yêu cầu sử dụng hợp lệ\",\n    \"docTranslate.result.search_ready\": \"Sẵn sàng tìm kiếm\",\n    \"docTranslate.result.provider_search_required\": \"Cần tìm thêm nội dung\"\n  });\n\n  Object.assign(MESSAGES.en, {\n    \"docTranslate.field.document.label\": \"Source document\",\n    \"docTranslate.field.document.help\": \"Choose a PDF, DOCX, TXT, SRT, or VTT file.\",\n    \"docTranslate.field.target_language.label\": \"Translate to\",\n    \"docTranslate.field.target_language.empty\": \"Choose a language\",\n    \"docTranslate.field.notes.label\": \"Translation instructions\",\n    \"docTranslate.field.notes.placeholder\": \"For example: keep brand names and formatting.\",\n    \"docTranslate.field.language.auto\": \"Auto-detect\",\n    \"docTranslate.form.title\": \"Document translation request\",\n    \"docTranslate.form.ready\": \"Check your document, language, and instructions before continuing.\",\n    \"docTranslate.form.draft\": \"You can write and save your request. Translation is not ready yet.\",\n    \"docTranslate.form.readyNote\": \"Check the details before sending your request.\",\n    \"docTranslate.form.draftNote\": \"Drafts only save what you typed, do not keep the selected file, and do not start translating automatically.\",\n    \"docTranslate.form.guardedNote\": \"Please try again when this feature is ready.\",\n    \"docTranslate.form.staged\": \"{count} file(s) selected. You do not need to select them again when continuing.\",\n    \"docTranslate.draft.save\": \"Save draft\",\n    \"docTranslate.draft.update\": \"Update draft\",\n    \"docTranslate.draft.saveNew\": \"Save as new draft\",\n    \"docTranslate.action.continue\": \"Continue\",\n    \"docTranslate.action.estimate\": \"View estimated cost\",\n    \"docTranslate.action.confirm\": \"Confirm translation\",\n    \"docTranslate.action.confirmPrompt\": \"Send this translation request at the estimated cost shown?\",\n    \"docTranslate.action.waiting\": \"The estimated cost is ready, but translation cannot start right now. Please try again later.\",\n    \"docTranslate.page.title\": \"Document translation\",\n    \"docTranslate.page.section\": \"Documents\",\n    \"docTranslate.page.description\": \"Choose a document and the language you want to translate to, then review your request before continuing.\",\n    \"docTranslate.output.title\": \"Translation results\",\n    \"docTranslate.output.empty\": \"No translation results yet\",\n    \"docTranslate.output.waiting\": \"Your results will appear here once your request is processed.\",\n    \"docTranslate.handoff.navigation\": \"Continue your work\",\n    \"docTranslate.handoff.projects\": \"Open Projects\",\n    \"docTranslate.handoff.telegramNote\": \"You can also continue on Telegram. This does not send your document or current request.\",\n    \"docTranslate.handoff.telegram\": \"Open Telegram\",\n    \"docTranslate.handoff.command\": \"Copy command to open document tools\",\n    \"docTranslate.state.ready.title\": \"Ready to continue\",\n    \"docTranslate.state.ready.body\": \"Choose a document and review your request.\",\n    \"docTranslate.state.empty.title\": \"No data yet\",\n    \"docTranslate.state.empty.body\": \"Your requests and results will appear here.\",\n    \"docTranslate.state.error.title\": \"Unable to load status\",\n    \"docTranslate.state.error.body\": \"Please reload the page and try again.\",\n    \"docTranslate.state.failed.title\": \"Could not complete the request\",\n    \"docTranslate.state.failed.body\": \"Open the task to view details and try again when ready.\",\n    \"docTranslate.state.queued.title\": \"Request is waiting to be processed\",\n    \"docTranslate.state.queued.body\": \"You can follow progress in your task list.\",\n    \"docTranslate.state.processing.title\": \"Processing your request\",\n    \"docTranslate.state.processing.body\": \"Results will appear once processing is complete.\",\n    \"docTranslate.state.draft.title\": \"Draft ready\",\n    \"docTranslate.state.draft.body\": \"Review your request and estimated cost before confirming.\",\n    \"docTranslate.state.awaiting_confirm.title\": \"Waiting for your confirmation\",\n    \"docTranslate.state.awaiting_confirm.body\": \"Review your request and estimated cost before continuing.\",\n    \"docTranslate.state.completed.title\": \"Request completed\",\n    \"docTranslate.state.completed.body\": \"Open the task to view available results.\",\n    \"docTranslate.state.failed_no_charge.title\": \"Request not completed · no credits deducted\",\n    \"docTranslate.state.failed_no_charge.body\": \"Check the task details before trying again.\",\n    \"docTranslate.state.cancelled.title\": \"Request cancelled\",\n    \"docTranslate.state.cancelled.body\": \"Open the task to view details.\",\n    \"docTranslate.state.refunded.title\": \"Credit refund recorded\",\n    \"docTranslate.state.refunded.body\": \"Open the task to view credit refund details.\",\n    \"docTranslate.state.read_only.title\": \"View only\",\n    \"docTranslate.state.read_only.body\": \"You can view the existing request, but changes are not available here.\",\n    \"docTranslate.state.disabled.title\": \"Feature temporarily paused\",\n    \"docTranslate.state.disabled.body\": \"Please try again later.\",\n    \"docTranslate.state.planning.title\": \"You can save your request\",\n    \"docTranslate.state.planning.body\": \"Write and save a draft to continue later. Translation is not ready yet.\",\n    \"docTranslate.state.guarded.title\": \"Translation is not ready yet\",\n    \"docTranslate.state.guarded.body\": \"Please try again later. Your current entries have not been sent for translation.\",\n    \"docTranslate.flow.updated\": \"Request status has been updated.\",\n    \"docTranslate.flow.status\": \"Status: {status}.\",\n    \"docTranslate.flow.complete\": \"Open the task to view available results.\",\n    \"docTranslate.flow.pending\": \"You can review your request and track results here.\",\n    \"docTranslate.flow.unavailable\": \"Details are not available yet\",\n    \"docTranslate.flow.unavailableBody\": \"Request details are currently unavailable. Please try again later.\",\n    \"docTranslate.flow.draft\": \"Draft\",\n    \"docTranslate.flow.estimate\": \"Estimated cost\",\n    \"docTranslate.flow.selection\": \"More options needed\",\n    \"docTranslate.flow.selectionBody\": \"Select the missing options in the form, then review the cost before confirming.\",\n    \"docTranslate.flow.source\": \"Source: {source}\",\n    \"docTranslate.flow.sourceDefault\": \"Document translation\",\n    \"docTranslate.value.yes\": \"Yes\",\n    \"docTranslate.value.no\": \"No\",\n    \"docTranslate.value.empty\": \"No data yet\",\n    \"docTranslate.value.data\": \"Data\",\n    \"docTranslate.suggestion.fallback\": \"Suggestion {number}\",\n    \"docTranslate.suggestion.kind\": \"Suggestion\",\n    \"docTranslate.suggestion.title\": \"Options\",\n    \"docTranslate.suggestion.body\": \"Review the options before continuing.\",\n    \"docTranslate.tracking.title\": \"Task tracking\",\n    \"docTranslate.tracking.pending\": \"Tracking ID not available yet\",\n    \"docTranslate.tracking.pendingBody\": \"Open the task list to check your request.\",\n    \"docTranslate.tracking.openList\": \"Open task list\",\n    \"docTranslate.tracking.ready\": \"Open the task to track your request.\",\n    \"docTranslate.tracking.code\": \"Task ID\",\n    \"docTranslate.tracking.state\": \"Status\",\n    \"docTranslate.tracking.note\": \"Details and available results are shown inside the task.\",\n    \"docTranslate.tracking.open\": \"View task\",\n    \"docTranslate.result.title\": \"Title\",\n    \"docTranslate.result.topic\": \"Topic\",\n    \"docTranslate.result.prompt\": \"Description\",\n    \"docTranslate.result.meta_prompts\": \"Descriptions\",\n    \"docTranslate.result.captions\": \"Captions\",\n    \"docTranslate.result.hook\": \"Opening line\",\n    \"docTranslate.result.hooks\": \"Opening lines\",\n    \"docTranslate.result.body\": \"Content\",\n    \"docTranslate.result.cta\": \"Call to action\",\n    \"docTranslate.result.hashtags\": \"Topic tags\",\n    \"docTranslate.result.video_ideas\": \"Video ideas\",\n    \"docTranslate.result.post_ideas\": \"Post ideas\",\n    \"docTranslate.result.recommended_first\": \"Recommended first step\",\n    \"docTranslate.result.image_video_prompts\": \"Image and video descriptions\",\n    \"docTranslate.result.variants\": \"Options\",\n    \"docTranslate.result.script_15s\": \"15-second script\",\n    \"docTranslate.result.script_30s\": \"30-second script\",\n    \"docTranslate.result.shots\": \"Scene list\",\n    \"docTranslate.result.shot\": \"Scene\",\n    \"docTranslate.result.shot_count\": \"Number of scenes\",\n    \"docTranslate.result.image_prompt\": \"Image description\",\n    \"docTranslate.result.video_prompt\": \"Video description\",\n    \"docTranslate.result.scene_goal\": \"Scene goal\",\n    \"docTranslate.result.main_action\": \"Main action\",\n    \"docTranslate.result.estimated_xu\": \"Estimated cost\",\n    \"docTranslate.result.pricing_rule\": \"Cost calculation\",\n    \"docTranslate.result.choices\": \"Choices\",\n    \"docTranslate.result.tier_required\": \"Plan selection required\",\n    \"docTranslate.result.scene_count_required\": \"Scene count selection required\",\n    \"docTranslate.result.label\": \"Plan name\",\n    \"docTranslate.result.cost_xu\": \"Cost\",\n    \"docTranslate.result.note\": \"Note\",\n    \"docTranslate.result.source\": \"Source\",\n    \"docTranslate.result.display_name\": \"Display name\",\n    \"docTranslate.result.sample_staged\": \"Audio sample selected\",\n    \"docTranslate.result.consent_confirmed\": \"Usage permission confirmed\",\n    \"docTranslate.result.next_step\": \"Next step\",\n    \"docTranslate.result.mode\": \"Mode\",\n    \"docTranslate.result.target_language\": \"Target language\",\n    \"docTranslate.result.output_format\": \"Result format\",\n    \"docTranslate.result.voice_speed\": \"Voice speed\",\n    \"docTranslate.result.ready\": \"Ready\",\n    \"docTranslate.result.missing\": \"Missing information\",\n    \"docTranslate.result.mux\": \"Combine audio and visuals\",\n    \"docTranslate.result.capability\": \"Allowed features\",\n    \"docTranslate.result.operation\": \"Action\",\n    \"docTranslate.result.page_count\": \"Page count\",\n    \"docTranslate.result.local_tool_status\": \"Tool status\",\n    \"docTranslate.result.duration_seconds\": \"Duration\",\n    \"docTranslate.result.product_kind\": \"Product type\",\n    \"docTranslate.result.billing\": \"Billing details\",\n    \"docTranslate.result.invoice\": \"Estimated cost\",\n    \"docTranslate.result.processing_quote\": \"Estimated processing cost\",\n    \"docTranslate.result.tts_quote\": \"Estimated voice reading cost\",\n    \"docTranslate.result.name\": \"Suggestion name\",\n    \"docTranslate.result.mood\": \"Mood\",\n    \"docTranslate.result.tempo\": \"Tempo\",\n    \"docTranslate.result.instrument\": \"Instruments\",\n    \"docTranslate.result.duration\": \"Duration\",\n    \"docTranslate.result.vocal\": \"Vocals\",\n    \"docTranslate.result.use_case\": \"Intended use\",\n    \"docTranslate.result.copyright_safe_request\": \"Valid usage request\",\n    \"docTranslate.result.search_ready\": \"Ready to search\",\n    \"docTranslate.result.provider_search_required\": \"Additional content lookup needed\"\n  });\n\n  Object.assign(MESSAGES.zh, {\n    \"docTranslate.field.document.label\": \"源文档\",\n    \"docTranslate.field.document.help\": \"请选择 PDF、DOCX、TXT、SRT 或 VTT 文件。\",\n    \"docTranslate.field.target_language.label\": \"翻译为\",\n    \"docTranslate.field.target_language.empty\": \"选择语言\",\n    \"docTranslate.field.notes.label\": \"翻译要求\",\n    \"docTranslate.field.notes.placeholder\": \"例如：保留品牌名称和排版格式。\",\n    \"docTranslate.field.language.auto\": \"自动识别\",\n    \"docTranslate.form.title\": \"文档翻译请求\",\n    \"docTranslate.form.ready\": \"继续前请确认您的文档、语言和翻译要求。\",\n    \"docTranslate.form.draft\": \"您可以编写并保存请求。翻译功能目前尚未就绪。\",\n    \"docTranslate.form.readyNote\": \"提交请求前请仔细核对信息。\",\n    \"docTranslate.form.draftNote\": \"草稿仅保存您输入的内容，不会保留所选文件，也不会自动开始翻译。\",\n    \"docTranslate.form.guardedNote\": \"请在该功能就绪后再试。\",\n    \"docTranslate.form.staged\": \"已选择 {count} 个文件。继续时无需重新选择。\",\n    \"docTranslate.draft.save\": \"保存草稿\",\n    \"docTranslate.draft.update\": \"更新草稿\",\n    \"docTranslate.draft.saveNew\": \"另存为新草稿\",\n    \"docTranslate.action.continue\": \"继续\",\n    \"docTranslate.action.estimate\": \"查看预估费用\",\n    \"docTranslate.action.confirm\": \"确认翻译\",\n    \"docTranslate.action.confirmPrompt\": \"是否按显示的预估费用提交翻译请求？\",\n    \"docTranslate.action.waiting\": \"已生成预估费用，但目前暂时无法开始翻译。请稍后再试。\",\n    \"docTranslate.page.title\": \"文档翻译\",\n    \"docTranslate.page.section\": \"文档\",\n    \"docTranslate.page.description\": \"选择文档和需要翻译的语言，然后在继续前核对您的请求。\",\n    \"docTranslate.output.title\": \"翻译结果\",\n    \"docTranslate.output.empty\": \"暂无翻译结果\",\n    \"docTranslate.output.waiting\": \"您的请求处理完成后，结果将显示在此处。\",\n    \"docTranslate.handoff.navigation\": \"继续您的工作\",\n    \"docTranslate.handoff.projects\": \"打开项目\",\n    \"docTranslate.handoff.telegramNote\": \"您也可以在 Telegram 上继续。此操作不会发送您当前输入的文档或请求。\",\n    \"docTranslate.handoff.telegram\": \"打开 Telegram\",\n    \"docTranslate.handoff.command\": \"复制打开文档工具的命令\",\n    \"docTranslate.state.ready.title\": \"已准备好继续\",\n    \"docTranslate.state.ready.body\": \"请选择文档并核对您的请求。\",\n    \"docTranslate.state.empty.title\": \"暂无数据\",\n    \"docTranslate.state.empty.body\": \"您的请求和结果将显示在此处。\",\n    \"docTranslate.state.error.title\": \"暂时无法加载状态\",\n    \"docTranslate.state.error.body\": \"请刷新页面后重试。\",\n    \"docTranslate.state.failed.title\": \"未能完成请求\",\n    \"docTranslate.state.failed.body\": \"打开任务查看详情，并在合适时重试。\",\n    \"docTranslate.state.queued.title\": \"请求正在等待处理\",\n    \"docTranslate.state.queued.body\": \"您可以在任务列表中查看进度。\",\n    \"docTranslate.state.processing.title\": \"正在处理请求\",\n    \"docTranslate.state.processing.body\": \"处理完成后，结果将显示在此处。\",\n    \"docTranslate.state.draft.title\": \"已有草稿\",\n    \"docTranslate.state.draft.body\": \"请在确认前核对请求内容和预计费用。\",\n    \"docTranslate.state.awaiting_confirm.title\": \"等待您的确认\",\n    \"docTranslate.state.awaiting_confirm.body\": \"请在继续前核对请求内容和预计费用。\",\n    \"docTranslate.state.completed.title\": \"请求已完成\",\n    \"docTranslate.state.completed.body\": \"打开任务查看现有结果。\",\n    \"docTranslate.state.failed_no_charge.title\": \"请求未完成 · 未扣除积分\",\n    \"docTranslate.state.failed_no_charge.body\": \"请在重试前查看任务详情。\",\n    \"docTranslate.state.cancelled.title\": \"请求已取消\",\n    \"docTranslate.state.cancelled.body\": \"打开任务查看详细信息。\",\n    \"docTranslate.state.refunded.title\": \"已记录退还积分\",\n    \"docTranslate.state.refunded.body\": \"打开任务查看退还积分详情。\",\n    \"docTranslate.state.read_only.title\": \"仅可查看\",\n    \"docTranslate.state.read_only.body\": \"您可以查看现有请求，但暂无法在此修改。\",\n    \"docTranslate.state.disabled.title\": \"功能暂时停用\",\n    \"docTranslate.state.disabled.body\": \"请稍后重试。\",\n    \"docTranslate.state.planning.title\": \"您可以保存请求\",\n    \"docTranslate.state.planning.body\": \"您可以先填写并保存草稿以便稍后继续。翻译功能目前尚未就绪。\",\n    \"docTranslate.state.guarded.title\": \"翻译功能尚未就绪\",\n    \"docTranslate.state.guarded.body\": \"请稍后重试。您当前填写的内容尚未提交翻译。\",\n    \"docTranslate.flow.updated\": \"请求状态已更新。\",\n    \"docTranslate.flow.status\": \"状态：{status}。\",\n    \"docTranslate.flow.complete\": \"打开任务查看现有结果。\",\n    \"docTranslate.flow.pending\": \"您可以在此查看请求并跟踪结果。\",\n    \"docTranslate.flow.unavailable\": \"暂无法显示详情\",\n    \"docTranslate.flow.unavailableBody\": \"请求详情暂不可用，请稍后再试。\",\n    \"docTranslate.flow.draft\": \"草稿\",\n    \"docTranslate.flow.estimate\": \"预估费用\",\n    \"docTranslate.flow.selection\": \"需要选择更多信息\",\n    \"docTranslate.flow.selectionBody\": \"请在表单中选择缺少的信息，查看费用后再确认。\",\n    \"docTranslate.flow.source\": \"来源：{source}\",\n    \"docTranslate.flow.sourceDefault\": \"文档翻译\",\n    \"docTranslate.value.yes\": \"是\",\n    \"docTranslate.value.no\": \"否\",\n    \"docTranslate.value.empty\": \"暂无数据\",\n    \"docTranslate.value.data\": \"数据\",\n    \"docTranslate.suggestion.fallback\": \"建议 {number}\",\n    \"docTranslate.suggestion.kind\": \"建议\",\n    \"docTranslate.suggestion.title\": \"方案选项\",\n    \"docTranslate.suggestion.body\": \"继续前请查看以下方案。\",\n    \"docTranslate.tracking.title\": \"任务跟踪\",\n    \"docTranslate.tracking.pending\": \"暂无跟踪编号\",\n    \"docTranslate.tracking.pendingBody\": \"打开任务列表查看您的请求。\",\n    \"docTranslate.tracking.openList\": \"打开任务列表\",\n    \"docTranslate.tracking.ready\": \"打开任务以跟踪您的请求。\",\n    \"docTranslate.tracking.code\": \"任务编号\",\n    \"docTranslate.tracking.state\": \"状态\",\n    \"docTranslate.tracking.note\": \"详细信息和现有结果均显示在任务中。\",\n    \"docTranslate.tracking.open\": \"查看任务\",\n    \"docTranslate.result.title\": \"标题\",\n    \"docTranslate.result.topic\": \"主题\",\n    \"docTranslate.result.prompt\": \"描述\",\n    \"docTranslate.result.meta_prompts\": \"多项描述\",\n    \"docTranslate.result.captions\": \"配文\",\n    \"docTranslate.result.hook\": \"开场白\",\n    \"docTranslate.result.hooks\": \"多条开场白\",\n    \"docTranslate.result.body\": \"正文内容\",\n    \"docTranslate.result.cta\": \"行动号召\",\n    \"docTranslate.result.hashtags\": \"话题标签\",\n    \"docTranslate.result.video_ideas\": \"视频创意\",\n    \"docTranslate.result.post_ideas\": \"帖子创意\",\n    \"docTranslate.result.recommended_first\": \"建议优先方向\",\n    \"docTranslate.result.image_video_prompts\": \"图片与视频描述\",\n    \"docTranslate.result.variants\": \"备选方案\",\n    \"docTranslate.result.script_15s\": \"15秒脚本\",\n    \"docTranslate.result.script_30s\": \"30秒脚本\",\n    \"docTranslate.result.shots\": \"分镜列表\",\n    \"docTranslate.result.shot\": \"分镜\",\n    \"docTranslate.result.shot_count\": \"分镜数量\",\n    \"docTranslate.result.image_prompt\": \"图片描述\",\n    \"docTranslate.result.video_prompt\": \"视频描述\",\n    \"docTranslate.result.scene_goal\": \"分镜目标\",\n    \"docTranslate.result.main_action\": \"主要动作\",\n    \"docTranslate.result.estimated_xu\": \"预估费用\",\n    \"docTranslate.result.pricing_rule\": \"计费方式\",\n    \"docTranslate.result.choices\": \"可选项\",\n    \"docTranslate.result.tier_required\": \"需要选择套餐\",\n    \"docTranslate.result.scene_count_required\": \"需要选择分镜数量\",\n    \"docTranslate.result.label\": \"套餐名称\",\n    \"docTranslate.result.cost_xu\": \"费用\",\n    \"docTranslate.result.note\": \"备注\",\n    \"docTranslate.result.source\": \"来源\",\n    \"docTranslate.result.display_name\": \"显示名称\",\n    \"docTranslate.result.sample_staged\": \"已选择音频样本\",\n    \"docTranslate.result.consent_confirmed\": \"已确认使用授权\",\n    \"docTranslate.result.next_step\": \"下一步\",\n    \"docTranslate.result.mode\": \"模式\",\n    \"docTranslate.result.target_language\": \"目标语言\",\n    \"docTranslate.result.output_format\": \"结果格式\",\n    \"docTranslate.result.voice_speed\": \"语速\",\n    \"docTranslate.result.ready\": \"已就绪\",\n    \"docTranslate.result.missing\": \"缺少的信息\",\n    \"docTranslate.result.mux\": \"音视频合成\",\n    \"docTranslate.result.capability\": \"可使用功能\",\n    \"docTranslate.result.operation\": \"操作\",\n    \"docTranslate.result.page_count\": \"页数\",\n    \"docTranslate.result.local_tool_status\": \"工具状态\",\n    \"docTranslate.result.duration_seconds\": \"时长\",\n    \"docTranslate.result.product_kind\": \"产品类型\",\n    \"docTranslate.result.billing\": \"计费详情\",\n    \"docTranslate.result.invoice\": \"预估费用\",\n    \"docTranslate.result.processing_quote\": \"预估处理费用\",\n    \"docTranslate.result.tts_quote\": \"预估朗读费用\",\n    \"docTranslate.result.name\": \"建议名称\",\n    \"docTranslate.result.mood\": \"氛围情绪\",\n    \"docTranslate.result.tempo\": \"节奏快慢\",\n    \"docTranslate.result.instrument\": \"乐器\",\n    \"docTranslate.result.duration\": \"时长\",\n    \"docTranslate.result.vocal\": \"人声\",\n    \"docTranslate.result.use_case\": \"适用场景\",\n    \"docTranslate.result.copyright_safe_request\": \"合规使用请求\",\n    \"docTranslate.result.search_ready\": \"可开始搜索\",\n    \"docTranslate.result.provider_search_required\": \"需要查找更多内容\"\n  });\n\n  verifyEqualKeysets();",
+      "before_sha256": "1d9d461b5f97c6453c8726d9d9ce29237b172dd8ef73cac4f2471df0251adf31",
+      "after_sha256": "ebde12696d01a1ef296e28aea7c08264b6f313ac6065d2001f904a6f0d63de80"
+    }
+  ],
+  "values": [
+    {
+      "key": "docTranslate.field.document.label",
+      "after": {
+        "en": "Source document",
+        "vi": "Tài liệu nguồn",
+        "zh": "源文档"
+      }
+    },
+    {
+      "key": "docTranslate.field.document.help",
+      "after": {
+        "en": "Choose a PDF, DOCX, TXT, SRT, or VTT file.",
+        "vi": "Chọn tệp PDF, DOCX, TXT, SRT hoặc VTT.",
+        "zh": "请选择 PDF、DOCX、TXT、SRT 或 VTT 文件。"
+      }
+    },
+    {
+      "key": "docTranslate.field.target_language.label",
+      "after": {
+        "en": "Translate to",
+        "vi": "Dịch sang",
+        "zh": "翻译为"
+      }
+    },
+    {
+      "key": "docTranslate.field.target_language.empty",
+      "after": {
+        "en": "Choose a language",
+        "vi": "Chọn ngôn ngữ",
+        "zh": "选择语言"
+      }
+    },
+    {
+      "key": "docTranslate.field.notes.label",
+      "after": {
+        "en": "Translation instructions",
+        "vi": "Yêu cầu dịch",
+        "zh": "翻译要求"
+      }
+    },
+    {
+      "key": "docTranslate.field.notes.placeholder",
+      "after": {
+        "en": "For example: keep brand names and formatting.",
+        "vi": "Ví dụ: giữ tên thương hiệu và cách trình bày.",
+        "zh": "例如：保留品牌名称和排版格式。"
+      }
+    },
+    {
+      "key": "docTranslate.field.language.auto",
+      "after": {
+        "en": "Auto-detect",
+        "vi": "Tự nhận diện",
+        "zh": "自动识别"
+      }
+    },
+    {
+      "key": "docTranslate.form.title",
+      "after": {
+        "en": "Document translation request",
+        "vi": "Yêu cầu dịch tài liệu",
+        "zh": "文档翻译请求"
+      }
+    },
+    {
+      "key": "docTranslate.form.ready",
+      "after": {
+        "en": "Check your document, language, and instructions before continuing.",
+        "vi": "Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.",
+        "zh": "继续前请确认您的文档、语言和翻译要求。"
+      }
+    },
+    {
+      "key": "docTranslate.form.draft",
+      "after": {
+        "en": "You can write and save your request. Translation is not ready yet.",
+        "vi": "Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.",
+        "zh": "您可以编写并保存请求。翻译功能目前尚未就绪。"
+      }
+    },
+    {
+      "key": "docTranslate.form.readyNote",
+      "after": {
+        "en": "Check the details before sending your request.",
+        "vi": "Kiểm tra thông tin trước khi gửi yêu cầu.",
+        "zh": "提交请求前请仔细核对信息。"
+      }
+    },
+    {
+      "key": "docTranslate.form.draftNote",
+      "after": {
+        "en": "Drafts only save what you typed, do not keep the selected file, and do not start translating automatically.",
+        "vi": "Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.",
+        "zh": "草稿仅保存您输入的内容，不会保留所选文件，也不会自动开始翻译。"
+      }
+    },
+    {
+      "key": "docTranslate.form.guardedNote",
+      "after": {
+        "en": "Please try again when this feature is ready.",
+        "vi": "Hãy thử lại sau khi chức năng này sẵn sàng.",
+        "zh": "请在该功能就绪后再试。"
+      }
+    },
+    {
+      "key": "docTranslate.form.staged",
+      "after": {
+        "en": "{count} file(s) selected. You do not need to select them again when continuing.",
+        "vi": "Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.",
+        "zh": "已选择 {count} 个文件。继续时无需重新选择。"
+      }
+    },
+    {
+      "key": "docTranslate.draft.save",
+      "after": {
+        "en": "Save draft",
+        "vi": "Lưu bản nháp",
+        "zh": "保存草稿"
+      }
+    },
+    {
+      "key": "docTranslate.draft.update",
+      "after": {
+        "en": "Update draft",
+        "vi": "Cập nhật bản nháp",
+        "zh": "更新草稿"
+      }
+    },
+    {
+      "key": "docTranslate.draft.saveNew",
+      "after": {
+        "en": "Save as new draft",
+        "vi": "Lưu thành bản mới",
+        "zh": "另存为新草稿"
+      }
+    },
+    {
+      "key": "docTranslate.action.continue",
+      "after": {
+        "en": "Continue",
+        "vi": "Tiếp tục",
+        "zh": "继续"
+      }
+    },
+    {
+      "key": "docTranslate.action.estimate",
+      "after": {
+        "en": "View estimated cost",
+        "vi": "Xem chi phí dự kiến",
+        "zh": "查看预估费用"
+      }
+    },
+    {
+      "key": "docTranslate.action.confirm",
+      "after": {
+        "en": "Confirm translation",
+        "vi": "Xác nhận dịch",
+        "zh": "确认翻译"
+      }
+    },
+    {
+      "key": "docTranslate.action.confirmPrompt",
+      "after": {
+        "en": "Send this translation request at the estimated cost shown?",
+        "vi": "Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?",
+        "zh": "是否按显示的预估费用提交翻译请求？"
+      }
+    },
+    {
+      "key": "docTranslate.action.waiting",
+      "after": {
+        "en": "The estimated cost is ready, but translation cannot start right now. Please try again later.",
+        "vi": "Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.",
+        "zh": "已生成预估费用，但目前暂时无法开始翻译。请稍后再试。"
+      }
+    },
+    {
+      "key": "docTranslate.page.title",
+      "after": {
+        "en": "Document translation",
+        "vi": "Dịch tài liệu",
+        "zh": "文档翻译"
+      }
+    },
+    {
+      "key": "docTranslate.page.section",
+      "after": {
+        "en": "Documents",
+        "vi": "Tài liệu",
+        "zh": "文档"
+      }
+    },
+    {
+      "key": "docTranslate.page.description",
+      "after": {
+        "en": "Choose a document and the language you want to translate to, then review your request before continuing.",
+        "vi": "Chọn tài liệu và ngôn ngữ bạn muốn dịch, rồi kiểm tra yêu cầu trước khi tiếp tục.",
+        "zh": "选择文档和需要翻译的语言，然后在继续前核对您的请求。"
+      }
+    },
+    {
+      "key": "docTranslate.output.title",
+      "after": {
+        "en": "Translation results",
+        "vi": "Kết quả dịch",
+        "zh": "翻译结果"
+      }
+    },
+    {
+      "key": "docTranslate.output.empty",
+      "after": {
+        "en": "No translation results yet",
+        "vi": "Chưa có kết quả dịch",
+        "zh": "暂无翻译结果"
+      }
+    },
+    {
+      "key": "docTranslate.output.waiting",
+      "after": {
+        "en": "Your results will appear here once your request is processed.",
+        "vi": "Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.",
+        "zh": "您的请求处理完成后，结果将显示在此处。"
+      }
+    },
+    {
+      "key": "docTranslate.handoff.navigation",
+      "after": {
+        "en": "Continue your work",
+        "vi": "Tiếp tục công việc",
+        "zh": "继续您的工作"
+      }
+    },
+    {
+      "key": "docTranslate.handoff.projects",
+      "after": {
+        "en": "Open Projects",
+        "vi": "Mở Dự án",
+        "zh": "打开项目"
+      }
+    },
+    {
+      "key": "docTranslate.handoff.telegramNote",
+      "after": {
+        "en": "You can also continue on Telegram. This does not send your document or current request.",
+        "vi": "Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tài liệu hay yêu cầu đang nhập.",
+        "zh": "您也可以在 Telegram 上继续。此操作不会发送您当前输入的文档或请求。"
+      }
+    },
+    {
+      "key": "docTranslate.handoff.telegram",
+      "after": {
+        "en": "Open Telegram",
+        "vi": "Mở Telegram",
+        "zh": "打开 Telegram"
+      }
+    },
+    {
+      "key": "docTranslate.handoff.command",
+      "after": {
+        "en": "Copy command to open document tools",
+        "vi": "Sao chép lệnh mở công cụ tài liệu",
+        "zh": "复制打开文档工具的命令"
+      }
+    },
+    {
+      "key": "docTranslate.state.ready.title",
+      "after": {
+        "en": "Ready to continue",
+        "vi": "Sẵn sàng tiếp tục",
+        "zh": "已准备好继续"
+      }
+    },
+    {
+      "key": "docTranslate.state.ready.body",
+      "after": {
+        "en": "Choose a document and review your request.",
+        "vi": "Chọn tài liệu và kiểm tra yêu cầu của bạn.",
+        "zh": "请选择文档并核对您的请求。"
+      }
+    },
+    {
+      "key": "docTranslate.state.empty.title",
+      "after": {
+        "en": "No data yet",
+        "vi": "Chưa có dữ liệu",
+        "zh": "暂无数据"
+      }
+    },
+    {
+      "key": "docTranslate.state.empty.body",
+      "after": {
+        "en": "Your requests and results will appear here.",
+        "vi": "Yêu cầu và kết quả của bạn sẽ xuất hiện tại đây.",
+        "zh": "您的请求和结果将显示在此处。"
+      }
+    },
+    {
+      "key": "docTranslate.state.error.title",
+      "after": {
+        "en": "Unable to load status",
+        "vi": "Chưa thể tải trạng thái",
+        "zh": "暂时无法加载状态"
+      }
+    },
+    {
+      "key": "docTranslate.state.error.body",
+      "after": {
+        "en": "Please reload the page and try again.",
+        "vi": "Hãy tải lại trang và thử lại.",
+        "zh": "请刷新页面后重试。"
+      }
+    },
+    {
+      "key": "docTranslate.state.failed.title",
+      "after": {
+        "en": "Could not complete the request",
+        "vi": "Chưa thể hoàn tất yêu cầu",
+        "zh": "未能完成请求"
+      }
+    },
+    {
+      "key": "docTranslate.state.failed.body",
+      "after": {
+        "en": "Open the task to view details and try again when ready.",
+        "vi": "Mở công việc để xem chi tiết và thử lại khi phù hợp.",
+        "zh": "打开任务查看详情，并在合适时重试。"
+      }
+    },
+    {
+      "key": "docTranslate.state.queued.title",
+      "after": {
+        "en": "Request is waiting to be processed",
+        "vi": "Yêu cầu đang chờ xử lý",
+        "zh": "请求正在等待处理"
+      }
+    },
+    {
+      "key": "docTranslate.state.queued.body",
+      "after": {
+        "en": "You can follow progress in your task list.",
+        "vi": "Bạn có thể theo dõi tiến độ trong danh sách công việc.",
+        "zh": "您可以在任务列表中查看进度。"
+      }
+    },
+    {
+      "key": "docTranslate.state.processing.title",
+      "after": {
+        "en": "Processing your request",
+        "vi": "Đang xử lý yêu cầu",
+        "zh": "正在处理请求"
+      }
+    },
+    {
+      "key": "docTranslate.state.processing.body",
+      "after": {
+        "en": "Results will appear once processing is complete.",
+        "vi": "Kết quả sẽ xuất hiện khi quá trình xử lý hoàn tất.",
+        "zh": "处理完成后，结果将显示在此处。"
+      }
+    },
+    {
+      "key": "docTranslate.state.draft.title",
+      "after": {
+        "en": "Draft ready",
+        "vi": "Đã có bản nháp",
+        "zh": "已有草稿"
+      }
+    },
+    {
+      "key": "docTranslate.state.draft.body",
+      "after": {
+        "en": "Review your request and estimated cost before confirming.",
+        "vi": "Kiểm tra yêu cầu và chi phí dự kiến trước khi xác nhận.",
+        "zh": "请在确认前核对请求内容和预计费用。"
+      }
+    },
+    {
+      "key": "docTranslate.state.awaiting_confirm.title",
+      "after": {
+        "en": "Waiting for your confirmation",
+        "vi": "Chờ bạn xác nhận",
+        "zh": "等待您的确认"
+      }
+    },
+    {
+      "key": "docTranslate.state.awaiting_confirm.body",
+      "after": {
+        "en": "Review your request and estimated cost before continuing.",
+        "vi": "Kiểm tra yêu cầu và chi phí dự kiến trước khi tiếp tục.",
+        "zh": "请在继续前核对请求内容和预计费用。"
+      }
+    },
+    {
+      "key": "docTranslate.state.completed.title",
+      "after": {
+        "en": "Request completed",
+        "vi": "Yêu cầu đã hoàn tất",
+        "zh": "请求已完成"
+      }
+    },
+    {
+      "key": "docTranslate.state.completed.body",
+      "after": {
+        "en": "Open the task to view available results.",
+        "vi": "Mở công việc để xem kết quả hiện có.",
+        "zh": "打开任务查看现有结果。"
+      }
+    },
+    {
+      "key": "docTranslate.state.failed_no_charge.title",
+      "after": {
+        "en": "Request not completed · no credits deducted",
+        "vi": "Yêu cầu chưa hoàn tất · chưa trừ Xu",
+        "zh": "请求未完成 · 未扣除积分"
+      }
+    },
+    {
+      "key": "docTranslate.state.failed_no_charge.body",
+      "after": {
+        "en": "Check the task details before trying again.",
+        "vi": "Kiểm tra chi tiết công việc trước khi thử lại.",
+        "zh": "请在重试前查看任务详情。"
+      }
+    },
+    {
+      "key": "docTranslate.state.cancelled.title",
+      "after": {
+        "en": "Request cancelled",
+        "vi": "Yêu cầu đã hủy",
+        "zh": "请求已取消"
+      }
+    },
+    {
+      "key": "docTranslate.state.cancelled.body",
+      "after": {
+        "en": "Open the task to view details.",
+        "vi": "Mở công việc để xem thông tin chi tiết.",
+        "zh": "打开任务查看详细信息。"
+      }
+    },
+    {
+      "key": "docTranslate.state.refunded.title",
+      "after": {
+        "en": "Credit refund recorded",
+        "vi": "Đã ghi nhận hoàn Xu",
+        "zh": "已记录退还积分"
+      }
+    },
+    {
+      "key": "docTranslate.state.refunded.body",
+      "after": {
+        "en": "Open the task to view credit refund details.",
+        "vi": "Mở công việc để xem thông tin hoàn Xu.",
+        "zh": "打开任务查看退还积分详情。"
+      }
+    },
+    {
+      "key": "docTranslate.state.read_only.title",
+      "after": {
+        "en": "View only",
+        "vi": "Chỉ xem thông tin",
+        "zh": "仅可查看"
+      }
+    },
+    {
+      "key": "docTranslate.state.read_only.body",
+      "after": {
+        "en": "You can view the existing request, but changes are not available here.",
+        "vi": "Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây.",
+        "zh": "您可以查看现有请求，但暂无法在此修改。"
+      }
+    },
+    {
+      "key": "docTranslate.state.disabled.title",
+      "after": {
+        "en": "Feature temporarily paused",
+        "vi": "Chức năng đang tạm dừng",
+        "zh": "功能暂时停用"
+      }
+    },
+    {
+      "key": "docTranslate.state.disabled.body",
+      "after": {
+        "en": "Please try again later.",
+        "vi": "Hãy thử lại sau.",
+        "zh": "请稍后重试。"
+      }
+    },
+    {
+      "key": "docTranslate.state.planning.title",
+      "after": {
+        "en": "You can save your request",
+        "vi": "Bạn có thể lưu yêu cầu",
+        "zh": "您可以保存请求"
+      }
+    },
+    {
+      "key": "docTranslate.state.planning.body",
+      "after": {
+        "en": "Write and save a draft to continue later. Translation is not ready yet.",
+        "vi": "Soạn và lưu bản nháp để tiếp tục sau. Chức năng dịch hiện chưa sẵn sàng.",
+        "zh": "您可以先填写并保存草稿以便稍后继续。翻译功能目前尚未就绪。"
+      }
+    },
+    {
+      "key": "docTranslate.state.guarded.title",
+      "after": {
+        "en": "Translation is not ready yet",
+        "vi": "Chức năng dịch chưa sẵn sàng",
+        "zh": "翻译功能尚未就绪"
+      }
+    },
+    {
+      "key": "docTranslate.state.guarded.body",
+      "after": {
+        "en": "Please try again later. Your current entries have not been sent for translation.",
+        "vi": "Hãy thử lại sau. Các lựa chọn đang nhập chưa được gửi để dịch.",
+        "zh": "请稍后重试。您当前填写的内容尚未提交翻译。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.updated",
+      "after": {
+        "en": "Request status has been updated.",
+        "vi": "Trạng thái yêu cầu đã được cập nhật.",
+        "zh": "请求状态已更新。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.status",
+      "after": {
+        "en": "Status: {status}.",
+        "vi": "Trạng thái: {status}.",
+        "zh": "状态：{status}。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.complete",
+      "after": {
+        "en": "Open the task to view available results.",
+        "vi": "Mở công việc để xem kết quả hiện có.",
+        "zh": "打开任务查看现有结果。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.pending",
+      "after": {
+        "en": "You can review your request and track results here.",
+        "vi": "Bạn có thể xem lại yêu cầu và theo dõi kết quả tại đây.",
+        "zh": "您可以在此查看请求并跟踪结果。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.unavailable",
+      "after": {
+        "en": "Details are not available yet",
+        "vi": "Chưa thể hiển thị chi tiết",
+        "zh": "暂无法显示详情"
+      }
+    },
+    {
+      "key": "docTranslate.flow.unavailableBody",
+      "after": {
+        "en": "Request details are currently unavailable. Please try again later.",
+        "vi": "Chi tiết yêu cầu hiện chưa có. Hãy thử lại sau.",
+        "zh": "请求详情暂不可用，请稍后再试。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.draft",
+      "after": {
+        "en": "Draft",
+        "vi": "Bản nháp",
+        "zh": "草稿"
+      }
+    },
+    {
+      "key": "docTranslate.flow.estimate",
+      "after": {
+        "en": "Estimated cost",
+        "vi": "Chi phí dự kiến",
+        "zh": "预估费用"
+      }
+    },
+    {
+      "key": "docTranslate.flow.selection",
+      "after": {
+        "en": "More options needed",
+        "vi": "Cần chọn thêm thông tin",
+        "zh": "需要选择更多信息"
+      }
+    },
+    {
+      "key": "docTranslate.flow.selectionBody",
+      "after": {
+        "en": "Select the missing options in the form, then review the cost before confirming.",
+        "vi": "Chọn các thông tin còn thiếu trong biểu mẫu rồi xem lại chi phí trước khi xác nhận.",
+        "zh": "请在表单中选择缺少的信息，查看费用后再确认。"
+      }
+    },
+    {
+      "key": "docTranslate.flow.source",
+      "after": {
+        "en": "Source: {source}",
+        "vi": "Nguồn: {source}",
+        "zh": "来源：{source}"
+      }
+    },
+    {
+      "key": "docTranslate.flow.sourceDefault",
+      "after": {
+        "en": "Document translation",
+        "vi": "Dịch tài liệu",
+        "zh": "文档翻译"
+      }
+    },
+    {
+      "key": "docTranslate.value.yes",
+      "after": {
+        "en": "Yes",
+        "vi": "Có",
+        "zh": "是"
+      }
+    },
+    {
+      "key": "docTranslate.value.no",
+      "after": {
+        "en": "No",
+        "vi": "Không",
+        "zh": "否"
+      }
+    },
+    {
+      "key": "docTranslate.value.empty",
+      "after": {
+        "en": "No data yet",
+        "vi": "Chưa có dữ liệu",
+        "zh": "暂无数据"
+      }
+    },
+    {
+      "key": "docTranslate.value.data",
+      "after": {
+        "en": "Data",
+        "vi": "Dữ liệu",
+        "zh": "数据"
+      }
+    },
+    {
+      "key": "docTranslate.suggestion.fallback",
+      "after": {
+        "en": "Suggestion {number}",
+        "vi": "Gợi ý {number}",
+        "zh": "建议 {number}"
+      }
+    },
+    {
+      "key": "docTranslate.suggestion.kind",
+      "after": {
+        "en": "Suggestion",
+        "vi": "Gợi ý",
+        "zh": "建议"
+      }
+    },
+    {
+      "key": "docTranslate.suggestion.title",
+      "after": {
+        "en": "Options",
+        "vi": "Các phương án",
+        "zh": "方案选项"
+      }
+    },
+    {
+      "key": "docTranslate.suggestion.body",
+      "after": {
+        "en": "Review the options before continuing.",
+        "vi": "Xem lại các phương án trước khi tiếp tục.",
+        "zh": "继续前请查看以下方案。"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.title",
+      "after": {
+        "en": "Task tracking",
+        "vi": "Theo dõi công việc",
+        "zh": "任务跟踪"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.pending",
+      "after": {
+        "en": "Tracking ID not available yet",
+        "vi": "Chưa có mã theo dõi",
+        "zh": "暂无跟踪编号"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.pendingBody",
+      "after": {
+        "en": "Open the task list to check your request.",
+        "vi": "Mở danh sách công việc để kiểm tra yêu cầu của bạn.",
+        "zh": "打开任务列表查看您的请求。"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.openList",
+      "after": {
+        "en": "Open task list",
+        "vi": "Mở danh sách công việc",
+        "zh": "打开任务列表"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.ready",
+      "after": {
+        "en": "Open the task to track your request.",
+        "vi": "Mở công việc để theo dõi yêu cầu của bạn.",
+        "zh": "打开任务以跟踪您的请求。"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.code",
+      "after": {
+        "en": "Task ID",
+        "vi": "Mã công việc",
+        "zh": "任务编号"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.state",
+      "after": {
+        "en": "Status",
+        "vi": "Trạng thái",
+        "zh": "状态"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.note",
+      "after": {
+        "en": "Details and available results are shown inside the task.",
+        "vi": "Thông tin chi tiết và kết quả hiện có được hiển thị trong công việc.",
+        "zh": "详细信息和现有结果均显示在任务中。"
+      }
+    },
+    {
+      "key": "docTranslate.tracking.open",
+      "after": {
+        "en": "View task",
+        "vi": "Xem công việc",
+        "zh": "查看任务"
+      }
+    },
+    {
+      "key": "docTranslate.result.title",
+      "after": {
+        "en": "Title",
+        "vi": "Tiêu đề",
+        "zh": "标题"
+      }
+    },
+    {
+      "key": "docTranslate.result.topic",
+      "after": {
+        "en": "Topic",
+        "vi": "Chủ đề",
+        "zh": "主题"
+      }
+    },
+    {
+      "key": "docTranslate.result.prompt",
+      "after": {
+        "en": "Description",
+        "vi": "Mô tả",
+        "zh": "描述"
+      }
+    },
+    {
+      "key": "docTranslate.result.meta_prompts",
+      "after": {
+        "en": "Descriptions",
+        "vi": "Các mô tả",
+        "zh": "多项描述"
+      }
+    },
+    {
+      "key": "docTranslate.result.captions",
+      "after": {
+        "en": "Captions",
+        "vi": "Chú thích",
+        "zh": "配文"
+      }
+    },
+    {
+      "key": "docTranslate.result.hook",
+      "after": {
+        "en": "Opening line",
+        "vi": "Câu mở đầu",
+        "zh": "开场白"
+      }
+    },
+    {
+      "key": "docTranslate.result.hooks",
+      "after": {
+        "en": "Opening lines",
+        "vi": "Các câu mở đầu",
+        "zh": "多条开场白"
+      }
+    },
+    {
+      "key": "docTranslate.result.body",
+      "after": {
+        "en": "Content",
+        "vi": "Nội dung",
+        "zh": "正文内容"
+      }
+    },
+    {
+      "key": "docTranslate.result.cta",
+      "after": {
+        "en": "Call to action",
+        "vi": "Lời kêu gọi hành động",
+        "zh": "行动号召"
+      }
+    },
+    {
+      "key": "docTranslate.result.hashtags",
+      "after": {
+        "en": "Topic tags",
+        "vi": "Nhãn chủ đề",
+        "zh": "话题标签"
+      }
+    },
+    {
+      "key": "docTranslate.result.video_ideas",
+      "after": {
+        "en": "Video ideas",
+        "vi": "Ý tưởng video",
+        "zh": "视频创意"
+      }
+    },
+    {
+      "key": "docTranslate.result.post_ideas",
+      "after": {
+        "en": "Post ideas",
+        "vi": "Ý tưởng bài đăng",
+        "zh": "帖子创意"
+      }
+    },
+    {
+      "key": "docTranslate.result.recommended_first",
+      "after": {
+        "en": "Recommended first step",
+        "vi": "Hướng nên làm trước",
+        "zh": "建议优先方向"
+      }
+    },
+    {
+      "key": "docTranslate.result.image_video_prompts",
+      "after": {
+        "en": "Image and video descriptions",
+        "vi": "Mô tả ảnh và video",
+        "zh": "图片与视频描述"
+      }
+    },
+    {
+      "key": "docTranslate.result.variants",
+      "after": {
+        "en": "Options",
+        "vi": "Các phương án",
+        "zh": "备选方案"
+      }
+    },
+    {
+      "key": "docTranslate.result.script_15s",
+      "after": {
+        "en": "15-second script",
+        "vi": "Kịch bản 15 giây",
+        "zh": "15秒脚本"
+      }
+    },
+    {
+      "key": "docTranslate.result.script_30s",
+      "after": {
+        "en": "30-second script",
+        "vi": "Kịch bản 30 giây",
+        "zh": "30秒脚本"
+      }
+    },
+    {
+      "key": "docTranslate.result.shots",
+      "after": {
+        "en": "Scene list",
+        "vi": "Danh sách cảnh",
+        "zh": "分镜列表"
+      }
+    },
+    {
+      "key": "docTranslate.result.shot",
+      "after": {
+        "en": "Scene",
+        "vi": "Cảnh",
+        "zh": "分镜"
+      }
+    },
+    {
+      "key": "docTranslate.result.shot_count",
+      "after": {
+        "en": "Number of scenes",
+        "vi": "Số cảnh",
+        "zh": "分镜数量"
+      }
+    },
+    {
+      "key": "docTranslate.result.image_prompt",
+      "after": {
+        "en": "Image description",
+        "vi": "Mô tả ảnh",
+        "zh": "图片描述"
+      }
+    },
+    {
+      "key": "docTranslate.result.video_prompt",
+      "after": {
+        "en": "Video description",
+        "vi": "Mô tả video",
+        "zh": "视频描述"
+      }
+    },
+    {
+      "key": "docTranslate.result.scene_goal",
+      "after": {
+        "en": "Scene goal",
+        "vi": "Mục tiêu cảnh",
+        "zh": "分镜目标"
+      }
+    },
+    {
+      "key": "docTranslate.result.main_action",
+      "after": {
+        "en": "Main action",
+        "vi": "Hành động chính",
+        "zh": "主要动作"
+      }
+    },
+    {
+      "key": "docTranslate.result.estimated_xu",
+      "after": {
+        "en": "Estimated cost",
+        "vi": "Chi phí dự kiến",
+        "zh": "预估费用"
+      }
+    },
+    {
+      "key": "docTranslate.result.pricing_rule",
+      "after": {
+        "en": "Cost calculation",
+        "vi": "Cách tính chi phí",
+        "zh": "计费方式"
+      }
+    },
+    {
+      "key": "docTranslate.result.choices",
+      "after": {
+        "en": "Choices",
+        "vi": "Các lựa chọn",
+        "zh": "可选项"
+      }
+    },
+    {
+      "key": "docTranslate.result.tier_required",
+      "after": {
+        "en": "Plan selection required",
+        "vi": "Cần chọn gói",
+        "zh": "需要选择套餐"
+      }
+    },
+    {
+      "key": "docTranslate.result.scene_count_required",
+      "after": {
+        "en": "Scene count selection required",
+        "vi": "Cần chọn số cảnh",
+        "zh": "需要选择分镜数量"
+      }
+    },
+    {
+      "key": "docTranslate.result.label",
+      "after": {
+        "en": "Plan name",
+        "vi": "Tên gói",
+        "zh": "套餐名称"
+      }
+    },
+    {
+      "key": "docTranslate.result.cost_xu",
+      "after": {
+        "en": "Cost",
+        "vi": "Chi phí",
+        "zh": "费用"
+      }
+    },
+    {
+      "key": "docTranslate.result.note",
+      "after": {
+        "en": "Note",
+        "vi": "Ghi chú",
+        "zh": "备注"
+      }
+    },
+    {
+      "key": "docTranslate.result.source",
+      "after": {
+        "en": "Source",
+        "vi": "Nguồn",
+        "zh": "来源"
+      }
+    },
+    {
+      "key": "docTranslate.result.display_name",
+      "after": {
+        "en": "Display name",
+        "vi": "Tên hiển thị",
+        "zh": "显示名称"
+      }
+    },
+    {
+      "key": "docTranslate.result.sample_staged",
+      "after": {
+        "en": "Audio sample selected",
+        "vi": "Đã chọn mẫu âm thanh",
+        "zh": "已选择音频样本"
+      }
+    },
+    {
+      "key": "docTranslate.result.consent_confirmed",
+      "after": {
+        "en": "Usage permission confirmed",
+        "vi": "Đã xác nhận quyền sử dụng",
+        "zh": "已确认使用授权"
+      }
+    },
+    {
+      "key": "docTranslate.result.next_step",
+      "after": {
+        "en": "Next step",
+        "vi": "Bước tiếp theo",
+        "zh": "下一步"
+      }
+    },
+    {
+      "key": "docTranslate.result.mode",
+      "after": {
+        "en": "Mode",
+        "vi": "Chế độ",
+        "zh": "模式"
+      }
+    },
+    {
+      "key": "docTranslate.result.target_language",
+      "after": {
+        "en": "Target language",
+        "vi": "Ngôn ngữ đích",
+        "zh": "目标语言"
+      }
+    },
+    {
+      "key": "docTranslate.result.output_format",
+      "after": {
+        "en": "Result format",
+        "vi": "Định dạng kết quả",
+        "zh": "结果格式"
+      }
+    },
+    {
+      "key": "docTranslate.result.voice_speed",
+      "after": {
+        "en": "Voice speed",
+        "vi": "Tốc độ giọng",
+        "zh": "语速"
+      }
+    },
+    {
+      "key": "docTranslate.result.ready",
+      "after": {
+        "en": "Ready",
+        "vi": "Sẵn sàng",
+        "zh": "已就绪"
+      }
+    },
+    {
+      "key": "docTranslate.result.missing",
+      "after": {
+        "en": "Missing information",
+        "vi": "Thông tin còn thiếu",
+        "zh": "缺少的信息"
+      }
+    },
+    {
+      "key": "docTranslate.result.mux",
+      "after": {
+        "en": "Combine audio and visuals",
+        "vi": "Ghép âm thanh và hình ảnh",
+        "zh": "音视频合成"
+      }
+    },
+    {
+      "key": "docTranslate.result.capability",
+      "after": {
+        "en": "Allowed features",
+        "vi": "Chức năng được phép sử dụng",
+        "zh": "可使用功能"
+      }
+    },
+    {
+      "key": "docTranslate.result.operation",
+      "after": {
+        "en": "Action",
+        "vi": "Thao tác",
+        "zh": "操作"
+      }
+    },
+    {
+      "key": "docTranslate.result.page_count",
+      "after": {
+        "en": "Page count",
+        "vi": "Số trang",
+        "zh": "页数"
+      }
+    },
+    {
+      "key": "docTranslate.result.local_tool_status",
+      "after": {
+        "en": "Tool status",
+        "vi": "Trạng thái công cụ",
+        "zh": "工具状态"
+      }
+    },
+    {
+      "key": "docTranslate.result.duration_seconds",
+      "after": {
+        "en": "Duration",
+        "vi": "Thời lượng",
+        "zh": "时长"
+      }
+    },
+    {
+      "key": "docTranslate.result.product_kind",
+      "after": {
+        "en": "Product type",
+        "vi": "Loại sản phẩm",
+        "zh": "产品类型"
+      }
+    },
+    {
+      "key": "docTranslate.result.billing",
+      "after": {
+        "en": "Billing details",
+        "vi": "Chi tiết tính phí",
+        "zh": "计费详情"
+      }
+    },
+    {
+      "key": "docTranslate.result.invoice",
+      "after": {
+        "en": "Estimated cost",
+        "vi": "Chi phí dự kiến",
+        "zh": "预估费用"
+      }
+    },
+    {
+      "key": "docTranslate.result.processing_quote",
+      "after": {
+        "en": "Estimated processing cost",
+        "vi": "Chi phí xử lý dự kiến",
+        "zh": "预估处理费用"
+      }
+    },
+    {
+      "key": "docTranslate.result.tts_quote",
+      "after": {
+        "en": "Estimated voice reading cost",
+        "vi": "Chi phí đọc văn bản dự kiến",
+        "zh": "预估朗读费用"
+      }
+    },
+    {
+      "key": "docTranslate.result.name",
+      "after": {
+        "en": "Suggestion name",
+        "vi": "Tên gợi ý",
+        "zh": "建议名称"
+      }
+    },
+    {
+      "key": "docTranslate.result.mood",
+      "after": {
+        "en": "Mood",
+        "vi": "Cảm xúc",
+        "zh": "氛围情绪"
+      }
+    },
+    {
+      "key": "docTranslate.result.tempo",
+      "after": {
+        "en": "Tempo",
+        "vi": "Nhịp độ",
+        "zh": "节奏快慢"
+      }
+    },
+    {
+      "key": "docTranslate.result.instrument",
+      "after": {
+        "en": "Instruments",
+        "vi": "Nhạc cụ",
+        "zh": "乐器"
+      }
+    },
+    {
+      "key": "docTranslate.result.duration",
+      "after": {
+        "en": "Duration",
+        "vi": "Thời lượng",
+        "zh": "时长"
+      }
+    },
+    {
+      "key": "docTranslate.result.vocal",
+      "after": {
+        "en": "Vocals",
+        "vi": "Giọng hát",
+        "zh": "人声"
+      }
+    },
+    {
+      "key": "docTranslate.result.use_case",
+      "after": {
+        "en": "Intended use",
+        "vi": "Mục đích sử dụng",
+        "zh": "适用场景"
+      }
+    },
+    {
+      "key": "docTranslate.result.copyright_safe_request",
+      "after": {
+        "en": "Valid usage request",
+        "vi": "Yêu cầu sử dụng hợp lệ",
+        "zh": "合规使用请求"
+      }
+    },
+    {
+      "key": "docTranslate.result.search_ready",
+      "after": {
+        "en": "Ready to search",
+        "vi": "Sẵn sàng tìm kiếm",
+        "zh": "可开始搜索"
+      }
+    },
+    {
+      "key": "docTranslate.result.provider_search_required",
+      "after": {
+        "en": "Additional content lookup needed",
+        "vi": "Cần tìm thêm nội dung",
+        "zh": "需要查找更多内容"
+      }
+    }
+  ]
+}
