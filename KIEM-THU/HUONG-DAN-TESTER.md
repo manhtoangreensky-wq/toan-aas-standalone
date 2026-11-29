@@ -1,5 +1,18 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — thông báo đăng nhập sai, 29/11/2026
+
+Đọc `PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md`, năm case ALE.
+Chỉ dùng tài khoản không tồn tại trong dữ liệu thử riêng trên máy;
+không thử mật khẩu trên web production hoặc dữ liệu khách.
+Đổi VI/EN/ZH: lời báo sai phải cùng ngôn ngữ, không phân biệt có tài
+khoản hay không. Sau thất bại, mật khẩu xóa, nút dùng lại được và
+không tự vào tài khoản. Các mã lỗi/đường khác không bị đổi.
+
+Giữ chín ca API và ba lượt HTTP đã đạt theo hash candidate; không
+kiểm lại thừa. Chỉ kiểm phần thất bại/bị ảnh hưởng. PR #829 đã giao
+đầy đủ; không mở lại các lượt câu chữ/đăng xuất cũ.
+
 ## Phiên hiện tại — Lời đăng nhập29/11/2026
 
 Đọc `PHIEN-AUTH-PUBLIC-NATURAL-20261129.md` và tám caseAPN trong

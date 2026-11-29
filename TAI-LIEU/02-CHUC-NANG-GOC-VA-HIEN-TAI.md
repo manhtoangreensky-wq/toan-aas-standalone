@@ -1,5 +1,21 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Thông báo sai thông tin, không đổi cách đăng nhập
+
+Nguồn gốc đối chiếu: `portal-auth.js` tại bản đang chạy
+`3decca55d105169a50e2094393075dabfb7a5f05`, hàm API và biểu mẫu thật.
+PR #829/câu chữ cố định đã giao, không mở lại.
+
+| Trước | Ứng viên | Giữ nguyên |
+|---|---|---|
+| `LOGIN_DENIED` hiện tiếng Việt ở cả ba giao diện | Chỉ mã này ở đường đăng nhập dùng VI/EN/ZH tương ứng | Không phân biệt địa chỉ không tồn tại và mật khẩu sai |
+| Thông điệp lỗi khác do máy chủ quyết định | Không đoán hoặc dịch tự động | Endpoint/mã lỗi/thông điệp/dữ liệu lỗi/fallback |
+| Gửi biểu mẫu rồi xóa mật khẩu, mở lại nút | Ba lượt thực tế cô lập vẫn đạt | Request/options, phiên, quyền, MFA, CSRF, điều hướng |
+
+Đây không phải thêm phương thức đăng nhập hoặc sửa backend.
+Một tệp/bốn cặp, ba khóa mới; 177 giá trị cũ giữ nguyên. Các thông báo
+máy chủ khác vẫn mở; không suy khả năng xử lý dịch âm thanh từ sửa lời.
+
 ## 29/11/2026 — Câu chữ đăng nhập, không đổi cách truy cập
 
 Nguồn:Auth Bundle Split/i18n contracts,portal-auth.js tạiBASEce312020,

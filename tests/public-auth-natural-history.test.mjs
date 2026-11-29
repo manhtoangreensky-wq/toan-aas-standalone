@@ -4,11 +4,12 @@ import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {publicAuthNaturalHistoricalSource as inverse} from "./helpers/public-auth-natural-historical.mjs";
+import {authLoginErrorHistoricalSource} from "./helpers/auth-login-error-historical.mjs";
 const file = "static/portal/portal-auth.js", base = "ce312020d8bd90b69a215b9d060bbef2297b95bd";
 const raw = fs.readFileSync(new URL("./fixtures/public-auth-natural-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const fixture = JSON.parse(raw);
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = authLoginErrorHistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed public auth natural history/;
 
 test("pinned records reconstruct the complete independently read BASE, not a permissive copy mask", () => {

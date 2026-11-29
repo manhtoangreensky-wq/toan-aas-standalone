@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from tests.helpers.auth_login_error_historical import auth_login_error_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures/public-auth-natural-history.json").read_text(encoding="utf-8").replace("\r\n", "\n")
 assert hashlib.sha256(_raw.encode()).hexdigest() == "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe"
@@ -18,6 +19,7 @@ for _row in _fixture["records"]:
 def public_auth_natural_historical_source(source: str, file: str) -> str:
     failure = "Unreviewed public auth natural history"
     assert isinstance(source, str), failure
+    source = auth_login_error_historical_source(source, file)
     if file != _fixture["file"]:
         return source
     normalized = source.replace("\r\n", "\n")

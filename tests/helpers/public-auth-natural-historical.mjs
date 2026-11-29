@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {authLoginErrorHistoricalSource} from "./auth-login-error-historical.mjs";
 const hash = value => createHash("sha256").update(value).digest("hex");
 const raw = fs.readFileSync(new URL("../fixtures/public-auth-natural-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const fail = "Unreviewed public auth natural history";
@@ -17,6 +18,7 @@ for (const row of fixture.records) {
 }
 export function publicAuthNaturalHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail);
+  source = authLoginErrorHistoricalSource(source, file);
   if (file !== fixture.file) return source;
   const normalized = source.replace(/\r\n/g, "\n");
   if (!fixture.records.some(row => normalized.includes(row.after))
