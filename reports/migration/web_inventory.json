@@ -10413,6 +10413,7 @@
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
@@ -10446,10 +10447,9 @@
         "copyfast_audio_asset_operations.py",
         "copyfast_audio_change_requests.py",
         "copyfast_auth.py",
-        "copyfast_autopilot.py",
-        "copyfast_capability_hub.py"
+        "copyfast_autopilot.py"
       ],
-      "occurrences": 1253,
+      "occurrences": 1256,
       "provider": "PayOS"
     },
     {
@@ -10701,7 +10701,7 @@
         "copyfast_media_factory.py",
         "copyfast_memory.py"
       ],
-      "occurrences": 2413,
+      "occurrences": 2417,
       "provider": "Telegram"
     }
   ],
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 759,
-  "source_files_scanned": 759,
-  "source_fingerprint_sha256": "4b2dd1365bd860c730671dbdce1e6814876a0cfcdb0b11e3773c7a8696819df6",
+  "source_files_discovered": 761,
+  "source_files_scanned": 761,
+  "source_fingerprint_sha256": "cb1cb63627496d8963a03a5d1847872a9b1b85bad47c5febd82e5f7200242485",
   "source_root": "repository-root",
   "ui_path_references": [
     {
