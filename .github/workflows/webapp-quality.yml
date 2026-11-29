@@ -87,6 +87,8 @@ jobs:
 
       - name: Video Studio locale and navigation presentation regressions
         run: |
+          node --test tests/auth-mfa-errors-locale.test.mjs tests/auth-signin-success-locale.test.mjs tests/auth-mfa-feedback-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_auth_mfa_feedback_historical.py
           node --test tests/auth-register-feedback-locale.test.mjs tests/auth-register-feedback-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_auth_register_feedback_historical.py
           node --test tests/auth-login-error-locale.test.mjs tests/auth-login-error-history.test.mjs

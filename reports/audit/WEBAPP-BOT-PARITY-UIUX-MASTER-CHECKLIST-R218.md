@@ -3782,3 +3782,33 @@ Issue/PRrỗng,khôngdùngGitHublàkholưutạmđềxuấtchưakiểm.
 - [ ] Exact-head UbuntuAPI/authenticatedCI → PR/merge/tree →
   Webdeploy/runtime/health/5+5assets/receipt. LocalHTTP300s/0completed
   khôngPASS. SignedproductionUI và fullauth/draft/device/Safari vẫn mở.
+
+### Đăng ký đã giao, thông báo đăng nhập kế tiếp — 29/11/2026
+
+- [x] PR831 CI46278339100 đúng HEADfdf18444:18trang/456bản ghi/
+  456PNG thực đã hash; merge/runtime966d4a2b/treea25af347 đúng nguồn.
+- [x] Webdeploy46281970042,8hash nguồn/service/health và8+8+17assets
+  khớp. Sáu public register/registered viewVI/EN/ZH,6PNG,0lỗi/tràn/
+  unexpected,GET-only;không thử tạo accountproduction.
+- [x] ReceiptIssue689/7256220861 vàPR831/7258670638 đọc lại chính xác,
+ 4ôdeliverytick. Bộ đo bodytheme nhầm được sửa đúng HTML/themeAPI/CSS,
+ không appchange/workerfailure/testrepeat;viewđầu chưa nghiệmthu.
+- [x] Hai Antigravity4ExtraHighR1 cho MFAerror và signinsuccess:
+  exact10pairs/1app,183oldvalues/orderheld,27newkeys,total210.
+  Candidate39/39,reviewNOFINDINGS,máy chủ tạm6ca/6ảnh đạt.
+- [x] Unavailable3ca:actualHTTP+UIapi/toast,0account/session/factor;
+  signinsuccess3ca:actualform/3sessiontạm,toasttrướcnavigation đúng.
+  Navigationrequest quan sát rồi chặn;không nhận signeddestination.
+- [x] Rootghépbyteexact candidate39137968 từ BASE966d4a2b,
+  không tự viết logic app,workerfailures0.
+- [x] Finitehistory10record/10marker/pressure và một relatedaggregate;
+  oldfixture/pin/assertion giữ,primaryrawkhônghistoryhelper.
+- [x]749Node/418Python đạt,hailỗi tĩnhPython cùngimmutableBASE,
+ 0mới trong nhóm so. Newhistory114Node đạt,Pythonfile mới không lỗi
+ trongaggregate;reviewhistory độc lậpNOFINDINGS,khôngrerun.
+- [x] Vận hành/gốc/Tester/metadata158tệp32đạt/1POSIXcũ,compile5exit0;
+  remotedirectmain966d4a2b/Issue689OPEN/22labels/PRempty đúng.
+- [ ] Source/provenance/CI/mộtPR/
+  merge/Webdeploy/runtime/assets/publicrender/receipt cho MFAfeedback.
+- [ ] RealMFAfactor/Telegram/fullauth/draft/race/responsive/AX/device/
+  Safari/offline/signedproduction còn mở;motion làm cuối.

@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {authRegisterFeedbackHistoricalSource as inverse} from "./helpers/auth-register-feedback-historical.mjs";
+import {authMfaFeedbackHistoricalSource} from "./helpers/auth-mfa-feedback-historical.mjs";
 const file = "static/portal/portal-auth.js", base = "7fc8e31a686d007b607f2e6ffce28c0a024872c3";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/auth-register-feedback-history.json", import.meta.url), "utf8"));
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = authMfaFeedbackHistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed auth register feedback history/;
 test("five records reconstruct actual committed BASE and preserve idempotence", () => {
   let expected = before;

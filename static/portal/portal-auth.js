@@ -50,6 +50,13 @@
       oauthSession: "Trạng thái đăng nhập đã thay đổi trong lúc liên kết. Hãy đăng nhập lại rồi thử lại.",
       oauthLinkRequired: "Địa chỉ thư điện tử này đã có tài khoản. Hãy đăng nhập bằng cách đang dùng, sau đó liên kết cách đăng nhập mới trong mục Tài khoản.",
       mismatch: "Xác nhận mật khẩu chưa khớp.", genericError: "Chưa thể thực hiện yêu cầu. Vui lòng thử lại.",
+      mfaUnavailable: "Hiện chưa thể xác minh mã. Bạn chưa được đăng nhập. Vui lòng thử lại sau.",
+      mfaChallengeInvalid: "Lần xác minh này đã hết hiệu lực. Hãy đăng nhập lại.",
+      mfaDenied: "Mã xác minh chưa đúng hoặc đã được dùng. Hãy thử mã mới hoặc đăng nhập lại.",
+      mfaCodeReplayed: "Mã xác minh này đã được dùng. Hãy chờ mã mới.",
+      mfaRecoveryReplayed: "Mã khôi phục này đã được dùng. Hãy đăng nhập lại.",
+      mfaStale: "Lần xác minh đã thay đổi. Hãy đăng nhập lại.",
+      mfaFailed: "Chưa thể hoàn tất xác minh. Hãy thử lại.",
       telegramButtonTitle: "Tạo mã đăng nhập và mở Telegram @toanaasbot", telegramButtonLabel: "Đăng nhập bằng Telegram",
       telegramUnavailable: "Hiện chưa thể đăng nhập bằng Telegram.",
       telegramPending: "Mã đăng nhập Telegram đang được tạo. Vui lòng chờ phản hồi.",
@@ -57,7 +64,9 @@
       mfaBody: "Nhập mã 6 số từ ứng dụng xác thực, hoặc một mã khôi phục.",
       mfaCode: "Mã xác thực hoặc mã khôi phục", mfaSubmit: "Xác thực & đăng nhập", mfaCancel: "Hủy và đăng nhập lại",
       loginDenied: "Địa chỉ thư điện tử hoặc mật khẩu không đúng.",
-      invalidEmail: "Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại."
+      invalidEmail: "Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.",
+      loginSuccess: "Bạn đã đăng nhập thành công.",
+      mfaSuccess: "Bạn đã đăng nhập và xác minh thành công."
     },
     en: {
       brand: "Workspace", back: "Overview", language: "Interface language", login: "Sign in",
@@ -85,13 +94,22 @@
       oauthSession: "Your sign-in status changed while the account was being linked. Sign in again and try again.",
       oauthLinkRequired: "This email address already has an account. Sign in with your existing method, then add the new sign-in method in Account.",
       mismatch: "Password confirmation does not match.", genericError: "We couldn't complete this request. Please try again.",
+      mfaUnavailable: "We can't verify your code right now. You haven't been signed in. Please try again later.",
+      mfaChallengeInvalid: "This verification is no longer valid. Please sign in again.",
+      mfaDenied: "The verification code is incorrect or has already been used. Try a new code or sign in again.",
+      mfaCodeReplayed: "This verification code has already been used. Please wait for a new code.",
+      mfaRecoveryReplayed: "This recovery code has already been used. Please sign in again.",
+      mfaStale: "This verification has changed. Please sign in again.",
+      mfaFailed: "We couldn't complete verification. Please try again.",
       telegramButtonTitle: "Create a sign-in code and open Telegram @toanaasbot", telegramButtonLabel: "Sign in with Telegram",
       telegramUnavailable: "Telegram sign-in is not available right now.", telegramPending: "A Telegram sign-in code is being created.",
       telegramWaiting: "Waiting for you to confirm in Telegram.", mfaTitle: "Password verified",
       mfaBody: "Enter the six-digit authenticator code or a recovery code.", mfaCode: "Authenticator or recovery code",
       mfaSubmit: "Verify and sign in", mfaCancel: "Cancel and sign in again",
       loginDenied: "The email address or password is incorrect.",
-      invalidEmail: "Please enter a valid email address."
+      invalidEmail: "Please enter a valid email address.",
+      loginSuccess: "You have signed in successfully.",
+      mfaSuccess: "You have signed in and completed verification."
     },
     zh: {
       brand: "工作空间", back: "产品介绍", language: "界面语言", login: "登录", register: "创建账户",
@@ -118,13 +136,22 @@
       oauthSession: "关联账户时，登录状态发生了变化。请重新登录后再试。",
       oauthLinkRequired: "此邮箱已有账户。请先使用原有方式登录，再前往“账户”关联新的登录方式。", mismatch: "两次输入的密码不一致。",
       genericError: "暂时无法完成此操作，请重试。",
+      mfaUnavailable: "暂时无法验证验证码，您尚未登录。请稍后重试。",
+      mfaChallengeInvalid: "本次验证已失效，请重新登录。",
+      mfaDenied: "验证码不正确或已使用，请尝试新验证码或重新登录。",
+      mfaCodeReplayed: "此验证码已使用，请等待新验证码。",
+      mfaRecoveryReplayed: "此恢复代码已使用，请重新登录。",
+      mfaStale: "本次验证已发生变化，请重新登录。",
+      mfaFailed: "暂时无法完成验证，请重试。",
       telegramButtonTitle: "生成登录码并打开 Telegram @toanaasbot", telegramButtonLabel: "使用 Telegram 登录",
       telegramUnavailable: "目前无法使用 Telegram 登录。",
       telegramPending: "正在创建 Telegram 登录码。", telegramWaiting: "请在 Telegram 中确认登录。",
       mfaTitle: "密码已验证", mfaBody: "请输入六位身份验证器代码或恢复代码。", mfaCode: "身份验证器或恢复代码",
       mfaSubmit: "验证并登录", mfaCancel: "取消并重新登录",
       loginDenied: "邮箱或密码不正确。",
-      invalidEmail: "请输入有效的邮箱地址。"
+      invalidEmail: "请输入有效的邮箱地址。",
+      loginSuccess: "您已成功登录。",
+      mfaSuccess: "您已登录并完成验证。"
     }
   }[locale];
   const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
@@ -241,9 +268,21 @@
     let payload = {};
     try { payload = await response.json(); } catch (_) { payload = {}; }
     if (!response.ok || payload.ok !== true) {
+      const mfaMessages = {
+        "WEB_TOTP_MFA_UNAVAILABLE": text.mfaUnavailable,
+        "WEB_TOTP_MFA_LOGIN_CHALLENGE_INVALID": text.mfaChallengeInvalid,
+        "WEB_TOTP_MFA_LOGIN_DENIED": text.mfaDenied,
+        "WEB_TOTP_MFA_CODE_REPLAYED": text.mfaCodeReplayed,
+        "WEB_TOTP_MFA_RECOVERY_REPLAYED": text.mfaRecoveryReplayed,
+        "WEB_TOTP_MFA_LOGIN_STALE": text.mfaStale,
+        "WEB_TOTP_MFA_LOGIN_FAILED": text.mfaFailed
+      };
+      const knownMfaMessage = (endpoint === "/auth/login/mfa" || (endpoint === "/auth/login" && payload.error_code === "WEB_TOTP_MFA_UNAVAILABLE"))
+        && typeof payload.error_code === "string" && Object.prototype.hasOwnProperty.call(mfaMessages, payload.error_code)
+        ? mfaMessages[payload.error_code] : "";
       const error = new Error(endpoint === "/auth/login" && payload.error_code === "LOGIN_DENIED"
         ? text.loginDenied : (endpoint === "/auth/register" && payload.error_code === "INVALID_EMAIL"
-          ? text.invalidEmail : (payload.message || text.genericError)));
+          ? text.invalidEmail : (knownMfaMessage || payload.message || text.genericError)));
       error.payload = payload;
       throw error;
     }
@@ -525,18 +564,18 @@
         const result = await api("/auth/login/mfa", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...state.mfa, code }) });
         state.mfa = null;
         clearEmailDraft();
-        toast(result.message);
+        toast(text.mfaSuccess);
         window.location.assign(nextRoute() || "/dashboard");
       } else {
         const result = await api("/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: values.email || "", password: values.password || "", admin_portal: false }) });
         if (result.data && result.data.mfa_required === true) {
           state.mfa = validMfa(result.data);
           if (!state.mfa) throw new Error(text.genericError);
-          toast(result.message);
+          toast(text.mfaBody);
           render({ primary: true });
         } else {
           clearEmailDraft();
-          toast(result.message);
+          toast(text.loginSuccess);
           window.location.assign(nextRoute() || "/dashboard");
         }
       }

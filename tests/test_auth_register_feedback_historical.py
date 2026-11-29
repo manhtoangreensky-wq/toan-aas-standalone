@@ -6,13 +6,14 @@ import subprocess
 import pytest
 
 from tests.helpers.auth_register_feedback_historical import auth_register_feedback_historical_source as inverse
+from tests.helpers.auth_mfa_feedback_historical import auth_mfa_feedback_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "static/portal/portal-auth.js"
 BASE = "7fc8e31a686d007b607f2e6ffce28c0a024872c3"
 FIXTURE = json.loads((ROOT / "tests/fixtures/auth-register-feedback-history.json").read_text(encoding="utf-8"))
 BEFORE = subprocess.check_output(["git", "show", BASE + ":" + FILE], cwd=ROOT).decode().replace("\r\n", "\n")
-AFTER = (ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n")
+AFTER = auth_mfa_feedback_historical_source((ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n"), FILE)
 
 
 @pytest.mark.parametrize("ending", ["\n", "\r\n"])

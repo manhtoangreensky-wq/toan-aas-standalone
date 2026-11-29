@@ -1,5 +1,33 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Register đã giao; đang hoàn thiện lời xác minh/đăng nhập
+
+PR831 đã giao: CI `46278339100`, Web `46281970042`, runtime
+`966d4a2b4d4e6b1bb6b50880152e4c57f114956d`. Receipt Issue689/7256220861
+và PR831/7258670638 đọc lại đúng, 4 ô delivery đã tick.
+Các ghi chú Register “chưa phát hành” bên dưới là lịch sử trước giao.
+
+Ứng viên MFA chỉ đổi lời hiển thị: bảy lỗi đã biết ở endpoint MFA,
+riêng unavailable được dùng thêm tại đăng nhập mật khẩu. Khi chưa thể
+xác minh, câu phải nói rõ chưa đăng nhập. Bước yêu cầu mã dùng lời hướng
+dẫn có sẵn; hai nhánh thành công dùng câu đúng VI/EN/ZH, không đổi cách
+xác thực, quyền, session, request hoặc thông điệp backend.
+
+Hai Antigravity 4 ExtraHigh R1, 10 cặp trong một tệp, 0 lỗi worker;
+183 giá trị cũ/thứ tự giữ, thêm27giá trị. Candidate39137968 đã đạt39raw,
+review độc lập không finding; Root ghép đúng candidate. Sáu lượt
+HTTP/DOM và sáu PNG đã có trên dữ liệu tạm, hai host exit0.
+
+Ba unavailable dùng hàm api/toast thật trong login DOM, không form MFA;
+không account/session/factor. Ba password-login dùng form thật, tạo
+3account/3session DBtạm, 0factor; toast đúng trước yêu cầu dashboard bị
+chặn chủ động. Chưa kiểm trang đích đã đăng nhập hoặc yếu tố MFA thật.
+
+History10record/10marker dự kiến114Node/113Python, chưa chạy.
+Hồi quy/compile/metadata/remote/CI/merge/deploy MFA còn PENDING.
+Không production auth, ENV/MFA settings/enrollment, dữ liệu khách,
+Bot/engine/provider/ví/PayOS/CSS/motion. Toàn goal vẫn mở, motion cuối.
+
 ## 29/11/2026 — Đăng nhập sai đã giao; hoàn thiện lời tạo tài khoản
 
 PR830 đã giao: kiểm46263522523,cập nhật Web46266837549,bản chạy

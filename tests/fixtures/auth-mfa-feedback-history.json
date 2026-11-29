@@ -1,0 +1,78 @@
+{
+  "base_sha": "966d4a2b4d4e6b1bb6b50880152e4c57f114956d",
+  "file": "static/portal/portal-auth.js",
+  "records": [
+    {
+      "before": "      mismatch: \"Xác nhận mật khẩu chưa khớp.\", genericError: \"Chưa thể thực hiện yêu cầu. Vui lòng thử lại.\",",
+      "after": "      mismatch: \"Xác nhận mật khẩu chưa khớp.\", genericError: \"Chưa thể thực hiện yêu cầu. Vui lòng thử lại.\",\n      mfaUnavailable: \"Hiện chưa thể xác minh mã. Bạn chưa được đăng nhập. Vui lòng thử lại sau.\",\n      mfaChallengeInvalid: \"Lần xác minh này đã hết hiệu lực. Hãy đăng nhập lại.\",\n      mfaDenied: \"Mã xác minh chưa đúng hoặc đã được dùng. Hãy thử mã mới hoặc đăng nhập lại.\",\n      mfaCodeReplayed: \"Mã xác minh này đã được dùng. Hãy chờ mã mới.\",\n      mfaRecoveryReplayed: \"Mã khôi phục này đã được dùng. Hãy đăng nhập lại.\",\n      mfaStale: \"Lần xác minh đã thay đổi. Hãy đăng nhập lại.\",\n      mfaFailed: \"Chưa thể hoàn tất xác minh. Hãy thử lại.\",",
+      "before_sha256": "83a992b46d09e56057e938d1b0b579c24a4139e78a7caf766c193445fe3081e9",
+      "after_sha256": "12e44bb4fa39ce50d4c765eaee46822323e2ea6c893160810416e029dd46fca4"
+    },
+    {
+      "before": "      mismatch: \"Password confirmation does not match.\", genericError: \"We couldn't complete this request. Please try again.\",",
+      "after": "      mismatch: \"Password confirmation does not match.\", genericError: \"We couldn't complete this request. Please try again.\",\n      mfaUnavailable: \"We can't verify your code right now. You haven't been signed in. Please try again later.\",\n      mfaChallengeInvalid: \"This verification is no longer valid. Please sign in again.\",\n      mfaDenied: \"The verification code is incorrect or has already been used. Try a new code or sign in again.\",\n      mfaCodeReplayed: \"This verification code has already been used. Please wait for a new code.\",\n      mfaRecoveryReplayed: \"This recovery code has already been used. Please sign in again.\",\n      mfaStale: \"This verification has changed. Please sign in again.\",\n      mfaFailed: \"We couldn't complete verification. Please try again.\",",
+      "before_sha256": "bba51ed8554df89f2a874a7691b7501212ea015184339f950977695b31a70f2e",
+      "after_sha256": "816f120503221698bb515e162d57e7a9c5856a7c36c55f86dd2e98c371add1c7"
+    },
+    {
+      "before": "      genericError: \"暂时无法完成此操作，请重试。\",",
+      "after": "      genericError: \"暂时无法完成此操作，请重试。\",\n      mfaUnavailable: \"暂时无法验证验证码，您尚未登录。请稍后重试。\",\n      mfaChallengeInvalid: \"本次验证已失效，请重新登录。\",\n      mfaDenied: \"验证码不正确或已使用，请尝试新验证码或重新登录。\",\n      mfaCodeReplayed: \"此验证码已使用，请等待新验证码。\",\n      mfaRecoveryReplayed: \"此恢复代码已使用，请重新登录。\",\n      mfaStale: \"本次验证已发生变化，请重新登录。\",\n      mfaFailed: \"暂时无法完成验证，请重试。\",",
+      "before_sha256": "d4973358d13cc743c54a30c3b2664b4a7befb999227d1b90843c6b1f0cc0753c",
+      "after_sha256": "db1ac18c3f5fa3a909afe5a2038c9e0731727d3c523d592ed61c5773aa3838af"
+    },
+    {
+      "before": "      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (endpoint === \"/auth/register\" && payload.error_code === \"INVALID_EMAIL\"\n          ? text.invalidEmail : (payload.message || text.genericError)));\n",
+      "after": "      const mfaMessages = {\n        \"WEB_TOTP_MFA_UNAVAILABLE\": text.mfaUnavailable,\n        \"WEB_TOTP_MFA_LOGIN_CHALLENGE_INVALID\": text.mfaChallengeInvalid,\n        \"WEB_TOTP_MFA_LOGIN_DENIED\": text.mfaDenied,\n        \"WEB_TOTP_MFA_CODE_REPLAYED\": text.mfaCodeReplayed,\n        \"WEB_TOTP_MFA_RECOVERY_REPLAYED\": text.mfaRecoveryReplayed,\n        \"WEB_TOTP_MFA_LOGIN_STALE\": text.mfaStale,\n        \"WEB_TOTP_MFA_LOGIN_FAILED\": text.mfaFailed\n      };\n      const knownMfaMessage = (endpoint === \"/auth/login/mfa\" || (endpoint === \"/auth/login\" && payload.error_code === \"WEB_TOTP_MFA_UNAVAILABLE\"))\n        && typeof payload.error_code === \"string\" && Object.prototype.hasOwnProperty.call(mfaMessages, payload.error_code)\n        ? mfaMessages[payload.error_code] : \"\";\n      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (endpoint === \"/auth/register\" && payload.error_code === \"INVALID_EMAIL\"\n          ? text.invalidEmail : (knownMfaMessage || payload.message || text.genericError)));\n",
+      "before_sha256": "6d2dd68cf0a5540958600b5401ce4eaba4fd6384b4577a9e41f158c9bedde69c",
+      "after_sha256": "72e144d6abfaaa0d42fc8d7db91a24548d208e4603738149963429a667344c10"
+    },
+    {
+      "before": "      invalidEmail: \"Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.\"",
+      "after": "      invalidEmail: \"Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.\",\n      loginSuccess: \"Bạn đã đăng nhập thành công.\",\n      mfaSuccess: \"Bạn đã đăng nhập và xác minh thành công.\"",
+      "before_sha256": "a44bdf723154cbb6fb27c59c5f680e6868c4a3ffa3dc9c79ce65c2fa3a2217f4",
+      "after_sha256": "ba022d216a577b396466916b3852400314e638d137646d07f1e869ad4d78f627"
+    },
+    {
+      "before": "      invalidEmail: \"Please enter a valid email address.\"",
+      "after": "      invalidEmail: \"Please enter a valid email address.\",\n      loginSuccess: \"You have signed in successfully.\",\n      mfaSuccess: \"You have signed in and completed verification.\"",
+      "before_sha256": "4227fe3fb34abab5629876bdbcfa5b8ef691bbce294d8d6cdc75e09176ff97aa",
+      "after_sha256": "f0ba5f35c54fcc2c584b6016a42f4abbd21a34cc477d332fb3cf28d123907a12"
+    },
+    {
+      "before": "      invalidEmail: \"请输入有效的邮箱地址。\"",
+      "after": "      invalidEmail: \"请输入有效的邮箱地址。\",\n      loginSuccess: \"您已成功登录。\",\n      mfaSuccess: \"您已登录并完成验证。\"",
+      "before_sha256": "9d3ff0f78412db662d3685a7044d24627147080edf33116eda49ebee5f1f3696",
+      "after_sha256": "323b9f7791040f2c488495b86aa8667894c34abfb2c258541790e97ecb96f385"
+    },
+    {
+      "before": "          toast(result.message);\n          render({ primary: true });",
+      "after": "          toast(text.mfaBody);\n          render({ primary: true });",
+      "before_sha256": "2a899e39b7c6eaf7745a4994e1732fc05add7258403e98810045e185fdbd90b8",
+      "after_sha256": "778ddd3da378c25193565b457751a0a4a7adee35f8e885712d9539fe13c00e75"
+    },
+    {
+      "before": "        state.mfa = null;\n        clearEmailDraft();\n        toast(result.message);",
+      "after": "        state.mfa = null;\n        clearEmailDraft();\n        toast(text.mfaSuccess);",
+      "before_sha256": "2d3e5da14a660b2eb451b1229f0173f057db08320d3335fb4b9363b959376341",
+      "after_sha256": "280af8ebe09b1fa2c3a1caa9fb964e09e3b209300a0cc58459b12d239da880ab"
+    },
+    {
+      "before": "        } else {\n          clearEmailDraft();\n          toast(result.message);\n          window.location.assign(nextRoute() || \"/dashboard\");",
+      "after": "        } else {\n          clearEmailDraft();\n          toast(text.loginSuccess);\n          window.location.assign(nextRoute() || \"/dashboard\");",
+      "before_sha256": "d2e83673a7fcfabc4dc42c90a05afb1cfd61473d9af55382b51af3923bba4862",
+      "after_sha256": "27fb051bb18aca1a5eb35dceaf6b01410040ab98f2c0fdd3d1e9356e0d7361a9"
+    }
+  ],
+  "markers": [
+    "      mfaUnavailable: \"Hiện chưa thể xác minh mã. Bạn chưa được đăng nhập. Vui lòng thử lại sau.\",",
+    "      mfaUnavailable: \"We can't verify your code right now. You haven't been signed in. Please try again later.\",",
+    "      mfaUnavailable: \"暂时无法验证验证码，您尚未登录。请稍后重试。\",",
+    "      const mfaMessages = {",
+    "      loginSuccess: \"Bạn đã đăng nhập thành công.\",",
+    "      loginSuccess: \"You have signed in successfully.\",",
+    "      loginSuccess: \"您已成功登录。\",",
+    "          toast(text.mfaBody);",
+    "        toast(text.mfaSuccess);",
+    "          toast(text.loginSuccess);"
+  ]
+}

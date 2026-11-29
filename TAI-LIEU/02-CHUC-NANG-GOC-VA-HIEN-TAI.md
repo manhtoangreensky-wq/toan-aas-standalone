@@ -1,5 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Lời xác minh/đăng nhập, không đổi xác thực
+
+Đối chiếu spec/plan MFA cùng ngày và BASE966d4a2b đã giao quaPR831.
+Receipt Register Issue7256220861/PR7258670638 đọc lại đúng; những dòng
+“chưa phát hành” của Register dưới đây là lịch sử.
+
+| Trước | Ứng viên MFA hiện tại | Giữ nguyên / giới hạn |
+|---|---|---|
+| Lỗi MFA đưa lời máy chủ ra cả ba giao diện | Bảy mã đã biết có câu VI/EN/ZH; unavailable nói chưa đăng nhập | Chỉ `/auth/login/mfa`; `/auth/login` chỉ thêm unavailable, lỗi lạ/prototype/endpoint khác giữ |
+| Ba toast trong submitAuth có thể dùng lời máy chủ | Required dùng mfaBody có sẵn; completed/login dùng câu đúng locale | ValidMfa, state, request/error.payload, clear draft/secret, finally và route không đổi |
+| Raw boundary test kiểm nhánh hàm | Candidate39/39 và review không finding | Không phải HTTP/factor/session hoặc production proof |
+| Cần đối chiếu lời hiển thị với phản hồi thật | 3unavailable HTTP/DOM +3password-login form thật,6PNG | Unavailable không qua form MFA;3session DBtạm,0factor;dashboard chủ động chặn |
+| Old-reader chưa nhận epoch mới | Thiết kế history10record/10marker, fixture pin7569fac1… | Dự kiến114Node/113Python, chưa chạy; pin/assertion cũ chờ comparator |
+
+Hai worker R1,10cặp/27giá trị mới trong một tệp,183giá trị cũ giữ.
+Đây không phải thêm MFA, đổi bảo mật/enrollment hoặc chứng minh
+xác minh yếu tố thật. Chưa kiểm trang đích đã đăng nhập hay production.
+Regression/compile/metadata/remote/CI/merge/deploy vẫn PENDING.
+Không tự suy toàn auth/providerLIVE từ đổi lời; toàn goal mở, motion cuối.
+
 ## 29/11/2026 — Tạo tài khoản, giữ đúng xác nhận có điều kiện
 
 Nguồn đối chiếu: register/submitAuth/API tại BASE7fc8e31a đã giao.

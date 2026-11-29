@@ -1,6 +1,30 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
-## Phiên hiện tại — lời tạo tài khoản,29/11/2026
+## Phiên hiện tại — lời xác minh và đăng nhập, 29/11/2026
+
+Đọc `PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md`, sáu case MFA,
+cùng Issue689/comment7258216101. Không tạo Issue/Projects hoặc luồng
+Tester mới. Chỉ dùng dữ liệu tạm; không gửi mật khẩu hoặc mã MFA thật
+lên production, không đổi cài đặt/enrollment yếu tố xác thực.
+
+Bảy lỗi đã biết dùng VI/EN/ZH đúng endpoint; unavailable phải nói rõ
+chưa đăng nhập. Khi cần MFA, lời chỉ hướng dẫn nhập mã, không báo đã
+đăng nhập. Hai nhánh success giữ cleanup/điều hướng như trước.
+
+Giữ aggregate candidate39/39 và6HTTP/DOM/6PNG đã đạt theo hash39137968;
+không chạy lại chỉ để cộng số. Ba unavailable dùng api/toast thật
+trích ra trong login DOM, không phải form MFA. Ba password-login dùng
+form thật và tạo session DB tạm; dashboard bị chặn chủ động nên chưa
+kiểm trang đích đã đăng nhập. Required/complete MFA chỉ có boundary
+doubles, không có bằng chứng yếu tố thật hoặc production auth.
+
+History10record/10marker dự kiến114Node/113Python, chưa chạy.
+Regression/compile/metadata/remote/CI còn PENDING, chờ Root ghi kết
+quả thực. PR831 đã giao đủ, không mở lại batch Register.
+Lifecycle/draft/race/AX/thiết bị/Safari/offline/signed-production vẫn
+mở; motion làm cuối.
+
+## Lịch sử — lời tạo tài khoản,29/11/2026
 
 Đọc `PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md`,sáu caseRFL.
 Chỉ dùng dữ liệu tạm,không đăng ký hoặc thử mật khẩu production.

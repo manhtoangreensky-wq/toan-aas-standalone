@@ -10413,6 +10413,7 @@
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
@@ -10446,10 +10447,9 @@
         "copyfast_api.py",
         "copyfast_audio_asset_operations.py",
         "copyfast_audio_change_requests.py",
-        "copyfast_auth.py",
-        "copyfast_autopilot.py"
+        "copyfast_auth.py"
       ],
-      "occurrences": 1256,
+      "occurrences": 1259,
       "provider": "PayOS"
     },
     {
@@ -10664,6 +10664,7 @@
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-CUSTOMER-NATURAL-20261128.md",
         "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
         "README.md",
@@ -10698,10 +10699,9 @@
         "copyfast_image_generation_job_bridge.py",
         "copyfast_image_operations.py",
         "copyfast_image_studio.py",
-        "copyfast_media_factory.py",
-        "copyfast_memory.py"
+        "copyfast_media_factory.py"
       ],
-      "occurrences": 2417,
+      "occurrences": 2419,
       "provider": "Telegram"
     }
   ],
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 761,
-  "source_files_scanned": 761,
-  "source_fingerprint_sha256": "cb1cb63627496d8963a03a5d1847872a9b1b85bad47c5febd82e5f7200242485",
+  "source_files_discovered": 763,
+  "source_files_scanned": 763,
+  "source_fingerprint_sha256": "a8cfc92f65417fcacfecc94c064cc1f709cdb9da9e9d4c18218c592103039d88",
   "source_root": "repository-root",
   "ui_path_references": [
     {

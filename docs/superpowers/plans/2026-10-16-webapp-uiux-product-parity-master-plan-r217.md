@@ -504,3 +504,17 @@ bằng kiểm tra thủ công không có output.
 Lượt hiện tại chỉ tạo tài liệu và push branch. Không sửa mã nguồn sản phẩm, không chạy
 provider, không login/mutation, không merge/deploy. Sau khi push, báo cáo SHA/link và
 dừng chờ Owner mở wave tiếp theo.
+
+## Tiếp tục được Owner mở — 29/11/2026, đăng ký rồi đăng nhập
+
+PR831 đã giao runtime966d4a2b qua CI46278339100/Web46281970042.
+18trang/456bản ghi/456PNGhash và6publicview/6PNG đạt;receipt
+689/7256220861 vàPR831/7258670638 đọc lại đúng,không productionauth.
+
+Spec kế tiếp `2026-11-29-mfa-feedback-locale.md`:hai proposal độc lập
+Antigravity4ExtraHighR1,10cặp UI trong portal-auth.js;183giá trị cũ/
+luồng xác thực giữ,27giá trị mới. Raw39 và6HTTP/DOMtạm đã đạt,
+reviewmột lần;Rootghépbyteexact39137968,khôngsửalogicngoàiproposal.
+History/regression/Tester/sourceCI/deliveryriêng còn mở. Không nhận
+realMFAfactor hoặc signeddestination từ doubles/toast trước navigation.
+Phần còn lại của goal giữ theo checklist;motion vẫn là bước cuối.
