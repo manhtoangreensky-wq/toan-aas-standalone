@@ -1,5 +1,26 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Trang đăng nhập dùng lời tự nhiên, đang kiểm tại máy
+
+Phần giữ ngôn ngữ sau đăng xuất đã giao PR828,kiểm46248839211,
+Web46251761181;runtimece312020d8bd90b69a215b9d060bbef2297b95bd.
+456ảnh thật/bản chạy/tài nguyên/dịch vụ đã đối chiếu;biên nhận
+Issue689/7253371352 vàPR828/7254384413 đọc lại đúng.
+
+Ứng viên hiện tại chỉ đổi lời cố định ở đăng nhập/tạo tài khoản/thông
+báo và hướng dẫnTelegram:49giá trịVI/EN/ZH,một tiêu đề dùng nhãn
+Đăng nhập sẵn có. Khách được hướng dẫn việc cần làm,không phải đọc
+tên giao thức hoặc mô tả cách triển khai. Tên dịch vụ/handle/lệnh thật giữ.
+Đăng ký vẫn dùng điều kiện “nếu chưa đăng ký”,không hứa đã tạo tài
+khoản trong mọi trường hợp. Các cảnh báo và thao tác vẫn còn nguyên.
+
+Không đổi đăng nhập,liên kết,bảo mật,mật khẩu,phiên hoặc dữ liệu.
+177chuỗi giữ thứ tự,mọi chuỗi ngoài49giá trị vàlogic ngoài2record
+giữbyteexact.96màn/12ảnh,3mànbranddelta/3ảnh và3clickngônngữ đã
+kiểm,0lỗi/tràn/kết nối ngoài. Chưa phát hành ứng viên mới.
+Thông báo tùy ý máy chủ trả về chưa được xác minh ngôn ngữ trong
+batch chỉ đổi chữ cố định này;không che hoặc thay dữ liệu để coi đã đạt.
+
 ## 29/11/2026 — Bản nháp Phụ đề & Lồng tiếng và ngôn ngữ đăng xuất
 
 PR827 của Dịch tài liệu đã giao: kiểm46240984685,Web46243883299;

@@ -5,6 +5,33 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Tiếp nối 29/11/2026 — PR828 đã giao; lời trang đăng nhập
+
+PR828 đã giao:CI46248839211 hai nhóm đạt,18trang/456bản ghi/
+456PNG được kiểm hash;Webdeploy46251761181 thành công.
+Runtimece312020d8bd90b69a215b9d060bbef2297b95bd,
+câydb2029d522b8a5e0aca7b6a1cd938cdca4f4dc9bđúngbảnđãkiểm.
+8sourcehash/8direct/8versioned/17cachekhớp,Web/Bot/nginxactive.
+ReceiptIssue689/7253371352 vàPR828/7254384413 đọcđúng2051ký tự,
+bốn bướcPRđãtick. Không mở lại bản logout vừa giao.
+
+Nhánhcodex/public-auth-natural-20261129 từđúngruntime,cùngworktree.
+AUTH-PUBLIC-NATURAL-01,Issue689/comment7254081691:
+baAntigravity4ExtraHighproposal,R1Abrand doRootphiếu gây lặp,
+workerfailures0.49giá trị/mộttitle trongportal-auth.js,177keyorder/
+unownedvalues vàmọilogicngoàiphạmvi giữ;ghépcơhọc đúnghashdd7c3757.
+Rawprimary30unique theoledger27copy+3brand,không lặp để cộngsố.
+Browser96viewunique/12ảnh+3branddelta/3ảnh+3native-locale-click;
+0error/tràn/egress,hostexit0. Review46nonbrandvalues+title khôngfinding;
+brandexact3deltađãkiểm. Reader404Node/139Pythonunique đãkhép theo
+ledgergiữ+failed-only;4staticBASEfailgiữ,0mới. History73Node/
+72Pythonunique,reviewNOFINDINGS. Đangchốtmetadata/pháthành.
+HaioracleCJKđộdàidoRootđặtđãbỏ,chỉaffected-only,khôngworkerfail.
+
+Server-message locale,auth/lifecycle/races còn thiếu,responsive/AX,
+device/Safari/offline/phiênkháchproduction vẫn mở theo thứ tự.
+Motioncuối;toàngoalactive. Các dòng chưapháthànhPR828dưới làlịch sử.
+
 ### Tiếp nối 29/11/2026 — Giữ ngôn ngữ sau đăng xuất
 
 PR827 đã giao đầy đủ theo bằng chứng bên dưới, không mở lại.

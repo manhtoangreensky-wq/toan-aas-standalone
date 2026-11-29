@@ -4,6 +4,7 @@ from pathlib import Path
 
 import copyfast_pages
 from copyfast_pages import render_portal
+from tests.helpers.public_auth_natural_historical import public_auth_natural_historical_source
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +72,9 @@ def test_auth_submit_clears_password_values_from_the_dom():
 
 
 def test_auth_entrypoint_preserves_effective_i18n_copy():
-    source = AUTH_ENTRY.read_text(encoding="utf-8")
+    source = public_auth_natural_historical_source(
+        AUTH_ENTRY.read_text(encoding="utf-8"), "static/portal/portal-auth.js"
+    )
     expected = {
         "vi": [
             "Tạo tài khoản trước. Chỉ liên kết Telegram khi bạn muốn đồng bộ dữ liệu từ Bot.",
@@ -105,7 +108,9 @@ def test_auth_oauth_query_messages_are_localized():
 
 
 def test_direct_telegram_login_copy_is_localized():
-    source = AUTH_ENTRY.read_text(encoding="utf-8")
+    source = public_auth_natural_historical_source(
+        AUTH_ENTRY.read_text(encoding="utf-8"), "static/portal/portal-auth.js"
+    )
     expected = {
         "vi": ("Tạo mã bảo mật và mở Bot Telegram @toanaasbot", "Đăng nhập với Telegram Bot"),
         "en": ("Create a secure code and open the Telegram Bot @toanaasbot", "Sign in with Telegram Bot"),

@@ -1,5 +1,27 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## 29/11/2026 — PR827/828 đã giao; public-auth wording đang nghiệm thu
+
+- [x] PR827/Dịch tài liệu:CI46240984685haiSUCCESS,18trang/456bản ghi/
+  456PNGhashverified,Web46243883299,runtime65a58a92,câyđúngnguồn;
+  8sourcehash/8direct/8versioned/17cachekhớp,servicesactive.
+- [x] SubDubmounted15cặpVI/EN/ZH-AC,390×844;12ảnhthật/sáuhostexit0,
+  0console/pageerror/unexpected/block;khôngsuydevice/Safari/production.
+- [x] PR828/logoutlocale:CI46248839211haiSUCCESS/456PNGverified;
+  Web46251761181,runtimece312020,câydb2029d5đúngnguồnđãkiểm;
+  8sourcehash/8direct/8versioned/17cachekhớp,Web/Bot/nginxactive.
+  ReceiptIssue689/7253371352,PR828/7254384413readback2051ký tự.
+- [x] AUTH-PUBLIC-NATURALproposal3streams,4invocations gồmRootbrand
+  amendment;49values+1title,1appfile;ngoài2recordbyteexact.
+  Raw30uniqueledger;96view/12ảnh+3branddelta/3ảnh+3localeclickđạt.
+- [ ] Public-authrelated/history/doc/Tester/metadata/provenance/
+  exactHEADCI→mộtPR→merge→Webdeploy→runtime/assets/receipt.
+- [ ] Server-feedbacklocale và fullauth/draft/race,remainingresponsive/
+  AX,device/Safari/offline/CacheStorage/signedproduction vẫn mở.
+- [ ] MotionM-FINALcuối;WHOLE_GOAL_COMPLETE=NO.
+
+Các mốc “chưa phát hành” ở dưới là lịch sử,không mở lại batch đã giao.
+
 ## 28/11/2026 — AGC đã giao; AUTH-RETURN-01 nghiệm thu local
 
 - [x] AGC PR820/runtimefc9aef43/tree642a89fe;CI46039186914 haiSUCCESS,
