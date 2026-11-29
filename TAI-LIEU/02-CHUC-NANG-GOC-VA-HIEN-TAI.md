@@ -1,5 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Phụ đề & Lồng tiếng, bản nháp và đăng xuất
+
+Nguồn đối chiếu:spec Shared Draft21/10 và Original Audio Toggle24/10,
+test `subdub-local-draft-state`/`subdub-original-audio-toggle`,mã
+BASE65a58a92. Các spec/helper cũ không chứng minh actual logout/401/A→B.
+
+| Hợp đồng trước | Kết quả hiện tại đã đo | Phần giữ nguyên |
+|---|---|---|
+| Bản nháp dùng chung cấu hình tương thích giữa các chế độ | Bốn chế độ bằng nút thật;VI/EN/ZH đạt AC1 | Giá trị/định dạng riêng,URL và điều kiện xử lý |
+| Công tắc gốc khôi phục mức vừa dùng |35→0→35 và58 qua đổi mode;0/200 được giữ | Giới hạn số,mute acknowledgement,không xử lý tệp |
+| Quay về từ kho giọng giữ cấu hình scalar | Liên kết và nút thật đạt AC3 | Không giữ ID/tệp/provider ngoài phạm vi |
+| RAM không phải nháp bền qua tải lại | AC4 trả mặc định;A vẫn đăng nhập | Cookie/storage không bị xóa bởi runner |
+| Đăng xuất dọn cấu hình của tài khoản trước | AC5 logout thật,401,B cùng browser không A | Backend/session/CSRF,cleanup,epochs và POST |
+| Logout đi `/login` thiếu ngôn ngữ | Ứng viên snapshot vi/en/zh rồi `/login?lang=…` | Helper hữu hạn và nhánh lỗi giữ nguyên |
+
+15 cặp locale/AC tại390×844,12ảnh thật;không suy mọi kích thước,
+thiết bị/Safari/offline/production hoặc có output xử lý thật.
+PR827 đã giao;bản sửa logout mới chưa phát hành. Không thêm khả năng
+xử lý hoặc biến nháp RAM thành dữ liệu lưu trên máy chủ.
+
 ## 29/11/2026 — Trang Dịch tài liệu, không đổi khả năng xử lý
 
 Nguồn đối chiếu: đăng ký `documents_translate` và mã tại BASE70a8fe9f.

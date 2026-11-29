@@ -38404,6 +38404,7 @@
         return;
       }
       if (action === "auth-logout") {
+        const logoutLocale = publicAuthInterfaceLocale();
         clearSessionScopedTransientDrafts();
         ++canonicalSessionEpoch;
         ++adminManualTopupHydrationEpoch;
@@ -38422,7 +38423,7 @@
         });
         const result = await api("/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
         toast(result.message || "Đã đăng xuất.");
-        window.location.assign("/login");
+        window.location.assign(`/login?lang=${logoutLocale}`);
         return;
       }
       if (action === "start-telegram-link") {

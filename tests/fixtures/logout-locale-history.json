@@ -1,0 +1,19 @@
+{
+  "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
+  "records": [
+    {
+      "file": "static/portal/integration.js",
+      "before": "      if (action === \"auth-logout\") {\n        clearSessionScopedTransientDrafts();",
+      "after": "      if (action === \"auth-logout\") {\n        const logoutLocale = publicAuthInterfaceLocale();\n        clearSessionScopedTransientDrafts();",
+      "before_sha256": "4bb2f758a88b76a5ef8ec9f69e9a9e8b2f753767fead0757fc8289cb751af090",
+      "after_sha256": "717ddccf07b1066c225d99b3e14aeaed7b3f3eab2e7b788ff7b72bb3fb7ffd15"
+    },
+    {
+      "file": "static/portal/integration.js",
+      "before": "        toast(result.message || \"Đã đăng xuất.\");\n        window.location.assign(\"/login\");\n        return;\n      }",
+      "after": "        toast(result.message || \"Đã đăng xuất.\");\n        window.location.assign(`/login?lang=${logoutLocale}`);\n        return;\n      }",
+      "before_sha256": "c63b48e0f638968fe571ec7f9b7575b8156bffc1aaa1f58fcc7ecdd86c6af66b",
+      "after_sha256": "3df1c231addd93a3500a10f60e51e1a1d4046b0aa3f05318e8215f4021e8abca"
+    }
+  ]
+}

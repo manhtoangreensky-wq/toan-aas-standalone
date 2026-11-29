@@ -45,113 +45,89 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-11-29",
-  "local_files_refresh_scope": "DOCUMENT-TRANSLATION-COPY:3app/20records/158keys;106primary-ledger;72nativeviews;finitehistory50Node31Python;no provider/money/auth/data/motion behavior change.",
+  "local_files_refresh_scope": "AUTH-DRAFT-SUBDUB:1app/2exactlogoutedits;9primaryledger;15mountedAC/12PNG;finitehistory17Node15Python;no backend/provider/money/data/motion change.",
   "current_verification_session": {
-    "id": "DOCUMENT-TRANSLATION-COPY-20261129",
-    "base_sha": "70a8fe9fd96005e034e5923588ddc6f63961340a",
-    "branch": "codex/customer-workspace-wording-20261129",
+    "id": "AUTH-DRAFT-SUBDUB-20261129",
+    "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
+    "branch": "codex/subdub-mounted-lifecycle-20261129",
     "tracker_issue": 689,
-    "build_contract": 7251412063,
-    "manifest": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
+    "build_contract": 7253371352,
+    "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
     "case_ids": [
-      "DTC-LANGUAGE",
-      "DTC-CONTROLS",
-      "DTC-READABLE",
-      "DTC-DELIVERY"
+      "SDM-MODES",
+      "SDM-AUDIO",
+      "SDM-RETURN-RELOAD",
+      "SDM-ACCOUNT",
+      "LOGOUT-LANGUAGE",
+      "LOGOUT-PROTECTED",
+      "SDM-DELIVERY"
     ],
-    "status": "LOCAL_GATES_CLOSED_EXACT_HEAD_CI_PENDING",
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "model": "gemini-4-hydrogen-xhigh",
-    "proposal_streams": 3,
-    "worker_invocations": 9,
-    "root_context_corrections": 1,
-    "application_files": 3,
-    "initial_javascript_records": 18,
-    "readability_records": 2,
-    "new_message_keys": 158,
-    "application_lf_sha256": {
-      "static/portal/portal.js": "f6c343b62e41cb83d71c4422e78b46c955b1f5be004edab9d566e36f3482acff",
-      "static/portal/portal-i18n.js": "06ca9e4d6a76c2e1a4c58322bc4f2977ee0bfc30b08bcb0c1515f85984b3ca2e",
-      "static/portal/portal-theme.css": "a8c069167a5dc9b09efff89e5fe3c88a2288362e0742d29ff51cd5a693a61a5c"
-    },
+    "worker_invocations": 1,
+    "worker_failures": 0,
+    "application_files": 1,
+    "exact_application_edits": 2,
     "coordinator_application_logic_authored": 0,
-    "primary_unique_passed": 106,
+    "application_lf_sha256": {
+      "static/portal/integration.js": "462f5c6fd514dc37b59528b086c08b24586b399024d890bdcc83b5705afb07a3"
+    },
+    "primary_unique_passed": 9,
     "primary_is_one_fresh_full_run": false,
-    "primary_ledger": "103 aggregate PASS plus 3 affected-only recovery;exact candidate bytes mechanically integrated",
-    "related_node_unique_passed": 218,
-    "new_node_pressure_unique_passed": 50,
-    "new_python_pressure_passed": 31,
-    "related_python_passed": 80,
-    "related_python_baseline_equivalent_failures": 15,
-    "related_python_new_failures": 0,
-    "old_python_leaf_initial_passed": 2,
-    "old_python_leaf_failed_only_recovered": 2,
-    "counts_overlap_do_not_sum": true,
-    "fixture_sha256": "fe434bfbbad60524f1474eb453dfae5fd56072eae0e1692095c7b959eca70c03",
-    "old_pins_fixtures_assertions_held": true,
-    "independent_application_review": "NO_FINDINGS",
-    "independent_history_review": "IMPORTANT_PARTIAL_EPOCH_RED_GREEN_RESOLVED",
-    "independent_python_leaf_review": "NO_FINDINGS",
-    "rendered_locales": [
+    "primary_ledger": "8 held + 1 affected-only after external rejection recorder",
+    "mounted_unique_acceptances": 15,
+    "mounted_locales": [
       "vi",
       "en",
       "zh"
     ],
-    "rendered_widths": [
-      390,
-      1440
+    "mounted_viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "mounted_png_hashes_verified": 12,
+    "mounted_errors": 0,
+    "mounted_unexpected_requests": 0,
+    "mounted_host_blocks": 0,
+    "mounted_host_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ],
-    "rendered_themes": [
-      "light",
-      "dark"
-    ],
-    "rendered_native_views": 72,
-    "screenshots": 24,
-    "minimum_label_guidance_contrast": 5.522477721172796,
-    "minimum_mobile_input_font": 16,
-    "abandoned_column_pixels": 0,
-    "rendered_errors": 0,
-    "rendered_horizontal_overflows": 0,
-    "rendered_external_requests": 0,
-    "browser_scope": "Physical renderer and actual CSS over local HTTP;native inputs/select/keyboard;not signed production or submission",
+    "mounted_ledger": "auth-draft-subdub-three-locales-ledger-nov29.json",
+    "narrow_disposable_profile_locale_write": true,
+    "real_ui_logout_401_same_context_account_switch": true,
+    "new_node_pressure_passed": 17,
+    "new_python_pressure_passed": 15,
+    "related_original_passed_held": 208,
+    "related_failed_only_recovered": 3,
+    "related_source_inventory_log": "logout-locale-source-impact-nov29.json",
+    "counts_overlap_do_not_sum": true,
+    "history_fixture_sha256": "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d",
+    "old_pins_fixtures_assertions_held": true,
+    "independent_application_review": "NO_CRITICAL_IMPORTANT_MINOR_TEST_RECORDER_RESOLVED",
+    "independent_history_review": "NO_FINDINGS",
     "remote_revalidation": {
-      "at": "2026-11-29T06:35:32.954Z",
+      "at": "2026-11-29T09:31:25.565Z",
       "repo": "manhtoangreensky-wq/toan-aas-standalone",
-      "main": "70a8fe9fd96005e034e5923588ddc6f63961340a",
+      "main": "65a58a9292ffed64729e3005c480aa2a991f6397",
       "issue": 689,
-      "state": "open",
-      "labels": [
-        "bug",
-        "case-test",
-        "chờ-sửa",
-        "chờ-test",
-        "chờ-test-lại",
-        "có-lỗi",
-        "codex",
-        "đang-test",
-        "đạt",
-        "documentation",
-        "duplicate",
-        "enhancement",
-        "good first issue",
-        "help wanted",
-        "invalid",
-        "lỗi",
-        "question",
-        "wontfix",
-        "🔴 chặn-bán-hàng",
-        "🟠 nặng",
-        "🟡 vừa",
-        "🟢 nhẹ"
-      ],
+      "issueState": "open",
       "labelCount": 22,
-      "gitMutations": 0,
-      "deploy": 0
+      "branch": "codex/subdub-mounted-lifecycle-20261129",
+      "existingBranchPR": [],
+      "contractComment": 7253371352,
+      "contractCharacters": 8172,
+      "githubMutations": 0
     },
     "ci": "PENDING_EXACT_HEAD",
     "merge": "NO",
     "deploy": "NO",
     "signed_production_ui": "NOT_TESTED",
-    "full_auth_draft_race_lifecycle": "OPEN",
+    "full_auth_draft_races": "OPEN",
     "remaining_responsive_ax": "OPEN",
     "device_safari": "OPEN",
     "client_offline_cache": "OPEN",
@@ -160,51 +136,14 @@
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0,
-    "tester_metadata_passed": 32,
-    "tester_metadata_windows_baseline_failures": 1,
-    "tester_metadata_new_failures": 0,
-    "linux_posix_permission_case_required": true,
-    "ci1": {
-      "run": 46235552030,
-      "head": "f2f7f693d4ca4cbd103d2e9d1587138e1a209006",
-      "failed_case": "static/portal/portal-i18n.js: every missing, changed or duplicate owned record is rejected",
-      "cause": "Old raw source anchor assertion before new Documents inverse input",
-      "failed_only_recovered": 1,
-      "additional_related_passed": 183,
-      "application_changes_for_recovery": 0,
-      "old_fixture_pin_assertions_held": true
-    },
-    "ci2": {
-      "run": 46236116213,
-      "head": "7222c7ca40a925292af540eb4f06b5d8848309b5",
-      "failed_case": "family readability preserves every prior CSS byte, background, focus outline, geometry and motion",
-      "cause": "Historical CSS reader before bounded Documents CSS inverse",
-      "failed_only_recovered": 1,
-      "additional_css_raw_guard_red_green": 1,
-      "related_node_passed": 37,
-      "related_python_passed": 60,
-      "application_changes_for_recovery": 0,
-      "old_fixture_pins_assertions_held": true
-    },
-    "ci3": {
-      "run": 46237393887,
-      "head": "7280dc8f93b09a3fa5128b06f577ebcbbef30ee2",
-      "failed_case": "test_shared_select_historical_leaf_keeps_strict_types_owners_and_owned_key_set",
-      "cause": "Old owner mutation before newest Documents source inverse",
-      "failed_only_recovered": 1,
-      "unreached_node_files": 110,
-      "unreached_node_passed": 3129,
-      "unreached_python_completed_records": 22,
-      "unreached_python_resumed_passed": 76,
-      "native_browser_restricted_process_stopped_only": [
-        21400,
-        19904
-      ],
-      "native_browser_resumed_child_only_temp": true,
-      "application_changes_for_recovery": 0,
-      "old_fixture_pins_assertions_held": true,
-      "counts_overlap_do_not_sum": true
-    }
+    "related_source_node_unique_passed": 891,
+    "related_source_node_ledger": "296 observed complete records +595 remainder-only; root aggregate deadline retained",
+    "related_source_python_passed": 466,
+    "metadata_files_measured": 113,
+    "metadata_passed": 32,
+    "metadata_windows_baseline_equivalent_failures": 1,
+    "metadata_new_failures": 0,
+    "linux_ci_still_required": true
   },
   "prior_gallery_customer_copy_verification_session": {
     "id": "GALLERY-CUSTOMER-COPY-20261127",
@@ -1137,27 +1076,33 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 411,
-      "bytes": 28548,
-      "sha256": "f4f255687d74218fb06480d079d9fbbc6890019954c302f445670616bc743c77"
+      "lines": 413,
+      "bytes": 28760,
+      "sha256": "00a2f5b303282926c999b2422490c59ccbf62c040430208c756eb14c3061af40"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2274,
-      "bytes": 236054,
-      "sha256": "ed94990eeecb1fa4f2b7b1879c9d0eac1b9849f4396b484f18163fef0282fd69"
+      "lines": 2289,
+      "bytes": 237594,
+      "sha256": "974504de0817132d9172f0f03f9b22be87286d2c50ed529f8dbdf209ccf5b3c0"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 832,
-      "bytes": 63116,
-      "sha256": "67795cb441b4e139021951ed5e8bc00fccbafb0479133e27e08c6a883f68190a"
+      "lines": 846,
+      "bytes": 64078,
+      "sha256": "7ae12196dc58cee61319776cebd5e38d69bf5011e4037fa65f2dd02a60996018"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
       "lines": 68,
       "bytes": 3893,
       "sha256": "336b218fcf48741a341997ce9973ca33bbfecba432ae3394aa1c094cb117d1e5"
+    },
+    {
+      "path": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+      "lines": 66,
+      "bytes": 4118,
+      "sha256": "d46f060a807610279eebeee0400e93856f423e70586d7e46d49a1d8d74d3f4a7"
     },
     {
       "path": "KIEM-THU/PHIEN-AUTH-RETURN-20261128.md",
@@ -1227,15 +1172,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4404,
-      "bytes": 317545,
-      "sha256": "92f7d98413f50538dc709924bbda996b46281885c67a570d2b89128ea3d4ad13"
+      "lines": 4429,
+      "bytes": 319303,
+      "sha256": "407807aa2843d8c96edacc770d2eed60359fcda8c2bb4159678cfceb4cb90f27"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3336,
-      "bytes": 279857,
-      "sha256": "31cc8417e1ad8c5d6023d72b925ddb26cbf37a93b60c1affbd5c3cb8e64703d5"
+      "lines": 3356,
+      "bytes": 281560,
+      "sha256": "7066f1c056b284bbb613a9db12e7996ced22257b63326054169f9971c13e73b4"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -1281,9 +1226,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 388,
-      "bytes": 24316,
-      "sha256": "a496fbe89f61351345294f9daceceaf8b41940e4664f3d01bbbc667855e6c069"
+      "lines": 439,
+      "bytes": 27662,
+      "sha256": "d7ebdff6d1d98feb6f31be1c623791519ba1d91d122f0a2a8417966472dc8ef6"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -1454,10 +1399,22 @@
       "sha256": "76dec8a50f88ad27aefd0b6b81ee93383d345899e9a7a07f656a575b5b751564"
     },
     {
+      "path": "docs/superpowers/specs/2026-11-29-auth-draft-subdub-mounted.md",
+      "lines": 208,
+      "bytes": 13207,
+      "sha256": "929a719e281dfa67171ce48c3f2a3025d009245e777bafe9029894c3a611f296"
+    },
+    {
       "path": "docs/superpowers/specs/2026-11-29-document-translation-customer-wording.md",
       "lines": 227,
       "bytes": 15265,
       "sha256": "fd9026b73c2f4be5492efeb592c52488bebfb9e932bee581056a82302bca7293"
+    },
+    {
+      "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
+      "lines": 65,
+      "bytes": 3569,
+      "sha256": "6041177945edfa388550823378994ea77e55357d8bb4c1ca8f605e00818a3489"
     },
     {
       "path": "reports/prepush/AUTH-RETURN-20261128.md",
@@ -1550,6 +1507,12 @@
       "sha256": "7f621362e137ee6d2db3518da0ca8ad84c8e368c792b25faec8d6450a42f43c6"
     },
     {
+      "path": "static/portal/integration.js",
+      "lines": 40116,
+      "bytes": 2521879,
+      "sha256": "462f5c6fd514dc37b59528b086c08b24586b399024d890bdcc83b5705afb07a3"
+    },
+    {
       "path": "static/portal/portal-i18n.js",
       "lines": 26471,
       "bytes": 2823114,
@@ -1640,6 +1603,12 @@
       "sha256": "fe434bfbbad60524f1474eb453dfae5fd56072eae0e1692095c7b959eca70c03"
     },
     {
+      "path": "tests/fixtures/logout-locale-history.json",
+      "lines": 19,
+      "bytes": 1140,
+      "sha256": "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d"
+    },
+    {
       "path": "tests/gallery-readability.test.mjs",
       "lines": 55,
       "bytes": 4154,
@@ -1683,9 +1652,9 @@
     },
     {
       "path": "tests/helpers/document-translation-copy-historical.mjs",
-      "lines": 45,
-      "bytes": 2670,
-      "sha256": "f173e32323de1dc41074cf3f8868f556e5eb4061875337ecf912182689ff6605"
+      "lines": 47,
+      "bytes": 2802,
+      "sha256": "e1c40ca8d48b6b310abb421ba77ce939be5ff382f5edaa35e0231373953426df"
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
@@ -1695,15 +1664,39 @@
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
-      "lines": 40,
-      "bytes": 1888,
-      "sha256": "8348effc018e669762741fe174c9cf7b56ede876e100afae3cb261f246e8e2cf"
+      "lines": 42,
+      "bytes": 2030,
+      "sha256": "d0ab7047aa2fab19bdf3ebd584c0ae39150bf707e500472394519ebd2ac189b2"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
       "lines": 59,
       "bytes": 3639,
       "sha256": "022867d6dc50996219bc37d4f34c93be73b23ea6a3bc6b2e79399c49ea3989aa"
+    },
+    {
+      "path": "tests/helpers/logout-locale-historical.mjs",
+      "lines": 29,
+      "bytes": 1673,
+      "sha256": "47ba919ffda6fa728474f470e1773d9329701312d1c9758a24685d1f63ec9a91"
+    },
+    {
+      "path": "tests/helpers/logout_locale_historical.py",
+      "lines": 29,
+      "bytes": 1445,
+      "sha256": "d409af9926b4ea5bbfcccd7ef0551a547f97524b1a853e2130cd32afa1699555"
+    },
+    {
+      "path": "tests/logout-locale-historical.test.mjs",
+      "lines": 67,
+      "bytes": 3221,
+      "sha256": "0ffc6e81c2644f5cbf2c7624005dbc4cb366ea3398ecb20571cf3b2c0821d7d1"
+    },
+    {
+      "path": "tests/logout-locale-return.test.mjs",
+      "lines": 72,
+      "bytes": 4263,
+      "sha256": "0ef9ad6e4ba6ae9e8330c8916a9629eba072a927ea6ba0e55642f050dffadc4d"
     },
     {
       "path": "tests/test_account_center_locale_contracts.py",
@@ -1730,6 +1723,12 @@
       "sha256": "c403c15a0417754cc1aa5393f3d97e5e71a07c27022c7daa8d708e4c4a997acc"
     },
     {
+      "path": "tests/test_logout_locale_historical.py",
+      "lines": 55,
+      "bytes": 2551,
+      "sha256": "e4dc0425dac48c26d25cb7902336a8a9297fa5121de13a1e8b4689033c813704"
+    },
+    {
       "path": "tests/test_p0_05d_tester_workspace.py",
       "lines": 385,
       "bytes": 17905,
@@ -1750,17 +1749,20 @@
     "github_mutations": 0
   },
   "active_release": {
-    "id": "DOCUMENT-TRANSLATION-COPY-20261129",
-    "base_sha": "70a8fe9fd96005e034e5923588ddc6f63961340a",
-    "case_count": 4,
+    "id": "AUTH-DRAFT-SUBDUB-20261129",
+    "base_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
+    "case_count": 7,
     "case_ids": [
-      "DTC-LANGUAGE",
-      "DTC-CONTROLS",
-      "DTC-READABLE",
-      "DTC-DELIVERY"
+      "SDM-MODES",
+      "SDM-AUDIO",
+      "SDM-RETURN-RELOAD",
+      "SDM-ACCOUNT",
+      "LOGOUT-LANGUAGE",
+      "LOGOUT-PROTECTED",
+      "SDM-DELIVERY"
     ],
-    "status": "LOCAL_GATES_CLOSED_EXACT_HEAD_CI_PENDING",
-    "manifest": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
     "signed_ui_live": "NOT_TESTED"
   },
   "prior_media_audio_read_feedback_session": {
@@ -3256,5 +3258,192 @@
     "manifest": "KIEM-THU/PHIEN-CUSTOMER-LANGUAGE-CLEANUP-20261128.md",
     "signed_ui_live": "NOT_TESTED",
     "legacy_push_gate_field": "Historical snapshot retained; CUSTOMER-LANGUAGE-CLEANUP prepush defines the current release."
+  },
+  "prior_document_translation_verification_session": {
+    "id": "DOCUMENT-TRANSLATION-COPY-20261129",
+    "base_sha": "70a8fe9fd96005e034e5923588ddc6f63961340a",
+    "branch": "codex/customer-workspace-wording-20261129",
+    "tracker_issue": 689,
+    "build_contract": 7251412063,
+    "manifest": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
+    "case_ids": [
+      "DTC-LANGUAGE",
+      "DTC-CONTROLS",
+      "DTC-READABLE",
+      "DTC-DELIVERY"
+    ],
+    "status": "LOCAL_GATES_CLOSED_EXACT_HEAD_CI_PENDING",
+    "model": "gemini-4-hydrogen-xhigh",
+    "proposal_streams": 3,
+    "worker_invocations": 9,
+    "root_context_corrections": 1,
+    "application_files": 3,
+    "initial_javascript_records": 18,
+    "readability_records": 2,
+    "new_message_keys": 158,
+    "application_lf_sha256": {
+      "static/portal/portal.js": "f6c343b62e41cb83d71c4422e78b46c955b1f5be004edab9d566e36f3482acff",
+      "static/portal/portal-i18n.js": "06ca9e4d6a76c2e1a4c58322bc4f2977ee0bfc30b08bcb0c1515f85984b3ca2e",
+      "static/portal/portal-theme.css": "a8c069167a5dc9b09efff89e5fe3c88a2288362e0742d29ff51cd5a693a61a5c"
+    },
+    "coordinator_application_logic_authored": 0,
+    "primary_unique_passed": 106,
+    "primary_is_one_fresh_full_run": false,
+    "primary_ledger": "103 aggregate PASS plus 3 affected-only recovery;exact candidate bytes mechanically integrated",
+    "related_node_unique_passed": 218,
+    "new_node_pressure_unique_passed": 50,
+    "new_python_pressure_passed": 31,
+    "related_python_passed": 80,
+    "related_python_baseline_equivalent_failures": 15,
+    "related_python_new_failures": 0,
+    "old_python_leaf_initial_passed": 2,
+    "old_python_leaf_failed_only_recovered": 2,
+    "counts_overlap_do_not_sum": true,
+    "fixture_sha256": "fe434bfbbad60524f1474eb453dfae5fd56072eae0e1692095c7b959eca70c03",
+    "old_pins_fixtures_assertions_held": true,
+    "independent_application_review": "NO_FINDINGS",
+    "independent_history_review": "IMPORTANT_PARTIAL_EPOCH_RED_GREEN_RESOLVED",
+    "independent_python_leaf_review": "NO_FINDINGS",
+    "rendered_locales": [
+      "vi",
+      "en",
+      "zh"
+    ],
+    "rendered_widths": [
+      390,
+      1440
+    ],
+    "rendered_themes": [
+      "light",
+      "dark"
+    ],
+    "rendered_native_views": 72,
+    "screenshots": 24,
+    "minimum_label_guidance_contrast": 5.522477721172796,
+    "minimum_mobile_input_font": 16,
+    "abandoned_column_pixels": 0,
+    "rendered_errors": 0,
+    "rendered_horizontal_overflows": 0,
+    "rendered_external_requests": 0,
+    "browser_scope": "Physical renderer and actual CSS over local HTTP;native inputs/select/keyboard;not signed production or submission",
+    "remote_revalidation": {
+      "at": "2026-11-29T06:35:32.954Z",
+      "repo": "manhtoangreensky-wq/toan-aas-standalone",
+      "main": "70a8fe9fd96005e034e5923588ddc6f63961340a",
+      "issue": 689,
+      "state": "open",
+      "labels": [
+        "bug",
+        "case-test",
+        "chờ-sửa",
+        "chờ-test",
+        "chờ-test-lại",
+        "có-lỗi",
+        "codex",
+        "đang-test",
+        "đạt",
+        "documentation",
+        "duplicate",
+        "enhancement",
+        "good first issue",
+        "help wanted",
+        "invalid",
+        "lỗi",
+        "question",
+        "wontfix",
+        "🔴 chặn-bán-hàng",
+        "🟠 nặng",
+        "🟡 vừa",
+        "🟢 nhẹ"
+      ],
+      "labelCount": 22,
+      "gitMutations": 0,
+      "deploy": 0
+    },
+    "ci": "PENDING_EXACT_HEAD",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_production_ui": "NOT_TESTED",
+    "full_auth_draft_race_lifecycle": "OPEN",
+    "remaining_responsive_ax": "OPEN",
+    "device_safari": "OPEN",
+    "client_offline_cache": "OPEN",
+    "motion": "LAST_STEP_OPEN",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "tester_metadata_passed": 32,
+    "tester_metadata_windows_baseline_failures": 1,
+    "tester_metadata_new_failures": 0,
+    "linux_posix_permission_case_required": true,
+    "ci1": {
+      "run": 46235552030,
+      "head": "f2f7f693d4ca4cbd103d2e9d1587138e1a209006",
+      "failed_case": "static/portal/portal-i18n.js: every missing, changed or duplicate owned record is rejected",
+      "cause": "Old raw source anchor assertion before new Documents inverse input",
+      "failed_only_recovered": 1,
+      "additional_related_passed": 183,
+      "application_changes_for_recovery": 0,
+      "old_fixture_pin_assertions_held": true
+    },
+    "ci2": {
+      "run": 46236116213,
+      "head": "7222c7ca40a925292af540eb4f06b5d8848309b5",
+      "failed_case": "family readability preserves every prior CSS byte, background, focus outline, geometry and motion",
+      "cause": "Historical CSS reader before bounded Documents CSS inverse",
+      "failed_only_recovered": 1,
+      "additional_css_raw_guard_red_green": 1,
+      "related_node_passed": 37,
+      "related_python_passed": 60,
+      "application_changes_for_recovery": 0,
+      "old_fixture_pins_assertions_held": true
+    },
+    "ci3": {
+      "run": 46237393887,
+      "head": "7280dc8f93b09a3fa5128b06f577ebcbbef30ee2",
+      "failed_case": "test_shared_select_historical_leaf_keeps_strict_types_owners_and_owned_key_set",
+      "cause": "Old owner mutation before newest Documents source inverse",
+      "failed_only_recovered": 1,
+      "unreached_node_files": 110,
+      "unreached_node_passed": 3129,
+      "unreached_python_completed_records": 22,
+      "unreached_python_resumed_passed": 76,
+      "native_browser_restricted_process_stopped_only": [
+        21400,
+        19904
+      ],
+      "native_browser_resumed_child_only_temp": true,
+      "application_changes_for_recovery": 0,
+      "old_fixture_pins_assertions_held": true,
+      "counts_overlap_do_not_sum": true
+    },
+    "final_delivery": {
+      "pr": 827,
+      "tested_head": "e632c368b57e976dd2178adf5d66e8a44714f5e6",
+      "runtime_sha": "65a58a9292ffed64729e3005c480aa2a991f6397",
+      "tree": "d31fc284d9d2de1f66178feee3657ca3ebfe7cad",
+      "ci": 46240984685,
+      "deploy": 46243883299,
+      "authenticated_records_passed": 456,
+      "png_hashes_verified": 456,
+      "issue_receipt": 7251412063,
+      "pr_receipt": 7253307320,
+      "signed_production_ui": "NOT_TESTED"
+    }
+  },
+  "prior_document_translation_active_release": {
+    "id": "DOCUMENT-TRANSLATION-COPY-20261129",
+    "base_sha": "70a8fe9fd96005e034e5923588ddc6f63961340a",
+    "case_count": 4,
+    "case_ids": [
+      "DTC-LANGUAGE",
+      "DTC-CONTROLS",
+      "DTC-READABLE",
+      "DTC-DELIVERY"
+    ],
+    "status": "LOCAL_GATES_CLOSED_EXACT_HEAD_CI_PENDING",
+    "manifest": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
+    "signed_ui_live": "NOT_TESTED"
   }
 }

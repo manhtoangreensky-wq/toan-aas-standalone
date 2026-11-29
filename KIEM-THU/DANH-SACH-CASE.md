@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-DRAFT-SUBDUB-20261129 — Issue689, kiểm tại máy đã khép
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| SDM-MODES | nặng | Đổi bốn chế độ bằng nút thật | Cấu hình mới nhất/định dạng riêng/0 và200 giữ | AC1 mỗi VI/EN/ZH |
+| SDM-AUDIO | nặng |35→tắt→bật;58 qua mode;số ngoài giới hạn | Khôi phục đúng mức;mute acknowledgement đúng | AC2 mỗi VI/EN/ZH |
+| SDM-RETURN-RELOAD | nặng | Mở kho giọng,quay về,rồi tải lại | Trở về giữ nháp;reload về mặc định,same account | AC3/4 mỗi VI/EN/ZH |
+| SDM-ACCOUNT | nặng | A→logout thật→401→B cùng trình duyệt | B không giữ giá trị hay mức khôi phục của A | AC5 mỗi VI/EN/ZH |
+| LOGOUT-LANGUAGE | nặng | Logout vi/en/zh và phản hồi đổi state | Trang đăng nhập đúng ngôn ngữ được chụp trước await |9raw primary theo ledger;EN/ZH AC5 hồi phục |
+| LOGOUT-PROTECTED | nặng | API lỗi;đầu vào history thiếu/đổi/lặp | Không điều hướng giả thành công;chỉ bóc đúng2edit |1affected reject;17Node/15Python pressure |
+| SDM-DELIVERY | nặng | Đúng nguồn→kiểm kho→merge→Web→đối chiếu | Bằng chứng từng bước,không suy LIVE từ200 | Chưa phát hành;phiên Tester riêng |
+
+PR827/Dịch tài liệu đã giao runtime65a58a92;phần ghi “chưa phát hành”
+của DTC bên dưới là lịch sử. Không kiểm lại đợt đã giao.
+
 ## DOCUMENT-TRANSLATION-COPY-20261129 — Issue689, đang kiểm tại máy
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
