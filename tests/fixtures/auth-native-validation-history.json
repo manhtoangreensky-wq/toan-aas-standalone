@@ -1,0 +1,43 @@
+{
+  "base_sha": "b232a63284cb85b89123f836e0177cf4d2d2db7e",
+  "file": "static/portal/portal-auth.js",
+  "records": [
+    {
+      "before": "      telegramStart: \"Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập.\"",
+      "after": "      telegramStart: \"Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập.\",\n      validationRequired: \"Vui lòng điền thông tin này.\",\n      validationShort: \"Vui lòng nhập ít nhất {min} ký tự.\"",
+      "before_sha256": "277b31690365aa52996c795e2f34298ce622d66c2f24bc345727dfbb9d13c66b",
+      "after_sha256": "95af0cd0341c5ced20113a18a4e0a9da624fd1262ab65943292750e2b53d6699"
+    },
+    {
+      "before": "      telegramStart: \"Open Telegram to confirm, then return here to continue signing in.\"",
+      "after": "      telegramStart: \"Open Telegram to confirm, then return here to continue signing in.\",\n      validationRequired: \"Please fill out this field.\",\n      validationShort: \"Please enter at least {min} characters.\"",
+      "before_sha256": "5ae0964ba86f97e2f37ecbf1527efb730579a72e3ede4be9c30afd2d996a043f",
+      "after_sha256": "a8131310738b3d3d21cf3447e1a6fd35aec7e4388ff2a4a344e422258c422182"
+    },
+    {
+      "before": "      telegramStart: \"请打开 Telegram 确认，然后返回此处继续登录。\"",
+      "after": "      telegramStart: \"请打开 Telegram 确认，然后返回此处继续登录。\",\n      validationRequired: \"请填写此项。\",\n      validationShort: \"请至少输入 {min} 个字符。\"",
+      "before_sha256": "4229e3627a876d5824f89381ce6031dd0998674c3fe3cb690522c59ef861e26a",
+      "after_sha256": "8f56a16eb748589b9a48092effc9eef542692634cc3553c8897540af526544f8"
+    },
+    {
+      "before": "  async function submitAuth(form) {",
+      "after": "  function localizeAuthValidation(input, resetOnly) {\n    const form = input && typeof input.closest === \"function\" ? input.closest(\"form[data-portal-form]\") : null;\n    if (!form || !form.dataset || ![\"auth-login\", \"auth-register\"].includes(form.dataset.portalAction)\n      || !input.validity || typeof input.setCustomValidity !== \"function\") return;\n    const minimum = Number.isInteger(input.minLength) && input.minLength > 0 ? input.minLength : 0;\n    const shortMessage = minimum ? text.validationShort.replace(\"{min}\", String(minimum)) : \"\";\n    if (input.validity.customError && ![text.validationRequired, text.invalidEmail, shortMessage].includes(input.validationMessage)) return;\n    input.setCustomValidity(\"\");\n    if (resetOnly) return;\n    const message = input.validity.valueMissing ? text.validationRequired\n      : (input.type === \"email\" && input.validity.typeMismatch ? text.invalidEmail\n        : (input.validity.tooShort && minimum ? shortMessage : \"\"));\n    if (message) input.setCustomValidity(message);\n  }\n\n  async function submitAuth(form) {",
+      "before_sha256": "44b2fe3548950860e7d69462dcb59247f4cb6af5cbe364bdb988685521b52d3a",
+      "after_sha256": "6ecf34f7401ad15b7c92266cb14b32016f8609458da1d1ca5e45035b09f2f209"
+    },
+    {
+      "before": "  document.addEventListener(\"input\", (event) => {\n    if (event.target && event.target.name === \"email\") rememberEmailDraft();\n  });",
+      "after": "  document.addEventListener(\"invalid\", (event) => {\n    localizeAuthValidation(event.target, false);\n  }, true);\n  document.addEventListener(\"input\", (event) => {\n    localizeAuthValidation(event.target, true);\n    if (event.target && event.target.name === \"email\") rememberEmailDraft();\n  });",
+      "before_sha256": "56a845b4d32197d3752b90663515cac78024c91f388f442206256b4ef028c5e1",
+      "after_sha256": "aa7a22bcf0aaeb487775c730bee4d0b92420793d8eba5a62df0981398115b90e"
+    }
+  ],
+  "markers": [
+    "      validationRequired: \"Vui lòng điền thông tin này.\",",
+    "      validationRequired: \"Please fill out this field.\",",
+    "      validationRequired: \"请填写此项。\",",
+    "  function localizeAuthValidation(input, resetOnly) {",
+    "  document.addEventListener(\"invalid\", (event) => {"
+  ]
+}

@@ -10449,7 +10449,7 @@
         "copyfast_audio_asset_operations.py",
         "copyfast_audio_change_requests.py"
       ],
-      "occurrences": 1262,
+      "occurrences": 1265,
       "provider": "PayOS"
     },
     {
@@ -10701,7 +10701,7 @@
         "copyfast_image_operations.py",
         "copyfast_image_studio.py"
       ],
-      "occurrences": 2455,
+      "occurrences": 2461,
       "provider": "Telegram"
     }
   ],
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 765,
-  "source_files_scanned": 765,
-  "source_fingerprint_sha256": "5d3d695f92b78d38dfe96a551dc8618b1dc07f1c7fa349590d8dc3c79a0fc832",
+  "source_files_discovered": 767,
+  "source_files_scanned": 767,
+  "source_fingerprint_sha256": "43bac0379634fbd5a921f53bd65986ac23eaea3fd4b6aceb7fd831c802cc1bf2",
   "source_root": "repository-root",
   "ui_path_references": [
     {

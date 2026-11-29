@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 30/11/2026 — Lời nhắc trình duyệt, không đổi điều kiện nhập
+
+Đối chiếu field/primaryForm/submitAuth tại bản Web PR833 đã giao.
+Không có chức năng xác thực mới; chỉ sửa ngôn ngữ của lời nhắc sẵn có.
+
+| Trước | Bản sửa đang kiểm tra | Giữ nguyên |
+|---|---|---|
+| Chrome cài tiếng Việt trả lời Việt ở cả ba app locale | Ba lời nhắc dùng ngôn ngữ Web đã chọn | required/type/minLength/maxLength/autocomplete/novalidate |
+| Sửa nội dung cần bỏ lời nhắc cũ | Input chỉ xóa lời sở hữu | Lỗi custom riêng và lưu bản nháp thư điện tử |
+| MFA/form khác không thuộc phạm vi | Helper chỉ nhận login/register portal form | MFA, phần tử rời, form khác, submit/backend/session |
+
+Candidate27/27; Chrome thật9messages/9corrections/12guards/3ảnh,
+không gửi form hoặc tạo tài khoản/phiên. Tài liệu cũ coi locale trên nhãn
+form là đủ chưa phản ánh lời nhắc native; phạm vi mới khép đúng thiếu sót này.
+Chưa phát hành phần nhập liệu. PR833 đã có receipt/deploy/runtime đầy đủ;
+các dòng Telegram PENDING bên dưới là lịch sử. Toàn goal vẫn mở, motion cuối.
+
 ## 30/11/2026 — Lời Telegram, không đổi luồng xác minh
 
 Đối chiếu spec/plan Telegram30/11 và BASEace84172 đã giao quaPR832.

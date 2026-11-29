@@ -1,5 +1,26 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## Tiếp nối30/11/2026 — native validation locale
+
+PR833 đã giao đầy đủ: CI46291863197, Web46312325723,
+runtimeb232a63284cb85b89123f836e0177cf4d2d2db7e;18trang/456trạng thái/
+456ảnhhash,8nguồn/8+8+17tệp/3publicviews đạt,receiptIssue7259135886/
+PR7262955853 đọc lại đúng,bốn ôtick. Các mốc TelegramPENDING sau làlịch sử.
+
+- [x] NV-MESSAGES/CORRECT/BOUNDARY/RULES: haiAG4ExtraHighR1 exact5pairs,
+  primary27/27,216oldvalues+6new222,reviewkhôngfinding;actualChrome
+  9messages/9corrections/12guards/3PNG,0rows/submissions/errors,host0.
+- [x] NV-HISTORY/REGRESSION/METADATA: mộtaggregate35lệnh996Node/
+  578PythonPASS,2sameBASEfail/0new;history59Node58Python;
+  metadata180tệp32PASS/1POSIXcũ/0new,compile5exit0.
+- [ ] NV-DELIVERY: source/CI456ảnh/merge/Web/runtime/public/receipt.
+
+Chỉ UI lời nhắc login/register;nativeconstraints/submit/auth/backend/
+MFA/TG/draft/route/CSS/motion giữ. KhôngBot/engine/provider/ví/PayOS/
+ENV/productiondata. Không realauth hoặc wholegoalclaim.
+Authlifecycle/races/responsive/AX/device/Safari/offline/signedproduction
+vẫn mở;motion cuối. Spec/plan2026-11-30-auth-native-validation-locale.
+
 ## 29/11/2026 — PR830 đã giao; Register đang chốt
 
 - [x] PR830:CI46263522523 hai nhóm đạt/456PNG thực;Web46266837549,
