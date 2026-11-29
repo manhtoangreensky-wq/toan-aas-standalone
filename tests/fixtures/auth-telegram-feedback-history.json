@@ -1,0 +1,71 @@
+{
+  "base_sha": "ace841722e7618420bdd4a063762f35789bb620f",
+  "file": "static/portal/portal-auth.js",
+  "records": [
+    {
+      "before": "      telegramUnavailable: \"Hiện chưa thể đăng nhập bằng Telegram.\",",
+      "after": "      telegramUnavailable: \"Hiện chưa thể đăng nhập bằng Telegram.\",\n      telegramExpired: \"Yêu cầu đăng nhập Telegram đã hết hạn. Hãy bắt đầu lại.\",",
+      "before_sha256": "f10b132cf0750915bab2faf5126288ed35c403f57fb97b2169dd8d5d90b91c84",
+      "after_sha256": "c8dea3d7f641e624b6abf359fdc6563c3bf4949a9687fbc6df1805b17f58df6c"
+    },
+    {
+      "before": "      telegramUnavailable: \"Telegram sign-in is not available right now.\", telegramPending: \"A Telegram sign-in code is being created.\",",
+      "after": "      telegramUnavailable: \"Telegram sign-in is not available right now.\", telegramPending: \"A Telegram sign-in code is being created.\",\n      telegramExpired: \"This Telegram sign-in has expired. Please start again.\",",
+      "before_sha256": "e2cdb658dfa9b213d2a4f2bccf5eda850bf1d94053deccfe2a8f307272fcd67a",
+      "after_sha256": "8c08999913537e33397d60f9d38258b7fe044ef778be22a819a7c63e078c3972"
+    },
+    {
+      "before": "      telegramUnavailable: \"目前无法使用 Telegram 登录。\",",
+      "after": "      telegramUnavailable: \"目前无法使用 Telegram 登录。\",\n      telegramExpired: \"本次 Telegram 登录已过期，请重新开始。\",",
+      "before_sha256": "f8349b2accdf75038b27fdd93700196932a857152f6a577db0030e10f066b31b",
+      "after_sha256": "5642084d63ce340133a03170cef6e9ba8518b51e588a104926eac41bb751fe90"
+    },
+    {
+      "before": "      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (endpoint === \"/auth/register\" && payload.error_code === \"INVALID_EMAIL\"\n          ? text.invalidEmail : (knownMfaMessage || payload.message || text.genericError)));\n",
+      "after": "      const knownTelegramMessage = endpoint === \"/auth/telegram/login/status\" && payload.error_code === \"TELEGRAM_LOGIN_EXPIRED\"\n        ? text.telegramExpired : (endpoint === \"/auth/telegram/login/start\" && payload.error_code === \"TELEGRAM_LINK_CONFIGURATION_REQUIRED\"\n          ? text.telegramUnavailable : \"\");\n      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (endpoint === \"/auth/register\" && payload.error_code === \"INVALID_EMAIL\"\n          ? text.invalidEmail : (knownMfaMessage || knownTelegramMessage || payload.message || text.genericError)));\n",
+      "before_sha256": "e41b8df6c4022dced17a7cf0120ef8a71f63158909044f6dc04eb62d9bedcf6f",
+      "after_sha256": "d2345a93e7c69b46ce532e152fe7441bf7deec0c7ba57779afdacdc719fe149f"
+    },
+    {
+      "before": "      mfaSuccess: \"Bạn đã đăng nhập và xác minh thành công.\"",
+      "after": "      mfaSuccess: \"Bạn đã đăng nhập và xác minh thành công.\",\n      telegramStart: \"Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập.\"",
+      "before_sha256": "cd39fd46ef79c08fdc72cba1635f2131a76f552ad84b87297a8943ea16a0e3d9",
+      "after_sha256": "85aeaabc3c26b0e97a9582b3d8ec13995b5b4640cbbb49028f0b0adbeda7b18f"
+    },
+    {
+      "before": "      mfaSuccess: \"You have signed in and completed verification.\"",
+      "after": "      mfaSuccess: \"You have signed in and completed verification.\",\n      telegramStart: \"Open Telegram to confirm, then return here to continue signing in.\"",
+      "before_sha256": "05c185ec655b389aacc703ae0cb800f5879a40e210c59a57c100a9f41061c2ad",
+      "after_sha256": "6cee4c026c9d9b3260e2b20f76728304f8aec57cf32d4df72acd04433ea5d57a"
+    },
+    {
+      "before": "      mfaSuccess: \"您已登录并完成验证。\"",
+      "after": "      mfaSuccess: \"您已登录并完成验证。\",\n      telegramStart: \"请打开 Telegram 确认，然后返回此处继续登录。\"",
+      "before_sha256": "2851a229601530620742bc578377a7de2fbef86be26c4be67d4b2e226d72b57e",
+      "after_sha256": "4fe8054182ca78f5a2e3fd208127710ba756682a908ac25f5cdacfbd0b235537"
+    },
+    {
+      "before": "    toast(result.message);\n    window.location.assign(nextRoute() || \"/dashboard\");\n    return true;",
+      "after": "    toast(text.loginSuccess);\n    window.location.assign(nextRoute() || \"/dashboard\");\n    return true;",
+      "before_sha256": "b084a308e2187136ea23c8aefb9c0cc8cf3efae87884cdb21a29c6e9649f9a9e",
+      "after_sha256": "0d5089f106e74e3d65ffcc0b3f54ff0a25a03cf168a588b4534c01b6bd8443ab"
+    },
+    {
+      "before": "      toast(result.message || text.telegramWaiting);\n      schedulePolling();",
+      "after": "      toast(text.telegramStart);\n      schedulePolling();",
+      "before_sha256": "225fdcd7fc5ed76b1e5e6e0f08365d3e9b9b51f31738995ac8a42cd871efa886",
+      "after_sha256": "6e0564e4b56ad022aeb7d6a76da9ab56b3ea72ef8a40188190e1aaec04197c73"
+    }
+  ],
+  "markers": [
+    "      telegramExpired: \"Yêu cầu đăng nhập Telegram đã hết hạn. Hãy bắt đầu lại.\",",
+    "      telegramExpired: \"This Telegram sign-in has expired. Please start again.\",",
+    "      telegramExpired: \"本次 Telegram 登录已过期，请重新开始。\",",
+    "      const knownTelegramMessage = endpoint === \"/auth/telegram/login/status\" && payload.error_code === \"TELEGRAM_LOGIN_EXPIRED\"",
+    "      telegramStart: \"Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập.\"",
+    "      telegramStart: \"Open Telegram to confirm, then return here to continue signing in.\"",
+    "      telegramStart: \"请打开 Telegram 确认，然后返回此处继续登录。\"",
+    "    toast(text.loginSuccess);\n    window.location.assign(nextRoute() || \"/dashboard\");\n    return true;",
+    "      toast(text.telegramStart);"
+  ]
+}

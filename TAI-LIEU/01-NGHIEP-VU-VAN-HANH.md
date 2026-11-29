@@ -1,5 +1,37 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 30/11/2026 — MFA đã giao; hoàn thiện lời Telegram nhìn thấy được
+
+PR832 đã giao: CI `46284364909`, Web `46289842938`, runtime
+`ace841722e7618420bdd4a063762f35789bb620f`. Receipt Issue689/7258216101
+và PR832/7259775900 đọc lại đúng, 4 ô delivery đã tick.
+Các dòng MFA còn PENDING bên dưới là lịch sử trước giao.
+
+Ứng viên Telegram chỉ đổi lời khách nhìn thấy: status hết hạn yêu cầu
+bắt đầu lại; start chưa cấu hình dùng câu chưa thể đăng nhập bằng
+Telegram đã có. Khi start thành công, hướng dẫn mở Telegram/xác nhận/
+quay lại; khi complete thành công dùng loginSuccess đã duyệt.
+Không đổi cách xác thực hoặc coi start là đã đăng nhập.
+
+Hai Antigravity 4 ExtraHigh R1,9cặp/một tệp,0lỗi worker;210giá trị cũ
+và thứ tự giữ,thêm6=216. Candidate d6d4a2a8 đạt42case đúng target,
+review độc lập không finding. Lượt Root dùng sai biến nguồn đọc BASE
+21/21 bị loại khỏi số candidate; chỉ sửa runner,không sửa ứng dụng hoặc
+gọi lại worker và không tính lỗi worker.
+
+Sáu HTTP lỗi/6PNG với api/resumeTelegram/toast thật trích trong login DOM
+đã có;0app errors/unexpected,hostexit0,DBtạm0account/session/challenge.
+Expiredcookie tổng hợp chỉRAM,kýsecretdummychild;khôngchallenge thật.
+Không user-driven popup/Botcallback/real Telegram verification hoặc
+production session. Start/completion thành công chỉ boundary doubles.
+
+Unknown resume/missing challenge và hidden pending giữ nguyên.
+History9record/9marker dự kiến103Node/102Python,chưa chạy.
+Hồi quy/compile/metadata/remote/CI/merge/deploy TG còn PENDING.
+Không ENV/secret/Bot/engine/provider/ví/PayOS/productiondata/CSS/motion.
+Toàn goal vẫn mở:nativevalidation/lifecycle/draft/race/responsive/AX/
+thiết bị/Safari/offline/signed-production;motion cuối.
+
 ## 29/11/2026 — Register đã giao; đang hoàn thiện lời xác minh/đăng nhập
 
 PR831 đã giao: CI `46278339100`, Web `46281970042`, runtime

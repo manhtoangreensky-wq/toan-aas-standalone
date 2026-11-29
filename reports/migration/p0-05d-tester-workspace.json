@@ -44,9 +44,133 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-11-29",
-  "local_files_refresh_scope": "AUTH-MFA-FEEDBACK:10pairs/1app,183old+27new;39raw+6HTTP/DOMheld;749Node418Python pass/2sameBASEfail;history114Node113Python;158files metadata32pass/1unchangedPOSIXfail;compile5exit0;main/Issue689/22labels/noPR verified;delivery pending;no real factor/signed destination/production auth;motion last.",
+  "local_files_refreshed_at": "2026-11-30",
+  "local_files_refresh_scope": "AUTH-TELEGRAM-FEEDBACK:9pairs/1app,210old+6new;42valid-target+6HTTP/DOMheld;895Node520Python pass/2sameBASEfail;history103Node102Python;169files metadata32pass1unchangedPOSIX/compile5exit0;remote main/Issue689/22labels/PRempty verified;delivery pending;no realTelegram/Botcallback/production session;motion last.",
   "current_verification_session": {
+    "id": "AUTH-TELEGRAM-FEEDBACK-20261130",
+    "base_sha": "ace841722e7618420bdd4a063762f35789bb620f",
+    "branch": "codex/telegram-feedback-locale-20261130",
+    "tracker_issue": 689,
+    "build_contract": 7259135886,
+    "manifest": "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
+    "case_ids": [
+      "TG-ERRORS",
+      "TG-TOASTS",
+      "TG-GUARDS",
+      "TG-REAL",
+      "TG-HISTORY",
+      "TG-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "model": "gemini-4-hydrogen-xhigh",
+    "worker_invocations": 2,
+    "worker_round": "R1",
+    "worker_failures": 0,
+    "application_files": 1,
+    "exact_pairs": 9,
+    "new_locale_values": 6,
+    "old_dictionary_values_unchanged": 210,
+    "dictionary_values_total": 216,
+    "application_lf_sha256": {
+      "static/portal/portal-auth.js": "d6d4a2a82107e920ac97fe94444655ac2f905af6a37be048e3d3a35961b15479"
+    },
+    "coordinator_application_logic_authored": 0,
+    "mechanical_integration": "PASS_READ_ONLY_BYTE_EXACT_ATTESTATION",
+    "primary_passed": 42,
+    "primary_failed": 0,
+    "primary_collection_errors": 0,
+    "primary_scope": "First valid candidate-target aggregate; actual UI functions with boundary doubles, not real Telegram verification",
+    "coordinator_harness_correction": {
+      "kind": "WRONG_SOURCE_ENVIRONMENT_NAME",
+      "previous_attempt_tested": "Unchanged repository BASE, not candidate",
+      "previous_base_passed": 21,
+      "previous_base_failed": 21,
+      "previous_pass_not_counted_as_candidate": true,
+      "worker_failure": false,
+      "candidate_application_bytes_changed": 0,
+      "worker_called_again": false
+    },
+    "actual_failure_http_dom_cases": 6,
+    "actual_png": 6,
+    "native_ui_scope": "Actual extracted api/resumeTelegram/toast in mounted public login DOM; not user-driven popup",
+    "expired_fixture": "RAM-only synthetic cookie signed with fake child secret; no real challenge row",
+    "temporary_account_rows": 0,
+    "temporary_session_rows": 0,
+    "temporary_telegram_challenge_rows": 0,
+    "native_page_or_console_errors": 0,
+    "native_unexpected_requests": 0,
+    "temporary_host_exit": 0,
+    "telegram_verification": "NOT_TESTED",
+    "bot_callback": "NOT_TESTED",
+    "user_driven_popup_flow": "NOT_TESTED",
+    "start_completion_success": "BOUNDARY_DOUBLE_TESTS_ONLY",
+    "production_authentication": "NOT_TESTED",
+    "application_review": "NO_FINDINGS_CANDIDATE_ONLY",
+    "primary_and_native_held_by_exact_candidate_hash": true,
+    "unknown_resume_hidden_pending": "UNCHANGED",
+    "history_records_planned": 9,
+    "history_markers_planned": 9,
+    "fixture_sha256": "c958f79513e7d0ad4758f5e90a6c621d10f8079fd7ec1ed3db349cd15e10470f",
+    "history_node_expected": 103,
+    "history_python_expected": 102,
+    "history_verification": "NODE_103_PASS_PYTHON_102_COLLECTED_NO_FAILURES_IN_AGGREGATE",
+    "history_review": "NO_FINDINGS",
+    "regression": "ONE_AGGREGATE_COMPLETE_WITH_TWO_MEASURED_BASELINE_FAILURES",
+    "related_node_passed": 895,
+    "related_node_failed": 0,
+    "related_python_passed": 520,
+    "related_python_baseline_equivalent_failures": 2,
+    "related_python_new_failures": 0,
+    "new_node_pressure_passed": 103,
+    "new_python_pressure_passed": 102,
+    "new_python_pressure_evidence": "102 actual collected IDs, no failures in new file within completed aggregate; no test rerun",
+    "popup_order_cases_passed": 4,
+    "old_pins_fixtures_assertions_check": "PASS_EXACT_COMPOSITION_ALL_116_OLD_FIXTURES_HELD",
+    "compile": "PASS",
+    "compiled_python_files": 5,
+    "compile_exit": 0,
+    "metadata_verification": "32_PASS_ONE_UNCHANGED_WINDOWS_POSIX_FAILURE",
+    "metadata_files_measured": 169,
+    "metadata_new_failures": 0,
+    "remote_precheck": "PASS_DIRECT_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
+    "remote_revalidation": {
+      "repo": "manhtoangreensky-wq/toan-aas-standalone",
+      "main": "ace841722e7618420bdd4a063762f35789bb620f",
+      "issue": 689,
+      "issue_state": "OPEN",
+      "label_count": 22,
+      "existing_branch_prs": [],
+      "github_mutations": 0
+    },
+    "ci": "PENDING_EXACT_HEAD",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_production_ui": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "motion": "LAST_STEP_OPEN",
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0
+  },
+  "prior_auth_mfa_feedback_verification_session": {
+    "final_delivery": {
+      "pr": 832,
+      "runtime_sha": "ace841722e7618420bdd4a063762f35789bb620f",
+      "ci": "46284364909",
+      "deploy": "46289842938",
+      "issue_receipt": 7258216101,
+      "pr_receipt": 7259775900,
+      "body_exact": true,
+      "pr_checklist_ticked": 4,
+      "public_live_views": 3,
+      "full_mfa_authentication": "NOT_TESTED",
+      "production_authentication": "NOT_TESTED",
+      "signed_destination": "NOT_TESTED",
+      "signed_production_ui": "NOT_TESTED",
+      "whole_goal_complete": false,
+      "readback_at": "2026-11-29T17:32:46.833Z",
+      "receipt_sha256": "ea58a98911daf9da1a96ff34c85dcbfeb5c222565066686ddbc13144222fcecb"
+    },
     "id": "AUTH-MFA-FEEDBACK-20261129",
     "base_sha": "966d4a2b4d4e6b1bb6b50880152e4c57f114956d",
     "branch": "codex/mfa-feedback-locale-20261129",
@@ -1341,21 +1465,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 421,
-      "bytes": 29742,
-      "sha256": "ef2f1466610510c644f9ea10084cd8a119588f60af6a55a9bf1dd906ec064ae5"
+      "lines": 423,
+      "bytes": 30019,
+      "sha256": "7c25bc4d46921cd244301ab00af159d8e45f236ca90cb95278be7e1abe5b4c73"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2350,
-      "bytes": 243888,
-      "sha256": "80aa7382295513deef15fb52a36bb51f1a202a1a2837031e5aee8415886670da"
+      "lines": 2368,
+      "bytes": 245761,
+      "sha256": "11bb996de8ce633dc85e4d4310dd5b1b6555abbaef256437c792d0985b7d3c32"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 907,
-      "bytes": 67784,
-      "sha256": "b266f4f6fd82de48253fd5ea9c432f66a961cace73f1fae94e7105c879e9c8c5"
+      "lines": 932,
+      "bytes": 69268,
+      "sha256": "832928d40123fc3a762b554310e857859c7bbe3668c9e7022af859b7c0ad4be6"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1398,6 +1522,12 @@
       "lines": 40,
       "bytes": 2268,
       "sha256": "e0f2ae22b7e72ca05c9fcff2832da1cf0501cae44960e78079c03c6b0f976def"
+    },
+    {
+      "path": "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
+      "lines": 75,
+      "bytes": 4697,
+      "sha256": "b5b96856e1b2c910bdecc29cb98fbbc8d0ba51cac6670a7be76f22722013c581"
     },
     {
       "path": "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
@@ -1461,15 +1591,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4520,
-      "bytes": 325338,
-      "sha256": "4c9c112777b0c8a9a42aae80d90c3a0e50c9e79e59325cbd1369758fceaa97e8"
+      "lines": 4552,
+      "bytes": 327295,
+      "sha256": "14607b593d6db33175ef6cdea480769a74190de4a5e444d7a6c6ddbec55aecb6"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3423,
-      "bytes": 287099,
-      "sha256": "a6d8d5cfbacd3b8153851740043536fa96b52b234f9c504401bb9ef8561057d3"
+      "lines": 3445,
+      "bytes": 289055,
+      "sha256": "e775b53b9ad72f20111faff4a606923402ead8797411aebeaebcc053fada4935"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -1515,9 +1645,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 520,
-      "bytes": 32499,
-      "sha256": "ef13780339c76c915b232caab947cc1943548dfc3f9e65f4dacfba145d3939df"
+      "lines": 533,
+      "bytes": 33175,
+      "sha256": "398f0dc8a071c318fa45ceaf8834709ade1875943623937e0e02a986ebb143c4"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -1614,6 +1744,12 @@
       "lines": 47,
       "bytes": 2813,
       "sha256": "d3a6293a2598f1bb8bcb3e242a4502b55d3c1e6b18b6c580b59fb499a4736763"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-30-telegram-feedback-locale.md",
+      "lines": 49,
+      "bytes": 2596,
+      "sha256": "295fd53c12fbc05025eba7535b318a6adb74a4714eef9d1046cf9f165b79b08b"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -1748,10 +1884,16 @@
       "sha256": "00a5158bb3f811a2c8605ef25ae42776e8f759a08fd8d88c72f0136e9c042611"
     },
     {
+      "path": "docs/superpowers/specs/2026-11-30-telegram-feedback-locale.md",
+      "lines": 81,
+      "bytes": 4421,
+      "sha256": "737abdf9e2fdbad44de7fbf3ce98aec3144793ff08c5bb7e7fb7535df97933d5"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3814,
-      "bytes": 293229,
-      "sha256": "536f1a258a60794ad844a3bad5abac7fd7eecd13b4cf6e8b55d48fbc4145c08e"
+      "lines": 3840,
+      "bytes": 294744,
+      "sha256": "158a172e7ba2682c01772872da647168cf31ed1324ecf31021097f2c94c429cb"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -1788,6 +1930,12 @@
       "lines": 61,
       "bytes": 3030,
       "sha256": "64e6be6076627204cccce4900076f09c805e742ba263a77a3f4c06c29956f8c2"
+    },
+    {
+      "path": "reports/prepush/AUTH-TELEGRAM-FEEDBACK-20261130.md",
+      "lines": 44,
+      "bytes": 2285,
+      "sha256": "c3b60f2e2811e4a0bfc353384d1e4b63ceaef34c3fcb1d49346e228a3d6c8d15"
     },
     {
       "path": "reports/prepush/CUSTOMER-LANGUAGE-CLEANUP-20261128.md",
@@ -1881,9 +2029,9 @@
     },
     {
       "path": "static/portal/portal-auth.js",
-      "lines": 722,
-      "bytes": 49251,
-      "sha256": "391379680054acc999860e0a28b9b8efb22e8bf356fb8d161079d2fd6ae50275"
+      "lines": 731,
+      "bytes": 50129,
+      "sha256": "d6d4a2a82107e920ac97fe94444655ac2f905af6a37be048e3d3a35961b15479"
     },
     {
       "path": "static/portal/portal-i18n.js",
@@ -1941,9 +2089,9 @@
     },
     {
       "path": "tests/auth-mfa-feedback-history.test.mjs",
-      "lines": 54,
-      "bytes": 3226,
-      "sha256": "0193d667ec0015911f70dface6b4d8bba4d066c5a29a5dcffc8a4f893d2872e0"
+      "lines": 55,
+      "bytes": 3372,
+      "sha256": "cf2b44c8e3e53437d16b0b5552025c39476be0082dc387e5ab497d67318fdc33"
     },
     {
       "path": "tests/auth-register-feedback-history.test.mjs",
@@ -1962,6 +2110,24 @@
       "lines": 53,
       "bytes": 4300,
       "sha256": "e3a39d25856fd7e14e782ff5494bd2b312d4a76a7f2f5531a9aa4c2bac9f5d0d"
+    },
+    {
+      "path": "tests/auth-telegram-errors-locale.test.mjs",
+      "lines": 76,
+      "bytes": 5628,
+      "sha256": "30334502982506d6da01969b95b6c4ec01c8623a3b1c26de7dea36316027d1e9"
+    },
+    {
+      "path": "tests/auth-telegram-feedback-history.test.mjs",
+      "lines": 54,
+      "bytes": 3245,
+      "sha256": "ca79d847a423cf5eec7c679cd6799759e5e9f21c139128d0b7f5968207f70554"
+    },
+    {
+      "path": "tests/auth-telegram-toasts-locale.test.mjs",
+      "lines": 76,
+      "bytes": 6061,
+      "sha256": "199a8480b999de739466e75224b19b4f4cd831eed460676240c4ff07050554eb"
     },
     {
       "path": "tests/customer-language-cleanup-history.test.mjs",
@@ -2018,6 +2184,12 @@
       "sha256": "7846dc8c8c52b34269e981fb85a859e784a8d10631d72731ebf1f41d79481fa5"
     },
     {
+      "path": "tests/fixtures/auth-telegram-feedback-history.json",
+      "lines": 71,
+      "bytes": 5981,
+      "sha256": "c958f79513e7d0ad4758f5e90a6c621d10f8079fd7ec1ed3db349cd15e10470f"
+    },
+    {
       "path": "tests/fixtures/customer-language-cleanup-history.json",
       "lines": 603,
       "bytes": 45402,
@@ -2061,15 +2233,21 @@
     },
     {
       "path": "tests/helpers/auth-mfa-feedback-historical.mjs",
-      "lines": 31,
-      "bytes": 1754,
-      "sha256": "cb7c71d77b522f8abcfee77a5ac29d78d87e87741a1d9ce4bf5bf973d4819267"
+      "lines": 33,
+      "bytes": 1911,
+      "sha256": "91ba2eafad8052f8888b06ae77be6bfd14e0a59e99e4c24dc88c68d0af8dde4e"
     },
     {
       "path": "tests/helpers/auth-register-feedback-historical.mjs",
       "lines": 33,
       "bytes": 1909,
       "sha256": "78a3c881a99e9ab1d9a1a0f4adfffeedc52f41424a5cceadf5bdb2fdfed0cc73"
+    },
+    {
+      "path": "tests/helpers/auth-telegram-feedback-historical.mjs",
+      "lines": 31,
+      "bytes": 1767,
+      "sha256": "525c846380e39193595c8c077b6881c30092221cca60065637fa674bb5a94d08"
     },
     {
       "path": "tests/helpers/auth_login_error_historical.py",
@@ -2079,15 +2257,21 @@
     },
     {
       "path": "tests/helpers/auth_mfa_feedback_historical.py",
-      "lines": 34,
-      "bytes": 1645,
-      "sha256": "29b24e20cb479db0a2a03543488ef89a4b56d8cf626c7c7761c09e230d73d5ff"
+      "lines": 36,
+      "bytes": 1814,
+      "sha256": "84fc5ce9385a2c68ba86d61e400737179750663a2175edd796b265a2c6e1aaab"
     },
     {
       "path": "tests/helpers/auth_register_feedback_historical.py",
       "lines": 36,
       "bytes": 1812,
       "sha256": "a7db5832488626eadb12619f569c43475a049406c913a84892e9894418c5375f"
+    },
+    {
+      "path": "tests/helpers/auth_telegram_feedback_historical.py",
+      "lines": 34,
+      "bytes": 1658,
+      "sha256": "32075b08f1486b8d54e037d956da448b03ec47ad20edbd49ca2b7a9759047210"
     },
     {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
@@ -2223,15 +2407,21 @@
     },
     {
       "path": "tests/test_auth_mfa_feedback_historical.py",
-      "lines": 70,
-      "bytes": 3268,
-      "sha256": "20d0c6e9686aed3f06242b3450ea85c120ad7f9ef818c7838d62a861c374b393"
+      "lines": 71,
+      "bytes": 3417,
+      "sha256": "e333d962847671813ef8cac74802aff5b1c4f982d98c3dbb1913de0cf074da48"
     },
     {
       "path": "tests/test_auth_register_feedback_historical.py",
       "lines": 68,
       "bytes": 3310,
       "sha256": "f06428949f023ae9a7b77d3c3b144277a0f4b3ec01e39dc3d1646fb689c9e7b1"
+    },
+    {
+      "path": "tests/test_auth_telegram_feedback_historical.py",
+      "lines": 70,
+      "bytes": 3295,
+      "sha256": "034275c635f1e057e62f5647afc95d0ebddb7270ceda2190847a6aaa536427ab"
     },
     {
       "path": "tests/test_customer_language_cleanup_historical.py",
@@ -2284,6 +2474,22 @@
     "github_mutations": 0
   },
   "active_release": {
+    "id": "AUTH-TELEGRAM-FEEDBACK-20261130",
+    "base_sha": "ace841722e7618420bdd4a063762f35789bb620f",
+    "case_count": 6,
+    "case_ids": [
+      "TG-ERRORS",
+      "TG-TOASTS",
+      "TG-GUARDS",
+      "TG-REAL",
+      "TG-HISTORY",
+      "TG-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "manifest": "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
+    "signed_ui_live": "NOT_TESTED"
+  },
+  "prior_auth_mfa_feedback_active_release": {
     "id": "AUTH-MFA-FEEDBACK-20261129",
     "base_sha": "966d4a2b4d4e6b1bb6b50880152e4c57f114956d",
     "case_count": 6,

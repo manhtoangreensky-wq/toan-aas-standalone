@@ -59,6 +59,7 @@
       mfaFailed: "Chưa thể hoàn tất xác minh. Hãy thử lại.",
       telegramButtonTitle: "Tạo mã đăng nhập và mở Telegram @toanaasbot", telegramButtonLabel: "Đăng nhập bằng Telegram",
       telegramUnavailable: "Hiện chưa thể đăng nhập bằng Telegram.",
+      telegramExpired: "Yêu cầu đăng nhập Telegram đã hết hạn. Hãy bắt đầu lại.",
       telegramPending: "Mã đăng nhập Telegram đang được tạo. Vui lòng chờ phản hồi.",
       telegramWaiting: "Đang chờ bạn xác nhận trong Telegram.", mfaTitle: "Mật khẩu đã được xác minh",
       mfaBody: "Nhập mã 6 số từ ứng dụng xác thực, hoặc một mã khôi phục.",
@@ -66,7 +67,8 @@
       loginDenied: "Địa chỉ thư điện tử hoặc mật khẩu không đúng.",
       invalidEmail: "Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.",
       loginSuccess: "Bạn đã đăng nhập thành công.",
-      mfaSuccess: "Bạn đã đăng nhập và xác minh thành công."
+      mfaSuccess: "Bạn đã đăng nhập và xác minh thành công.",
+      telegramStart: "Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập."
     },
     en: {
       brand: "Workspace", back: "Overview", language: "Interface language", login: "Sign in",
@@ -103,13 +105,15 @@
       mfaFailed: "We couldn't complete verification. Please try again.",
       telegramButtonTitle: "Create a sign-in code and open Telegram @toanaasbot", telegramButtonLabel: "Sign in with Telegram",
       telegramUnavailable: "Telegram sign-in is not available right now.", telegramPending: "A Telegram sign-in code is being created.",
+      telegramExpired: "This Telegram sign-in has expired. Please start again.",
       telegramWaiting: "Waiting for you to confirm in Telegram.", mfaTitle: "Password verified",
       mfaBody: "Enter the six-digit authenticator code or a recovery code.", mfaCode: "Authenticator or recovery code",
       mfaSubmit: "Verify and sign in", mfaCancel: "Cancel and sign in again",
       loginDenied: "The email address or password is incorrect.",
       invalidEmail: "Please enter a valid email address.",
       loginSuccess: "You have signed in successfully.",
-      mfaSuccess: "You have signed in and completed verification."
+      mfaSuccess: "You have signed in and completed verification.",
+      telegramStart: "Open Telegram to confirm, then return here to continue signing in."
     },
     zh: {
       brand: "工作空间", back: "产品介绍", language: "界面语言", login: "登录", register: "创建账户",
@@ -145,13 +149,15 @@
       mfaFailed: "暂时无法完成验证，请重试。",
       telegramButtonTitle: "生成登录码并打开 Telegram @toanaasbot", telegramButtonLabel: "使用 Telegram 登录",
       telegramUnavailable: "目前无法使用 Telegram 登录。",
+      telegramExpired: "本次 Telegram 登录已过期，请重新开始。",
       telegramPending: "正在创建 Telegram 登录码。", telegramWaiting: "请在 Telegram 中确认登录。",
       mfaTitle: "密码已验证", mfaBody: "请输入六位身份验证器代码或恢复代码。", mfaCode: "身份验证器或恢复代码",
       mfaSubmit: "验证并登录", mfaCancel: "取消并重新登录",
       loginDenied: "邮箱或密码不正确。",
       invalidEmail: "请输入有效的邮箱地址。",
       loginSuccess: "您已成功登录。",
-      mfaSuccess: "您已登录并完成验证。"
+      mfaSuccess: "您已登录并完成验证。",
+      telegramStart: "请打开 Telegram 确认，然后返回此处继续登录。"
     }
   }[locale];
   const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
@@ -280,9 +286,12 @@
       const knownMfaMessage = (endpoint === "/auth/login/mfa" || (endpoint === "/auth/login" && payload.error_code === "WEB_TOTP_MFA_UNAVAILABLE"))
         && typeof payload.error_code === "string" && Object.prototype.hasOwnProperty.call(mfaMessages, payload.error_code)
         ? mfaMessages[payload.error_code] : "";
+      const knownTelegramMessage = endpoint === "/auth/telegram/login/status" && payload.error_code === "TELEGRAM_LOGIN_EXPIRED"
+        ? text.telegramExpired : (endpoint === "/auth/telegram/login/start" && payload.error_code === "TELEGRAM_LINK_CONFIGURATION_REQUIRED"
+          ? text.telegramUnavailable : "");
       const error = new Error(endpoint === "/auth/login" && payload.error_code === "LOGIN_DENIED"
         ? text.loginDenied : (endpoint === "/auth/register" && payload.error_code === "INVALID_EMAIL"
-          ? text.invalidEmail : (knownMfaMessage || payload.message || text.genericError)));
+          ? text.invalidEmail : (knownMfaMessage || knownTelegramMessage || payload.message || text.genericError)));
       error.payload = payload;
       throw error;
     }
@@ -616,7 +625,7 @@
   async function completeTelegram() {
     stopPolling();
     const result = await api("/auth/telegram/login/complete", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
-    toast(result.message);
+    toast(text.loginSuccess);
     window.location.assign(nextRoute() || "/dashboard");
     return true;
   }
@@ -661,7 +670,7 @@
         if (popup && !popup.closed) popup.location.href = deepLink;
         else window.location.assign(deepLink);
       } else if (popup && !popup.closed) popup.close();
-      toast(result.message || text.telegramWaiting);
+      toast(text.telegramStart);
       schedulePolling();
     } catch (error) {
       if (popup && !popup.closed) popup.close();

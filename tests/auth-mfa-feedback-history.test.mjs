@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {authMfaFeedbackHistoricalSource as inverse} from "./helpers/auth-mfa-feedback-historical.mjs";
+import {authTelegramFeedbackHistoricalSource} from "./helpers/auth-telegram-feedback-historical.mjs";
 const file = "static/portal/portal-auth.js", base = "966d4a2b4d4e6b1bb6b50880152e4c57f114956d";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/auth-mfa-feedback-history.json", import.meta.url), "utf8"));
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = authTelegramFeedbackHistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed auth MFA feedback history/;
 test("ten records reconstruct actual committed BASE and preserve idempotence", () => {
   assert.equal(fixture.base_sha, base);assert.equal(fixture.records.length, 10);assert.equal(fixture.markers.length, 10);
