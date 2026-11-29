@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {authTelegramFeedbackHistoricalSource as inverse} from "./helpers/auth-telegram-feedback-historical.mjs";
+import {authNativeValidationHistoricalSource} from "./helpers/auth-native-validation-historical.mjs";
 const file = "static/portal/portal-auth.js", base = "ace841722e7618420bdd4a063762f35789bb620f";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/auth-telegram-feedback-history.json", import.meta.url), "utf8"));
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = authNativeValidationHistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed auth Telegram feedback history/;
 test("nine records reconstruct actual committed BASE and preserve idempotence", () => {
   assert.equal(fixture.base_sha, base);assert.equal(fixture.records.length, 9);assert.equal(fixture.markers.length, 9);

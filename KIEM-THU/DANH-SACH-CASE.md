@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-NATIVE-VALIDATION-20261130 — Issue #689/comment7260121766
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| NV-MESSAGES | nặng | Thiếu thư/sai định dạng/mật khẩu ngắn, VI/EN/ZH | Lời nhắc theo ngôn ngữ Web, native flags giữ | Primary27/27 và Chrome9 ca |
+| NV-CORRECT | nặng | Sửa thành thông tin hợp lệ | Xóa đúng lời nhắc, không tạo lỗi mới khi gõ | Chrome9 corrections |
+| NV-BOUNDARY | nặng | Lỗi riêng/form khác/MFA/ô rời | Không sửa ngoài login/register | Chrome12 guards; fixture DOM không phải MFA thật |
+| NV-RULES | nặng | Đối chiếu loại/required/min/max/form | Điều kiện nhập và gửi form giữ nguyên | Native attributes và source comparator;0submit |
+| NV-HISTORY | nặng | Thiếu/đổi/lặp/cắt dở/EOL/byte ngoài vùng | Chỉ bóc đúng5record/5marker, pin/assertion cũ giữ | Pinaa928bcd…; chưa chạy aggregate |
+| NV-DELIVERY | nặng | Nguồn→hồi quy→CI→merge→Web→đối chiếu | Có bằng chứng đúng bản ở mỗi bước | Chưa phát hành phần nhập liệu |
+
+PR833 đã giao: CI46291863197, Web46312325723, runtimeb232a632;
+receipt Issue7259135886/PR7262955853 đọc lại đúng. Những dòng Telegram
+PENDING bên dưới là lịch sử. Không suy auth thật từ kiểm lời nhắc.
+
 ## AUTH-TELEGRAM-FEEDBACK-20261130 — Issue #689/comment7259135886
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

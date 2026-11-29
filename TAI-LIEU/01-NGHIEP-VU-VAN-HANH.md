@@ -1,5 +1,26 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 30/11/2026 — Telegram đã giao; lời nhắc nhập liệu đúng ngôn ngữ
+
+PR833 đã merge và cập nhật riêng Web thành công. CI46291863197 đạt hai
+nhóm, 18 trang/456 trạng thái/456 ảnh thực; deploy46312325723, runtime
+b232a63284cb85b89123f836e0177cf4d2d2db7e. Tám hash nguồn/dịch vụ/health,
+8 tệp trực tiếp/8 có phiên bản/17 cache và ba trang công khai đạt.
+Receipt Issue689/7259135886 và PR833/7262955853 đọc lại đúng, bốn ô tick.
+Các dòng Telegram PENDING bên dưới là lịch sử trước giao.
+
+Phần đang hoàn thiện chỉ sở hữu ba lời nhắc nhập liệu ở đăng nhập/tạo
+tài khoản: thiếu thông tin, địa chỉ thư chưa hợp lệ, mật khẩu quá ngắn.
+Trước đây Chrome dùng ngôn ngữ cài đặt trên máy; nay dùng đúng VI/EN/ZH
+khách chọn trong Web. Điều kiện nhập, gửi form và xác thực không đổi.
+
+Hai Antigravity 4 Extra High lượt1, năm cặp trong một tệp; 216 giá trị cũ
+và thứ tự giữ, sáu mới = 222. Candidate27/27, review không finding.
+Chrome thật có chín thông báo/chín lần sửa hợp lệ/12 guard/ba ảnh;
+host tạm dừng exit0, không account/session/challenge/factor hay form submit.
+Đây không phải đăng nhập thật. Không động Bot/engine/provider/ví/PayOS/
+ENV/secret/dữ liệu khách/CSS/motion. Hồi quy/phát hành riêng còn mở.
+
 ## 30/11/2026 — MFA đã giao; hoàn thiện lời Telegram nhìn thấy được
 
 PR832 đã giao: CI `46284364909`, Web `46289842938`, runtime

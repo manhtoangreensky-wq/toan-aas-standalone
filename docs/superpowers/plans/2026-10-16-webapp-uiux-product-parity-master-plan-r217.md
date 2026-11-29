@@ -5,6 +5,23 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Tiếp nối30/11/2026 — PR833 đã giao; native input locale
+
+PR833 đã giao runtimeb232a63284cb85b89123f836e0177cf4d2d2db7e,
+CI46291863197 hai nhóm đạt/18trang/456bản ghi/456ảnh thật;
+Web46312325723 thành công. Tám nguồn/dịch vụ/health,8+8+17tệp
+và3publicVI/EN/ZH đạt. ReceiptIssue7259135886/PR7262955853 đọcđúng,
+bốn ôtick. Các dòng Telegram/MFA/Register PENDING dưới là lịch sử.
+
+Kế tiếp AUTH-NATIVE-VALIDATION-20261130,cùngIssue689/comment7260121766:
+hai AG4ExtraHighR1,5pairs/mộttệp,216oldvaluesheld,+6=222;candidate27/27,
+reviewkhôngfinding. Chrome9messages/9corrections/12guards/3ảnh đạt,
+host0/0rows/errors/egress/submissions. Root chỉ ghép đúngcandidate.
+Spec/plan30/11auth-native-validation-locale ghi scope/test-onlyhistory/
+regression/delivery;chưa phát hành phầnnhập liệu,khôngnhận auththật.
+Lifecycle/draft/race/responsive/AX/devices/Safari/offline/signedproduction
+còn mở theo thứ tự;motion cuối.
+
 ### Tiếp nối29/11/2026 — PR830 đã giao; lời tạo tài khoản
 
 PR830 giao runtime7fc8e31a686d007b607f2e6ffce28c0a024872c3,

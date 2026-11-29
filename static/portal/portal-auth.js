@@ -68,7 +68,9 @@
       invalidEmail: "Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.",
       loginSuccess: "Bạn đã đăng nhập thành công.",
       mfaSuccess: "Bạn đã đăng nhập và xác minh thành công.",
-      telegramStart: "Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập."
+      telegramStart: "Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập.",
+      validationRequired: "Vui lòng điền thông tin này.",
+      validationShort: "Vui lòng nhập ít nhất {min} ký tự."
     },
     en: {
       brand: "Workspace", back: "Overview", language: "Interface language", login: "Sign in",
@@ -113,7 +115,9 @@
       invalidEmail: "Please enter a valid email address.",
       loginSuccess: "You have signed in successfully.",
       mfaSuccess: "You have signed in and completed verification.",
-      telegramStart: "Open Telegram to confirm, then return here to continue signing in."
+      telegramStart: "Open Telegram to confirm, then return here to continue signing in.",
+      validationRequired: "Please fill out this field.",
+      validationShort: "Please enter at least {min} characters."
     },
     zh: {
       brand: "工作空间", back: "产品介绍", language: "界面语言", login: "登录", register: "创建账户",
@@ -157,7 +161,9 @@
       invalidEmail: "请输入有效的邮箱地址。",
       loginSuccess: "您已成功登录。",
       mfaSuccess: "您已登录并完成验证。",
-      telegramStart: "请打开 Telegram 确认，然后返回此处继续登录。"
+      telegramStart: "请打开 Telegram 确认，然后返回此处继续登录。",
+      validationRequired: "请填写此项。",
+      validationShort: "请至少输入 {min} 个字符。"
     }
   }[locale];
   const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
@@ -555,6 +561,21 @@
     return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(challengeId) && /^[A-Za-z0-9_-]{32,160}$/.test(token) && Number.isInteger(minutes) && minutes >= 1 && minutes <= 10 ? { challenge_id: challengeId, challenge_token: token } : null;
   }
 
+  function localizeAuthValidation(input, resetOnly) {
+    const form = input && typeof input.closest === "function" ? input.closest("form[data-portal-form]") : null;
+    if (!form || !form.dataset || !["auth-login", "auth-register"].includes(form.dataset.portalAction)
+      || !input.validity || typeof input.setCustomValidity !== "function") return;
+    const minimum = Number.isInteger(input.minLength) && input.minLength > 0 ? input.minLength : 0;
+    const shortMessage = minimum ? text.validationShort.replace("{min}", String(minimum)) : "";
+    if (input.validity.customError && ![text.validationRequired, text.invalidEmail, shortMessage].includes(input.validationMessage)) return;
+    input.setCustomValidity("");
+    if (resetOnly) return;
+    const message = input.validity.valueMissing ? text.validationRequired
+      : (input.type === "email" && input.validity.typeMismatch ? text.invalidEmail
+        : (input.validity.tooShort && minimum ? shortMessage : ""));
+    if (message) input.setCustomValidity(message);
+  }
+
   async function submitAuth(form) {
     if (!form.reportValidity()) return;
     const values = Object.fromEntries(new FormData(form).entries());
@@ -700,7 +721,11 @@
     if (action.dataset.portalAction === "start-telegram-login") startTelegram(action);
     if (action.dataset.portalAction === "auth-mfa-login-cancel") { state.mfa = null; render({ primary: true }); }
   });
+  document.addEventListener("invalid", (event) => {
+    localizeAuthValidation(event.target, false);
+  }, true);
   document.addEventListener("input", (event) => {
+    localizeAuthValidation(event.target, true);
     if (event.target && event.target.name === "email") rememberEmailDraft();
   });
   document.addEventListener("submit", (event) => {

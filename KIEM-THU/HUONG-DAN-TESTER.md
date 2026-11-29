@@ -1,5 +1,19 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — lời nhắc nhập liệu, 30/11/2026
+
+Đọc `PHIEN-AUTH-NATIVE-VALIDATION-20261130.md`, cùng Issue689/comment7260121766.
+Không tạo luồng kiểm thử, tài khoản khách hoặc Issue mới. Dùng dữ liệu tạm.
+Không gửi đăng ký/đăng nhập thật trong phạm vi kiểm câu chữ này.
+
+Kiểm ba lời nhắc theo ngôn ngữ Web đã chọn: bỏ trống ô thư, nhập địa chỉ
+chưa hợp lệ và nhập mật khẩu ngắn hơn12ký tự. Sửa nội dung hợp lệ phải hết
+lời nhắc. Điều kiện nhập cũ, form khác/MFA và lỗi riêng không bị thay đổi.
+Giữ bằng chứng candidate27/27 và native9/9corrections/12guards/3ảnh theo
+hash đã nghiệm thu, không chạy lại chỉ để cộng số. Hồi quy/CI/phát hành
+ghi số thực sau khi chạy. Chưa xác nhận đăng nhập thực tế hoặc production.
+PR833 đã giao đủ, không mở lại Telegram. Toàn goal mở, motion làm cuối.
+
 ## Phiên hiện tại — lời Telegram, 30/11/2026
 
 Đọc `PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md`, sáu case TG,
