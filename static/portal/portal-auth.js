@@ -56,7 +56,8 @@
       telegramWaiting: "Đang chờ bạn xác nhận trong Telegram.", mfaTitle: "Mật khẩu đã được xác minh",
       mfaBody: "Nhập mã 6 số từ ứng dụng xác thực, hoặc một mã khôi phục.",
       mfaCode: "Mã xác thực hoặc mã khôi phục", mfaSubmit: "Xác thực & đăng nhập", mfaCancel: "Hủy và đăng nhập lại",
-      loginDenied: "Địa chỉ thư điện tử hoặc mật khẩu không đúng."
+      loginDenied: "Địa chỉ thư điện tử hoặc mật khẩu không đúng.",
+      invalidEmail: "Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại."
     },
     en: {
       brand: "Workspace", back: "Overview", language: "Interface language", login: "Sign in",
@@ -89,7 +90,8 @@
       telegramWaiting: "Waiting for you to confirm in Telegram.", mfaTitle: "Password verified",
       mfaBody: "Enter the six-digit authenticator code or a recovery code.", mfaCode: "Authenticator or recovery code",
       mfaSubmit: "Verify and sign in", mfaCancel: "Cancel and sign in again",
-      loginDenied: "The email address or password is incorrect."
+      loginDenied: "The email address or password is incorrect.",
+      invalidEmail: "Please enter a valid email address."
     },
     zh: {
       brand: "工作空间", back: "产品介绍", language: "界面语言", login: "登录", register: "创建账户",
@@ -121,7 +123,8 @@
       telegramPending: "正在创建 Telegram 登录码。", telegramWaiting: "请在 Telegram 中确认登录。",
       mfaTitle: "密码已验证", mfaBody: "请输入六位身份验证器代码或恢复代码。", mfaCode: "身份验证器或恢复代码",
       mfaSubmit: "验证并登录", mfaCancel: "取消并重新登录",
-      loginDenied: "邮箱或密码不正确。"
+      loginDenied: "邮箱或密码不正确。",
+      invalidEmail: "请输入有效的邮箱地址。"
     }
   }[locale];
   const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
@@ -239,7 +242,8 @@
     try { payload = await response.json(); } catch (_) { payload = {}; }
     if (!response.ok || payload.ok !== true) {
       const error = new Error(endpoint === "/auth/login" && payload.error_code === "LOGIN_DENIED"
-        ? text.loginDenied : (payload.message || text.genericError));
+        ? text.loginDenied : (endpoint === "/auth/register" && payload.error_code === "INVALID_EMAIL"
+          ? text.invalidEmail : (payload.message || text.genericError)));
       error.payload = payload;
       throw error;
     }
@@ -513,7 +517,7 @@
         if (values.password !== values.confirm_password) throw new Error(text.mismatch);
         const result = await api("/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: values.email || "", password: values.password || "", display_name: values.name || "" }) });
         clearEmailDraft();
-        toast(result.message);
+        toast(text.registeredBody);
         window.location.assign(`/login?registered=1&lang=${locale}`);
       } else if (form.dataset.portalAction === "auth-mfa-login") {
         const code = String(values.code || "").trim().toUpperCase();

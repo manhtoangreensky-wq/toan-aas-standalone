@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {authLoginErrorHistoricalSource as inverse} from "./helpers/auth-login-error-historical.mjs";
+import {authRegisterFeedbackHistoricalSource} from "./helpers/auth-register-feedback-historical.mjs";
 const file = "static/portal/portal-auth.js", base = "3decca55d105169a50e2094393075dabfb7a5f05";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/auth-login-error-history.json", import.meta.url), "utf8"));
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = authRegisterFeedbackHistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed auth login error history/;
 test("four records reconstruct actual committed BASE and preserve idempotence", () => {
   let expected = before;

@@ -5,6 +5,26 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Tiếp nối29/11/2026 — PR830 đã giao; lời tạo tài khoản
+
+PR830 giao runtime7fc8e31a686d007b607f2e6ffce28c0a024872c3,
+CI46263522523 hai nhóm đạt/456ảnh thực;Web46266837549.
+Tám hash nguồn/dịch vụ/health/8direct/8versioned/17cache khớp;
+ba trang công khai/baảnhVI/EN/ZH390dark đạt,không POSTproduction.
+ReceiptIssue689/7254875478 vàPR830/7256497713 đọcđúng1844ký tự.
+
+Kế tiếp AUTH-REGISTER-FEEDBACK-LOCALE-01,cùngIssue689/7256220861:
+AntigravityR1năm cặp,ba khóa mới,giữ180giá trị cũ;workerfailures0.
+Raw12/12,review một lần,6HTTPthực/6ảnh,3account DBtạm,0error/
+egress/block,host0;Rootghépđúnghash4906f2b9. Related564Nodeunique/
+247Python đạt,2staticGitBASEfail cùngID,0mới;history59Node/
+58Python vàreviewriêngkhôngfinding. Đang chốtmetadata/phát hành.
+
+Ba audit AG đã trả kết quả thật,không cần đăng nhập lại. Telegram
+pending không-im-lặng chưa có người gọi ở publicUI nên không coi
+là lỗi hiển thị đã xác nhận. MFA/Telegramremaining/fullauth/draft/
+race/AX/device/Safari/offline/signedproduction vẫn mở;motioncuối.
+
 ### Tiếp nối 29/11/2026 — PR829 đã giao; đúng ngôn ngữ khi đăng nhập sai
 
 PR829 giao runtime `3decca55d105169a50e2094393075dabfb7a5f05`,

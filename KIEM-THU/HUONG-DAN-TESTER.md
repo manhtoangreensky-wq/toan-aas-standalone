@@ -1,5 +1,16 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — lời tạo tài khoản,29/11/2026
+
+Đọc `PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md`,sáu caseRFL.
+Chỉ dùng dữ liệu tạm,không đăng ký hoặc thử mật khẩu production.
+Kiểm lời báo địa chỉ chưa hợp lệ và lời sau khi gửi thành công ở
+VI/EN/ZH; câu xác nhận phải giữ “nếu chưa có tài khoản”,không tiết
+lộ đã tồn tại và không tự đăng nhập. Các lỗi/đường khác giữ nguyên.
+
+Giữ12bài và6HTTPcandidate đã đạt bằng hash4906f2b9;không kiểm lại
+chỉ để ghi sổ. PR830/đăng nhập sai đã giao,không chạy lại batch đó.
+
 ## Phiên hiện tại — thông báo đăng nhập sai, 29/11/2026
 
 Đọc `PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md`, năm case ALE.

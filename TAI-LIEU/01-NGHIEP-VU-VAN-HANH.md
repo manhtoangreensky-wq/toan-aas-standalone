@@ -1,5 +1,25 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Đăng nhập sai đã giao; hoàn thiện lời tạo tài khoản
+
+PR830 đã giao: kiểm46263522523,cập nhật Web46266837549,bản chạy
+`7fc8e31a686d007b607f2e6ffce28c0a024872c3`. Hai nhóm đạt,456 ảnh
+thật đã đối chiếu; nguồn/dịch vụ/tệp công khai khớp. Ba trang đăng
+nhập VI/EN/ZH xem chỉ-đọc đạt; không thử mật khẩu trên production.
+Receipt Issue689/7254875478 và PR830/7256497713 đã đọc lại.
+
+Ứng viên kế tiếp chỉ sửa lời tạo tài khoản. Lỗi địa chỉ chưa hợp lệ
+đã đo bằng HTTP thật ở cả ba giao diện; nay dùng câu đúng ngôn ngữ,
+không hiện “Email không hợp lệ” ở EN/ZH hoặc từ Email ở VI.
+Phản hồi thành công dùng lại lời có điều kiện sẵn có, không đưa câu
+mailbox/adapter ra cho khách. Không đổi phản hồi gốc của máy chủ.
+
+Một Antigravity R1,năm cặp,một tệp,ba khóa mới;180giá trị cũ giữ.
+12 bài API/handler và sáu lượt HTTP thực/6ảnh trong dữ liệu tạm đã
+đạt; ba tài khoản thử được tạo,không cấp cookie đăng nhập. Xóa mật
+khẩu/mở nút/clear draft và điều hướng giữ. Chưa phát hành ứng viên.
+Không backend,quyền,ENV,Bot/engine/provider/ví/PayOS/dữ liệu khách.
+
 ## 29/11/2026 — Bản câu chữ đã giao, tiếp tục thông báo đăng nhập sai
 
 PR #829 đã giao: kiểm `46254880947`, cập nhật Web `46258413504`,

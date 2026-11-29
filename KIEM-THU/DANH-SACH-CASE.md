@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-REGISTER-FEEDBACK-LOCALE-20261129 — Issue689/comment7256220861
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RFL-INVALID | nặng | Địa chỉ native chấp nhận nhưng backend từ chối,VI/EN/ZH | INVALID_EMAIL hiện lời tự nhiên đúng ngôn ngữ |3HTTPcandidate/3ảnh |
+| RFL-SUCCESS | nặng | Tạo tài khoản thử mới,VI/EN/ZH | Toast trước chuyển trang và notice sau chuyển đúng lời có điều kiện;không cookie đăng nhập |3HTTPsuccess/3ảnh,3account DBtạm |
+| RFL-GUARDS | nặng | LOGIN_DENIED/lỗi lạ/endpoint khác/success/HTTPfailure | Không dịch đoán hoặc đổi request/error.payload/nhánh khác |12rawAPI/submitAuth theo ledger |
+| RFL-REAL | nặng | Gửi form và xem password/button/clear draft/route | Cleanup và handoff thật giữ;không giả phản hồi API |6HTTPthật,0error/egress/block,hostexit0 |
+| RFL-HISTORY | nặng | Thiếu/đổi/lặp/cắt dở/EOL/byte ngoài vùng | Chỉ bóc đúng5record,pin/fixture/assertion cũ giữ |59Node/58Python,reviewriêng khôngfinding |
+| RFL-DELIVERY | nặng | Nguồn→CI/ảnh→merge→Web/runtime/assets/receipt | Bằng chứng từng bước và đúngtree | Chưa phát hành;phiênRFL |
+
+PR830 đã giao: CI46263522523,Web46266837549,runtime7fc8e31a,
+456ảnh;receiptIssue689/7254875478 vàPR830/7256497713 đã đọc lại.
+ALE bên dưới là lịch sử,không mở lại lượt kiểm đã đạt.
+
 ## AUTH-LOGIN-ERROR-LOCALE-20261129 — Issue #689/comment7254875478
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
