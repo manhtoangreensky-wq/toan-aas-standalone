@@ -10411,6 +10411,7 @@
         "KIEM-THU/DANH-SACH-CASE.md",
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
+        "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
@@ -10446,10 +10447,9 @@
         "copyfast_auth.py",
         "copyfast_autopilot.py",
         "copyfast_capability_hub.py",
-        "copyfast_channel_strategy.py",
-        "copyfast_community_trust.py"
+        "copyfast_channel_strategy.py"
       ],
-      "occurrences": 1248,
+      "occurrences": 1249,
       "provider": "PayOS"
     },
     {
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 753,
-  "source_files_scanned": 753,
-  "source_fingerprint_sha256": "9bef67c04d42012cc247f446f50321eb7db5e71a5e26995928fb027f44032dd6",
+  "source_files_discovered": 755,
+  "source_files_scanned": 755,
+  "source_fingerprint_sha256": "11354479c7274142851a6afee6a72f9b1e29639f7a21da1c8893143c90eb4ebb",
   "source_root": "repository-root",
   "ui_path_references": [
     {
