@@ -1,5 +1,19 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Tạo tài khoản, giữ đúng xác nhận có điều kiện
+
+Nguồn đối chiếu: register/submitAuth/API tại BASE7fc8e31a đã giao.
+
+| Trước | Ứng viên | Giữ nguyên |
+|---|---|---|
+| INVALID_EMAIL đi thẳng từ máy chủ ra toast | Chỉ endpointregister/mã này dùng VI/EN/ZH | Kiểm địa chỉ,backend,request/error.payload và mọi lỗi lạ |
+| Lời thành công có mailbox/adapter trước chuyển trang | Toast dùng registeredBody có điều kiện đã có | Không tiết lộ tài khoản tồn tại,không tạo phiên đăng nhập |
+| Register chuyển về login cùng ngôn ngữ,clear draft/mật khẩu | Sáu lượt HTTP thật đã đo,ba tài khoản DBtạm | Form,fields,MFA/Telegram/login/cookie/quyền |
+
+Ba khóa mới,năm cặp;một tệp,180giá trị cũ giữ. 12 bài đọc hàm thật
+và sáu lượt HTTP khác nhau đạt,không suy toàn bộ auth/providerLIVE.
+PR830/đăng nhập sai đã giao; bản tạo tài khoản mới chưa phát hành.
+
 ## 29/11/2026 — Thông báo sai thông tin, không đổi cách đăng nhập
 
 Nguồn gốc đối chiếu: `portal-auth.js` tại bản đang chạy

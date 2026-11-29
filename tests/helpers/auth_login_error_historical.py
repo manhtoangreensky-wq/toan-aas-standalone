@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from tests.helpers.auth_register_feedback_historical import auth_register_feedback_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures/auth-login-error-history.json").read_text(encoding="utf-8").replace("\r\n", "\n")
 assert hashlib.sha256(_raw.encode()).hexdigest() == "a519b7ce6bf7d6fdf7bdd896076ce770b3d71256310a12b270a4336496aa129f"
@@ -18,6 +19,7 @@ for _row in _fixture["records"]:
 def auth_login_error_historical_source(source: str, file: str) -> str:
     failure = "Unreviewed auth login error history"
     assert isinstance(source, str), failure
+    source = auth_register_feedback_historical_source(source, file)
     if file != _fixture["file"]:
         return source
     normalized = source.replace("\r\n", "\n")

@@ -1,0 +1,43 @@
+{
+  "base_sha": "7fc8e31a686d007b607f2e6ffce28c0a024872c3",
+  "file": "static/portal/portal-auth.js",
+  "records": [
+    {
+      "before": "      loginDenied: \"Địa chỉ thư điện tử hoặc mật khẩu không đúng.\"",
+      "after": "      loginDenied: \"Địa chỉ thư điện tử hoặc mật khẩu không đúng.\",\n      invalidEmail: \"Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.\"",
+      "before_sha256": "545aec3b8ecd7faef3ccac05dba8e0bffd1dbbfdb1c40023aa4753f86c550916",
+      "after_sha256": "2fa60c4617b6e1ef1d06e54778fd8787555e7ec821806400477a6b134d5eeb7a"
+    },
+    {
+      "before": "      loginDenied: \"The email address or password is incorrect.\"",
+      "after": "      loginDenied: \"The email address or password is incorrect.\",\n      invalidEmail: \"Please enter a valid email address.\"",
+      "before_sha256": "9510f17a80b7458c0f2ac49411843d4c197a0dc61d6ca3a85771f19554321430",
+      "after_sha256": "fd39b0b43322a2d3f737e1c5f6906782fb20a463323c3fa2d4f21559e7f7c222"
+    },
+    {
+      "before": "      loginDenied: \"邮箱或密码不正确。\"",
+      "after": "      loginDenied: \"邮箱或密码不正确。\",\n      invalidEmail: \"请输入有效的邮箱地址。\"",
+      "before_sha256": "ce0598f0280e41d27f6d3e180a95c011fbf77bb934a63fd7a2d343d76b2effb5",
+      "after_sha256": "9bbbf91e300006e72239d0bf7157bcbffe315ae414da85258ff874a7928601ec"
+    },
+    {
+      "before": "      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (payload.message || text.genericError));",
+      "after": "      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (endpoint === \"/auth/register\" && payload.error_code === \"INVALID_EMAIL\"\n          ? text.invalidEmail : (payload.message || text.genericError)));",
+      "before_sha256": "f30fe1954b23562e573c9d9947344587af6adeb93c530b8406e807d02af714f8",
+      "after_sha256": "6da662b0e6da85426380ed7a513537dea1c1b8f719670eaddd25479174771dd8"
+    },
+    {
+      "before": "        clearEmailDraft();\n        toast(result.message);\n        window.location.assign(`/login?registered=1&lang=${locale}`);",
+      "after": "        clearEmailDraft();\n        toast(text.registeredBody);\n        window.location.assign(`/login?registered=1&lang=${locale}`);",
+      "before_sha256": "2daa8941249f5cc4d863f692436f351293fa98518cc6043eee4f08a0376bb813",
+      "after_sha256": "102c885fd52f59664107d9465c128ef9b4a07b0069aae2f67ccfc744799bc970"
+    }
+  ],
+  "markers": [
+    "invalidEmail: \"Địa chỉ thư điện tử chưa hợp lệ. Vui lòng kiểm tra lại.\"",
+    "invalidEmail: \"Please enter a valid email address.\"",
+    "invalidEmail: \"请输入有效的邮箱地址。\"",
+    "endpoint === \"/auth/register\" && payload.error_code === \"INVALID_EMAIL\"",
+    "        clearEmailDraft();\n        toast(text.registeredBody);\n        window.location.assign(`/login?registered=1&lang=${locale}`);"
+  ]
+}

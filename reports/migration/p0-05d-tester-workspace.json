@@ -45,8 +45,96 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-11-29",
-  "local_files_refresh_scope": "AUTH-LOGIN-ERROR-LOCALE:one endpoint+code,3newkeys4pairs/1app;raw9actualHTTP3held;507relatedNode200Python2BASEfail;history48Node47Python;no backend/money/provider/ENV/data/motion.",
+  "local_files_refresh_scope": "AUTH-REGISTER-FEEDBACK-LOCALE:register known error+conditional success,3keys5pairs/1app;12raw6actualHTTPheld;564Node247Python2BASEfail;history59Node58Python;no backend/money/provider/ENV/data/motion.",
   "current_verification_session": {
+    "id": "AUTH-REGISTER-FEEDBACK-LOCALE-20261129",
+    "base_sha": "7fc8e31a686d007b607f2e6ffce28c0a024872c3",
+    "branch": "codex/register-feedback-locale-20261129",
+    "tracker_issue": 689,
+    "build_contract": 7256220861,
+    "manifest": "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
+    "case_ids": [
+      "RFL-INVALID",
+      "RFL-SUCCESS",
+      "RFL-GUARDS",
+      "RFL-REAL",
+      "RFL-HISTORY",
+      "RFL-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "model": "gemini-4-hydrogen-xhigh",
+    "worker_invocations": 1,
+    "worker_failures": 0,
+    "application_files": 1,
+    "exact_pairs": 5,
+    "new_locale_keys": 3,
+    "old_dictionary_values_unchanged": 180,
+    "application_lf_sha256": {
+      "static/portal/portal-auth.js": "4906f2b932e91d8a834dd55a04dde242275805856101534c0c6538a2a17b34c2"
+    },
+    "coordinator_application_logic_authored": 0,
+    "primary_passed": 12,
+    "actual_http_invalid_cases": 3,
+    "actual_http_success_cases": 3,
+    "actual_png": 6,
+    "actual_temporary_account_rows": 3,
+    "primary_and_browser_held_by_exact_candidate_hash": true,
+    "related_node_unique_passed": 564,
+    "related_node_ledger": "341 held +223 failed-or-uncollected-only recovered",
+    "related_python_passed": 247,
+    "related_python_baseline_equivalent_failures": 2,
+    "related_python_new_failures": 0,
+    "new_node_pressure_passed": 59,
+    "new_python_pressure_passed": 58,
+    "fixture_sha256": "7846dc8c8c52b34269e981fb85a859e784a8d10631d72731ebf1f41d79481fa5",
+    "application_review": "NO_FINDINGS_ALREADY_COMPLETED",
+    "history_review": "NO_FINDINGS",
+    "old_pins_fixtures_assertions_held": true,
+    "metadata_files_measured": 147,
+    "metadata_passed": 32,
+    "metadata_windows_baseline_equivalent_failures": 1,
+    "metadata_new_failures": 0,
+    "compiled_python_files": 5,
+    "compile_exit": 0,
+    "remote_precheck": "PASS_DIRECT_CLI_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
+    "remote_revalidation": {
+      "at": "2026-11-29T15:18:24Z",
+      "repo": "manhtoangreensky-wq/toan-aas-standalone",
+      "main": "7fc8e31a686d007b607f2e6ffce28c0a024872c3",
+      "issue": 689,
+      "issue_state": "OPEN",
+      "label_count": 22,
+      "existing_branch_prs": [],
+      "github_mutations": 0,
+      "method": "Direct individual CLI reads after wrapper approval-timeout; no permission settings or authentication changed"
+    },
+    "ci": "PENDING_EXACT_HEAD",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_production_ui": "NOT_TESTED",
+    "other_server_feedback_locale": "OPEN",
+    "whole_goal_complete": false,
+    "motion": "LAST_STEP_OPEN",
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0
+  },
+  "prior_auth_login_error_verification_session": {
+    "final_delivery": {
+      "pr": 830,
+      "tested_head": "d9c6556175122662f62725d38fc305baff366e1d",
+      "runtime_sha": "7fc8e31a686d007b607f2e6ffce28c0a024872c3",
+      "tree": "84ac836018cb2a34d5acc26bd4ec7fea7040857f",
+      "ci": 46263522523,
+      "deploy": 46266837549,
+      "png_hashes_verified": 456,
+      "public_live_views": 3,
+      "public_live_screens": 3,
+      "issue_receipt": 7254875478,
+      "pr_receipt": 7256497713,
+      "signed_production_ui": "NOT_TESTED",
+      "production_invalid_login": "NOT_TESTED"
+    },
     "id": "AUTH-LOGIN-ERROR-LOCALE-20261129",
     "base_sha": "3decca55d105169a50e2094393075dabfb7a5f05",
     "branch": "codex/login-error-locale-20261129",
@@ -1140,21 +1228,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 417,
-      "bytes": 29245,
-      "sha256": "17f5d250cb1d7d97dd8a20a9f028fe3ee01ffabf983c8983f65378037771563e"
+      "lines": 419,
+      "bytes": 29481,
+      "sha256": "290c130e2d47ae81ecda408a09bafbf4d7b07ece196ce1d25e01386bdc641898"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2318,
-      "bytes": 240482,
-      "sha256": "3f6ec88fb1d7d5ce3af5cb92be0209a6203d30699de7b9a87f0ffc2daacde796"
+      "lines": 2333,
+      "bytes": 241988,
+      "sha256": "0427ef293d612facf003537f03adcff434ef8b44f36cff223045ef7596f429ba"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 872,
-      "bytes": 65678,
-      "sha256": "142967f7d7d607776e5dede7b9a53df34cc1080cf4bc992c4f34cccffd49b7e3"
+      "lines": 883,
+      "bytes": 66344,
+      "sha256": "1c3aa9661cff2f784bb5ce5f6926a632104db05bb9e1daa240565d738bce179c"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1179,6 +1267,12 @@
       "lines": 65,
       "bytes": 3735,
       "sha256": "1840dc10af3d4e42da96b5046495cdce841d83bb077be2fa7be10ed8179c6be9"
+    },
+    {
+      "path": "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
+      "lines": 35,
+      "bytes": 2378,
+      "sha256": "b55a1b2ab6a6dc0a560a8af6a738e9f4ea54963defa437de4772b97a27692d93"
     },
     {
       "path": "KIEM-THU/PHIEN-AUTH-RETURN-20261128.md",
@@ -1248,15 +1342,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4472,
-      "bytes": 322231,
-      "sha256": "4a6c1d818508cb0d8d623462c76a508ec976ceecd861729b73f2cdabebbac506"
+      "lines": 4492,
+      "bytes": 323575,
+      "sha256": "e470e5ea72aa7805304659ef315a95050521d4ae75e264260f7880b50feae3e4"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3389,
-      "bytes": 284219,
-      "sha256": "3cea740af7e3af3feded143de4aea84f30ae734be28726bd67f2e9dd8de640fc"
+      "lines": 3403,
+      "bytes": 285261,
+      "sha256": "3122861ed4d5c4abf522cadd50a9fe5deee965353eb20fdc7e849d1e79d46990"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -1302,9 +1396,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 486,
-      "bytes": 30487,
-      "sha256": "467f2a35f91df92ae23493476a3c0a4b0c29d534f846fc2633b88de4dbe1e16c"
+      "lines": 506,
+      "bytes": 31651,
+      "sha256": "ceff265c2526166c69e69417c6ca40083378f8c850d8dd06cefe1806decc5007"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -1389,6 +1483,12 @@
       "lines": 56,
       "bytes": 3062,
       "sha256": "b9c1313edfa66bdb3e656f652e53394c0843e8bbe3697540ac8d10499cf9191a"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-29-register-feedback-locale.md",
+      "lines": 47,
+      "bytes": 2813,
+      "sha256": "d3a6293a2598f1bb8bcb3e242a4502b55d3c1e6b18b6c580b59fb499a4736763"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -1511,10 +1611,16 @@
       "sha256": "85979367824bc78c5b9f27c1a2722c0b4e48f40d2652aa53e8045ea2e893a065"
     },
     {
+      "path": "docs/superpowers/specs/2026-11-29-register-feedback-locale.md",
+      "lines": 94,
+      "bytes": 5588,
+      "sha256": "00a5158bb3f811a2c8605ef25ae42776e8f759a08fd8d88c72f0136e9c042611"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3767,
-      "bytes": 290269,
-      "sha256": "69b77522cd3caad4e8431a2923570b59b54430fe8bb452f745ff20060a637942"
+      "lines": 3784,
+      "bytes": 291288,
+      "sha256": "56291ec7da1726c6c6b4e2d853f52d5b61c768e2a7386023a676e969c66035a7"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -1533,6 +1639,12 @@
       "lines": 58,
       "bytes": 2999,
       "sha256": "e6312bf3d6539168a81374dde3cc58ad34a110a83f7024b3447e192892d8bb98"
+    },
+    {
+      "path": "reports/prepush/AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
+      "lines": 53,
+      "bytes": 2721,
+      "sha256": "f8a6a410d86479566e131e45b60a87cba561adc7c6f830b1b9a2c9e12e5692d3"
     },
     {
       "path": "reports/prepush/AUTH-RETURN-20261128.md",
@@ -1632,9 +1744,9 @@
     },
     {
       "path": "static/portal/portal-auth.js",
-      "lines": 679,
-      "bytes": 45894,
-      "sha256": "6f089b6d01efc88f120f15439fb0b8968e6f906ed689ffce4fb46ae2804fc3c0"
+      "lines": 683,
+      "bytes": 46221,
+      "sha256": "4906f2b932e91d8a834dd55a04dde242275805856101534c0c6538a2a17b34c2"
     },
     {
       "path": "static/portal/portal-i18n.js",
@@ -1674,15 +1786,27 @@
     },
     {
       "path": "tests/auth-login-error-history.test.mjs",
-      "lines": 53,
-      "bytes": 3101,
-      "sha256": "499e2b876e0344a9869c134dd7aa443834b70a5003943fe8ed5904e7448bf37c"
+      "lines": 54,
+      "bytes": 3247,
+      "sha256": "9b846199d208ad4f39723e81b8b30d530da25130fe8ab8c67d9e6d64d7135619"
     },
     {
       "path": "tests/auth-login-error-locale.test.mjs",
       "lines": 47,
       "bytes": 3384,
       "sha256": "f26863074bb2d7900ea28f1e484114c50157eda360369510140eedc2ee99b53d"
+    },
+    {
+      "path": "tests/auth-register-feedback-history.test.mjs",
+      "lines": 53,
+      "bytes": 3125,
+      "sha256": "bee8c2687e2094a71085f38254dca0ab5b7e38f2ec422e185a82a0305e2292e1"
+    },
+    {
+      "path": "tests/auth-register-feedback-locale.test.mjs",
+      "lines": 73,
+      "bytes": 5912,
+      "sha256": "3c82313f568b389d4a29a5beb4e152d891b4fb670e7f8e64169a04af91b9ffbc"
     },
     {
       "path": "tests/customer-language-cleanup-history.test.mjs",
@@ -1727,6 +1851,12 @@
       "sha256": "a519b7ce6bf7d6fdf7bdd896076ce770b3d71256310a12b270a4336496aa129f"
     },
     {
+      "path": "tests/fixtures/auth-register-feedback-history.json",
+      "lines": 43,
+      "bytes": 3099,
+      "sha256": "7846dc8c8c52b34269e981fb85a859e784a8d10631d72731ebf1f41d79481fa5"
+    },
+    {
       "path": "tests/fixtures/customer-language-cleanup-history.json",
       "lines": 603,
       "bytes": 45402,
@@ -1764,15 +1894,27 @@
     },
     {
       "path": "tests/helpers/auth-login-error-historical.mjs",
+      "lines": 33,
+      "bytes": 1906,
+      "sha256": "e3dfbcea57ec11aeb36c7de1085257111d840feb9cf58472ebed410fafcfff3d"
+    },
+    {
+      "path": "tests/helpers/auth-register-feedback-historical.mjs",
       "lines": 31,
-      "bytes": 1749,
-      "sha256": "de1e5e2fd73a8374d8c8050f6b7885c3e475f147d1e5d07faa61b5419484a38f"
+      "bytes": 1767,
+      "sha256": "b96474aaf7bdf9358406471237eafb9b2c1f58758cba1e9d29b8a81e7e701458"
     },
     {
       "path": "tests/helpers/auth_login_error_historical.py",
+      "lines": 36,
+      "bytes": 1809,
+      "sha256": "be5a4515d7438b1ec0c0702af587f419e54c45ebbeeac5f746f3e122302f0f85"
+    },
+    {
+      "path": "tests/helpers/auth_register_feedback_historical.py",
       "lines": 34,
-      "bytes": 1640,
-      "sha256": "bfda0edc1acdbff4d69e7955228c574128a36136fc48f28602d6bd43843b2a9d"
+      "bytes": 1658,
+      "sha256": "7fd8ca0c44c58b48a9d5242dc0913b7c0e06c59917e3baca2231b9983a0596c0"
     },
     {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
@@ -1902,9 +2044,15 @@
     },
     {
       "path": "tests/test_auth_login_error_historical.py",
+      "lines": 68,
+      "bytes": 3300,
+      "sha256": "275cc66ce4f26adf1735b031ea853d91d1e774116463df0e61fb3df131853394"
+    },
+    {
+      "path": "tests/test_auth_register_feedback_historical.py",
       "lines": 67,
-      "bytes": 3151,
-      "sha256": "a4cf7c19930d32f9e92158de79659fea3e406f5d3c35b1bc06697d5086507a86"
+      "bytes": 3176,
+      "sha256": "ed6da5bc195c901dbfc2b86aadaff60e37fa0f97c3fa482cd11dad572dcf638c"
     },
     {
       "path": "tests/test_customer_language_cleanup_historical.py",
@@ -1957,18 +2105,19 @@
     "github_mutations": 0
   },
   "active_release": {
-    "id": "AUTH-LOGIN-ERROR-LOCALE-20261129",
-    "base_sha": "3decca55d105169a50e2094393075dabfb7a5f05",
-    "case_count": 5,
+    "id": "AUTH-REGISTER-FEEDBACK-LOCALE-20261129",
+    "base_sha": "7fc8e31a686d007b607f2e6ffce28c0a024872c3",
+    "case_count": 6,
     "case_ids": [
-      "ALE-LOCALE",
-      "ALE-BOUNDARY",
-      "ALE-CLEANUP",
-      "ALE-HISTORY",
-      "ALE-DELIVERY"
+      "RFL-INVALID",
+      "RFL-SUCCESS",
+      "RFL-GUARDS",
+      "RFL-REAL",
+      "RFL-HISTORY",
+      "RFL-DELIVERY"
     ],
     "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
-    "manifest": "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
+    "manifest": "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
     "signed_ui_live": "NOT_TESTED"
   },
   "prior_media_audio_read_feedback_session": {

@@ -1,5 +1,22 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## 29/11/2026 — PR830 đã giao; Register đang chốt
+
+- [x] PR830:CI46263522523 hai nhóm đạt/456PNG thực;Web46266837549,
+  runtime7fc8e31a đúngtree84ac8360,tám nguồn/dịch vụ/healthkhớp,
+  publicassets8+8+17và3trang/3ảnhchỉGETđạt;receiptđãđọc lại.
+- [x] BaAGauditsREGISTER/MFA/Telegram terminal0;19quote có dẫn chứng,
+  trong đó1Rootexcerptcorrection,khôngworkerfail hoặc suy19lỗi riêng.
+- [x] RegisterR1:5pairs/3keys/1app,180oldvaluesheld,12rawvà6HTTP
+  thực/6ảnh/3account DBtạm đạt;reviewứngdụngmột lần,ghépđúngcandidate.
+- [x] Related564Nodeunique,247Python đạt/2BASEfailcùngID/0mới;
+  finitehistory59Node/58Python vàreviewriêngkhôngfinding.
+- [ ] Metadata/compile/provenance→PR/CIđúngHEAD/456ảnh→merge→
+  Web/runtime/assets/publicviews/receipt choRegister.
+- [ ] MFA/Telegram còn thiếu,nativevalidation/fullauth/draft/race/
+  responsive/AX/device/Safari/offline/signedproduction.
+- [ ] Motioncuối;WHOLE_GOAL_COMPLETE=NO.
+
 ## 29/11/2026 — PR829 đã giao; thông báo đăng nhập sai
 
 - [x] PR829: CI46254880947 hai nhóm đạt,18 trang/456 bản ghi và
