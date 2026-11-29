@@ -1,5 +1,27 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Bản câu chữ đã giao, tiếp tục thông báo đăng nhập sai
+
+PR #829 đã giao: kiểm `46254880947`, cập nhật Web `46258413504`,
+bản chạy `3decca55d105169a50e2094393075dabfb7a5f05`.
+Hai nhóm kiểm đạt; 18 trang, 456 bản ghi và 456 ảnh thật được đối chiếu.
+Sau cập nhật, 48 trạng thái công khai VI/EN/ZH ở 390/1440, sáng/tối
+đạt, 12 ảnh, không lỗi trang/tràn ngang/yêu cầu lạ. Đây chỉ là xem
+trang công khai; không thay bằng chứng phiên khách đã đăng nhập.
+
+Ứng viên kế tiếp chỉ sửa thông báo khi nhập sai thông tin đăng nhập.
+Riêng `/auth/login` trả `LOGIN_DENIED` sẽ dùng câu đúng VI/EN/ZH;
+không tiết lộ địa chỉ có tài khoản hay không. Các phản hồi khác giữ
+nguyên, không dịch tùy ý. Mật khẩu vẫn được xóa sau lần gửi, nút mở
+lại và không chuyển vào tài khoản. Chín bài đọc API thật và ba lượt
+HTTP cô lập đã đạt; một Antigravity R1, không lỗi worker.
+
+Không đổi xác thực, request, phiên, CSRF, MFA, Telegram hoặc backend.
+Thêm ba khóa, giữ 177 giá trị cũ; bốn cặp thay thế trong một tệp.
+Thông báo đăng ký/MFA/Telegram khác vẫn cần kiểm, không được coi là
+đã xong chỉ vì mã lỗi này được dịch. Ứng viên chưa phát hành.
+Không ENV/provider/ví/PayOS/Bot/engine/dữ liệu production.
+
 ## 29/11/2026 — Trang đăng nhập dùng lời tự nhiên, đang kiểm tại máy
 
 Phần giữ ngôn ngữ sau đăng xuất đã giao PR828,kiểm46248839211,

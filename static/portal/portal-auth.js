@@ -55,7 +55,8 @@
       telegramPending: "Mã đăng nhập Telegram đang được tạo. Vui lòng chờ phản hồi.",
       telegramWaiting: "Đang chờ bạn xác nhận trong Telegram.", mfaTitle: "Mật khẩu đã được xác minh",
       mfaBody: "Nhập mã 6 số từ ứng dụng xác thực, hoặc một mã khôi phục.",
-      mfaCode: "Mã xác thực hoặc mã khôi phục", mfaSubmit: "Xác thực & đăng nhập", mfaCancel: "Hủy và đăng nhập lại"
+      mfaCode: "Mã xác thực hoặc mã khôi phục", mfaSubmit: "Xác thực & đăng nhập", mfaCancel: "Hủy và đăng nhập lại",
+      loginDenied: "Địa chỉ thư điện tử hoặc mật khẩu không đúng."
     },
     en: {
       brand: "Workspace", back: "Overview", language: "Interface language", login: "Sign in",
@@ -87,7 +88,8 @@
       telegramUnavailable: "Telegram sign-in is not available right now.", telegramPending: "A Telegram sign-in code is being created.",
       telegramWaiting: "Waiting for you to confirm in Telegram.", mfaTitle: "Password verified",
       mfaBody: "Enter the six-digit authenticator code or a recovery code.", mfaCode: "Authenticator or recovery code",
-      mfaSubmit: "Verify and sign in", mfaCancel: "Cancel and sign in again"
+      mfaSubmit: "Verify and sign in", mfaCancel: "Cancel and sign in again",
+      loginDenied: "The email address or password is incorrect."
     },
     zh: {
       brand: "工作空间", back: "产品介绍", language: "界面语言", login: "登录", register: "创建账户",
@@ -118,7 +120,8 @@
       telegramUnavailable: "目前无法使用 Telegram 登录。",
       telegramPending: "正在创建 Telegram 登录码。", telegramWaiting: "请在 Telegram 中确认登录。",
       mfaTitle: "密码已验证", mfaBody: "请输入六位身份验证器代码或恢复代码。", mfaCode: "身份验证器或恢复代码",
-      mfaSubmit: "验证并登录", mfaCancel: "取消并重新登录"
+      mfaSubmit: "验证并登录", mfaCancel: "取消并重新登录",
+      loginDenied: "邮箱或密码不正确。"
     }
   }[locale];
   const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
@@ -235,7 +238,8 @@
     let payload = {};
     try { payload = await response.json(); } catch (_) { payload = {}; }
     if (!response.ok || payload.ok !== true) {
-      const error = new Error(payload.message || text.genericError);
+      const error = new Error(endpoint === "/auth/login" && payload.error_code === "LOGIN_DENIED"
+        ? text.loginDenied : (payload.message || text.genericError));
       error.payload = payload;
       throw error;
     }

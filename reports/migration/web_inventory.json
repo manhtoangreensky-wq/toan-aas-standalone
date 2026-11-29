@@ -10412,6 +10412,7 @@
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
@@ -10446,10 +10447,9 @@
         "copyfast_audio_change_requests.py",
         "copyfast_auth.py",
         "copyfast_autopilot.py",
-        "copyfast_capability_hub.py",
-        "copyfast_channel_strategy.py"
+        "copyfast_capability_hub.py"
       ],
-      "occurrences": 1250,
+      "occurrences": 1253,
       "provider": "PayOS"
     },
     {
@@ -10663,6 +10663,7 @@
         "KIEM-THU/DANH-SACH-CASE.md",
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
+        "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-CUSTOMER-NATURAL-20261128.md",
         "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
         "README.md",
@@ -10698,10 +10699,9 @@
         "copyfast_image_operations.py",
         "copyfast_image_studio.py",
         "copyfast_media_factory.py",
-        "copyfast_memory.py",
-        "copyfast_mfa.py"
+        "copyfast_memory.py"
       ],
-      "occurrences": 2409,
+      "occurrences": 2413,
       "provider": "Telegram"
     }
   ],
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 757,
-  "source_files_scanned": 757,
-  "source_fingerprint_sha256": "75883ca64f3580cb3eef056f1ed3a39975b423b846a94cb702c118dafd2e2087",
+  "source_files_discovered": 759,
+  "source_files_scanned": 759,
+  "source_fingerprint_sha256": "4b2dd1365bd860c730671dbdce1e6814876a0cfcdb0b11e3773c7a8696819df6",
   "source_root": "repository-root",
   "ui_path_references": [
     {

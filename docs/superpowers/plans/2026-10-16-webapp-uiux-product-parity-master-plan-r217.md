@@ -5,6 +5,26 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Tiếp nối 29/11/2026 — PR829 đã giao; đúng ngôn ngữ khi đăng nhập sai
+
+PR829 giao runtime `3decca55d105169a50e2094393075dabfb7a5f05`,
+CI46254880947 hai nhóm đạt,18 trang/456 bản ghi/456 ảnh đúng hash;
+Web46258413504 thành công. Tám hash nguồn/8direct/8versioned/17cache
+khớp,Web/Bot/nginxactive. 48 trạng thái công khai VI/EN/ZH ở
+390/1440,sáng/tối và12ảnh đạt,0lỗi/tràn/requestlạ. Receipt
+Issue689/7254081691 vàPR829/7255668083 đã đọc lại,bốn bước đãtick.
+
+Kế tiếp AUTH-LOGIN-ERROR-LOCALE-01, cùng Issue689/comment7254875478:
+chỉ `/auth/login` + `LOGIN_DENIED`,ba khóa mới,bốn cặp Antigravity R1,
+workerfailures0. CandidateAPI9/9 và3actualHTTPlocale đạt,review một
+lần không finding;ghép đúng hash6f089b6d. Related507Nodeunique,
+200Python đạt/2staticBASEfail cùngID,0mới;48Node/47Pythonhistory
+vàreview riêng đạt. Đang chốtmetadata/nguồn/phát hành,không kiểm lại thừa.
+
+Các phản hồi khác,auth/lifecycle/races còn thiếu,responsive/AX,
+device/Safari/offline/phiên khách production vẫn mở;motioncuối.
+Các mốc “chưa phát hành PR829” dưới đây là lịch sử.
+
 ### Tiếp nối 29/11/2026 — PR828 đã giao; lời trang đăng nhập
 
 PR828 đã giao:CI46248839211 hai nhóm đạt,18trang/456bản ghi/

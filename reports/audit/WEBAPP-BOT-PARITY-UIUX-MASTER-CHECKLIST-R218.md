@@ -1,5 +1,23 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## 29/11/2026 — PR829 đã giao; thông báo đăng nhập sai
+
+- [x] PR829: CI46254880947 hai nhóm đạt,18 trang/456 bản ghi và
+  456 ảnh thực đối chiếu;Web46258413504,runtime3decca55 đúng cây nguồn.
+  8sourcehash/8direct/8versioned/17cachekhớp,dịch vụactive.
+- [x] 48 trạng thái công khai VI/EN/ZH,390/1440,sáng/tối,12ảnh;
+  đúng theme/query/notice/hashJS,0lỗi/tràn/egress,khôngPOST/cookiecũ.
+  ReceiptIssue689/7254081691,PR829/7255668083 đọc lại đúng,bốn bướcđãtick.
+- [x] AUTH-LOGIN-ERROR-LOCALE-01: một workerR1,bốn cặp,API9/9,
+  3actualHTTPcase/3ảnh,cleanupheld,reviewkhôngfinding,ghépđúngcandidate.
+- [x] Related507Nodeunique,200Python đạt/2BASEstaticfail cùngID,
+  0mới;history48Node/47Python và review riêng khôngfinding.
+- [ ] Metadata/compile/provenance→mộtPR/CI đúngHEAD→merge→Web/
+  runtime/assets/receipt cho ứng viên đăng nhập sai.
+- [ ] Các serverfeedback khác,auth/draft/race,responsive/AX,device/
+  Safari/offline/cache/phiên khách trên web vẫn mở.
+- [ ] Motion cuối;toàn goal vẫn ACTIVE,không suy đã xong từ một mã lỗi.
+
 ## 29/11/2026 — PR827/828 đã giao; public-auth wording đang nghiệm thu
 
 - [x] PR827/Dịch tài liệu:CI46240984685haiSUCCESS,18trang/456bản ghi/

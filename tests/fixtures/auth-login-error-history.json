@@ -1,0 +1,36 @@
+{
+  "base_sha": "3decca55d105169a50e2094393075dabfb7a5f05",
+  "file": "static/portal/portal-auth.js",
+  "records": [
+    {
+      "before": "      mfaCode: \"Mã xác thực hoặc mã khôi phục\", mfaSubmit: \"Xác thực & đăng nhập\", mfaCancel: \"Hủy và đăng nhập lại\"",
+      "after": "      mfaCode: \"Mã xác thực hoặc mã khôi phục\", mfaSubmit: \"Xác thực & đăng nhập\", mfaCancel: \"Hủy và đăng nhập lại\",\n      loginDenied: \"Địa chỉ thư điện tử hoặc mật khẩu không đúng.\"",
+      "before_sha256": "8d5e8ee815cee150b31152ba7334f592f0dc63516de50adffc37ed201f931e4f",
+      "after_sha256": "4a18d78aab05529348ba6dae4fc36e7fec49246ec75ec961b4b4b0a3e211bc45"
+    },
+    {
+      "before": "      mfaSubmit: \"Verify and sign in\", mfaCancel: \"Cancel and sign in again\"",
+      "after": "      mfaSubmit: \"Verify and sign in\", mfaCancel: \"Cancel and sign in again\",\n      loginDenied: \"The email address or password is incorrect.\"",
+      "before_sha256": "35996a990bf04a3108619dbaec72ea97da30cc2836059e8e6fecd29de35ffcfb",
+      "after_sha256": "1f50a146d1986a6b5df527586ab37fbf1b7a20aa327328fb13e0113e2d75dbdb"
+    },
+    {
+      "before": "      mfaSubmit: \"验证并登录\", mfaCancel: \"取消并重新登录\"",
+      "after": "      mfaSubmit: \"验证并登录\", mfaCancel: \"取消并重新登录\",\n      loginDenied: \"邮箱或密码不正确。\"",
+      "before_sha256": "28990d567554bf9d3ea79c5eb133ce639ddc56be8d27c89da9dc364fdf901470",
+      "after_sha256": "0d55bb53517acf976549ca0a747d5d7df3dca55fefd8c073373add1a906e60b5"
+    },
+    {
+      "before": "      const error = new Error(payload.message || text.genericError);",
+      "after": "      const error = new Error(endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\"\n        ? text.loginDenied : (payload.message || text.genericError));",
+      "before_sha256": "7b63ea860852ee782460816b25d6ffeb7897b39db6b5ec59b8812cfa10609f90",
+      "after_sha256": "f30fe1954b23562e573c9d9947344587af6adeb93c530b8406e807d02af714f8"
+    }
+  ],
+  "markers": [
+    "loginDenied: \"Địa chỉ thư điện tử hoặc mật khẩu không đúng.\"",
+    "loginDenied: \"The email address or password is incorrect.\"",
+    "loginDenied: \"邮箱或密码不正确。\"",
+    "endpoint === \"/auth/login\" && payload.error_code === \"LOGIN_DENIED\""
+  ]
+}

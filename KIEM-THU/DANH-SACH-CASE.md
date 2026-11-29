@@ -1,5 +1,19 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-LOGIN-ERROR-LOCALE-20261129 — Issue #689/comment7254875478
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| ALE-LOCALE | nặng | Nhập sai thông tin trong dữ liệu thử riêng, VI/EN/ZH | Thông báo đúng ngôn ngữ, không tiết lộ có tài khoản hay không | 9 ca API, 3 lượt HTTP thật/3 ảnh |
+| ALE-BOUNDARY | nặng | Endpoint/mã lỗi khác và nhánh thành công | Giữ nguyên thông điệp/dữ liệu/request; không đoán dịch | Bộ API thô đã đạt, hash candidate khớp |
+| ALE-CLEANUP | nặng | Sau lần gửi thất bại | Mật khẩu xóa, nút mở lại, không chuyển trang đã đăng nhập | Ba lượt HTTP cô lập |
+| ALE-HISTORY | nặng | Thiếu/đổi/trùng/cắt dở/mixed EOL/byte không sở hữu | Chỉ bóc đúng bốn record; pin và assertion cũ giữ | 48 Node/47 Python, review riêng không finding |
+| ALE-DELIVERY | nặng | Nguồn → kiểm → gộp → cập nhật Web → đối chiếu | Bằng chứng từng bước | Chưa phát hành ứng viên |
+
+PR #829 đã giao: CI46254880947, Web46258413504, runtime3decca55;
+48 trạng thái công khai/12 ảnh, receipt Issue689/7254081691 và
+PR829/7255668083 đã đọc lại đúng. APN bên dưới là lịch sử.
+
 ## AUTH-PUBLIC-NATURAL-20261129 — Issue689/comment7254081691
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
