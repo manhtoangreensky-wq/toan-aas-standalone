@@ -163,7 +163,17 @@
     "tester_metadata_passed": 32,
     "tester_metadata_windows_baseline_failures": 1,
     "tester_metadata_new_failures": 0,
-    "linux_posix_permission_case_required": true
+    "linux_posix_permission_case_required": true,
+    "ci1": {
+      "run": 46235552030,
+      "head": "f2f7f693d4ca4cbd103d2e9d1587138e1a209006",
+      "failed_case": "static/portal/portal-i18n.js: every missing, changed or duplicate owned record is rejected",
+      "cause": "Old raw source anchor assertion before new Documents inverse input",
+      "failed_only_recovered": 1,
+      "additional_related_passed": 183,
+      "application_changes_for_recovery": 0,
+      "old_fixture_pin_assertions_held": true
+    }
   },
   "prior_gallery_customer_copy_verification_session": {
     "id": "GALLERY-CUSTOMER-COPY-20261127",
@@ -1162,9 +1172,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
-      "lines": 68,
-      "bytes": 5195,
-      "sha256": "b3478b9d2bfff8397a8eb84cb0ff7dc0e031f231ffabc0fbd3bfb7bdbb24436e"
+      "lines": 72,
+      "bytes": 5468,
+      "sha256": "d0edb24b55f783b628d536b4d93de3625932f08b2d472e922f17ec79546d5d90"
     },
     {
       "path": "KIEM-THU/PHIEN-FAMILY-CHROME-NATIVE-20261127.md",
@@ -1414,9 +1424,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-11-29-document-translation-customer-wording.md",
-      "lines": 187,
-      "bytes": 12750,
-      "sha256": "01d8e445f80d436e34f7f388fb662b713da83205925edc4af77c3e6d199988c6"
+      "lines": 197,
+      "bytes": 13313,
+      "sha256": "8a41415c16c8a0c3580d6e1fde71e2cbbb3bf5af096279f81fcd978253ee070a"
     },
     {
       "path": "reports/prepush/AUTH-RETURN-20261128.md",
@@ -1444,9 +1454,9 @@
     },
     {
       "path": "reports/prepush/DOCUMENT-TRANSLATION-COPY-20261129.md",
-      "lines": 69,
-      "bytes": 3852,
-      "sha256": "69d0c48a049532a59f1ac2324973a61a16d8ecdf578e194fb3d76e9510af40fb"
+      "lines": 73,
+      "bytes": 4083,
+      "sha256": "5d00b0b480806e6e86a30db0bee5c2000a467a0ccd74be3ed7cf2e20b7fb9c6f"
     },
     {
       "path": "reports/tester/ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1546,9 +1556,9 @@
     },
     {
       "path": "tests/customer-language-cleanup-history.test.mjs",
-      "lines": 70,
-      "bytes": 3828,
-      "sha256": "76f89405445da54bc44ab39e54607845efeb0cb843b392d28ed708178a8d3463"
+      "lines": 71,
+      "bytes": 3975,
+      "sha256": "da1d4cd28667dcae081aa9b8b1108185298c5b1019e315146a0496f1209521bf"
     },
     {
       "path": "tests/customer-language-cleanup.test.mjs",

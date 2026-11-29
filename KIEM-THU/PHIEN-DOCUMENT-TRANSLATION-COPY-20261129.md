@@ -36,7 +36,7 @@ ghi ID/link kiểm trên kho và biên nhận vào cùng Issue.
 | Python liên quan | Impact/baseline/recovery XML cùng ngày |80PASS;15staticFAIL cùng15ID ởBASE,0mới;oldleaf2PASSgiữ+2recoveryPASS |
 | Ghép ứng dụng | `document-translation-integration-nov29.json` | Ba file đúng LFhash nguồn đã kiểm;Root không tự viết logic |
 | Review độc lập | `document_translation_final_review` |Ứng dụng không finding;history Important đã sửa RED→GREEN,leafPython không finding |
-| Đóng gói/phát hành | Chưa có | PENDING kiểm trên kho/merge/deploy/runtime/receipt |
+| Đóng gói/phát hành | PR827,HEADf2f7f693/run46235552030 |CI1fail một oldreader source;đang khép,merge/deploy/runtime/receipt mở |
 
 ## Các kiểm tra phải giữ
 
@@ -66,3 +66,7 @@ Các bài cũ không bị sửa pin, fixture hoặc assertion. Chỉ bổ sung l
 đầu vào hữu hạn21record/158key trước CL;primary mới vẫn dùng nguồn thô.
 Đã biên dịch `app.py` và ba tệp test/helper Python, mã thoát0.
 Kho standalone không có `bot.py`; không tạo hoặc biên dịch mã Bot khác.
+
+CI1:provenance/compile/syntax đạt;CL31PASS/1FAILđúngoldi18nrecord47.
+ChỉbổsunginverseDocumentsvàođầuvàosourcetestcũ,khôngđổipin/
+fixture/assertion/app.Lượt saukiểmđúngHEADmới;khôngcoiCI1làđạt.

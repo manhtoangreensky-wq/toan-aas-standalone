@@ -67,3 +67,7 @@ DEPLOY=NO; LIVE_PASS=NOT_TESTED; WHOLE_GOAL_COMPLETE=NO.
 
 Metadata:100tệpđo;32PASS/1WindowsPOSIXbaseline/0mới. Test/scriptgiữ
 đúnghashbaseline;Linuxtrênkhophảiqua,khôngnớiquyềnhayassertion.
+
+PR827/CI1run46235552030 ởHEADf2f7f693 failmộtoldi18nsourcefinder:
+CL31/32đạt,UniqueRecord47thiếuvìchưabócDocuments. Chỉthêmđầuvào
+sourcehistorytrongtestcũ;app3hashgiữ.LượtkiểmđúngHEADmớicònpending.

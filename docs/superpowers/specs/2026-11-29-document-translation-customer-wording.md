@@ -181,6 +181,16 @@ Hai oldPyleaf sai đãkhép2/2;15staticPythonfailcùng15IDởBASEkhôngsửa.
 Khônggọiapp-provider/ví/PayOS,khôngghi productiondata. AC7vàtoàngoal
 vẫn mở;khôngcoi bảng local làđãmerge/deploy/LIVE.
 
+### PR827 — kiểm trên kho lượt1
+
+HEAD `f2f7f693d4ca4cbd103d2e9d1587138e1a209006`,
+run `46235552030`: bước provenance/compile/syntax đạt;31/32 bài của
+nhóm CL đạt, một bài kiểm source i18n cũ fail `Unique record47`.
+Nguyên nhân: oldtest kiểm record trước khi bóc epoch Documents.
+Chỉ thêm đầu vào hữu hạn vào `customer-language-cleanup-history.test.mjs`;
+không đổi fixture/hash/assertion, không đổi ứng dụng. Lượt kiểm sau phải
+dùng HEAD mới; không rerun run cũ hoặc bỏ qua bước fail.
+
 Không đổi backend/auth/schema/ENV/secret/provider/wallet/PayOS/Bot/
 route-engine/motion. Không gọi dịch vụ trả phí, không tạo yêu cầu thật,
 không ghi dữ liệu production. Cập nhật chỉ Web qua quy trình đang dùng.
