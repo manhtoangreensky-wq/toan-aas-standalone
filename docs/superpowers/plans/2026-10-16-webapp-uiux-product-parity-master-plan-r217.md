@@ -5,7 +5,58 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Tiếp nối 29/11/2026 — Giữ ngôn ngữ sau đăng xuất
+
+PR827 đã giao đầy đủ theo bằng chứng bên dưới, không mở lại.
+Phụ đề & Lồng tiếng đã kiểm trên ứng dụng thật với tài khoản thử:
+15 cặp ngôn ngữ/AC riêng biệt VI/EN/ZH,390×844;12 ảnh thật được
+đối chiếu;6 host exit0,0 lỗi trang/console/request lạ/host block.
+Bốn chế độ,âm lượng,công tắc,kho giọng,tải lại và A→đăng xuất→B
+đã đạt trong phạm vi này;không suy thiết bị thật/Safari/production.
+
+Lộ đúng một lỗi giao diện: EN/ZH về đăng nhập tiếng Việt sau logout.
+Antigravity4ExtraHigh lượt1 đã trả hai edit trong integration.js;
+Root ghép cơ học,không tự viết logic ứng dụng. Chín raw primary đạt
+theo ledger8giữ+1affected;EN/ZH chỉ chạy lại AC5,đều đạt.
+Backend/cleanup/epochs/POST/error/helper/tiền/provider/motion giữ.
+Lớp đầu vào kiểm thử cũ hữu hạn hai record:17Node/15Python pressure
+và ba comparator hồi phục đạt;208ca liên quan trước đó giữ.
+
+Đã khép source-reader891Node theo296giữ+595resume,466Python;
+metadata113tệp32PASS/1WindowsPOSIXunchanged/0mới,compileexit0.
+Tiếp theo:cố định nguồn/provenance,một PR đúng nguồn,
+kiểm trên kho,rồi merge và cập nhật riêng Web theo quyền đã có.
+Chưa phát hành bản logout. Cùng Issue689/comment7253371352;
+spec2026-11-29-auth-draft-subdub-mounted. Goal vẫn active.
+Sau đó giữ thứ tự:auth/draft/races còn thiếu→responsive/accessibility
+→thiết bị thật/Safari→offline/cache→phiên khách trên web→motion cuối.
+Những dòng “chưa có bằng chứng mounted” dưới là lịch sử đầu lượt.
+
 ### Cập nhật 29/11/2026 — Đã giao PR #825; rà phần trang công cụ
+
+Đã giao tiếp PR827:CI46240984685hai nhóm SUCCESS,18trang/456bản ghi/
+456ảnh hash thực đã đối chiếu;Webdeploy46243883299SUCCESS.
+Runtime65a58a9292ffed64729e3005c480aa2a991f6397,
+câyd31fc284d9d2de1f66178feee3657ca3ebfe7cadđúngbảnđãkiểm;
+8sourcehash/8direct/8versioned/17cachekhớp,Web/Bot/nginxactive.
+ReceiptIssue689/7251412063vàPR827/7253307320đọcđúng1942ký tự,
+bốn gatePRtick. Những dòng “chưamerge/deployPR827” dưới là lịch sử.
+
+Nhánh kế `codex/subdub-mounted-lifecycle-20261129` từ đúng runtime
+65a58a92, cùngworktreecôlập. Không có codeSubDubmới hoặc bằng chứng
+mountedmới;READ trước cho thấy testSD-B2 cũ chỉ chứng minh capture/
+projection, chưa actualUIlogout/401/A→B. Tiếp theo là contractvàrunner
+HTTPthậtcôlậptrướckhisuycólỗivàsửa. Voice/Music3ACCF94đãđạt
+khônglàmlại. Không upload/estimate/confirm/provider/ví/data production.
+Toàngoalactive,các mụccònmởgiữthứtự,motioncuối.
+
+SubDubmountedđãđoVI390×844:5ACtheoledger3lượtđầu+2affected-only,
+4ảnhthật/0console-pageerror/unexpected/hostblocks,hostexit0.
+Actualmode/toggle/Voice-return/reload/UIlogout401/A→Bđạt;Bkhônggiữ
+privateRestoreA58,mặcđịnh100. Khôngappwrite. LượtđầuAC4soentrymode
+khác nhau là lỗi runner củaRoot,đã sửa vàkhôngtínhlỗiAntigravity.
+Spec2026-11-29-auth-draft-subdub-mounted,Issue689comment7253371352;
+EN/ZH/authremaining/races/AX/deviceSafari/offline/production/motionvẫn mở.
 
 Tiếp nối cùng ngày: Dịch tài liệu đã được ghép cơ học đúng ba tệp ứng
 dụng từ đề xuất Antigravity4ExtraHigh.158khóa mới/18record lời;thêm

@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from tests.helpers.logout_locale_historical import logout_locale_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures" / "document-translation-copy-history.json").read_text(
     encoding="utf-8"
@@ -19,6 +20,7 @@ for _row in _fixture["records"]:
 
 def document_translation_historical_source(source: str, file: str) -> str:
     """Reject partial epochs and peel only the pinned exact source records."""
+    source = logout_locale_historical_source(source, file)
     rows = [row for row in _fixture["records"] if row["file"] == file]
     if not rows:
         return source

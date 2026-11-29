@@ -1,6 +1,20 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
-## Phiên hiện tại — Dịch tài liệu29/11/2026
+## Phiên hiện tại — Phụ đề & Lồng tiếng và đăng xuất29/11/2026
+
+Đọc `PHIEN-AUTH-DRAFT-SUBDUB-20261129.md` và bảy caseSDM/LOGOUT
+trong danh sách. Chỉ dùng tài khoản thử trên dữ liệu tạm:đổi chế độ,
+âm lượng,kho giọng,tải lại và A→đăng xuất→B. Không gửi tệp,xác nhận
+xử lý hoặc dùng tài khoản/dữ liệu khách. Tải lại phải trở về mặc định;
+đổi trang cùng phiên phải giữ phần cấu hình tương thích.
+
+Kiểm từng ngôn ngữ riêng. Đăng xuất phải về đúng ngôn ngữ đang dùng;
+nếu đăng xuất lỗi thì không được báo hoặc chuyển trang như đã thành công.
+15AC tại máy đã khép;bản sửa logout chờ phát hành. Thiết bị thật,
+Safari,phiên khách trên web,mất mạng và chuyển động không nằm trong kết
+luận này. Dịch tài liệuPR827 đã giao,không mở lại lượt kiểm cũ.
+
+## Lịch sử — Dịch tài liệu29/11/2026
 
 Đọc `PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md` và bốn case DTC trong
 `DANH-SACH-CASE.md`. Chỉ kiểm lời, bố cục và thao tác biểu mẫu; không gửi

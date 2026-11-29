@@ -1,5 +1,30 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 29/11/2026 — Bản nháp Phụ đề & Lồng tiếng và ngôn ngữ đăng xuất
+
+PR827 của Dịch tài liệu đã giao: kiểm46240984685,Web46243883299;
+bản đang chạy65a58a9292ffed64729e3005c480aa2a991f6397.
+18trang/456bản ghi/456ảnh đã đối chiếu;biên nhận Issue689/7251412063
+và PR827/7253307320 đã đọc lại. Mốc “chưa phát hành” bên dưới là lịch sử.
+
+Đợt hiện tại đo15 cặp ngôn ngữ/AC trên ứng dụng thật,DBtạm,Chrome390:
+VI/EN/ZH giữ cấu hình tương thích khi đổi bốn chế độ,giữ mức âm lượng
+0/200 và mức vừa dùng khi tắt/bật,quay lại từ kho giọng đúng cấu hình.
+Tải lại trả về mặc định trong RAM;đăng xuất thật rồi đăng nhập B không
+giữ bản nháp hoặc mức khôi phục riêng của A. Đây không phải lưu nháp
+bền qua tải lại hoặc xác nhận có kết quả phụ đề/lồng tiếng thật.
+
+Ứng viên mới chỉ sửa một lỗi: sau đăng xuất,EN/ZH phải tiếp tục ở
+trang đăng nhập cùng ngôn ngữ. Ghi nhớ lựa chọn trước khi dọn phiên
+và chờ phản hồi;chỉ điều hướng sau đăng xuất thành công như cũ.
+Một tệp ứng dụng,hai edit;không đổi đăng nhập/quyền/dữ liệu/cách đăng xuất.
+15AC/12ảnh/sáuhost đã kiểm,không lỗi hoặc kết nối ngoài danh sách.
+Chưa phát hành bản sửa này hoặc kiểm bằng phiên khách production.
+
+Chi tiết:PHIEN-AUTH-DRAFT-SUBDUB-20261129 và spec cùng ngày.
+Không đọc/đếm dữ liệu khách,không xử lý tệp,không provider/ví/Bot/engine.
+Các bước auth khác,thiết bị thật/Safari/offline và motion cuối vẫn mở.
+
 ## 29/11/2026 — Đang làm gọn trang Dịch tài liệu
 
 PR825 đã giao: bản Web đang chạy `70a8fe9f`, kiểm46188045613,

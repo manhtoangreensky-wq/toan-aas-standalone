@@ -87,6 +87,8 @@ jobs:
 
       - name: Video Studio locale and navigation presentation regressions
         run: |
+          node --test tests/logout-locale-return.test.mjs tests/logout-locale-historical.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_logout_locale_historical.py
           node --test tests/document-workspace-natural-copy.test.mjs tests/document-natural-copy-history.test.mjs
           node --test tests/customer-language-cleanup.test.mjs tests/customer-language-cleanup-history.test.mjs
           node --test tests/document-translation-customer-wording.test.mjs tests/document-translation-history-pressure.test.mjs
