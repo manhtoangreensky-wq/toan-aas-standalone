@@ -2,7 +2,7 @@
 
 BASE7fc8e31a686d007b607f2e6ffce28c0a024872c3;
 nhánhcodex/register-feedback-locale-20261129,Issue689/7256220861.
-PUSH_GATE=LOCAL_READY_REMOTE_PENDING.
+PUSH_GATE=READY.
 
 ## Review và vận hành
 
@@ -40,9 +40,11 @@ khônghistoryhelper,ứngdụngkhôngreverse-import.
 ## Cổng còn lại
 
 Metadata147tệp đã đo:32đạt/một lỗi POSIX cũ trên Windows/0mới;
-test/scriptmetadata byteexactBASE,compile5Pythonexit0. Hai lần gọi
-đối chiếuGitHub bị hết thời gian xét quyền trước chạy;sandbox sẵn có
-không nốiGitHubAPI. Không bỏ cổng main/Issue/nhãn/PR hoặc coi đã đạt.
+test/scriptmetadata byteexactBASE,compile5Pythonexit0. Lệnh gói trước
+đây hết thời gian xét quyền;đã khép bằng CLI tách riêng29/11:
+main đúng7fc8e31a,Issue689OPEN,22nhãn có đủ nhãnTester,khôngPRtrùng.
+Local sourcecommit4b8d998a đã lưu23tệp. Không thay quyền/đăng nhập,
+không bỏ chốt hoặc sửa lịch sử cũ.
 Sourcecommitlocal→remotecheck→haiWebprovenance→mộtPR/exactHEADCI/
 ảnhthực→merge/Web-onlydeploy/runtime/assets/publicviews/receipt.
 PR830 đã giao,không chồng báo cáo Chrome hoặc các batch cũ.

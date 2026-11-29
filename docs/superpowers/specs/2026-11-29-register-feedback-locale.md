@@ -61,7 +61,7 @@ coi kiểm wording là chứng minh toàn bộ xác thực hoặc provider LIVE.
 - [x] Nếu oldreader lỗi thực, đầu vào lịch sử hữu hạn và pressure/
   review riêng; không đổi pin/fixture/assertion cũ để làm xanh.
 - [x] Vận hành/so gốc/phiên Tester/metadata/compile local.
-- [ ] Đối chiếu nhánh chính/Issue/nhãn/PR trực tiếp trước push.
+- [x] Đối chiếu nhánh chính/Issue/nhãn/PR trực tiếp trước push.
 - [ ] Một PR, exactHEADCI/ảnh thực, gộp đúng cây nguồn.
 - [ ] Web-onlydeploy/runtime/assets/trang công khai/receipt đọc lại.
 
@@ -88,6 +88,7 @@ Raw12 mới không nhập helper. Một review riêng cho lớp kiểm thử m�
 247Python đạt/hai lỗi cùngGitBASE,0mới. Newhistory59Node/58Python,
 reviewriêngNOFINDINGS. Metadata147tệp,32đạt/một lỗi POSIX cũ trên
 Windows/0mới;test/scriptmetadata đúngBASE,compile5Pythonexit0.
-Đọc GitHub mới trước push chưa chạy được:hai lần xét quyền hết thời
-gian trước thực thi;quyền sandbox sẵn có không nối được API.
-Không suy GitHub/Internet hỏng,không bỏ qua đối chiếu remote.
+Lệnh gói đọc GitHub trước đây hết thời gian xét quyền. Đã khép bằng
+CLI tách riêng29/11:main7fc8e31a đúngBASE,Issue689OPEN,22labels
+có đủ nhãnTester,PR nhánh trống. Localcommit4b8d998a giữ23tệp.
+Không thay quyền hoặc bỏ chốt;không suy Internet hỏng từsandbox.

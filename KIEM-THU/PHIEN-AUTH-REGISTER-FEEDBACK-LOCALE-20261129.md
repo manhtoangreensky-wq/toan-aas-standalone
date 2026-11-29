@@ -21,7 +21,7 @@ Spec/plan2026-11-29-register-feedback-locale.
 | Recovery |223Node đạt→564Nodeunique;247Python đạt/2staticBASEfail cùngID,0mới |
 | History |5record/5marker,pin7846dc8c…;59Node/58Python đạt,review riêngNOFINDINGS |
 | Metadata/compile |147tệp,32đạt/1WindowsPOSIXunchanged/0mới;5Pythoncompile0 |
-| Remote prepush |Chưa thực thi:hai lần bộ xét quyền hết thời gian;quyền sandbox không nối được GitHubAPI,không suy lỗi Internet |
+| Remote prepush |CLI tách riêng29/11 đã đối chiếu main7fc8e31a/Issue689OPEN/22labels/PRempty;sau lệnh gói timeout,không đổi quyền/đăng nhập |
 | Delivery |Chưa PR/CI/merge/deployứng viên |
 
 Không nới pin/fixture/assertion cũ;oldpressure chỉ bóc input mới.

@@ -61,7 +61,7 @@
       "RFL-HISTORY",
       "RFL-DELIVERY"
     ],
-    "status": "LOCAL_PASS_REMOTE_PREPUSH_PENDING",
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "model": "gemini-4-hydrogen-xhigh",
     "worker_invocations": 1,
     "worker_failures": 0,
@@ -96,7 +96,18 @@
     "metadata_new_failures": 0,
     "compiled_python_files": 5,
     "compile_exit": 0,
-    "remote_precheck": "NOT_EXECUTED_APPROVAL_REVIEW_TIMEOUT",
+    "remote_precheck": "PASS_DIRECT_CLI_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
+    "remote_revalidation": {
+      "at": "2026-11-29T15:18:24Z",
+      "repo": "manhtoangreensky-wq/toan-aas-standalone",
+      "main": "7fc8e31a686d007b607f2e6ffce28c0a024872c3",
+      "issue": 689,
+      "issue_state": "OPEN",
+      "label_count": 22,
+      "existing_branch_prs": [],
+      "github_mutations": 0,
+      "method": "Direct individual CLI reads after wrapper approval-timeout; no permission settings or authentication changed"
+    },
     "ci": "PENDING_EXACT_HEAD",
     "merge": "NO",
     "deploy": "NO",
@@ -1260,8 +1271,8 @@
     {
       "path": "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
       "lines": 35,
-      "bytes": 2370,
-      "sha256": "bea6b7640947bb17e81f34785d038f3c6a199e75334475201e95abd442474167"
+      "bytes": 2378,
+      "sha256": "b55a1b2ab6a6dc0a560a8af6a738e9f4ea54963defa437de4772b97a27692d93"
     },
     {
       "path": "KIEM-THU/PHIEN-AUTH-RETURN-20261128.md",
@@ -1475,9 +1486,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-11-29-register-feedback-locale.md",
-      "lines": 45,
-      "bytes": 2701,
-      "sha256": "04cd19143be1d913a5c7c398d9051f16bb20b7153df0ed998126925f083d3c92"
+      "lines": 47,
+      "bytes": 2813,
+      "sha256": "d3a6293a2598f1bb8bcb3e242a4502b55d3c1e6b18b6c580b59fb499a4736763"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -1601,9 +1612,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-11-29-register-feedback-locale.md",
-      "lines": 93,
-      "bytes": 5518,
-      "sha256": "db202bd88f1ab649581d9bf6781bdc60b50a4ced78ff66b6ae329922103d95ef"
+      "lines": 94,
+      "bytes": 5588,
+      "sha256": "00a5158bb3f811a2c8605ef25ae42776e8f759a08fd8d88c72f0136e9c042611"
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
@@ -1631,9 +1642,9 @@
     },
     {
       "path": "reports/prepush/AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
-      "lines": 51,
-      "bytes": 2628,
-      "sha256": "4d1b94a8da5df4601a9415a4d04024967d613c1614dbf1ea3f2d72e56a8d1df3"
+      "lines": 53,
+      "bytes": 2721,
+      "sha256": "f8a6a410d86479566e131e45b60a87cba561adc7c6f830b1b9a2c9e12e5692d3"
     },
     {
       "path": "reports/prepush/AUTH-RETURN-20261128.md",
@@ -2105,7 +2116,7 @@
       "RFL-HISTORY",
       "RFL-DELIVERY"
     ],
-    "status": "LOCAL_PASS_REMOTE_PREPUSH_PENDING",
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "manifest": "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
     "signed_ui_live": "NOT_TESTED"
   },

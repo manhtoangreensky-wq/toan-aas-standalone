@@ -35,9 +35,11 @@ nếu spec phức tạp thì làm từng spec.
    LF/CRLF/missing/changed/duplicate/partial/unknown và review riêng.
    Primary mới không nhập historyhelper.
 8. [x] Vận hành/so chức năng gốc/phiên Tester/metadata/biên dịch local.
-9. [ ] Chốt commit nguồn local theo kết quả đã nghiệm thu;chưa push.
+9. [x] Chốt commit nguồn local4b8d998a theo kết quả đã nghiệm thu.
 10. [ ] Đối chiếu remote thật trước push;hai báo cáo xuất xứ Web,
    đóng prepush rồi một PR. Không tự tạo bảng/Issue mới.
+   Remote29/11 đã đo main7fc8e31a/Issue689OPEN/22labels/PRempty;
+   còn hai báo cáo xuất xứ và push/PR.
 11. [ ] CI đúng HEAD/18trang/456ảnh → gộp đúng cây → Web-onlydeploy →
     runtime8hash/services/health → publicassets → publicview → receipt.
 
