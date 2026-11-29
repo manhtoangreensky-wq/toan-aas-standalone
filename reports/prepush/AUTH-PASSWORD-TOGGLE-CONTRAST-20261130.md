@@ -46,3 +46,20 @@ khớpBASE,compileapp.py/newtestexit0(2tệp). Main04ff/Issue689OPEN/
 22labels/12required/PRbranchrỗng đãđọc. CI/merge/Web/publiccontrast/
 receipt đợtnàychưa khép. Goalvẫn mở,lifecycle/races/responsive/AX/devices/Safari/offline/
 signedproduction, motioncuối.
+
+## Same-PR CI amendment
+
+First CI46321740684 on bad17289 failed two historical whole-CSS
+comparisons: only the reviewed 141-byte addition was not yet reversed
+for the older reader. Python mirror1RED was measured before its edit.
+No application defect or worker failure is inferred.
+Five new test-only files and two old-reader import/call pairs preserve
+all old fixture/pin/assertions. Two CI commands exercise the new finite
+inverse; raw native CSS regression remains unchanged.
+One affected aggregate and an amendment-only review precede the next push.
+No merge/deploy has occurred. Same PR835/Issue689.
+Affected aggregate601Node/52PythonPASS,0FAIL. New finite inverse has
+12cases in each language within those totals; old checks/pins unchanged.
+Application CSS/JS and accepted native/keyboard evidence remain exact.
+Amendment-only independent review NO FINDINGS; no tests rerun by reviewer.
+Metadata final affected check and source provenance remain pre-push gates.

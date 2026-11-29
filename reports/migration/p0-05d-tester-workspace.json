@@ -91,6 +91,23 @@
     "related_python_new_failures": 0,
     "collection_errors": 0,
     "coordinator_classifier_correction": "Raw aggregate collectionErrors3 actually counts three old Node VM fixture setup errors; original ledger/log preserved",
+    "ci_recovery": {
+      "failed_ci": "46321740684",
+      "failed_head": "bad172899430e433ab6e835059b2506df98a9921",
+      "cause": "Approved 141-byte CSS addition missing from finite old-reader composition; not an application or worker failure",
+      "node_failed_comparisons": 2,
+      "python_mirror_red": 1,
+      "node_recovery_passed": 601,
+      "python_recovery_passed": 52,
+      "recovery_failures": 0,
+      "new_test_files": 5,
+      "existing_helper_import_call_pairs": 2,
+      "old_fixtures_pins_assertions": "HELD",
+      "additional_application_changes": 0,
+      "native72_and_original_aggregate_rerun": false,
+      "review": "NO_FINDINGS",
+      "same_pr": 835
+    },
     "application_review": "NO_FINDINGS",
     "native72_held_by_exact_candidate_hash": true,
     "keyboard_audit": {
@@ -1655,9 +1672,9 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 426,
-      "bytes": 30461,
-      "sha256": "df23610d46aae7b7467d5baac5fde502faddb412c12cad9faa4635cf21d5f881"
+      "lines": 428,
+      "bytes": 30648,
+      "sha256": "4f3ce00fe9c7902d758e49d50e4afc5e8ed702bb1457f450e36752134b2f84aa"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
@@ -1727,9 +1744,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
-      "lines": 32,
-      "bytes": 1698,
-      "sha256": "32fcf1761c1b9751747de2ed1346e16a7ecbc1626746bb20095e34b0395b9ed4"
+      "lines": 41,
+      "bytes": 2326,
+      "sha256": "f28fda2f6065ef346f6bc4e7c1a1ba9c739b4e990d9ea8d836891c08e811a25f"
     },
     {
       "path": "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
@@ -1955,9 +1972,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-11-30-auth-password-toggle-contrast.md",
-      "lines": 59,
-      "bytes": 3196,
-      "sha256": "c10e1ada96f05636c351ca91e12bf777ac77fa01b5237e9914c07c7da6a0cda9"
+      "lines": 72,
+      "bytes": 3922,
+      "sha256": "4f8f13d08dbc39f2477f8bbf88b821275dcbb1385d9a646b208f8c89292bcb05"
     },
     {
       "path": "docs/superpowers/plans/2026-11-30-telegram-feedback-locale.md",
@@ -2111,9 +2128,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-11-30-auth-password-toggle-contrast.md",
-      "lines": 88,
-      "bytes": 4404,
-      "sha256": "21951eb5a1a2530b1646a705a6fc3edf311010da4ba45cd023e15a742996b902"
+      "lines": 112,
+      "bytes": 5738,
+      "sha256": "70d35840f70d1d33ae395214d017c05f8ed41f0a0655dbfe477165b42094aacc"
     },
     {
       "path": "docs/superpowers/specs/2026-11-30-telegram-feedback-locale.md",
@@ -2153,9 +2170,9 @@
     },
     {
       "path": "reports/prepush/AUTH-PASSWORD-TOGGLE-CONTRAST-20261130.md",
-      "lines": 48,
-      "bytes": 2382,
-      "sha256": "9493ab98ff94e511cce30ff490f24451174836b0a4981e40f04826f2476c9f18"
+      "lines": 65,
+      "bytes": 3351,
+      "sha256": "47953503717447a9dc2800b658bbe5e78d058b61e12d5f8b7825aadad139870a"
     },
     {
       "path": "reports/prepush/AUTH-PUBLIC-NATURAL-20261129.md",
@@ -2392,6 +2409,12 @@
       "sha256": "199a8480b999de739466e75224b19b4f4cd831eed460676240c4ff07050554eb"
     },
     {
+      "path": "tests/auth-toggle-contrast-history.test.mjs",
+      "lines": 43,
+      "bytes": 2583,
+      "sha256": "2cfb928772ea42237ec43d4a29a35c6f36be434fd953b1d201e9bc2c13ec3146"
+    },
+    {
       "path": "tests/customer-language-cleanup-history.test.mjs",
       "lines": 71,
       "bytes": 3975,
@@ -2456,6 +2479,12 @@
       "lines": 71,
       "bytes": 5981,
       "sha256": "c958f79513e7d0ad4758f5e90a6c621d10f8079fd7ec1ed3db349cd15e10470f"
+    },
+    {
+      "path": "tests/fixtures/auth-toggle-contrast-history.json",
+      "lines": 7,
+      "bytes": 768,
+      "sha256": "9fdc2800e70bbbb4038ee4a1234f7897a062463d3664f7023bfae96daa365ea5"
     },
     {
       "path": "tests/fixtures/customer-language-cleanup-history.json",
@@ -2524,6 +2553,12 @@
       "sha256": "0c630e8b7f9e3b0bae1a2f33affef9b25e54a918742e3a3409a4d0e176274386"
     },
     {
+      "path": "tests/helpers/auth-toggle-contrast-historical.mjs",
+      "lines": 20,
+      "bytes": 1352,
+      "sha256": "6f2c409a3d17c4fdb0b45408354e947e8bd1c398a4cb7b701a784cd03a7f6fc1"
+    },
+    {
       "path": "tests/helpers/auth_login_error_historical.py",
       "lines": 36,
       "bytes": 1809,
@@ -2552,6 +2587,12 @@
       "lines": 36,
       "bytes": 1827,
       "sha256": "44943c80bfe5ad1011a2477f2b4737c59216c5d7f691d535e7a55968efb27084"
+    },
+    {
+      "path": "tests/helpers/auth_toggle_contrast_historical.py",
+      "lines": 23,
+      "bytes": 1185,
+      "sha256": "883a250c702952006ba79c6c092ab442bb55396ad0c71a8151e5d62561be4e67"
     },
     {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
@@ -2591,9 +2632,9 @@
     },
     {
       "path": "tests/helpers/document-translation-copy-historical.mjs",
-      "lines": 49,
-      "bytes": 2950,
-      "sha256": "65898d71494048f75c4e022e3863b7afde3de0be73b1d574f093f1adfac0fc22"
+      "lines": 51,
+      "bytes": 3101,
+      "sha256": "a03c3f5416bcc091ca33544e6236ee3e87774a33ef2ec29c4e5d99a85085e80d"
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
@@ -2603,9 +2644,9 @@
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
-      "lines": 44,
-      "bytes": 2190,
-      "sha256": "872b81ff10b7e4d9f04ce8a4eaa82fb8b9565fbb73194a5815cbe331ba907657"
+      "lines": 46,
+      "bytes": 2353,
+      "sha256": "4bb84fe621ad2a151f8f3e9f51ccd35115f738d06b6d15fb6a68f99533b43e3f"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
@@ -2714,6 +2755,12 @@
       "lines": 71,
       "bytes": 3444,
       "sha256": "a48c2e83941c823dde10d41b1555f48b63a7f4734b3bd68b393f853a52c92774"
+    },
+    {
+      "path": "tests/test_auth_toggle_contrast_historical.py",
+      "lines": 54,
+      "bytes": 2660,
+      "sha256": "0cfa30c1767fff23b7fde4aca966db4f3a61ca2057cb12f67f8eca7fe7bc402d"
     },
     {
       "path": "tests/test_customer_language_cleanup_historical.py",

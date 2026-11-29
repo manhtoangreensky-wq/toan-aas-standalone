@@ -57,3 +57,16 @@ No workerfailure/appcorrection/repeatedgreenfullbatch.
 Metadata186tệp32PASS/1WindowsPOSIXunchanged/0new,compile2exit0;
 main04ff62e2/Issue689OPEN/22labels/12required/branchPRrỗngđúng.
 Localreview/gatestrướcpush,CI/delivery làbướctiếptheo.
+
+## CI recovery, same PR835
+
+- [x] Preserve failed CI46321740684 and its two exact-CSS failure IDs.
+- [x] Identify the missing approved-CSS inverse in historical test input;
+  measure the mirror Python RED case. Application remains exact c4691faa.
+- [x] Add the pinned one-pair JS/Python test-only composition and pressure
+  tests; one affected aggregate601Node/52PythonPASS,0FAIL.
+  Old fixtures/assertions stay fixed; no native/app checks repeated.
+- [ ] Review only amendment, refresh metadata/source evidence, push the
+  same PR and require successful exact-head CI before delivery.
+- [ ] Finish original step9; do not turn historical-test repair into an
+  application rewrite or repeat accepted native/keyboard evidence.

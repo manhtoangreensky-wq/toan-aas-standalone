@@ -86,3 +86,27 @@ querySelector,khôngcollectionerror;rawledger banđầu đặt nhầm tênfield,
 correctionrecordgiữloggốc. Khôngtínhthànhlỗiworker/ứngdụngmới.
 Khônglặp167PASS/native72/keyboard6. Metadata186tệp32PASS/1oldPOSIX/
 0new,compile2exit0,remoteđúng. CI/delivery còn mở.
+
+## CI compatibility amendment — 30/11
+
+PR835/headbad17289/CI46321740684 stopped at two exact-CSS comparisons
+in `document-translation-history-pressure.test.mjs`; the current source
+has exactly the approved 141-byte CSS addition. The mirror Python
+comparison also reproduced one RED case before its test-only correction.
+This is missing coordinator test composition, not an Antigravity failure.
+
+Allow five new test-only files: the pinned one-pair
+`auth-toggle-contrast-history.json`, JS/Python inverse helpers and their
+pressure tests. Compose those helpers at the two existing document
+old-reader entry points; add two commands to the same CI step.
+Old fixtures, pins, assertions and raw native CSS checks stay unchanged.
+Unknown bytes/foreign files survive; changed/duplicate/partial owned
+records must fail closed. No further application edit or worker recall.
+
+One affected old-reader aggregate, amendment review, refreshed metadata/
+source evidence and a new exact-head CI are required before merge.
+The failed run is retained; accepted native72/component/keyboard checks
+are not repeated. Same PR835 and Issue689/comment7263620197.
+Affected aggregate completed:601Node/52PythonPASS,0FAIL, including
+the new12Node/12Python finite-inverse pressure cases. Native72/
+component4/keyboard6/original167 aggregate were not repeated.
