@@ -201,6 +201,26 @@ Rà tiếp sourceguardGPR đã tái hiện một bài rawCSS tương tự rồi 
 không sửa helperPython. Mọi fixture/pin/assertion cũ giữ nguyên;
 ba apphash không đổi. Không tính lỗi reader thành lỗi Antigravity.
 
+### PR827 — lượt3, input của bài thử sai chủ sở hữu
+
+HEAD7280dc8f/run46237393887 đi tiếp đến nhóm shared-select;4/5đạt,
+một bài mutation đổi tên renderFields/statusMessage đã bị lớp Documents
+bắt trước nên thông báo đúng-epoch khác kỳ vọng cũ. Chỉ bóc Documents
+khỏi biến input `current` trước khi oldtest tạo mutation;pin/fixture/
+assertion giữ,failed-only1PASS. Baapphashkhôngđổi. Root đang kiểm gộp
+những file ở phần workflow chưa từng chạy tới,loại18file đã đạt local,
+để tìm hết reader còn ảnh hưởng trước khi mở lượt kiểm trên kho tiếp.
+
+Nhóm chưa chạy tới đã khép:110fileNode/3129bài đạt0fail.
+Python6fileđầu22recordđãphát kết quả;phép Chrome ởfilekếbịkẹt
+trong tiến trình thử Windows,đãdừng riêngPIDtask21400/19904,sauđó
+chạy12filechưaxongvớiTEMPchild-only/Chromeđúngmôi trường:76/76đạt.
+Khônglặp22recordđầu. Nhóm tĩnh bổ sung:16recordbundleđãphátđạt,
+testlocaleTestClientWindowskẹt,dừngriêngPIDtask17784/19716;
+nămfiletĩnhcònlại125/125đạt. TestClientđểLinuxCIkiểm,khôngsửa/
+bỏtesthaydùngkẹtWindowslàFAILứngdụng. Khônggọiprovider/tiền/
+production. Sổđếmtheotừngnhóm,khôngcộngtrùngthànhmộtfullsuite.
+
 Không đổi backend/auth/schema/ENV/secret/provider/wallet/PayOS/Bot/
 route-engine/motion. Không gọi dịch vụ trả phí, không tạo yêu cầu thật,
 không ghi dữ liệu production. Cập nhật chỉ Web qua quy trình đang dùng.

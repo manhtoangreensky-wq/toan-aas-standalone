@@ -75,3 +75,14 @@ CI2run46236116213HEAD7222c7ca:dừngmộtFCRfullCSSoldguard.
 ThêminputepochDocumentsđúnghelperCSS,failed-only1PASS;37relatedPASS.
 MộtGPRfullCSSoldguardtáisinhRED→inputinverse→1GREEN;60Pythonrelated
 PASSnguyênmã.Baapphashgiữ;khôngsửaassertion/pin/fixture.
+
+CI3run46237393887HEAD7280dc8f:sharedselect4PASS/1FAILdo mutation
+ownergặpnewDocumentsguardtrước. Chỉnormalizeinputcurrenttrướcmutation;
+failed-only1PASS,appgiữ. Nhóm chưa chạy tới được kiểm gộp riêng,
+không lặp18fileđãđạtlocal;chưacókếtquảthìkhôngghiPASS.
+
+Nhóm bổ sung kết thúc:3129NodePASS/0fail;Python22record6fileđầu+
+76PASS12filechưaxong=98recordkhácnhau. Windowsbrowsercleanupbịkẹt,
+chỉdừng2PIDtestđúngtask,khôngserver;resumeTEMPchild-onlyđạt.
+Tĩnhthêm:16bundleđãphátđạt+125PASS5filecònlại. WindowsTestClient
+chưađạt/khôngfailứngdụng;LinuxCIvẫnbắtbuộc. Khôngbỏ/đổitest.

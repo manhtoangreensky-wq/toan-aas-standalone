@@ -75,3 +75,13 @@ sourcehistorytrongtestcũ;app3hashgiữ.LượtkiểmđúngHEADmớicònpending.
 CI2run46236116213failmộtFCRCSSoldreader;chỉbổsunginputinverseCSS,
 1failed-onlyPASS/37relatedPASS.GPRCSSoldsourceguardtáisinhRED1→
 inputinverse→GREEN1;60PythonrelatedPASS.App3hashvẫngiữnguyên.
+
+CI3run46237393887:oldSharedSelectmutationowner bịnewDocumentsguard
+bắttrước;chỉbócinputcurrenttrướctạo mutation,1failed-onlyPASS.
+Đangchạygộp110Nodefile/18Pythonfilechưatớitrongworkflow,
+loại18fileđãđạtlocal;khônglặpcácnhómđãđạttrướcđó.
+
+Kếtquả:3129/3129Node;98recordPythonkhácnhau(22đầugiữ+76resume),
+16bundleđãphátđạt+125tĩnh5filePASS. Chỉdừng2cặptiếntrìnhtest
+Windowsđãxácminhkhôngcònchild;khôngdừngserver.CaseTestClientlocale
+đểLinuxCI,khôngbỏhoặcnớitest.App3hashgiữ.
