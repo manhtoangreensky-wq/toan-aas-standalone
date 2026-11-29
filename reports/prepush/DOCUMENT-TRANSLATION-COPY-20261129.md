@@ -71,3 +71,7 @@ Metadata:100tệpđo;32PASS/1WindowsPOSIXbaseline/0mới. Test/scriptgiữ
 PR827/CI1run46235552030 ởHEADf2f7f693 failmộtoldi18nsourcefinder:
 CL31/32đạt,UniqueRecord47thiếuvìchưabócDocuments. Chỉthêmđầuvào
 sourcehistorytrongtestcũ;app3hashgiữ.LượtkiểmđúngHEADmớicònpending.
+
+CI2run46236116213failmộtFCRCSSoldreader;chỉbổsunginputinverseCSS,
+1failed-onlyPASS/37relatedPASS.GPRCSSoldsourceguardtáisinhRED1→
+inputinverse→GREEN1;60PythonrelatedPASS.App3hashvẫngiữnguyên.

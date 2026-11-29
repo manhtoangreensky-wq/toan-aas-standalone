@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {FAMILY_READABILITY_ADDITION} from "./feature-family-readability-historical.mjs";
+import {documentTranslationHistoricalSource} from "./document-translation-copy-historical.mjs";
 
 const fail = "Unreviewed Gallery readability";
 const raw = fs.readFileSync(new URL("../fixtures/gallery-readability.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -23,6 +24,7 @@ const conditionalOwners = ['${canBrowse ? `', "`" + record.old, record.old + "`"
 export function galleryReadabilityHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail);
   if (file === cssFile) {
+    source = documentTranslationHistoricalSource(source, file);
     if (!source.includes(fixture.cssMarker) && !selectors.some(selector => source.includes(selector))) return source;
     assert.equal(count(source, fixture.cssMarker), 1, fail + " marker");
     for (let index = 0; index < selectors.length; index++) {

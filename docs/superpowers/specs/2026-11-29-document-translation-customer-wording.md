@@ -191,6 +191,16 @@ Chỉ thêm đầu vào hữu hạn vào `customer-language-cleanup-history.test
 không đổi fixture/hash/assertion, không đổi ứng dụng. Lượt kiểm sau phải
 dùng HEAD mới; không rerun run cũ hoặc bỏ qua bước fail.
 
+### PR827 — lượt2, reader CSS
+
+HEAD7222c7ca/run46236116213 đi qua CL và các nhóm trước, dừng đúng một
+bài FCR khóa toàn bộ CSS lịch sử. Chỉ bổ sung epoch Documents trước
+galleryReadabilityHistoricalSource;failed-only1PASS,37historyliên quanPASS.
+Rà tiếp sourceguardGPR đã tái hiện một bài rawCSS tương tự rồi thêm
+đầu vào hữu hạn,failed-only1PASS.60PythonCSS/historyliên quanPASS,
+không sửa helperPython. Mọi fixture/pin/assertion cũ giữ nguyên;
+ba apphash không đổi. Không tính lỗi reader thành lỗi Antigravity.
+
 Không đổi backend/auth/schema/ENV/secret/provider/wallet/PayOS/Bot/
 route-engine/motion. Không gọi dịch vụ trả phí, không tạo yêu cầu thật,
 không ghi dữ liệu production. Cập nhật chỉ Web qua quy trình đang dùng.

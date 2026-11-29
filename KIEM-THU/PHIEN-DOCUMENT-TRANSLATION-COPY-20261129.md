@@ -70,3 +70,8 @@ Kho standalone không có `bot.py`; không tạo hoặc biên dịch mã Bot kh�
 CI1:provenance/compile/syntax đạt;CL31PASS/1FAILđúngoldi18nrecord47.
 ChỉbổsunginverseDocumentsvàođầuvàosourcetestcũ,khôngđổipin/
 fixture/assertion/app.Lượt saukiểmđúngHEADmới;khôngcoiCI1làđạt.
+
+CI2run46236116213HEAD7222c7ca:dừngmộtFCRfullCSSoldguard.
+ThêminputepochDocumentsđúnghelperCSS,failed-only1PASS;37relatedPASS.
+MộtGPRfullCSSoldguardtáisinhRED→inputinverse→1GREEN;60Pythonrelated
+PASSnguyênmã.Baapphashgiữ;khôngsửaassertion/pin/fixture.

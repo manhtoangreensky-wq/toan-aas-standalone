@@ -173,6 +173,18 @@
       "additional_related_passed": 183,
       "application_changes_for_recovery": 0,
       "old_fixture_pin_assertions_held": true
+    },
+    "ci2": {
+      "run": 46236116213,
+      "head": "7222c7ca40a925292af540eb4f06b5d8848309b5",
+      "failed_case": "family readability preserves every prior CSS byte, background, focus outline, geometry and motion",
+      "cause": "Historical CSS reader before bounded Documents CSS inverse",
+      "failed_only_recovered": 1,
+      "additional_css_raw_guard_red_green": 1,
+      "related_node_passed": 37,
+      "related_python_passed": 60,
+      "application_changes_for_recovery": 0,
+      "old_fixture_pins_assertions_held": true
     }
   },
   "prior_gallery_customer_copy_verification_session": {
@@ -1172,9 +1184,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
-      "lines": 72,
-      "bytes": 5468,
-      "sha256": "d0edb24b55f783b628d536b4d93de3625932f08b2d472e922f17ec79546d5d90"
+      "lines": 77,
+      "bytes": 5741,
+      "sha256": "24b30668119af1992c0920596809f71bf5f9b4d2d9669ce177e7d02299e6989c"
     },
     {
       "path": "KIEM-THU/PHIEN-FAMILY-CHROME-NATIVE-20261127.md",
@@ -1424,9 +1436,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-11-29-document-translation-customer-wording.md",
-      "lines": 197,
-      "bytes": 13313,
-      "sha256": "8a41415c16c8a0c3580d6e1fde71e2cbbb3bf5af096279f81fcd978253ee070a"
+      "lines": 207,
+      "bytes": 13909,
+      "sha256": "4e7fc55beab553a18f7b5c4b8f3b3e5609cedcbdac450c4fc64b937a271b0b15"
     },
     {
       "path": "reports/prepush/AUTH-RETURN-20261128.md",
@@ -1454,9 +1466,9 @@
     },
     {
       "path": "reports/prepush/DOCUMENT-TRANSLATION-COPY-20261129.md",
-      "lines": 73,
-      "bytes": 4083,
-      "sha256": "5d00b0b480806e6e86a30db0bee5c2000a467a0ccd74be3ed7cf2e20b7fb9c6f"
+      "lines": 77,
+      "bytes": 4292,
+      "sha256": "66c3e66144db37e65981fbb27127fe8ebab1e10512fd9e1b15f166a504e6f36c"
     },
     {
       "path": "reports/tester/ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1609,6 +1621,12 @@
       "sha256": "fe434bfbbad60524f1474eb453dfae5fd56072eae0e1692095c7b959eca70c03"
     },
     {
+      "path": "tests/gallery-readability.test.mjs",
+      "lines": 55,
+      "bytes": 4154,
+      "sha256": "599342ecf021c034083cfeaf5e69127d726aed458cb32f8637fb8d9ba548b698"
+    },
+    {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
       "lines": 61,
       "bytes": 3793,
@@ -1661,6 +1679,12 @@
       "lines": 40,
       "bytes": 1888,
       "sha256": "8348effc018e669762741fe174c9cf7b56ede876e100afae3cb261f246e8e2cf"
+    },
+    {
+      "path": "tests/helpers/gallery-readability-historical.mjs",
+      "lines": 59,
+      "bytes": 3639,
+      "sha256": "022867d6dc50996219bc37d4f34c93be73b23ea6a3bc6b2e79399c49ea3989aa"
     },
     {
       "path": "tests/test_account_center_locale_contracts.py",
