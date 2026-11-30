@@ -1,5 +1,17 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Điểm kiểm tra WDR-OPS R1 (30/11/2026) — Đối chiếu gốc và hiện tại về phản hồi đọc bản nháp
+
+Không thêm sản phẩm mới hay tính năng xác thực mới; thay đổi chỉ bổ sung `36` dòng tại `3` khối caller trong `static/portal/integration.js` (bao phủ `4` thao tác `filter`, `filter-clear`, `page`, `refresh`) trên candidate cục bộ `a98cd6a03a6e642861caeeff13d1ab3b1dc5f4b2` (so với `BASE` `a1f62392024f1d567c80e2e82efd778c2d27ccb8`), giữ nguyên toàn bộ bằng chứng chức năng lịch sử bên dưới.
+
+| Kịch bản đọc danh sách bản nháp | Trạng thái gốc (`BASE` `a1f62392`) | Trạng thái hiện tại trên candidate (`a98cd6a0`) | Ghi chú phạm vi & kiểm chứng |
+|---|---|---|---|
+| Phản hồi thành công mơ hồ khi `hydrateWorkspaceDrafts` trả về `[]` | `hydrateWorkspaceDrafts` trả `[]` cho cả rỗng hợp lệ, lỗi đọc và dữ liệu cũ; cả `3` caller luôn báo thành công bất kể trạng thái đọc. | Caller bắt request epoch kế tiếp, session epoch và đường dẫn trước `await`; sau `await` chỉ báo thành công khi `workspaceDraftRequestIsCurrent === true` và `workspaceDraftReadState === "ready"`. | Sửa đúng `3` khối caller; hàm `hydrateWorkspaceDrafts`, giá trị trả về `[]`, API, auth/CSRF, retry, CSS, backend, provider và ví không đổi. |
+| Trạng thái rỗng hợp lệ (`ready-empty`) | Khi lần đọc hiện tại hoàn tất với trạng thái sẵn sàng nhưng không có bản nháp (`[]`), giao diện vẫn xử lý như hoàn tất bình thường. | Giữ nguyên không đổi: nếu `workspaceDraftRequestIsCurrent === true` và `workspaceDraftReadState === "ready"`, trạng thái rỗng hợp lệ vẫn báo thành công như gốc. | Không tạo quy trình hay màn hình mới; giữ nguyên hành vi kỳ vọng cho danh sách trống hợp lệ. |
+| Đọc thất bại và thao tác thử lại (`retry`) | Đọc thất bại trả `[]` khiến thông báo thành công sai xuất hiện cùng trạng thái lỗi (trình duyệt cục bộ `BASE` thoát mã `1`); thao tác thử lại thành công. | Đọc thất bại sau khi hết `3` lần thử lại GET (`4` lần gọi mạng) chỉ hiện thẻ lỗi, `falseSuccess = false`, không có toast thành công trước khi thử lại; bấm thử lại giữ nguyên cơ chế và đọc thành công. | `26` unit case mới đạt trên candidate (`BASE` `5` đạt / `21` lỗi), cộng `31` case Node hiện có = `57` case Node đạt; đo trình duyệt cục bộ `1` kịch bản lọc đạt (`exit 0`). |
+
+- **Giới hạn & trạng thái triển khai:** `2` kịch bản thứ tự phản hồi vẫn chưa đo được qua giao diện lọc (`NOT_REACHABLE_BY_FILTER_UI` / `NOT_MEASURED`), và `26` unit case chưa đo race route/session thực tế hay phân trang; auth mở rộng, AX, responsive, thiết bị thật, Safari, offline/cache và production có đăng nhập còn mở, toàn mục tiêu giữ `ACTIVE` (motion để sau cùng). Toàn bộ kết quả là **cục bộ**, chưa có PR mới, CI hay deploy cho candidate; production hiện vẫn ở PR `835` (`88e3a630`, khác hợp lệ với `main` `a1f62392` sau PR `837` chỉ sửa tài liệu).
+
 ## Cập nhật đã giao — 30/11/2026
 
 - **Bản chất thay đổi (chỉ hiệu chỉnh hiển thị)**: Trong PR #835, phần mã ứng dụng **chỉ là một hiệu chỉnh hiển thị (presentation correction)**, chỉ đổi đúng 1 cặp CSS từ Antigravity 4.0 Extra High (PR còn có phần tài liệu và test); **không thêm tính năng xác thực mới và không thay đổi quy tắc kiểm tra mật khẩu (password validation)**, đồng thời không thay đổi auth, provider, ENV, Bot, engine, ví, PayOS hay dữ liệu production.

@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.workspace_draft_feedback_historical import workspace_draft_feedback_historical_source
+
 _raw = (Path(__file__).parents[1] / "fixtures" / "logout-locale-history.json").read_text(encoding="utf-8").replace("\r\n", "\n")
 assert hashlib.sha256(_raw.encode()).hexdigest() == "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d"
 _fixture = json.loads(_raw)
@@ -18,6 +20,7 @@ def logout_locale_historical_source(source: str, file: str) -> str:
     assert isinstance(source, str), "Unreviewed logout locale history"
     if file != "static/portal/integration.js":
         return source
+    source = workspace_draft_feedback_historical_source(source, file)
     normalized = source.replace("\r\n", "\n")
     if not any(row["after"] in normalized for row in _fixture["records"]) and "logoutLocale" not in normalized:
         return source

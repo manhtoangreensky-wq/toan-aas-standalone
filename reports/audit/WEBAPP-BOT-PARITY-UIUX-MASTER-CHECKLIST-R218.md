@@ -1,5 +1,34 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## WDR — kết quả mới nhất 30/11/2026, phạm vi hẹp tại máy
+
+- [x] Khôi phục đối chiếu nguồn cũ trên cùng PR #838: ba lỗi ở CI
+  `46403682137` được khoanh đúng bộ kiểm tra; Antigravity viết các phần
+  test-only,374 Node/251 Python đạt0 lỗi/0 skip. Không đổi ứng dụng/mẫu
+  cũ/kỳ vọng/workflow; CI mới và deploy vẫn chưa đạt/chưa chạy.
+
+- [x] Candidate `a98cd6a0`: đúng ba cặp Antigravity/36 dòng, nguồn còn lại
+  giữ nguyên; không sửa hydrator/API/auth/copy/CSS.
+- [x] 26 ca mới: BASE 5 đạt/21 lỗi thông báo sai → candidate26 đạt/0 lỗi;
+  31 ca liên quan đạt, tổng57 ca riêng biệt.
+- [x] Một tình huống trình duyệt VI390dark/reduced: bốn lần ngắt GET cùng
+  một thao tác, tải lỗi không báo thành công; Làm mới phục hồi. Hai ảnh
+  hash đã kiểm/xem,0 lỗi ngoài dự kiến/hostblocks,hostexit0/sourceheld.
+- [ ] Hồ sơ trước push/Tester/metadata; CI đúng HEAD/merge/Webdeploy/
+  runtime/biên nhận riêng. Chưa có phát hành WDR tại mốc này.
+- [ ] Thứ tự phản hồi gốc, phân trang/đổi phiên/route native và các gap
+  auth/AX/device/Safari/offline/signed production vẫn mở; Motion cuối.
+
+Các câu chưa sửa/chưa chạy dưới mốc đề xuất R1 là lịch sử đã được mốc
+này cập nhật; không dùng local PASS để đóng toàn goal.
+
+## Bổ sung 30/11/2026 — WDR-DOCS R1 (`OPEN`, Issue #689 / comment 7272883952)
+- Mốc & runtime: BASE `a1f62392` (PR `#837` `DOCS_ONLY`, tested `f2c385c4`, CI `46381596156` gồm 2 jobs / 18 pages / 456 records / 456 PNG hashes); runtime chưa đổi vẫn ở `PR83588e`.
+- Lỗi đo thật (`f2c385c4`, VI `390x844` dark/reduced, filter + ngắt mạng có kiểm soát cạn 3 retry `GET` = 4 attempts): thẻ `"Chưa thể tải bản nháp"` cùng xuất hiện với toast `"Đã áp dụng bộ lọc thư viện bản nháp."`; bấm native retry thành công (`2` PNG hashes, `0` unowned errors/requests). Ca single-abort trước là `NOT_MEASURED` (do bỏ sót retry app).
+- Đặc tả sửa lỗi: [docs/superpowers/specs/2026-11-30-workspace-draft-feedback.md](../../docs/superpowers/specs/2026-11-30-workspace-draft-feedback.md) — chỉ gated toast trong 3 caller (`filter`/`filter-clear`, `page`, `refresh`) của `static/portal/integration.js`; giữ nguyên `hydrateWorkspaceDrafts`, thẻ lỗi, retry và API.
+- Giới hạn bằng chứng: không thay cho 2 response-order gốc, pagination thực tế, cross-account native, route race, full auth/AX/Safari/offline hay signed production; `keyboard 30` & `hydration 6` giữ `PASSED_HELD`; Motion giữ `LAST`.
+- [ ] (`OPEN` / `NOT_RUN`) Root duyệt spec `WDR-DOCS R1`, thực thi test-first 26 behavior unit tests, vá 3 caller, đo lại native VI `390x844` và đạt CI trước khi tích hợp/deploy.
+
 ## 30/11/2026 — PR835 đã giao; bằng chứng bổ sung có giới hạn
 
 Trạng thái: mục tiêu chung vẫn `ACTIVE` và `W3` vẫn `OPEN`. Mục này chỉ thay thế các dòng `PENDING` bên dưới cho PR835 và các hạng mục giới hạn sau (giữ nguyên toàn bộ lịch sử cũ; chưa kiểm tra các trang thật sau đăng nhập trên Web phục vụ khách):

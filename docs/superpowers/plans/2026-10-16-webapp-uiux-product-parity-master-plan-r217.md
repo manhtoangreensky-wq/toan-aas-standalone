@@ -1,5 +1,29 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+## WDR — kết quả mới nhất 30/11/2026, chờ phát hành
+
+PR #838 đã có. CI `46403682137` dừng ở ba so sánh toàn nguồn cũ; hai
+phiên Antigravity đã xử lý hữu hạn phần kiểm tra,374 Node/251 Python
+đạt0 lỗi/0 skip. Mã ứng dụng không đổi; chờ CI mới trước merge/deploy.
+
+Candidate `a98cd6a0`: đã áp đúng đề xuất Antigravity, thêm 36 dòng ở ba
+caller; 26 ca mới đạt sau BASE 5 đạt/21 lỗi, 31 ca liên quan đạt.
+Một tình huống VI390 tối/giảm chuyển động đã chứng minh tải lỗi không báo
+thành công và Làm mới hoạt động; hai ảnh có hash, không lỗi ngoài dự kiến.
+Giữ nguyên API/hydrator/auth/copy/CSS và nguồn ngoài ba cặp thay thế.
+Đang hoàn tất hồ sơ/Tester/metadata; chưa push/CI/merge/deploy bản này.
+Mốc đề xuất OPEN/NOT_RUN bên dưới là lịch sử trước khi chạy.
+Không đóng thứ tự phản hồi, race/AX/device/Safari/offline/signed production.
+Goal vẫn ACTIVE, Motion LAST; bằng chứng cũ đã đạt không chạy lại.
+
+## Cập nhật 30/11/2026 — WDR-DOCS R1 (`OPEN`, Issue #689 / comment 7272883952)
+- Mốc hiện tại: BASE `a1f62392` (PR `#837` `DOCS_ONLY`, tested `f2c385c4`, CI `46381596156`: 2 jobs, 18 pages, 456 records, 456 PNG hashes; không deploy/restart, runtime vẫn `PR83588e`).
+- Lỗi thực đo tại `f2c385c4` (VI `390x844` dark/reduced, filter + ngắt mạng có kiểm soát cạn 3 retry `GET` / 4 attempts): thẻ `"Chưa thể tải bản nháp"` cùng tồn tại với toast `"Đã áp dụng bộ lọc thư viện bản nháp."`; native retry thành công (`2` PNG hashes, `0` lỗi/request ngoài sở hữu). Lần single-abort trước là `NOT_MEASURED` (bỏ sót retry app).
+- Spec liên kết: [docs/superpowers/specs/2026-11-30-workspace-draft-feedback.md](../specs/2026-11-30-workspace-draft-feedback.md) — sửa đúng 3 caller (`workspace-drafts-filter`/`filter-clear`, `workspace-drafts-page`, `workspace-drafts-refresh`) trong `static/portal/integration.js` bằng `workspaceDraftRequestIsCurrent` + trạng thái `ready`; giữ nguyên `hydrateWorkspaceDrafts`, thẻ lỗi, retry và API.
+- Trạng thái & bằng chứng: `OPEN` / `NOT_RUN` (chỉ mới đề xuất đặc tả + 26 behavior unit tests độc lập; chưa viết/chạy test, chưa sửa code, chưa CI/merge/deploy).
+- Ranh giới bảo vệ: không chứng minh 2 response-order gốc, pagination thực tế, cross-account native, route race, full auth/AX/Safari/offline hay signed production; `keyboard 30` & `hydration 6` giữ `PASSED_HELD`; Motion giữ `LAST`.
+- [ ] Root duyệt spec `WDR-DOCS R1`, sau đó chạy test-first 26 cases, vá 3 caller, xác minh native retry VI `390x844` và CI trước khi tích hợp.
+
 ## 30/11/2026 — PR835 đã giao; bằng chứng bổ sung có giới hạn
 
 - **Trạng thái mục tiêu:** `ACTIVE` | **W3:** `OPEN` (mục này chỉ thay thế các dòng `PENDING` bên dưới tương ứng với PR835 và các hạng mục giới hạn dưới đây; giữ nguyên toàn bộ lịch sử cũ và chưa kiểm tra các trang thật sau đăng nhập trên Web phục vụ khách).

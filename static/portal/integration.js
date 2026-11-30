@@ -38053,7 +38053,19 @@
         const filter = action === "workspace-drafts-filter-clear"
           ? { q: "", state: "all", feature_key: "" }
           : workspaceDraftFilterPayload(fields);
+        const draftRequestSnapshot = Object.freeze({
+          requestEpoch: workspaceDraftHydrationEpoch + 1,
+          sessionEpoch: workspaceDraftSessionEpoch,
+          expectedPath: currentPortalPath()
+        });
         await hydrateWorkspaceDrafts(filter, 0);
+        if (!(workspaceDraftRequestIsCurrent(
+          draftRequestSnapshot.requestEpoch,
+          draftRequestSnapshot.sessionEpoch,
+          draftRequestSnapshot.expectedPath
+        ) === true && base().workspaceDraftReadState === "ready")) {
+          return;
+        }
         toast(filter.q || filter.state !== "all" || filter.feature_key
           ? "Đã áp dụng bộ lọc thư viện bản nháp."
           : "Đã hiển thị toàn bộ bản nháp Web-owned.");
@@ -38063,7 +38075,19 @@
         if (!(base().capabilities && base().capabilities["workspace-drafts-refresh"] === true)) {
           throw new Error("Cần signed Web session để xem thư viện bản nháp.");
         }
+        const draftRequestSnapshot = Object.freeze({
+          requestEpoch: workspaceDraftHydrationEpoch + 1,
+          sessionEpoch: workspaceDraftSessionEpoch,
+          expectedPath: currentPortalPath()
+        });
         await hydrateWorkspaceDrafts(undefined, workspaceDraftListOffset(fields.__workspaceDraftOffset));
+        if (!(workspaceDraftRequestIsCurrent(
+          draftRequestSnapshot.requestEpoch,
+          draftRequestSnapshot.sessionEpoch,
+          draftRequestSnapshot.expectedPath
+        ) === true && base().workspaceDraftReadState === "ready")) {
+          return;
+        }
         toast("Đã tải trang bản nháp từ API owner-scoped.");
         return;
       }
@@ -38208,7 +38232,19 @@
         return;
       }
       if (action === "workspace-drafts-refresh") {
+        const draftRequestSnapshot = Object.freeze({
+          requestEpoch: workspaceDraftHydrationEpoch + 1,
+          sessionEpoch: workspaceDraftSessionEpoch,
+          expectedPath: currentPortalPath()
+        });
         await hydrateWorkspaceDrafts();
+        if (!(workspaceDraftRequestIsCurrent(
+          draftRequestSnapshot.requestEpoch,
+          draftRequestSnapshot.sessionEpoch,
+          draftRequestSnapshot.expectedPath
+        ) === true && base().workspaceDraftReadState === "ready")) {
+          return;
+        }
         toast("Đã làm mới thư viện bản nháp Web.");
         return;
       }

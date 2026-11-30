@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {logoutLocaleHistoricalSource as inverse} from "./helpers/logout-locale-historical.mjs";
+import {workspaceDraftFeedbackHistoricalSource} from "./helpers/workspace-draft-feedback-historical.mjs";
 
 // Catch an inverse that hides any change beyond the two reviewed logout edits.
 const file = "static/portal/integration.js";
@@ -11,7 +12,10 @@ const base = "65a58a9292ffed64729e3005c480aa2a991f6397";
 const raw = fs.readFileSync(new URL("./fixtures/logout-locale-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const fixture = JSON.parse(raw);
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8", maxBuffer: 12e6}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = workspaceDraftFeedbackHistoricalSource(
+  fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"),
+  file
+);
 const fail = /Unreviewed logout locale history/;
 
 test("immutable fixture binds exactly the two reviewed logout edits", () => {
