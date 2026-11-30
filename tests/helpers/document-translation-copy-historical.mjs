@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {logoutLocaleHistoricalSource} from "./logout-locale-historical.mjs";
 import {publicAuthNaturalHistoricalSource} from "./public-auth-natural-historical.mjs";
 import {authToggleContrastHistoricalSource} from "./auth-toggle-contrast-historical.mjs";
+import {voiceSpeedPresetLocaleHistoricalSource} from "./voice-speed-preset-locale-historical.mjs";
 
 const fail = "Unreviewed document translation history";
 const sha = value => createHash("sha256").update(value).digest("hex");
@@ -22,6 +23,7 @@ for (const row of fixture.records) {
 const owned = new Map(fixture.values.map(row => [row.key, row]));
 export function documentTranslationHistoricalSource(source, file) {
   assert.equal(typeof source, "string");
+  source = voiceSpeedPresetLocaleHistoricalSource(source, file);
   source = authToggleContrastHistoricalSource(source, file);
   source = publicAuthNaturalHistoricalSource(source, file);
   source = logoutLocaleHistoricalSource(source, file);

@@ -1,5 +1,29 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+> **Số đo bổ sung sau đề xuất VSP:** Sáu góc nhìn Chrome localhost `VI/EN/ZH × tts/saved` đã đạt trên candidate `644fd1c9`, nhãn/ARIA và thao tác thật đúng,6PNG được kiểm/3hostSTOP0/0lỗi. History71Node/51Python đạt sau adapter hữu hạn, không thay kỳ vọng cũ. Mã ứng dụng vẫn đúng6dòng Antigravity;9ca mới đạt, nhóm66Voice giữ63đạt/3lỗi STT nền tương đương. Không lặp SDFL6.
+>
+> Phần native đang chờ trong checkpoint cũ bên dưới nay là lịch sử. Candidate VSP chưa phát hành: metadata/prepush/provenance/CI/PR/merge/deploy/biên nhận còn chờ; runtime phục vụ khách vẫn PR840 `c87640a6`, signed production chưa kiểm. Root chỉ cập nhật báo cáo theo số đo, không viết thêm logic ứng dụng/test/helper.
+
+## Cập nhật vận hành 30/11/2026 — `VOICE-SPEED-PRESET-LOCALE-01` (nhánh cục bộ `codex/voice-speed-preset-locale-20261130`, `VSP-OPERATIONS R1`)
+
+> **Lưu ý lịch sử:** Toàn bộ lịch sử cũ bên dưới được giữ nguyên theo mốc thời gian trước đó; mọi dòng cũ ghi PR #840 còn "chờ" **không còn là trạng thái hiện hành** vì PR #840 đã giao và đang giữ runtime (`c87640a6`).
+
+### 1. Nhu cầu khách hàng & phạm vi sửa cục bộ (Issue #689, comment `7284086417`, 3585 ký tự)
+- **Bối cảnh vận hành:** Trên luồng tạo giọng đọc `voice_tts` (alias `/voice/create` -> `/voice/tts`), khách hàng dùng giao diện VI/EN/ZH cần danh sách gợi ý tốc độ đọc (`select[data-portal-field-preset="speed"]`) hiển thị đúng ngôn ngữ VI/EN/ZH thay vì rơi về nhãn tiếng Việt `"Chậm (0,85×)"` trên EN/ZH.
+- **Khớp từ điển công khai:** `static/portal/portal-i18n.js` vốn đã có sẵn đủ **9 mục** `voiceUi.option.speed.*` (`0.85`, `1.0`, `1.2` × VI/EN/ZH); nguyên nhân chỉ là khóa tương đối `option.speed.*` ở metadata Voice chưa được gắn tiền tố `voiceUi.*` khi qua adapter.
+- **Phạm vi sửa (`static/portal/portal.js`, +6 dòng trong Voice adapter `20 -> 26` dòng của `renderFormCard`):** chỉ ánh xạ đúng **3 khóa tương đối hữu hạn** `option.speed.0.85`, `option.speed.1.0`, `option.speed.1.2` trên `field.name === "speed"` sang `voiceUi.*` trong các object mới (`presets`). Không đổi giá trị/thứ tự `["0.85","1.0","1.2"]`, `min 0.1`/`max 2`/`step 0.05`, `volume 0`, `safeText`/chữ ký generic renderer, từ điển, action, draft, route, auth hay API; các preset ngoài `speed`, khóa lạ, dạng tuple/số/chuỗi và preset đã đủ tiền tố giữ nguyên.
+
+### 2. Ranh giới đo cục bộ RED/GREEN & trạng thái giao nhận
+- **Test mới (`tests/voice-speed-preset-locale.test.mjs`, 229 dòng):** trên BASE `c87640a6` cho RED **`9 cases = 3 PASS / 6 caption FAIL / 0 skip`** (`998.078ms`, exit 1); trên ứng viên commit cục bộ **`644fd1c9d73807c9092c525fc5e1363fe921dd4d`** (`tree 52099156f7958a35f521fbe5c9f1aea52ba79cf2`, 2 tệp sạch, `node --check static/portal/portal.js` exit 0) đạt **`9/9 PASS`** trong lô 7 tệp Node bị ảnh hưởng (**`66 = 63 PASS / 3 FAIL / 0 skip`**, `1361.0542ms`, exit 1).
+- **Công bố trung thực 3 FAIL nền cũ:** 3 ca FAIL không phải lỗi mới mà là lỗi cũ có sẵn trong `tests/voice-stt-form-presentation.test.mjs` (`"STT empty results describe a transcript, not a missing audio output"` cho `vi/en/zh`, `ReferenceError: normalizePath is not defined` ở VM fixture cũ). Chạy lại bất biến trên BASE (`c87640a6` cho `static/portal/portal.js`, `140.2459ms`, exit 1) cho **`27 = 24 PASS / 3 FAIL giống hệt / 0 lỗi mới`**; không gọi lô 66 là toàn xanh và không sửa fixture ngoài phạm vi.
+- **Trạng thái chờ (Pending):** đề xuất native helper cho caption tốc độ vẫn đang chạy (**chưa có bằng chứng native caption mới**); commit `644fd1c9` **chưa push, chưa PR, chưa chạy CI, chưa merge, chưa deploy mới** (spec dự kiến `docs/superpowers/specs/2026-11-30-voice-speed-preset-locale.md` chưa tạo).
+
+### 3. Mốc đã giao trước đó & phần giữ MỞ (OPEN)
+- **PR #840 đã giao & đang giữ runtime (`574e9f6b` -> merge/runtime `c87640a6`, tree `34e64d77`, 22 tệp):** app chỉ sửa 2 khối `integration.js` (`+10/-5`); CI `46435311598` SUCCESS (2 jobs / 18 trang / 456 bản ghi & hash PNG); Web deploy `46442156577` là đợt triển khai/khởi động lại thực chỉ-Web (`toanaas-web.service`, `toanaas-bot.service`, `nginx.service` hoạt động; kiểm tra chỉ-đọc sau deploy 7 hash/health/cache khớp, không phải signed UI LIVE; receipt Issue #689 comment `7278444064`, PR #840 comment `7282790696`).
+- **SDFL (`AUTH-WORKSPACE-SAVED-DRAFT-LOCALE-01`) giữ 6 dòng cục bộ, không chạy lại:** đo trên `574e9f6b` qua 2 temporary local hosts (`server.exitCode=0`, 0 chặn biên), `EN 3 PASS` + `ZH 3 PASS` cho `AC1 NATIVE_SAVE_PERSISTED`, `AC2 NATIVE_RESUME_EXACT`, `AC3 PERSISTED_AFTER_DOCUMENT_RELOAD` (4 PNG chỉ là bằng chứng phụ, không thay AC3; `VI 3 PASSED_HELD`; có 2 helper cục bộ ngoài repo 28/188 dòng, không đổi file app, không deploy mới; receipt `SDFL-NATIVE-SIX-20261130` tại Issue #689 comment `7278444064`).
+- **Mở (OPEN) & khóa an toàn:** toàn locale rộng hơn, full auth/races/401/canonical ordering, full AX, responsive/thiết bị, Safari, offline, signed prod, `R217-03` (`SOURCE_GREEN_RUNTIME_OPEN`/`W3OPEN`) và **Motion LAST** giữ MỞ. Không đổi Bot/engine/provider/ví/PayOS/ENV/backend/workflow/dữ liệu thật (`PROVIDER_CALLS=0`, `WALLET_MUTATIONS=0`, `PRODUCTION_DATA_WRITES=0`).
+
+
 ## Điểm kiểm chứng `AUTH-WORKSPACE-SAVED-DRAFT-01` (nhánh `codex/workspace-draft-native-alias-20261130`, chưa phát hành)
 
 - **Phạm vi & đối chiếu mã nguồn**: Issue `689` (comment `7278444064`), repo `manhtoangreensky-wq/toan-aas-standalone`, BASE `0855b7ca7840a4420fd437397a00bba804092ff8`, candidate nội bộ `3ac2577817401fa4a330437d226b4407768e18d8` (tree `632f6f39673d9fae71dd6fb3a553afba03419533`). Giữ nguyên bằng chứng WDR/WLE cũ và toàn bộ lịch sử bên dưới.

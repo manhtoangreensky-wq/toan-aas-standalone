@@ -1,5 +1,21 @@
 # R217-03 — Auth lifecycle, first paint và accessibility
 
+> **Cập nhật số đo VSP:** Candidate `644fd1c9` đã có9ca mới đạt,6góc nhìn/tương tác thực tế `VI/EN/ZH × tts/saved`,6PNG/3hostSTOP0/0lỗi; history71Node/51Python đạt. Bản sửa chỉ6dòng chuyển khóa nhãn Voice, không đổi auth/backend/draft. Các câu VSP chưa đo bên dưới là lịch sử, xem [spec VSP](2026-11-30-voice-speed-preset-locale.md).
+>
+> Không đóng `SOURCE_GREEN_RUNTIME_OPEN`, W3, fullAX/contrast/responsive/auth/race/401/device/Safari/offline/production/motion bằng các số đo hẹp này. Metadata/CI/PR/deploy VSP còn chờ; runtime vẫn PR840, toàn goal ACTIVE/Motion LAST.
+
+## Checkpoint mới nhất — 2026-11-30 (SDFL `AUTH-WORKSPACE-SAVED-DRAFT-LOCALE-01` & ranh giới PR840)
+
+- **Tài liệu bằng chứng kèm theo**: [2026-11-30-saved-draft-locale-evidence.md](2026-11-30-saved-draft-locale-evidence.md) (`docs/superpowers/specs/2026-11-30-saved-draft-locale-evidence.md`).
+- **Trạng thái giữ nguyên**: `SOURCE_GREEN_RUNTIME_OPEN`, `W3 OPEN`, toàn mục tiêu `ACTIVE`, `Motion LAST`; giữ nguyên toàn bộ lịch sử bên dưới.
+- **Phạm vi hẹp mà 6 hàng mới chứng minh**: `EN 3 PASS` rồi `ZH 3 PASS` tại `localhost` (`390x844`, light/reduced-motion, tài khoản/DB tạm ký thật; `VI` 3 hàng giữ `PASSED_HELD`, không chạy lại) trên nguồn `574e9f6b` / tree `34e64d77` (`SDFL-NATIVE-SIX-20261130`, Issue `#689` comment `7278444064`). Mỗi locale xác nhận đủ 3 AC chức năng của bản nháp `voice_tts` (`/voice/create -> /voice/tts`) kèm guard (`CSRF locale POST 1`, readback actor/profile + từ điển + `HTML lang`): `AC1 NATIVE_SAVE_PERSISTED` (Save thật → `draft POST 1` → list card chứa mục lưu đúng 1 lần), `AC2 NATIVE_RESUME_EXACT` (Resume thật → `detail GET 1` → form TTS chính khôi phục script/`newline`/`male`/`speed 0.85`/`volume 0`), `AC3 PERSISTED_AFTER_DOCUMENT_RELOAD` (hard reload xóa RAM/defaults, card lưu trữ vẫn còn, Resume `detail GET 2` khôi phục chính xác); `2` host tạm `server.exitCode=0`, `0` boundary/outside/page/console blocks, `STOP=0`, `PROVIDER_CALLS=0`, `WALLET_MUTATIONS=0`, `PRODUCTION_DATA_WRITES=0`.
+- **Giới hạn ảnh & deploy**: `4` PNG chỉ là bằng chứng quan sát (không phải bản thân `AC3`), chứng minh `2` tổ hợp locale/viewport (`EN` `37284` B; `ZH` `38646` B — mỗi locale 2 ảnh trùng trạng thái đích). PR840 (merge `c87640a6`, `22` files, CI `46435311598`, Web deploy `46442156577` là deploy/restart Web-only thật với hậu kiểm runtime/assets/health read-only) là bằng chứng giao hàng tách biệt trước đó; SDFL không deploy mới.
+- **Không đóng các hạng mục chưa chứng minh**: không đóng auth lifecycle đầy đủ, `W3`, broad accessibility / full AX / contrast / responsive, signed production (`signed UI LIVE`), thiết bị thật / Safari, offline / races / `401` / canonical ordering, whole locale hay full motion.
+- **Lỗi trộn nhãn đang OPEN & VSP mới chưa đo**: ảnh thật `EN`/`ZH` vẫn hiển thị `“Chậm (0,85×)”` (preset dùng `option.speed.*` thay vì `voiceUi.option.speed.*`). Hợp đồng `VOICE-SPEED-PRESET-LOCALE-01` (Issue `#689` comment `7284086417`) vẫn đang ở pha test (`BLOCKED` R1 không phải implementation; R1A đã được Root bổ sung dữ kiện public), chưa có app patch/RED/GREEN/native/CI/delivery; không tuyên bố thành công/production/motion mới cho VSP. Việc dọn `technicalhelp` tách riêng.
+
+---
+
+
 > **Checkpoint `2026-11-30` — `AUTH-WORKSPACE-SAVED-DRAFT-01`** · `STATUS: LOCAL_ALIAS_NATIVE_PASS_RELEASE_PENDING` · **`R217-03: SOURCE_GREEN_RUNTIME_OPEN`**
 > Xem chi tiết ranh giới tại [spec `2026-11-30-workspace-draft-native-alias.md`](./2026-11-30-workspace-draft-native-alias.md) (Issue `#689` / `7278444064`).
 >

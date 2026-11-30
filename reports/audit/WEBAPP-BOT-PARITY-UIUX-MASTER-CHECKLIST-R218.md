@@ -1,5 +1,34 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## VSP — nghiệm thu local mới hơn, không đóng toàn goal
+
+- [x] Candidate `644fd1c9` đúng6dòng ứng dụng do Antigravity viết;9ca mới đạt sau BASE3đạt/6lỗi;6góc nhìn native `VI/EN/ZH × tts/saved`/6tương tác/6PNG/3hostSTOP0 đạt; history71Node/51Python đạt0lỗi/0skip. NhómVoice66giữ63đạt/3lỗi STT nền cùngBASE,0lỗi mới; không chạy lại nhóm đã đạt.
+- [ ] Metadata/prepush/provenance, CI đúngHEAD/ảnh thật, PR/merge/Web-only deploy/runtime/tài nguyên/biên nhận VSP; chưa phát hành candidate này, runtime vẫn PR840 `c87640a6`.
+- [ ] Các yêu cầu rộng hơn auth/race/401/AX/responsive/device/Safari/offline/signed production/toànlocale và Motion LAST giữ mở. Checkpoint VSP pending cũ bên dưới là lịch sử; nguồn hiện tại xem [spec VSP](../../docs/superpowers/specs/2026-11-30-voice-speed-preset-locale.md) và Issue689/comment7284086417.
+
+> **Mốc kiểm tra mới nhất (30/11/2026 — có hiệu lực cao hơn các mốc cũ/pending-local bên dưới):** Nhánh `codex/voice-speed-preset-locale-20261130`, mã nguồn/merge hiện tại `c87640a67481b6e3e48ef0e93b90acdee2961933`. Mục tiêu tổng toàn bộ WebApp vẫn **ACTIVE** (**Motion đứng cuối cùng — LAST**). Tài liệu bằng chứng SDFL: `../../docs/superpowers/specs/2026-11-30-saved-draft-locale-evidence.md`.
+
+## Đã hoàn tất theo bằng chứng đo được (chỉ PR #840 & SDFL 6 dòng)
+
+- [x] **Giao nhận và kiểm chứng PR #840:** HEAD kiểm thử `574e9f6b2226af6b4a521023eff0d9ec3831a947`, merge/runtime `c87640a67481b6e3e48ef0e93b90acdee2961933`, cùng tree `34e64d77541699cbe3a0348863bed1797dd1415e` (`22` tệp); phạm vi ứng dụng chỉ sửa `2` khối trong `static/portal/integration.js` (`+10/-5`) cho định danh tính năng `voice_tts`, alias `/voice/create -> /voice/tts` và save/resume.
+- [x] **Kiểm thử cục bộ PR #840 (tách riêng, không cộng gộp):** `15` test mới từ BASE `11 PASS / 4 FAIL` → `15 PASS`; tổ hợp focused `72 PASS`; metadata `214` tệp + `1` mục tiêu `PASS`; lịch sử giữ tách biệt (`380 PASS` Node, `283 PASS` Python).
+- [x] **CI & Deploy PR #840 (xác minh sau deploy mang tính read-only):** CI run `46435311598` **SUCCESS** (`2` jobs, `18` trang, `456` bản ghi, `456` hash PNG thực tế). Deploy web run `46442156577` là đợt **deploy/restart thực tế chỉ cho phần Web** đạt **SUCCESS** đúng merge `c87640a67481b6e3e48ef0e93b90acdee2961933` (`7` hash khớp, tracked clean, `toanaas-web.service`, `toanaas-bot.service` và `nginx.service` active, health hợp lệ, `8` tệp public trực tiếp + `8` versioned + `17` cache bytes khớp, `0` lỗi; chỉ bước kiểm tra sau deploy là read-only, chưa phải UI LIVE có đăng nhập; chưa có deploy mới cho SDFL). Biên nhận Issue `#689` comment `7278444064` và PR `#840` comment `7282790696`.
+- [x] **SDFL (`AUTH-WORKSPACE-SAVED-DRAFT-LOCALE-01`) — chấp nhận cục bộ có giới hạn (`6` dòng native mới):** Chạy trên nguồn `574e9f6b` (tree `34e64d77`), `EN` (`3 PASS`) rồi `ZH` (`3 PASS`), mỗi locale đạt đủ `AC1 NATIVE_SAVE_PERSISTED` (nút Lưu → `draft POST 1` → thẻ danh sách thật chứa đúng 1 mục), `AC2 NATIVE_RESUME_EXACT` (nút Khôi phục → `detail GET 1` → form TTS chính khôi phục Unicode/xuống dòng/`male`/`speed 0.85`/`volume 0`) và `AC3 PERSISTED_AFTER_DOCUMENT_RELOAD` (`hard reload` xóa RAM/mặc định, thẻ đã lưu vẫn còn, Khôi phục `detail GET 2` trả đúng toàn bộ trường); `3` dòng `VI` trước đó giữ `PASSED_HELD` (không chạy lại; không chạy lại `72`/`380`/`283`/CI `456`). `2` host tạm tại `localhost` (`390x844`, light, reduced motion) dùng tài khoản tạm đăng nhập thật + DB tạm, CSRF `POST 1` + đọc lại profile/từ điển/HTML `lang` (mỗi host có `server.exitCode = 0`, không chặn ranh giới, `0` lỗi ngoài/trang/console, `STOP 0`, giữ `5` hash/cây/clean).
+- [x] **Bằng chứng ảnh, biên nhận & tạo tác helper SDFL:** Đã xác minh `4` tệp PNG và xem ảnh đại diện sau reload (`EN` `37284` bytes SHA-256 `53707c41775bad7eb96c1e34d27806dbabdf92587bfff62cf54d9006d4cb2dc0`; `ZH` `38646` bytes SHA-256 `706a3902237c46abf6a32fda4628069c0ce2b67f5fab52f49f60793d48144e83` — ảnh chỉ là bằng chứng minh họa, không phải `AC3`, chỉ đại diện `2` tổ hợp locale/viewport). Đã nối biên nhận `SDFL-NATIVE-SIX-20261130` vào Issue `#689` comment `7278444064` (`12168` ký tự); SDFL có thêm `2` helper cục bộ ngoài repo do Antigravity soạn (host `28` dòng, runner `188` dòng), không sửa tệp ứng dụng, Root chỉ ghép cơ học và không đổi login/account/settings.
+
+## Chưa hoàn tất / Bắt buộc giữ MỞ (OPEN)
+
+- [ ] **Sửa nhãn tốc độ Voice (`VOICE-SPEED-PRESET-LOCALE-01` — OPEN, Issue `#689` comment `7284086417`):** Ảnh `EN` và `ZH` vẫn hiển thị `"Chậm (0,85×)"` do preset Voice dùng khóa tương đối `option.speed.*` thay vì `voiceUi.option.speed.*` (`9` bản dịch đã có sẵn, khóa trần thiếu). Pha test VSP vẫn đang tiến hành (R1 đã báo `BLOCKED` và Root đã bổ sung dữ kiện public về renderer/field cho R1A; chưa có bản vá app, kết quả `RED`/`GREEN`, native, CI hay delivery). Không dùng `6` dòng SDFL để đánh dấu xong mục này.
+- [ ] **Mục tiêu tổng & ranh giới lõi giữ nguyên OPEN:** `R217-03` (`SOURCE_GREEN_RUNTIME_OPEN`), `W3 OPEN`, toàn bộ mục tiêu tổng `OPEN` (**Motion đứng cuối — LAST**).
+- [ ] **Xác minh đăng nhập & độ tin cậy ngoài scope SDFL:** Chưa chứng minh auth, race conditions, `401`, thứ tự chuẩn (`canonical ordering`), UI LIVE có đăng nhập và Save/Resume trên production có đăng nhập.
+- [ ] **Phủ giao diện, thiết bị, locale & chuyển động:** Chưa chứng minh full contrast, full AX, responsive đa kích thước/đa thiết bị, Safari, offline, toàn bộ locale (`whole locale`) và Motion (**LAST**).
+- [ ] **Đầu ra thật của provider & bất biến an toàn:** Chưa chứng minh đầu ra provider thật hoạt động; giữ nguyên không sửa Bot, engine, provider, ví, PayOS, ENV, backend, auth, workflow và dữ liệu thật (`PROVIDER_CALLS = 0`, `WALLET_MUTATIONS = 0`, `PRODUCTION_DATA_WRITES = 0`).
+
+> **Lưu ý lịch sử:** Toàn bộ checklist, mốc `pending-local` và lịch sử lỗi nền bên dưới thuộc **tài liệu lịch sử cũ**, giữ nguyên vẹn không xóa hoặc sửa nội dung; mốc `30/11/2026` ở trên là trạng thái có hiệu lực mới nhất.
+
+---
+
+
 > **Checkpoint `2026-11-30` — `AUTH-WORKSPACE-SAVED-DRAFT-01`** · `STATUS: LOCAL_ALIAS_NATIVE_PASS_RELEASE_PENDING`
 > Chi tiết: [spec `2026-11-30-workspace-draft-native-alias.md`](../../docs/superpowers/specs/2026-11-30-workspace-draft-native-alias.md) (Issue `#689` / `7278444064`).
 >
