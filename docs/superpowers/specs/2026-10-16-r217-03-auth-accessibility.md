@@ -1,5 +1,20 @@
 # R217-03 — Auth lifecycle, first paint và accessibility
 
+## Checkpoint mới nhất — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`)
+
+> Phạm vi lịch sử: nội dung chờ bên dưới là lịch sử gốc; checkpoint này chỉ cập nhật bằng chứng 12 AC cục bộ cho Voice/Music EN/ZH và giữ trạng thái `R217-03` ở `SOURCE_GREEN_RUNTIME_OPEN`. Nhánh tài liệu `codex/workspace-locale-evidence-20261130` (BASE `c9200c31a98ab3d6e1410b7d082701cb43be683c`) là `DOCS_ONLY` / giao nhận `PENDING`, không đổi runtime.
+
+| Sản phẩm × Locale | Giao diện & Viewport | AC1 (Tách nháp RAM & giữ mode/history) | AC2 (Reload xóa RAM, giữ phiên) | AC3 (UI logout/tài khoản B sạch A, giữ nháp B) |
+|---|---|---|---|---|
+| `Music EN` | `dark` · `390x844` | `LOCAL_PASS` (Unicode/newline byte-exact, không reload) | `LOCAL_PASS` (cùng tài khoản, không xóa storage tay) | `LOCAL_PASS` (không gọi save/estimate/confirm/provider) |
+| `Music ZH` | `dark` · `390x844` | `LOCAL_PASS` (Unicode/newline byte-exact, không reload) | `LOCAL_PASS` (cùng tài khoản, không xóa storage tay) | `LOCAL_PASS` (không gọi save/estimate/confirm/provider) |
+| `Voice EN` | `light` · `390x844` | `LOCAL_PASS` (giữ `volume 0`, không reload) | `LOCAL_PASS` (cùng tài khoản, không xóa storage tay) | `LOCAL_PASS` (không gọi save/estimate/confirm/provider) |
+| `Voice ZH` | `light` · `390x844` | `LOCAL_PASS` (giữ `volume 0`, không reload) | `LOCAL_PASS` (cùng tài khoản, không xóa storage tay) | `LOCAL_PASS` (không gọi save/estimate/confirm/provider) |
+
+- **Nguồn & xác thực locale thật**: chạy trên `7b3818e9eb87bd2700887c3681bf1c1acff94ddc` (cùng tree `7c2201979dc1f5da4d41accfd037eb3326a358bb` / runtime `c9200c31a98ab3d6e1410b7d082701cb43be683c`), `4` lượt Chrome localhost cô lập (`Voice` thật nền `light`, `Music` thật nền `dark`, chỉ `390x844`); mỗi lượt thoát sạch host `exit 0`, không lỗi console/request. Tài khoản QA tạm đăng nhập thật ghi profile preference qua CSRF bình thường và đọc lại identity/profile locale (chỉ ghi cho actor QA tạm, không chạm hồ sơ thật hay production); native profile, từ điển giao diện, `HTML lang` và `URL lang` đều khớp sau đổi tab, lịch sử trình duyệt, reload và đăng nhập tài khoản B. Riêng `URL lang` không đủ làm bằng chứng locale, và bootstrap VI trên auth dashboard vẫn chỉ là scaffold, không phải full signed EN/ZH auth.
+- **Số đo chống thổi phồng & giới hạn ảnh**: tổng đúng `12` hàng AC mới (`8` kiểm tra preference thực = `2`/lượt; `60` quan sát ready/copy = `15`/lượt — không tính thành `60` AC riêng; `8` quan sát cảnh báo Voice `volume 0` = `4`/locale). Đã kiểm tra chữ ký/bytes/hash `16` ảnh PNG (`8` product + `8` auth scaffold) và xem trực tiếp `4` ảnh đại diện product: ảnh chỉ chứng minh danh tính, locale và trạng thái RAM, không chứng minh contrast/AX/motion đạt; ảnh `Voice EN` là khung hình đang chuyển động nên không suy ra settled frame hay normal motion. Mốc VI `3`/product, keyboard (`30`/`462` names/`432` Tabs/`30` PNG) và hydration (`6`/`18` fields/`6` PNG) giữ `PASSED_HELD`, không chạy lại.
+- **Tài liệu & trạng thái còn mở**: xem Issue `#689` bình luận `7275406471` (`3337` ký tự) và [docs/superpowers/specs/2026-11-30-signed-voice-music-draft-evidence.md](./2026-11-30-signed-voice-music-draft-evidence.md). `R217-03` giữ nguyên `SOURCE_GREEN_RUNTIME_OPEN` (`W3` `OPEN`, `Motion` `LAST`, `SIGNED_WORKSPACE_PRODUCTION=NOT_TESTED`); vẫn mở đối với canonical server-saved draft/order/race, expiry/`401`, session/route races, full AX/screen reader/thiết bị thật/Safari/offline cache/all responsive/full motion/đầu ra provider.
+
 ## Bằng chứng bổ sung có giới hạn — 30/11/2026
 
 - **Trạng thái tổng thể:** Giữ nguyên `R217-03` ở mức `SOURCE_GREEN_RUNTIME_OPEN`, toàn bộ mục tiêu vẫn ở trạng thái `ACTIVE`.

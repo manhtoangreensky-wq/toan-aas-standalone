@@ -1,5 +1,18 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+## Checkpoint mới nhất — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`)
+
+> Phạm vi lịch sử: các đoạn đang chờ bên dưới là ghi chép lịch sử; checkpoint này chỉ cập nhật các sự kiện WDR và 12 AC locale cục bộ khớp bên dưới, không đóng hàng loạt toàn bộ mục mở hoặc tuyên bố hoàn tất mục tiêu tổng.
+
+- **Trạng thái đợt hiện tại (`DOCS_ONLY`)**: nhánh tài liệu `codex/workspace-locale-evidence-20261130` (từ BASE `c9200c31a98ab3d6e1410b7d082701cb43be683c`) đang ở trạng thái giao tài liệu `PENDING` (chưa chạy CI/merge mới cho nhánh tài liệu); không thay đổi mã nguồn ứng dụng, test, workflow hay triển khai/restart mới.
+- **WDR — `DELIVERED_BOUNDED` (PR `#838`, Issue `#689` / bình luận `7272883952` — `9783` ký tự)**:
+  - Mã & phạm vi: tested HEAD `7b3818e9eb87bd2700887c3681bf1c1acff94ddc`, merged/runtime `c9200c31a98ab3d6e1410b7d082701cb43be683c`, whole-tree `7c2201979dc1f5da4d41accfd037eb3326a358bb`; `21` tệp (phạm vi app đúng `3` caller blocks + `36` dòng chèn trong `static/portal/integration.js`; không sửa helper/API/retry/auth/CSS/locale/backend/wallet/Bot/route-engine/provider/ENV/workflow/dữ liệu).
+  - Test app & cục bộ: trên BASE `a1f62392` (`5` PASS, `21` wrong-toast FAIL) lên `26` unit test mới PASS + `31` test cũ = `57` unique Node PASS; `1` lượt chạy thực tế VI `390x844` dark/reduced-motion cạn `3` GET retry / `4` attempts hiển thị thẻ lỗi thật, `falseSuccess: false`, bấm `Làm mới` thành công (`2` PNG đã kiểm tra hash và xem, `0` lỗi). Hai test thứ tự phản hồi cũ giữ trạng thái `NOT_REACHABLE_BY_FILTER_UI` / `NOT_MEASURED`.
+  - CI & deploy: First CI `46403682137` (`23` PASS / `3` FAIL chỉ ở comparator logout toàn nguồn cũ; helper/pressure `374` Node / `251` Python PASS — không cộng vào `57` app tests; `202` metadata rows / `1` Python PASS; mốc ATC `167/4/3` & `601/52` giữ nguyên); Final CI `46406762781` `SUCCESS` (`18` trang, `456` bản ghi xác thực / `456` PASS, `456` PNG hashes; artifacts `15373154745` & `15375345724`); Web-only deploy `46412844593` `SUCCESS` (backup+forward từ `88e3a630`, `7` source hashes khớp, `8` direct / `8` versioned / `17` cache asset bytes exact, chỉ restart Web); receipt PR `#838` `7277709561` (`1952` ký tự), PR body `2753` ký tự. Vẫn giữ `SIGNED_WORKSPACE_PRODUCTION=NOT_TESTED`.
+- **Locale signed Voice/Music EN/ZH — `12 AC LOCAL_PASS` (Issue `#689` / bình luận `7275406471` — `3337` ký tự; không thêm tính năng mới)**:
+  - Trên cùng nguồn `7b3818e9eb87bd2700887c3681bf1c1acff94ddc` (`c9200c31a98ab3d6e1410b7d082701cb43be683c`), `4` lượt Chrome localhost `390x844` (`Music EN/ZH` dark, `Voice EN/ZH` light) dùng tài khoản QA tạm đăng nhập thật + lưu preference qua CSRF cho kết quả đúng `12` AC cục bộ mới (chi tiết tại [docs/superpowers/specs/2026-11-30-signed-voice-music-draft-evidence.md](../specs/2026-11-30-signed-voice-music-draft-evidence.md)); không tính lại mốc VI `3`/product, keyboard (`30`/`462` names/`432` Tabs/`30` PNG) và hydration (`6`/`18` fields/`6` PNG) đang `PASSED_HELD`, không gộp `60` quan sát ready/copy thành `60` AC.
+- **Phạm vi mục tiêu tổng vẫn mở**: mục tiêu tổng vẫn `ACTIVE`, `R217-03` giữ `SOURCE_GREEN_RUNTIME_OPEN`, `W3` giữ `OPEN`, `Motion` giữ `LAST`; chưa chứng minh `signed production`, canonical server-saved draft/order/race, expiry/`401`, session/route races, full AX/screen reader/thiết bị thật/Safari/offline cache/all responsive/full motion hay đầu ra provider.
+
 ## WDR — kết quả mới nhất 30/11/2026, chờ phát hành
 
 PR #838 đã có. CI `46403682137` dừng ở ba so sánh toàn nguồn cũ; hai
