@@ -92,13 +92,15 @@ identity, lỗi ownedslice phải failclosed, byte ngoài record giữ nguyên.
 
 - [x] Sau hồi quy, thêm ba lệnh CI cho newbehavior/Nodehistory/Pythonhistory,
   giữ mọi trigger/permission/runner/ENV/deploy và lệnh cũ.
-- [ ] Cập nhật spec/Tester/ops theo kết quả thật; commit exact allowlist.
-- [ ] Một native Workspace đã được AG đề xuất, syntax/static/prepare0:
+- [x] Cập nhật spec/Tester/ops theo kết quả thật; checkpoint42b43c65
+  đúng20tệp, native chạy trên trackedclean/sourcehash đã đo.
+- [x] Một native Workspace đã được AG đề xuất, syntax/static/prepare0:
   positive200, siblingtab logout, hai owned401headers, full-document
   login đúngnext/lang/passwordrỗng/nooldname, haiPNG390×844, noextras.
   Không chạy Voice/VSP hoặc quan sát trước sửa lần nữa.
-- [ ] Kiểm ảnh/chữ ký/hash, actualPOST/hostSTOP/source/error gates;
+- [x] Kiểm ảnh/chữ ký/hash, actualPOST/hostSTOP/source/error gates;
   chưa chứng minh body401/fullauth/alllocale/signedproduction.
+  Nativeexit0,2PNG52863B/37772B,hostSTOP0/0lỗi,authPOST1mỗi loại.
 - [ ] Báo cáo trước push, Tester cùngIssue, source provenance/metadata
   đúng sourcecommit. Không gửi ENV/token/rawAPI/auth/dữ liệu khách.
 - [ ] Push đúng remote `github`, mộtPR; CIđúngHEAD, đọc actualartifacts

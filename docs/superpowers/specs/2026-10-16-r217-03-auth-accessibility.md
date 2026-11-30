@@ -1,5 +1,18 @@
 # R217-03 — Auth lifecycle, first paint và accessibility
 
+## Checkpoint01/12/2026 — current Workspace401, phạm vi hẹp
+
+`AUTH-WORKSPACE-STALE-SESSION-01` đã25unitGREEN và một nativeVI390×844
+trên checkpoint42b43c65: native logout tabB, drafts401/authme401 tabA,
+documentlogin thật đúnglang/next/passwordrỗng/nooldactor/nofalse-success.
+HaiPNG/5sourcehash/hostSTOP0/0unexpected đã kiểm. Test lịch sử khôi
+phục80Node/122Python theo latestcase, haioldPythonfail ngoài nhóm giữ.
+Spec `2026-12-01-workspace-current401-handoff.md` có ranh giới cụ thể.
+ChưaCI/merge/deploycurrent/signedproduction; không đóng R217-03/W3,
+fullauth/race/expiry/alllocale/fullAX/contrast/device/Safari/offline/motion.
+Các dòng VSPpending/PR840 bên dưới là lịch sử: PR841 đã giao riêng
+CI46493948101/deploy46499526611/runtimed987a9f8. Không chạy lặp VSP.
+
 > **Cập nhật số đo VSP:** Candidate `644fd1c9` đã có9ca mới đạt,6góc nhìn/tương tác thực tế `VI/EN/ZH × tts/saved`,6PNG/3hostSTOP0/0lỗi; history71Node/51Python đạt. Bản sửa chỉ6dòng chuyển khóa nhãn Voice, không đổi auth/backend/draft. Các câu VSP chưa đo bên dưới là lịch sử, xem [spec VSP](2026-11-30-voice-speed-preset-locale.md).
 >
 > Không đóng `SOURCE_GREEN_RUNTIME_OPEN`, W3, fullAX/contrast/responsive/auth/race/401/device/Safari/offline/production/motion bằng các số đo hẹp này. Metadata/CI/PR/deploy VSP còn chờ; runtime vẫn PR840, toàn goal ACTIVE/Motion LAST.

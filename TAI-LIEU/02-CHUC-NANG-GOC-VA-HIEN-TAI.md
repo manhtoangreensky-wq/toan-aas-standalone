@@ -23,7 +23,9 @@ Tham chiếu spec `2026-12-01-workspace-current401-handoff.md` và Issue689/
 comment7289759213. Bản sửa mới25GREEN;4lệchNode/6lệchPython lịch sử
 đã khôi phục bằng adapter test-only, giữ fixture/kỳ vọng: kết quả cuối
 từngcase80Node/122Python đạt (hai lỗi Python nền ngoài nhóm giữ nguyên).
-Chưa native/CI/merge/deploy. Mọi dòng PASS trước đó chỉ thuộc bằng
+NativeVI390×844 trên42b43c65 đãđạt handofflogin đúnglang/next,
+passwordrỗng/nooldactor/nofalse-success,2PNG/5hash/hostSTOP0/0lỗi.
+ChưaCI/merge/deploy/signedproduction. Mọi dòng PASS trước đó chỉ thuộc bằng
 chứng và phạm vi được ghi, Motion LAST.
 
 > **Đối chiếu bổ sung VSP:** Yêu cầu gốc VO-04 và mục VO-03/04/05 trong `docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md` đòi nhãn preset theo locale cả ở cây trợ năng. Candidate `644fd1c9` nay đạt9ca mới và6góc nhìn/tương tác thật `VI/EN/ZH × tts/saved`,6PNG/3hostSTOP0; history71Node/51Python đạt0lỗi. Không biến bằng chứng này thành toànVoice/fullAX hay đầu ra audio đạt.

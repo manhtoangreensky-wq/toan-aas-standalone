@@ -5,7 +5,7 @@ Tracker=`Issue689/comment7289759213`, kho standalone.
 Branch=`codex/workspace-session-handoff-20261201`.
 BASE=`d987a9f8817bdf77991a1fa06f10d710b433ae4f`.
 Spec=`docs/superpowers/specs/2026-12-01-workspace-current401-handoff.md`.
-Trạng thái=`SOURCE_25_GREEN_HISTORY_RESTORED_NATIVE_READY`, không phải live đã đạt.
+Trạng thái=`LOCAL_NATIVE_HISTORY_PASS_RELEASE_PENDING`, không phải live đã đạt.
 
 ## Phạm vi đã khóa
 
@@ -23,7 +23,7 @@ dùng mật khẩu khách trên production. Mọi native run dùng DB/tài kho�
 | WSH-NEGATIVE | drafts403/network/schema lỗi không đọc auth-me, không redirect; ready200 giữ nguyên | BASE7controls đạt cùng nhóm stale |
 | WSH-OWNERSHIP | Request/route/session/token/email mới hơn thắng; old401 không handoff | Pending/competing đãGREEN trong25ca |
 | WSH-PROTECTED | Bên ngoài loader nguyên byte; ba caller false-success và backend/money/provider giữ | Đảo đúng2đoạn trả nguồnBASE; ngoài loader giữ |
-| WSH-NATIVE | Positive200 -> native logout tabB -> hai owned401 -> login document thật, VI/next đúng, không tên cũ/password, haiPNG | Helper276dòng syntax/static/prepare0, runtime khóa |
+| WSH-NATIVE | Positive200 -> native logout tabB -> hai owned401 -> login document thật, VI/next đúng, không tên cũ/password, haiPNG | PASS42b43c65/2PNG/5hash/hostSTOP0/0lỗi;khôngalllocale/fullauth |
 | WSH-REGRESSION | So sánh cùng command/ID với baseline;0lỗi mới | Lịch sử khôi phục80Node/122Python theo latestcase;2oldFAIL ngoài nhóm giữ nguyên |
 | WSH-DELIVERY | Test GREEN + CI artifact thật + merge + Web deploy + runtime/biên nhận riêng | Chưa chạy, không đánh dấu |
 

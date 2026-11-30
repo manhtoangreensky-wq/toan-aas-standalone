@@ -101,9 +101,11 @@ ENV và dữ liệu production. Không đọc hay sửa mười state YAML cũ.
   31Node/32Python. Hợp nhất kết quả mới nhất từngcase:80Node/122Python,
   không cộng số lần chạy lặp. Hai lỗi Python nền ngoài phạm vi giữ nguyên.
   Không sửa fixture/kỳ vọng cũ; app và25test mới giữ nguyên.
-- [ ] Một lượt native Workspace sau sửa: 200 trước đăng xuất, hai401
+- [x] Một lượt native Workspace sau sửa: 200 trước đăng xuất, hai401
   được sở hữu, chuyển document thật tới login đúng next/lang, form
   đăng nhập và password rỗng, không tên cũ/thông báo thành công sai.
+  Checkpoint42b43c65,5sourcehash/hostSTOP0/0lỗi;2PNG đãkiểm/xem
+  (positive52863B/e1b7a3e6...,negative37772B/90850a64...). Không lặp.
 - [ ] Báo cáo trước push, nơi làm việc Tester và bằng chứng nguồn.
 - [ ] CI, đọc artifact thực, PR merge, Web-only deploy và runtime riêng.
 

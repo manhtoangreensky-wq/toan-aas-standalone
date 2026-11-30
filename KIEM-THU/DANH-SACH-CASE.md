@@ -13,7 +13,7 @@ Không đánh dấu ứng dụng đạt từ RED hoặc một quan sát Voice ri
 | WSH-NEGATIVE | nặng | Draftsnon401/schema/ready200 giữ hành vi |7BASEcontrols đạt cùng stale controls |
 | WSH-OWNERSHIP | nặng | Request/route/session/token/email mới thắng; oldread không handoff | Pending/competingGREEN |
 | WSH-PROTECTED | nặng | Chỉ loader; không đổi shared/auth/backend/money/provider |2đoạn đảo vềBASE, ngoài loader giữ |
-| WSH-NATIVE | nặng | Native logout tabB -> hai401 -> login thật/VI/next/password rỗng/2PNG | Helper prepared, chưa chạy |
+| WSH-NATIVE | nặng | Native logout tabB -> hai401 -> login thật/VI/next/password rỗng/2PNG | PASS42b43c65/5hash/hostSTOP0/0lỗi |
 | WSH-REGRESSION | vừa |79Node/66Python+2oldFAIL cùngID,0lỗi mới | Lịch sử khôi phục80Node/122Python latestcase;2oldFAIL giữ nguyên |
 | WSH-DELIVERY | nặng | GREEN/CIartifact/merge/Web/runtime/receipt riêng | Mở |
 

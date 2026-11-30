@@ -9,7 +9,8 @@ Mục tiêu: đăng xuất ở tab khác rồi làm mới thư viện ở tab c�
 Lỗi mạng/quyền không được tự đẩy khách còn phiên hợp lệ ra ngoài.
 Chỉ dùng tài khoản/DB tạm ở localhost, không mật khẩu hay dữ liệu khách.
 Test25ca đãGREEN sau sửa ứng dụng; bộ lịch sử đã khôi phục bằng adapter
-hữu hạn đúng2đoạn mới, giữ fixture/kỳ vọng cũ; native là bước tiếp theo.
+hữu hạn đúng2đoạn mới, giữ fixture/kỳ vọng cũ; nativeVI390×844 đãđạt
+trên42b43c65 với2PNG/5hash/hostSTOP0/0lỗi. Phát hành vẫn còn mở.
 Giữ hai lỗi test nền cũ đúng ID, không gọi tất cả xanh.
 Voice/VSP đã có bằng chứng riêng, không chạy lại. Motion làm cuối.
 

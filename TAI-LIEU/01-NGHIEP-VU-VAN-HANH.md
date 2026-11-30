@@ -35,7 +35,10 @@ bằng chứng đó cho bản sửa phiên mới hoặc toàn bộ mục tiêu.
   thay fixture/kỳ vọng hoặc app đã GREEN. Adapter đã khôi phục: kết quả
   mới nhất từngcase80Node/122Python đạt trong phạm vi lịch sử; chỉ chạy
   lại haioldaliasfile cần bọc đọc nguồn (31Node/32Python), không cộng
-  lượt chạy thành sốcase mới. Chưa native/CI/phát hành đợt này.
+  lượt chạy thành sốcase mới. Native đãđạt mộtVI390×844 trên42b43c65:
+  drafts200→native logout→drafts401/auth401→login thật đúnglang/next,
+  passwordrỗng/nooldactor/nofalse-success;2PNG/5hash/hostSTOP0/0lỗi.
+  ChưaCI/phát hành đợt này, không dùng nativehẹp thànhfullauth.
   Không sửa renderer/Dashboard ngoài phạm vi để đổi tổng số.
 
 Spec `docs/superpowers/specs/2026-12-01-workspace-current401-handoff.md`.
