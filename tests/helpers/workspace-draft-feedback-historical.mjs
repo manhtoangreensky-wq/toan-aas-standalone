@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {workspaceDraftNativeAliasHistoricalSource} from "./workspace-draft-native-alias-historical.mjs";
 
 const TARGET_FILE = "static/portal/integration.js";
 const BASE_SHA = "a1f62392024f1d567c80e2e82efd778c2d27ccb8";
@@ -41,6 +42,7 @@ function countOccurrences(text, needle) {
 export function workspaceDraftFeedbackHistoricalSource(source, file) {
   assert.equal(typeof source, "string", failure);
   if (file !== TARGET_FILE) return source;
+  source = workspaceDraftNativeAliasHistoricalSource(source, file);
   const normalized = source.replace(/\r\n/g, "\n");
   const hasSignal = /draftRequestSnapshot/.test(normalized)
     || fixture.records.some(row => normalized.includes(row.after));

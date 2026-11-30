@@ -1,5 +1,13 @@
 # R217-03 — Auth lifecycle, first paint và accessibility
 
+> **Checkpoint `2026-11-30` — `AUTH-WORKSPACE-SAVED-DRAFT-01`** · `STATUS: LOCAL_ALIAS_NATIVE_PASS_RELEASE_PENDING` · **`R217-03: SOURCE_GREEN_RUNTIME_OPEN`**
+> Xem chi tiết ranh giới tại [spec `2026-11-30-workspace-draft-native-alias.md`](./2026-11-30-workspace-draft-native-alias.md) (Issue `#689` / `7278444064`).
+>
+> - **Ranh giới thay đổi auth/a11y:** Bản vá chỉ sửa `2` block (`+10/-5`) trong `static/portal/integration.js` cho alias `/voice/create` ↔ `/voice/tts` của `voice_tts` (giữ chặt `web_workspace_draft_supported === true` và regex key). Không đụng `copyfast_auth.py`, signed session, CSRF, backend, API, `401` handling, provider hay Bot.
+> - **Mức đã chứng minh:** Chrome `VI 390x844 light/reduced` `3 AC PASS` (cùng tài khoản, hard reload không xóa storage thủ công; chỉ chứng minh lưu/khôi phục text an toàn phía Web); `72 PASS` JS, `380 PASS` Node riêng, và theo **`LATEST_BEFORE_DISPATCH`** (thay thế riêng cổng Python R2 `PENDING` trước đó) `5` file Python đạt **`283 PASS, 0 FAIL`** (`exit 0`, `11.14s`).
+> - **Chưa chứng minh trong R217-03 (vẫn `OPEN`):** `SIGNED_UI_LIVE=NOT_TESTED` (chưa thử Save/Resume trên tài khoản ký production; Bản đã triển khai giữ `c9200c31`), full auth lifecycle, race conditions, `401`, full accessibility (`AX`), contrast/motion (2 PNG cùng endstate `baf1e36a...` không phải bằng chứng contrast/motion), Safari/device thật, `EN`/`ZH`, `W3=OPEN`, `Motion LAST`.
+> - **Nguyên tắc lịch sử:** Không gộp lỗi ATC baseline cũ thành PASS; giữ nguyên toàn bộ tài liệu R217-03 bên dưới.
+
 ## Checkpoint mới nhất — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`)
 
 > Phạm vi lịch sử: nội dung chờ bên dưới là lịch sử gốc; checkpoint này chỉ cập nhật bằng chứng 12 AC cục bộ cho Voice/Music EN/ZH và giữ trạng thái `R217-03` ở `SOURCE_GREEN_RUNTIME_OPEN`. Nhánh tài liệu `codex/workspace-locale-evidence-20261130` (BASE `c9200c31a98ab3d6e1410b7d082701cb43be683c`) là `DOCS_ONLY` / giao nhận `PENDING`, không đổi runtime.

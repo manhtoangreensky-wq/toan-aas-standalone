@@ -1,5 +1,14 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Checkpoint `2026-11-30` — `AUTH-WORKSPACE-SAVED-DRAFT-01`** · `STATUS: LOCAL_ALIAS_NATIVE_PASS_RELEASE_PENDING`
+> Xem đầy đủ tại [spec `2026-11-30-workspace-draft-native-alias.md`](../specs/2026-11-30-workspace-draft-native-alias.md) (Issue `#689` / `7278444064`).
+>
+> - **Candidate & phạm vi:** `codex/workspace-draft-native-alias-20261130` (BASE `0855b7ca` → `3ac25778`, tree `632f6f39`); `2` block (`+10/-5`) trong `static/portal/integration.js` cho `voice_tts` (`/voice/create` ↔ `/voice/tts`). Không sửa backend/auth/CSRF/provider/wallet/Bot/workflow hay copy UI khách.
+> - **App & Chrome VI:** `15` ca JS mới (`BASE 11/4` → `15 PASS`); batch JS ảnh hưởng `72 PASS, 0 FAIL, 0 SKIP` (`1630.5458ms`); Chrome native `VI 390x844 light/reduced` đạt `3 AC PASS` (`1` POST + `2` GET, `2` PNG cùng endstate `38834` bytes, SHA-256 `baf1e36a...`).
+> - **Hồi quy tách riêng:** Node `5` file `380 PASS, 0 FAIL, 0 SKIP` (`2868.8613ms`, không cộng vào `72`). `LATEST_BEFORE_DISPATCH` thay thế riêng cổng Python R2 `PENDING` cũ: `5` file Python **`283 PASS, 0 FAIL`** (`exit 0`, `11.14s`, không chạy lại app/native/Node).
+> - **Trạng thái giao hàng & còn mở:** Chưa push/PR/CI/merge/deploy SDF; Bản đã triển khai giữ `c9200c31` (PR `#838`); `SIGNED_UI_LIVE=NOT_TESTED`. Toàn mục tiêu `ACTIVE`, `R217-03=SOURCE_GREEN_RUNTIME_OPEN`, `W3=OPEN`, `EN`/`ZH`, full auth, race/`401`, Safari/device, AX, responsive, offline, provider output, `Motion LAST` vẫn `OPEN`.
+> - **Nguyên tắc lịch sử:** Không gộp lỗi ATC baseline cũ thành PASS; giữ nguyên toàn bộ nội dung lịch sử bên dưới.
+
 ## Checkpoint mới nhất — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`)
 
 > Phạm vi lịch sử: các đoạn đang chờ bên dưới là ghi chép lịch sử; checkpoint này chỉ cập nhật các sự kiện WDR và 12 AC locale cục bộ khớp bên dưới, không đóng hàng loạt toàn bộ mục mở hoặc tuyên bố hoàn tất mục tiêu tổng.

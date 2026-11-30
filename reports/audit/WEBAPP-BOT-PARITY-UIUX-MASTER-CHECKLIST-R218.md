@@ -1,5 +1,13 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+> **Checkpoint `2026-11-30` — `AUTH-WORKSPACE-SAVED-DRAFT-01`** · `STATUS: LOCAL_ALIAS_NATIVE_PASS_RELEASE_PENDING`
+> Chi tiết: [spec `2026-11-30-workspace-draft-native-alias.md`](../../docs/superpowers/specs/2026-11-30-workspace-draft-native-alias.md) (Issue `#689` / `7278444064`).
+>
+> - **Đã xác minh local (`VI 390x844 light/reduced`):** Native `/voice/tts` `Save` → `Resume` → hard reload → `Resume` đạt `3 AC PASS` (`1` draft `POST` + `2` detail `GET`; `0` provider/quote/confirm/PATCH/archive/attach/Bot/wallet). `2` PNG cùng trạng thái cuối (`38834` bytes, SHA-256 `baf1e36a6d4b8b0b7e6812b06a5dd371d80eaa3574ea881794ceab22d1173c55`; không phải bằng chứng contrast/motion).
+> - **Kiểm thử JS/Node/Python (không cộng gộp):** `15` JS mới (`BASE 11/4` → `15 PASS`) thuộc batch `72 PASS, 0 FAIL, 0 SKIP` (`1630.5458ms`); Node `5` file `380 PASS, 0 FAIL, 0 SKIP` (`2868.8613ms`). `LATEST_BEFORE_DISPATCH` thay thế riêng cổng Python R2 `PENDING` trước đó: `5` file Python **`283 PASS, 0 FAIL`** (`exit 0`, `11.14s`, không rerun app/native/Node).
+> - **LỆCH & hạng mục còn `OPEN`:** Chưa push/PR/CI/merge/deploy SDF; Bản đã triển khai giữ `c9200c31` (PR `#838`); `SIGNED_UI_LIVE=NOT_TESTED`. Vẫn `OPEN`: `EN`/`ZH` saved-drafts, `R217-03` (`SOURCE_GREEN_RUNTIME_OPEN`), `W3=OPEN`, full auth, race/`401`, thiết bị/Safari, full AX, responsive ngoài `390x844`, offline cache, đầu ra provider thật, và `Motion LAST`.
+> - **Lưu ý lịch sử:** Không gộp các ca baseline ATC cũ thất bại thành PASS; giữ nguyên toàn bộ checklist lịch sử bên dưới.
+
 ## Checkpoint đối chiếu mới nhất — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`)
 
 > Phạm vi lịch sử: các mục chưa đóng bên dưới vẫn là lịch sử gốc; checkpoint này không đóng hàng loạt toàn bộ checklist mà chỉ thay thế đúng các sự kiện WDR và 12 AC locale cục bộ đã kiểm chứng bên dưới. Nhánh tài liệu `codex/workspace-locale-evidence-20261130` (từ BASE `c9200c31a98ab3d6e1410b7d082701cb43be683c`) là `DOCS_ONLY`, giao nhận tài liệu đang `PENDING` (chưa CI/merge mới, không đổi runtime).
