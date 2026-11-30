@@ -1,5 +1,22 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## Tiếp nối30/11/2026 — đã giao PR834; màu Hiện/Ẩn đang chốt
+
+- [x] PR834fullreceipt:CI46314959067/456actualPNG,Web46318351092,
+  runtime04ff62e2 đúngtree8d572708;8nguồn/services/health/assets8+8+17,
+  public6views9messages9corrections/6PNGđạt,Issue/PRđọclại,bốn ôtick.
+- [x] Keyboardpublic6views/90namedcontrols/84Tabsteps/skipmain/
+  Entertoggle/5serverredirects/6PNG,0finding,390dark/reduced.
+- [x] ATC-DARK/LIGHT/NATIVE/PROTECTED:oneAG4ExtraHighR1exactCSSpair,
+  native72/24PNG,minlight5.33245/dark6.14693,sourceheld;component4GREEN,
+  aggregate167PASS4FAIL3setupERRORsameBASE/0new.
+- [ ] ATC-METADATA/DELIVERY:docs/compile/CI/merge/Web/runtime/
+  publicinteractivecontrast/receipt.
+
+KhôngwholeAX/lifecycle/device/Safari/offline/signedproduction hoặc
+motionclaim. KhôngBot/engine/provider/ví/PayOS/ENV/datachange.
+Cácmốc nativePENDING bên dưới là lịch sử trước giao.
+
 ## Tiếp nối30/11/2026 — native validation locale
 
 PR833 đã giao đầy đủ: CI46291863197, Web46312325723,

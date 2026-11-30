@@ -45,8 +45,115 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-11-30",
-  "local_files_refresh_scope": "AUTH-NATIVE-VALIDATION:5pairs/1app,216old+6new222;primary27/native9messages9corrections12guards3PNG held;996Node578Python pass/2sameBASEfail;history59Node58Python;metadata180files32pass1unchangedPOSIX/compile5exit0;remote verified;delivery pending;no real authentication/provider/wallet/production data;motion last.",
+  "local_files_refresh_scope": "AUTH-PASSWORD-TOGGLE-CONTRAST:one exactCSSpair;native72/24PNG held,minlight5.33245/dark6.14693;componentRED2pass2fail→GREEN4within167pass;4fail3setupErrorssameBASE0new;keyboard6views5redirects held;metadata186files32pass1oldPOSIX/compile2exit0/remote verified;delivery pending;no JS/auth/provider/wallet/production data;motion last.",
   "current_verification_session": {
+    "id": "AUTH-PASSWORD-TOGGLE-CONTRAST-01",
+    "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
+    "branch": "codex/auth-toggle-contrast-20261130",
+    "tracker_issue": 689,
+    "build_contract": 7263620197,
+    "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
+    "case_ids": [
+      "ATC-DARK",
+      "ATC-LIGHT",
+      "ATC-NATIVE",
+      "ATC-KEYBOARD",
+      "ATC-PROTECTED",
+      "ATC-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "model": "gemini-4-hydrogen-xhigh",
+    "worker_invocations": 1,
+    "worker_round": "R1",
+    "worker_failures": 0,
+    "application_files": 1,
+    "exact_pairs": 1,
+    "application_lf_sha256": {
+      "static/portal/portal-theme.css": "c4691faac5a6a80327e469246079241c377437223bc842bcbbe8d831e74d8761"
+    },
+    "protected_auth_lf_sha256": "cb30cee33b79d77032a9e296e49835deae77e6bea0bd02e1d49408de542ab993",
+    "coordinator_application_logic_authored": 0,
+    "mechanical_integration": "ONE_EXACT_PAIR_REVERSE_BASE_UNOWNED_BYTES_HELD",
+    "native_interactive_samples_passed": 72,
+    "native_interactive_samples_failed": 0,
+    "actual_css_responses_exact": 24,
+    "actual_png": 24,
+    "light_contrast_minimum": 5.332450301704804,
+    "dark_contrast_minimum": 6.146925800828721,
+    "dark_baseline_focus_ratio": 3.0559970019427802,
+    "native_component_red_passed": 2,
+    "native_component_red_failed": 2,
+    "native_component_green_passed_within_aggregate": 4,
+    "native_component_scope": "Native Chrome CSS engine on isolated component markup/forced pseudo states; not full app/auth; full mounted72 proof is separate",
+    "related_python_passed": 167,
+    "related_python_baseline_equivalent_failures": 4,
+    "related_python_baseline_equivalent_setup_errors": 3,
+    "related_python_new_failures": 0,
+    "collection_errors": 0,
+    "coordinator_classifier_correction": "Raw aggregate collectionErrors3 actually counts three old Node VM fixture setup errors; original ledger/log preserved",
+    "ci_recovery": {
+      "failed_ci": "46321740684",
+      "failed_head": "bad172899430e433ab6e835059b2506df98a9921",
+      "cause": "Approved 141-byte CSS addition missing from finite old-reader composition; not an application or worker failure",
+      "node_failed_comparisons": 2,
+      "python_mirror_red": 1,
+      "node_recovery_passed": 601,
+      "python_recovery_passed": 52,
+      "recovery_failures": 0,
+      "new_test_files": 5,
+      "existing_helper_import_call_pairs": 2,
+      "old_fixtures_pins_assertions": "HELD",
+      "additional_application_changes": 0,
+      "native72_and_original_aggregate_rerun": false,
+      "review": "NO_FINDINGS",
+      "same_pr": 835
+    },
+    "application_review": "NO_FINDINGS",
+    "native72_held_by_exact_candidate_hash": true,
+    "keyboard_audit": {
+      "views": 6,
+      "named_control_observations": 90,
+      "post_skip_tab_steps": 84,
+      "protected_server_redirects": 5,
+      "png": 6,
+      "findings": 0,
+      "scope": "VI/EN/ZH login/register390dark/reduced; not all accessibility/responsive/auth/motion"
+    },
+    "metadata_verification": "32_PASS_ONE_UNCHANGED_WINDOWS_POSIX_FAILURE",
+    "metadata_files_measured": 186,
+    "metadata_new_failures": 0,
+    "compile": "PASS",
+    "compiled_python_files": 2,
+    "compile_exit": 0,
+    "remote_precheck": "PASS_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
+    "ci": "PENDING_EXACT_HEAD",
+    "merge": "NO",
+    "deploy": "NO",
+    "production_authentication": "NOT_TESTED",
+    "signed_production_ui": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "motion": "LAST_STEP_OPEN",
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0
+  },
+  "prior_auth_native_validation_verification_session": {
+    "final_delivery": {
+      "pr": 834,
+      "runtime_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
+      "ci": "46314959067",
+      "deploy": "46318351092",
+      "issue_receipt": 7260121766,
+      "pr_receipt": 7263806276,
+      "body_exact": true,
+      "pr_checklist_ticked": 4,
+      "public_live_views": 6,
+      "public_native_messages": 9,
+      "public_input_corrections": 9,
+      "production_authentication": "NOT_TESTED",
+      "signed_production_ui": "NOT_TESTED",
+      "whole_goal_complete": false
+    },
     "id": "AUTH-NATIVE-VALIDATION-20261130",
     "base_sha": "b232a63284cb85b89123f836e0177cf4d2d2db7e",
     "branch": "codex/native-validation-locale-20261130",
@@ -1565,21 +1672,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 425,
-      "bytes": 30300,
-      "sha256": "abf5e3db4dd9e4fd3d2e07e4c3986743ddab80ac730a1c04e907fe30a03effeb"
+      "lines": 428,
+      "bytes": 30648,
+      "sha256": "4f3ce00fe9c7902d758e49d50e4afc5e8ed702bb1457f450e36752134b2f84aa"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2383,
-      "bytes": 247161,
-      "sha256": "18498daeeae8061cb162db72d9284d00f4c74f7ab710eac7eb1e8229a40994b4"
+      "lines": 2398,
+      "bytes": 248416,
+      "sha256": "c9d33db1a066487b2c0ba0d778d581aa84dd5ad14aa0f37c57d79a5d0aca543b"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 946,
-      "bytes": 70268,
-      "sha256": "277b0c5481268bad88bb9b5b7ddec595c2f9cef9ce59b7a1d15ff42b5b00c620"
+      "lines": 959,
+      "bytes": 71063,
+      "sha256": "a111567ded57cd1834ef398a88fbd530517653b0fadd9d30bf11f1688897efab"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1634,6 +1741,12 @@
       "lines": 75,
       "bytes": 4697,
       "sha256": "b5b96856e1b2c910bdecc29cb98fbbc8d0ba51cac6670a7be76f22722013c581"
+    },
+    {
+      "path": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
+      "lines": 41,
+      "bytes": 2326,
+      "sha256": "f28fda2f6065ef346f6bc4e7c1a1ba9c739b4e990d9ea8d836891c08e811a25f"
     },
     {
       "path": "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
@@ -1697,15 +1810,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4573,
-      "bytes": 328742,
-      "sha256": "e0421fa9b424c84f23ed9dc912c35ac0b11e6907b16873a9a4c5be481bd32a72"
+      "lines": 4595,
+      "bytes": 330094,
+      "sha256": "d8e145c5456b6d7d28a810e2d0913232d426052097108cc6070ef4742ca81304"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3462,
-      "bytes": 290325,
-      "sha256": "4f51a088c4e5a44d58fa86f481d31433b84623adfaf12aa95ca02d46ecb3d02f"
+      "lines": 3479,
+      "bytes": 291482,
+      "sha256": "451bd2591c9ae81008b50c948e38c72f861bf39cd6004ab360ffd6e9d3079509"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -1751,9 +1864,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 550,
-      "bytes": 34182,
-      "sha256": "82803f97b22bebca369efe1dcc9269f1bcd816d1697b91f75777671ef138e8ec"
+      "lines": 570,
+      "bytes": 35288,
+      "sha256": "429b3e1344264cf8a5c576c24961ac0a3f2a9f27f2861ac8798a550baa7776c2"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -1858,10 +1971,22 @@
       "sha256": "8f45828bda9ef45deffb77c210f602cf892aa0d6d6041db70458738e585819bd"
     },
     {
+      "path": "docs/superpowers/plans/2026-11-30-auth-password-toggle-contrast.md",
+      "lines": 72,
+      "bytes": 3922,
+      "sha256": "4f8f13d08dbc39f2477f8bbf88b821275dcbb1385d9a646b208f8c89292bcb05"
+    },
+    {
       "path": "docs/superpowers/plans/2026-11-30-telegram-feedback-locale.md",
       "lines": 49,
       "bytes": 2596,
       "sha256": "295fd53c12fbc05025eba7535b318a6adb74a4714eef9d1046cf9f165b79b08b"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-16-r217-03-auth-accessibility.md",
+      "lines": 72,
+      "bytes": 3259,
+      "sha256": "37fbb0ccb0bddbb6d31dd7c42be8c97215801bd2ecf7ecfb95c6b44c76214d81"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -2002,6 +2127,12 @@
       "sha256": "9db9163084f84efd44cca5d52f43a7fca9d1edc760307ac068f16119d501c5b1"
     },
     {
+      "path": "docs/superpowers/specs/2026-11-30-auth-password-toggle-contrast.md",
+      "lines": 112,
+      "bytes": 5738,
+      "sha256": "70d35840f70d1d33ae395214d017c05f8ed41f0a0655dbfe477165b42094aacc"
+    },
+    {
       "path": "docs/superpowers/specs/2026-11-30-telegram-feedback-locale.md",
       "lines": 81,
       "bytes": 4421,
@@ -2009,9 +2140,9 @@
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3861,
-      "bytes": 295935,
-      "sha256": "90a9f335f938c749bbcff89584527180fda02e926af67d7c53f0bc6ad3c61404"
+      "lines": 3878,
+      "bytes": 296858,
+      "sha256": "f354078758c547feb6551e0b10b2bcb42cb07dfb2a28093740fcf0554f6dab3c"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -2036,6 +2167,12 @@
       "lines": 58,
       "bytes": 3191,
       "sha256": "3df2b84d650f465d5e37e4df9a5567214af5988f38b2c3c840099602d3aace7e"
+    },
+    {
+      "path": "reports/prepush/AUTH-PASSWORD-TOGGLE-CONTRAST-20261130.md",
+      "lines": 65,
+      "bytes": 3351,
+      "sha256": "47953503717447a9dc2800b658bbe5e78d058b61e12d5f8b7825aadad139870a"
     },
     {
       "path": "reports/prepush/AUTH-PUBLIC-NATURAL-20261129.md",
@@ -2165,9 +2302,9 @@
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24227,
-      "bytes": 867807,
-      "sha256": "a8c069167a5dc9b09efff89e5fe3c88a2288362e0742d29ff51cd5a693a61a5c"
+      "lines": 24231,
+      "bytes": 867948,
+      "sha256": "c4691faac5a6a80327e469246079241c377437223bc842bcbbe8d831e74d8761"
     },
     {
       "path": "static/portal/portal.js",
@@ -2272,6 +2409,12 @@
       "sha256": "199a8480b999de739466e75224b19b4f4cd831eed460676240c4ff07050554eb"
     },
     {
+      "path": "tests/auth-toggle-contrast-history.test.mjs",
+      "lines": 43,
+      "bytes": 2583,
+      "sha256": "2cfb928772ea42237ec43d4a29a35c6f36be434fd953b1d201e9bc2c13ec3146"
+    },
+    {
       "path": "tests/customer-language-cleanup-history.test.mjs",
       "lines": 71,
       "bytes": 3975,
@@ -2336,6 +2479,12 @@
       "lines": 71,
       "bytes": 5981,
       "sha256": "c958f79513e7d0ad4758f5e90a6c621d10f8079fd7ec1ed3db349cd15e10470f"
+    },
+    {
+      "path": "tests/fixtures/auth-toggle-contrast-history.json",
+      "lines": 7,
+      "bytes": 768,
+      "sha256": "9fdc2800e70bbbb4038ee4a1234f7897a062463d3664f7023bfae96daa365ea5"
     },
     {
       "path": "tests/fixtures/customer-language-cleanup-history.json",
@@ -2404,6 +2553,12 @@
       "sha256": "0c630e8b7f9e3b0bae1a2f33affef9b25e54a918742e3a3409a4d0e176274386"
     },
     {
+      "path": "tests/helpers/auth-toggle-contrast-historical.mjs",
+      "lines": 20,
+      "bytes": 1352,
+      "sha256": "6f2c409a3d17c4fdb0b45408354e947e8bd1c398a4cb7b701a784cd03a7f6fc1"
+    },
+    {
       "path": "tests/helpers/auth_login_error_historical.py",
       "lines": 36,
       "bytes": 1809,
@@ -2432,6 +2587,12 @@
       "lines": 36,
       "bytes": 1827,
       "sha256": "44943c80bfe5ad1011a2477f2b4737c59216c5d7f691d535e7a55968efb27084"
+    },
+    {
+      "path": "tests/helpers/auth_toggle_contrast_historical.py",
+      "lines": 23,
+      "bytes": 1185,
+      "sha256": "883a250c702952006ba79c6c092ab442bb55396ad0c71a8151e5d62561be4e67"
     },
     {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
@@ -2471,9 +2632,9 @@
     },
     {
       "path": "tests/helpers/document-translation-copy-historical.mjs",
-      "lines": 49,
-      "bytes": 2950,
-      "sha256": "65898d71494048f75c4e022e3863b7afde3de0be73b1d574f093f1adfac0fc22"
+      "lines": 51,
+      "bytes": 3101,
+      "sha256": "a03c3f5416bcc091ca33544e6236ee3e87774a33ef2ec29c4e5d99a85085e80d"
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
@@ -2483,9 +2644,9 @@
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
-      "lines": 44,
-      "bytes": 2190,
-      "sha256": "872b81ff10b7e4d9f04ce8a4eaa82fb8b9565fbb73194a5815cbe331ba907657"
+      "lines": 46,
+      "bytes": 2353,
+      "sha256": "4bb84fe621ad2a151f8f3e9f51ccd35115f738d06b6d15fb6a68f99533b43e3f"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
@@ -2578,6 +2739,12 @@
       "sha256": "fb4c18770510faaf810a0d7a250c7e930e4bd9733e74facaf8e01ab4c09c3d5a"
     },
     {
+      "path": "tests/test_auth_password_toggle_contrast.py",
+      "lines": 141,
+      "bytes": 7801,
+      "sha256": "2ab13a790e2ecc233dda2d5c627498ac163db07dea195233d9d6cd2ed795ceb1"
+    },
+    {
       "path": "tests/test_auth_register_feedback_historical.py",
       "lines": 68,
       "bytes": 3310,
@@ -2588,6 +2755,12 @@
       "lines": 71,
       "bytes": 3444,
       "sha256": "a48c2e83941c823dde10d41b1555f48b63a7f4734b3bd68b393f853a52c92774"
+    },
+    {
+      "path": "tests/test_auth_toggle_contrast_historical.py",
+      "lines": 54,
+      "bytes": 2660,
+      "sha256": "0cfa30c1767fff23b7fde4aca966db4f3a61ca2057cb12f67f8eca7fe7bc402d"
     },
     {
       "path": "tests/test_customer_language_cleanup_historical.py",
@@ -2640,6 +2813,22 @@
     "github_mutations": 0
   },
   "active_release": {
+    "id": "AUTH-PASSWORD-TOGGLE-CONTRAST-01",
+    "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
+    "case_count": 6,
+    "case_ids": [
+      "ATC-DARK",
+      "ATC-LIGHT",
+      "ATC-NATIVE",
+      "ATC-KEYBOARD",
+      "ATC-PROTECTED",
+      "ATC-DELIVERY"
+    ],
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
+    "signed_ui_live": "NOT_TESTED"
+  },
+  "prior_auth_native_validation_active_release": {
     "id": "AUTH-NATIVE-VALIDATION-20261130",
     "base_sha": "b232a63284cb85b89123f836e0177cf4d2d2db7e",
     "case_count": 6,

@@ -1,0 +1,7 @@
+{
+  "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
+  "file": "static/portal/portal-theme.css",
+  "marker": ".portal-auth-page--access .portal-password-toggle:is(",
+  "before": ".portal-auth-page--access .portal-password-toggle:hover,\n.portal-auth-page--access .portal-password-toggle:focus-visible {\n  background: var(--portal-light-hover-surface);\n  color: var(--portal-action);\n}",
+  "after": ".portal-auth-page--access .portal-password-toggle:hover,\n.portal-auth-page--access .portal-password-toggle:focus-visible {\n  background: var(--portal-light-hover-surface);\n  color: var(--portal-action);\n}\n\nhtml[data-portal-theme=\"dark\"] .portal-auth-page--access .portal-password-toggle:is(:hover, :focus-visible) {\n  color: var(--portal-ink);\n}"
+}

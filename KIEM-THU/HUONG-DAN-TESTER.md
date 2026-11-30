@@ -1,5 +1,18 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — chữ Hiện/Ẩn trên nền tối,30/11/2026
+
+Đọc `PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md`,cùngIssue689/comment7263620197.
+Chỉ màu chữ của nút khi rê chuột hoặc dùng bàn phím trên nền tối.
+Không gõ mật khẩu thật,không đăng nhập/tạo tài khoảnproduction.
+
+Giữ72mẫu actualappđãđạt và6keyboardviews theo sourcehash,không lặp.
+Canh lỗi tự động4nativeCSScomponent dùng cùngCSSthật ở4states;
+đây không thaybằng chứng fullapp.167PASS,4FAIL/3setupERRORđãđoBASE
+giốnghệt,0new;khôngđánhPASScho7mục lỗi hoặc nói toànpytestxanh.
+Chỉ một batchCI/merge/Web/runtime/public màu/receipt sau mọi gate.
+PR834 đãgiao đủ,không mở lại nativevalidation. Motioncuối/goal mở.
+
 ## Phiên hiện tại — lời nhắc nhập liệu, 30/11/2026
 
 Đọc `PHIEN-AUTH-NATIVE-VALIDATION-20261130.md`, cùng Issue689/comment7260121766.

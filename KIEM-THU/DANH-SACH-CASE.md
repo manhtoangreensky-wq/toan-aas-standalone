@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## AUTH-PASSWORD-TOGGLE-CONTRAST-01 — Issue689/comment7263620197
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| ATC-DARK | nặng | Rê chuột/focus trên Hiện/Ẩn,login/register | Chữ nhỏ>=4.5:1,khôngđổinền/geometry | Native72,minimumdark6.146926 |
+| ATC-LIGHT | nặng | Cùng thao tác ở bản sáng,3locale/3901440 | Màu/bố cục cũgiữ,ratiođạt | Native72,minimumlight5.332450 |
+| ATC-NATIVE | nặng | Native CSS component với rawCSS | RED2PASS2FAIL trướcfix→4PASSsaufix |4case nằm trongaggregate167PASS |
+| ATC-KEYBOARD | vừa | Tênnút/nhãn/Tab/skip/Entervàredirect | Khôngchạm phầnđúng;giữledger6views/5redirect |90names/84Tabsteps/6PNG,khôngfullAX |
+| ATC-PROTECTED | nặng | Reversepair/hashes/source vàoldcontracts | Chỉ1CSSpair;JS/auth/motiongiữ;0newfail |167PASS,4FAIL3setupERRORsameBASE |
+| ATC-DELIVERY | nặng | CIđúngHEAD→merge→Web→publicstates→receipt | Bằng chứngtừngbước,khôngtừlocalclaimlive | Phát hành còn mở |
+
+PR834đãgiaoCI46314959067/Web46318351092/runtime04ff62e2;
+receiptIssue7260121766/PR7263806276 đọc lại,bốn ôtick.
+Cácmốc nativePENDING bên dưới làlịchsử trướcgiao.
+
 ## AUTH-NATIVE-VALIDATION-20261130 — Issue #689/comment7260121766
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

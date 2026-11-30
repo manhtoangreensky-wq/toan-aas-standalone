@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 30/11/2026 — Màu Hiện/Ẩn, không đổi cách dùng mật khẩu
+
+Đối chiếu CSS/actualChrome tạiBASE04ff62e2(PR834đãgiao).
+
+| Trước | Bản sửa đã đo tại máy | Giữ nguyên |
+|---|---|---|
+| Hover/focus dùng màu action tối ngay trong dark | Một rule riêng dark dùng màu chữ sáng có sẵn | Rulecũ/light/rest/background/font/geometry/ring/motion |
+| Ba focusdark thực chỉ3.055997:1 ở12px | 72interactive cases đềuđạt,minimumdark6.146926/light5.332450 |3locale/2theme/3901440;khôngsuytoànapp |
+| Chưa có canh lỗi native cho đúng control này |4nativeCSScomponentcases,RED2lightPASS2darkFAIL→GREEN4 | Fullmounted72 riêng,không thay bằng componentfixture |
+
+CSScomponent dùng nativeChromeresolve rawCSS trên markup component cô
+lập vàforcedpseudostates;không phảiapp/authflow. Fullmounted72 dùng
+actualapp/hover/focusriêng,24ảnh/24CSSresponsekhớp.
+Keyboard thực6views/5redirects thêm bằng chứng R217-03 nhưngkhông
+đóngwholeAX/lifecycle/motion. PR834 đãlive/receipt;CSSmàuchữchưa phát hành.
+Không thêm tính năng,token hoặc thay quyền/backend/data.
+
 ## 30/11/2026 — Lời nhắc trình duyệt, không đổi điều kiện nhập
 
 Đối chiếu field/primaryForm/submitAuth tại bản Web PR833 đã giao.

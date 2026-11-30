@@ -1,5 +1,27 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 30/11/2026 — Nhập liệu đã giao; sửa độ rõ chữ Hiện/Ẩn
+
+PR834 đã giao: CI46314959067 đạt18trang/456trạng thái/456ảnh thực,
+Web46318351092, runtime04ff62e27584239eb1e9d527f36f9bf825607f7e.
+Tám nguồn/dịch vụ/health,8direct/8versioned/17cache khớp;6trang public
+VI/EN/ZH,9lời nhắc/9corrections/6ảnh đạt,0errors/unexpected.
+ReceiptIssue689/7260121766 vàPR834/7263806276 đọc lại đúng,bốn ôtick.
+Các mốc native nhập liệu còn PENDING dưới đây là lịch sử trước giao.
+
+Một rule CSS đang phát hành riêng để chữ Hiện/Ẩn khi rê chuột/focus
+trên nền tối không bị tối theo. Native72/72 đạt trên3ngôn ngữ,2theme,
+390/1440;minimumdark6.14693 thay3.055997,light5.33245giữ.
+Giữ nền/font/geometry/focusring/motion và mọi chức năng.
+Antigravity4ExtraHighR1exactpair,0workerfailure;Rootchỉghépcơhọc.
+
+Có bốn kiểm tra native CSS component mới để canh lỗi quay lại; REDhai
+darkfails trước ghép, sau ghép4PASS trong167PASS tổng. BốnFAIL và
+bafixtureERRORcũ cũng xảy ra tạiBASE,0new;khôngtoànpytestxanh.
+Keyboard audit6trang/90controlnames/84Tabsteps/5serverredirects đạt
+trong390dark/reduced,chưafullAX/device/Safari/productionauth.
+KhôngJS/auth/backend/ENV/Bot/engine/provider/ví/PayOS/datachanges.
+
 ## 30/11/2026 — Telegram đã giao; lời nhắc nhập liệu đúng ngôn ngữ
 
 PR833 đã merge và cập nhật riêng Web thành công. CI46291863197 đạt hai

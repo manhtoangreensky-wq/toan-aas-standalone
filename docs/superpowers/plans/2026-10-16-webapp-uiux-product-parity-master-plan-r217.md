@@ -5,6 +5,26 @@
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`
 **Mục tiêu:** có một thứ tự thi công duy nhất, một checklist có trạng thái và các spec đủ cụ thể để người thực hiện không phải đoán.
 
+### Tiếp nối30/11/2026 — PR834 đã giao; khép một màu focus khó đọc
+
+PR834đãgiaoCI46314959067/18trang/456records/456PNGthực,
+Web46318351092/runtime04ff62e27584239eb1e9d527f36f9bf825607f7e.
+Támnguồn/dịchvụ/health/assets8+8+17,public6views/9messages9corrections/
+6PNGđạt;receiptIssue7260121766/PR7263806276đọclại,bốn ôtick.
+Cácmốc nativevalidationPENDING dướiđây làlịchsử.
+
+AUTH-ENTRY-KEYBOARD-01 khôngappchange:6viewsVIENZH390dark/reduced,
+90namedcontrols/84Tabsteps/skipmain/toggleEnter,5serverredirects,
+6PNG/0finding/errors/sourceheld. W3partial,khôngwholeAX.
+Ảnhlộ chữHiện/Ẩnfocusdarkkhóđọc;đãđo3.055997:1.
+PhiếuAUTH-PASSWORD-TOGGLE-CONTRAST-01,Issue689/comment7263620197:
+AG4ExtraHighR1exact1CSSpair,0workerfail;native72PASS/24PNG,
+minlight5.33245/dark6.14693;Rootghépđúnghashc4691faa.
+Newnativecomponent4GREENtrong167PASS;4FAIL3setupERRORsameBASE/0new.
+Đangchốt metadata/pháthành riêng,không JS/auth/backend/motion changes.
+Lifecycle/races/responsive/AX/devices/Safari/offline/signedproduction
+vẫn mở;motioncuối.
+
 ### Tiếp nối30/11/2026 — PR833 đã giao; native input locale
 
 PR833 đã giao runtimeb232a63284cb85b89123f836e0177cf4d2d2db7e,

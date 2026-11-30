@@ -54,3 +54,19 @@ Nếu bundled Python không chạy, ghi lỗi harness thật và giữ `RUNTIME_
 - Direct source checks for the entry layout and responsive three-row contract pass.
 - Node auth/customer/motion regression: `31/31`; auth/PWA focused: `16/16`.
 - Authenticated browser route matrix and runtime AX/console/network evidence remain open.
+
+## Bounded runtime evidence —30/11/2026,notwhole-speccloseout
+
+AUTH-ENTRY-KEYBOARD-01 trênactualFastAPI/Chrome,VI/EN/ZH,
+login/register,390×844dark/reducedmotion:6views,90namedfocuscontrol
+observations,84post-skipTabsteps,skipEnterfocusmain,Entershow/hide6forms.
+NămprotectedGET(/dashboard,/studio,/subdub,/voice/tts,/music)trả307
+về/login?next=...,khôngprotectedHTML.6PNGhashes,hostexit0,
+0finding/pageerror/consoleerror/unexpected,sourceheld.
+
+Chưa đo hydrationreservation/focusrace,tablet/desktop/lightAX,
+screenreaderthật/device/Safari/signedproduction/fullmotion.
+Khôngsuyserverredirectthànhtoànclientflash/lifecycle.
+ẢnhfocuslộcontrastHiện/Ẩn3.055997:1;phiếu riêng30/11auth-password-
+toggle-contrast xửlý1rule,native72PASSlight/dark3901440,khôngđổi
+semantics/layout/ring/motion. Cảspecvàparentgoalvẫnmởphầnchưacóbằngchứng.
