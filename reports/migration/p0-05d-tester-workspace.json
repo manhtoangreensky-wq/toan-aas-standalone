@@ -45,133 +45,48 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-11-30",
-  "local_files_refresh_scope": "AUTH-PASSWORD-TOGGLE-CONTRAST:one exactCSSpair;native72/24PNG held,minlight5.33245/dark6.14693;componentRED2pass2fail→GREEN4within167pass;4fail3setupErrorssameBASE0new;keyboard6views5redirects held;metadata186files32pass1oldPOSIX/compile2exit0/remote verified;delivery pending;no JS/auth/provider/wallet/production data;motion last.",
+  "local_files_refresh_scope": "WDR-FAILURE-FEEDBACK-01 bounded local refresh (base a1f62392, candidate a98cd6a0): union of existing metadata paths and 5 pinned WDR spec/test/code paths; 26 targeted unit + 31 regression Node pass, 1 native failure/retry scenario; CI NOT_RUN, merge NO, deploy NO, signed_ui_live NOT_TESTED.",
   "current_verification_session": {
-    "id": "AUTH-PASSWORD-TOGGLE-CONTRAST-01",
-    "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
-    "branch": "codex/auth-toggle-contrast-20261130",
+    "id": "WDR-FAILURE-FEEDBACK-01",
+    "base_sha": "a1f62392024f1d567c80e2e82efd778c2d27ccb8",
+    "candidate_head": "a98cd6a03a6e642861caeeff13d1ab3b1dc5f4b2",
+    "branch": "codex/workspace-current-read-feedback-20261130",
     "tracker_issue": 689,
-    "build_contract": 7263620197,
-    "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
+    "build_contract": 7272883952,
+    "manifest": "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
     "case_ids": [
-      "ATC-DARK",
-      "ATC-LIGHT",
-      "ATC-NATIVE",
-      "ATC-KEYBOARD",
-      "ATC-PROTECTED",
-      "ATC-DELIVERY"
+      "WDR-CURRENT-READY",
+      "WDR-CURRENT-FAILED",
+      "WDR-STALE",
+      "WDR-NATIVE-RETRY",
+      "WDR-PROTECTED",
+      "WDR-DELIVERY"
     ],
-    "status": "DELIVERED_BOUNDED",
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "model": "gemini-4-hydrogen-xhigh",
-    "worker_invocations": 1,
-    "worker_round": "R1",
-    "worker_failures": 0,
+    "code_builder_round": 1,
+    "genuine_worker_failures": 0,
     "application_files": 1,
-    "exact_pairs": 1,
-    "application_lf_sha256": {
-      "static/portal/portal-theme.css": "c4691faac5a6a80327e469246079241c377437223bc842bcbbe8d831e74d8761"
-    },
-    "protected_auth_lf_sha256": "cb30cee33b79d77032a9e296e49835deae77e6bea0bd02e1d49408de542ab993",
-    "coordinator_application_logic_authored": 0,
-    "mechanical_integration": "ONE_EXACT_PAIR_REVERSE_BASE_UNOWNED_BYTES_HELD",
-    "native_interactive_samples_passed": 72,
-    "native_interactive_samples_failed": 0,
-    "actual_css_responses_exact": 24,
-    "actual_png": 24,
-    "light_contrast_minimum": 5.332450301704804,
-    "dark_contrast_minimum": 6.146925800828721,
-    "dark_baseline_focus_ratio": 3.0559970019427802,
-    "native_component_red_passed": 2,
-    "native_component_red_failed": 2,
-    "native_component_green_passed_within_aggregate": 4,
-    "native_component_scope": "Native Chrome CSS engine on isolated component markup/forced pseudo states; not full app/auth; full mounted72 proof is separate",
-    "related_python_passed": 167,
-    "related_python_baseline_equivalent_failures": 4,
-    "related_python_baseline_equivalent_setup_errors": 3,
-    "related_python_new_failures": 0,
-    "collection_errors": 0,
-    "coordinator_classifier_correction": "Raw aggregate collectionErrors3 actually counts three old Node VM fixture setup errors; original ledger/log preserved",
-    "ci_recovery": {
-      "failed_ci": "46321740684",
-      "failed_head": "bad172899430e433ab6e835059b2506df98a9921",
-      "cause": "Approved 141-byte CSS addition missing from finite old-reader composition; not an application or worker failure",
-      "node_failed_comparisons": 2,
-      "python_mirror_red": 1,
-      "node_recovery_passed": 601,
-      "python_recovery_passed": 52,
-      "recovery_failures": 0,
-      "new_test_files": 5,
-      "existing_helper_import_call_pairs": 2,
-      "old_fixtures_pins_assertions": "HELD",
-      "additional_application_changes": 0,
-      "native72_and_original_aggregate_rerun": false,
-      "review": "NO_FINDINGS",
-      "same_pr": 835
-    },
-    "application_review": "NO_FINDINGS",
-    "native72_held_by_exact_candidate_hash": true,
-    "keyboard_audit": {
-      "views": 6,
-      "named_control_observations": 90,
-      "post_skip_tab_steps": 84,
-      "protected_server_redirects": 5,
-      "png": 6,
-      "findings": 0,
-      "scope": "VI/EN/ZH login/register390dark/reduced; not all accessibility/responsive/auth/motion"
-    },
-    "metadata_verification": "32_PASS_ONE_UNCHANGED_WINDOWS_POSIX_FAILURE",
-    "metadata_files_measured": 193,
-    "metadata_new_failures": 0,
-    "compile": "PASS",
-    "compiled_python_files": 2,
-    "compile_exit": 0,
-    "remote_precheck": "PASS_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
-    "ci": "46323499511",
-    "merge": "YES",
-    "deploy": "YES",
-    "production_authentication": "NOT_TESTED",
-    "signed_production_ui": "NOT_TESTED",
+    "caller_blocks": 3,
+    "inserted_application_lines": 36,
+    "unit_cases": 26,
+    "unit_base_pass": 5,
+    "unit_base_fail": 21,
+    "unit_candidate_pass": 26,
+    "existing_regression_pass": 31,
+    "total_unique_node_pass": 57,
+    "native_scenarios": 1,
+    "native_images": 2,
+    "false_success_after_failed_read": false,
+    "native_retry_completed": true,
+    "owned_network_failures": 4,
+    "unowned_errors": 0,
+    "ci": "NOT_RUN",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_ui_live": "NOT_TESTED",
     "whole_goal_complete": false,
-    "motion": "LAST_STEP_OPEN",
-    "provider_calls": 0,
-    "wallet_mutations": 0,
-    "production_data_writes": 0,
-    "final_delivery": {
-      "pr": 835,
-      "release": "88e3a6305cbf3427bf74f44ae35da65ae9d83e75",
-      "tested_head": "89d426c9ee5b7b7b6711b65bd906f0642a002b34",
-      "ci": "46323499511",
-      "deploy": "46327203510",
-      "issue_comment": 7263620197,
-      "pr_comment": 7265082303,
-      "receipt_chars": 1184,
-      "body_exact": true,
-      "pr_checkboxes_ticked": 4,
-      "public_views": 8,
-      "public_contrast_samples": 24,
-      "public_images": 8,
-      "production_authentication": "NOT_TESTED",
-      "signed_production_ui": "NOT_TESTED",
-      "whole_goal_complete": false
-    },
-    "additional_bounded_evidence": {
-      "keyboard": {
-        "views": 30,
-        "ax_name_observations": 462,
-        "tab_steps": 432,
-        "images": 30,
-        "issue_comment": 7264657626,
-        "status": "PASS_BOUNDED_LOCALHOST_ONLY"
-      },
-      "hydration": {
-        "scenarios": 6,
-        "fields_held": 18,
-        "images": 6,
-        "issue_comment": 7264753188,
-        "status": "PASS_BOUNDED_LOCALHOST_ONLY",
-        "new_unique_view_combinations": 0
-      }
-    }
+    "metadata_files_measured": 197
   },
   "prior_auth_native_validation_verification_session": {
     "final_delivery": {
@@ -1845,16 +1760,22 @@
       "sha256": "2561057ec05379c742b2cf295394b1c57c13e34e4f5a3d674d810474a5fd451e"
     },
     {
+      "path": "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
+      "lines": 36,
+      "bytes": 6241,
+      "sha256": "4272c1eff88e15ac132d79b84f3184b57b5748d378857629e2fa6a0a6dc3b2cb"
+    },
+    {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4607,
-      "bytes": 332482,
-      "sha256": "fc82d38c8e335374aa3b08f0b5b03e6c12a25ef2920ca356384d566e5738d6b8"
+      "lines": 4620,
+      "bytes": 337813,
+      "sha256": "e52258abd7d3a1bd8ba71d651c02833681885dafd49953b4597bc4796eb7752d"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3487,
-      "bytes": 293617,
-      "sha256": "870926abe9b46f52aab49764ce24f47516672835d45823991492358f1470527f"
+      "lines": 3499,
+      "bytes": 296962,
+      "sha256": "66bb3b3fe32bb005a11b55891d06bc3b0f85f4bda5f2fd22f52cd3df58c58d1d"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -1906,9 +1827,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 583,
-      "bytes": 38462,
-      "sha256": "560c6f2cf8187ac42a916de2411501794bdf614b700f23ee6c9737162802b5db"
+      "lines": 603,
+      "bytes": 41041,
+      "sha256": "6b77fe52b1c0c26a6234e47b0a60543a8e09547352b9b1ff0246701d091eed79"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -2181,10 +2102,16 @@
       "sha256": "737abdf9e2fdbad44de7fbf3ce98aec3144793ff08c5bb7e7fb7535df97933d5"
     },
     {
+      "path": "docs/superpowers/specs/2026-11-30-workspace-draft-feedback.md",
+      "lines": 80,
+      "bytes": 9873,
+      "sha256": "9a6d2a2d287f1863e48f700db713e0bebba54a8a79dc98915d77e361ef0ccbff"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3892,
-      "bytes": 300010,
-      "sha256": "794eec82b36b75239e1d441ece61aca87c1adafd4757479dd5cc3e25e9c7933e"
+      "lines": 3916,
+      "bytes": 302614,
+      "sha256": "cd629f0b66182cf8e1f18c46d592066bbb8f6edf93cd079adef452896689fd9c"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -2271,6 +2198,12 @@
       "sha256": "79e4d99071a5b43d52fb32d83ba3bf4766d3a972b047f8e6fc437eb3af69694e"
     },
     {
+      "path": "reports/prepush/WORKSPACE-READ-FEEDBACK-20261130.md",
+      "lines": 63,
+      "bytes": 3815,
+      "sha256": "bebaa095257830e63a9ae0b9d59f892284925ee51fcae4552ddbcf60a0887ed9"
+    },
+    {
       "path": "reports/tester/ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
       "lines": 42,
       "bytes": 2376,
@@ -2332,9 +2265,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40116,
-      "bytes": 2521879,
-      "sha256": "462f5c6fd514dc37b59528b086c08b24586b399024d890bdcc83b5705afb07a3"
+      "lines": 40152,
+      "bytes": 2523367,
+      "sha256": "7cccea6ff8752c844981e4309ce239340d997d3718c52f944864c17fe1e8ed46"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -2851,6 +2784,12 @@
       "lines": 59,
       "bytes": 2813,
       "sha256": "70ca9ba03d22f7e4a3920aa5cf195d8b8dfb1c652758079b60fc61000e47f657"
+    },
+    {
+      "path": "tests/workspace-draft-current-feedback.test.mjs",
+      "lines": 211,
+      "bytes": 7965,
+      "sha256": "c19f4b11cc52ea87e204f7742645e29cec9b5979c154c0df846315e69bd83401"
     }
   ],
   "safety": {
@@ -2861,19 +2800,19 @@
     "github_mutations": 0
   },
   "active_release": {
-    "id": "AUTH-PASSWORD-TOGGLE-CONTRAST-01",
-    "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
-    "case_count": 6,
+    "id": "WDR-FAILURE-FEEDBACK-01",
+    "base_sha": "a1f62392024f1d567c80e2e82efd778c2d27ccb8",
+    "manifest": "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
     "case_ids": [
-      "ATC-DARK",
-      "ATC-LIGHT",
-      "ATC-NATIVE",
-      "ATC-KEYBOARD",
-      "ATC-PROTECTED",
-      "ATC-DELIVERY"
+      "WDR-CURRENT-READY",
+      "WDR-CURRENT-FAILED",
+      "WDR-STALE",
+      "WDR-NATIVE-RETRY",
+      "WDR-PROTECTED",
+      "WDR-DELIVERY"
     ],
-    "status": "DELIVERED_BOUNDED",
-    "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
+    "case_count": 6,
+    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "signed_ui_live": "NOT_TESTED"
   },
   "prior_auth_native_validation_active_release": {
@@ -4748,6 +4687,149 @@
     ],
     "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
     "manifest": "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+    "signed_ui_live": "NOT_TESTED"
+  },
+  "prior_auth_password_toggle_contrast_verification_session": {
+    "id": "AUTH-PASSWORD-TOGGLE-CONTRAST-01",
+    "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
+    "branch": "codex/auth-toggle-contrast-20261130",
+    "tracker_issue": 689,
+    "build_contract": 7263620197,
+    "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
+    "case_ids": [
+      "ATC-DARK",
+      "ATC-LIGHT",
+      "ATC-NATIVE",
+      "ATC-KEYBOARD",
+      "ATC-PROTECTED",
+      "ATC-DELIVERY"
+    ],
+    "status": "DELIVERED_BOUNDED",
+    "model": "gemini-4-hydrogen-xhigh",
+    "worker_invocations": 1,
+    "worker_round": "R1",
+    "worker_failures": 0,
+    "application_files": 1,
+    "exact_pairs": 1,
+    "application_lf_sha256": {
+      "static/portal/portal-theme.css": "c4691faac5a6a80327e469246079241c377437223bc842bcbbe8d831e74d8761"
+    },
+    "protected_auth_lf_sha256": "cb30cee33b79d77032a9e296e49835deae77e6bea0bd02e1d49408de542ab993",
+    "coordinator_application_logic_authored": 0,
+    "mechanical_integration": "ONE_EXACT_PAIR_REVERSE_BASE_UNOWNED_BYTES_HELD",
+    "native_interactive_samples_passed": 72,
+    "native_interactive_samples_failed": 0,
+    "actual_css_responses_exact": 24,
+    "actual_png": 24,
+    "light_contrast_minimum": 5.332450301704804,
+    "dark_contrast_minimum": 6.146925800828721,
+    "dark_baseline_focus_ratio": 3.0559970019427802,
+    "native_component_red_passed": 2,
+    "native_component_red_failed": 2,
+    "native_component_green_passed_within_aggregate": 4,
+    "native_component_scope": "Native Chrome CSS engine on isolated component markup/forced pseudo states; not full app/auth; full mounted72 proof is separate",
+    "related_python_passed": 167,
+    "related_python_baseline_equivalent_failures": 4,
+    "related_python_baseline_equivalent_setup_errors": 3,
+    "related_python_new_failures": 0,
+    "collection_errors": 0,
+    "coordinator_classifier_correction": "Raw aggregate collectionErrors3 actually counts three old Node VM fixture setup errors; original ledger/log preserved",
+    "ci_recovery": {
+      "failed_ci": "46321740684",
+      "failed_head": "bad172899430e433ab6e835059b2506df98a9921",
+      "cause": "Approved 141-byte CSS addition missing from finite old-reader composition; not an application or worker failure",
+      "node_failed_comparisons": 2,
+      "python_mirror_red": 1,
+      "node_recovery_passed": 601,
+      "python_recovery_passed": 52,
+      "recovery_failures": 0,
+      "new_test_files": 5,
+      "existing_helper_import_call_pairs": 2,
+      "old_fixtures_pins_assertions": "HELD",
+      "additional_application_changes": 0,
+      "native72_and_original_aggregate_rerun": false,
+      "review": "NO_FINDINGS",
+      "same_pr": 835
+    },
+    "application_review": "NO_FINDINGS",
+    "native72_held_by_exact_candidate_hash": true,
+    "keyboard_audit": {
+      "views": 6,
+      "named_control_observations": 90,
+      "post_skip_tab_steps": 84,
+      "protected_server_redirects": 5,
+      "png": 6,
+      "findings": 0,
+      "scope": "VI/EN/ZH login/register390dark/reduced; not all accessibility/responsive/auth/motion"
+    },
+    "metadata_verification": "32_PASS_ONE_UNCHANGED_WINDOWS_POSIX_FAILURE",
+    "metadata_files_measured": 193,
+    "metadata_new_failures": 0,
+    "compile": "PASS",
+    "compiled_python_files": 2,
+    "compile_exit": 0,
+    "remote_precheck": "PASS_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
+    "ci": "46323499511",
+    "merge": "YES",
+    "deploy": "YES",
+    "production_authentication": "NOT_TESTED",
+    "signed_production_ui": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "motion": "LAST_STEP_OPEN",
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "final_delivery": {
+      "pr": 835,
+      "release": "88e3a6305cbf3427bf74f44ae35da65ae9d83e75",
+      "tested_head": "89d426c9ee5b7b7b6711b65bd906f0642a002b34",
+      "ci": "46323499511",
+      "deploy": "46327203510",
+      "issue_comment": 7263620197,
+      "pr_comment": 7265082303,
+      "receipt_chars": 1184,
+      "body_exact": true,
+      "pr_checkboxes_ticked": 4,
+      "public_views": 8,
+      "public_contrast_samples": 24,
+      "public_images": 8,
+      "production_authentication": "NOT_TESTED",
+      "signed_production_ui": "NOT_TESTED",
+      "whole_goal_complete": false
+    },
+    "additional_bounded_evidence": {
+      "keyboard": {
+        "views": 30,
+        "ax_name_observations": 462,
+        "tab_steps": 432,
+        "images": 30,
+        "issue_comment": 7264657626,
+        "status": "PASS_BOUNDED_LOCALHOST_ONLY"
+      },
+      "hydration": {
+        "scenarios": 6,
+        "fields_held": 18,
+        "images": 6,
+        "issue_comment": 7264753188,
+        "status": "PASS_BOUNDED_LOCALHOST_ONLY",
+        "new_unique_view_combinations": 0
+      }
+    }
+  },
+  "prior_auth_password_toggle_contrast_active_release": {
+    "id": "AUTH-PASSWORD-TOGGLE-CONTRAST-01",
+    "base_sha": "04ff62e27584239eb1e9d527f36f9bf825607f7e",
+    "case_count": 6,
+    "case_ids": [
+      "ATC-DARK",
+      "ATC-LIGHT",
+      "ATC-NATIVE",
+      "ATC-KEYBOARD",
+      "ATC-PROTECTED",
+      "ATC-DELIVERY"
+    ],
+    "status": "DELIVERED_BOUNDED",
+    "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
     "signed_ui_live": "NOT_TESTED"
   }
 }
