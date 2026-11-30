@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.workspace_current401_historical import workspace_current401_historical_source
+
 _ERROR = "Unreviewed workspace draft native alias history"
 _TARGET_FILE = "static/portal/integration.js"
 _BASE_SHA = "0855b7ca7840a4420fd437397a00bba804092ff8"
@@ -47,6 +49,7 @@ def workspace_draft_native_alias_historical_source(source: str, file: str) -> st
     assert isinstance(source, str), _ERROR
     if file != _TARGET_FILE:
         return source
+    source = workspace_current401_historical_source(source, file)
     normalized = source.replace("\r\n", "\n")
     if (
         not any(after_lf in normalized for after_lf, _, _ in _RECORDS)

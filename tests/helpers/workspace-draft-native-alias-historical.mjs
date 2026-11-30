@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {workspaceCurrent401HistoricalSource} from "./workspace-current401-historical.mjs";
 
 const TARGET_FILE = "static/portal/integration.js";
 const BASE_SHA = "0855b7ca7840a4420fd437397a00bba804092ff8";
@@ -45,6 +46,7 @@ function countOccurrences(text, needle) {
 export function workspaceDraftNativeAliasHistoricalSource(source, file) {
   assert.equal(typeof source, "string", failure);
   if (file !== TARGET_FILE) return source;
+  source = workspaceCurrent401HistoricalSource(source, file);
   const normalized = source.replace(/\r\n/g, "\n");
   const hasSignal = normalized.includes(ALIAS_GUARD_SIGNAL)
     || normalized.includes(ALIAS_FALLBACK_SIGNAL)

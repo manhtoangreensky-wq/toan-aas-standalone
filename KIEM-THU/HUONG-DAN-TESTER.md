@@ -1,5 +1,18 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — tab bản nháp còn mở sau đăng xuất,01/12/2026
+
+Đọc `PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md`, case WSH trong
+`DANH-SACH-CASE.md`, cùng Issue689/comment7289759213.
+Mục tiêu: đăng xuất ở tab khác rồi làm mới thư viện ở tab cũ phải về
+đăng nhập khi máy chủ xác nhận hết phiên, giữ ngôn ngữ/nơi quay lại.
+Lỗi mạng/quyền không được tự đẩy khách còn phiên hợp lệ ra ngoài.
+Chỉ dùng tài khoản/DB tạm ở localhost, không mật khẩu hay dữ liệu khách.
+Test25ca đãGREEN sau sửa ứng dụng; bộ lịch sử đã khôi phục bằng adapter
+hữu hạn đúng2đoạn mới, giữ fixture/kỳ vọng cũ; native là bước tiếp theo.
+Giữ hai lỗi test nền cũ đúng ID, không gọi tất cả xanh.
+Voice/VSP đã có bằng chứng riêng, không chạy lại. Motion làm cuối.
+
 ## Phiên hiện tại — chữ Hiện/Ẩn trên nền tối,30/11/2026
 
 Đọc `PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md`,cùngIssue689/comment7263620197.

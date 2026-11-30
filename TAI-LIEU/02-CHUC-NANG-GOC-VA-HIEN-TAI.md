@@ -1,5 +1,31 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu hiện hành 01/12/2026 — phiên Workspace sau đăng xuất
+
+Giữ nguyên mọi nguồn/tính năng gốc bên dưới. Không thêm sản phẩm hay
+thay cơ chế auth. Các dòng cũ ghi VSP chưa phát hành/runtime PR840
+đã bị thay bởi PR841: CI46493948101/deploy46499526611,
+merge/runtime `d987a9f8817bdf77991a1fa06f10d710b433ae4f`,
+tree `cbf41d0385c1b1f40ffbb9952719509f66a928e0`.
+
+| Yêu cầu đã có | Hiện trạng trước bản sửa này | Đối chiếu có bằng chứng |
+|---|---|---|
+| Danh sách riêng tư không giữ dữ liệu cũ khi đọc lỗi | Loader xóa cards/listing, chuyển failed khi native drafts401 | Quan sát Workspace trước sửa giữ; không toast thành công mới |
+| Phiên đã đăng xuất không được tiếp tục trông như còn đăng nhập | Workspace vẫn giữ authenticated/email cũ sau401 | Lỗi UI được khóa trong cùng SPEC_ID; test25ca cho BASE7đạt/18lỗi thiếu auth-read |
+| Phiên hợp lệ và lỗi mạng/quyền phải được phân biệt | Một drafts401 không đủ chứng minh account đã hết phiên | Đã tích hợp2đoạn AG,25/25GREEN; đọc auth/me một lần hữu hạn, chỉ current authority401 mới handoff login |
+| Ngôn ngữ và đường quay lại được giữ an toàn | Có public locale allowlist và validator return-target hiện tại | Chỉ next `/workspace` hoặc `/dashboard` + langVI/EN/ZH; không đổi policy/URL từ dữ liệu tùy ý |
+| Nội dung giọng đọc không rò sang phiên đã kết thúc | Voice native refresh hợp lệ giữ giá trị; sau logout/auth401 xóa script/tên và khóa form | Lượt riêng VI390×844 có haiPNG/hostSTOP0/0lỗi; không phải full auth/alllocale/live |
+
+Hai lỗi kiểm tra Python có sẵn trước đợt này (VM thiếu
+featureCatalogText; chuỗi Dashboard cũ) giữ nguyên để so sánh, không
+được ghi thành lỗi mới. Node liên quan79đạt; Python66đạt/2lỗi nền.
+Tham chiếu spec `2026-12-01-workspace-current401-handoff.md` và Issue689/
+comment7289759213. Bản sửa mới25GREEN;4lệchNode/6lệchPython lịch sử
+đã khôi phục bằng adapter test-only, giữ fixture/kỳ vọng: kết quả cuối
+từngcase80Node/122Python đạt (hai lỗi Python nền ngoài nhóm giữ nguyên).
+Chưa native/CI/merge/deploy. Mọi dòng PASS trước đó chỉ thuộc bằng
+chứng và phạm vi được ghi, Motion LAST.
+
 > **Đối chiếu bổ sung VSP:** Yêu cầu gốc VO-04 và mục VO-03/04/05 trong `docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md` đòi nhãn preset theo locale cả ở cây trợ năng. Candidate `644fd1c9` nay đạt9ca mới và6góc nhìn/tương tác thật `VI/EN/ZH × tts/saved`,6PNG/3hostSTOP0; history71Node/51Python đạt0lỗi. Không biến bằng chứng này thành toànVoice/fullAX hay đầu ra audio đạt.
 >
 > Phần native chờ của bảng cũ bên dưới được thay bằng số đo trên; VSP chưa push/CI/PR/merge/deploy. Runtime vẫn PR840 `c87640a6`. Bản sửa vẫn chỉ6dòng, mọi giá trị/chữ ký/route/action/auth/draft/backend/provider/ví và toàn bộ lịch sử gốc giữ nguyên; Motion LAST.
