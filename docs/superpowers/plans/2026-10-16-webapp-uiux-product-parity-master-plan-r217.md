@@ -2,6 +2,10 @@
 
 ## WDR — kết quả mới nhất 30/11/2026, chờ phát hành
 
+PR #838 đã có. CI `46403682137` dừng ở ba so sánh toàn nguồn cũ; hai
+phiên Antigravity đã xử lý hữu hạn phần kiểm tra,374 Node/251 Python
+đạt0 lỗi/0 skip. Mã ứng dụng không đổi; chờ CI mới trước merge/deploy.
+
 Candidate `a98cd6a0`: đã áp đúng đề xuất Antigravity, thêm 36 dòng ở ba
 caller; 26 ca mới đạt sau BASE 5 đạt/21 lỗi, 31 ca liên quan đạt.
 Một tình huống VI390 tối/giảm chuyển động đã chứng minh tải lỗi không báo

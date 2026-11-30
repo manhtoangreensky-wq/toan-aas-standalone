@@ -45,7 +45,7 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-11-30",
-  "local_files_refresh_scope": "WDR-FAILURE-FEEDBACK-01 bounded local refresh (base a1f62392, candidate a98cd6a0): union of existing metadata paths and 5 pinned WDR spec/test/code paths; 26 targeted unit + 31 regression Node pass, 1 native failure/retry scenario; CI NOT_RUN, merge NO, deploy NO, signed_ui_live NOT_TESTED.",
+  "local_files_refresh_scope": "WDR bounded current-read feedback and finite historical-test recovery source metadata remeasurement; test/CI/deploy outcomes are recorded separately, not inferred from metadata.",
   "current_verification_session": {
     "id": "WDR-FAILURE-FEEDBACK-01",
     "base_sha": "a1f62392024f1d567c80e2e82efd778c2d27ccb8",
@@ -81,12 +81,24 @@
     "native_retry_completed": true,
     "owned_network_failures": 4,
     "unowned_errors": 0,
-    "ci": "NOT_RUN",
+    "ci": "46403682137",
+    "ci_status": "FAILED_HISTORICAL_SOURCE_COMPARATOR",
+    "ci_recovery": {
+      "status": "LOCAL_TARGETED_PASS_CI_PENDING",
+      "node_pass": 374,
+      "python_pass": 251,
+      "failures": 0,
+      "skipped": 0,
+      "application_changes": 0,
+      "worker_model": "gemini-4-hydrogen-xhigh",
+      "worker_round": 1,
+      "genuine_same_ac_worker_failures": 0
+    },
     "merge": "NO",
     "deploy": "NO",
     "signed_ui_live": "NOT_TESTED",
     "whole_goal_complete": false,
-    "metadata_files_measured": 197
+    "metadata_files_measured": 202
   },
   "prior_auth_native_validation_verification_session": {
     "final_delivery": {
@@ -1761,9 +1773,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
-      "lines": 36,
-      "bytes": 6241,
-      "sha256": "4272c1eff88e15ac132d79b84f3184b57b5748d378857629e2fa6a0a6dc3b2cb"
+      "lines": 45,
+      "bytes": 6816,
+      "sha256": "e097876d0e9d1d66566ffcc5693c8630cb592bdf9fc8b1b8961f03f8fe5b7d74"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
@@ -1827,9 +1839,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 603,
-      "bytes": 41041,
-      "sha256": "6b77fe52b1c0c26a6234e47b0a60543a8e09547352b9b1ff0246701d091eed79"
+      "lines": 607,
+      "bytes": 41298,
+      "sha256": "15cda360759feeb381b42b50dfe4c28eca4e2c8e22504cdc40177e563ce3bbec"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -2103,15 +2115,15 @@
     },
     {
       "path": "docs/superpowers/specs/2026-11-30-workspace-draft-feedback.md",
-      "lines": 80,
-      "bytes": 9873,
-      "sha256": "9a6d2a2d287f1863e48f700db713e0bebba54a8a79dc98915d77e361ef0ccbff"
+      "lines": 87,
+      "bytes": 10399,
+      "sha256": "00f32ddc7f417d625a1b2fe120e18651ba457b04adc9ff283681f6ce02b9f538"
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3916,
-      "bytes": 302614,
-      "sha256": "cd629f0b66182cf8e1f18c46d592066bbb8f6edf93cd079adef452896689fd9c"
+      "lines": 3921,
+      "bytes": 302953,
+      "sha256": "80f6ee013350430edc181942955da41872e53a9a45f757fdb86e612f0f9e5ae7"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -2199,9 +2211,9 @@
     },
     {
       "path": "reports/prepush/WORKSPACE-READ-FEEDBACK-20261130.md",
-      "lines": 63,
-      "bytes": 3815,
-      "sha256": "bebaa095257830e63a9ae0b9d59f892284925ee51fcae4552ddbcf60a0887ed9"
+      "lines": 89,
+      "bytes": 5609,
+      "sha256": "1ed1ae50867a617e5d7b6ec2fd1fa623820718f79c9fad2683de7a8e16af8926"
     },
     {
       "path": "reports/tester/ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2498,6 +2510,12 @@
       "sha256": "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe"
     },
     {
+      "path": "tests/fixtures/workspace-draft-feedback-history.json",
+      "lines": 21,
+      "bytes": 4800,
+      "sha256": "9d7c32e6853c482fe20ed93b1ec5ebf76cc69261de6445837390cbbb879a9747"
+    },
+    {
       "path": "tests/gallery-readability.test.mjs",
       "lines": 55,
       "bytes": 4154,
@@ -2637,15 +2655,15 @@
     },
     {
       "path": "tests/helpers/logout-locale-historical.mjs",
-      "lines": 29,
-      "bytes": 1673,
-      "sha256": "47ba919ffda6fa728474f470e1773d9329701312d1c9758a24685d1f63ec9a91"
+      "lines": 31,
+      "bytes": 1836,
+      "sha256": "f69e2d846245b0e7100f66be8c2dd0f4bc9eae2bcb19a077cf20f628232f6105"
     },
     {
       "path": "tests/helpers/logout_locale_historical.py",
-      "lines": 29,
-      "bytes": 1445,
-      "sha256": "d409af9926b4ea5bbfcccd7ef0551a547f97524b1a853e2130cd32afa1699555"
+      "lines": 32,
+      "bytes": 1621,
+      "sha256": "a0dec5954af16e47c6dab42b5bc1dbbe9417372bd0b1e6b3d65b5cea389ad6e7"
     },
     {
       "path": "tests/helpers/public-auth-natural-historical.mjs",
@@ -2660,10 +2678,22 @@
       "sha256": "309665e9743861ad86826c6781409818195fe19e0168c9456c42dfbb63446b4e"
     },
     {
+      "path": "tests/helpers/workspace-draft-feedback-historical.mjs",
+      "lines": 68,
+      "bytes": 2990,
+      "sha256": "f97d4bbf14205813335903482c1f08cb3c23299f7d48a97ae473f78a213535d1"
+    },
+    {
+      "path": "tests/helpers/workspace_draft_feedback_historical.py",
+      "lines": 55,
+      "bytes": 2410,
+      "sha256": "1a67a571f819a2b03ccc871d650ed1736e20fe371f13688b0de9ce4b569277e0"
+    },
+    {
       "path": "tests/logout-locale-historical.test.mjs",
-      "lines": 67,
-      "bytes": 3221,
-      "sha256": "0ffc6e81c2644f5cbf2c7624005dbc4cb366ea3398ecb20571cf3b2c0821d7d1"
+      "lines": 71,
+      "bytes": 3379,
+      "sha256": "8573b24133092ed6e60d546e2d94c98e375bfa1d59204ba5c7f6326d22a47209"
     },
     {
       "path": "tests/logout-locale-return.test.mjs",
@@ -2763,9 +2793,9 @@
     },
     {
       "path": "tests/test_logout_locale_historical.py",
-      "lines": 55,
-      "bytes": 2551,
-      "sha256": "e4dc0425dac48c26d25cb7902336a8a9297fa5121de13a1e8b4689033c813704"
+      "lines": 59,
+      "bytes": 2718,
+      "sha256": "4a19113d466f61f818e9d6d084c1c6e13112f2ba27294d990921139e56aebfb6"
     },
     {
       "path": "tests/test_p0_05d_tester_workspace.py",
@@ -2786,10 +2816,22 @@
       "sha256": "70ca9ba03d22f7e4a3920aa5cf195d8b8dfb1c652758079b60fc61000e47f657"
     },
     {
+      "path": "tests/test_workspace_draft_feedback_historical.py",
+      "lines": 149,
+      "bytes": 6389,
+      "sha256": "815540e5f371f0b4103b17fdc6054c1c35f436b7b187c8b637e4529ad555e748"
+    },
+    {
       "path": "tests/workspace-draft-current-feedback.test.mjs",
       "lines": 211,
       "bytes": 7965,
       "sha256": "c19f4b11cc52ea87e204f7742645e29cec9b5979c154c0df846315e69bd83401"
+    },
+    {
+      "path": "tests/workspace-draft-feedback-history.test.mjs",
+      "lines": 113,
+      "bytes": 5855,
+      "sha256": "2293a19b28df4c356bbd9ef00083d1c983d79de548e0d19eaf8a30a1863f3900"
     }
   ],
   "safety": {

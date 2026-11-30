@@ -10,6 +10,31 @@ TRACKER=Issue689/comment7272883952
 PUSH_GATE=LOCAL_GATES_READY_FINAL_PROVENANCE_REQUIRED_BEFORE_PUSH
 WHOLE_GOAL_COMPLETE=false
 
+## Khôi phục bộ đối chiếu cũ — cùng PR #838
+
+Lượt `46403682137` ở HEAD `5fda999603680cf260e9f028b3897479100b2f45`
+dừng ở ba so sánh toàn nguồn của kiểm tra đăng xuất cũ (23 đạt/3 lỗi);
+không phải bằng chứng hành vi đăng xuất hay bản sửa tải bản nháp sai.
+Phiếu local ban đầu chưa đưa bộ so sánh này vào phạm vi; đây là thiếu
+phủ của điều phối viên, không tính thành lỗi triển khai Antigravity.
+
+Hai phiên Antigravity 4.0 Extra High đã trả đúng các phần JS/Python:
+hai helper hữu hạn chỉ đảo ba cặp đã duyệt, hai bộ kiểm tra sức chịu lỗi
+và bốn tệp cũ chỉ thêm bước chuẩn hóa nguồn đọc. Tệp ba cặp lấy cơ học
+từ chính đề xuất ứng dụng đã nhận; hash LF bất biến
+`9d7c32e6853c482fe20ed93b1ec5ebf76cc69261de6445837390cbbb879a9747`.
+Giữ mọi kỳ vọng, mẫu cũ và workflow; không skip hay đổi mã ứng dụng.
+
+Một lượt kiểm tra chuỗi bị ảnh hưởng đạt374 Node/251 Python,0 lỗi,
+0 skipped; gồm kiểm nguồn BASE độc lập, LF/CRLF, byte lạ/Unicode giữ
+nguyên, tệp sai/mất/trùng/một phần phải bị từ chối. Không cộng vào57 ca
+ứng dụng hoặc chạy lại các tình huống trình duyệt cũ.
+Phần ứng dụng/backend/auth/provider/ví/workflow so với HEAD đã push
+không có diff; source candidate giữ nguyên.
+Metadata khôi phục đã đo202 tệp, phép kiểm riêng1 đạt/0 lỗi; các phiên
+lịch sử giữ nguyên. Đang chốt source provenance và chờ CI đúng HEAD mới.
+Chưa merge/deploy; chỉ dùng cùng PR #838 và Issue #689.
+
 ## Phạm vi và nguồn tác giả
 
 Antigravity 4.0 Extra High đề xuất ba cặp sửa tại
@@ -44,7 +69,8 @@ giữ nguyên; không đưa vào số57 của WDR hoặc tuyên bố full pytest
 - [x] Review đúng phạm vi và bằng chứng local hữu hạn.
 - [x] Cập nhật nghiệp vụ hiện tại và đối chiếu chức năng gốc, giữ lịch sử.
 - [x] Phiên Tester riêng READY, sáu case liên kết đúng evidence.
-- [x] Metadata đo thực 197 tệp; kiểm tra riêng đạt1/0, không mất phiên ATC
+- [x] Metadata ban đầu đo197 tệp, sau khôi phục đo202; kiểm tra riêng
+  đạt1/0 ở mỗi mốc, không cộng lặp thành ca mới, không mất phiên ATC
   và các lịch sử cũ. Không cộng phép kiểm metadata vào57 ca Node.
 - [ ] Audit Web-only/provenance đúng source commit, không dữ liệu ngoài scope.
 

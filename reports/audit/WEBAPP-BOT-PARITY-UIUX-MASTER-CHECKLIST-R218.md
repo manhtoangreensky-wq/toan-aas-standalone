@@ -2,6 +2,11 @@
 
 ## WDR — kết quả mới nhất 30/11/2026, phạm vi hẹp tại máy
 
+- [x] Khôi phục đối chiếu nguồn cũ trên cùng PR #838: ba lỗi ở CI
+  `46403682137` được khoanh đúng bộ kiểm tra; Antigravity viết các phần
+  test-only,374 Node/251 Python đạt0 lỗi/0 skip. Không đổi ứng dụng/mẫu
+  cũ/kỳ vọng/workflow; CI mới và deploy vẫn chưa đạt/chưa chạy.
+
 - [x] Candidate `a98cd6a0`: đúng ba cặp Antigravity/36 dòng, nguồn còn lại
   giữ nguyên; không sửa hydrator/API/auth/copy/CSS.
 - [x] 26 ca mới: BASE 5 đạt/21 lỗi thông báo sai → candidate26 đạt/0 lỗi;

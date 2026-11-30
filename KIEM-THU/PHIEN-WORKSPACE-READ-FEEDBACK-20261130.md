@@ -1,5 +1,14 @@
 # PHIEN KIEM THU — WDR-FAILURE-FEEDBACK-01 (`WDR-TESTER R1`)
 
+## Cập nhật cùng PR #838 — 30/11/2026
+
+CI đầu `46403682137` có ba lỗi so sánh toàn nguồn ở kiểm tra đăng xuất
+cũ; phần kiểm có đăng nhập phía sau bị skip, không coi là đạt.
+Hai phần test-only từ Antigravity đã kiểm nhận:374 Node/251 Python
+đạt,0 lỗi/0 skip. Giữ toàn bộ ứng dụng, mọi mẫu/kỳ vọng cũ và workflow.
+Sáu case bên dưới giữ nguyên ID; WDR-DELIVERY tiếp tục chưa đánh dấu.
+Không chạy lại57 ca ứng dụng hoặc tình huống native đã đạt chỉ để đếm.
+
 - **Spec / ID**: `WDR-FAILURE-FEEDBACK-01` (`docs/superpowers/specs/2026-11-30-workspace-draft-feedback.md`)
 - **Repo / Branch**: `manhtoangreensky-wq/toan-aas-standalone` | `codex/workspace-current-read-feedback-20261130`
 - **BASE / Candidate**: `a1f62392024f1d567c80e2e82efd778c2d27ccb8` -> `a98cd6a03a6e642861caeeff13d1ab3b1dc5f4b2` (tree `e35ba6463cb551d843fda72196f5f6cff232227a`)

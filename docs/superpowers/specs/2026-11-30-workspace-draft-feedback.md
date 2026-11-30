@@ -2,6 +2,13 @@
 
 ## Kết quả mới nhất — 30/11/2026, đã kiểm tra tại máy, chờ phát hành
 
+**Bổ sung cùng PR #838:** lượt CI `46403682137` dừng ở ba phép so sánh
+toàn nguồn cũ của đăng xuất; chưa merge/deploy. Antigravity viết riêng
+các bộ chuyển đổi hữu hạn cho đúng ba cặp sửa và kiểm tra JS/Python,
+giữ nguyên mọi kỳ vọng/mẫu cũ. Chuỗi ảnh hưởng đạt374 Node/251 Python,
+0 lỗi/0 skip trong một lượt; ứng dụng giữ nguyên mã đã kiểm. Đang chờ
+metadata/provenance và CI mới. Đây không phải hai lần worker sửa sai.
+
 Phần đề xuất R1/R2 bên dưới được giữ làm lịch sử. Mốc này thay thế riêng
 các câu “chưa sửa/chưa chạy” của đề xuất, không đóng các giới hạn còn mở.
 
