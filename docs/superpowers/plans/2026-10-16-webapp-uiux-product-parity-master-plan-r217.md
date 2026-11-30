@@ -1,5 +1,33 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Mốc nghiệm thu mới hơn — VSP local:** Candidate `644fd1c9d73807c9092c525fc5e1363fe921dd4d` (tree `52099156f7958a35f521fbe5c9f1aea52ba79cf2`) đã đạt9ca nhãn/bảo vệ,6góc nhìn thật `VI/EN/ZH × tts/saved`,6PNG được kiểm và3hostSTOP0; đối chiếu lịch sử đã phục hồi71Node/51Python,0lỗi/0skip. Nhóm66Voice vẫn ghi đúng63đạt/3lỗi STT nền tương đương, không nhận cả nhóm xanh. Mã ứng dụng vẫn chỉ6dòng Antigravity.
+>
+> Phần VSP “chưa đo/chưa patch” trong các checkpoint cũ bên dưới nay là lịch sử. Metadata, nguồn cuối/provenance, CI/PR/merge/Web deploy và biên nhận của VSP vẫn chờ; runtime phục vụ khách vẫn PR840 `c87640a6`, signed production chưa kiểm. Xem [spec VSP](../specs/2026-11-30-voice-speed-preset-locale.md), Issue689/comment7284086417; toàn goal ACTIVE, Motion LAST.
+
+> **Mốc cập nhật mới nhất (30/11/2026 — có hiệu lực cao hơn các mốc cũ/pending-local bên dưới):** Nhánh `codex/voice-speed-preset-locale-20261130`, mã nguồn/merge hiện tại `c87640a67481b6e3e48ef0e93b90acdee2961933`. Mục tiêu tổng toàn bộ WebApp đang **ACTIVE** theo đúng thứ tự ban đầu (**Motion đứng cuối cùng — LAST**). Tài liệu bằng chứng SDFL: `../specs/2026-11-30-saved-draft-locale-evidence.md`.
+
+## Trạng thái đo thực tế mới nhất (PR #840 & SDFL cục bộ có giới hạn)
+
+- **PR #840 đã giao và kiểm chứng:** HEAD kiểm thử `574e9f6b2226af6b4a521023eff0d9ec3831a947`, merge/runtime `c87640a67481b6e3e48ef0e93b90acdee2961933`, cùng hash toàn cây `34e64d77541699cbe3a0348863bed1797dd1415e` (`22` tệp). Thay đổi ứng dụng chỉ gồm `2` khối trong `static/portal/integration.js` (`+10/-5`) cho định danh tính năng `voice_tts`, alias `/voice/create -> /voice/tts` và save/resume.
+- **Kiểm thử cục bộ PR #840 (tách riêng, không cộng gộp):** `15` test mới đi từ BASE `11 PASS / 4 FAIL` lên `15 PASS`; tổ hợp focused đạt `72 PASS`; kiểm tra metadata `214` tệp + `1` mục tiêu đạt `PASS`; bộ lịch sử giữ tách biệt (`380 PASS` Node, `283 PASS` Python).
+- **CI & Deploy PR #840:** CI run `46435311598` đạt **SUCCESS** (`2` jobs, `18` trang, `456` bản ghi, `456` hash PNG thực tế). Deploy web run `46442156577` là đợt **deploy/restart thực tế chỉ cho phần Web** đạt **SUCCESS** đúng commit merge `c87640a67481b6e3e48ef0e93b90acdee2961933` (`7` hash runtime/source khớp, tracked clean, `toanaas-web.service`, `toanaas-bot.service` và `nginx.service` active, health hợp lệ, `8` tệp public trực tiếp + `8` versioned + `17` cache bytes khớp, `0` lỗi).
+- **Giới hạn xác minh phát hành & biên nhận:** Chỉ phần kiểm tra runtime/tài nguyên/health sau deploy mang tính read-only, **chưa** phải UI LIVE có đăng nhập; chưa có deploy mới cho đợt xác minh SDFL sau đó. Biên nhận ghi tại Issue `#689` comment `7278444064` và PR `#840` comment `7282790696`.
+- **SDFL (`AUTH-WORKSPACE-SAVED-DRAFT-LOCALE-01`) — chấp nhận cục bộ có giới hạn (`6` dòng native mới):** Chạy trên nguồn `574e9f6b` (cây `34e64d77`): `EN` (`3 PASS`) rồi `ZH` (`3 PASS`), mỗi locale đạt đủ cả `3` `savedDraftCases` chức năng (`AC1`–`AC3`); `3` dòng `VI` trước đó giữ `PASSED_HELD` (không chạy lại; không chạy lại `72`/`380`/`283`/CI `456`).
+- **Bối cảnh môi trường & 3 AC chức năng thực tế (`EN`/`ZH`):** `2` host tạm tại `localhost` (`390x844`, light, reduced motion) chạy với tài khoản tạm đăng nhập thật + DB tạm (mỗi host có `server.exitCode = 0`, không bị chặn ranh giới, `0` lỗi ngoài/trang/console, `STOP 0`, giữ `5` hash nguồn/cây/clean), gồm đổi locale `POST 1` kèm CSRF + đọc lại profile/từ điển/HTML `lang`, và đủ 3 AC chức năng: `AC1 NATIVE_SAVE_PERSISTED` (nút Lưu thật → `draft POST 1` → thẻ danh sách thật chứa đúng 1 mục), `AC2 NATIVE_RESUME_EXACT` (nút Khôi phục thật → `detail GET 1` → form TTS chính khôi phục script/xuống dòng/`male`/`speed 0.85`/`volume 0`), `AC3 PERSISTED_AFTER_DOCUMENT_RELOAD` (`hard reload` xóa RAM/mặc định, thẻ đã lưu vẫn còn, Khôi phục `detail GET 2` trả đúng toàn bộ trường).
+- **Bằng chứng ảnh SDFL & giới hạn độ phủ:** Đã kiểm chữ ký/bytes/hash của `4` PNG và xem ảnh đại diện sau reload (`2` ảnh mỗi locale có trạng thái cuối dự kiến giống nhau; ảnh chỉ là bằng chứng minh họa, không phải `AC3`): `EN` `37284` bytes (SHA-256 `53707c41775bad7eb96c1e34d27806dbabdf92587bfff62cf54d9006d4cb2dc0`), `ZH` `38646` bytes (SHA-256 `706a3902237c46abf6a32fda4628069c0ce2b67f5fab52f49f60793d48144e83`). Lưu ý `4` tệp ảnh ≠ `4` tổ hợp giao diện độc lập (chỉ chứng minh `2` tổ hợp locale/viewport), **không** chứng minh motion, full contrast, full AX hay Save/Resume production có đăng nhập.
+- **Biên nhận SDFL & phạm vi tệp trợ giúp:** Đã nối biên nhận `SDFL-NATIVE-SIX-20261130` vào Issue `#689` comment `7278444064` (`12168` ký tự). SDFL có bổ sung `2` tạo tác helper cục bộ do Antigravity soạn ngoài repo (host `28` dòng, runner `188` dòng) và không sửa tệp ứng dụng nào; Root chỉ ghép cơ học chính xác (không tự viết logic app/helper/test mới) và không thay đổi login, account hay settings.
+
+## Lỗi tách biệt & Hạng mục vẫn MỞ (OPEN — giữ nguyên thứ tự mục tiêu tổng)
+
+- **Lỗi mới `VOICE-SPEED-PRESET-LOCALE-01` (OPEN — Issue `#689` comment `7284086417`):** Cả `2` ảnh thực tế `EN` và `ZH` đều lộ ô chọn tốc độ vẫn hiển thị `"Chậm (0,85×)"` vì preset Voice dùng khóa tương đối `option.speed.*`, còn bộ render chung cần khóa đầy đủ (`9` bản dịch `voiceUi.option.speed.*` đã có sẵn, khóa trần chưa có). Pha test VSP vẫn đang tiến hành (R1 đã báo `BLOCKED` và Root đã bổ sung dữ kiện public về renderer/field cho R1A; chưa có bản vá app, kết quả `RED`/`GREEN`, native, CI hay delivery). Không che lỗi này sau `6` dòng SDFL.
+- **Các yêu cầu tổng thể giữ nguyên OPEN:** `R217-03` (`SOURCE_GREEN_RUNTIME_OPEN`), `W3 OPEN`, toàn bộ mục tiêu tổng `OPEN` (**Motion đứng cuối — LAST**), cùng các yêu cầu chưa chứng minh về auth/race/`401`/thứ tự chuẩn, full AX/responsive/đa thiết bị/Safari/offline, Save/Resume production có đăng nhập, phủ toàn bộ locale và đầu ra thật của provider.
+- **Bất biến phạm vi an toàn:** Không thay đổi Bot, engine, provider, ví, PayOS, ENV, backend, auth, workflow hoặc dữ liệu thật (`PROVIDER_CALLS = 0`, `WALLET_MUTATIONS = 0`, `PRODUCTION_DATA_WRITES = 0`).
+
+> **Lưu ý lịch sử:** Mọi mốc cập nhật `pending-local` cũ và lịch sử lỗi nền xuất hiện bên dưới đều là **tài liệu lịch sử**, giữ nguyên vẹn không xóa hoặc thay thế; mốc `30/11/2026` ở trên là trạng thái có hiệu lực mới nhất.
+
+---
+
+
 > **Checkpoint `2026-11-30` — `AUTH-WORKSPACE-SAVED-DRAFT-01`** · `STATUS: LOCAL_ALIAS_NATIVE_PASS_RELEASE_PENDING`
 > Xem đầy đủ tại [spec `2026-11-30-workspace-draft-native-alias.md`](../specs/2026-11-30-workspace-draft-native-alias.md) (Issue `#689` / `7278444064`).
 >
