@@ -2752,9 +2752,9 @@
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
-      "lines": 62,
-      "bytes": 4229,
-      "sha256": "dc3178cdd9b587ab16d838986b54fa309938f59578b6659176ea7ffd507e0da2"
+      "lines": 66,
+      "bytes": 4464,
+      "sha256": "287813a02a6d49366504981338b4a3b63a8f2cae63b5cc44ffd3a802ca453bd2"
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
