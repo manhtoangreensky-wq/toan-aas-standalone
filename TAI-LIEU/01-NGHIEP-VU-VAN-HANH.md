@@ -1,5 +1,17 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Cập nhật đã giao — 30/11/2026
+
+- **Trạng thái nghiệm thu (`DELIVERED_BOUNDED`)**: Trên repo `manhtoangreensky-wq/toan-aas-standalone`, PR #835 đã merge và deploy lên Web runtime ở phiên bản `88e3a6305cbf3427bf74f44ae35da65ae9d83e75` (tested HEAD `89d426c9ee5b7b7b6711b65bd906f0642a002b34`). Phần mã ứng dụng chỉ đổi 1 cặp CSS chính xác từ Antigravity 4.0 Extra High (PR còn có phần tài liệu và test); không sửa thêm mã ứng dụng.
+- **Phạm vi bất biến**: Không thay đổi auth, provider, ENV, Bot, engine, ví, PayOS hay dữ liệu production. Trạng thái hẹp `DELIVERED_BOUNDED` chỉ thay thế phần trạng thái chờ giao của PR #835 / đợt hiệu chỉnh màu hẹp này, không thay thế các mục chờ khác không liên quan trong lịch sử cũ; toàn bộ lịch sử cũ được giữ nguyên.
+- **CI & Web deploy**: CI run `46323499511` thành công cả 2 nhóm (18 trang, 456 bản ghi, 456 hash PNG thực tế). Web deploy run `46327203510` khớp chính xác 8 hash mã nguồn/dịch vụ/health và đối chiếu tài nguyên public `8+8+17`.
+- **Kiểm tra sau deploy & biên nhận**: Kiểm tra thực tế sau deploy ghi nhận 8 view, 24 mẫu hover ổn định hoặc Tab focus thật, 8 PNG, 0 lỗi và 0 lượt submit. Biên nhận công khai tại Issue #689 (comment `7263620197`) và PR #835 (comment `7265082303`) khớp đúng `1184` ký tự; 4 checkbox trên PR đã đánh dấu sau khi đọc lại đối chiếu.
+- **Đối chiếu kiểm thử cũ & CI recovery**: Kết quả local cũ đã đối chiếu với bản nền trước sửa `04ff62e2` (`167 PASS / 4 FAIL / 3 setup ERROR`) vẫn được giữ nguyên trung thực. Đợt khôi phục CI (`601 Node / 52 Python PASS, 0 FAIL`) chỉ sửa cấu phần test (`test-only`), không sửa mã ứng dụng.
+- **Kiểm chứng bổ sung trên localhost (`host0`, không đổi code app)**:
+  - **KEYBOARD**: 30 giao diện mới, 462 tên truy cập (`AX names`), 432 lần nhấn Tab, 30 PNG.
+  - **HYDRATION**: 6 kịch bản, 18 ô nhập (`inputs`) giữ nguyên focus và vị trí con trỏ (`caret`), 6 PNG.
+  - Hai đợt kiểm chứng localhost này không đại diện cho môi trường production có đăng nhập (`signed production`) hay toàn bộ mục tiêu lớn (`full goal`).
+
 ## 30/11/2026 — Nhập liệu đã giao; sửa độ rõ chữ Hiện/Ẩn
 
 PR834 đã giao: CI46314959067 đạt18trang/456trạng thái/456ảnh thực,

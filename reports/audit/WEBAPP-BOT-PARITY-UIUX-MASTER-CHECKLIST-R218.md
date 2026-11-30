@@ -1,5 +1,19 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## 30/11/2026 — PR835 đã giao; bằng chứng bổ sung có giới hạn
+
+Trạng thái: mục tiêu chung vẫn `ACTIVE` và `W3` vẫn `OPEN`. Mục này chỉ thay thế các dòng `PENDING` bên dưới cho PR835 và các hạng mục giới hạn sau (giữ nguyên toàn bộ lịch sử cũ; chưa kiểm tra các trang thật sau đăng nhập trên Web phục vụ khách):
+
+- [x] **PR835 hợp nhất và biên nhận (phạm vi công khai):** tested HEAD `89d426c9ee5b7b7b6711b65bd906f0642a002b34`, merged và runtime `88e3a6305cbf3427bf74f44ae35da65ae9d83e75`, tree `5393761f889d3a62e26739a272259782e05b17b4`. Biên nhận tại Issue 689 (comment `7263620197`) và PR835 (comment `7265082303`) đúng 1184 ký tự; 4 checkbox PR chỉ đánh dấu sau khi đọc lại xác nhận.
+- [x] **CI và deploy chỉ riêng web PR835:** CI `46323499511` thành công 2 nhóm, 18 trang, 456/456 bản ghi, xác minh đủ 456 hash PNG thực tế. Deploy chỉ riêng web `46327203510` thành công với 8 source hash, đúng 3 dịch vụ và health, kiểm tra byte 8 tài nguyên trực tiếp, 8 tài nguyên gắn phiên bản và 17 tài nguyên cache.
+- [x] **Kiểm tra sau deploy (8 view công khai):** 24 mẫu hover ổn định hoặc focus bằng phím Tab thật, 8 ảnh PNG, 0 lỗi và không có bất thường hay submit ngoài ý muốn; 8 hash CSS thực tế được phục vụ và 8 hash auth khớp chính xác.
+- [x] **KEYBOARD-02 (chỉ phạm vi 30 view localhost mới):** `VI/EN/ZH × login/register × 390 light, 768 light/dark, 1440 light/dark` (chiều cao `844`, giảm chuyển động), 462 tên AX thực tế, 432 bước Tab, 30 ảnh PNG, 0 phát hiện hay lỗi, mã thoát host 0, giữ nguyên nguồn; 6 view `390 dark` gốc và 5 chuyển hướng máy chủ đã đạt ở KEYBOARD-01 và được giữ nguyên kết quả (`PASSED_HELD`, không phải hạng mục `PENDING` hay chưa kiểm tra) nên không chạy lặp lại trong KEYBOARD-02. Bằng chứng: Issue 689 (comment `7264657626`).
+- [x] **HYDRATION-01 (chỉ 6 kịch bản mới, không phải 6 tổ hợp view duy nhất mới):** request GET cục bộ thực tế được giữ rồi thả nguyên vẹn không đổi; giữ nguyên 18 danh tính, giá trị và thuộc tính ô nhập cùng form, focus, vị trí con trỏ `[3, 8]` và sai lệch hình học `<= 1px`; thay thế đúng vùng social; 6 ảnh PNG, 0 lỗi hay submit ngoài ý muốn, mã thoát host 0. Bằng chứng: comment `7264753188`.
+- [ ] **Hạng mục còn lại theo thứ tự:** (1) auth, draft và tranh chấp (`races`) chưa có bằng chứng; (2) phần responsive và accessibility còn thiếu bằng chứng (không bao gồm 6 view `390 dark` và 5 chuyển hướng máy chủ vì đã đạt ở KEYBOARD-01, `PASSED_HELD`, không chạy lại); (3) thiết bị thật và Safari; (4) offline và cache; (5) các trang thật sau đăng nhập trên Web phục vụ khách; (6) motion làm sau cùng.
+- **Ngoài phạm vi mục tiêu:** Backend, Bot, route-engine, provider, ví, PayOS, ENV và dữ liệu thật.
+
+---
+
 ## Tiếp nối30/11/2026 — đã giao PR834; màu Hiện/Ẩn đang chốt
 
 - [x] PR834fullreceipt:CI46314959067/456actualPNG,Web46318351092,

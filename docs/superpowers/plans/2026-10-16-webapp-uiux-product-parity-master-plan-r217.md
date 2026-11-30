@@ -1,5 +1,18 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+## 30/11/2026 — PR835 đã giao; bằng chứng bổ sung có giới hạn
+
+- **Trạng thái mục tiêu:** `ACTIVE` | **W3:** `OPEN` (mục này chỉ thay thế các dòng `PENDING` bên dưới tương ứng với PR835 và các hạng mục giới hạn dưới đây; giữ nguyên toàn bộ lịch sử cũ và chưa kiểm tra các trang thật sau đăng nhập trên Web phục vụ khách).
+- **Mốc mã nguồn PR835:** tested HEAD `89d426c9ee5b7b7b6711b65bd906f0642a002b34`; merged và runtime `88e3a6305cbf3427bf74f44ae35da65ae9d83e75`; tree `5393761f889d3a62e26739a272259782e05b17b4`.
+- **CI và deploy chỉ riêng web:** CI `46323499511` thành công 2 nhóm, 18 trang, 456/456 bản ghi và đã xác minh 456 hash PNG thực tế. Deploy chỉ riêng web `46327203510` thành công với 8 source hash, đúng 3 dịch vụ và health, cùng byte của 8 tài nguyên trực tiếp, 8 tài nguyên gắn phiên bản và 17 tài nguyên cache.
+- **Kiểm tra sau deploy và biên nhận:** 8 view công khai, 24 mẫu hover ổn định hoặc focus bằng phím Tab thật, 8 ảnh PNG, 0 lỗi và không có bất thường hay submit ngoài ý muốn; 8 hash CSS thực tế được phục vụ và 8 hash auth khớp chính xác. Biên nhận tại Issue 689 (comment `7263620197`) và PR835 (comment `7265082303`) đúng 1184 ký tự; 4 checkbox PR chỉ đánh dấu sau khi đọc lại xác nhận.
+- **KEYBOARD-02 (phạm vi mới có giới hạn):** 30 view localhost mới (`VI/EN/ZH × login/register × 390 light, 768 light/dark, 1440 light/dark`; chiều cao `844`, giảm chuyển động), 462 tên AX thực tế, 432 bước Tab, 30 ảnh PNG, 0 phát hiện hay lỗi, mã thoát host 0 và giữ nguyên nguồn. 6 view `390 dark` gốc và 5 chuyển hướng máy chủ đã đạt ở KEYBOARD-01 và được giữ nguyên kết quả (`PASSED_HELD`, không phải hạng mục `PENDING` hay chưa kiểm tra) nên không chạy lặp lại trong KEYBOARD-02. Bằng chứng công khai: Issue 689 (comment `7264657626`).
+- **HYDRATION-01 (6 kịch bản mới):** 6 kịch bản mới (không phải 6 tổ hợp view duy nhất mới); request GET cục bộ thực tế được giữ rồi thả nguyên vẹn không đổi; giữ nguyên 18 danh tính, giá trị và thuộc tính ô nhập cùng form, focus, vị trí con trỏ `[3, 8]` và sai lệch hình học `<= 1px`; vùng social được thay thế; 6 ảnh PNG, 0 lỗi hay submit ngoài ý muốn, mã thoát host 0. Bằng chứng công khai: comment `7264753188`.
+- **Thứ tự việc còn lại:** auth, draft và tranh chấp (`races`) chưa có bằng chứng → phần responsive và accessibility còn thiếu bằng chứng (không bao gồm 6 view `390 dark` gốc và 5 chuyển hướng máy chủ vì đã đạt ở KEYBOARD-01, `PASSED_HELD`, không chạy lại) → thiết bị thật và Safari → offline và cache → các trang thật sau đăng nhập trên Web phục vụ khách → motion làm cuối cùng.
+- **Ngoài phạm vi mục tiêu:** Backend, Bot, route-engine, provider, ví, PayOS, ENV và dữ liệu thật.
+
+---
+
 **Ngày lập:** 2026-10-16
 **Chương trình:** `WEBAPP-UIUX-PARITY-20261016`
 **Nhánh tài liệu:** `webapp-plan-r116` → push vào `webapp-checklist-r116`

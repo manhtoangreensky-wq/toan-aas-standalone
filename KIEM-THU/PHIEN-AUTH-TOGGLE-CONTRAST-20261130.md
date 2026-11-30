@@ -1,5 +1,13 @@
 # Phiên kiểm tra màu chữ Hiện/Ẩn
 
+## Cập nhật đã giao — 30/11/2026
+
+- **Trạng thái hoàn tất giao hàng (`DELIVERED_BOUNDED`)**: PR #835 đã merge và deploy lên Web runtime ở phiên bản `88e3a6305cbf3427bf74f44ae35da65ae9d83e75` (tested HEAD `89d426c9ee5b7b7b6711b65bd906f0642a002b34`). Phần mã ứng dụng chỉ đổi 1 cặp CSS chính xác do Antigravity 4.0 Extra High thực hiện (PR còn có phần tài liệu và test); không sửa thêm ứng dụng và không thay đổi auth, provider, ENV, Bot, engine, ví, PayOS hay dữ liệu production.
+- **Bảo toàn 6 case kiểm thử gốc**: Giữ nguyên chính xác 6 mã case và toàn bộ lịch sử cũ ở phần dưới, không tạo thêm case giả lập mới; trạng thái hẹp `DELIVERED_BOUNDED` chỉ thay thế phần trạng thái chờ giao của PR #835 / đợt hiệu chỉnh màu hẹp này ở bên dưới, không thay thế các mục chờ khác không liên quan trong lịch sử cũ.
+- **Bằng chứng CI & deploy**: CI run `46323499511` thành công cả 2 nhóm (18 trang, 456 bản ghi, 456 hash PNG thực tế). Web deploy run `46327203510` khớp chính xác 8 hash mã nguồn/dịch vụ/health và đối chiếu tài nguyên public `8+8+17`.
+- **Kiểm tra thực tế sau deploy & biên nhận**: Ghi nhận 8 view, 24 mẫu hover ổn định hoặc Tab focus thật, 8 PNG, 0 lỗi và 0 lượt submit. Biên nhận công khai tại Issue #689 (comment `7263620197`) và PR #835 (comment `7265082303`) khớp đúng `1184` ký tự; 4 checkbox trên PR đã được đánh dấu sau khi đọc lại đối chiếu.
+- **Đối chiếu kết quả cũ & CI recovery**: Kết quả local cũ đã đối chiếu với bản nền trước sửa `04ff62e2` (`167 PASS / 4 FAIL / 3 setup ERROR`) vẫn được giữ nguyên trung thực. Đợt khôi phục CI (`601 Node / 52 Python PASS, 0 FAIL`) chỉ sửa cấu phần test (`test-only`), không sửa mã ứng dụng.
+
 ID=AUTH-PASSWORD-TOGGLE-CONTRAST-01
 BASE=04ff62e27584239eb1e9d527f36f9bf825607f7e
 BRANCH=codex/auth-toggle-contrast-20261130
