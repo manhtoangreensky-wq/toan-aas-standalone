@@ -1278,36 +1278,43 @@ async def create_live_translate_session(
         isinstance(effective_account.get(k), (int, float))
         for k in ("balance_xu", "credits", "balance")
     ):
+        wallet_unavailable = "Chưa thể kiểm tra số dư Xu. Vui lòng thử lại sau."
         try:
             from copyfast_bridge import CoreBridgeClient, bridge_request
 
-            if CoreBridgeClient().configured:
-                wallet_res = await bridge_request(
-                    "GET",
-                    "/internal/v1/wallet",
-                    params={"user_id": canonical_actor_id},
-                    actor_id=canonical_actor_id,
-                )
-                if isinstance(wallet_res, dict):
-                    w_data = wallet_res.get("data") or {}
-                    bal = w_data.get("balance_xu", w_data.get("balance"))
-                    if wallet_res.get("ok") and isinstance(bal, (int, float)):
-                        effective_account["balance_xu"] = bal
-                    elif is_admin_role and isinstance(bal, (int, float)) and bal > 0:
-                        effective_account["balance_xu"] = bal
-                    elif (
-                        not is_admin_role
-                        and not wallet_res.get("ok")
-                        and str(wallet_res.get("error_code") or "") == "WALLET_LEDGER_UNRECONCILED"
-                    ):
-                        raise HTTPException(
-                            status_code=status.HTTP_402_PAYMENT_REQUIRED,
-                            detail=str(wallet_res.get("message") or "Ví Xu đang chờ đối soát số dư."),
-                        )
+            if not CoreBridgeClient().configured:
+                raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=wallet_unavailable)
+            wallet_res = await bridge_request(
+                "GET",
+                "/internal/v1/wallet",
+                params={"user_id": canonical_actor_id},
+                actor_id=canonical_actor_id,
+            )
+            if not isinstance(wallet_res, dict):
+                raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=wallet_unavailable)
+            w_data = wallet_res.get("data") or {}
+            bal = w_data.get("balance_xu", w_data.get("balance"))
+            numeric_balance = type(bal) in (int, float) and math.isfinite(bal)
+            if wallet_res.get("ok") and numeric_balance:
+                effective_account["balance_xu"] = bal
+            elif not wallet_res.get("ok") and wallet_res.get("error_code") == "WALLET_LEDGER_UNRECONCILED":
+                # Preserve the existing canonical admin exception, but never
+                # treat a failed bridge authentication as that exception.
+                if not is_admin_role:
+                    raise HTTPException(
+                        status_code=status.HTTP_402_PAYMENT_REQUIRED,
+                        detail=str(wallet_res.get("message") or "Ví Xu đang chờ đối soát số dư."),
+                    )
+                if numeric_balance and bal > 0:
+                    effective_account["balance_xu"] = bal
+            else:
+                raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=wallet_unavailable)
         except HTTPException:
             raise
         except Exception:
-            pass
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=wallet_unavailable,
+            ) from None
 
     # PRICING ADMISSION CHECK (Owner approved 2x SubDub pricing; requires paid account)
     if not is_pricing_admission_allowed(mode_enum, account=effective_account):

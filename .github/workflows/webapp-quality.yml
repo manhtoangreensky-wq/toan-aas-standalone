@@ -85,6 +85,11 @@ jobs:
           node --check extensions/chrome-live-translate/content.js
           node --check extensions/chrome-live-translate/popup.js
 
+      - name: Realtime wallet readiness regressions
+        run: |
+          node --test tests/live-translate-wallet-readiness.test.mjs
+          python -m pytest -q tests/test_realtime_wallet_readiness.py tests/test_realtime_e2e_fixes_and_chrome_direct.py
+
       - name: Video Studio locale and navigation presentation regressions
         run: |
           node --test tests/auth-toggle-contrast-history.test.mjs

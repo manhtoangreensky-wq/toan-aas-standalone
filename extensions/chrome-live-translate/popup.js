@@ -97,7 +97,7 @@ function handleStopResponse(stopRes, elements) {
   }
 }
 
-let _currentUserBalanceXu = 0;
+let _currentUserBalanceXu = null;
 let _isAuthenticated = false;
 let _isAdminUser = false;
 let _csrfToken = "";
@@ -115,15 +115,18 @@ async function checkAccountAuth(apiBase) {
     const isAdmin = String(account.role || account.role_cache || "").trim().toLowerCase() === "admin";
 
     // Check wallet balance
-    let balance = 0;
+    let balance = null;
     let walletOk = false;
     try {
       const walletRes = await fetch(`${apiBase}/api/v1/wallet`, { credentials: "include" });
       if (walletRes.ok) {
         const wData = await walletRes.json();
         const w = wData?.data || wData || {};
-        balance = typeof w.balance_xu === "number" ? w.balance_xu : (typeof w.balance === "number" ? w.balance : 0);
-        walletOk = Boolean(wData?.ok);
+        walletOk = wData?.ok === true;
+        const readableBalance = walletOk || (isAdmin && wData?.error_code === "WALLET_LEDGER_UNRECONCILED");
+        if (readableBalance) {
+          balance = Number.isFinite(w.balance_xu) ? w.balance_xu : (Number.isFinite(w.balance) ? w.balance : null);
+        }
       }
     } catch (_) {}
 
@@ -162,12 +165,13 @@ if (typeof document !== "undefined") {
     const btnLogout = document.getElementById("btn-logout");
 
     const elements = { selectMode, selectLang, selectVoice, btnToggle, statusMsg };
+    const confirmedBalanceWarning = balanceWarning?.innerHTML || "";
 
     async function refreshAccountUi() {
       const auth = await checkAccountAuth(DEFAULT_API_BASE);
       _isAuthenticated = auth.authenticated;
       _isAdminUser = Boolean(auth.isAdmin);
-      _currentUserBalanceXu = auth.balanceXu || 0;
+      _currentUserBalanceXu = Number.isFinite(auth.balanceXu) ? auth.balanceXu : null;
       _csrfToken = auth.csrfToken || "";
 
       if (auth.authenticated) {
@@ -175,11 +179,19 @@ if (typeof document !== "undefined") {
         if (accountBar) accountBar.style.display = "flex";
         if (controlsContainer) controlsContainer.style.display = "block";
         if (userEmail) userEmail.textContent = auth.email;
-        if (userBalance) userBalance.textContent = `Số dư: ${_currentUserBalanceXu.toLocaleString("vi-VN")} Xu`;
+        if (userBalance) userBalance.textContent = _currentUserBalanceXu === null
+          ? "Số dư: Chưa kiểm tra được"
+          : `Số dư: ${_currentUserBalanceXu.toLocaleString("vi-VN")} Xu`;
         if (balanceWarning) {
-          balanceWarning.style.display = (_currentUserBalanceXu > 0 || _isAdminUser) ? "none" : "block";
+          if (_currentUserBalanceXu === null) {
+            balanceWarning.textContent = "Chưa thể kiểm tra số dư. Vui lòng thử lại kết nối.";
+            balanceWarning.style.display = "block";
+          } else {
+            balanceWarning.innerHTML = confirmedBalanceWarning;
+            balanceWarning.style.display = (_currentUserBalanceXu > 0 || _isAdminUser) ? "none" : "block";
+          }
         }
-        if (selectVoice && (auth.walletOk || _isAdminUser)) {
+        if (selectVoice && Number.isFinite(auth.balanceXu) && (auth.walletOk || _isAdminUser)) {
           try {
             const vpRes = await fetch(`${DEFAULT_API_BASE}/api/v1/voice/profiles`, { credentials: "include" });
             if (vpRes.ok) {
@@ -276,6 +288,8 @@ if (typeof document !== "undefined") {
       btnToggle.addEventListener("click", async () => {
         if (typeof chrome === "undefined" || !chrome.runtime?.sendMessage) return;
 
+        if (btnToggle.disabled) return;
+        btnToggle.disabled = true;
         chrome.runtime.sendMessage({ type: "GET_SESSION_STATUS" }, async (statusRes) => {
           if (statusRes?.session?.active) {
             // Active -> Stop: Must await authoritative stop confirmation
@@ -289,6 +303,11 @@ if (typeof document !== "undefined") {
               handleStopResponse(stopRes, elements);
             });
           } else {
+            await refreshAccountUi();
+            if (_isAuthenticated && _currentUserBalanceXu === null) {
+              updateUiFailedElements(elements, "Chưa thể kiểm tra số dư. Vui lòng thử lại trước khi bắt đầu dịch.");
+              return;
+            }
             // Check balance before starting
             if (_isAuthenticated && !_isAdminUser && _currentUserBalanceXu <= 0) {
               updateUiFailedElements(elements, "Tài khoản cần có số dư Xu để sử dụng dịch trực tiếp (Cước phí: 2x SubDub). Vui lòng nạp Xu tại app.toanaas.vn/wallet/topup.");
