@@ -10701,7 +10701,7 @@
         "copyfast_image_operations.py",
         "copyfast_image_studio.py"
       ],
-      "occurrences": 2461,
+      "occurrences": 2463,
       "provider": "Telegram"
     }
   ],
@@ -13202,7 +13202,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1472,
+      "line": 1479,
       "methods": [
         "GET"
       ],
@@ -13211,7 +13211,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1472,
+      "line": 1479,
       "methods": [
         "GET"
       ],
@@ -16775,7 +16775,7 @@
     {
       "endpoint": "get_session_status",
       "file": "copyfast_realtime_translate.py",
-      "line": 1360,
+      "line": 1367,
       "methods": [
         "GET"
       ],
@@ -16784,7 +16784,7 @@
     {
       "endpoint": "export_session_subtitles",
       "file": "copyfast_realtime_translate.py",
-      "line": 1434,
+      "line": 1441,
       "methods": [
         "GET"
       ],
@@ -16793,7 +16793,7 @@
     {
       "endpoint": "stop_session",
       "file": "copyfast_realtime_translate.py",
-      "line": 1375,
+      "line": 1382,
       "methods": [
         "POST"
       ],
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 769,
-  "source_files_scanned": 769,
-  "source_fingerprint_sha256": "e586607f470e089baf0fcaedb303880a42407c4514c2e171e69275fa424aae18",
+  "source_files_discovered": 770,
+  "source_files_scanned": 770,
+  "source_fingerprint_sha256": "a1fc7ba03d7076858b91d0f8ab84ac9cea9e881cc2aa3ae1f224292fb4ea4d8a",
   "source_root": "repository-root",
   "ui_path_references": [
     {
@@ -18910,7 +18910,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 174,
+      "line": 182,
       "path": "/api/v1/auth/me"
     },
     {
@@ -18960,7 +18960,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 201,
+      "line": 209,
       "path": "/api/v1/core/status"
     },
     {
@@ -19085,7 +19085,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 474,
+      "line": 509,
       "path": "/api/v1/live-translate/sessions"
     },
     {
@@ -19115,12 +19115,12 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 232,
+      "line": 241,
       "path": "/api/v1/voice/profiles"
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 210,
+      "line": 218,
       "path": "/api/v1/wallet"
     },
     {
