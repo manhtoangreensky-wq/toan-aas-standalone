@@ -10431,6 +10431,7 @@
         "KIEM-THU/PHIEN-PDF-COMPRESS-META-20261118.md",
         "KIEM-THU/PHIEN-PDF-SPLIT-META-20261117.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
+        "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
         "README.md",
         "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
         "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
@@ -10446,10 +10447,9 @@
         "copyfast_admin_document_archive.py",
         "copyfast_admin_erp_navigation.py",
         "copyfast_admin_security_posture.py",
-        "copyfast_api.py",
-        "copyfast_audio_asset_operations.py"
+        "copyfast_api.py"
       ],
-      "occurrences": 1272,
+      "occurrences": 1273,
       "provider": "PayOS"
     },
     {
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 770,
-  "source_files_scanned": 770,
-  "source_fingerprint_sha256": "26dbcb2d0cd3ad51f0f03a3fa9b6bfbd61845e62872a37f13d1214faccd31bdb",
+  "source_files_discovered": 772,
+  "source_files_scanned": 772,
+  "source_fingerprint_sha256": "d32fb9f88ba7210870bcc01e8f22051823f745a371610663e38cf225a473a69c",
   "source_root": "repository-root",
   "ui_path_references": [
     {
