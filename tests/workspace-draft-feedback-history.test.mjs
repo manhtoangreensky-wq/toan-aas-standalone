@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {workspaceDraftFeedbackHistoricalSource as inverse} from "./helpers/workspace-draft-feedback-historical.mjs";
+import {workspaceDraftNativeAliasHistoricalSource as nativeAliasInverse} from "./helpers/workspace-draft-native-alias-historical.mjs";
 
 const file = "static/portal/integration.js";
 const base = "a1f62392024f1d567c80e2e82efd778c2d27ccb8";
@@ -12,7 +13,7 @@ const fixtureSha = "9d7c32e6853c482fe20ed93b1ec5ebf76cc69261de6445837390cbbb879a
 const raw = fs.readFileSync(new URL("./fixtures/workspace-draft-feedback-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const fixture = JSON.parse(raw);
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8", maxBuffer: 12e6}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = nativeAliasInverse(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed workspace draft feedback history/;
 const expectedError = {name: "AssertionError", message: fail};
 

@@ -3,6 +3,10 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.workspace_draft_native_alias_historical import (
+    workspace_draft_native_alias_historical_source,
+)
+
 _ERROR = "Unreviewed workspace draft feedback history"
 _TARGET_FILE = "static/portal/integration.js"
 _BASE_SHA = "a1f62392024f1d567c80e2e82efd778c2d27ccb8"
@@ -36,6 +40,7 @@ def workspace_draft_feedback_historical_source(source: str, file: str) -> str:
     assert isinstance(source, str), _ERROR
     if file != _TARGET_FILE:
         return source
+    source = workspace_draft_native_alias_historical_source(source, file)
     normalized = source.replace("\r\n", "\n")
     if not any(after_lf in normalized for after_lf, _, _ in _RECORDS) and _SIGNAL not in normalized:
         return source

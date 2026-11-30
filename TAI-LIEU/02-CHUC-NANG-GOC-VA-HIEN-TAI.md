@@ -1,5 +1,18 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Cập nhật đối chiếu `AUTH-WORKSPACE-SAVED-DRAFT-01` (candidate `3ac25778`, chưa phát hành)
+
+- **Bối cảnh & ranh giới**: Issue `689` (comment `7278444064`), nhánh `codex/workspace-draft-native-alias-20261130`, BASE `0855b7ca7840a4420fd437397a00bba804092ff8` → candidate nội bộ `3ac2577817401fa4a330437d226b4407768e18d8` (tree `632f6f39673d9fae71dd6fb3a553afba03419533`). Chỉ sửa 2 khối trong `static/portal/integration.js` (`+10/-5` dòng) cho bản nháp Web-only; **không** thêm engine, provider, auth, CSRF, payment/ví, Bot hay chữ UI khách hàng mới, và **không** tuyên bố bản nháp đồng bộ Bot chuẩn.
+
+| Luồng chức năng | Trước (`BASE 0855b7ca`) | Hiện trạng candidate (`3ac25778`, cục bộ) |
+|---|---|---|
+| Native Save (`/voice/tts`) | `workspaceDraftFeatureForRoute` chỉ khớp route tuyệt đối; form `/voice/tts` không khớp catalog `/voice/create` nên bấm Lưu phát sinh `0 POST` nháp sau 12s. | Giữ ưu tiên khớp tuyệt đối; fallback qua `FEATURE_BY_PATH` khi `web_workspace_draft_supported === true` và đạt regex khóa → UI Lưu tạo `1 POST` và thẻ Web-owned DB có `id` (AC1 PASS). |
+| Resume đúng form chính | DTO `Resume` dùng khóa RAM alias `/voice/create` trong khi form TTS chính cần `/voice/tts`. | Chỉ `voice_tts` + `/voice/create` quy đổi nhất quán về `/voice/tts` cho khôi phục/lịch sử/merge → `GET` chi tiết 1 nạp đủ Unicode/xuống dòng/nam/`0.85`/`0` vào đúng `/voice/tts` (AC2 PASS). |
+| Hard reload giữ bản nháp | Chưa lưu được bản nháp từ form native `/voice/tts` nên không có trạng thái Web-owned DB giữ lại sau reload. | Hard reload xóa RAM/mặc định (cùng tài khoản, không xóa storage thủ công), danh sách server còn thẻ và `Resume` (`GET` chi tiết 2) khôi phục nguyên giá trị đã lưu (AC3 PASS). |
+
+- **Bằng chứng kiểm chứng & giới hạn**: App JS **72 PASS / 0 FAIL / 0 SKIP** (`1630.5458 ms`, test cap 280 dòng); Native Chrome VI `390x844` (light/reduced) **3 AC PASS** (`1 POST + 2 GET`, 2 PNG `38834` bytes cùng hash `baf1e36a6d4b8b0b7e6812b06a5dd371d80eaa3574ea881794ceab22d1173c55` nên không chứng minh 2 góc nhìn/tương phản/motion). Tách biệt hồi quy lịch sử: Node **380 PASS** (`2868.8613 ms`) và `LATEST_BEFORE_DISPATCH` AG Python R2 **283 PASS / 0 FAIL** (`11.14s`, thay trạng thái chờ R2 trước đó sau R1 `229 PASS / 54 FAIL`; không chạy lại app/native/Node).
+- **Trạng thái giao hàng & phần mở**: Chưa push/PR/CI/merge/deploy; runtime LIVE gần nhất vẫn là **`c9200c31`** (PR838; PR839 `DOCS_ONLY` không deploy mới); `SIGNED_UI_LIVE: NOT_TESTED`. Giữ nguyên bằng chứng WDR/WLE cũ, lịch sử bên dưới và toàn mục tiêu còn `OPEN` (`R21703`, `SOURCE_GREEN_RUNTIME_OPEN`, `W3 OPEN`, `Motion LAST`, EN/ZH saved-drafts, full auth/race/401/Safari/AX/responsive/offline/provider/motion).
+
 > **Mốc cập nhật đối chiếu chức năng — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`, `DOCS_ONLY`)**: làm rõ ranh giới sửa đổi WDR và bằng chứng locale EN/ZH mới nhất; giữ nguyên toàn bộ nội dung và lịch sử gốc bên dưới.
 
 - **Bản sửa phản hồi đọc Workspace (`PR #838`, HEAD `7b3818e9eb87bd2700887c3681bf1c1acff94ddc` → runtime `c9200c31a98ab3d6e1410b7d082701cb43be683c`)**: chỉ sửa cách phản hồi giao diện khi đọc bộ lọc thất bại tại đúng `3` khối caller (+`36` dòng trong `static/portal/integration.js`, tổng `21` tệp kèm `26` unit test app mới); **không** đổi cơ chế đọc/lưu dữ liệu, helper dùng chung, API, retry, auth/CSRF, CSS, locale, backend, ví, Bot, route-engine, provider, ENV hay workflow.

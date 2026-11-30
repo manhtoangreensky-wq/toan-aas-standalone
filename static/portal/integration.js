@@ -13175,8 +13175,12 @@
   function workspaceDraftFeatureForRoute(route) {
     const normalized = String(route || "").split("?")[0].replace(/\/+$/, "") || "/";
     const catalog = Array.isArray(base().catalog) ? base().catalog : [];
-    const item = catalog.find((candidate) => candidate && typeof candidate.key === "string" && String(candidate.route || "").split("?")[0].replace(/\/+$/, "") === normalized);
-    return item && item.web_workspace_draft_supported === true && /^[a-z][a-z0-9_]{1,120}$/.test(String(item.key || "")) ? item : null;
+    const direct = catalog.find((candidate) => candidate && String(candidate.route || "").split("?")[0].replace(/\/+$/, "") === normalized);
+    const aliasKey = !direct && Object.prototype.hasOwnProperty.call(FEATURE_BY_PATH, normalized) && typeof FEATURE_BY_PATH[normalized] === "string"
+      ? FEATURE_BY_PATH[normalized]
+      : "";
+    const item = direct || (aliasKey ? catalog.find((candidate) => candidate && candidate.key === aliasKey) : null);
+    return item && typeof item.key === "string" && item.web_workspace_draft_supported === true && /^[a-z][a-z0-9_]{1,120}$/.test(item.key) ? item : null;
   }
 
   function workspaceDraftText(key, fallback) {
@@ -38135,12 +38139,13 @@
         const item = result.data && result.data.item && typeof result.data.item === "object" ? result.data.item : null;
         const feature = item && workspaceDraftFeatureForRoute(item.route);
         if (!item || !feature || String(feature.key || "") !== String(item.feature_key || "")) throw new Error("Bản nháp không còn khớp workflow Web đã đăng ký.");
+        const restoreRoute = item.route === "/voice/create" && feature.key === "voice_tts" ? "/voice/tts" : item.route;
         const restored = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
-          ? window.TOANAASPortal.restoreWorkspaceDraft(item.route, item.input, item.id)
+          ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, item.input, item.id)
           : false;
         if (!restored) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
-        window.history.pushState({}, "", item.route);
-        merge({ path: item.route, title: "TOAN AAS" });
+        window.history.pushState({}, "", restoreRoute);
+        merge({ path: restoreRoute, title: "TOAN AAS" });
         await hydrate();
         toast("Đã đưa brief Web trở lại form. Tệp, upload, quote và lựa chọn canonical cần được chọn/kiểm tra lại.");
         return;
