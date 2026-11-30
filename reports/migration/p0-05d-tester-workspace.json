@@ -61,7 +61,7 @@
       "ATC-PROTECTED",
       "ATC-DELIVERY"
     ],
-    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "status": "DELIVERED_BOUNDED",
     "model": "gemini-4-hydrogen-xhigh",
     "worker_invocations": 1,
     "worker_round": "R1",
@@ -120,22 +120,58 @@
       "scope": "VI/EN/ZH login/register390dark/reduced; not all accessibility/responsive/auth/motion"
     },
     "metadata_verification": "32_PASS_ONE_UNCHANGED_WINDOWS_POSIX_FAILURE",
-    "metadata_files_measured": 186,
+    "metadata_files_measured": 193,
     "metadata_new_failures": 0,
     "compile": "PASS",
     "compiled_python_files": 2,
     "compile_exit": 0,
     "remote_precheck": "PASS_MAIN_ISSUE_LABELS_NO_DUPLICATE_PR",
-    "ci": "PENDING_EXACT_HEAD",
-    "merge": "NO",
-    "deploy": "NO",
+    "ci": "46323499511",
+    "merge": "YES",
+    "deploy": "YES",
     "production_authentication": "NOT_TESTED",
     "signed_production_ui": "NOT_TESTED",
     "whole_goal_complete": false,
     "motion": "LAST_STEP_OPEN",
     "provider_calls": 0,
     "wallet_mutations": 0,
-    "production_data_writes": 0
+    "production_data_writes": 0,
+    "final_delivery": {
+      "pr": 835,
+      "release": "88e3a6305cbf3427bf74f44ae35da65ae9d83e75",
+      "tested_head": "89d426c9ee5b7b7b6711b65bd906f0642a002b34",
+      "ci": "46323499511",
+      "deploy": "46327203510",
+      "issue_comment": 7263620197,
+      "pr_comment": 7265082303,
+      "receipt_chars": 1184,
+      "body_exact": true,
+      "pr_checkboxes_ticked": 4,
+      "public_views": 8,
+      "public_contrast_samples": 24,
+      "public_images": 8,
+      "production_authentication": "NOT_TESTED",
+      "signed_production_ui": "NOT_TESTED",
+      "whole_goal_complete": false
+    },
+    "additional_bounded_evidence": {
+      "keyboard": {
+        "views": 30,
+        "ax_name_observations": 462,
+        "tab_steps": 432,
+        "images": 30,
+        "issue_comment": 7264657626,
+        "status": "PASS_BOUNDED_LOCALHOST_ONLY"
+      },
+      "hydration": {
+        "scenarios": 6,
+        "fields_held": 18,
+        "images": 6,
+        "issue_comment": 7264753188,
+        "status": "PASS_BOUNDED_LOCALHOST_ONLY",
+        "new_unique_view_combinations": 0
+      }
+    }
   },
   "prior_auth_native_validation_verification_session": {
     "final_delivery": {
@@ -1744,9 +1780,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
-      "lines": 41,
-      "bytes": 2326,
-      "sha256": "f28fda2f6065ef346f6bc4e7c1a1ba9c739b4e990d9ea8d836891c08e811a25f"
+      "lines": 49,
+      "bytes": 4299,
+      "sha256": "bc58c499f3c16a9a723e6072078aed970eb195a2970d9a16d8cffd68b2345826"
     },
     {
       "path": "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
@@ -1810,15 +1846,21 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4595,
-      "bytes": 330094,
-      "sha256": "d8e145c5456b6d7d28a810e2d0913232d426052097108cc6070ef4742ca81304"
+      "lines": 4607,
+      "bytes": 332482,
+      "sha256": "fc82d38c8e335374aa3b08f0b5b03e6c12a25ef2920ca356384d566e5738d6b8"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3479,
-      "bytes": 291482,
-      "sha256": "451bd2591c9ae81008b50c948e38c72f861bf39cd6004ab360ffd6e9d3079509"
+      "lines": 3487,
+      "bytes": 293617,
+      "sha256": "870926abe9b46f52aab49764ce24f47516672835d45823991492358f1470527f"
+    },
+    {
+      "path": "docs/AGY-DISPATCH-POINT-20261107.md",
+      "lines": 130,
+      "bytes": 9824,
+      "sha256": "73c2782cc8a381c9fd92c83d707e18f67dac3e5400110907ea27ba9dd4d09fa0"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -1864,9 +1906,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 570,
-      "bytes": 35288,
-      "sha256": "429b3e1344264cf8a5c576c24961ac0a3f2a9f27f2861ac8798a550baa7776c2"
+      "lines": 583,
+      "bytes": 38462,
+      "sha256": "560c6f2cf8187ac42a916de2411501794bdf614b700f23ee6c9737162802b5db"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -1972,9 +2014,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-11-30-auth-password-toggle-contrast.md",
-      "lines": 72,
-      "bytes": 3922,
-      "sha256": "4f8f13d08dbc39f2477f8bbf88b821275dcbb1385d9a646b208f8c89292bcb05"
+      "lines": 83,
+      "bytes": 6211,
+      "sha256": "006d40180f8e2b275d8e0477351fde1f141ca6156ec7def75a087749a0d4e9c3"
     },
     {
       "path": "docs/superpowers/plans/2026-11-30-telegram-feedback-locale.md",
@@ -1984,9 +2026,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-10-16-r217-03-auth-accessibility.md",
-      "lines": 72,
-      "bytes": 3259,
-      "sha256": "37fbb0ccb0bddbb6d31dd7c42be8c97215801bd2ecf7ecfb95c6b44c76214d81"
+      "lines": 82,
+      "bytes": 5595,
+      "sha256": "f216a3207ffb14314dccba7e6e8f841376e96f3c50feaface31e98381151a040"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -2128,9 +2170,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-11-30-auth-password-toggle-contrast.md",
-      "lines": 112,
-      "bytes": 5738,
-      "sha256": "70d35840f70d1d33ae395214d017c05f8ed41f0a0655dbfe477165b42094aacc"
+      "lines": 123,
+      "bytes": 8059,
+      "sha256": "a27db7aa43525ace45d2e7083d483bb5849938f522e88cca7f15a2ad11e8d116"
     },
     {
       "path": "docs/superpowers/specs/2026-11-30-telegram-feedback-locale.md",
@@ -2140,15 +2182,21 @@
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3878,
-      "bytes": 296858,
-      "sha256": "f354078758c547feb6551e0b10b2bcb42cb07dfb2a28093740fcf0554f6dab3c"
+      "lines": 3892,
+      "bytes": 300010,
+      "sha256": "794eec82b36b75239e1d441ece61aca87c1adafd4757479dd5cc3e25e9c7933e"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
       "lines": 65,
       "bytes": 3569,
       "sha256": "6041177945edfa388550823378994ea77e55357d8bb4c1ca8f605e00818a3489"
+    },
+    {
+      "path": "reports/prepush/AUTH-ENTRY-EVIDENCE-DOCS-20261130.md",
+      "lines": 63,
+      "bytes": 3465,
+      "sha256": "38dba2b24123581438d4129fafd430e1e6753ec80302dd091830fe45ebf59926"
     },
     {
       "path": "reports/prepush/AUTH-LOGIN-ERROR-LOCALE-20261129.md",
@@ -2824,7 +2872,7 @@
       "ATC-PROTECTED",
       "ATC-DELIVERY"
     ],
-    "status": "LOCAL_TARGETED_PASS_DELIVERY_PENDING",
+    "status": "DELIVERED_BOUNDED",
     "manifest": "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
     "signed_ui_live": "NOT_TESTED"
   },

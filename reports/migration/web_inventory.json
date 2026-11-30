@@ -10416,6 +10416,7 @@
         "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
+        "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
@@ -10446,10 +10447,9 @@
         "copyfast_admin_erp_navigation.py",
         "copyfast_admin_security_posture.py",
         "copyfast_api.py",
-        "copyfast_audio_asset_operations.py",
-        "copyfast_audio_change_requests.py"
+        "copyfast_audio_asset_operations.py"
       ],
-      "occurrences": 1268,
+      "occurrences": 1272,
       "provider": "PayOS"
     },
     {
@@ -10564,7 +10564,7 @@
         "reports/audit/R218-SUBDUB-EMPTY-REVIEW-QA-20261024.json",
         "reports/audit/R218-SUBDUB-INPUT-FONT-QA-20261024.json"
       ],
-      "occurrences": 89,
+      "occurrences": 90,
       "provider": "Gemini"
     },
     {
@@ -18853,9 +18853,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 769,
-  "source_files_scanned": 769,
-  "source_fingerprint_sha256": "e586607f470e089baf0fcaedb303880a42407c4514c2e171e69275fa424aae18",
+  "source_files_discovered": 770,
+  "source_files_scanned": 770,
+  "source_fingerprint_sha256": "26dbcb2d0cd3ad51f0f03a3fa9b6bfbd61845e62872a37f13d1214faccd31bdb",
   "source_root": "repository-root",
   "ui_path_references": [
     {
