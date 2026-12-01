@@ -1,5 +1,21 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## VNS — hướng dẫn biểu mẫu và thêm giọng, 01/12/2026
+
+Nguồn `PHIEN-VOICE-STEPS-NATURAL-20261201.md`, cùngIssue689.
+Library02/PR844 đã giao363ec327; các mốc chưa giao bên dưới là lịch sử.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| VNS-COPY | vừa |11câu mớiVI/EN/ZH vàdraftNotegiữ |Primary21đạt sau18RED |
+| VNS-GUARDS | nặng |Quyền/action/upload/consent/count/0/escape/quotegiữ |RawprimaryvàVoice đạt |
+| VNS-HISTORY | nặng |11rowinverse/10hooks/oldpinsassertionsgiữ |Node634/Python101đạt |
+| VNS-STT-SETUP | vừa |Dependencythật,khôngnớitest |STT27đạt sau1dòngAG |
+| VNS-NATIVE | nặng |24ca/78chữ/24PNGthật,nativeinteraction |Đạt9keymới+1giữ;2keyunit-only |
+| VNS-EVIDENCE | nặng |Ảnh/hash/host/source/POSTcounterkhớp |24ảnhđãkiểm,hostexit0/POSTkhớp/0lỗi |
+| VNS-PROTECTED | nặng |Ngoài11hàngappBASEexact,provider/ví/data0 |Đã đo |
+| VNS-DELIVERY | nặng |Metadata/provenance/CI/merge/Webdeploy/receipt |Mở |
+
 ## VNL — thư viện giọng và kết quả, 01/12/2026
 
 Nguồn `PHIEN-VOICE-LIBRARY-NATURAL-20261201.md`, cùng Issue689/

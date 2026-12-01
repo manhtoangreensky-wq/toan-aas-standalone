@@ -1,5 +1,56 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Cập nhật kiểm tra phát hành STEPS03 — PR845
+
+ReadonlySSH ngày01/12 đo Web đang phục vụ
+`d1e8d017958423c28102a486482ba36bad2a8902` (bảnSubdub trênmain),
+Web/Bot/nginx active+running. Nhánh Voice đã ghép giữ nguyên bản đó;
+11câu hướng dẫn mới chưa merge/deploy. Các mốc363ec327 bên dưới là
+bằng chứng lần phát hành Library02 trước, không ghi đè runtime mới.
+
+CI46664462789 tại HEADf588bdd6 thất bại13m04s ở testFBC Python cũ:
+memohelper STEPS03 vi phạm no-op objectidentity. Test cũ giữ nguyên;
+Antigravity ExtraHigh trả đúng1dòng helper và1testmới. RED5fail/3pass
+5.57s, sau sửa8tệpPython106PASS70.22s. Không đổi ứng dụng, không
+rerunNode/native không đổi, không lấy101Python cũ làm bằng chứng
+criterion thiếu này. Tester bổ sung `CI_NOOP_BOUNDED_REVIEW_PASS`;
+metadata/provenance và CI mới/artefact/merge/Webdeploy vẫn có gate riêng.
+Chức năng/quyền/âm lượng/consent/provider/ví/data không đổi.
+
+## Mốc hiện hành 01/12/2026 — Library02 đã giao, hướng dẫn biểu mẫu đang kiểm
+
+Library02 đã phát hành bằng PR844: merge/runtime
+`363ec327e1fd409cd43576add658b52acb5da5c5`, CI46614298606 có bằng
+chứng18trang/456trường hợp/456ảnh thật, Web46620932284 thành công.
+Đã đối chiếu mã nguồn, ba dịch vụ, health và tài nguyên công khai
+8trực tiếp+8có phiên bản+17cache khớp. Receipt Issue689/comment
+7303916474; các dòng Library02 “đang kiểm/chưa phát hành” bên dưới
+được giữ như lịch sử, không còn là trạng thái phục vụ hiện tại.
+
+Đợt `VOICE-NATURAL-STEPS-03` chỉ thay11dòng/33giá trị Việt/Anh/Trung
+cho hướng dẫn biểu mẫu, bộ đếm, thêm giọng và chờ bản chép lời.
+Hàng `form.draftNote` giữ nguyên. Không đổi form/action/quyền/tải mẫu/
+đếm từ/giới hạn/báo giá/API/auth/CSS/motion/backend/provider/ví.
+Ngoài11hàng đảo về toànBASE LF chính xác; nguồn mới SHA256
+`72619342af3792eba5556ed89aa60aef129263911c59a2ef367bdd33230810de`.
+
+Đã đo primary RED18lỗi chữ/3bảo vệ đạt→21đạt; cụm22tệp JavaScript
+634/634đạt,0bỏqua,53677.3163ms. Cụm11tệp Python101đạt,97.87s.
+Ba lỗi STT cũ thiếu dependency kiểm thử đã sửa bằng đúng1dòng
+Antigravity; cả27ca STT nay đạt. Một lỗi bảo vệ source test-only
+còn sai sau2lượt Antigravity được Codex Sol xhigh sửa đúng1dòng;
+không dùng quyền này để sửa phần ứng dụng hoặc tệp khác.
+
+Giao diện thật STEPS03 trên nguồnfbb8f62a đã đạt24ca/78quan sát chữ/
+24PNG ởVI/EN/ZH×390×844/1440×900. Tất cả ca ngay lần đầu ở lượt
+đạt;0lỗi trang/console/requestngoàiphạmvi/hostblock,hostexit0.
+POSTthật register1/login3/locale2/logout0/khác0 khớpNodevàhost.
+ChínkeythayđổivàdraftNotegiữđượckiểmnative;guarded/processingNote
+unit-only,khôngépbackendđểđủnhánh. Metadata/provenance/Tester cuối/
+CI/merge/deploy đợt này còn mở.
+Không nhầm kết quả kiểm trên máy với đã lên web. Toàn goal ACTIVE;
+Motion cuối; provider/wallet/production-data writes0.
+
 ## Mốc hiện hành 01/12/2026 — PR843 đã giao, Library02 đang kiểm
 
 Tám hướng dẫn chọn giọng/tốc độ/âm lượng/mẫu/chép lời của VNG01 đã

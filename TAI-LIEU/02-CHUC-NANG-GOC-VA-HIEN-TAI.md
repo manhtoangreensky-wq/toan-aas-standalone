@@ -1,5 +1,36 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu hiện hành 01/12/2026 — hướng dẫn biểu mẫu Giọng nói
+
+Tiền đề Library02 đã giao PR844/runtime363ec327, CI46614298606 và
+Web46620932284 với artefact/runtime/public-bytes riêng đã đối chiếu.
+Những mốc Library02 chưa giao bên dưới là checkpoint lịch sử.
+
+Nguồn chức năng gốc giữ: master R218 cùng
+`docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md`,
+FIELD_SETS/resolvePage/renderFormCard và các case Voice/STT hiện có.
+Không tạo danh sách chức năng giả hoặc kiểm kê dữ liệu thật ngoài scope.
+
+| Chức năng gốc | Điều chỉnh đúng phạm vi STEPS03 | Bằng chứng hiện có |
+|---|---|---|
+| Soạn và lưu bản nháp khi được phép | Chỉ viết tự nhiên hơn, không bật quyền gửi xử lý | Primary3locale, guard/save/action/immutable giữ |
+| Kiểm số từ/ký tự và âm lượng0 | Hướng dẫn kiểm nội dung, không diễn giải giá máy chủ | Count/mute/Unicode/escape giữ |
+| Thêm giọng có quyền mẫu/xác nhận | Năm nhãn bước và câu điều kiện tự nhiên, đủ7bước | Ready/draft/disabled đều được renderer thật kiểm |
+| Bản chép lời/tải xuống chỉ khi có kết quả | Không hứa đang xử lý hoặc đã có tệp | No-flow STT giữ không audio/download/handoff |
+| Kiểm thử cũ không che thay đổi lạ | Leaf11hàng riêng, giữ toàn oldassertions/BASE/pins/fixtures | Node634/Python101ởcheckpointcũ;CI1bắtidentity,Python106đạt sau1dòngAG |
+| Tới được giao diện thật và phát hành | Không ép dữ liệu/capability/provider để đủ nhánh | Native24ca/78chữ/24PNGđạt;CI/phát hành vẫn mở |
+
+Primary21đạt sauRED18lỗi chữ; app chỉ11dòng/33giá trị và1hàng giữ.
+STT setup cũ sửa đúng1dòng dependency thật,27ca nay đạt; không thay
+chức năng. CụmNode634đạt53677.3163ms;Python101đạt97.87s.
+TệpTester riêng `KIEM-THU/PHIEN-VOICE-STEPS-NATURAL-20261201.md`.
+Spec/plan cùngIssue689, đã công bố cùngPR845, chưamerge/deploy.
+CI46664462789 lỗi oldFBCno-opidentity; Antigravitysửa1dònghelper/
+thêmtestmới,RED5fail3pass→106PASS70.22s,giữoldassertion `is`.
+PublicmainSubdubd1e8d017giữnguyên;chờCIexactHEADmới/artefactthật.
+Không fullauth/AX/device/
+Safari/offline/motion/provideroutput/signed-production claim.
+
 ## Đối chiếu mới nhất 01/12/2026 — hướng dẫn và thư viện giọng
 
 VNG01 đã giao bằng PR843/commit32ae94bb, CI46569221475 và phát hành
