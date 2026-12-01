@@ -37,16 +37,18 @@ Six docs from322a0e5ccloseout remain part of this coherent next release.
 - [x] Functional mistakes returned to sameworkeronce each; Root no logicfix.
 - [x] New8JS/10Python pressurePASS; old7JS/6Python history suitesPASS.
 - [x] Inputhooks only; immutableBASE/pins/fixtures/assertions held exactly.
-- [ ] CI commands include rawUI/newJS/newPython tests and allold commands.
+- [x] CI commands include rawUI/newJS/newPython tests and allold commands.
 
 ## Task3 — bounded real-browser render evidence
 
-- [ ] AG wrapper proposal reviewed without guessed selectors/locale schema.
-- [ ] Clean exact source checkpoint, syntax/--prepare before app/host/browser.
-- [ ] Localhost disposable account, actualbundle, controlledRAMstateonly;
+- [x] AG wrapper reviewed; report-schema omission corrected by one AG record.
+- [x] Clean exact source d3777534, syntax/--prepare before app/host/browser.
+- [x] Localhost disposable account, actualbundle, controlledRAMstateonly;
   no upload/provider/price/authoverride or productPOST.
-- [ ] Measure36cases/12PNG only ifactual; source/privacy/STOPcounts verified.
-- [ ] Record limitations, no actualupload or signedproduction claim.
+- [x] Actual36cases/12PNG; allPNGhashes/3images/source5/STOP0/POSTmatch.
+- [x] Limitations recorded; no actualupload/signedproduction/contrastPASS.
+- [x] After2samecriterionAGfailures, boundedSolxhigh repaired only wrapper
+  DOM/hit-test readiness; mountPortal returns undefined. PriorFAILs retained.
 
 ## Task4 — release once, then final delivery proof
 
@@ -55,5 +57,7 @@ Six docs from322a0e5ccloseout remain part of this coherent next release.
 - [ ] ExactHEADCI/artifacts, coherentPR, reviewed merge tree.
 - [ ] WebonlyexactSHAdeploy; runtime/source/services/health/publicassetbytes.
 - [ ] SameIssue689receipt/readback; tick only actual complete gates.
+- [ ] Before06, bounded followup for existing faint10px staged text on
+  light cards; no CSS change or readability/contrast claim inside05.
 - [ ] Continue VoiceStudio06 then measured Music/generic scopes; no overlap,
   premature completion or re-running already-held unrelated acceptance.

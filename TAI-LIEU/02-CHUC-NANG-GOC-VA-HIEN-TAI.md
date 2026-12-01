@@ -16,8 +16,12 @@ fieldVoiceStt/VoiceClone và actualrenderFormCard/renderFields.
 |Không tựtạoâmthanh/file/giá/thu phí|Không thayprovider/quote/confirm/wallet|2appinsertionsfullinverseBASEexact|
 
 Không kiểm kê dữ liệu thật, không xác nhận engine/provider hay thật sự
-upload bằng unitcopytest. Native/CI/deliverycòn gate riêng. Không có chức
-năng sản phẩm nào bị bỏ hoặc quyền nào được mở trong05.
+upload bằng unitcopytest. Native controlledRAM đạt36ca/12ảnh, không
+phải upload hay đầu ra thật. CI/deliverycòn gate riêng.18filehook/42record
+giữ nguyên so sánh/assertion/fixture/GitBASE cũ; nguồn SubDubPR848 không
+đổi trong mergecheckpointd3777534. Không có chức năng sản phẩm nào bị
+bỏ hoặc quyền nào được mở trong05. Style thông báo cũ nhỏ/nhạt giữ
+followup trước06, không nhận readability/contrast toàn phần từ kiểm chữ.
 
 ## Đối chiếu mới nhất 02/12/2026 — trạng thái và kết quả Giọng nói
 

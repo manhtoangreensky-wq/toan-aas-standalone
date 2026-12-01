@@ -9,8 +9,17 @@ Chỉ thêm một thuộc tính cho fieldVoice và một rowdịch; không đổ
 quyền, báo giá/xác nhận, xử lý, phí hoặc dữ liệu. Trước sửa18test6đạt/
 12lỗi đúng chữ; sau sửa combined51đạt0lỗi0skip. Các phép so bản mã cũ
 đã giữ nghiêm ngặt bằng hai adaptertest-only; không dùng chúng để che
-rawtestUI mới. Native/CI/merge/Webdeploy/receipt05còn mở. Bản phục vụ
-thật vẫnPR847/runtimeebd5a967 ở mục kế tiếp; không ghi05đã tới khách.
+rawtestUI mới. Native05 đã đạt36ca/12ảnh ở checkpointd3777534,
+VI/EN/ZH ×390×844/1440×900 ×STT/Clone ×1/2/0tệp; ảnh thật đã kiểm
+hash và mở3ảnh. Không lỗi trình duyệt, STOPexit0,5nguồn giữ; số POST
+register1/login3/logout0/locale2 khớp hai phía. Chỉ RAM giả để kiểm chữ,
+không upload/xử lý/provider/thufí. CI/merge/Webdeploy/receipt05còn mở.
+Mốc runtime gần nhất phiên này xác minh là PR847/runtimeebd5a967,
+không suy trạng thái VPS từ main. MainPR848/SubDub được giữ nguyên.
+18inputhookfiles/42record giữ các so sánh cũ; snapshot7PASS và hai nhóm
+lân cận Node447/Python53 ghi riêng, lượt447 đếm lại không cần thiết.
+Ảnh cho thấy style thông báo cũ10px/#9acfc6 nhạt trên nền sáng; giữ
+followup hẹp trước06, không tuyên bố contrast đã đạt hoặc sửa CSS ngoài05.
 
 ## Bản phục vụ hiện hành — FLOW04 đã giao, 02/12/2026
 

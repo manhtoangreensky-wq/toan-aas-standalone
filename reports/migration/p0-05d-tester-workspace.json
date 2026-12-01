@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T17:24:14.258Z",
-  "local_files_refresh_scope": "VOICE-FLOW-COPY-04:277 measured paths; all266 baseline identities retained.24copyrows/71values;13inputhooks; rawRED71/4, Node145+882 and Python47+483 disjoint groups; bounded native6groups/18cases/24texts/18PNG. Root/prior/remote facts preserved; Steps03 session/release archived unchanged. PR847/CI46705150227/actual18page456record456PNG/Webdeploy46712496882/runtimeebd5a967/source8/services3/health/public8+8+17/receipt exact; signedProductionUI and wholeGoal remain open.",
+  "local_files_refreshed_at": "2026-12-01T21:44:26.446Z",
+  "local_files_refresh_scope": "VOICE-UPLOAD-SELECTION-COPY-05:286 measured paths; all277prior path identities and root/archive/upstream facts retained.2appinsertions,18oldinputhookfiles/42records; rawRED6/12 to51PASS; JSpressure8/Pypressure10/oldJS70/oldPy68 disjointPASS; adjacentNode447/Py53/snapshot7 separately recorded, unnecessaryNode recount disclosed. NativeCONTROLLED_RENDER_STATE_ONLY actual36cases12PNG,not actualupload/provider/E2E/authproof. PriorFLOW04session/release archived exact; PR848SubDub retained. CI/merge/Webdeploy/signedProductionUI/wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
     "base_sha": "32ae94bb718ac47f6a8e56ee5ee5dc7a73809e56",
@@ -396,7 +396,7 @@
     "signed_ui_live": "NOT_TESTED",
     "whole_goal_complete": false
   },
-  "current_verification_session": {
+  "prior_voice_flow_natural_verification_session": {
     "id": "VOICE-FLOW-COPY-04",
     "base_sha": "e05f3a3410ad5c562016d7c36e51c2eff9569e54",
     "branch": "codex/voice-flow-copy-20261201",
@@ -533,6 +533,271 @@
     "whole_goal_complete": false,
     "motion": "LAST",
     "metadata_files_measured": 277
+  },
+  "prior_voice_flow_natural_active_release": {
+    "id": "VOICE-FLOW-COPY-04",
+    "base_sha": "e05f3a3410ad5c562016d7c36e51c2eff9569e54",
+    "manifest": "KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md",
+    "case_ids": [
+      "VNF-COPY",
+      "VNF-GUARDS",
+      "VNF-HISTORY",
+      "VNF-NATIVE",
+      "VNF-EVIDENCE",
+      "VNF-PROTECTED",
+      "VNF-DELIVERY"
+    ],
+    "case_count": 7,
+    "status": "DELIVERED_BOUNDED_PR847_RUNTIME_PUBLIC_RECEIPT_EXACT",
+    "signed_ui_live": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "pr": 847,
+    "tested_head": "bc0f8598bf816ef05923275651fcdda54b698004",
+    "merge": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "tree": "973504287de6579d20943accc05df76df218ea2f",
+    "ci": 46705150227,
+    "deploy": 46712496882,
+    "runtime": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "receipts_exact": true
+  },
+  "current_verification_session": {
+    "id": "VOICE-UPLOAD-SELECTION-COPY-05",
+    "base_sha": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "local_prior_docs": "322a0e5c3249d1adce905fb5adf1b34684a41367",
+    "branch": "codex/voice-upload-selection-copy-20261202",
+    "tracker_issue": 689,
+    "build_contract": 7323041054,
+    "history_amendment": 7324034644,
+    "manifest": "KIEM-THU/PHIEN-VOICE-UPLOAD-SELECTION-20261202.md",
+    "prepush_report": "docs/reports/voice-upload-selection-prepush-20261202.md",
+    "case_ids": [
+      "VUS-COUNT",
+      "VUS-ABSENT",
+      "VUS-GUARD",
+      "VUS-EXACT",
+      "VUS-HISTORY",
+      "VUS-NATIVE",
+      "VUS-DELIVERY"
+    ],
+    "case_count": 7,
+    "status": "LOCAL_FOCUSED_HISTORY_NATIVE_PASS_RELEASE_OPEN",
+    "source_checkpoint": "d3777534b35bbef074f03100920a3a5cb6e7eb94",
+    "source_tree": "85dbc4f4099f7743d670b9ce5e8813ac4346f165",
+    "prior_source_checkpoint": "ec065b6a7a8e5a367d070768655e09ec144bd8f9",
+    "model": "gemini-4-hydrogen-xhigh",
+    "application_files": 2,
+    "application_added_lines": 2,
+    "application_new_locale_rows": 1,
+    "application_sha256": {
+      "static/portal/portal.js": "32ef99acb965fe48a52e1a2bdc1667c507c1946bb83e0c024b48391b2a74a657",
+      "static/portal/portal-i18n.js": "06c57f7ed40931c4ad6dabb0d282d2961a18a17df0c412434396e073f7c70fc4"
+    },
+    "full_reverse_exact_base": true,
+    "primary_red": {
+      "tests": 18,
+      "pass": 6,
+      "fail": 12,
+      "skip": 0,
+      "duration_ms": 268.9731,
+      "exit": 1,
+      "wording_only": true
+    },
+    "node_new_and_adjacent": {
+      "files": 4,
+      "pass": 51,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 474.2469,
+      "exit": 0
+    },
+    "js_new_history_pressure": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 5765.6731,
+      "exit": 0
+    },
+    "python_new_history_pressure": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "seconds": 11.3,
+      "exit": 0
+    },
+    "node_old_histories": {
+      "files": 7,
+      "reporter": "dot",
+      "pass_markers": 70,
+      "fail_markers": 0,
+      "exit": 0,
+      "duration_ms": null
+    },
+    "python_old_histories": {
+      "files": 6,
+      "pass": 68,
+      "fail": 0,
+      "seconds": 54.66,
+      "exit": 0
+    },
+    "node_adjacent_disjoint": {
+      "files": 11,
+      "pass": 447,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 23997.8091,
+      "exit": 0,
+      "note": "An unnecessary recount of the 11 already-passing files from the broader12file run; disclosed, not needed for snapshotfix."
+    },
+    "node_added_snapshot_hook": {
+      "file": "tests/customer-natural-followup-history.test.mjs",
+      "before_failed_locales": 3,
+      "after_pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "duration_ms": 3971.4129,
+      "exit": 0,
+      "amendment": 7325835898
+    },
+    "python_adjacent_disjoint": {
+      "files": 2,
+      "pass": 53,
+      "fail": 0,
+      "seconds": 51.25,
+      "exit": 0
+    },
+    "prior_history_python_red": {
+      "pass": 43,
+      "fail": 25,
+      "seconds": 69.31,
+      "exit": 1
+    },
+    "prior_history_node_red": {
+      "complete": false,
+      "observed_failure_headers": 34,
+      "full_tally": "UNKNOWN",
+      "signal": "SIGTERM",
+      "reason": "128MiB capture limit",
+      "raw_partial_bytes": 134283264,
+      "partial_log_zip_kept": true
+    },
+    "historical_input_hook_files": 18,
+    "historical_hook_records": 42,
+    "old_assertions_pins_fixtures_leaves_preserved": true,
+    "helper_memo_added": false,
+    "python_exact_caller_noop_identity": true,
+    "python_test_format_ast_comments_equal": true,
+    "root_application_test_helper_authored": false,
+    "workflow_new_commands": 2,
+    "all_prior_workflow_commands_and_timeout_held": true,
+    "native_prepare": {
+      "status": "PREPARED_ONLY",
+      "exit": 0,
+      "app_imported": false,
+      "host_started": false,
+      "browser_started": false,
+      "network_calls": 0
+    },
+    "native_status": "PASS",
+    "native_controller": 74448,
+    "native_exit": 0,
+    "native_summary_basename": "auth-mounted-fStPO2/summary.json",
+    "native_coverage_mode": "CONTROLLED_RENDER_STATE_ONLY",
+    "native_planned_cases": 36,
+    "native_planned_pngs": 12,
+    "native_actual_cases": 36,
+    "native_actual_pngs": 12,
+    "native_png_signature_dimension_hash_checks": 12,
+    "native_representative_images_viewed": 3,
+    "native_errors": 0,
+    "native_post_reconciliation": "MATCHED",
+    "native_auth_posts": {
+      "register": 1,
+      "login": 3,
+      "logout": 0,
+      "interface_locale": 2
+    },
+    "native_other_posts": 0,
+    "native_host_stop_exit": 0,
+    "native_source_witnesses_held": 5,
+    "native_wrapper_sha256": "e7e8e0dba651e416355083ec281feac95603eb0969a4d1ef0240135f90227813",
+    "native_observed_wording_casekeys_not_full_acceptance": 2,
+    "native_failed_attempts": [
+      "auth-mounted-3Ub8G4",
+      "auth-mounted-4tAWZk",
+      "auth-mounted-JTXva8",
+      "auth-mounted-Ms2bsq",
+      "auth-mounted-0atiY6",
+      "auth-mounted-qIVwMU",
+      "auth-mounted-LV92RK"
+    ],
+    "native_all_hosts_stopped_exit0": true,
+    "native_observer_last_ag_sha256": "0f46158974509c438ff70daaa09f3b8591462637f93de17dd547dcb9ea6e2288",
+    "native_bounded_sol_repair": {
+      "criterion": "real safe crop hit-test readiness and actual mount settlement",
+      "ag_original_and_corrective_failures": 2,
+      "status": "VERIFIED_ON_FINAL_RUNTIME",
+      "agent": "vus05_native_settlement_sol",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "scope": "only local QA wrapper async settlement, no app changes",
+      "first_sol_runtime_failure": "STAGED_SPAN_COUNT: mountPortal returns undefined, not motion.replace promise"
+    },
+    "native_schema_amendment": {
+      "author": "AG",
+      "model": "gemini-4-hydrogen-xhigh",
+      "conversation": "6e335681-69e6-4ba5-b71d-a19c03126bf4",
+      "records": 1,
+      "prior_run": "36cases/12PNG observed but overall FAIL INVALID_FLOW_IDENTITY_FACTS; old summary retained",
+      "result": "Final runtime exit0 and unchanged inherited reconciler MATCHED"
+    },
+    "upstream_preserved": {
+      "pr": 848,
+      "head": "fe0ec622acbfb02f67fea0ab04378de8ead46402",
+      "merged_checkpoint": "d3777534b35bbef074f03100920a3a5cb6e7eb94",
+      "ours_only_files_exact": 32,
+      "theirs_only_files_exact": 7,
+      "shared_docs_workflow_exact_union": true,
+      "metadata_conflict_remeasured_not_side_selected": true
+    },
+    "independent_source_review": {
+      "status": "LOCAL_SOURCE_INTEGRATION_READY",
+      "critical": 0,
+      "important": 0,
+      "test_reruns": 0,
+      "scope": "app/tests/helpers/workflow only, not delivery/native/docs"
+    },
+    "issue_contract_readback": [
+      {
+        "comment": 7323041054,
+        "chars": 3108,
+        "exact": true
+      },
+      {
+        "comment": 7324034644,
+        "chars": 3008,
+        "exact": true
+      },
+      {
+        "comment": 7325835898,
+        "chars": 1159,
+        "exact": true
+      }
+    ],
+    "adjacent_visual_followup": "Existing shared staged notice uses10px/#9acfc6 and appears faint on light cards; CSS unchanged by05. Track bounded Voice appearance separately, no contrast/full readability PASS claimed.",
+    "actual_upload_or_provider_success_proved": false,
+    "legacy_state_files_untouched": 10,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "push": false,
+    "pr": null,
+    "ci": null,
+    "deploy": null,
+    "signed_production_ui": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "motion": "LAST",
+    "metadata_files_measured": 286
   },
   "prior_voice_natural_guidance_verification_session": {
     "id": "VOICE-NATURAL-GUIDANCE-01",
@@ -2196,9 +2461,9 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 453,
-      "bytes": 33107,
-      "sha256": "cfa43bccd983b32eb733e68965a25a3fb847d9438e493d8f5d2f00519e06f63b"
+      "lines": 455,
+      "bytes": 33341,
+      "sha256": "086cbefae57d1c750e463ec336bcebb2b17c573b8bcb471d2d2799747056f6ce"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
@@ -2357,6 +2622,12 @@
       "sha256": "2353cda112bc056a859d68627742e775d7890c8f5c6662248c640eda80e22071"
     },
     {
+      "path": "KIEM-THU/PHIEN-VOICE-UPLOAD-SELECTION-20261202.md",
+      "lines": 46,
+      "bytes": 3099,
+      "sha256": "e8714e1318ac9fc69e2794e3d419f27c56e2d83f20445ddf2cce1bf59b4a2169"
+    },
+    {
       "path": "KIEM-THU/PHIEN-WORKSPACE-LOCALE-EVIDENCE-20261130.md",
       "lines": 37,
       "bytes": 7516,
@@ -2382,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4910,
-      "bytes": 367492,
-      "sha256": "02a2efa9ce46367066d60e60f821f95b81d5c4035a9319f8d11c3b7913699f5d"
+      "lines": 4919,
+      "bytes": 368229,
+      "sha256": "f7b4d8dec5911def60979b556d0022e29586bde612442f5a52da65443b674b16"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3684,
-      "bytes": 320663,
-      "sha256": "8b3585663512fb4399244b07a6d4c9152f4ea57520727ec3da4c0f6da53fac6a"
+      "lines": 3707,
+      "bytes": 322264,
+      "sha256": "a5bda23ebc2f5e5e538ed2c3c0f387349a0737a7ed203532bd9195b76d7dd27f"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2447,10 +2718,16 @@
       "sha256": "2bdffeb4bbd3af3fa9b5b709caf249b7ab90321c58471d5c8627f52f591c0c12"
     },
     {
+      "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
+      "lines": 103,
+      "bytes": 5900,
+      "sha256": "dd4a1a38956b06d30c9354d500934977cfaff31b0109b374a98873e50ec9f302"
+    },
+    {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 735,
-      "bytes": 59218,
-      "sha256": "439ebf9e4a9c3511dd905779f8007884ed913f8156a2ff1ed17bac459ad750ac"
+      "lines": 757,
+      "bytes": 60752,
+      "sha256": "49677710e7835bfe1c149ed63be42cd777556333229ec35ac9bf8150a1dfb94a"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -2589,6 +2866,12 @@
       "lines": 112,
       "bytes": 6397,
       "sha256": "f0656cc86044fe68d407e6e7109ae86c9524e3712ff49348ba36c99a2ea20e33"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-02-voice-upload-selection-copy.md",
+      "lines": 63,
+      "bytes": 3273,
+      "sha256": "a8780934d116e18e3bba3b7d46f6e69e40f9d5f3765b18c1c44aa3adac01df14"
     },
     {
       "path": "docs/superpowers/specs/2026-10-16-r217-03-auth-accessibility.md",
@@ -2807,6 +3090,12 @@
       "sha256": "c8e49eed8ab8a3e140fee19eff5fb24168578cded4f859505d95d5e47448bbac"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-02-voice-upload-selection-copy.md",
+      "lines": 122,
+      "bytes": 7283,
+      "sha256": "4841fdc7298050f2e559f91546f06efc01fed9719c8c7128a04577744313b209"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
       "lines": 4013,
       "bytes": 318522,
@@ -3012,9 +3301,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26471,
-      "bytes": 2821890,
-      "sha256": "9cc0380c5b82ca003255951eb0c1312fe936abcef04489b17bdbd2701f52f72a"
+      "lines": 26472,
+      "bytes": 2822130,
+      "sha256": "06c57f7ed40931c4ad6dabb0d282d2961a18a17df0c412434396e073f7c70fc4"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3024,9 +3313,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 43777,
-      "bytes": 4575442,
-      "sha256": "3505df3b9e2cf991f97a2380364ceebab7f624795f2305fe085d62a6769a4b44"
+      "lines": 43778,
+      "bytes": 4575524,
+      "sha256": "32ef99acb965fe48a52e1a2bdc1667c507c1946bb83e0c024b48391b2a74a657"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3150,9 +3439,9 @@
     },
     {
       "path": "tests/customer-natural-followup-history.test.mjs",
-      "lines": 41,
-      "bytes": 3053,
-      "sha256": "ede91fa341c24b4ad273fdb409a8414769306d113754329a894379cfd7bcb296"
+      "lines": 42,
+      "bytes": 3224,
+      "sha256": "97bde1b18330cb5e2ebaae86fdbcaf3126ce1aa99e007f4941ff05338a06ae19"
     },
     {
       "path": "tests/document-translation-customer-wording.test.mjs",
@@ -3366,9 +3655,9 @@
     },
     {
       "path": "tests/helpers/customer-natural-followup-historical.mjs",
-      "lines": 58,
-      "bytes": 3932,
-      "sha256": "6268e35e0427b1fb0d0b8e4be9006dc4c533cc9addd19e21f2e069b4eefebb83"
+      "lines": 60,
+      "bytes": 4086,
+      "sha256": "ee2e4f290c20bde0d589a2da571dd14bd07657eb5517595353d5adab55b43ead"
     },
     {
       "path": "tests/helpers/customer-natural-historical-render.mjs",
@@ -3384,9 +3673,9 @@
     },
     {
       "path": "tests/helpers/customer_natural_followup_historical.py",
-      "lines": 42,
-      "bytes": 2391,
-      "sha256": "3a2d352664c4bc5ba46c1a741f77f3f0fce83b57040b33081b9e79f20dc9c160"
+      "lines": 44,
+      "bytes": 2560,
+      "sha256": "1ccb22b4b1ca1d6b973cd117012182a616636fed558942f37f7b9e1980dc17a0"
     },
     {
       "path": "tests/helpers/document-natural-copy-historical.mjs",
@@ -3396,21 +3685,21 @@
     },
     {
       "path": "tests/helpers/document-translation-copy-historical.mjs",
-      "lines": 65,
-      "bytes": 4316,
-      "sha256": "09bc4d0cab2c4a6a66c5f98ec3d886ac3a138191650d0ef6e34328eba4e06a2b"
+      "lines": 67,
+      "bytes": 4473,
+      "sha256": "4b2313bb1f8bc4cf0b438d3febae9484a7ca755b91bc53ef28f983259479eaf8"
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
-      "lines": 78,
-      "bytes": 5087,
-      "sha256": "5e9407ecc8b2467ce791f72f8ea245e9ecf0078b3193a49399dce9a11e3d92dc"
+      "lines": 81,
+      "bytes": 5252,
+      "sha256": "7fb7d0bc6825505e2019db26b5be43fa8894220daca24c162abcabc903f107b6"
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
-      "lines": 56,
-      "bytes": 3210,
-      "sha256": "366d7c3a6dedc1f83140cf26d76c1e66e4702bdc3cd92636aeccd2c170b31ff0"
+      "lines": 58,
+      "bytes": 3379,
+      "sha256": "3f035db93c7836a3e3af6bcf46a8072db31dbd813cc7eab739b5bf6b3c1e1509"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
@@ -3479,6 +3768,12 @@
       "sha256": "d6de7960e4afe9118d4ff32a5bcc72f833c18a0ed2bc91c190b74d26189eb82f"
     },
     {
+      "path": "tests/helpers/voice-upload-selection-historical.mjs",
+      "lines": 182,
+      "bytes": 9124,
+      "sha256": "2b38f02ea8302ef3457aa3a6a1c4f306a8176cf95366457000d864030a2161cf"
+    },
+    {
       "path": "tests/helpers/voice_flow_natural_guidance_historical.py",
       "lines": 215,
       "bytes": 13350,
@@ -3507,6 +3802,12 @@
       "lines": 196,
       "bytes": 10531,
       "sha256": "7967aefb99f978e8679801b153a97ebea6f36bc173517c6a3888d75263410db1"
+    },
+    {
+      "path": "tests/helpers/voice_upload_selection_historical.py",
+      "lines": 190,
+      "bytes": 8359,
+      "sha256": "b75ec0b1db3c1c2866ff99470cf142125712af97f60bcfaa118a8583eb6c2e5b"
     },
     {
       "path": "tests/helpers/workspace-current401-historical.mjs",
@@ -3678,39 +3979,45 @@
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
-      "lines": 352,
-      "bytes": 24293,
-      "sha256": "969c06a0540d883edb7197e845b2689ee89706dcc1f12e5f42989de92b5d27f7"
+      "lines": 359,
+      "bytes": 24550,
+      "sha256": "9d919dc9c270e886a9b4e6781c9e2a8ed0f101d909b1bba22a0ba23019cd01f7"
     },
     {
       "path": "tests/test_voice_library_natural_guidance_historical.py",
-      "lines": 316,
-      "bytes": 15470,
-      "sha256": "44190bac721663d2a4b670d9ed7120062aa8654a3d82386ea3526596f27d235a"
+      "lines": 325,
+      "bytes": 15784,
+      "sha256": "bd2ad9fb8e06cb965c1af915443a98851f54311e10d8127253ed5df21441c05c"
     },
     {
       "path": "tests/test_voice_natural_guidance_historical.py",
-      "lines": 277,
-      "bytes": 11037,
-      "sha256": "7b402411113ad34eece4a674b51d5f80e80c6425b2e090e21b91dac10f515e49"
+      "lines": 286,
+      "bytes": 11367,
+      "sha256": "53df09470f6fb074a4e7a8346b432a5af07ce339b2dee28b966bed84b8d26f0b"
     },
     {
       "path": "tests/test_voice_speed_preset_locale_historical.py",
-      "lines": 163,
-      "bytes": 6068,
-      "sha256": "e2593c638b8aec39695ac8e0a4797ded6c97cfa87a15a00603cc1055d61622af"
+      "lines": 172,
+      "bytes": 6334,
+      "sha256": "23d1d4a320bf85c33fb8bd224c28bbd20d240af7d1da8447978c2b15bee54937"
     },
     {
       "path": "tests/test_voice_steps_natural_guidance_historical.py",
-      "lines": 344,
-      "bytes": 19427,
-      "sha256": "81a69b1540350f240c871a37d953c5780aa86479949809051fad720c9e7f0136"
+      "lines": 351,
+      "bytes": 19708,
+      "sha256": "210cfc688f87f3fbd45c85d6f4726f4e766ab61aecd5a8526da609657b2e0642"
     },
     {
       "path": "tests/test_voice_steps_noop_identity.py",
-      "lines": 197,
-      "bytes": 8868,
-      "sha256": "62d393914be2002651e9386eaadd613815042084c2f1cdddac59a0ee19411784"
+      "lines": 204,
+      "bytes": 9149,
+      "sha256": "087466585ed0695da5db951cae6ef92a23dc7e092ef08c45890061060e92df17"
+    },
+    {
+      "path": "tests/test_voice_upload_selection_historical.py",
+      "lines": 199,
+      "bytes": 13919,
+      "sha256": "4a9248a21a47ba596f61495e755a288c000375a9178746fe6aabbf106515c9d9"
     },
     {
       "path": "tests/test_workspace_current401_historical.py",
@@ -3732,9 +4039,9 @@
     },
     {
       "path": "tests/voice-flow-natural-guidance-history.test.mjs",
-      "lines": 307,
-      "bytes": 25249,
-      "sha256": "3a6f2a3d0e94aaf50250145bae8e5d91b34e70ddf20f8dafb2b5741a4720219a"
+      "lines": 308,
+      "bytes": 25403,
+      "sha256": "f15646d13389bb5258ea7a5766e3a502c26cd107071b391ed5b7e015ed532c8b"
     },
     {
       "path": "tests/voice-flow-natural-guidance.test.mjs",
@@ -3750,15 +4057,15 @@
     },
     {
       "path": "tests/voice-library-history-memo.test.mjs",
-      "lines": 198,
-      "bytes": 9277,
-      "sha256": "4799e9fc12fc87147c07926a9f12f4ccb59e068d4ac6fe6a42c996ea5fb05c91"
+      "lines": 202,
+      "bytes": 9450,
+      "sha256": "21465ccc899c785eb0c74f8a4d3e2df414bdbc0414288b99d6e33ea53c539c7c"
     },
     {
       "path": "tests/voice-library-natural-guidance-history.test.mjs",
-      "lines": 311,
-      "bytes": 16725,
-      "sha256": "2d6211bdf091659b92ddd650be95ef2686a225c2735c9aa8f9612c3d77174b44"
+      "lines": 315,
+      "bytes": 16898,
+      "sha256": "262e448e83356825f3675b9c5680a0c8d8d91d2491d247780c71cda613ff9bea"
     },
     {
       "path": "tests/voice-library-natural-guidance.test.mjs",
@@ -3768,9 +4075,9 @@
     },
     {
       "path": "tests/voice-natural-guidance-history.test.mjs",
-      "lines": 270,
-      "bytes": 13771,
-      "sha256": "90f691adaaca290405e00e394ac66e8fee4c5eba7acebce4c68680a3d08944ca"
+      "lines": 274,
+      "bytes": 13950,
+      "sha256": "4c69c51cec19d3f97300811063cc605b9057585136990ba64996d72ac369d0be"
     },
     {
       "path": "tests/voice-natural-guidance.test.mjs",
@@ -3780,9 +4087,9 @@
     },
     {
       "path": "tests/voice-speed-preset-locale-history.test.mjs",
-      "lines": 116,
-      "bytes": 5677,
-      "sha256": "5e5ddf87d0d989aa4866b6005c279485cea7d83b73c552e6830bf8a15f138657"
+      "lines": 117,
+      "bytes": 5832,
+      "sha256": "2f95b177922ade8370bdba264a3c9012dd940135fe561f7321953644dad5266b"
     },
     {
       "path": "tests/voice-speed-preset-locale.test.mjs",
@@ -3792,9 +4099,9 @@
     },
     {
       "path": "tests/voice-steps-natural-guidance-history.test.mjs",
-      "lines": 287,
-      "bytes": 20573,
-      "sha256": "374378be7806296ad4e89914c9e4635dd07d6e42516d142def0f5521c7c0f705"
+      "lines": 291,
+      "bytes": 20734,
+      "sha256": "845644d130f4eaca3e5d109751bb40c0e586a095f69652127d78ff6d283983bf"
     },
     {
       "path": "tests/voice-steps-natural-guidance.test.mjs",
@@ -3807,6 +4114,18 @@
       "lines": 117,
       "bytes": 8144,
       "sha256": "a7f4f53c5e455059692170c557445583a10adcdbc1fcde1bd713cc98680b1c05"
+    },
+    {
+      "path": "tests/voice-upload-selection-copy.test.mjs",
+      "lines": 211,
+      "bytes": 11091,
+      "sha256": "026f22bde975f11688c6d8d5a65a10fae42c702585741e780105f6c9e98ec37a"
+    },
+    {
+      "path": "tests/voice-upload-selection-history.test.mjs",
+      "lines": 189,
+      "bytes": 12804,
+      "sha256": "be6430a52a2d08ef608d462eb43112a32e272c208be9b5fdc959a5f848c74d2b"
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",
@@ -3853,30 +4172,22 @@
     "github_mutations": 0
   },
   "active_release": {
-    "id": "VOICE-FLOW-COPY-04",
-    "base_sha": "e05f3a3410ad5c562016d7c36e51c2eff9569e54",
-    "manifest": "KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md",
+    "id": "VOICE-UPLOAD-SELECTION-COPY-05",
+    "base_sha": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "manifest": "KIEM-THU/PHIEN-VOICE-UPLOAD-SELECTION-20261202.md",
     "case_ids": [
-      "VNF-COPY",
-      "VNF-GUARDS",
-      "VNF-HISTORY",
-      "VNF-NATIVE",
-      "VNF-EVIDENCE",
-      "VNF-PROTECTED",
-      "VNF-DELIVERY"
+      "VUS-COUNT",
+      "VUS-ABSENT",
+      "VUS-GUARD",
+      "VUS-EXACT",
+      "VUS-HISTORY",
+      "VUS-NATIVE",
+      "VUS-DELIVERY"
     ],
     "case_count": 7,
-    "status": "DELIVERED_BOUNDED_PR847_RUNTIME_PUBLIC_RECEIPT_EXACT",
+    "status": "LOCAL_FOCUSED_HISTORY_NATIVE_PASS_RELEASE_OPEN",
     "signed_ui_live": "NOT_TESTED",
-    "whole_goal_complete": false,
-    "pr": 847,
-    "tested_head": "bc0f8598bf816ef05923275651fcdda54b698004",
-    "merge": "ebd5a96712529995b062655d31f922529fc7e8a2",
-    "tree": "973504287de6579d20943accc05df76df218ea2f",
-    "ci": 46705150227,
-    "deploy": 46712496882,
-    "runtime": "ebd5a96712529995b062655d31f922529fc7e8a2",
-    "receipts_exact": true
+    "whole_goal_complete": false
   },
   "prior_voice_natural_guidance_delivery": {
     "pr": 843,

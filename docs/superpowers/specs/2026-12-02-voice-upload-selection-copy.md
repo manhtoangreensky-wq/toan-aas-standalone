@@ -2,10 +2,13 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
-Issue689 contracts:7323041054; test-only amendment7324034644.
+Issue689 contracts:7323041054; test-only amendments7324034644/7325835898.
 BASE app/release `ebd5a96712529995b062655d31f922529fc7e8a2`;
 local documentation checkpoint `322a0e5c3249d1adce905fb5adf1b34684a41367`.
-Scope05chưa phát hành; bản Web vẫn PR847. Motion giữ cuối.
+Scope05chưa phát hành. Checkpoint đã gộp mainPR848:
+`d3777534b35bbef074f03100920a3a5cb6e7eb94`. Mốc runtime gần nhất
+do phiên này xác minh là PR847; không suy runtime từ GitHubmain.
+Motion giữ cuối.
 
 ## Yêu cầu và nguyên nhân
 
@@ -73,28 +76,44 @@ exact; helperR1 có1commented-rowacceptancefailure, AG R2 thêm physical
 lineanchors, pressure10PASS11.30s. Mỗi lỗi có một lượt sửa đúngcriterion,
 không đủ hai lầnfail để Root tự làm.
 
-JS18hookrecords trên9oldfiles; Python22records trên8oldfiles, Root ghép
+JS20hookrecords trên10oldfiles; Python22records trên8oldfiles, Root ghép
 exact. JS7oldsuites chạy gộp dotreporter70dấuPASS/0failmarker,exit0;
 Python6oldsuites68PASS54.66s,1Pydanticdeprecationcũ. Không cộng lại
 focused51/newpressure8/10 thành kết quả fullrepo.
+Ba snapshotlocale lân cận cần thêm inputhook theo amendment7325835898;
+file đó sau sửa7PASS3971.4129ms. Nhóm11fileNode447PASS23997.8091ms
+là lượt đếm lại không cần thiết của11file đã đạt; không cộng coverage.
+Hai filePython lân cận53PASS51.25s, tách riêng các nhóm trước.
 
 ## Ranh giới kiểm tra trình duyệt
 
-Nativeproposal đang chuẩn bị, chưa chạy. Mục tiêu kiểm actualmounted
-renderer với stategiả lập chỉtrongRAM trênlocalhost:
+Native cuối controller74448 exit0, summary auth-mounted-fStPO2:
+3locale×2viewport×2route×3countstate=36ca thực tế đạt,12PNG.
+Tất cả12ảnh đã kiểm byte/signature/dimension/SHA;3ảnh đại diện đã mở.
+Console/page/unexpected0, hostSTOPexit0, nguồn5giữ nguyên;
+register1/login3/logout0/locale2 khớp cả Node/host với MATCHED.
+Actualmounted renderer dùng stategiả lập chỉtrongRAM trênlocalhost,
 `CONTROLLED_RENDER_STATE_ONLY`. Đây không phải thật sự upload tệp,
 provider/engine/audiooutput, persistedfile hoặc E2Eauthorization.
-Không ép quyền/capability; no productPOST. Dự kiến3locale×2viewport×
-2route×3countstate=36cases,12PNG; đây là kế hoạch, chưa phải số đạt.
+Không ép quyền/capability; no productPOST. RawFAIL cũ giữ nguyên:
+crop/readiness và lượt36ca/12PNG nhưng thiếu localePersistence ở
+report tổng kết. Sau hai lỗi thật cùngcriterion AG, Sol xhigh chỉ sửa
+wrapper chờ DOM/hit-test; mountPortal không trả promise, không được
+await undefined rồi đọc formcũ. AG sửa riêng đúng một record schema,
+không hạ reconciler. Wrapper cuối SHA256
+`e7e8e0dba651e416355083ec281feac95603eb0969a4d1ef0240135f90227813`,
+200nonblank, source/pins/prepare giữ nghiêm.
+Ảnh cho thấy style staged cũ10px/#9acfc6 nhạt trên nền sáng;05không
+đổi CSS. Ghi theo dõi hẹp về cỡ/màu trước06; không nhận contrastPASS.
 Fullauth/race/AX/thiếtbị/Safari/offline/signedproduction/motion còn mở.
 
 ## Checklist phát hành
 
 - [x] READ/contract/sourcecause/validRED trước app.
 - [x] App2insertion,18new +33old focusedPASS,exactinverseBASE.
-- [x] Hai pressurehelpers và17oldinputhookfiles được AG làm, oldgates giữ.
-- [x] JS70/Python68 oldhistoricalPASS; nativechưa có.
-- [ ] Nativeprepare và boundedruntime trêncleancheckpoint.
+- [x] Hai pressurehelpers và18oldinputhookfiles được AG làm, oldgates giữ.
+- [x] JS70/Python68 oldhistoricalPASS; snapshot7/adjacent447/53 tách nhóm.
+- [x] Nativeprepare và boundedruntime36ca/12PNG trêncleancheckpointd377.
 - [ ] Tester/currentops/originalfeaturecomparison/metadata/provenance/review.
 - [ ] ExactHEADCI và artefact thật; mộtPRcoherent; merge/Webonlydeploy.
 - [ ] RuntimeSHA/source/services/health/publicbytes và sameIssue receipt.
