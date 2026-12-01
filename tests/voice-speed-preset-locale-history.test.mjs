@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { voiceUploadSelectionHistoricalSource } from "./helpers/voice-upload-selection-historical.mjs";
 import { voiceSpeedPresetLocaleHistoricalSource } from "./helpers/voice-speed-preset-locale-historical.mjs";
 
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -19,7 +20,7 @@ const PORTAL_PATH = path.join(REPO_ROOT, "static", "portal", "portal.js");
 const FIXTURE_TEXT = readFileSync(FIXTURE_PATH, "utf8").replace(/\r\n/g, "\n");
 const FIXTURE = JSON.parse(FIXTURE_TEXT);
 const RECORD = FIXTURE.records[0];
-const CURRENT_PORTAL = readFileSync(PORTAL_PATH, "utf8").replace(/\r\n/g, "\n");
+const CURRENT_PORTAL = voiceUploadSelectionHistoricalSource(readFileSync(PORTAL_PATH, "utf8"), TARGET_FILE).replace(/\r\n/g, "\n");
 const BASE_PORTAL = execFileSync(
   "git",
   ["show", `${BASE_SHA}:${TARGET_FILE}`],

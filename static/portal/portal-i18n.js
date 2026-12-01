@@ -17991,6 +17991,7 @@
     ["form.guarded","Bạn chưa thể gửi yêu cầu lúc này. Hãy kiểm tra đăng nhập và quyền sử dụng giọng.","You cannot submit requests right now. Check your sign-in and voice access.","暂时无法提交请求，请检查登录状态和声音使用权限。"],
     ["form.draftNote","Bản nháp chưa tạo âm thanh hoặc trừ Xu. Tệp mẫu và quyền sử dụng cần kiểm tra lại khi gửi xử lý.","A draft does not create audio or spend Xu. Recheck sample files and usage rights before processing.","草稿不会生成音频或扣除 Xu，处理前需重新检查样本文件与使用权。"],
     ["form.processingNote","Chỉ có thể tạo âm thanh sau khi bạn xem lại lựa chọn và đồng ý báo giá.","Audio can be created only after you review your choices and accept the quote.","只有在你核对所选内容并同意报价后，才能生成音频。"],
+    ["form.staged","Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.","Files selected: {count}. You do not need to select them again to continue.","已选择 {count} 个文件。继续时无需重新选择。"],
     ["form.textCount","{words} từ · {characters} ký tự","{words} words · {characters} characters","{words} 个词段 · {characters} 个字符"],
     ["form.quoteChanged","Lựa chọn đã thay đổi. Xem báo giá mới trước khi xác nhận.","Your settings have changed. Request a new quote before confirming.","设置已更改，请重新获取报价后再确认。"],
     ["form.quoteExpired","Báo giá đã hết hạn. Xem báo giá mới trước khi xác nhận.","Your quote has expired. Request a new quote before confirming.","报价已过期，请重新获取报价后再确认。"],

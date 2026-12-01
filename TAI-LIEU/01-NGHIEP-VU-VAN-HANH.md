@@ -1,5 +1,17 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Ứng viên tiếp theo — thông báo tệp Giọng nói, 02/12/2026
+
+VOICE-UPLOAD-SELECTION-COPY-05 đang kiểm cục bộ, chưa phát hành.
+Khi biểu mẫu STT/Thêm giọng đã giữ tệp, thông báo tệp sẽ theo đúng
+Việt/Anh/Trung thay vì câu diễn giải nội bộ bằng tiếng Việt ở mọi locale.
+Chỉ thêm một thuộc tính cho fieldVoice và một rowdịch; không đổi tải lên,
+quyền, báo giá/xác nhận, xử lý, phí hoặc dữ liệu. Trước sửa18test6đạt/
+12lỗi đúng chữ; sau sửa combined51đạt0lỗi0skip. Các phép so bản mã cũ
+đã giữ nghiêm ngặt bằng hai adaptertest-only; không dùng chúng để che
+rawtestUI mới. Native/CI/merge/Webdeploy/receipt05còn mở. Bản phục vụ
+thật vẫnPR847/runtimeebd5a967 ở mục kế tiếp; không ghi05đã tới khách.
+
 ## Bản phục vụ hiện hành — FLOW04 đã giao, 02/12/2026
 
 PR847/merge/runtime `ebd5a96712529995b062655d31f922529fc7e8a2`

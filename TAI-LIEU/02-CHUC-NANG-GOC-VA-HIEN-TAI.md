@@ -1,5 +1,24 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu05 — tệp Giọng nói, 02/12/2026
+
+Mốc FLOW04 “chưa phát hành” bên dưới là lịch sử; PR847 đã giao runtime
+ebd5a967, CI46705150227/Web46712496882 và actualartefacts đã đối chiếu.
+Ứng viên tiếp theo05chưa giao. Nguồn chức năng gốc:
+`docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md`,
+fieldVoiceStt/VoiceClone và actualrenderFormCard/renderFields.
+
+|Chức năng giữ|Điều chỉnh05|Bằng chứng|
+|---|---|---|
+|Tệp đã giữ không cần chọn lại khi tiếp tục|Chữ theo locale, đếm/filter không đổi|18newcases,trong51focusedPASS|
+|Không mở tải tệp/xử lý khi thiếu quyền|Chỉ mapperfieldVoice, không đổicanAct/API|Blockedcases+33existingPASS|
+|Clone đủconsent/sample/name và7bước|Không đổi thứ tự/chức năng|ActualClone renderer trongnewtests|
+|Không tựtạoâmthanh/file/giá/thu phí|Không thayprovider/quote/confirm/wallet|2appinsertionsfullinverseBASEexact|
+
+Không kiểm kê dữ liệu thật, không xác nhận engine/provider hay thật sự
+upload bằng unitcopytest. Native/CI/deliverycòn gate riêng. Không có chức
+năng sản phẩm nào bị bỏ hoặc quyền nào được mở trong05.
+
 ## Đối chiếu mới nhất 02/12/2026 — trạng thái và kết quả Giọng nói
 
 STEPS03 đã giao bằng PR845/runtime e05f3a34; các dòng “đang kiểm”

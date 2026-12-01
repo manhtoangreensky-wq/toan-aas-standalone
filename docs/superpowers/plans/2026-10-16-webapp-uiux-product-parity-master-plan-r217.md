@@ -1,5 +1,21 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Tiếp tục02/12 — Antigravity hoạt động,05đang nghiệm thu:**
+> Thử lại theo báo hạn mức mới của Owner đã nhận đủ3báo cáo nguồn
+> Giọng nói/Nhạc/thông báo chung bằng4ExtraHigh; không login/account/
+> settingschange. PhiếuNhạc từngtimeout vìrgtreo, đã nối đúngphiên
+> trảreport; không phải quota. Findings được review một lần, nhánh
+> khôngchứng minh/initialmarkup/navmapping/styleheld không nhậnLIVEbug.
+>
+> `VOICE-UPLOAD-SELECTION-COPY-05` sửa đúng2appinsertions cho câu tệp
+> STT/Clone,RED18=6/12→combined51PASS. Haihistoryhelpers+17inputhookfiles
+> giữ oldassertion/fixture/BASE; pressureJS8/Py10 vàoldJS70/Py68PASS.
+> Chưa native/CI/PR/merge/deploy05. Spec/plan/Tester riêng02/12.
+> Tiếp06VoiceStudio18keys đã chuẩn bị câu chữ, chưaapp/test; sau đó
+> Music/generic theo dependency; phần đã giaoPR847vẫnđược bảo vệ.
+> Không coi toàn bộlocale/auth/responsive/AX/device/offline/signedUIđạt.
+> Motion vẫn LAST; toàngoal chưa hoàn thành.
+
 > **Mốc hiện hành 02/12/2026 — FLOW04 đã cập nhật Web:**
 > PR847 đã merge/runtime `ebd5a96712529995b062655d31f922529fc7e8a2`,
 > tree `973504287de6579d20943accc05df76df218ea2f` đúng bản kiểm

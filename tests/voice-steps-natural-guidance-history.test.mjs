@@ -6,6 +6,7 @@ import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { createHash, webcrypto } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { voiceUploadSelectionHistoricalSource } from "./helpers/voice-upload-selection-historical.mjs";
 import { voiceFlowNaturalHistoricalSource } from "./helpers/voice-flow-natural-guidance-historical.mjs";
 import { voiceStepsNaturalHistoricalSource as inverse, voiceStepsNaturalHistoricalSnapshot as snapshot } from "./helpers/voice-steps-natural-guidance-historical.mjs";
 
@@ -17,7 +18,10 @@ const rawFixture = fs.readFileSync(new URL("./fixtures/voice-steps-natural-guida
 assert.equal(sha(rawFixture), EXPECTED_FIXTURE_SHA256);
 const fixture = JSON.parse(rawFixture);
 const OWNED_FILE = fixture.file;
-const rawCurrent = voiceFlowNaturalHistoricalSource(fs.readFileSync(path.join(ROOT, OWNED_FILE), "utf8"), OWNED_FILE);
+const rawCurrent = voiceFlowNaturalHistoricalSource(
+  voiceUploadSelectionHistoricalSource(fs.readFileSync(path.join(ROOT, OWNED_FILE), "utf8"), OWNED_FILE),
+  OWNED_FILE,
+);
 const currentLF = rawCurrent.replace(/\r\n/g, "\n");
 const baseLF = execFileSync("git", ["show", `${fixture.base_sha}:${OWNED_FILE}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 30e6 }).replace(/\r\n/g, "\n");
 const currentCRLF = currentLF.replace(/\n/g, "\r\n");
