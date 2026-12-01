@@ -128,3 +128,17 @@ CI mới, triển khai, capture video thật, ASR/dịch/TTS/playback, export v�
 latency vẫn phải được ghi riêng sau khi thực hiện. Phiên trình duyệt WebApp
 đang chờ Owner đăng nhập. Không nâng quyền, đối soát/cộng Xu hoặc thay ENV
 để vượt cổng thử nghiệm. Goal và Issue #675 vẫn mở.
+
+### Vòng Start → Stop → Start
+
+Kiểm tra bằng luồng Studio thực trong VM cô lập đã tái hiện hai lỗi liên quan
+trực tiếp việc thử lại phiên: nút Start vẫn `disabled=true` sau Stop, và
+timer đóng socket sau 450 ms dùng `STATE.ws` nên có thể đóng nhầm socket
+của phiên vừa mở lại. Regression đã RED trước mỗi sửa đổi.
+
+Sửa trong đúng `stopStudioSession`: mở lại nút Start và giữ tham chiếu socket
+đã dừng cho timer. Test chạy Start có capture, Stop, Start lại, rồi mới chạy
+timer cũ; xác nhận socket cũ đóng, socket mới còn mở và chỉ tạo hai phiên
+cho hai thao tác Start. Nhóm readiness/history đạt `15 passed, 0 failed`;
+JS syntax và diff check exit `0`. Không đổi admission, engine hoặc billing
+trong sửa vòng đời này. Đây là bằng chứng cô lập, chưa phải test capture live.

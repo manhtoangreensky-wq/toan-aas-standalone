@@ -424,13 +424,14 @@
       STATE.audioCtx = null;
     }
     if (STATE.ws && STATE.ws.readyState === WebSocket.OPEN) {
+      const stoppedSocket = STATE.ws;
       if (userInitiated) {
         try {
           STATE.ws.send(JSON.stringify({ type: "session.control", action: "stop" }));
         } catch (_) {}
       }
       setTimeout(() => {
-        try { if (STATE.ws) STATE.ws.close(1000, "stopped"); } catch (_) {}
+        try { stoppedSocket.close(1000, "stopped"); } catch (_) {}
       }, 450);
     }
     if (STATE.sessionId) {
@@ -445,7 +446,10 @@
 
     STATE.active = false;
     STATE.lastStatus = "Phiên dịch trực tiếp đã dừng.";
-    if (startBtn) startBtn.hidden = false;
+    if (startBtn) {
+      startBtn.hidden = false;
+      startBtn.disabled = false;
+    }
     if (stopBtn) stopBtn.hidden = true;
     updateStage(studioEl);
     STATE.accountLoaded = false;

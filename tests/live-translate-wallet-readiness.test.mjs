@@ -16,7 +16,7 @@ function element() {
   };
 }
 
-function studio(wallet, {admin = false, walletHttpOk = true} = {}) {
+function studio(wallet, {admin = false, walletHttpOk = true, capture = false} = {}) {
   const elements = new Map();
   const ui = {querySelector(selector) {
     if (!elements.has(selector)) elements.set(selector, element());
@@ -40,18 +40,29 @@ function studio(wallet, {admin = false, walletHttpOk = true} = {}) {
     createBufferSource() { return {connect() {}, start() {}}; }
     resume() { return Promise.resolve(); }
   };
+  const track = {stop() {}};
+  const mediaStream = {getTracks: () => [track], getAudioTracks: () => [track]};
+  const timers = [];
   const context = vm.createContext({
-    console, fetch, URLSearchParams, navigator: {},
+    console, fetch, URLSearchParams,
+    navigator: capture ? {mediaDevices: {getDisplayMedia: async () => mediaStream}} : {},
+    WebSocket: class {
+      static OPEN = 1;
+      readyState = 1;
+      send() {}
+      close() { this.readyState = 3; }
+    },
+    setTimeout(callback) { timers.push(callback); },
     window: {addEventListener() {}, location: {pathname: '/subdub', search: ''}, AudioContext: audio},
     document: {readyState: 'loading', addEventListener() {}, createElement: element},
     MutationObserver: class {observe() {}},
   });
   // Export private functions inside this isolated VM only; application bytes and
   // browser globals are never modified by the test harness.
-  const hooked = studioSource.replace(/\}\)\(\);\s*$/, 'globalThis.studioTest = {STATE, loadAccountAndWalletOnce, applyAccountStateToStudio, startStudioSession};\n})();');
+  const hooked = studioSource.replace(/\}\)\(\);\s*$/, 'globalThis.studioTest = {STATE, loadAccountAndWalletOnce, applyAccountStateToStudio, startStudioSession, stopStudioSession};\n})();');
   assert.notEqual(hooked, studioSource);
   vm.runInContext(hooked, context);
-  return {api: context.studioTest, ui, calls};
+  return {api: context.studioTest, ui, calls, timers};
 }
 
 async function popup(wallet, {admin = false, walletHttpOk = true} = {}) {
@@ -118,6 +129,24 @@ test('rapid duplicate starts do not create two sessions', async () => {
   await Promise.all([api.startStudioSession(ui), api.startStudioSession(ui)]);
   assert.equal(calls.filter(call => call.url.endsWith('/live-translate/sessions')).length, 1);
   assert.equal(ui.querySelector('[data-lt-start]').disabled, false);
+});
+
+test('stopping a captured live session makes Start usable for a new session', async () => {
+  const {api, ui, calls, timers} = studio({ok: true, data: {balance_xu: 25}}, {capture: true});
+  await api.startStudioSession(ui);
+  assert.equal(api.STATE.active, true);
+  const stoppedSocket = api.STATE.ws;
+  await api.stopStudioSession(ui);
+  assert.equal(api.STATE.active, false);
+  assert.equal(ui.querySelector('[data-lt-start]').hidden, false);
+  assert.equal(ui.querySelector('[data-lt-start]').disabled, false);
+  await api.startStudioSession(ui);
+  assert.equal(calls.filter(call => call.url.endsWith('/live-translate/sessions')).length, 2);
+  const nextSocket = api.STATE.ws;
+  assert.notEqual(stoppedSocket, nextSocket);
+  for (const callback of timers) callback();
+  assert.equal(stoppedSocket.readyState, 3);
+  assert.equal(nextSocket.readyState, 1);
 });
 
 test('extension keeps a failed wallet unknown for both user and admin accounts', async () => {
