@@ -199,6 +199,11 @@ test("7. malformed, partial, missing, changed, duplicate, and mixed EOL vectors 
   assert.throws(() => inverse(currentLF.replace(firstLF.after, () => firstLF.after + "// INNER_MIXED\r\n"), OWNED_FILE), /Unreviewed voice/);
   assert.throws(() => inverse(currentCRLF.replace(firstCRLF, () => firstCRLF + "// INNER_MIXED\n"), OWNED_FILE), /Unreviewed voice/);
   assert.throws(() => inverse(currentLF + "\r", OWNED_FILE), /Unreviewed voice/);
+  const speed = fixture.records[2];
+  const partialSpeed = '    ["field.speed.help","Chọn tốc độ n';
+  assert.equal(speed.key, "voiceUi.field.speed.help");
+  assert(speed.after.includes(partialSpeed) && !speed.before.includes(partialSpeed));
+  assert.throws(() => inverse(baseLF.replace(speed.before, () => partialSpeed), OWNED_FILE), /Unreviewed voice/);
 });
 
 test("8. non-string source inputs fail closed", () => {

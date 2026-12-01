@@ -151,3 +151,14 @@ PythonpartialguardAGsai2lần cùngcriterion;Rootchỉđổi1dòng ngưỡng
 prefixvàthêm1vector tối thiểuvàotestmới:RED1lỗi1.25s→new8đạt2.54s.
 Mọiapp/nativegiữ,khôngđổichữkýmiềnchung/app/motion/backend.
 Metadatacầntăng245/provenance/finalreview/CInewHEADtrướckhimerge.
+
+### Chốt finding cuối cùng ở JS pressure adapter
+
+Reviewdelta7d9bed4f phát hiệnP2JSminimalpartial-only-BASE chưa kích
+hoạtguard;Rootno-writeprobeđãtáihiện. AntigravityR3sửađúng2record:
+witnesslàtiềntốngắnnhấttớikýtựkhácđầutiên,thêm1literalvectorvào
+test7. New11đạt0lỗi/0skip4052.7127ms;126oldNode/77Pygiữđạttừlượt
+trước,độphủ137Nodelatest-per-case,khôngcộngthêmlượtlặp.
+KhôngRootJS/appcode,mọinative/primary15giữ.245pathidentitieskhông
+tăng;remeasurebytes/hashcủa2testfilesvàdocssaucheckpointnguồnmới,
+khôngreruntransition/historyfacts. ChưaCI/merge/deploybảnmới.

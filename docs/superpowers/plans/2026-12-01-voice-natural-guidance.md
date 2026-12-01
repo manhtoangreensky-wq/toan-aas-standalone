@@ -96,3 +96,7 @@ new15pass. Khôngmerge/deploykhicổnglịch sửchưađạt,khôngđổicodeapp
   Web-onlyproof/finalreview/provenance,đẩytiếpcùngnhánhPR843.
 - [ ] CIexactnewHEADactualartifacts→merge→Webdeploy/runtime/assets/
   receipt;khôngđóngwholegoal.
+
+FindingdeltaP2JSpartial-onlyđãđượcAG-R3sửađúng2record/new11đạt
+4052.7127ms;126oldNode/77Pygiữ,tổngdistinct137/77khôngcộngrerun.
+Chờconfirmđóngfinding+remeasure245/provenanceheadmớitrướcđẩytiếpPR843.

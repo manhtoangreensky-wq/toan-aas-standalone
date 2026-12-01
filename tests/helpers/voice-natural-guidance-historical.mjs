@@ -39,6 +39,17 @@ const records = fixture.records.map(row => {
     .filter(locale => row.after_values[locale] !== row.before_values[locale])
     .map(locale => JSON.stringify(row.after_values[locale]));
   assert(witnesses.length > 0, fail + " witness");
+  const tuplePrefix = `    [${JSON.stringify(row.key.slice("voiceUi.".length))},`;
+  assert(row.before.startsWith(tuplePrefix) && row.after.startsWith(tuplePrefix), fail + " row prefix");
+  let diffAt = 0;
+  while (diffAt < row.before.length && diffAt < row.after.length && row.before[diffAt] === row.after[diffAt]) {
+    diffAt += 1;
+  }
+  assert(diffAt >= tuplePrefix.length && diffAt < row.after.length - 1, fail + " prefix diff");
+  const prefixWitness = row.after.slice(0, diffAt + 1);
+  assert(!prefixWitness.includes("\n") && !prefixWitness.includes("\r"), fail + " prefix eol");
+  assert(!row.before.includes(prefixWitness), fail + " distinguishing prefix");
+  witnesses.push(prefixWitness);
   return {
     ...row,
     witnesses,

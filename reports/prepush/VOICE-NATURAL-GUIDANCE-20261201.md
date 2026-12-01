@@ -95,3 +95,13 @@ RootchỉtiếpquảnPythonpartialguard sau2genuinefailurecùngcriterion:
 Rootappcode haylogicngoàiphầnescalated. App/new15/native24giữđạt.
 HaiCIpressurecommandsđãthêmđúngphụlục. Metadata245utilityAGreviewed,
 chờfinalsourcecommit+actualacceptedreceipt,khôngrerun240initialtransition.
+
+## 7. FindingdeltaJSđãsửavàremeasurecuối
+
+Sau137/77green,reviewP2chỉraJSminimalpartial-only-BASEcòntrảidentity.
+Rootprobeđãđo,AG-R3sửa2recordnewhelper/test,khôngđổichỗkhác.
+New11đạt0lỗi/0skip4052.7127ms;126oldNode/77Pygiữtrênnormalinverse
+khôngđổi,latest137/77distinct. KhôngRootJS/appcodehaynewnative.
+Metadata245đãtransitionmộtlầntrước;2testfilehash/docsmớicầnremeasure
+giữnguyên245path/history/native/prior/docsfacts,khôngreruntransition.
+Provenancephảigắnvớicheckpointnguồnmớisaufix;chưapushchođếnkhigateđủ.
