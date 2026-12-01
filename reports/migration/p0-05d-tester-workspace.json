@@ -44,12 +44,12 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T08:07:25.456Z",
-  "local_files_refresh_scope": "VOICE-NATURAL-LIBRARY-02: 252 measured paths, all prior245 identities retained and7 relevant code/test paths added, including the previously unmeasured existing inventory-presentation hook. Local source/native/history evidence only; CI and delivery pending.",
+  "local_files_refreshed_at": "2026-12-01T09:08:19.061Z",
+  "local_files_refresh_scope": "VOICE-NATURAL-LIBRARY-02 CI-timeout performance amendment:253 measured paths; prior252 identities retained, new memo pressure test added. Two stale measured rows refreshed. App/native/Python/prior facts held; CI1 cancelled35min, CI2 and delivery pending.",
   "current_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
     "base_sha": "32ae94bb718ac47f6a8e56ee5ee5dc7a73809e56",
-    "candidate_head": "6ede247a50dbda39e41db02f90dfb0b317dd3b67",
+    "candidate_head": "0aa91fce8891558d8c2965d9e6013e3cc790fd25",
     "application_tested_head": "38e10da30f267e255208d9d3f69a6964a42ada9e",
     "application_sha256": "058a7fcfee025b484e929e9932d98dbd6f0bf3309b23719820afe0114e6c1605",
     "branch": "codex/voice-natural-library-20261201",
@@ -81,6 +81,8 @@
     "pure_i18n_pass": 16,
     "new_history_node_pass": 11,
     "old_history_node_pass": 263,
+    "old_history_node_latest_duration_ms": 31752.4327,
+    "old_history_node_prior_duration_ms": 22368.222,
     "history_python_cases": 65,
     "history_python_pass": 65,
     "history_python_fail": 0,
@@ -114,14 +116,41 @@
     "native_auth_posts": {"register":1,"login":3,"logout":0,"interface_locale":2},
     "native_other_posts": 0,
     "signed_ui_live": "NOT_TESTED",
-    "ci": "NOT_RUN",
+    "ci": "CI1_CANCELLED_GLOBAL35MIN_CI2_PENDING",
+    "ci1_run": 46605672996,
+    "ci1_head": "a177047663b6a3bea4cae2e2feb4c338df54e3bc",
+    "ci1_artifacts": 0,
+    "ci1_presentation_seconds": 1923,
+    "baseline_presentation_seconds": 1551,
+    "memo_performance": {
+      "author": "AG",
+      "r1_exact_records": 2,
+      "successful_source_pairs_max": 2,
+      "failures_cached": false,
+      "helper_nonblank_lines": 183,
+      "new_test_nonblank_lines": 171,
+      "new_pressure_cases": 3,
+      "combined_pressure_pass": 14,
+      "combined_pressure_fail": 0,
+      "combined_pressure_skip": 0,
+      "combined_pressure_duration_ms": 3785.7405,
+      "benchmark_calls_each": 100,
+      "before_current_ms": 1909.1608,
+      "before_already_old_ms": 1634.1661,
+      "after_current_ms": 0.0300,
+      "after_already_old_ms": 0.1051,
+      "target_max_ms_each": 500,
+      "whole_suite_speed_improved_claimed": false,
+      "workflow_timeout_increased": false,
+      "app_native_python_unchanged": true
+    },
     "merge": "NO",
     "deploy": "NO",
     "whole_goal_complete": false,
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0,
-    "metadata_files_measured": 252
+    "metadata_files_measured": 253
   },
   "prior_voice_natural_guidance_verification_session": {
     "id": "VOICE-NATURAL-GUIDANCE-01",
@@ -1785,9 +1814,9 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 438,
-      "bytes": 31695,
-      "sha256": "5e487837983f6080b45cd752d1cdcb2b965e419421793603c8a5ca9c99219c44"
+      "lines": 439,
+      "bytes": 31759,
+      "sha256": "79c85c126c420af8afd444a91a84d55ec3c009298d7807f6f03ea60490069df9"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
@@ -2967,9 +2996,9 @@
     },
     {
       "path": "tests/helpers/voice-library-natural-guidance-historical.mjs",
-      "lines": 173,
-      "bytes": 8366,
-      "sha256": "d703f39c96f21356f10585f339e1d7c62ac5e029f5b774323d7cdba400d3c67b"
+      "lines": 193,
+      "bytes": 8897,
+      "sha256": "1323770ff0fd157ab852d99ad5c9c4e378289349293ec9d1e659c574656a7e46"
     },
     {
       "path": "tests/helpers/voice-natural-guidance-historical.mjs",
@@ -3210,6 +3239,12 @@
       "lines": 213,
       "bytes": 14752,
       "sha256": "25385858c7aeef8bddd8f1d3fdf772c7e8c953b60b2cdf4f2a9d7b3ea38f7210"
+    },
+    {
+      "path": "tests/voice-library-history-memo.test.mjs",
+      "lines": 190,
+      "bytes": 8952,
+      "sha256": "c82015a7ef7ed062a0777816f87bf48b45ddfd15d3c218c412bdb423911d6162"
     },
     {
       "path": "tests/voice-library-natural-guidance-history.test.mjs",
