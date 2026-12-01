@@ -1,5 +1,19 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu mới nhất 01/12/2026 — hướng dẫn và thư viện giọng
+
+VNG01 đã giao bằng PR843/commit32ae94bb, CI46569221475 và phát hành
+Web46596100170; bằng chứng thực và tài nguyên đúng bản. Các mục
+VNG01 chờ phát hành bên dưới là checkpoint lịch sử.
+
+Library02 đang kiểm nguồn38e10da3, chưa phát hành: giữ danh sách giọng,
+trạng thái tải, quyền nghe, kết quả theo từng việc và việc không tự chuyển
+giọng sang công cụ khác. Chỉ tám câu cố định được viết tự nhiên ở VI/EN/ZH.
+Không xóa chức năng, thêm tệp/nghe thử giả hay hứa dịch vụ đã xử lý xong.
+Primary55/bundle16 và native12 trang/24 chữ/18 ảnh đạt; historyJS11/
+Node263/Python65 đạt; cổng phát hành còn mở. Nguồn gốc/điều kiện so sánh nằm trong spec/phiên
+Tester Library02, cùng Issue689/comment7303916474. Goal vẫn ACTIVE.
+
 ## Mốc đối chiếu01/12/2026 — PR842 đã giao, lời hướng dẫn kế tiếp
 
 PR842 đã merge/runtime1d42e089, CI46524563841/deploy46548574647 cùng

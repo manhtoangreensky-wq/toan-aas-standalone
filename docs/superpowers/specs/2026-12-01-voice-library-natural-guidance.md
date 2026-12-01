@@ -84,14 +84,21 @@ Thứ tự mỗi dòng: khóa tương đối, VI, EN, ZH.
   4387.769ms → tám dòng nguyên → GREEN21đạt. Cụm55gồm
   primary21/readstate19/VNG01primary15 đạt0lỗi/0skip,4891.5459ms;
   i18nbundle16đạt/2.85s. Ngoài tám dòng đảo vềBASELF nguyên vẹn.
-- [ ] Hồi quy và input lịch sử có giới hạn đạt.
-- [ ] Native thực tế trong phạm vi đạt, host kết thúc sạch, ảnh kiểm thật.
+- [x] Hồi quy/input lịch sử có giới hạn: JS mới11 đạt/4673.6783ms;
+  cụm263 Node cũ đạt/22368.222ms; Python R1 bị từ chối, R2 sửa đúng
+  guard và số dòng, nguyên7records ghép; cụm65Python đạt/23.37s
+  gồm8mới+57cũ,0lỗi/0skip. Assertions/BASE/pins/fixtures/leaf cũ giữ.
+- [x] Native đúng38e10da3:6nhóm/12trang/24chữ/18PNGđạt, ảnh kiểm
+  signature/bytes/hash và xem3ảnh đại diện;0tràn/lỗi/hostblocks,
+  hostexit0/source5giữ/POSTkhớp; chỉ4keysnative,4keysunit-only.
 - [ ] Tài liệu/Tester/metadata/provenance và báo cáo trước push.
 - [ ] PR/CI/artefact/merge/Web deploy/runtime/public delivery/receipt.
 
 Phụ lục reader đã rà trước CI:
 `2026-12-01-voice-library-history-inputs.md`; tám tệp chỉ hook input,
 không đổi assertions/BASE/fixture/hash pin hoặc leaf VNG01 đang khóa.
+Workflow chỉ thêm ba lệnh chạy primary/history JS/Python mới trong bước
+đã có; không đổi trigger, quyền, runner, ENV hay quy trình phát hành.
 
 Provider calls=0, wallet mutations=0, production data writes=0.
 Không đụng Bot/route-engine; Motion LAST. Toàn goal ACTIVE.

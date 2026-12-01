@@ -1,5 +1,19 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Mốc có hiệu lực mới nhất 01/12/2026:** VNG01/PR843 đã giao:
+> merge/runtime32ae94bb, CI46569221475 có artefact thật18 trang/
+> 456 bản ghi/456 ảnh; Web-only46596100170 đạt, đối chiếu bản phục vụ
+> và tài nguyên8+8+17 khớp. Receipt Issue689/comment7290427857
+> đọc lại21447 ký tự, PR843 body5469 ký tự. Không fullauth/signedUI claim.
+>
+> Tiếp đúng thứ tự `VOICE-NATURAL-LIBRARY-02`, spec riêng01/12:
+> tám câu thư viện/kết quả, raw primary21 trong cụm55 đạt; i18n16 đạt.
+> Native local12 trang/24 chữ/18 ảnh đã đạt trên38e10da3; bốn khóa khác
+> unit-only. JS history11, cụm263 Node cũ và Python65 đạt; metadata/
+> provenance/CI/phát hành còn mở. Các mục VNG01 pending bên dưới là
+> lịch sử. Toàn goal ACTIVE; các cổng rộng auth/AX/device/Safari/offline/
+> signed production vẫn mở; Motion LAST. Không Bot/engine/provider/ví/data.
+
 > **Mốc có hiệu lực mới nhất 01/12/2026:** PR841(VSP) đã giao trước đó;
 > PR842(`AUTH-WORKSPACE-STALE-SESSION-01`) nay đã merge/runtime
 > `1d42e089ff752ac0845bc0595252bde36775521c`, tree`7f20a1af`.

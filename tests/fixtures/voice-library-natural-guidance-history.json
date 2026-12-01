@@ -1,0 +1,154 @@
+{
+  "spec_id": "VOICE-NATURAL-LIBRARY-02",
+  "base_sha": "32ae94bb718ac47f6a8e56ee5ee5dc7a73809e56",
+  "current_source_sha": "38e10da30f267e255208d9d3f69a6964a42ada9e",
+  "file": "static/portal/portal-i18n.js",
+  "base_source_sha256": "5c60899014bbabdb16bb7ef826a0c91b88a5efe00eae5f1c02ed5c61ed31ef53",
+  "current_source_sha256": "058a7fcfee025b484e929e9932d98dbd6f0bf3309b23719820afe0114e6c1605",
+  "records": [
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.output.waiting",
+      "before": "    [\"output.waiting\",\"Kết quả chỉ hiển thị sau khi máy chủ xác nhận tệp âm thanh và quyền truy cập.\",\"Results appear only after the server confirms the audio file and access.\",\"服务器确认音频文件与访问权限后才显示结果。\"],\n",
+      "after": "    [\"output.waiting\",\"Kết quả chỉ hiện khi có tệp âm thanh sẵn sàng cho bạn dùng.\",\"Results appear only when an audio file exists and is available to you.\",\"只有在有音频文件且可供你使用时，才会显示结果。\"],\n",
+      "before_sha256": "366696692eb0d14da38195eef9fb64ba4f14167dedc1afe194fd924b71f382e6",
+      "after_sha256": "b902e66f7b5a0498a79a5a7cd9e5a6d0439d93d7511b35ad92fd4f9759fd4db8",
+      "before_values": {
+        "vi": "Kết quả chỉ hiển thị sau khi máy chủ xác nhận tệp âm thanh và quyền truy cập.",
+        "en": "Results appear only after the server confirms the audio file and access.",
+        "zh": "服务器确认音频文件与访问权限后才显示结果。"
+      },
+      "after_values": {
+        "vi": "Kết quả chỉ hiện khi có tệp âm thanh sẵn sàng cho bạn dùng.",
+        "en": "Results appear only when an audio file exists and is available to you.",
+        "zh": "只有在有音频文件且可供你使用时，才会显示结果。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.output.help",
+      "before": "    [\"output.help\",\"Kết quả được gắn với từng công việc. Chỉ nghe hoặc tải tệp khi hệ thống xác nhận đã có kết quả và cấp quyền truy cập.\",\"Results belong to individual tasks. Play or download only after the server confirms delivery and grants access.\",\"结果属于各个任务，系统确认交付并授权访问后才能试听或下载。\"],\n",
+      "after": "    [\"output.help\",\"Mỗi công việc có kết quả riêng. Bạn chỉ có thể nghe hoặc tải tệp khi đã có kết quả và được phép sử dụng.\",\"Each task has its own results. You can play or download only when a result exists and is available to you.\",\"每个任务都有各自的结果。只有在已有结果且可供你使用时，才能试听或下载。\"],\n",
+      "before_sha256": "ce51d9d47ab6b9c7bb8de145799c3ad3d51f2353cd3ff482d062266c0acf45ed",
+      "after_sha256": "ba0029f78f2e3ae180d8209faccd9ffaeca914aa0744c7196dd5a7557b9ed764",
+      "before_values": {
+        "vi": "Kết quả được gắn với từng công việc. Chỉ nghe hoặc tải tệp khi hệ thống xác nhận đã có kết quả và cấp quyền truy cập.",
+        "en": "Results belong to individual tasks. Play or download only after the server confirms delivery and grants access.",
+        "zh": "结果属于各个任务，系统确认交付并授权访问后才能试听或下载。"
+      },
+      "after_values": {
+        "vi": "Mỗi công việc có kết quả riêng. Bạn chỉ có thể nghe hoặc tải tệp khi đã có kết quả và được phép sử dụng.",
+        "en": "Each task has its own results. You can play or download only when a result exists and is available to you.",
+        "zh": "每个任务都有各自的结果。只有在已有结果且可供你使用时，才能试听或下载。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.description",
+      "before": "    [\"library.description\",\"Danh sách giọng thuộc tài khoản. Mở từng giọng để xem quyền sử dụng và thông tin nghe thử.\",\"Account-owned voices. Open a voice to view usage rights and preview information.\",\"此账户拥有的声音，可展开查看使用权与试听信息。\"],\n",
+      "after": "    [\"library.description\",\"Các giọng thuộc tài khoản của bạn. Mở từng giọng để xem quyền sử dụng và thông tin nghe thử.\",\"Voices in your account. Open a voice to view usage rights and preview details.\",\"你账户中的声音。打开任意声音即可查看使用权和试听信息。\"],\n",
+      "before_sha256": "983c02e3686539246f6b2a208fed0009e8820aded8dbca633656c66e92df709a",
+      "after_sha256": "77badd14417364e4ea6758b33f4255548480737ad549db3ba7e6b752593b993d",
+      "before_values": {
+        "vi": "Danh sách giọng thuộc tài khoản. Mở từng giọng để xem quyền sử dụng và thông tin nghe thử.",
+        "en": "Account-owned voices. Open a voice to view usage rights and preview information.",
+        "zh": "此账户拥有的声音，可展开查看使用权与试听信息。"
+      },
+      "after_values": {
+        "vi": "Các giọng thuộc tài khoản của bạn. Mở từng giọng để xem quyền sử dụng và thông tin nghe thử.",
+        "en": "Voices in your account. Open a voice to view usage rights and preview details.",
+        "zh": "你账户中的声音。打开任意声音即可查看使用权和试听信息。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.emptyHelp",
+      "before": "    [\"library.emptyHelp\",\"Giọng chỉ xuất hiện khi hệ thống xác nhận thuộc tài khoản và cho phép hiển thị.\",\"Voices appear only after the system confirms ownership and visibility.\",\"系统确认归此账户所有且允许显示后才列出声音。\"],\n",
+      "after": "    [\"library.emptyHelp\",\"Hiện không có giọng nào hiển thị ở đây.\",\"No voices are shown here right now.\",\"这里目前没有显示任何声音。\"],\n",
+      "before_sha256": "35fda7608aae8e08a255acd7090b04203b5623443301da7c674537399d45641b",
+      "after_sha256": "3f14954427fb4a36a3b68e921b7759beb14bd4d47a408f2fb38d66457c2f0a07",
+      "before_values": {
+        "vi": "Giọng chỉ xuất hiện khi hệ thống xác nhận thuộc tài khoản và cho phép hiển thị.",
+        "en": "Voices appear only after the system confirms ownership and visibility.",
+        "zh": "系统确认归此账户所有且允许显示后才列出声音。"
+      },
+      "after_values": {
+        "vi": "Hiện không có giọng nào hiển thị ở đây.",
+        "en": "No voices are shown here right now.",
+        "zh": "这里目前没有显示任何声音。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.read.loading.body",
+      "before": "    [\"library.read.loading.body\",\"Danh sách sẽ hiển thị sau khi hệ thống xác minh tài khoản của bạn.\",\"Your list will appear after your account is verified.\",\"验证账户后将显示声音列表。\"],\n",
+      "after": "    [\"library.read.loading.body\",\"Đang tải danh sách giọng của bạn, vui lòng chờ.\",\"Loading your voice list. Please wait.\",\"正在加载你的声音列表，请稍候。\"],\n",
+      "before_sha256": "258e19f08e8c45cba4758413991eeeb7cc72a3a734fc7e05d1056df09bc4707c",
+      "after_sha256": "fc061663d48a128fb3c3543e9e11f5b0ae22220fbc208600034be8a156362ce4",
+      "before_values": {
+        "vi": "Danh sách sẽ hiển thị sau khi hệ thống xác minh tài khoản của bạn.",
+        "en": "Your list will appear after your account is verified.",
+        "zh": "验证账户后将显示声音列表。"
+      },
+      "after_values": {
+        "vi": "Đang tải danh sách giọng của bạn, vui lòng chờ.",
+        "en": "Loading your voice list. Please wait.",
+        "zh": "正在加载你的声音列表，请稍候。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.read.guarded.body",
+      "before": "    [\"library.read.guarded.body\",\"Hệ thống chưa xác minh được kho giọng cho phiên hiện tại. Bạn có thể thử lại.\",\"The voice library could not be verified for this session. You can try again.\",\"当前会话的声音库尚未验证，你可以重试。\"],\n",
+      "after": "    [\"library.read.guarded.body\",\"Hiện chưa tải được kho giọng của bạn. Bạn có thể thử lại.\",\"The voice library could not be loaded right now. You can try again.\",\"暂时无法加载声音库，你可以重试。\"],\n",
+      "before_sha256": "b0b34fe4af0e398046f0490496acf16d518b00cea9f5a42c193ea323520739c5",
+      "after_sha256": "1e1f69ca812e315831b6a4502fd5dedcc1cd14eff666656508c13e75cfe27724",
+      "before_values": {
+        "vi": "Hệ thống chưa xác minh được kho giọng cho phiên hiện tại. Bạn có thể thử lại.",
+        "en": "The voice library could not be verified for this session. You can try again.",
+        "zh": "当前会话的声音库尚未验证，你可以重试。"
+      },
+      "after_values": {
+        "vi": "Hiện chưa tải được kho giọng của bạn. Bạn có thể thử lại.",
+        "en": "The voice library could not be loaded right now. You can try again.",
+        "zh": "暂时无法加载声音库，你可以重试。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.previewMetadata",
+      "before": "    [\"library.previewMetadata\",\"Có thông tin bản nghe thử; cần đường dẫn được cấp quyền để phát.\",\"Preview information exists; playback requires an authorized link.\",\"已有试听信息，播放需要授权链接。\"],\n",
+      "after": "    [\"library.previewMetadata\",\"Ở đây có thông tin nghe thử, nhưng chỉ phát được khi có âm thanh bạn được phép nghe.\",\"Preview details are shown here, though audio only plays when it is available to you.\",\"这里显示试听信息，但只有音频可供你收听时才能播放。\"],\n",
+      "before_sha256": "fc1717907270454e8eb0d7e34d30907b8f3f54cb4907f052a3e1bf3ce795257b",
+      "after_sha256": "48cf708829d1c52c6b5584183dfe47c86f6c409e2e4a715b94a7cf2854c31eae",
+      "before_values": {
+        "vi": "Có thông tin bản nghe thử; cần đường dẫn được cấp quyền để phát.",
+        "en": "Preview information exists; playback requires an authorized link.",
+        "zh": "已有试听信息，播放需要授权链接。"
+      },
+      "after_values": {
+        "vi": "Ở đây có thông tin nghe thử, nhưng chỉ phát được khi có âm thanh bạn được phép nghe.",
+        "en": "Preview details are shown here, though audio only plays when it is available to you.",
+        "zh": "这里显示试听信息，但只有音频可供你收听时才能播放。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.actionsDescription",
+      "before": "    [\"library.actionsDescription\",\"Mở công cụ để xem các lựa chọn giọng. Giọng đang xem chưa được chuyển sang công cụ khác.\",\"Open a tool to view its voice options. The current voice is not transferred to another tool.\",\"打开工具查看声音选项。当前声音不会传递到其他工具。\"],\n",
+      "after": "    [\"library.actionsDescription\",\"Mở công cụ để xem các lựa chọn giọng. Giọng bạn đang xem không được chuyển sang công cụ khác.\",\"Open a tool to view its voice options. The voice you are viewing does not carry over to another tool.\",\"打开工具即可查看其声音选项。你当前查看的声音不会带入其他工具。\"],\n",
+      "before_sha256": "917cbaf84bfa5d5c14531b9708751abf49bbbb55b3fdc3a7ad6e23efaf0f6855",
+      "after_sha256": "64252d286a0f1b0c862d41a17702ed181c70f380f4e00512406bb2079d475722",
+      "before_values": {
+        "vi": "Mở công cụ để xem các lựa chọn giọng. Giọng đang xem chưa được chuyển sang công cụ khác.",
+        "en": "Open a tool to view its voice options. The current voice is not transferred to another tool.",
+        "zh": "打开工具查看声音选项。当前声音不会传递到其他工具。"
+      },
+      "after_values": {
+        "vi": "Mở công cụ để xem các lựa chọn giọng. Giọng bạn đang xem không được chuyển sang công cụ khác.",
+        "en": "Open a tool to view its voice options. The voice you are viewing does not carry over to another tool.",
+        "zh": "打开工具即可查看其声音选项。你当前查看的声音不会带入其他工具。"
+      }
+    }
+  ]
+}

@@ -1,5 +1,23 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc hiện hành 01/12/2026 — PR843 đã giao, Library02 đang kiểm
+
+Tám hướng dẫn chọn giọng/tốc độ/âm lượng/mẫu/chép lời của VNG01 đã
+phát hành: PR843 merge `32ae94bb`, CI46569221475 với bằng chứng thật
+18 trang/456 trường hợp/456 ảnh; lượt phát hành Web46596100170 đạt.
+Mã đang phục vụ và tài nguyên công khai8+8+17 khớp; receipt cùng
+Issue689/comment7290427857 đã đọc lại21447 ký tự, PR body5469 ký tự.
+Các dòng VNG01 “chưa phát hành” bên dưới là lịch sử, không ghi đè mốc này.
+
+Đợt đang làm `VOICE-NATURAL-LIBRARY-02` chỉ sửa tám câu thư viện giọng/
+kết quả, không đổi chức năng. Cụm raw-source55 và bundle16 đã đạt;
+Chrome local12 trang/24 quan sát chữ/18 ảnh đã đạt có giới hạn.
+Bốn khóa khác chỉ có bằng chứng unit, không giả dữ liệu để ép kiểm
+native. Hồi quy JS11/Node cũ263/Python65 đã đạt; metadata/CI/phát hành
+Library02 còn mở; không
+coi đây là đã lên web hay mọi auth/locale/AX/motion đều xong.
+Không bật engine/provider hay đổi ví/dữ liệu. Toàn goal ACTIVE; Motion cuối.
+
 ## Mốc hiện hành mới nhất01/12/2026 — đã giao PR842
 
 Phần chuyển về đăng nhập khi phiên ở tab bản nháp đã kết thúc đã được

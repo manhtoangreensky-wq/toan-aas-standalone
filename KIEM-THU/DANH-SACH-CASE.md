@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## VNL — thư viện giọng và kết quả, 01/12/2026
+
+Nguồn `PHIEN-VOICE-LIBRARY-NATURAL-20261201.md`, cùng Issue689/
+comment7303916474. VNG01/PR843 đã giao32ae94bb; các trạng thái phát
+hành mở của VNG ở bên dưới là lịch sử.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| VNL-COPY | vừa | 18 ca render chữ Việt/Anh/Trung trên trạng thái thật | Đạt sau 18 lỗi chữ cũ |
+| VNL-STATE | nặng | 3 ca bảo vệ, read-state/flags/escape/cap/không tệp giả | Đạt; read-state19 và VNG01primary15 giữ |
+| VNL-REDGREEN | vừa | Primary raw21, không adapter, expected độc lập | RED3/18→GREEN21; cụm55 đạt |
+| VNL-HISTORY | nặng | Leaf riêng tám dòng, giữ old assertions/BASE/pins | JS11, old Node263, cụmPython65 đạt; R1 lỗi đã được R2 sửa |
+| VNL-NATIVE | nặng | 12 trang/24 chữ, ba locale/hai size, preference thật | Đạt; bốn khóa khác unit-only |
+| VNL-EVIDENCE | vừa | 18 ảnh thật/hash, 0 lỗi/tràn/extra POST, host sạch | Đạt, xem ba ảnh đại diện, source5 giữ |
+| VNL-PROTECTED | nặng | Ngoài tám dòng app giữ; không provider/ví/data | Đảo ngoài tám dòng về BASE LF exact |
+| VNL-DELIVERY | nặng | Metadata/CI artefact/merge/deploy/đối chiếu/receipt | Mở, không nhầm với PR843 đã giao |
+
 ## VNG — tám hướng dẫn Giọng nói,01/12/2026
 
 Nguồn `PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md`, Issue689/
