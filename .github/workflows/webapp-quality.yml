@@ -28,7 +28,9 @@ jobs:
     # stuck and blocked otherwise valid, independently reviewable PRs.
     # Keep setup allowance for a cold runner; the test process itself is
     # independently capped below, which is the anti-stall control.
-    timeout-minutes: 35
+    # The measured presentation matrix can consume ~31m46s before the
+    # critical/browser gates. Retain every gate and let the full job finish.
+    timeout-minutes: 45
 
     steps:
       - name: Check out source

@@ -79,7 +79,12 @@ product/test change. Branch has0new regression failures.
 Current tester labels were checked on GitHub: all12 required labels present,
 both issue templates present, existing Issue675 remainsOPEN. No duplicate
 issue/Project created or authorization expanded.
-Exacthead CI/merge/Web-only deploy are not claimed by these source results.
+The first two exact-head CI attempts were cancelled by the workflow's
+35-minute whole-job budget while the presentation matrix was still running;
+the completed output had no assertion failure. The focused PR now adds one
+measured CI-only correction from 35 to 45 minutes, retaining every test and
+gate; no per-test timeout or selection changes. Exact-head merge/Web-only
+deploy remain unclaimed until the full run completes.
 
 ## Ordered completion ledger
 
