@@ -1,0 +1,94 @@
+# SubDub realtime: bounded early-caption pipeline
+
+Status: Web candidate, not deployed and not LIVE PASS.
+Original Web base: `d1e8d017958423c28102a486482ba36bad2a8902`.
+Upstream detected during work: PR845, `e05f3a3410ad5c562016d7c36e51c2eff9569e54`;
+its realtime file is unchanged. Preserve its voice guidance/docs and sync once.
+
+## Root cause and scope
+
+Production stage timing measured seven nontrivial translation/TTS records with
+4s audio taking median6.0838s sequential processing. Captions previously waited
+for TTS, and Web stopped receiving while awaiting the entire Bot response.
+These are server stage aggregates, not browser end-to-end percentiles.
+
+Bot dependency PR1477 is delivered:
+tested head30458526, CI46678055198 SUCCESS, merge/runtime
+`6ee5eda3d786bc7e9ce28f3950d55967921e8b1a`.
+Deploy46683149791 SUCCESS, workersfalse. Independent SSH15:51:16Z verified
+expected source blob, clean tracked files, services active/running, NRestarts0
+and valid health. Webe05f3a34 and worker917155b1 were unchanged by that rollout.
+
+This candidate changes realtime transport/control only. No provider/model/
+voice choice, batch Auto2/Multi/Smart engine, product engine, price formula,
+wallet authority, auth permissions, ENV/secrets or production data change.
+
+## Implementation
+
+- `copyfast_realtime_stream.py`: isolated signed NDJSON client, using existing
+  bridge configuration/HMAC headers without editing the shared bridge.
+  No retries, redirects, arbitrary URLs or raw upstream errors.
+  Exact sequence/segment/order; bounded response/event/audio bytes;
+  success marker withheld until clean EOF. Closing consumer closes HTTP.
+- `copyfast_realtime_pipeline.py`: two active jobs/four outstanding segments.
+  Ordered caption lane can progress while preceding TTS runs.
+  Audio and success commits are ordered; a failed gap cancels later work.
+- `copyfast_realtime_stream_gateway.py`: integrates actual ingress, existing
+  session claims/leases and accounting inputs. Reconnect joins the same claim;
+  stale send completion cannot detach or poison a successor's dedupe cache.
+  Stop cancels queued and running work. Malformed controls are ignored safely;
+  unexpected exceptions cancel work before exiting.
+- Four finite seams in the existing realtime router: new-session URL opt-in,
+  Stop cancellation before existing finalization, optional socket parameter,
+  dispatch after existing authentication/owner checks. Legacy JSON forward and
+  the old socket body remain unchanged.
+- Existing VAD-confirmed silence sends empty PCM to canonical ASR no-op.
+  Unknown failed/empty ASR remains failure; no paid retry loop.
+- Successful accounting still uses the existing text counters and canonical
+  settlement function. Moving emission earlier does not count partial text as
+  successful processing, ACK or charge. No price/ledger formula is duplicated.
+
+## Empirical verification
+
+All unit tests use in-process/fake transport and no real providers.
+
+| Gate | Observed result |
+|---|---|
+| Transport RED → GREEN | 22 missing-consumer failures → 22 passed |
+| Bounded order RED → GREEN | 6 missing-pipeline failures → 6 passed |
+| Actual socket first RED → GREEN | 5 missing-entry failures → 5 passed |
+| Review defects | old-send success/failure race:2 RED; malformed-control orphan:1 RED; fixed and regression-tested |
+| Final transport/pipeline/socket | 40 passed,2 dependency warnings |
+| Wider readiness/persistence/history | 62 passed,4 subtests passed,3 dependency warnings |
+| Historical/source-protection Node | 22 passed; original151-source assertion retained |
+| Python compile of four runtime files | Exit0 |
+| git diff --check | Exit0 |
+
+Source compatibility is a pinned finite inverse of exactly four reviewed router
+edits, fixture SHA256
+`be161d47eb0f9804b215fe3bbba536116bc1db438de1c957c431f5d59afe1146`.
+The original native-label/readiness fixtures and assertions remain unchanged.
+Positive, idempotence, outside-byte preservation, partial/change/duplicate
+mutations run in JS/Python. No source pin is broadly regenerated to accept code.
+
+## Tester, delivery and original acceptance
+
+Reuse Issue675 and the existing SubDub tester workspace. Cases are in
+`KIEM-THU/DANH-SACH-CASE.md`; current-vs-original docs distinguish candidate
+behavior from production. Optional Projects access lacks read:project; do not
+reauthenticate or create duplicate infrastructure just for this patch.
+
+- [x] Diagnose measured backlog and deliver Bot early-event dependency.
+- [x] Web transport, order/bounds, real socket claims/Stop/reconnect tests.
+- [x] Fix independent review defects before push.
+- [x] Preserve original historical assertions with exact finite compatibility.
+- [ ] Commit then single sync/rebase onto current main; reverify combined source.
+- [ ] Refresh/verify source evidence and exact-head CI; merge sequentially.
+- [ ] Exact-SHA Web-only deploy, drift/health/source/service verification.
+- [ ] Authorized bounded visible video; actual text/audio/artifact/timing inspection.
+- [ ] Original LIVE-A/B/C/D, quality, controls, exports and stability acceptance.
+
+PROVIDER_CALLS_FOR_THIS_PATCH_TESTS=0.
+MANUAL_WALLET_MUTATIONS=0. WEB_DEPLOY=NO. LIVE_PASS=NO.
+Historical real-video processing did use providers; exact count remains UNKNOWN.
+Do not close the goal from these unit tests, Bot deployment or service health.
