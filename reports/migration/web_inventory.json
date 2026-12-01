@@ -10467,7 +10467,7 @@
         "copyfast_admin_document_archive.py",
         "copyfast_admin_erp_navigation.py"
       ],
-      "occurrences": 1286,
+      "occurrences": 1287,
       "provider": "PayOS"
     },
     {
@@ -10565,6 +10565,7 @@
         "docs/reports/shared-select-labels-20261120.md",
         "docs/reports/vault-customer-copy-20261119.md",
         "docs/reports/video-inner-first-three-20261110.md",
+        "docs/reports/voice-upload-selection-prepush-20261202.md",
         "reports/audit/MEDIA-AUDIO-READ-FEEDBACK-20261121.json",
         "reports/audit/MEDIA-COLLECTION-LOCALE-20261120.json",
         "reports/audit/MEDIA-DETAIL-CUSTOMER-COPY-20261121.json",
@@ -10579,10 +10580,9 @@
         "reports/audit/R218-MUSIC-SFX-INTERACTION-QA-20261023.json",
         "reports/audit/R218-PR661-MAIN-COMPAT-QA-20261023.json",
         "reports/audit/R218-SUBDUB-AUTHORING-READINESS-QA-20261024.json",
-        "reports/audit/R218-SUBDUB-EMPTY-REVIEW-QA-20261024.json",
-        "reports/audit/R218-SUBDUB-INPUT-FONT-QA-20261024.json"
+        "reports/audit/R218-SUBDUB-EMPTY-REVIEW-QA-20261024.json"
       ],
-      "occurrences": 90,
+      "occurrences": 91,
       "provider": "Gemini"
     },
     {
@@ -18871,39 +18871,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 794,
-  "source_files_scanned": 794,
-  "source_fingerprint_sha256": "5067a2c963755913bd197e0022541fd56be716a4b158a267fce0b50366aab2eb",
+  "source_files_discovered": 796,
+  "source_files_scanned": 796,
+  "source_fingerprint_sha256": "870a9cb8e3e5a025798eb83f261315c70c5f2d6fc49180290a2a4cb8c1a24da1",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36456,
+      "line": 36457,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36772,
+      "line": 36773,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36120,
+      "line": 36121,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36369,
+      "line": 36370,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35741,
+      "line": 35742,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36033,
+      "line": 36034,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19143,7 +19143,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37892,
+      "line": 37893,
       "path": "/features"
     },
     {
