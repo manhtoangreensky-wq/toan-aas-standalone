@@ -1,0 +1,11 @@
+{
+  "base_sha": "c87640a67481b6e3e48ef0e93b90acdee2961933",
+  "candidate_sha": "644fd1c9d73807c9092c525fc5e1363fe921dd4d",
+  "records": [
+    {
+      "path": "static/portal/portal.js",
+      "before": "        presetAriaLabelKey: field.presets ? \"voiceUi.field.speed.presetLabel\" : undefined,\n        emptyLabel: field.emptyLabel || field.name === \"default_voice_gender\" ? voiceUiText(`field.${field.name}.empty`, field.emptyLabel || \"\") : undefined,",
+      "after": "        presetAriaLabelKey: field.presets ? \"voiceUi.field.speed.presetLabel\" : undefined,\n        presets: field.name === \"speed\" && Array.isArray(field.presets)\n          ? field.presets.map((preset) => (preset && typeof preset === \"object\" && !Array.isArray(preset)\n            && (preset.labelKey === \"option.speed.0.85\" || preset.labelKey === \"option.speed.1.0\" || preset.labelKey === \"option.speed.1.2\")\n            ? { ...preset, labelKey: `voiceUi.${preset.labelKey}` }\n            : preset))\n          : field.presets,\n        emptyLabel: field.emptyLabel || field.name === \"default_voice_gender\" ? voiceUiText(`field.${field.name}.empty`, field.emptyLabel || \"\") : undefined,"
+    }
+  ]
+}

@@ -92,6 +92,17 @@ jobs:
 
       - name: Video Studio locale and navigation presentation regressions
         run: |
+          node --test tests/voice-library-natural-guidance.test.mjs
+          node --test tests/voice-library-natural-guidance-history.test.mjs
+          node --test tests/voice-library-history-memo.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_library_natural_guidance_historical.py
+          node --test tests/voice-natural-guidance.test.mjs
+          node --test tests/voice-natural-guidance-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_natural_guidance_historical.py
+          node --test tests/voice-speed-preset-locale.test.mjs
+          node --test tests/workspace-draft-stale-session.test.mjs
+          node --test tests/workspace-current401-history.test.mjs tests/workspace-draft-native-alias-history.test.mjs tests/workspace-draft-feedback-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_workspace_current401_historical.py tests/test_workspace_draft_native_alias_historical.py tests/test_workspace_draft_feedback_historical.py
           node --test tests/auth-toggle-contrast-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_auth_toggle_contrast_historical.py
           node --test tests/auth-native-validation-locale.test.mjs tests/auth-native-validation-events.test.mjs tests/auth-native-validation-history.test.mjs

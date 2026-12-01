@@ -1,5 +1,128 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu mới nhất 01/12/2026 — hướng dẫn và thư viện giọng
+
+VNG01 đã giao bằng PR843/commit32ae94bb, CI46569221475 và phát hành
+Web46596100170; bằng chứng thực và tài nguyên đúng bản. Các mục
+VNG01 chờ phát hành bên dưới là checkpoint lịch sử.
+
+Library02 đang kiểm nguồn38e10da3, chưa phát hành: giữ danh sách giọng,
+trạng thái tải, quyền nghe, kết quả theo từng việc và việc không tự chuyển
+giọng sang công cụ khác. Chỉ tám câu cố định được viết tự nhiên ở VI/EN/ZH.
+Không xóa chức năng, thêm tệp/nghe thử giả hay hứa dịch vụ đã xử lý xong.
+Primary55/bundle16 và native12 trang/24 chữ/18 ảnh đạt; historyJS11/
+Node263/Python65 đạt; cổng phát hành còn mở. Nguồn gốc/điều kiện so sánh nằm trong spec/phiên
+Tester Library02, cùng Issue689/comment7303916474. Goal vẫn ACTIVE.
+
+## Mốc đối chiếu01/12/2026 — PR842 đã giao, lời hướng dẫn kế tiếp
+
+PR842 đã merge/runtime1d42e089, CI46524563841/deploy46548574647 cùng
+bằng chứng nguồn/dịch vụ/health/tài nguyên đạt. Không thay chức năng
+gốc; chỉ xác nhận lại phiên trước đưa tab cũ về đăng nhập an toàn.
+Phần pending của đợt này bên dưới được giữ làm lịch sử.
+
+| Chức năng gốc giữ nguyên | Chữ hiện tại | Đợt tám lời hướng dẫn |
+|---|---|---|
+| Chọn giọng/tốc độ/âm lượng | Có diễn giải máy chủ, xác minh, phạm vi hỗ trợ | Đề xuất ngắn gọn cách chọn, giữ nguyên giới hạn và lựa chọn |
+| Đặt tên/tải mẫu với quyền sử dụng | Có câu giải thích hệ thống cấp tên, kiểm quyền | Đề xuất tên tùy chọn, giữ quyền/đồng ý và điều kiện tải mẫu |
+| Chép lời/chọn ngôn ngữ | Có mô tả kiểm tra/xác nhận nội bộ | Đề xuất chọn tệp hợp lệ và Tự nhận diện khi chưa rõ ngôn ngữ |
+
+Đối chiếu `VOICE-NATURAL-GUIDANCE-01` đã có15ca nguồn thật đạt sau
+12lỗi chữ, đúng8dòng từ điển. Giao diện thật24ca/60help/24PNGđãđạt
+cógiớihạntrên9ca07c85;pháthànhvẫnmở. Không làm mất quyền, tự bật dịch vụ hoặc hứa
+đầu ra. Spec `2026-12-01-voice-natural-guidance.md`, Issue689/
+comment7290427857. Toàn mục tiêu và các cổng rộng hơn giữ mở.
+Tươngthíchtestlịchsửsauđổi8câuđãkhôiphục137JS/77Pyđạt;không
+revertcâuchữmới,chỉnholdexpectedhaycoiCIđầuthấtbạilàappđãpháthành.
+
+## Đối chiếu hiện hành 01/12/2026 — phiên Workspace sau đăng xuất
+
+Giữ nguyên mọi nguồn/tính năng gốc bên dưới. Không thêm sản phẩm hay
+thay cơ chế auth. Các dòng cũ ghi VSP chưa phát hành/runtime PR840
+đã bị thay bởi PR841: CI46493948101/deploy46499526611,
+merge/runtime `d987a9f8817bdf77991a1fa06f10d710b433ae4f`,
+tree `cbf41d0385c1b1f40ffbb9952719509f66a928e0`.
+
+| Yêu cầu đã có | Hiện trạng trước bản sửa này | Đối chiếu có bằng chứng |
+|---|---|---|
+| Danh sách riêng tư không giữ dữ liệu cũ khi đọc lỗi | Loader xóa cards/listing, chuyển failed khi native drafts401 | Quan sát Workspace trước sửa giữ; không toast thành công mới |
+| Phiên đã đăng xuất không được tiếp tục trông như còn đăng nhập | Workspace vẫn giữ authenticated/email cũ sau401 | Lỗi UI được khóa trong cùng SPEC_ID; test25ca cho BASE7đạt/18lỗi thiếu auth-read |
+| Phiên hợp lệ và lỗi mạng/quyền phải được phân biệt | Một drafts401 không đủ chứng minh account đã hết phiên | Đã tích hợp2đoạn AG,25/25GREEN; đọc auth/me một lần hữu hạn, chỉ current authority401 mới handoff login |
+| Ngôn ngữ và đường quay lại được giữ an toàn | Có public locale allowlist và validator return-target hiện tại | Chỉ next `/workspace` hoặc `/dashboard` + langVI/EN/ZH; không đổi policy/URL từ dữ liệu tùy ý |
+| Nội dung giọng đọc không rò sang phiên đã kết thúc | Voice native refresh hợp lệ giữ giá trị; sau logout/auth401 xóa script/tên và khóa form | Lượt riêng VI390×844 có haiPNG/hostSTOP0/0lỗi; không phải full auth/alllocale/live |
+
+Hai lỗi kiểm tra Python có sẵn trước đợt này (VM thiếu
+featureCatalogText; chuỗi Dashboard cũ) giữ nguyên để so sánh, không
+được ghi thành lỗi mới. Node liên quan79đạt; Python66đạt/2lỗi nền.
+Tham chiếu spec `2026-12-01-workspace-current401-handoff.md` và Issue689/
+comment7289759213. Bản sửa mới25GREEN;4lệchNode/6lệchPython lịch sử
+đã khôi phục bằng adapter test-only, giữ fixture/kỳ vọng: kết quả cuối
+từngcase80Node/122Python đạt (hai lỗi Python nền ngoài nhóm giữ nguyên).
+NativeVI390×844 trên42b43c65 đãđạt handofflogin đúnglang/next,
+passwordrỗng/nooldactor/nofalse-success,2PNG/5hash/hostSTOP0/0lỗi.
+ChưaCI/merge/deploy/signedproduction. Mọi dòng PASS trước đó chỉ thuộc bằng
+chứng và phạm vi được ghi, Motion LAST.
+
+> **Đối chiếu bổ sung VSP:** Yêu cầu gốc VO-04 và mục VO-03/04/05 trong `docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md` đòi nhãn preset theo locale cả ở cây trợ năng. Candidate `644fd1c9` nay đạt9ca mới và6góc nhìn/tương tác thật `VI/EN/ZH × tts/saved`,6PNG/3hostSTOP0; history71Node/51Python đạt0lỗi. Không biến bằng chứng này thành toànVoice/fullAX hay đầu ra audio đạt.
+>
+> Phần native chờ của bảng cũ bên dưới được thay bằng số đo trên; VSP chưa push/CI/PR/merge/deploy. Runtime vẫn PR840 `c87640a6`. Bản sửa vẫn chỉ6dòng, mọi giá trị/chữ ký/route/action/auth/draft/backend/provider/ví và toàn bộ lịch sử gốc giữ nguyên; Motion LAST.
+
+## Đối chiếu cập nhật 30/11/2026 — `VOICE-SPEED-PRESET-LOCALE-01` (ứng viên cục bộ `644fd1c9`)
+
+> **Giữ nguyên lịch sử gốc:** Không tạo danh sách tính năng ban đầu mới; toàn bộ bảng và lịch sử gốc bên dưới được giữ nguyên. Bảng ngắn sau chỉ đối chiếu nguồn trước (`BASE c87640a6`, PR #840 đã giao) với ứng viên cục bộ `644fd1c9` trên nhánh `codex/voice-speed-preset-locale-20261130`.
+
+| Hạng mục đối chiếu | Nguồn trước đây (BASE `c87640a6` / PR #840 đã giao) | Ứng viên cục bộ (`644fd1c9`) & bằng chứng đo |
+|---|---|---|
+| Nhãn gợi ý tốc độ VI/EN/ZH (Captions) | `static/portal/portal-i18n.js` đã có đủ 9 mục `voiceUi.option.speed.*`, nhưng adapter trong `renderFormCard` giữ nguyên khóa tương đối `option.speed.*` ở `presets`, làm ảnh EN/ZH hiện `"Chậm (0,85×)"`. Test mới `tests/voice-speed-preset-locale.test.mjs` trên BASE cho RED **`9 = 3 PASS / 6 caption FAIL / 0 skip`** (`998.078ms`, exit 1). | `static/portal/portal.js` (+6 dòng trong Voice adapter `20 -> 26` dòng) chỉ ánh xạ 3 khóa hữu hạn `option.speed.0.85` / `1.0` / `1.2` trên `field.name === "speed"` sang `voiceUi.*` trong object mới. `node --check` exit 0; trong lô 7 tệp Node (`1361.0542ms`, exit 1), `tests/voice-speed-preset-locale.test.mjs` đạt **`9/9 PASS`**, tổng lô **`66 = 63 PASS / 3 FAIL / 0 skip`** (3 FAIL là lỗi cũ có sẵn ở `tests/voice-stt-form-presentation.test.mjs` `vi/en/zh`, `ReferenceError: normalizePath is not defined`; BASE bất biến cho **`27 = 24 PASS / 3 FAIL hệt / 0 lỗi mới`**, `140.2459ms`). |
+| Giá trị, hình dạng & bảo toàn (Protected values/shape) | PR #840 (`574e9f6b` -> `c87640a6`, `voice_tts`, `/voice/create -> /voice/tts`) và 6 dòng SDFL (`EN 3 PASS` + `ZH 3 PASS` cho `AC1`–`AC3`, `VI 3 PASSED_HELD`, 2 host tạm `exitCode=0`, 4 PNG chỉ làm bằng chứng phụ) giữ nguyên giá trị tốc độ, `volume 0`, `male`, Unicode/newline; 3 ca bảo vệ trong test mới PASS sẵn trên BASE. | Bảo toàn nguyên `["0.85","1.0","1.2"]`, `min=0.1`/`max=2`/`step=0.05`, 1 `<input name="speed">` (không thêm `name` vào `<select>`), `volume 0`, `safeText` thoát HTML, không đột biến object gốc/preset ngoài `speed`/khóa lạ/dạng tuple-số-chuỗi, không sửa từ điển, action, draft, route, auth hay API. |
+| Bằng chứng phát hành & phạm vi mở (Release proof) | PR #840 đã giao (CI `46435311598` 18 trang/456 PNG hashes; Web deploy `46442156577` thực trên `toanaas-web.service`/`toanaas-bot.service`/`nginx.service` + kiểm tra chỉ-đọc sau deploy; SDFL `SDFL-NATIVE-SIX-20261130` giữ 6 dòng cục bộ, không deploy mới, không đổi file app). | Đã commit cục bộ `644fd1c9d73807c9092c525fc5e1363fe921dd4d` (`tree 52099156f7958a35f521fbe5c9f1aea52ba79cf2`, 2 tệp sạch); **chưa push, chưa PR, chưa CI, chưa merge, chưa deploy mới**. **Đề xuất native helper vẫn đang chạy, chưa có bằng chứng native caption mới** (runtime vẫn giữ `c87640a6`). |
+
+- **Tham chiếu:** `tests/voice-speed-preset-locale.test.mjs` (229 dòng), spec dự kiến `docs/superpowers/specs/2026-11-30-voice-speed-preset-locale.md` (**chưa tạo**), Issue #689 / comment `7284086417` (3585 ký tự), PR #840 receipt & `SDFL-NATIVE-SIX-20261130` (Issue #689 comment `7278444064`, PR #840 comment `7282790696`).
+- **Mở (OPEN) & khóa phạm vi:** toàn locale rộng hơn, full auth / races / 401 / canonical ordering, full AX, responsive / thiết bị, Safari, offline, signed prod, `R217-03` (`SOURCE_GREEN_RUNTIME_OPEN`/`W3OPEN`) và **Motion LAST** giữ MỞ. Không thay đổi Bot / engine / provider / ví / PayOS / ENV / backend / workflow / dữ liệu thật (`PROVIDER_CALLS=0`, `WALLET_MUTATIONS=0`, `PRODUCTION_DATA_WRITES=0`).
+
+
+## Cập nhật đối chiếu `AUTH-WORKSPACE-SAVED-DRAFT-01` (candidate `3ac25778`, chưa phát hành)
+
+- **Bối cảnh & ranh giới**: Issue `689` (comment `7278444064`), nhánh `codex/workspace-draft-native-alias-20261130`, BASE `0855b7ca7840a4420fd437397a00bba804092ff8` → candidate nội bộ `3ac2577817401fa4a330437d226b4407768e18d8` (tree `632f6f39673d9fae71dd6fb3a553afba03419533`). Chỉ sửa 2 khối trong `static/portal/integration.js` (`+10/-5` dòng) cho bản nháp Web-only; **không** thêm engine, provider, auth, CSRF, payment/ví, Bot hay chữ UI khách hàng mới, và **không** tuyên bố bản nháp đồng bộ Bot chuẩn.
+
+| Luồng chức năng | Trước (`BASE 0855b7ca`) | Hiện trạng candidate (`3ac25778`, cục bộ) |
+|---|---|---|
+| Native Save (`/voice/tts`) | `workspaceDraftFeatureForRoute` chỉ khớp route tuyệt đối; form `/voice/tts` không khớp catalog `/voice/create` nên bấm Lưu phát sinh `0 POST` nháp sau 12s. | Giữ ưu tiên khớp tuyệt đối; fallback qua `FEATURE_BY_PATH` khi `web_workspace_draft_supported === true` và đạt regex khóa → UI Lưu tạo `1 POST` và thẻ Web-owned DB có `id` (AC1 PASS). |
+| Resume đúng form chính | DTO `Resume` dùng khóa RAM alias `/voice/create` trong khi form TTS chính cần `/voice/tts`. | Chỉ `voice_tts` + `/voice/create` quy đổi nhất quán về `/voice/tts` cho khôi phục/lịch sử/merge → `GET` chi tiết 1 nạp đủ Unicode/xuống dòng/nam/`0.85`/`0` vào đúng `/voice/tts` (AC2 PASS). |
+| Hard reload giữ bản nháp | Chưa lưu được bản nháp từ form native `/voice/tts` nên không có trạng thái Web-owned DB giữ lại sau reload. | Hard reload xóa RAM/mặc định (cùng tài khoản, không xóa storage thủ công), danh sách server còn thẻ và `Resume` (`GET` chi tiết 2) khôi phục nguyên giá trị đã lưu (AC3 PASS). |
+
+- **Bằng chứng kiểm chứng & giới hạn**: App JS **72 PASS / 0 FAIL / 0 SKIP** (`1630.5458 ms`, test cap 280 dòng); Native Chrome VI `390x844` (light/reduced) **3 AC PASS** (`1 POST + 2 GET`, 2 PNG `38834` bytes cùng hash `baf1e36a6d4b8b0b7e6812b06a5dd371d80eaa3574ea881794ceab22d1173c55` nên không chứng minh 2 góc nhìn/tương phản/motion). Tách biệt hồi quy lịch sử: Node **380 PASS** (`2868.8613 ms`) và `LATEST_BEFORE_DISPATCH` AG Python R2 **283 PASS / 0 FAIL** (`11.14s`, thay trạng thái chờ R2 trước đó sau R1 `229 PASS / 54 FAIL`; không chạy lại app/native/Node).
+- **Trạng thái giao hàng & phần mở**: Chưa push/PR/CI/merge/deploy; runtime LIVE gần nhất vẫn là **`c9200c31`** (PR838; PR839 `DOCS_ONLY` không deploy mới); `SIGNED_UI_LIVE: NOT_TESTED`. Giữ nguyên bằng chứng WDR/WLE cũ, lịch sử bên dưới và toàn mục tiêu còn `OPEN` (`R21703`, `SOURCE_GREEN_RUNTIME_OPEN`, `W3 OPEN`, `Motion LAST`, EN/ZH saved-drafts, full auth/race/401/Safari/AX/responsive/offline/provider/motion).
+
+> **Mốc cập nhật đối chiếu chức năng — 30/11/2026 (`WORKSPACE-LOCALE-EVIDENCE-DOCS-01`, `DOCS_ONLY`)**: làm rõ ranh giới sửa đổi WDR và bằng chứng locale EN/ZH mới nhất; giữ nguyên toàn bộ nội dung và lịch sử gốc bên dưới.
+
+- **Bản sửa phản hồi đọc Workspace (`PR #838`, HEAD `7b3818e9eb87bd2700887c3681bf1c1acff94ddc` → runtime `c9200c31a98ab3d6e1410b7d082701cb43be683c`)**: chỉ sửa cách phản hồi giao diện khi đọc bộ lọc thất bại tại đúng `3` khối caller (+`36` dòng trong `static/portal/integration.js`, tổng `21` tệp kèm `26` unit test app mới); **không** đổi cơ chế đọc/lưu dữ liệu, helper dùng chung, API, retry, auth/CSRF, CSS, locale, backend, ví, Bot, route-engine, provider, ENV hay workflow.
+- **Số liệu kiểm chứng WDR & LỆCH**: unit app đạt `57` Node test riêng (`26` mới thay cho `5 PASS / 21 FAIL` trên `a1f62392` + `31` sẵn có; tách riêng với bộ bộ kiểm khôi phục cục bộ `374` Node / `251` Python và metadata `202` dòng / `1` target Python); `1` lượt Chrome `390x844` VI (nền tối/giảm chuyển động) ngắt mạng đọc filter qua `3` GET retry / `4` lượt thử cho card lỗi thật (`falseSuccess = false`), `Làm mới` phục hồi đạt (`2` PNG, `0` unowned/host error); CI cuối `46406762781` (`18` trang, `456/456` bản ghi auth, `456` PNG) và deploy web-only `46412844593` `SUCCESS`. LỆCH: **`SIGNED_WORKSPACE_PRODUCTION = NOT_TESTED`**; `2` test thứ tự phản hồi gốc là `NOT_REACHABLE_BY_FILTER_UI / NOT_MEASURED`.
+- **Bằng chứng mới xác minh hành vi bản nháp RAM hiện có theo locale EN/ZH, không phải tính năng server-draft mới**: chạy trên cùng nguồn `7b3818e9eb87bd2700887c3681bf1c1acff94ddc` tại localhost cô lập (`Chrome 390x844`, Issue `#689` comment `7275406471`) cho đúng **12 dòng AC mới** (`Music EN/ZH` × `3` AC nền tối, `Voice EN/ZH` × `3` AC nền sáng; `16` PNG kiểm tra chữ ký/byte/hash gồm `8` sản phẩm + `8` auth scaffold, xem mắt `4` ảnh). Tài khoản QA tạm ghi preference qua CSRF chuẩn và đọc lại locale/từ điển/`html lang`/URL (URL lang không đứng một mình làm bằng chứng) xác nhận: tách nháp RAM theo sản phẩm (`Voice` giữ `volume 0`, `Music` giữ nguyên byte Unicode/xuống dòng), reload xóa RAM về mặc định, đăng xuất UI sang tài khoản B không rò giá trị A và giữ nháp B khi đổi chế độ; không gọi save/estimate/confirm/provider.
+- **Ranh giới giữ mở & trạng thái `DOCS_ONLY`**: các mốc VI `3`/sản phẩm, keyboard (`30` / `462` tên / `432` Tabs / `30` PNG), hydration (`6` / `18` trường / `6` PNG) và ATC lịch sử (`167/4/3`, `601/52`) giữ `PASSED_HELD` (không chạy lại); ảnh không chứng minh contrast/AX/motion (ảnh Voice EN đang chuyển khung); scaffold auth bootstrap VI không phải full auth EN/ZH; vẫn mở server-saved draft (read/write/order/race), expiry/401, session/route races, Safari/thiết bị thật/full AX/motion/provider, `R21703 SOURCE_GREEN_RUNTIME_OPEN`, `W3 OPEN`, `Motion LAST`. Nhánh `codex/workspace-locale-evidence-20261130` chỉ là tài liệu (`verify = NOT_RUN`), không thay đổi chức năng hay runtime Web `c9200c31a98ab3d6e1410b7d082701cb43be683c`.
+
+---
+
+## Điểm kiểm tra WDR-OPS R1 (30/11/2026) — Đối chiếu gốc và hiện tại về phản hồi đọc bản nháp
+
+Không thêm sản phẩm mới hay tính năng xác thực mới; thay đổi chỉ bổ sung `36` dòng tại `3` khối caller trong `static/portal/integration.js` (bao phủ `4` thao tác `filter`, `filter-clear`, `page`, `refresh`) trên candidate cục bộ `a98cd6a03a6e642861caeeff13d1ab3b1dc5f4b2` (so với `BASE` `a1f62392024f1d567c80e2e82efd778c2d27ccb8`), giữ nguyên toàn bộ bằng chứng chức năng lịch sử bên dưới.
+
+| Kịch bản đọc danh sách bản nháp | Trạng thái gốc (`BASE` `a1f62392`) | Trạng thái hiện tại trên candidate (`a98cd6a0`) | Ghi chú phạm vi & kiểm chứng |
+|---|---|---|---|
+| Phản hồi thành công mơ hồ khi `hydrateWorkspaceDrafts` trả về `[]` | `hydrateWorkspaceDrafts` trả `[]` cho cả rỗng hợp lệ, lỗi đọc và dữ liệu cũ; cả `3` caller luôn báo thành công bất kể trạng thái đọc. | Caller bắt request epoch kế tiếp, session epoch và đường dẫn trước `await`; sau `await` chỉ báo thành công khi `workspaceDraftRequestIsCurrent === true` và `workspaceDraftReadState === "ready"`. | Sửa đúng `3` khối caller; hàm `hydrateWorkspaceDrafts`, giá trị trả về `[]`, API, auth/CSRF, retry, CSS, backend, provider và ví không đổi. |
+| Trạng thái rỗng hợp lệ (`ready-empty`) | Khi lần đọc hiện tại hoàn tất với trạng thái sẵn sàng nhưng không có bản nháp (`[]`), giao diện vẫn xử lý như hoàn tất bình thường. | Giữ nguyên không đổi: nếu `workspaceDraftRequestIsCurrent === true` và `workspaceDraftReadState === "ready"`, trạng thái rỗng hợp lệ vẫn báo thành công như gốc. | Không tạo quy trình hay màn hình mới; giữ nguyên hành vi kỳ vọng cho danh sách trống hợp lệ. |
+| Đọc thất bại và thao tác thử lại (`retry`) | Đọc thất bại trả `[]` khiến thông báo thành công sai xuất hiện cùng trạng thái lỗi (trình duyệt cục bộ `BASE` thoát mã `1`); thao tác thử lại thành công. | Đọc thất bại sau khi hết `3` lần thử lại GET (`4` lần gọi mạng) chỉ hiện thẻ lỗi, `falseSuccess = false`, không có toast thành công trước khi thử lại; bấm thử lại giữ nguyên cơ chế và đọc thành công. | `26` unit case mới đạt trên candidate (`BASE` `5` đạt / `21` lỗi), cộng `31` case Node hiện có = `57` case Node đạt; đo trình duyệt cục bộ `1` kịch bản lọc đạt (`exit 0`). |
+
+- **Giới hạn & trạng thái triển khai:** `2` kịch bản thứ tự phản hồi vẫn chưa đo được qua giao diện lọc (`NOT_REACHABLE_BY_FILTER_UI` / `NOT_MEASURED`), và `26` unit case chưa đo race route/session thực tế hay phân trang; auth mở rộng, AX, responsive, thiết bị thật, Safari, offline/cache và production có đăng nhập còn mở, toàn mục tiêu giữ `ACTIVE` (motion để sau cùng). Toàn bộ kết quả là **cục bộ**, chưa có PR mới, CI hay deploy cho candidate; production hiện vẫn ở PR `835` (`88e3a630`, khác hợp lệ với `main` `a1f62392` sau PR `837` chỉ sửa tài liệu).
+
+## Cập nhật đã giao — 30/11/2026
+
+- **Bản chất thay đổi (chỉ hiệu chỉnh hiển thị)**: Trong PR #835, phần mã ứng dụng **chỉ là một hiệu chỉnh hiển thị (presentation correction)**, chỉ đổi đúng 1 cặp CSS từ Antigravity 4.0 Extra High (PR còn có phần tài liệu và test); **không thêm tính năng xác thực mới và không thay đổi quy tắc kiểm tra mật khẩu (password validation)**, đồng thời không thay đổi auth, provider, ENV, Bot, engine, ví, PayOS hay dữ liệu production.
+- **Trạng thái & mã commit (`DELIVERED_BOUNDED`)**: PR #835 đã merge và deploy lên Web runtime ở phiên bản `88e3a6305cbf3427bf74f44ae35da65ae9d83e75` (tested HEAD `89d426c9ee5b7b7b6711b65bd906f0642a002b34`), không có thay đổi ứng dụng nào thêm. Trạng thái phạm vi hẹp `DELIVERED_BOUNDED` chỉ thay thế phần trạng thái chờ giao của PR #835 / đợt hiệu chỉnh màu hẹp này, không thay thế các mục chờ khác không liên quan trong lịch sử cũ; toàn bộ lịch sử cũ được giữ nguyên.
+- **Bằng chứng CI & deploy**: CI run `46323499511` thành công 2 nhóm (18 trang, 456 bản ghi, 456 hash PNG thực tế). Web deploy run `46327203510` khớp chính xác 8 hash mã nguồn/dịch vụ/health và đối chiếu tài nguyên public `8+8+17`.
+- **Kiểm tra sau deploy & biên nhận**: Kiểm tra thực tế sau deploy ghi nhận 8 view, 24 mẫu hover ổn định hoặc Tab focus thật, 8 PNG, 0 lỗi và 0 lượt submit. Biên nhận công khai tại Issue #689 (comment `7263620197`) và PR #835 (comment `7265082303`) khớp đúng `1184` ký tự; 4 checkbox trên PR đã đánh dấu sau khi đọc lại đối chiếu.
+- **Đối chiếu kiểm thử cũ & CI recovery**: Kết quả local cũ đã đối chiếu với bản nền trước sửa `04ff62e2` (`167 PASS / 4 FAIL / 3 setup ERROR`) vẫn được giữ nguyên trung thực. Đợt khôi phục CI (`601 Node / 52 Python PASS, 0 FAIL`) chỉ sửa cấu phần test (`test-only`), không sửa mã ứng dụng.
+
 ## 30/11/2026 — Màu Hiện/Ẩn, không đổi cách dùng mật khẩu
 
 Đối chiếu CSS/actualChrome tạiBASE04ff62e2(PR834đãgiao).

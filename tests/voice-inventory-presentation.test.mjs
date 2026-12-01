@@ -3,9 +3,10 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import {sharedSelectLabelsHistoricalSource} from './helpers/shared-select-labels-snapshot.mjs';
+import {voiceLibraryNaturalHistoricalSource} from './helpers/voice-library-natural-guidance-historical.mjs';
 
 const source=fs.readFileSync('static/portal/portal.js','utf8');
-const catalog=fs.readFileSync('static/portal/portal-i18n.js','utf8');
+const catalog=voiceLibraryNaturalHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
 function section(start,end){const a=source.indexOf(start),b=source.indexOf(end,a);assert.ok(a>=0&&b>a);return source.slice(a,b);}
 function fn(name){const a=source.indexOf(`  function ${name}(`);assert.ok(a>=0,name);return source.slice(a,source.indexOf('\n  }',a)+4);}
 // The escape helper ends before the next function; preserve its real body.

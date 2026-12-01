@@ -6,13 +6,17 @@ import subprocess
 import pytest
 
 from tests.helpers.logout_locale_historical import logout_locale_historical_source as inverse
+from tests.helpers.workspace_draft_feedback_historical import workspace_draft_feedback_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "static/portal/integration.js"
 BASE = "65a58a9292ffed64729e3005c480aa2a991f6397"
 FIXTURE = json.loads((ROOT / "tests/fixtures/logout-locale-history.json").read_text(encoding="utf-8"))
 BEFORE = subprocess.check_output(["git", "show", BASE + ":" + FILE], cwd=ROOT).decode().replace("\r\n", "\n")
-AFTER = (ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n")
+AFTER = workspace_draft_feedback_historical_source(
+    (ROOT / FILE).read_bytes().decode("utf-8"),
+    FILE,
+).replace("\r\n", "\n")
 
 
 @pytest.mark.parametrize("ending", ["\n", "\r\n"])

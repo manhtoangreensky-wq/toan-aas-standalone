@@ -1,5 +1,48 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — thư viện giọng và kết quả, 01/12/2026
+
+Đọc `PHIEN-VOICE-LIBRARY-NATURAL-20261201.md`, các case VNL và spec
+Library02, cùng Issue689/comment7303916474. Chỉ kiểm tài khoản/SQLite
+tạm ở localhost; không dữ liệu thật, không tạo giọng/xem báo giá/tải mẫu.
+Kiểm saved/outputs ở VI/EN/ZH, 390×844 và1440×900. Native12 trang/
+24 chữ/18 ảnh đã đạt; bốn nhánh ready/loading khác chỉ có unit proof.
+Không giả dữ liệu hay bật dịch vụ để ép đạt. Python history65 đã đạt
+sau đúng R2; cổng phát hành còn mở. Không chạy lại native hay primary
+đã đạt chỉ để cộng số.
+PR843/VNG01 đã giao32ae94bb; các dòng pending của nó bên dưới là lịch sử.
+Toàn goal ACTIVE; motion làm cuối.
+
+## Phiên hiện tại — tám lời hướng dẫn Giọng nói,01/12/2026
+
+Đọc `PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md`, caseVNG trong
+`DANH-SACH-CASE.md`, spec `2026-12-01-voice-natural-guidance.md`,
+cùngIssue689/comment7290427857. Kiểm đúng ba ngôn ngữ trên bốn màn
+Giọng nói, mobile390×844/desktop1440×900. Không gửi tạo giọng/tải mẫu/
+xem báo giá hay dùng dữ liệu/tài khoản thật. Chỉ DB/tài khoản tạm.
+Mười lăm ca mới đã đạt sau12lỗi chữ; không đổi nút/chức năng/quyền.
+Native24ca/60help/24PNGđãđạttrên9ca07c85,0lỗi/hostSTOP0;
+phát hành vẫn mở. Các bộ cũ giữ lỗi nền đúngID.
+PhiênWSH phía dưới đã giaoPR842/runtime1d42e089 với receipt riêng;
+các dòng phát hành mở cũ là lịch sử. Whole goalACTIVE, MotionLAST.
+CIđầuVNGbắt3phépso toàndictionaryepochcũ;khôiphụcbằngfinite8row
+inverse,giữmọioldassertions. Final137JS/77Pyđạt0lỗi/0skip;testmới
+khôngthaythếkiểmgiaodiện24ca đãgiữ. ChờCInewHEADtrêncùngPR843.
+
+## Phiên hiện tại — tab bản nháp còn mở sau đăng xuất,01/12/2026
+
+Đọc `PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md`, case WSH trong
+`DANH-SACH-CASE.md`, cùng Issue689/comment7289759213.
+Mục tiêu: đăng xuất ở tab khác rồi làm mới thư viện ở tab cũ phải về
+đăng nhập khi máy chủ xác nhận hết phiên, giữ ngôn ngữ/nơi quay lại.
+Lỗi mạng/quyền không được tự đẩy khách còn phiên hợp lệ ra ngoài.
+Chỉ dùng tài khoản/DB tạm ở localhost, không mật khẩu hay dữ liệu khách.
+Test25ca đãGREEN sau sửa ứng dụng; bộ lịch sử đã khôi phục bằng adapter
+hữu hạn đúng2đoạn mới, giữ fixture/kỳ vọng cũ; nativeVI390×844 đãđạt
+trên42b43c65 với2PNG/5hash/hostSTOP0/0lỗi. Phát hành vẫn còn mở.
+Giữ hai lỗi test nền cũ đúng ID, không gọi tất cả xanh.
+Voice/VSP đã có bằng chứng riêng, không chạy lại. Motion làm cuối.
+
 ## Phiên hiện tại — chữ Hiện/Ẩn trên nền tối,30/11/2026
 
 Đọc `PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md`,cùngIssue689/comment7263620197.

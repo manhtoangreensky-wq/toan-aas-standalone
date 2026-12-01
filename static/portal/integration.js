@@ -13175,8 +13175,12 @@
   function workspaceDraftFeatureForRoute(route) {
     const normalized = String(route || "").split("?")[0].replace(/\/+$/, "") || "/";
     const catalog = Array.isArray(base().catalog) ? base().catalog : [];
-    const item = catalog.find((candidate) => candidate && typeof candidate.key === "string" && String(candidate.route || "").split("?")[0].replace(/\/+$/, "") === normalized);
-    return item && item.web_workspace_draft_supported === true && /^[a-z][a-z0-9_]{1,120}$/.test(String(item.key || "")) ? item : null;
+    const direct = catalog.find((candidate) => candidate && String(candidate.route || "").split("?")[0].replace(/\/+$/, "") === normalized);
+    const aliasKey = !direct && Object.prototype.hasOwnProperty.call(FEATURE_BY_PATH, normalized) && typeof FEATURE_BY_PATH[normalized] === "string"
+      ? FEATURE_BY_PATH[normalized]
+      : "";
+    const item = direct || (aliasKey ? catalog.find((candidate) => candidate && candidate.key === aliasKey) : null);
+    return item && typeof item.key === "string" && item.web_workspace_draft_supported === true && /^[a-z][a-z0-9_]{1,120}$/.test(item.key) ? item : null;
   }
 
   function workspaceDraftText(key, fallback) {
@@ -26959,6 +26963,9 @@
     const requestEpoch = ++workspaceDraftHydrationEpoch;
     const sessionEpoch = workspaceDraftSessionEpoch;
     const expectedPath = currentPortalPath();
+    const expectedSession = base().session && typeof base().session === "object" ? base().session : {};
+    const expectedCsrfToken = String(expectedSession.csrfToken || "");
+    const expectedEmail = String(expectedSession.email || "");
     const isLibraryView = workspaceDraftRouteUsesListView();
     const previousListing = base().workspaceDraftListing && typeof base().workspaceDraftListing === "object" ? base().workspaceDraftListing : {};
     const previousFilters = previousListing.filters && typeof previousListing.filters === "object" ? previousListing.filters : {};
@@ -27009,7 +27016,7 @@
         pageStates: { ...(base().pageStates || {}), [expectedPath]: result.status || "read_only" }
       });
       return items;
-    } catch (_) {
+    } catch (error) {
       // Do not retain stale data from a different signed account or invent a
       // browser-owned library after a failed owner-scoped read.
       if (!workspaceDraftRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath)) return [];
@@ -27019,6 +27026,42 @@
         workspaceDraftReadState: "failed",
         pageStates: { ...(base().pageStates || {}), [expectedPath]: "guarded" }
       });
+      if (!error || error.status !== 401) return [];
+      const sessionMatches = () => {
+        const currentSession = base().session && typeof base().session === "object" ? base().session : {};
+        return String(currentSession.csrfToken || "") === expectedCsrfToken
+          && String(currentSession.email || "") === expectedEmail;
+      };
+      if (!workspaceDraftRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath) || !sessionMatches()) return [];
+      if (typeof AbortController !== "function") return [];
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      let authResponse = null;
+      try {
+        authResponse = await fetch(`${API}/auth/me`, {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+      } catch (_) {
+        return [];
+      } finally {
+        clearTimeout(timeoutId);
+      }
+      if (!authResponse || authResponse.status !== 401 || controller.signal.aborted) {
+        return [];
+      }
+      if (!workspaceDraftRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath) || !sessionMatches()) return [];
+      const locale = publicAuthInterfaceLocale();
+      const loginQuery = new URLSearchParams({
+        next: `${expectedPath}?lang=${locale}`,
+        lang: locale
+      });
+      if (typeof window !== "undefined" && window.location && typeof window.location.assign === "function") {
+        window.location.assign(`/login?${loginQuery.toString()}`);
+      }
       return [];
     }
   }
@@ -38053,7 +38096,19 @@
         const filter = action === "workspace-drafts-filter-clear"
           ? { q: "", state: "all", feature_key: "" }
           : workspaceDraftFilterPayload(fields);
+        const draftRequestSnapshot = Object.freeze({
+          requestEpoch: workspaceDraftHydrationEpoch + 1,
+          sessionEpoch: workspaceDraftSessionEpoch,
+          expectedPath: currentPortalPath()
+        });
         await hydrateWorkspaceDrafts(filter, 0);
+        if (!(workspaceDraftRequestIsCurrent(
+          draftRequestSnapshot.requestEpoch,
+          draftRequestSnapshot.sessionEpoch,
+          draftRequestSnapshot.expectedPath
+        ) === true && base().workspaceDraftReadState === "ready")) {
+          return;
+        }
         toast(filter.q || filter.state !== "all" || filter.feature_key
           ? "Đã áp dụng bộ lọc thư viện bản nháp."
           : "Đã hiển thị toàn bộ bản nháp Web-owned.");
@@ -38063,7 +38118,19 @@
         if (!(base().capabilities && base().capabilities["workspace-drafts-refresh"] === true)) {
           throw new Error("Cần signed Web session để xem thư viện bản nháp.");
         }
+        const draftRequestSnapshot = Object.freeze({
+          requestEpoch: workspaceDraftHydrationEpoch + 1,
+          sessionEpoch: workspaceDraftSessionEpoch,
+          expectedPath: currentPortalPath()
+        });
         await hydrateWorkspaceDrafts(undefined, workspaceDraftListOffset(fields.__workspaceDraftOffset));
+        if (!(workspaceDraftRequestIsCurrent(
+          draftRequestSnapshot.requestEpoch,
+          draftRequestSnapshot.sessionEpoch,
+          draftRequestSnapshot.expectedPath
+        ) === true && base().workspaceDraftReadState === "ready")) {
+          return;
+        }
         toast("Đã tải trang bản nháp từ API owner-scoped.");
         return;
       }
@@ -38111,12 +38178,13 @@
         const item = result.data && result.data.item && typeof result.data.item === "object" ? result.data.item : null;
         const feature = item && workspaceDraftFeatureForRoute(item.route);
         if (!item || !feature || String(feature.key || "") !== String(item.feature_key || "")) throw new Error("Bản nháp không còn khớp workflow Web đã đăng ký.");
+        const restoreRoute = item.route === "/voice/create" && feature.key === "voice_tts" ? "/voice/tts" : item.route;
         const restored = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
-          ? window.TOANAASPortal.restoreWorkspaceDraft(item.route, item.input, item.id)
+          ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, item.input, item.id)
           : false;
         if (!restored) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
-        window.history.pushState({}, "", item.route);
-        merge({ path: item.route, title: "TOAN AAS" });
+        window.history.pushState({}, "", restoreRoute);
+        merge({ path: restoreRoute, title: "TOAN AAS" });
         await hydrate();
         toast("Đã đưa brief Web trở lại form. Tệp, upload, quote và lựa chọn canonical cần được chọn/kiểm tra lại.");
         return;
@@ -38208,7 +38276,19 @@
         return;
       }
       if (action === "workspace-drafts-refresh") {
+        const draftRequestSnapshot = Object.freeze({
+          requestEpoch: workspaceDraftHydrationEpoch + 1,
+          sessionEpoch: workspaceDraftSessionEpoch,
+          expectedPath: currentPortalPath()
+        });
         await hydrateWorkspaceDrafts();
+        if (!(workspaceDraftRequestIsCurrent(
+          draftRequestSnapshot.requestEpoch,
+          draftRequestSnapshot.sessionEpoch,
+          draftRequestSnapshot.expectedPath
+        ) === true && base().workspaceDraftReadState === "ready")) {
+          return;
+        }
         toast("Đã làm mới thư viện bản nháp Web.");
         return;
       }

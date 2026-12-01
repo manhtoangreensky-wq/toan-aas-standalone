@@ -1,5 +1,56 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## VNL — thư viện giọng và kết quả, 01/12/2026
+
+Nguồn `PHIEN-VOICE-LIBRARY-NATURAL-20261201.md`, cùng Issue689/
+comment7303916474. VNG01/PR843 đã giao32ae94bb; các trạng thái phát
+hành mở của VNG ở bên dưới là lịch sử.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| VNL-COPY | vừa | 18 ca render chữ Việt/Anh/Trung trên trạng thái thật | Đạt sau 18 lỗi chữ cũ |
+| VNL-STATE | nặng | 3 ca bảo vệ, read-state/flags/escape/cap/không tệp giả | Đạt; read-state19 và VNG01primary15 giữ |
+| VNL-REDGREEN | vừa | Primary raw21, không adapter, expected độc lập | RED3/18→GREEN21; cụm55 đạt |
+| VNL-HISTORY | nặng | Leaf riêng tám dòng, giữ old assertions/BASE/pins | JS11, old Node263, cụmPython65 đạt; R1 lỗi đã được R2 sửa |
+| VNL-NATIVE | nặng | 12 trang/24 chữ, ba locale/hai size, preference thật | Đạt; bốn khóa khác unit-only |
+| VNL-EVIDENCE | vừa | 18 ảnh thật/hash, 0 lỗi/tràn/extra POST, host sạch | Đạt, xem ba ảnh đại diện, source5 giữ |
+| VNL-PROTECTED | nặng | Ngoài tám dòng app giữ; không provider/ví/data | Đảo ngoài tám dòng về BASE LF exact |
+| VNL-DELIVERY | nặng | Metadata/CI artefact/merge/deploy/đối chiếu/receipt | Mở, không nhầm với PR843 đã giao |
+
+## VNG — tám hướng dẫn Giọng nói,01/12/2026
+
+Nguồn `PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md`, Issue689/
+comment7290427857. WSH/PR842 bên dưới đã giao1d42e089, receipt33317
+ký tựexact; các dòng mở phát hành cũ là lịch sử.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| VNG-LOCALE | vừa |12source-rendercase, tám helpVI/EN/ZH và liên kết trợ năng |12đạt sau12REDwording |
+| VNG-CONTROLS | nặng |3case bảo vệ input/0/consent/MIME/Unicode/không mutate |3đạtBASEvàcandidate |
+| VNG-REDGREEN | vừa |15ca nguồn thật từ12lỗi chữ lên15đạt | Đạt; testRAWexactAG |
+| VNG-HISTORY | nặng | CụmVoice vài18n, lỗi cũ tách riêng |81ca78đạt/3STToldFAIL; bundle16đạt;historicaldict137JS/77Pyđạt0lỗi sauCIamendment |
+| VNG-NATIVE | nặng |24caVI/EN/ZH×2size×4route,60help, ngôn ngữ thật |24đạt/60help/6groupstrên9ca07c85 |
+| VNG-EVIDENCE | vừa |24ảnh thật/byte/hash,0tràn/lỗi/ngoài scope, sạch nguồn/host |24PNGkiểm/hash/xemđạidiện,hostSTOP0/5hashheld/POSTkhớp |
+| VNG-PROTECTED | nặng | App chỉ8dòngi18n, ngoài scope giữ |8dòng đảo toànBASELF; testRAWexact |
+| VNG-DELIVERY | nặng | CIactualartifact/mergeexacttree/Webdeploy/runtime/receipt | Mở |
+
+## WSH — phiên Workspace đã kết thúc,01/12/2026
+
+Nguồn: `PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md`, Issue689/
+comment7289759213, spec `2026-12-01-workspace-current401-handoff.md`.
+Không đánh dấu ứng dụng đạt từ RED hoặc một quan sát Voice riêng.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| WSH-EXPIRED | nặng | Owned drafts401/auth401 -> login đúng2route×3locale |6caGREEN trong25; native chờ |
+| WSH-AUTHORITY | nặng | Auth200/403/5xx/network/timeout không ép logout; hữu hạn8000ms | GREEN trong25; thiếuAbortController failclosed0GET |
+| WSH-NEGATIVE | nặng | Draftsnon401/schema/ready200 giữ hành vi |7BASEcontrols đạt cùng stale controls |
+| WSH-OWNERSHIP | nặng | Request/route/session/token/email mới thắng; oldread không handoff | Pending/competingGREEN |
+| WSH-PROTECTED | nặng | Chỉ loader; không đổi shared/auth/backend/money/provider |2đoạn đảo vềBASE, ngoài loader giữ |
+| WSH-NATIVE | nặng | Native logout tabB -> hai401 -> login thật/VI/next/password rỗng/2PNG | PASS42b43c65/5hash/hostSTOP0/0lỗi |
+| WSH-REGRESSION | vừa |79Node/66Python+2oldFAIL cùngID,0lỗi mới | Lịch sử khôi phục80Node/122Python latestcase;2oldFAIL giữ nguyên |
+| WSH-DELIVERY | nặng | GREEN/CIartifact/merge/Web/runtime/receipt riêng | Mở |
+
 ## AUTH-PASSWORD-TOGGLE-CONTRAST-01 — Issue689/comment7263620197
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

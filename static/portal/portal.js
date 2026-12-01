@@ -12014,6 +12014,12 @@
         helpKey: field.help ? `voiceUi.field.${field.name}.help` : undefined,
         checkboxLabelKey: field.type === "checkbox" ? "voiceUi.field.consent.confirm" : undefined,
         presetAriaLabelKey: field.presets ? "voiceUi.field.speed.presetLabel" : undefined,
+        presets: field.name === "speed" && Array.isArray(field.presets)
+          ? field.presets.map((preset) => (preset && typeof preset === "object" && !Array.isArray(preset)
+            && (preset.labelKey === "option.speed.0.85" || preset.labelKey === "option.speed.1.0" || preset.labelKey === "option.speed.1.2")
+            ? { ...preset, labelKey: `voiceUi.${preset.labelKey}` }
+            : preset))
+          : field.presets,
         emptyLabel: field.emptyLabel || field.name === "default_voice_gender" ? voiceUiText(`field.${field.name}.empty`, field.emptyLabel || "") : undefined,
         disabled: field.disabled === true || (field.type === "file" && !enabled),
         optionsFrom: field.optionsFrom === "voiceProfiles" ? undefined : field.optionsFrom,

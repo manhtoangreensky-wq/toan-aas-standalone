@@ -10416,6 +10416,7 @@
         "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
+        "KIEM-THU/PHIEN-AUTH-TOGGLE-CONTRAST-20261130.md",
         "KIEM-THU/PHIEN-CATALOGUE-DESCRIPTIONS108-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-FULL-BUNDLE135-20261126.md",
         "KIEM-THU/PHIEN-CATALOGUE-VIDEO-NATIVE-20261126.md",
@@ -10430,6 +10431,8 @@
         "KIEM-THU/PHIEN-PDF-COMPRESS-META-20261118.md",
         "KIEM-THU/PHIEN-PDF-SPLIT-META-20261117.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
+        "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
+        "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
         "README.md",
         "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
         "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
@@ -10444,12 +10447,9 @@
         "copyfast_admin_automation.py",
         "copyfast_admin_document_archive.py",
         "copyfast_admin_erp_navigation.py",
-        "copyfast_admin_security_posture.py",
-        "copyfast_api.py",
-        "copyfast_audio_asset_operations.py",
-        "copyfast_audio_change_requests.py"
+        "copyfast_admin_security_posture.py"
       ],
-      "occurrences": 1268,
+      "occurrences": 1282,
       "provider": "PayOS"
     },
     {
@@ -10564,7 +10564,7 @@
         "reports/audit/R218-SUBDUB-EMPTY-REVIEW-QA-20261024.json",
         "reports/audit/R218-SUBDUB-INPUT-FONT-QA-20261024.json"
       ],
-      "occurrences": 89,
+      "occurrences": 90,
       "provider": "Gemini"
     },
     {
@@ -10701,7 +10701,7 @@
         "copyfast_image_operations.py",
         "copyfast_image_studio.py"
       ],
-      "occurrences": 2463,
+      "occurrences": 2461,
       "provider": "Telegram"
     }
   ],
@@ -13202,7 +13202,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1479,
+      "line": 1472,
       "methods": [
         "GET"
       ],
@@ -13211,7 +13211,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1479,
+      "line": 1472,
       "methods": [
         "GET"
       ],
@@ -16775,7 +16775,7 @@
     {
       "endpoint": "get_session_status",
       "file": "copyfast_realtime_translate.py",
-      "line": 1367,
+      "line": 1360,
       "methods": [
         "GET"
       ],
@@ -16784,7 +16784,7 @@
     {
       "endpoint": "export_session_subtitles",
       "file": "copyfast_realtime_translate.py",
-      "line": 1441,
+      "line": 1434,
       "methods": [
         "GET"
       ],
@@ -16793,7 +16793,7 @@
     {
       "endpoint": "stop_session",
       "file": "copyfast_realtime_translate.py",
-      "line": 1382,
+      "line": 1375,
       "methods": [
         "POST"
       ],
@@ -18853,39 +18853,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 770,
-  "source_files_scanned": 770,
-  "source_fingerprint_sha256": "a1fc7ba03d7076858b91d0f8ab84ac9cea9e881cc2aa3ae1f224292fb4ea4d8a",
+  "source_files_discovered": 784,
+  "source_files_scanned": 784,
+  "source_fingerprint_sha256": "e5b657bb7cb29d6da958b3c2491c946721606665d4e7eefd51904987bc5b60a6",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36450,
+      "line": 36456,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36766,
+      "line": 36772,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36114,
+      "line": 36120,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36363,
+      "line": 36369,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35735,
+      "line": 35741,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36027,
+      "line": 36033,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -18910,7 +18910,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 182,
+      "line": 174,
       "path": "/api/v1/auth/me"
     },
     {
@@ -18960,7 +18960,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 209,
+      "line": 201,
       "path": "/api/v1/core/status"
     },
     {
@@ -19085,7 +19085,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 509,
+      "line": 474,
       "path": "/api/v1/live-translate/sessions"
     },
     {
@@ -19115,17 +19115,17 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 241,
+      "line": 232,
       "path": "/api/v1/voice/profiles"
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 218,
+      "line": 210,
       "path": "/api/v1/wallet"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37886,
+      "line": 37892,
       "path": "/features"
     },
     {

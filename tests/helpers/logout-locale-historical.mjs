@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {workspaceDraftFeedbackHistoricalSource} from "./workspace-draft-feedback-historical.mjs";
 const raw = fs.readFileSync(new URL("../fixtures/logout-locale-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const hash = value => createHash("sha256").update(value).digest("hex");
 assert.equal(hash(raw), "c919d97db108ca4190d9db3acdce615ba859583300340023249e55c1472a6c2d", "Unreviewed logout locale history fixture");
@@ -16,6 +17,7 @@ for (const row of fixture.records) {
 export function logoutLocaleHistoricalSource(source, file) {
   assert.equal(typeof source, "string", failure);
   if (file !== "static/portal/integration.js") return source;
+  source = workspaceDraftFeedbackHistoricalSource(source, file);
   const normalized = source.replace(/\r\n/g, "\n");
   if (!fixture.records.some(row => normalized.includes(row.after))
     && !/logoutLocale|\/login\?lang=\$\{logoutLocale/.test(normalized)) return source;

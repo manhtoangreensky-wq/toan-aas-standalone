@@ -1,5 +1,14 @@
 # Điểm tiếp tục giao việc Antigravity
 
+## Điểm dùng hiện tại — 30/11/2026
+
+- **CLI & model giao việc hiện hành**: Trên repo `manhtoangreensky-wq/toan-aas-standalone`, sử dụng Antigravity CLI đã đăng nhập sẵn và chỉ định rõ model `gemini-4-hydrogen-xhigh` (tức Antigravity 4.0 Extra High), thay cho các tham chiếu model 3.8 mang tính lịch sử ở phần dưới. Không nêu hoặc khẳng định số phiên bản CLI vì phiên bản chưa được đo lại tại thời điểm cập nhật.
+- **Kỷ luật tài khoản & môi trường**: Không thực hiện đăng nhập lại, đổi tài khoản, chỉnh cài đặt (settings) hay dò tìm thông tin xác thực/credential chỉ để phục vụ giao việc.
+- **Ranh giới thực thi của worker**: Các tác vụ độc lập chạy trong thư mục artifact cô lập và trả về đề xuất (proposal); worker không sửa trực tiếp kho mã nguồn hay tệp dùng chung và không chạy lệnh Git, VPS hoặc trình duyệt.
+- **Vai trò của Root**: Root chịu trách nhiệm lập kế hoạch, rà soát và tích hợp các đề xuất chính xác, chạy các bộ kiểm tra hiện có và thực hiện bước giao/deploy cuối cùng.
+- **Quy tắc giao code & xử lý lỗi**: Mọi phần code triển khai, test hoặc công cụ mới phải được giao (delegate) trước; chỉ sau 2 lần thất bại thực chất trên cùng tiêu chí nghiệm thu (same AC) thì Root mới tự sửa đúng phần đó. Lỗi phát sinh từ phiếu giao việc (packet), oracle hoặc đường truyền (transport) của Root không tính là lỗi code của worker.
+- **An toàn tài liệu công khai**: Không ghi địa chỉ Gmail, conversation ID, CLI logs hay đường dẫn credential nội bộ vào tài liệu công khai trong repo.
+
 ## Địa chỉ làm việc
 
 Dùng CLI Antigravity đã có trên máy điều phối. Bản đã xác minh cho đợt này:

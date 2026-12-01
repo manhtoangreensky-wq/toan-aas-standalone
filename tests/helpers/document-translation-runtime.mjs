@@ -4,15 +4,25 @@ import path from "node:path";
 import vm from "node:vm";
 import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
+import {voiceSpeedPresetLocaleHistoricalSource} from "./voice-speed-preset-locale-historical.mjs";
+import {voiceNaturalGuidanceHistoricalSource} from "./voice-natural-guidance-historical.mjs";
+import {voiceLibraryNaturalHistoricalSource} from "./voice-library-natural-guidance-historical.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const documentTranslationBase = "70a8fe9fd96005e034e5923588ddc6f63961340a";
 const files = ["static/portal/portal-i18n.js", "static/portal/portal.js"];
 // A proposal directory is optional only for coordinator-side pre-integration
-// checks. Without this explicit test environment variable, read raw app files.
+// checks. Without this explicit test environment variable, read repo app files;
+// both paths peel only the pinned Voice speed preset labelKey adapter postimage.
 const candidateDirectory = process.env.DOCUMENT_TRANSLATION_SOURCE_DIR || "";
-const current = files.map(file => fs.readFileSync(candidateDirectory
-  ? path.join(candidateDirectory, path.basename(file)) : path.join(root, file), "utf8"));
+const current = files.map(file => voiceSpeedPresetLocaleHistoricalSource(
+  voiceNaturalGuidanceHistoricalSource(
+    voiceLibraryNaturalHistoricalSource(
+      fs.readFileSync(candidateDirectory
+        ? path.join(candidateDirectory, path.basename(file)) : path.join(root, file), "utf8"),
+      file),
+    file),
+  file));
 let previous;
 export const documentTranslationRoute = "/documents/translate";
 export const customerDocumentText = 'Khách ghi QA media studio metadata <img src=x onerror="1"> Facebook TikTok';

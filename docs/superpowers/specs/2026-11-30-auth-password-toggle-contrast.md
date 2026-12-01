@@ -1,5 +1,16 @@
 # Chữ Hiện/Ẩn dễ đọc khi chọn trên nền tối
 
+## Giao đợt sửa màu — 30/11/2026
+
+- **Phạm vi và trạng thái:** Hạng mục hẹp `AUTH-PASSWORD-TOGGLE-CONTRAST-01` đạt trạng thái `DELIVERED_BOUNDED` (đã giao trong phạm vi giới hạn), không đại diện cho toàn bộ mục tiêu lớn. Các mục `PENDING` chờ giao trước đó ở phần dưới là lịch sử cũ; đợt cập nhật đặc tả này không đưa thêm thay đổi mã ứng dụng và không chạy lại kiểm thử.
+- **Mốc mã nguồn và bản chạy:** PR #835 với commit đã kiểm thử (`tested HEAD`) `89d426c9ee5b7b7b6711b65bd906f0642a002b34`, bản chạy runtime `88e3a6305cbf3427bf74f44ae35da65ae9d83e75` và tree `5393761f889d3a62e26739a272259782e05b17b4`.
+- **CI và triển khai chỉ phần Web:** Lượt CI `46323499511` đạt thành công cả hai nhóm trên 18 trang, 456 bản ghi và 456 ảnh PNG thật. Lượt triển khai chỉ phần Web `46327203510` khớp chính xác 8 mã băm nguồn, các dịch vụ và trạng thái health cùng 8 đối chiếu trực tiếp, 8 đối chiếu theo phiên bản và 17 đối chiếu tài nguyên cache.
+- **Xác minh công khai:** Đã kiểm tra 8 góc nhìn công khai với 24 mẫu ở trạng thái ổn định, hover và focus thật cùng 8 ảnh PNG; ghi nhận 0 lỗi và 0 lượt submit; mã băm CSS và auth đang phục vụ thực tế khớp chính xác.
+- **Biên nhận và PR:** Biên nhận tại Issue #689 (bình luận `7263620197`) và PR #835 (bình luận `7265082303`) đã đọc lại khớp chính xác 1184 ký tự; 4 ô kiểm trên PR được đánh dấu sau khi đọc đối chiếu lại.
+- **Lịch sử kiểm thử giữ nguyên:** Đợt chạy cục bộ ghi nhận 167 bài PASS cùng 4 bài FAIL và 3 lỗi thiết lập (`setup ERROR`) giống bản nền trước sửa `04ff62e2`; lượt CI đầu tiên `46321740684` từng trượt 2 phép đối chiếu CSS theo bộ đọc cũ. Đợt khôi phục tổ hợp hữu hạn chỉ thuộc phần kiểm thử đạt 601 bài Node PASS, 52 bài Python PASS và 0 bài FAIL (không sửa mã ứng dụng, không lỗi worker). Bộ bằng chứng riêng gồm 72 kiểm tra native và 4 kiểm tra component tiếp tục được giữ tách biệt, không chạy lại.
+
+---
+
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 TASK=AUTH-PASSWORD-TOGGLE-CONTRAST-01

@@ -5,6 +5,9 @@ import {createHash} from "node:crypto";
 import {logoutLocaleHistoricalSource} from "./logout-locale-historical.mjs";
 import {publicAuthNaturalHistoricalSource} from "./public-auth-natural-historical.mjs";
 import {authToggleContrastHistoricalSource} from "./auth-toggle-contrast-historical.mjs";
+import {voiceSpeedPresetLocaleHistoricalSource} from "./voice-speed-preset-locale-historical.mjs";
+import {voiceNaturalGuidanceHistoricalSource, voiceNaturalGuidanceHistoricalSnapshot} from "./voice-natural-guidance-historical.mjs";
+import {voiceLibraryNaturalHistoricalSource, voiceLibraryNaturalHistoricalSnapshot} from "./voice-library-natural-guidance-historical.mjs";
 
 const fail = "Unreviewed document translation history";
 const sha = value => createHash("sha256").update(value).digest("hex");
@@ -22,6 +25,9 @@ for (const row of fixture.records) {
 const owned = new Map(fixture.values.map(row => [row.key, row]));
 export function documentTranslationHistoricalSource(source, file) {
   assert.equal(typeof source, "string");
+  source = voiceLibraryNaturalHistoricalSource(source, file);
+  source = voiceNaturalGuidanceHistoricalSource(source, file);
+  source = voiceSpeedPresetLocaleHistoricalSource(source, file);
   source = authToggleContrastHistoricalSource(source, file);
   source = publicAuthNaturalHistoricalSource(source, file);
   source = logoutLocaleHistoricalSource(source, file);
@@ -42,6 +48,8 @@ export function documentTranslationHistoricalSource(source, file) {
 }
 export function documentTranslationHistoricalSnapshot(entries, locale) {
   assert(Array.isArray(entries) && ["vi", "en", "zh"].includes(locale));
+  entries = voiceLibraryNaturalHistoricalSnapshot(entries, locale);
+  entries = voiceNaturalGuidanceHistoricalSnapshot(entries, locale);
   const found = entries.filter(row => Array.isArray(row) && owned.has(row[0]));
   if (!found.length) return entries;
   assert.equal(found.length, 158, fail + " incomplete values");
