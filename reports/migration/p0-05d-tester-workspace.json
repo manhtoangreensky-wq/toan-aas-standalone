@@ -44,12 +44,12 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T02:11:37.565Z",
-  "local_files_refresh_scope": "Metadata remeasurement after prior WSH PR 842 delivery (signed_ui_live NOT_TESTED) and local bounded Voice VOICE-NATURAL-GUIDANCE-01 verification; current release pending with no CI, merge, or deploy.",
+  "local_files_refreshed_at": "2026-12-01T02:56:42.194Z",
+  "local_files_refresh_scope": "Metadata remeasurement for VOICE-NATURAL-GUIDANCE-01 historical-reader compatibility amendment (245 files; signed_ui_live NOT_TESTED; bounded local history pass only, not application CI or live pass).",
   "current_verification_session": {
     "id": "VOICE-NATURAL-GUIDANCE-01",
     "base_sha": "1d42e089ff752ac0845bc0595252bde36775521c",
-    "candidate_head": "b6102e59f8c63a077d98a2d8d32e4e52149d9ad9",
+    "candidate_head": "bb2d94cd23eeba1d4d4957c633a8bf75245fd772",
     "application_tested_head": "9ca07c853c77a9926eb7a7c7a1c3de9fdc13d310",
     "application_sha256": "5c60899014bbabdb16bb7ef826a0c91b88a5efe00eae5f1c02ed5c61ed31ef53",
     "branch": "codex/voice-natural-guidance-20261201",
@@ -123,7 +123,38 @@
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0,
-    "metadata_files_measured": 240
+    "metadata_files_measured": 245,
+    "history_compatibility": {
+      "spec_id": "VOICE-NATURAL-GUIDANCE-01",
+      "status": "HISTORY_ACCEPTED_BOUNDED",
+      "fixture_sha256": "ed14bf4c73401932c9125be0a123f7958709bdc759086de6d839be9479e982c3",
+      "application_sha256": "5c60899014bbabdb16bb7ef826a0c91b88a5efe00eae5f1c02ed5c61ed31ef53",
+      "primary_test_sha256": "2e816b4f322010cf4eeee800b6181ab3beadfa26df473e23f33e2387c48e0e9d",
+      "node_cases": 137,
+      "node_passed": 137,
+      "node_failed": 0,
+      "node_skipped": 0,
+      "python_cases": 77,
+      "python_passed": 77,
+      "python_failed": 0,
+      "python_skipped": 0,
+      "new_node_pressure_passed": 11,
+      "new_python_pressure_passed": 8,
+      "old_document_cases": 50,
+      "old_document_passed": 50,
+      "protected_assertions_unchanged": true,
+      "native_acceptance_held": true,
+      "signed_ui_live": "NOT_TESTED",
+      "whole_goal_complete": false,
+      "provider_calls": 0,
+      "wallet_mutations": 0,
+      "production_data_writes": 0,
+      "prior_failed_ci": {
+        "run": 46560028771,
+        "head": "70a4d5e12249d68170a3203327193902c4a4b7f0",
+        "reason": "three historical dictionary epoch comparisons"
+      }
+    }
   },
   "prior_auth_native_validation_verification_session": {
     "final_delivery": {
@@ -1660,21 +1691,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 433,
-      "bytes": 31229,
-      "sha256": "8dcf77d4080b74df996a6646cc7f1419a5bb0918a7f7b7354bc69f8c826a34fd"
+      "lines": 435,
+      "bytes": 31420,
+      "sha256": "e6bbf0e04d9dbef7d952e074a63b202780c0df2cfdea0e8426880f1b0aee70d4"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
       "lines": 2432,
-      "bytes": 251085,
-      "sha256": "14559ccfc5aba2cc9abea215003df9c6cecdfc95281bfced22d3f9ce32919017"
+      "bytes": 251107,
+      "sha256": "a7f277ac50c43db1cbb758ecb8d7e711e13e8c6720b4996b4c51659e46ee1486"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 986,
-      "bytes": 72898,
-      "sha256": "65c5a4ac994e0a982a0dcc527855a7c784c83b52ca59942dd8cd5041c787a18f"
+      "lines": 989,
+      "bytes": 73130,
+      "sha256": "44c883c1986c3a1f1bc7bc6997f6f2f1c29b17d2add54d0dfecae435816a931d"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1798,9 +1829,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md",
-      "lines": 31,
-      "bytes": 2544,
-      "sha256": "9191343a4f76b96be7bf5de663dea72ff568aef0f99daea86b6bf983f1abddba"
+      "lines": 37,
+      "bytes": 2931,
+      "sha256": "ea5ddcda9a7f455b87d50fcd052554f5bcfe24b4b7c7f3f2fe787a782bfdfad3"
     },
     {
       "path": "KIEM-THU/PHIEN-VOICE-SPEED-PRESET-LOCALE-20261130.md",
@@ -1834,15 +1865,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4735,
-      "bytes": 355934,
-      "sha256": "750c357dd3a3a5ba94f6c201318edc75e079988c028594a785de7ab9a8131cf2"
+      "lines": 4739,
+      "bytes": 356255,
+      "sha256": "472af9fa3c15b899881fe19e89438850f1269b79164691dab5a92f5181517ad0"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3586,
-      "bytes": 312264,
-      "sha256": "48a90b62a3586ed7a645dfb6e23ce59e96e76bd16fa70613340f7b16466a57d6"
+      "lines": 3588,
+      "bytes": 312430,
+      "sha256": "795d9ab6130225c4d8e9c8e9f16ed636a3eda312fb045233db5e8842cb7fef2f"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -1894,9 +1925,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 676,
-      "bytes": 55326,
-      "sha256": "06827d5f112d4ed2a757d794e823e3b7f8b84025c6e6208a4bdfdf0c07446342"
+      "lines": 682,
+      "bytes": 55675,
+      "sha256": "36dfefa9eaa68543c2c5555d88c4f76757840a6ae63f002e47d47f6d4cfca912"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -2014,9 +2045,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-voice-natural-guidance.md",
-      "lines": 79,
-      "bytes": 4672,
-      "sha256": "87cbdb49b20d294379de9c914fae6a64d10883c7333f8a9985c5a613621b62d2"
+      "lines": 98,
+      "bytes": 5765,
+      "sha256": "97965975a183d6633069ca913d3baa62d29d9557366e8a2f0e53f0bb02e5094b"
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-workspace-current401-handoff.md",
@@ -2212,9 +2243,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-voice-natural-guidance.md",
-      "lines": 110,
-      "bytes": 7890,
-      "sha256": "69df0732d0bed674c6e58b8ae4d7d9ac04dcefe6eff2c88e815420b9cc8bb004"
+      "lines": 153,
+      "bytes": 10606,
+      "sha256": "582849d64ce837f0a61d98e49f362aa563d1d36f95f32c36e3a0461c1415bdb4"
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-workspace-current401-handoff.md",
@@ -2224,9 +2255,9 @@
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 3991,
-      "bytes": 317008,
-      "sha256": "2d50f7ab18b4d3bd9d80f20f9e3df8ba3ba045945586135b540d9c3a0c031c90"
+      "lines": 3994,
+      "bytes": 317224,
+      "sha256": "22ae89f4af7d538a0e748b04ccde8e60eb3e18becc561a95dfc5a4af6470204f"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -2314,9 +2345,9 @@
     },
     {
       "path": "reports/prepush/VOICE-NATURAL-GUIDANCE-20261201.md",
-      "lines": 72,
-      "bytes": 4257,
-      "sha256": "22042d7d16c2d9b9d888c716dead2d2256f831072c36995bac5ac7826a0a6ccc"
+      "lines": 97,
+      "bytes": 5784,
+      "sha256": "f383bbf2d5ee37e1c90fb8c41f6cede6bfdc99f370e15c663d26cef77db9d656"
     },
     {
       "path": "reports/prepush/VOICE-SPEED-PRESET-LOCALE-20261130.md",
@@ -2643,6 +2674,12 @@
       "sha256": "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe"
     },
     {
+      "path": "tests/fixtures/voice-natural-guidance-history.json",
+      "lines": 154,
+      "bytes": 11981,
+      "sha256": "ed14bf4c73401932c9125be0a123f7958709bdc759086de6d839be9479e982c3"
+    },
+    {
       "path": "tests/fixtures/voice-speed-preset-locale-history.json",
       "lines": 11,
       "bytes": 1198,
@@ -2752,9 +2789,9 @@
     },
     {
       "path": "tests/helpers/customer-natural-followup-historical.mjs",
-      "lines": 46,
-      "bytes": 2909,
-      "sha256": "bda73021b82a3f37fdf057fa644dc734c04548f80a52031663d8590721614d9e"
+      "lines": 49,
+      "bytes": 3168,
+      "sha256": "02c168294045e1609edcdaeac75e840304e27fd8d42215a0eef52258a624346d"
     },
     {
       "path": "tests/helpers/customer-natural-historical-render.mjs",
@@ -2770,9 +2807,9 @@
     },
     {
       "path": "tests/helpers/customer_natural_followup_historical.py",
-      "lines": 34,
-      "bytes": 1712,
-      "sha256": "ad6079b54737eb94203d51ab0a30976d25f9e2e03d191bb93989c6cc6c9aecd9"
+      "lines": 36,
+      "bytes": 1881,
+      "sha256": "029711e84267a33af446ffb24cf5999775c7e21450dc6b44629d03ecc02549c4"
     },
     {
       "path": "tests/helpers/document-natural-copy-historical.mjs",
@@ -2782,9 +2819,9 @@
     },
     {
       "path": "tests/helpers/document-translation-copy-historical.mjs",
-      "lines": 53,
-      "bytes": 3265,
-      "sha256": "31350fd4bf6d8c31bd1cddeb8a7b47926272a7f2f15e4400915c522f2a88fcca"
+      "lines": 56,
+      "bytes": 3531,
+      "sha256": "e8079a1c196d4b9936df68f72ac9bc166c4bd26ea25d49a33a1df6e70c5762ea"
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
@@ -2794,9 +2831,9 @@
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
-      "lines": 48,
-      "bytes": 2531,
-      "sha256": "481808e7d3b3b16f8883bb29bdfeaae110be25180c46ee9b9e7ce2bbcd9fd3a0"
+      "lines": 50,
+      "bytes": 2700,
+      "sha256": "ddc5baa53d8b554bcd0d6fece9aeca43d1484f62707b2346b4d9dd81973b1c05"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
@@ -2829,10 +2866,22 @@
       "sha256": "309665e9743861ad86826c6781409818195fe19e0168c9456c42dfbb63446b4e"
     },
     {
+      "path": "tests/helpers/voice-natural-guidance-historical.mjs",
+      "lines": 116,
+      "bytes": 5731,
+      "sha256": "090acf3140142cf04db11c1677b54a3f6f7898c5380d4f192d8c7743bdaa955c"
+    },
+    {
       "path": "tests/helpers/voice-speed-preset-locale-historical.mjs",
       "lines": 107,
       "bytes": 4692,
       "sha256": "67ac15002b5513766b65ef42bfb008ea4f53d0a2a6b8fd6031c8683f10a93388"
+    },
+    {
+      "path": "tests/helpers/voice_natural_guidance_historical.py",
+      "lines": 151,
+      "bytes": 6041,
+      "sha256": "0dc6b5c303ea5ab0e46206c7f0d610c1cc96f9bd3d32bbab8c20ffeb39d7d77c"
     },
     {
       "path": "tests/helpers/voice_speed_preset_locale_historical.py",
@@ -3009,6 +3058,12 @@
       "sha256": "70ca9ba03d22f7e4a3920aa5cf195d8b8dfb1c652758079b60fc61000e47f657"
     },
     {
+      "path": "tests/test_voice_natural_guidance_historical.py",
+      "lines": 252,
+      "bytes": 10206,
+      "sha256": "c8931ab70a3aefcc8646d646e0abf7bd7514f4cd7d17bbaa288c6223419ca558"
+    },
+    {
       "path": "tests/test_voice_speed_preset_locale_historical.py",
       "lines": 163,
       "bytes": 6068,
@@ -3031,6 +3086,12 @@
       "lines": 188,
       "bytes": 8304,
       "sha256": "5ceb2ba945fd5168fe65a7704de5bf9127900ff999fd485af49b7dcf31baf3cc"
+    },
+    {
+      "path": "tests/voice-natural-guidance-history.test.mjs",
+      "lines": 253,
+      "bytes": 12903,
+      "sha256": "1c62e75459707fba0b24a3ac7ec605f284273e0a1ec93cba18d845d45c23079c"
     },
     {
       "path": "tests/voice-natural-guidance.test.mjs",
