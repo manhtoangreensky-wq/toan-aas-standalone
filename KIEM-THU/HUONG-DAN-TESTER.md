@@ -8,7 +8,8 @@ cùngIssue689/comment7290427857. Kiểm đúng ba ngôn ngữ trên bốn màn
 Giọng nói, mobile390×844/desktop1440×900. Không gửi tạo giọng/tải mẫu/
 xem báo giá hay dùng dữ liệu/tài khoản thật. Chỉ DB/tài khoản tạm.
 Mười lăm ca mới đã đạt sau12lỗi chữ; không đổi nút/chức năng/quyền.
-Native24ca và phát hành vẫn mở. Các bộ cũ giữ lỗi nền đúngID.
+Native24ca/60help/24PNGđãđạttrên9ca07c85,0lỗi/hostSTOP0;
+phát hành vẫn mở. Các bộ cũ giữ lỗi nền đúngID.
 PhiênWSH phía dưới đã giaoPR842/runtime1d42e089 với receipt riêng;
 các dòng phát hành mở cũ là lịch sử. Whole goalACTIVE, MotionLAST.
 

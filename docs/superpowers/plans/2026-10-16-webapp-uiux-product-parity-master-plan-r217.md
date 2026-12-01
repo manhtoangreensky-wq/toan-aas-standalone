@@ -14,7 +14,8 @@
 > dẫn từ điển theo [spec](../specs/2026-12-01-voice-natural-guidance.md);
 > test AntigravityR2 đã ghépRAWexact; BASE3đạt/12lỗi câu chữ lên15đạt
 > sau đúng8dòngi18n. Cụm81ca78đạt/3STToldFAIL,0lỗi mới; i18n16đạt,
-> history11Node/16Pythonđạt. Native24ca và phát hành vẫn mở. Whole goal
+> history11Node/16Pythonđạt. Native24ca/60help/24PNGđãđạt trên9ca07c85,
+> 0lỗi/hostSTOP0/5hashheld;phát hành vẫn mở. Whole goal
 > ACTIVE, các cổng auth/AX/device/Safari/offline/signedLIVE giữ mở,
 > Motion LAST. Không đổi Bot/engine/provider/ví/PayOS/ENV/dữ liệu thật.
 

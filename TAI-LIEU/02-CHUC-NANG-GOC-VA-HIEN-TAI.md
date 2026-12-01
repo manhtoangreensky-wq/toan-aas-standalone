@@ -14,8 +14,8 @@ Phần pending của đợt này bên dưới được giữ làm lịch sử.
 | Chép lời/chọn ngôn ngữ | Có mô tả kiểm tra/xác nhận nội bộ | Đề xuất chọn tệp hợp lệ và Tự nhận diện khi chưa rõ ngôn ngữ |
 
 Đối chiếu `VOICE-NATURAL-GUIDANCE-01` đã có15ca nguồn thật đạt sau
-12lỗi chữ, đúng8dòng từ điển. Giao diện thật và phát hành chưa nghiệm
-thu. Không làm mất quyền, tự bật dịch vụ hoặc hứa
+12lỗi chữ, đúng8dòng từ điển. Giao diện thật24ca/60help/24PNGđãđạt
+cógiớihạntrên9ca07c85;pháthànhvẫnmở. Không làm mất quyền, tự bật dịch vụ hoặc hứa
 đầu ra. Spec `2026-12-01-voice-natural-guidance.md`, Issue689/
 comment7290427857. Toàn mục tiêu và các cổng rộng hơn giữ mở.
 

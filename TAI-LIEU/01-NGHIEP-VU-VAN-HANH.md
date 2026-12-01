@@ -16,7 +16,10 @@ quyền sử dụng mẫu/đồng ý/giới hạn. Sáu câu đề xuấtR1 và 
 đã đọc, ứng dụng đã đổi đúng8dòng. Test nguồn thật BASE3đạt/12lỗi chữ
 đã lên15đạt; cụm81ca78đạt/3lỗi STT VM nền,0lỗi mới. i18n16đạt,
 history11Node/16Pythonđạt. Test/helper/câu chữ do Antigravity soạn,
-Root ghép nguyên và kiểm. Giao diện24ca và phát hành còn mở.
+Root ghép nguyên và kiểm. Giao diện24ca/60help/24PNGđãđạttrên9ca07c85,
+5hash nguồn giữ/0lỗi/hostSTOP0;phát hành còn mở. Đây không phải kiểm
+production có tài khoản hay toànlocale/AX/motion; nhãnfilepicker của
+Chrome còn theo ngôn ngữ máy trongEN/ZH. Không bật dịch vụ xử lý.
 
 ## Trạng thái hiện hành 01/12/2026 — phiên cũ ở thư viện bản nháp
 

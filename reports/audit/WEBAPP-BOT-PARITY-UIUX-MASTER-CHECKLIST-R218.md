@@ -12,7 +12,8 @@
 - [x] `VOICE-NATURAL-GUIDANCE-01`: test nguồn thậtRED3/12→tám dòng
   từ điển nguyên văn→15mớiGREEN;81ca78đạt/3oldSTTFAIL,0lỗi mới;
   i18n16đạt, history11Node/16Pythonđạt.
-- [ ]24ca nativeVI/EN/ZH/mobile/desktop của cùngspec;
+- [x]24ca nativeVI/EN/ZH/mobile/desktop của cùngspec,60help/24PNG
+  kiểmbyte/hash/xemđạidiện,0lỗi/hostSTOP0/5hashheld,POSTkhớpNode/host;
   [spec](../../docs/superpowers/specs/2026-12-01-voice-natural-guidance.md).
 - [ ] Phát hành đợt tám hướng dẫn: hồ sơ/Tester/provenance/metadata,
   mộtPR/CIactualartifact/merge/Webdeploy/runtime/assets/receipt riêng.

@@ -55,11 +55,16 @@ soạn ngoài repo, chỉ cho auth và preference ngôn ngữ localhost.
   Mốc cũ66ca/63đạt/3lỗi STT VM thiếu normalizePath được giữ riêng;
   so đúngID, không tự sửa luồng STT ngoài scope. Candidate81ca gồm
   15mới+66cũ:78đạt/3lỗi cũ/0skip,4195.0864ms,0lỗi mới.
-- [ ] Syntax i18n/test, kiểm locale Python liên quan và diff/secret scan.
-- [ ] Đọc một lượt proposal native: giữ start/cleanup/deadline/pin nguồn,
+- [x] Syntax i18n/test/compileapp/YAML/diff0; localePython16đạt;
+  kiểmsecret trướcpush giữcổngriêng.
+- [x] Đọc một lượt mỗi proposal native: giữ start/cleanup/deadline/pin nguồn,
  24ca/60help, cấm fake mount/locale/response, chuẩn bị tĩnh trước chạy.
-- [ ] Checkpoint nguồn sạch; một lượt native trên đúng HEAD,
+- [x] Checkpoint nguồn sạch9ca07c85; native đầu DOMdetach được khóa ở
+  observer, R3đúng2record/349dòng retry<=3/4000ms,khôngđổicodeapp.
+  Lượt tiếp native đạt trên cùng HEAD,
   VI/EN/ZH×mobile/desktop×bốnroute, ảnh thật và0lỗi ngoài phạm vi.
+  Đã đo24case/60help/24PNG,0errors/hostSTOP0/5sourcehashheld,
+  POSTregister1/login3/locale2/other0khớpNode/host.
   Nếu deadline không đủ thì giữ kết quả riêng, sửa phiếu có bằng chứng;
   không nới timeout hoặc đếm ca thiếu thành đạt.
 

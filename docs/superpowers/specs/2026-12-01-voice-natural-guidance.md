@@ -7,7 +7,7 @@ BASE=`1d42e089ff752ac0845bc0595252bde36775521c`;
 tree=`7f20a1af4e55652146df5b0a49cc25902b6cc6c4`.
 Nhánh `codex/voice-natural-guidance-20261201`.
 Trạng thái: local nguồn thật đạt15ca mới, hồi quy0lỗi mới;
-native và phát hành đợt tám hướng dẫn chưa nghiệm thu.
+native24ca/60hướng dẫn đã đạt có giới hạn; phát hành còn mở.
 
 ## 1. Kết quả dành cho khách
 
@@ -81,7 +81,12 @@ Thứ tự giá trị trong từng dòng: khóa tương đối, VI, EN, ZH.
 - [x] Kiểm mới RED15ca(3đạt/12lỗi câu chữ,2675.0234ms)→tích hợp
   tám dòng nguyên→15ca mới đạt. Cụm81ca có78đạt/3lỗi STT VM nền
   yBASE,0lỗi mới/0skip,4195.0864ms. Không sửa fixture STT cũ.
-- [ ] Hồi quy và24ca giao diện thật.
+- [x] Hồi quy giữ nguyên3lỗi STT VM nền. i18n16đạt,
+  history11Node/16Pythonđạt, không cộng lượt chạy lặp.
+- [x] Native trên9ca07c85:VI/EN/ZH×2viewport×4route=24ca/60help;
+  24PNGkiểm byte/hash, ảnh đại diện đã xem. HostSTOP0/blocks0,
+  lỗi ngoài/trang/console0;5hash nguồn giữ. AuthPOST1register/3login/
+  2locale/0logout/0khác khớpNodevàhost; native preference/readback thật.
 - [ ] Hồ sơ/CI/merge/Web-only deploy và biên nhận riêng đợt này.
 
 Local chỉ cho register/login/logout/interface-locale; không lưu bản nháp,
@@ -89,6 +94,10 @@ xem báo giá/tạo việc/tải mẫu/gọi dịch vụ trả phí. Không đ�
 production. Browser plugin vắng; dùng Playwright/Chrome đã có sẵn.
 Không chứng minh full auth/AX/Safari/thiết bị thật/offline/motion/đầu ra
 provider hoặc signed-production. Toàn goal ACTIVE; Motion LAST.
+Nhãn chọn tệp do Chrome sở hữu còn theo ngôn ngữ máy ởEN/ZH; không
+gán kết quả tám help thành toàn giao diện không còn từ khác ngôn ngữ.
+Lượt native đầu dừng do DOMdetach ởobserver, không lỗi ứng dụng;
+R3giữ retryhữu hạn và đo đủ24ca mới. Không sửa app/motion vìlỗiobserver.
 
 ## 6. Phụ lục CI hữu hạn trước chỉnh workflow
 
