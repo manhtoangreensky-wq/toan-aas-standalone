@@ -3,6 +3,12 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 SPEC_ID=`VOICE-NATURAL-STEPS-03`, Issue #689.
+Mốc cuối: DELIVERED_BOUNDED bằng PR845/runtime
+`e05f3a3410ad5c562016d7c36e51c2eff9569e54`; CI46672201919
+haiSUCCESS/actual18trang456records456PNGđãkiểm;Web46679003135
+đạt,8sourcehash/3dịchvụ/health/public8+8+17khớp. Receiptcùng
+comment7307520576đọc lại10286ký tự,PRbody6907exact.
+Các dòng đang kiểm bên dưới là lịch sử, khôngđóngtoàngoal.
 BASE=`363ec327e1fd409cd43576add658b52acb5da5c5`,
 tree=`8a540c28f44313e1704939983698420a299f1d46`.
 Nhánh `codex/voice-natural-steps-20261201`.
@@ -91,8 +97,8 @@ Thứ tự:khóa tương đối,VI,EN,ZH.
   oldguards/pins/fixtures giữ; một finalLF cơ học ở test cũ ghi riêng.
 - [x] Native đúng nhánh tới được24ca/78chữ/24PNG,host/source/POSTkhớp;
   9keymới+1giữ native,2keykhácunit-only;khôngfullresponsive/AXclaim.
-- [ ] Tài liệu/Tester/metadata/provenance/review.
-- [ ] Một PR/CI/artefact/merge/Web-onlydeploy/đối chiếu/receipt.
+- [x] Tài liệu/Tester/metadata266/provenance/review.
+- [x] PR845/CI46672201919/artefact/merge/Web46679003135/đối chiếu/receipt.
 
 Phiếu test chuẩn bị trước bị ngắt cùng phiên điều phối: handle/PID mất,
 filekếtquả0byte,không exit receipt. Chưa có code để chấm; không tính

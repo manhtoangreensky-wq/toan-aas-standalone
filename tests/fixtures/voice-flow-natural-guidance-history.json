@@ -1,0 +1,441 @@
+{
+  "spec_id": "VOICE-FLOW-COPY-04",
+  "base_sha": "e05f3a3410ad5c562016d7c36e51c2eff9569e54",
+  "file": "static/portal/portal-i18n.js",
+  "base_source_sha256": "72619342af3792eba5556ed89aa60aef129263911c59a2ef367bdd33230810de",
+  "current_source_sha256": "9cc0380c5b82ca003255951eb0c1312fe936abcef04489b17bdbd2701f52f72a",
+  "records": [
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.tool.clone.description",
+      "before": "    [\"tool.clone.description\",\"Xác nhận quyền sử dụng mẫu, chọn tệp và đặt tên giọng; chỉ tiếp tục khi hệ thống cho phép.\",\"Confirm rights to the sample, choose a file and name the voice; continue only when the service allows it.\",\"确认样本使用权，选择文件并命名；服务允许后才能继续。\"],\n",
+      "after": "    [\"tool.clone.description\",\"Xác nhận quyền sử dụng mẫu giọng, chọn tệp và đặt tên giọng; chỉ tiếp tục khi được phép và tính năng sẵn sàng.\",\"Confirm rights to the sample, choose a file, and name the voice; you can continue only when permitted and the feature is available.\",\"确认样本使用权，选择文件并为声音命名；仅在有权限且功能可用时才能继续。\"],\n",
+      "before_sha256": "d9285f67a135b23252f8e225e0db1744c874dfc7b56c110bd8fc939e45422662",
+      "after_sha256": "e76d61df9ce216a2c07b257fabede0784dfbf529741e1cfbb70856b726ec89b2",
+      "before_values": {
+        "vi": "Xác nhận quyền sử dụng mẫu, chọn tệp và đặt tên giọng; chỉ tiếp tục khi hệ thống cho phép.",
+        "en": "Confirm rights to the sample, choose a file and name the voice; continue only when the service allows it.",
+        "zh": "确认样本使用权，选择文件并命名；服务允许后才能继续。"
+      },
+      "after_values": {
+        "vi": "Xác nhận quyền sử dụng mẫu giọng, chọn tệp và đặt tên giọng; chỉ tiếp tục khi được phép và tính năng sẵn sàng.",
+        "en": "Confirm rights to the sample, choose a file, and name the voice; you can continue only when permitted and the feature is available.",
+        "zh": "确认样本使用权，选择文件并为声音命名；仅在有权限且功能可用时才能继续。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.tool.preview.description",
+      "before": "    [\"tool.preview.description\",\"Xem các giọng đã lưu và thông tin bản nghe thử được hệ thống xác nhận.\",\"View saved voices and preview information confirmed by the system.\",\"查看已保存的声音及系统确认的试听信息。\"],\n",
+      "after": "    [\"tool.preview.description\",\"Xem các giọng đã lưu và thông tin nghe thử.\",\"View saved voices and preview information.\",\"查看已保存的声音和试听信息。\"],\n",
+      "before_sha256": "342dab4fa11ec1fc8b264043e652d84043cc50974689f4ae5787a33aebff8952",
+      "after_sha256": "eba038a9df07a004d288de1587e7672ad05095a08ef2ff0af23d3e828a244a84",
+      "before_values": {
+        "vi": "Xem các giọng đã lưu và thông tin bản nghe thử được hệ thống xác nhận.",
+        "en": "View saved voices and preview information confirmed by the system.",
+        "zh": "查看已保存的声音及系统确认的试听信息。"
+      },
+      "after_values": {
+        "vi": "Xem các giọng đã lưu và thông tin nghe thử.",
+        "en": "View saved voices and preview information.",
+        "zh": "查看已保存的声音和试听信息。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.stt.form.guarded",
+      "before": "    [\"stt.form.guarded\",\"Chưa thể gửi tệp để chép lời trong phiên này. Kiểm tra đăng nhập và quyền sử dụng dịch vụ.\",\"Files cannot be submitted for transcription in this session. Check sign-in and service access.\",\"当前会话尚不能提交文件进行转写，请检查登录状态与服务使用权限。\"],\n",
+      "after": "    [\"stt.form.guarded\",\"Hiện chưa thể gửi tệp để chép lời. Hãy kiểm tra đăng nhập và quyền sử dụng.\",\"Files cannot be submitted for transcription right now. Check your sign-in and access.\",\"暂时无法提交文件进行转写，请检查登录状态和使用权限。\"],\n",
+      "before_sha256": "636cae53303bdd3bcb49a9f779b17759443012320aa2cd48f6acdf2e3e1095d6",
+      "after_sha256": "6903a2832c04a56e0b8c1e88e80e87a47ca41764b9ccdd8176023741d8fb71b5",
+      "before_values": {
+        "vi": "Chưa thể gửi tệp để chép lời trong phiên này. Kiểm tra đăng nhập và quyền sử dụng dịch vụ.",
+        "en": "Files cannot be submitted for transcription in this session. Check sign-in and service access.",
+        "zh": "当前会话尚不能提交文件进行转写，请检查登录状态与服务使用权限。"
+      },
+      "after_values": {
+        "vi": "Hiện chưa thể gửi tệp để chép lời. Hãy kiểm tra đăng nhập và quyền sử dụng.",
+        "en": "Files cannot be submitted for transcription right now. Check your sign-in and access.",
+        "zh": "暂时无法提交文件进行转写，请检查登录状态和使用权限。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.stt.form.processingNote",
+      "before": "    [\"stt.form.processingNote\",\"Chỉ tạo bản chép lời sau khi hệ thống kiểm tra tệp và bạn xác nhận báo giá.\",\"A transcript is created only after the server validates the file and you accept the quote.\",\"只有在系统验证文件且你确认报价后才会生成转写。\"],\n",
+      "after": "    [\"stt.form.processingNote\",\"Chỉ tạo bản chép lời sau khi tệp được kiểm tra và bạn xác nhận báo giá.\",\"A transcript is created only after the file is checked and you accept the quote.\",\"只有在文件经过检查且你确认报价后，才会生成转写。\"],\n",
+      "before_sha256": "b7967a42f0e85ac6d483baf2a47779041cd36e7866d135356aa058b663c62b28",
+      "after_sha256": "43de25b8c75cfad6524e9889ad09d283589dab69c71d767cb932ddae1b1ba18a",
+      "before_values": {
+        "vi": "Chỉ tạo bản chép lời sau khi hệ thống kiểm tra tệp và bạn xác nhận báo giá.",
+        "en": "A transcript is created only after the server validates the file and you accept the quote.",
+        "zh": "只有在系统验证文件且你确认报价后才会生成转写。"
+      },
+      "after_values": {
+        "vi": "Chỉ tạo bản chép lời sau khi tệp được kiểm tra và bạn xác nhận báo giá.",
+        "en": "A transcript is created only after the file is checked and you accept the quote.",
+        "zh": "只有在文件经过检查且你确认报价后，才会生成转写。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.clone.form.guarded",
+      "before": "    [\"clone.form.guarded\",\"Chưa thể gửi mẫu giọng trong phiên này. Kiểm tra đăng nhập và quyền sử dụng dịch vụ.\",\"Voice samples cannot be submitted in this session. Check sign-in and service access.\",\"当前会话尚不能提交声音样本，请检查登录状态与服务使用权限。\"],\n",
+      "after": "    [\"clone.form.guarded\",\"Hiện chưa thể gửi mẫu giọng. Hãy kiểm tra đăng nhập và quyền sử dụng.\",\"Voice samples cannot be submitted right now. Check your sign-in and access.\",\"暂时无法提交声音样本，请检查登录状态和使用权限。\"],\n",
+      "before_sha256": "2e1b9aa9a930713a95860efbeacb2ba7c8223ea2ae5f14997b156c40e86184e7",
+      "after_sha256": "e049b10133212936f5ae3631c0f8e37c18f2dc3ef0bdff5c9a26bbcd391b26c1",
+      "before_values": {
+        "vi": "Chưa thể gửi mẫu giọng trong phiên này. Kiểm tra đăng nhập và quyền sử dụng dịch vụ.",
+        "en": "Voice samples cannot be submitted in this session. Check sign-in and service access.",
+        "zh": "当前会话尚不能提交声音样本，请检查登录状态与服务使用权限。"
+      },
+      "after_values": {
+        "vi": "Hiện chưa thể gửi mẫu giọng. Hãy kiểm tra đăng nhập và quyền sử dụng.",
+        "en": "Voice samples cannot be submitted right now. Check your sign-in and access.",
+        "zh": "暂时无法提交声音样本，请检查登录状态和使用权限。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.state.guarded",
+      "before": "    [\"flow.state.guarded\",\"Chưa thể tiếp tục trong phiên này\",\"Cannot continue in this session\",\"当前会话无法继续\"],\n",
+      "after": "    [\"flow.state.guarded\",\"Hiện chưa thể tiếp tục\",\"Cannot continue right now\",\"暂时无法继续\"],\n",
+      "before_sha256": "efec084480bdcbcf1a4970a2699a5c3550727ba70da9db310d0aca78f6e8976c",
+      "after_sha256": "50f3ddffcc23fa8c9088a136b3c19ec58c1a3d7f9e83abb15f5ad8a6797b8a5c",
+      "before_values": {
+        "vi": "Chưa thể tiếp tục trong phiên này",
+        "en": "Cannot continue in this session",
+        "zh": "当前会话无法继续"
+      },
+      "after_values": {
+        "vi": "Hiện chưa thể tiếp tục",
+        "en": "Cannot continue right now",
+        "zh": "暂时无法继续"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.awaiting_confirm",
+      "before": "    [\"flow.note.awaiting_confirm\",\"Kiểm tra giá và lựa chọn trước khi gửi xử lý. Chỉ xác nhận khi phiên có đủ quyền.\",\"Check the price and settings before processing. Confirm only when your session has access.\",\"处理前请检查价格与设置。会话具备权限后才能确认。\"],\n",
+      "after": "    [\"flow.note.awaiting_confirm\",\"Kiểm tra giá và cài đặt trước khi gửi. Chỉ xác nhận được khi tài khoản được phép.\",\"Check the price and settings before submitting. You can confirm only if your account has permission.\",\"提交前请检查价格与设置。仅在账户有权限时才能确认。\"],\n",
+      "before_sha256": "4e5b63bbef98e08483051d8a0fd7db7170d65c49a9cc1296d7b48aff03edba54",
+      "after_sha256": "2712e469850df1ada20a5a05598e017032e89407d82a92b8d824ae55d32bf118",
+      "before_values": {
+        "vi": "Kiểm tra giá và lựa chọn trước khi gửi xử lý. Chỉ xác nhận khi phiên có đủ quyền.",
+        "en": "Check the price and settings before processing. Confirm only when your session has access.",
+        "zh": "处理前请检查价格与设置。会话具备权限后才能确认。"
+      },
+      "after_values": {
+        "vi": "Kiểm tra giá và cài đặt trước khi gửi. Chỉ xác nhận được khi tài khoản được phép.",
+        "en": "Check the price and settings before submitting. You can confirm only if your account has permission.",
+        "zh": "提交前请检查价格与设置。仅在账户有权限时才能确认。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.processing",
+      "before": "    [\"flow.note.processing\",\"Hệ thống đang xử lý. Kết quả chỉ mở khi tệp và quyền truy cập đã được xác nhận.\",\"Processing is in progress. Results open only after the file and access are verified.\",\"系统正在处理。文件与访问权限确认后才能打开结果。\"],\n",
+      "after": "    [\"flow.note.processing\",\"Yêu cầu đang được xử lý. Vui lòng kiểm tra lại trạng thái sau.\",\"Your request is being processed. Please check the status again later.\",\"请求正在处理中，请稍后查看状态。\"],\n",
+      "before_sha256": "580cdb6b295b16eb3c5bb96093fbee1eadc8a87dfb20741c9334d1a10d7061ba",
+      "after_sha256": "12048c312222c352f2853eb52b64645b54c047f8fd5fd964ad159320c5d776cd",
+      "before_values": {
+        "vi": "Hệ thống đang xử lý. Kết quả chỉ mở khi tệp và quyền truy cập đã được xác nhận.",
+        "en": "Processing is in progress. Results open only after the file and access are verified.",
+        "zh": "系统正在处理。文件与访问权限确认后才能打开结果。"
+      },
+      "after_values": {
+        "vi": "Yêu cầu đang được xử lý. Vui lòng kiểm tra lại trạng thái sau.",
+        "en": "Your request is being processed. Please check the status again later.",
+        "zh": "请求正在处理中，请稍后查看状态。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.completed",
+      "before": "    [\"flow.note.completed\",\"Hoàn tất xử lý chưa đồng nghĩa tệp đã được cấp quyền tải. Mở công việc để xem trạng thái bàn giao.\",\"Processing completion does not grant a download. Open the task to check delivery.\",\"处理完成不代表可下载。请打开任务查看交付状态。\"],\n",
+      "after": "    [\"flow.note.completed\",\"Quá trình xử lý đã xong. Mở công việc để xem trạng thái hiện tại.\",\"Processing is complete. Open the task to view its current status.\",\"处理已完成，请打开任务查看当前状态。\"],\n",
+      "before_sha256": "54433ab64fb3ee9fafe2a000ca31e99957eb1e04f0bfc813ad5ed8153d4139ba",
+      "after_sha256": "3805566fe27154f0e1bdd96dcc3f2b43db779ca0261f389ad02b77599f4a3afb",
+      "before_values": {
+        "vi": "Hoàn tất xử lý chưa đồng nghĩa tệp đã được cấp quyền tải. Mở công việc để xem trạng thái bàn giao.",
+        "en": "Processing completion does not grant a download. Open the task to check delivery.",
+        "zh": "处理完成不代表可下载。请打开任务查看交付状态。"
+      },
+      "after_values": {
+        "vi": "Quá trình xử lý đã xong. Mở công việc để xem trạng thái hiện tại.",
+        "en": "Processing is complete. Open the task to view its current status.",
+        "zh": "处理已完成，请打开任务查看当前状态。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.failed_no_charge",
+      "before": "    [\"flow.note.failed_no_charge\",\"Trạng thái máy chủ xác nhận chưa trừ Xu cho lần xử lý này.\",\"The server status confirms no Xu was charged for this attempt.\",\"服务器状态确认此处理未扣除 Xu。\"],\n",
+      "after": "    [\"flow.note.failed_no_charge\",\"Bạn không bị trừ Xu cho lần thử này.\",\"No Xu was charged for this attempt.\",\"本次尝试未扣除 Xu。\"],\n",
+      "before_sha256": "0e2424b4a400fc7cc6d481960cc7844cb2b39c5353882a45c8715c9d2ad1ed03",
+      "after_sha256": "816be56423ace61416af95a16efe8fd5ffb67a9a356099ae084ff4865ae07132",
+      "before_values": {
+        "vi": "Trạng thái máy chủ xác nhận chưa trừ Xu cho lần xử lý này.",
+        "en": "The server status confirms no Xu was charged for this attempt.",
+        "zh": "服务器状态确认此处理未扣除 Xu。"
+      },
+      "after_values": {
+        "vi": "Bạn không bị trừ Xu cho lần thử này.",
+        "en": "No Xu was charged for this attempt.",
+        "zh": "本次尝试未扣除 Xu。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.guarded",
+      "before": "    [\"flow.note.guarded\",\"Yêu cầu chưa được phép gửi xử lý. Bản nháp vẫn có thể được lưu nếu tài khoản được cấp quyền.\",\"Processing is not authorized. Drafts can still be saved when the account has permission.\",\"尚未获准处理。账户具备权限时仍可保存草稿。\"],\n",
+      "after": "    [\"flow.note.guarded\",\"Hiện chưa thể gửi yêu cầu xử lý. Bạn vẫn có thể lưu bản nháp nếu tài khoản được phép.\",\"Requests cannot be submitted right now. You can still save a draft if your account has permission.\",\"当前无法提交处理请求。账户有权限时仍可保存草稿。\"],\n",
+      "before_sha256": "eb7e37466833b3fb96723fa12a52f928cf08ccc38d77165679d7bca73b852acf",
+      "after_sha256": "a4116aa51730a43fa432aa687ae2a2999b02025e4646a54c30017baf1b2db120",
+      "before_values": {
+        "vi": "Yêu cầu chưa được phép gửi xử lý. Bản nháp vẫn có thể được lưu nếu tài khoản được cấp quyền.",
+        "en": "Processing is not authorized. Drafts can still be saved when the account has permission.",
+        "zh": "尚未获准处理。账户具备权限时仍可保存草稿。"
+      },
+      "after_values": {
+        "vi": "Hiện chưa thể gửi yêu cầu xử lý. Bạn vẫn có thể lưu bản nháp nếu tài khoản được phép.",
+        "en": "Requests cannot be submitted right now. You can still save a draft if your account has permission.",
+        "zh": "当前无法提交处理请求。账户有权限时仍可保存草稿。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.ready",
+      "before": "    [\"flow.note.ready\",\"Tiếp tục theo khả năng được hệ thống cấp; chưa tự suy ra âm thanh đã được tạo.\",\"Continue using the access granted by the system; do not infer that audio was created.\",\"按系统授权继续，请勿自行认为音频已生成。\"],\n",
+      "after": "    [\"flow.note.ready\",\"Xem lại hoặc chỉnh sửa yêu cầu hiện tại khi cần.\",\"Review or edit your current request as needed.\",\"请根据需要查看或修改当前请求。\"],\n",
+      "before_sha256": "eb652d499355c92c9c47485f44b0b709cb160bc95b6333d0f0be6fb1ec5ca142",
+      "after_sha256": "3c5e7bc8df7a35a0f0d29d753ad6e319dcbbdd030de07145cb45a535be2a2429",
+      "before_values": {
+        "vi": "Tiếp tục theo khả năng được hệ thống cấp; chưa tự suy ra âm thanh đã được tạo.",
+        "en": "Continue using the access granted by the system; do not infer that audio was created.",
+        "zh": "按系统授权继续，请勿自行认为音频已生成。"
+      },
+      "after_values": {
+        "vi": "Xem lại hoặc chỉnh sửa yêu cầu hiện tại khi cần.",
+        "en": "Review or edit your current request as needed.",
+        "zh": "请根据需要查看或修改当前请求。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.quoteNote",
+      "before": "    [\"flow.quoteNote\",\"Đây là giá hệ thống trả về; chưa phải xác nhận đã trừ Xu.\",\"This is the server-provided price, not proof of a charge.\",\"这是服务器返回的价格，不代表已扣费。\"],\n",
+      "after": "    [\"flow.quoteNote\",\"Đây là báo giá, chưa phải xác nhận đã trừ Xu.\",\"This is a price quote, not confirmation that Xu has been charged.\",\"这是报价，并不代表已扣除 Xu。\"],\n",
+      "before_sha256": "bbc6073874f10fcd60f13e4486ef0652990f7cf75cc2e72541b30f077202999b",
+      "after_sha256": "d39e6b818e260eb6383d99dde9e8dd78b16b20cb2707fdea974916bbc225261b",
+      "before_values": {
+        "vi": "Đây là giá hệ thống trả về; chưa phải xác nhận đã trừ Xu.",
+        "en": "This is the server-provided price, not proof of a charge.",
+        "zh": "这是服务器返回的价格，不代表已扣费。"
+      },
+      "after_values": {
+        "vi": "Đây là báo giá, chưa phải xác nhận đã trừ Xu.",
+        "en": "This is a price quote, not confirmation that Xu has been charged.",
+        "zh": "这是报价，并不代表已扣除 Xu。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.trackingPending",
+      "before": "    [\"flow.trackingPending\",\"Chưa có mã công việc đã xác minh cho yêu cầu này. Không ghép công việc theo tên hoặc thời gian.\",\"No verified task reference is available. Tasks are not matched by name or time.\",\"此请求尚无已验证的任务编号，不会按名称或时间匹配任务。\"],\n",
+      "after": "    [\"flow.trackingPending\",\"Yêu cầu này hiện chưa hiển thị mã công việc. Bạn có thể kiểm tra thêm ở trang công việc.\",\"No task reference is shown for this request yet. You can also check the jobs page.\",\"此请求暂未显示任务编号，您也可以前往任务页面查看。\"],\n",
+      "before_sha256": "af147afb452cbc2d6b0d7edffce7ef8010576b108c1df50722cd527f26a88d9b",
+      "after_sha256": "d163303f43c092b76aba14049dd6e34253c27a07a033fed3474dcaa4ddfb1a03",
+      "before_values": {
+        "vi": "Chưa có mã công việc đã xác minh cho yêu cầu này. Không ghép công việc theo tên hoặc thời gian.",
+        "en": "No verified task reference is available. Tasks are not matched by name or time.",
+        "zh": "此请求尚无已验证的任务编号，不会按名称或时间匹配任务。"
+      },
+      "after_values": {
+        "vi": "Yêu cầu này hiện chưa hiển thị mã công việc. Bạn có thể kiểm tra thêm ở trang công việc.",
+        "en": "No task reference is shown for this request yet. You can also check the jobs page.",
+        "zh": "此请求暂未显示任务编号，您也可以前往任务页面查看。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.report.note",
+      "before": "    [\"flow.report.note\",\"Chỉ hiển thị tín hiệu bàn giao do máy chủ trả về; Web không tự tạo tệp hoặc URL tải.\",\"Only server-provided delivery signals are shown; the Web App does not create files or download URLs.\",\"仅显示服务器返回的交付信号；Web 应用不会自行创建文件或下载链接。\"],\n",
+      "after": "    [\"flow.report.note\",\"Trạng thái hiện tại của yêu cầu này, kèm các chi tiết khác nếu đã có.\",\"Current status for this request, along with any other details recorded so far.\",\"此请求的当前状态；如有其他信息也会一并显示。\"],\n",
+      "before_sha256": "631037e3eacd50da35b05676661d2f5f59ceadea1ad7f7f9a4ebfbb061ecb23c",
+      "after_sha256": "7d29bfe98b260c6c9d7d8a9fcb8a40a3a0c90331516247a254ddbe61f7249ae2",
+      "before_values": {
+        "vi": "Chỉ hiển thị tín hiệu bàn giao do máy chủ trả về; Web không tự tạo tệp hoặc URL tải.",
+        "en": "Only server-provided delivery signals are shown; the Web App does not create files or download URLs.",
+        "zh": "仅显示服务器返回的交付信号；Web 应用不会自行创建文件或下载链接。"
+      },
+      "after_values": {
+        "vi": "Trạng thái hiện tại của yêu cầu này, kèm các chi tiết khác nếu đã có.",
+        "en": "Current status for this request, along with any other details recorded so far.",
+        "zh": "此请求的当前状态；如有其他信息也会一并显示。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.report.outputReady",
+      "before": "    [\"flow.report.outputReady\",\"Đã có tệp được xác minh\",\"A verified result file is available\",\"已确认有结果文件\"],\n",
+      "after": "    [\"flow.report.outputReady\",\"Đã có tệp kết quả\",\"A result file exists\",\"已有结果文件\"],\n",
+      "before_sha256": "6c0757c6677626b68ec86a60c0fe50de716a8149ffa3772bc9180f33a30e60fc",
+      "after_sha256": "8361506399c166557345bbe38feacbfd2f227543fae6e3901946597a8fabbb01",
+      "before_values": {
+        "vi": "Đã có tệp được xác minh",
+        "en": "A verified result file is available",
+        "zh": "已确认有结果文件"
+      },
+      "after_values": {
+        "vi": "Đã có tệp kết quả",
+        "en": "A result file exists",
+        "zh": "已有结果文件"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.report.outputPending",
+      "before": "    [\"flow.report.outputPending\",\"Chưa có tệp được xác minh\",\"No verified result file is available\",\"尚无已确认的结果文件\"],\n",
+      "after": "    [\"flow.report.outputPending\",\"Chưa có tệp kết quả\",\"No result file so far\",\"暂无结果文件\"],\n",
+      "before_sha256": "05f0605d91428a8db323f6d0cd70e580c7ff893a2e5e5b93d2fc4e2dba03f160",
+      "after_sha256": "859db4da4df7db24931eb97336e3caf5e27d16dfebe09d27a4ed799cfdd12eb3",
+      "before_values": {
+        "vi": "Chưa có tệp được xác minh",
+        "en": "No verified result file is available",
+        "zh": "尚无已确认的结果文件"
+      },
+      "after_values": {
+        "vi": "Chưa có tệp kết quả",
+        "en": "No result file so far",
+        "zh": "暂无结果文件"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.report.reason",
+      "before": "    [\"flow.report.reason\",\"Thông tin máy chủ\",\"Server information\",\"服务器信息\"],\n",
+      "after": "    [\"flow.report.reason\",\"Lý do\",\"Reason\",\"原因\"],\n",
+      "before_sha256": "46c7e7b90c7708246df158b82f86032f8d9226e44d5f7ea0e2b5a254deb6ef89",
+      "after_sha256": "8f32c8e7a380d092f9e4f2d7a7493cf554abe3d0d418adaac0b7a444d178ff4c",
+      "before_values": {
+        "vi": "Thông tin máy chủ",
+        "en": "Server information",
+        "zh": "服务器信息"
+      },
+      "after_values": {
+        "vi": "Lý do",
+        "en": "Reason",
+        "zh": "原因"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.error",
+      "before": "    [\"flow.note.error\",\"Không coi lỗi kiểm tra là đã tạo giọng. Xem thông báo hoặc kiểm tra lại công việc.\",\"A check error is not speech generation success. Review feedback or check the task again.\",\"检查错误不代表语音生成成功。请查看说明或再次检查任务。\"],\n",
+      "after": "    [\"flow.note.error\",\"Không thể kiểm tra lúc này. Hãy xem thông báo hoặc kiểm tra lại công việc.\",\"Unable to check right now. See the notice or check the task again.\",\"当前无法检查。请查看提示或重新检查任务。\"],\n",
+      "before_sha256": "26e6307a35e1794abed42856a962db08e2d2c7818987ab5f8605679f4dffbd1b",
+      "after_sha256": "bdb81d2b61f36af1156f2c012fa4f6ccbc244cee63b97f0629a03028dc9c89b6",
+      "before_values": {
+        "vi": "Không coi lỗi kiểm tra là đã tạo giọng. Xem thông báo hoặc kiểm tra lại công việc.",
+        "en": "A check error is not speech generation success. Review feedback or check the task again.",
+        "zh": "检查错误不代表语音生成成功。请查看说明或再次检查任务。"
+      },
+      "after_values": {
+        "vi": "Không thể kiểm tra lúc này. Hãy xem thông báo hoặc kiểm tra lại công việc.",
+        "en": "Unable to check right now. See the notice or check the task again.",
+        "zh": "当前无法检查。请查看提示或重新检查任务。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.quoteNeedsRefreshNote",
+      "before": "    [\"flow.quoteNeedsRefreshNote\",\"Thông tin xác nhận không còn đầy đủ. Xem báo giá mới trước khi gửi xử lý.\",\"Confirmation information is no longer complete. Request a new quote before processing.\",\"确认信息已不完整。处理前请重新获取报价。\"],\n",
+      "after": "    [\"flow.quoteNeedsRefreshNote\",\"Báo giá cần được cập nhật. Hãy lấy báo giá mới trước khi gửi.\",\"Your quote needs to be refreshed. Get a new quote before submitting.\",\"报价需要更新，提交前请重新获取。\"],\n",
+      "before_sha256": "dfc4db69793a45c8e97a4a95b0e1a65ac22e85fb9aff8c2777742e18880ea1b4",
+      "after_sha256": "d1299c98cb6cc73c8573479e0d89f932969083b9967291fddd878830253d0695",
+      "before_values": {
+        "vi": "Thông tin xác nhận không còn đầy đủ. Xem báo giá mới trước khi gửi xử lý.",
+        "en": "Confirmation information is no longer complete. Request a new quote before processing.",
+        "zh": "确认信息已不完整。处理前请重新获取报价。"
+      },
+      "after_values": {
+        "vi": "Báo giá cần được cập nhật. Hãy lấy báo giá mới trước khi gửi.",
+        "en": "Your quote needs to be refreshed. Get a new quote before submitting.",
+        "zh": "报价需要更新，提交前请重新获取。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.priceUnknown",
+      "before": "    [\"flow.priceUnknown\",\"Chưa có giá được xác nhận. Không tự suy ra giá hoặc coi là miễn phí.\",\"No confirmed price is available. Do not infer a price or assume it is free.\",\"暂无已确认价格，请勿自行推算或认为免费。\"],\n",
+      "after": "    [\"flow.priceUnknown\",\"Hiện chưa có mức giá cụ thể.\",\"No confirmed price yet.\",\"暂无已确认价格。\"],\n",
+      "before_sha256": "4b238c160576752673257163ddef421ebc12d475bf0fb533203a3ed0d9da2073",
+      "after_sha256": "c201a1a3d79fb237deb0dddf008a0e1d519e4d0f37157403191bc18d3288ca07",
+      "before_values": {
+        "vi": "Chưa có giá được xác nhận. Không tự suy ra giá hoặc coi là miễn phí.",
+        "en": "No confirmed price is available. Do not infer a price or assume it is free.",
+        "zh": "暂无已确认价格，请勿自行推算或认为免费。"
+      },
+      "after_values": {
+        "vi": "Hiện chưa có mức giá cụ thể.",
+        "en": "No confirmed price yet.",
+        "zh": "暂无已确认价格。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.trackingReady",
+      "before": "    [\"flow.trackingReady\",\"Mã công việc khớp với yêu cầu và trạng thái này.\",\"The task reference matches this request and status.\",\"任务编号与此请求及状态一致。\"],\n",
+      "after": "    [\"flow.trackingReady\",\"Đã có mã công việc cho yêu cầu này.\",\"This request has a task reference.\",\"此请求已有任务编号。\"],\n",
+      "before_sha256": "abdf13bbda38462feb0fdff41461c95bda3de5a000f9fab4d854719619ab69b9",
+      "after_sha256": "ba9c2f13792d320628a8a8d055041f3e1e9bc5399fe69334c6fd5af8ac439405",
+      "before_values": {
+        "vi": "Mã công việc khớp với yêu cầu và trạng thái này.",
+        "en": "The task reference matches this request and status.",
+        "zh": "任务编号与此请求及状态一致。"
+      },
+      "after_values": {
+        "vi": "Đã có mã công việc cho yêu cầu này.",
+        "en": "This request has a task reference.",
+        "zh": "此请求已有任务编号。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.flow.note.empty",
+      "before": "    [\"flow.note.empty\",\"Chưa có kết quả được xác nhận cho yêu cầu này.\",\"No confirmed result is available for this request.\",\"此请求尚无已确认的结果。\"],\n",
+      "after": "    [\"flow.note.empty\",\"Hiện chưa có kết quả cho yêu cầu này.\",\"There is no result for this request right now.\",\"此请求目前暂无结果。\"],\n",
+      "before_sha256": "c422e42e88fd2baa123c503b2222234b0722ad6b3c5d097e3327edbbd8c5a792",
+      "after_sha256": "7a51b358e27c7b5b4c62bfedd94ffb99362c280ab2ccde947f24df2d529cba24",
+      "before_values": {
+        "vi": "Chưa có kết quả được xác nhận cho yêu cầu này.",
+        "en": "No confirmed result is available for this request.",
+        "zh": "此请求尚无已确认的结果。"
+      },
+      "after_values": {
+        "vi": "Hiện chưa có kết quả cho yêu cầu này.",
+        "en": "There is no result for this request right now.",
+        "zh": "此请求目前暂无结果。"
+      }
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "key": "voiceUi.library.state.guarded",
+      "before": "    [\"library.state.guarded\",\"Chưa khả dụng\",\"Unavailable\",\"暂不可用\"],\n",
+      "after": "    [\"library.state.guarded\",\"Tạm chưa dùng được\",\"Temporarily unavailable\",\"暂不可用\"],\n",
+      "before_sha256": "c9ddd849b3057d2a1dd711871ffb76e14bc2d29016d04fc0870f6968e2af027f",
+      "after_sha256": "d05140d64a599effa2e955c3a77171f285b21fbe0a7b8daa547d65f67cb6fd90",
+      "before_values": {
+        "vi": "Chưa khả dụng",
+        "en": "Unavailable",
+        "zh": "暂不可用"
+      },
+      "after_values": {
+        "vi": "Tạm chưa dùng được",
+        "en": "Temporarily unavailable",
+        "zh": "暂不可用"
+      }
+    }
+  ]
+}

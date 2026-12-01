@@ -1,5 +1,27 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu mới nhất 02/12/2026 — trạng thái và kết quả Giọng nói
+
+STEPS03 đã giao bằng PR845/runtime e05f3a34; các dòng “đang kiểm”
+bên dưới là lịch sử. FLOW04 là ứng viên mới, chưa CI/merge/deploy.
+Nguồn yêu cầu gốc được đọc trực tiếp:
+`docs/superpowers/specs/2026-10-08-voice-flow-state-presentation.md`
+và `docs/superpowers/specs/2026-10-20-r218-voice-report-progress-truth.md`.
+
+| Yêu cầu gốc | Hiện trạng ứng viên FLOW04 | Bằng chứng đúng phạm vi |
+|---|---|---|
+| “0 Xu is a known value; missing price is unknown.” | Giữ giá 0, giá thiếu là gạch ngang; chỉ thay lời giải thích | Raw renderer và ba ca bảo vệ, nằm trong 145 ca đạt |
+| “Preserve all existing confirm gates” | Không sửa quyền/receipt/fingerprint/expiry; test dùng flow.data thật | Trước đổi chữ 71 lỗi chữ/4 đạt; sau 145/145; app chỉ đổi 24 tuple |
+| “explicit ID + same feature + same status only” | Không tự ghép công việc, không sửa liên kết hoặc điều kiện | Renderer/tracking/protection hiện có cùng nhóm 145 đạt |
+| “no inferred job, player or download from reported completion” | File/tải/bàn giao độc lập; raw reason giữ escape | Bốn tổ hợp flags trong ba ca bảo vệ; không tạo file/job giả |
+| Report progress chỉ nhận số hữu hạn [0,100] | Không đổi helper/backend/progress hoặc ép unknown thành 0 | Bộ report-progress-truth giữ nguyên, chạy cùng nhóm 145 |
+
+Lời diễn giải cấu trúc nội bộ trước đây không phù hợp cho khách; 71 giá
+trị mới chỉ thay cách diễn đạt, không đổi chức năng hay cấp quyền.
+22 key không tự tới được trong native giữ unit-only, không ép backend
+thành công để mở đủ màn. Responsive/AX/full auth/live/motion không suy
+từ từ điển. Không có tính năng sản phẩm nào bị xóa trong lô này.
+
 ## Đối chiếu hiện hành 01/12/2026 — hướng dẫn biểu mẫu Giọng nói
 
 Tiền đề Library02 đã giao PR844/runtime363ec327, CI46614298606 và
