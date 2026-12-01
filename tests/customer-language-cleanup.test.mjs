@@ -56,7 +56,7 @@ for(const locale of ["vi","en","zh"])for(const item of cases)test(`${locale}/${i
    assert(!next.html.includes("<em>"),"Do not repeat the catalogue-review caption on each choice");
  }
 });
-test("only the declared existing dictionary values and one new three-language key can change",async()=>{
+test("only the declared existing dictionary values and two new three-language keys can change",async()=>{
  const {documentTranslationHistoricalSnapshot}=await import("./helpers/document-translation-copy-historical.mjs");
  const before=old("vi","/account",{}).messages,raw=current("vi","/account",{}).messages;
  const after=Object.fromEntries(["vi","en","zh"].map(locale=>[locale,
@@ -66,8 +66,9 @@ test("only the declared existing dictionary values and one new three-language ke
   "accountCenter.profile.sessionLabel","accountCenter.profile.canonicalFact","page.interfaceLocale.description","interfaceLocale.formLegend",
   "interfaceLocale.formHelp","interfaceLocale.saveHelp","interfaceLocale.save"]);
  for(const locale of ["vi","en","zh"]){
-   assert.deepEqual(Object.keys(after[locale]).filter(key=>!Object.hasOwn(before[locale],key)),["interfaceLocale.saveBlocked"]);
+   assert.deepEqual(Object.keys(after[locale]).filter(key=>!Object.hasOwn(before[locale],key)).sort(),["interfaceLocale.saveBlocked","voiceUi.form.staged"].sort());
    for(const[key,value]of Object.entries(before[locale]))if(!allowed.has(key))assert.equal(after[locale][key],value,key);
    assert.equal(typeof after[locale]["interfaceLocale.saveBlocked"],"string");
+   assert.equal(typeof after[locale]["voiceUi.form.staged"],"string");
  }
 });
