@@ -1,5 +1,24 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## Mốc mới nhất 01/12/2026 — PR843 đã giao, Library02 đang nghiệm thu
+
+- [x] VNG01/PR843 merge/runtime32ae94bb, CI46569221475 thực18 trang/
+  456 bản ghi/456 PNG đạt; Web-only46596100170, mã thực tế/tài nguyên
+  công khai8+8+17 khớp. Receipt cùngIssue689 đọc lại21447 ký tự,
+  PR body5469 ký tự. Các mục VNG01 mở phát hành bên dưới là lịch sử.
+- [x] Library02 chỉ tám dòng câu chữ Antigravity, giữ chức năng/quyền.
+  RED3/18→primary21 đạt trong cụm55; Python i18n16 đạt.
+- [x] Library02 native12 trang/24 chữ/18 ảnh thật đạt trên38e10da3,
+  0 lỗi/host exit0/source5 giữ/POST khớp; bốn khóa khác unit-only.
+- [x] Library02 JS finite history11 đạt; 19 hook trong tám tệp giữ
+  old assertions/BASE/pins/leaf; cụm263 Node cũ đạt0 lỗi/0 skip.
+- [x] Library02 Python R2 đúng7record đã review/ghép nguyên; cụm65
+  đạt0lỗi/0skip, guard lặpLF/CRLF đã có16vector; không Root sửa logic.
+- [ ] Library02 metadata/provenance/Tester gate cuối.
+- [ ] Library02 một PR/CI artefact/merge/Web deploy/đối chiếu/receipt.
+- [ ] Các cổng tổng auth/locale/AX/responsive/device/Safari/offline/
+  signed production còn mở; Motion LAST; không Bot/provider/ví/data.
+
 ## Mốc mới nhất01/12/2026 — giao PR842, mở tám hướng dẫn Voice
 
 - [x] PR842 merge/runtime`1d42e089`, đúng reviewedtree`7f20a1af`;

@@ -1,5 +1,18 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — thư viện giọng và kết quả, 01/12/2026
+
+Đọc `PHIEN-VOICE-LIBRARY-NATURAL-20261201.md`, các case VNL và spec
+Library02, cùng Issue689/comment7303916474. Chỉ kiểm tài khoản/SQLite
+tạm ở localhost; không dữ liệu thật, không tạo giọng/xem báo giá/tải mẫu.
+Kiểm saved/outputs ở VI/EN/ZH, 390×844 và1440×900. Native12 trang/
+24 chữ/18 ảnh đã đạt; bốn nhánh ready/loading khác chỉ có unit proof.
+Không giả dữ liệu hay bật dịch vụ để ép đạt. Python history65 đã đạt
+sau đúng R2; cổng phát hành còn mở. Không chạy lại native hay primary
+đã đạt chỉ để cộng số.
+PR843/VNG01 đã giao32ae94bb; các dòng pending của nó bên dưới là lịch sử.
+Toàn goal ACTIVE; motion làm cuối.
+
 ## Phiên hiện tại — tám lời hướng dẫn Giọng nói,01/12/2026
 
 Đọc `PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md`, caseVNG trong
