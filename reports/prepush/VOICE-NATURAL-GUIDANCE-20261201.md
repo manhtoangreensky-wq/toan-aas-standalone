@@ -105,3 +105,13 @@ khôngđổi,latest137/77distinct. KhôngRootJS/appcodehaynewnative.
 Metadata245đãtransitionmộtlầntrước;2testfilehash/docsmớicầnremeasure
 giữnguyên245path/history/native/prior/docsfacts,khôngreruntransition.
 Provenancephảigắnvớicheckpointnguồnmớisaufix;chưapushchođếnkhigateđủ.
+
+## 8. ReaderlâncậnCI2đãkhéplocal
+
+CI46567600878HEADcb62red4oldDoccopycomparators,new15/history11/Py8
+vàoldDocshistoryđãqua. AG2recordđúng1oldruntimehelperbổsungleafVoice
+inverseởđiểmđọc,giữoldVoice-neighbor/dictassertionskhôngđổi. Local
+156PASS0FAIL0skip12723.0523ms;gồm106copyconsumer+50pressuretrùng
+137cũ,nênuniondistinct243Node/Py77khôngcộng293. App8rows/native24
+khôngđổi,khôngRootapp/helpercode.245pathidentitiesgiữ,cầnđolạihash
+doc/runtimehelpervàghiCI2/factsriêngsaucommittrướcsamePR843CI3.

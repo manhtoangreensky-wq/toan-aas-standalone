@@ -100,3 +100,10 @@ new15pass. Khôngmerge/deploykhicổnglịch sửchưađạt,khôngđổicodeapp
 FindingdeltaP2JSpartial-onlyđãđượcAG-R3sửađúng2record/new11đạt
 4052.7127ms;126oldNode/77Pygiữ,tổngdistinct137/77khôngcộngrerun.
 Chờconfirmđóngfinding+remeasure245/provenanceheadmớitrướcđẩytiếpPR843.
+
+CI2còn4oldcurrentDoccopyVoice-neighbor/dictcomparatorsqua1runtime
+readerbypass. AG2recordleafwraptrongtests/helpers/document-translation-
+runtime.mjsđãghép;local156PASS0FAIL0skip12723.0523ms,oldassertionsgiữ.
+New106consumercoverage+old137trừoverlap50=distinct243Node;Py77giữ.
+Khôngrerunprimary/native. Chờlook-aheadcácphépsocùngloạicònlại,
+doc/sourcecheckpoint/245remeasure/proof/samePRpushCI3.

@@ -162,3 +162,16 @@ trước,độphủ137Nodelatest-per-case,khôngcộngthêmlượtlặp.
 KhôngRootJS/appcode,mọinative/primary15giữ.245pathidentitieskhông
 tăng;remeasurebytes/hashcủa2testfilesvàdocssaucheckpointnguồnmới,
 khôngreruntransition/historyfacts. ChưaCI/merge/deploybảnmới.
+
+## 8. CI lần hai — reader của phép so màn lân cận
+
+CI46567600878HEADcb62bddađãđạtnew15/history11/Py8vàoldDocument
+history, nhưng4casecủa106current-copycomparatorsDịchtàiliệucònlấy
+nguyên8câuVoicecũlàmđốichứng (baVoice-neighborVI/EN/ZH,mộtdict).
+Chỉtests/helpers/document-translation-runtime.mjsđượcamendthêmleaf
+Voiceinversevàođiểmđọcphysicalsource,trướcinversepresetđãcó,2recordAG.
+Khôngoldtestassertion/fixture/BASE/appchange. Local156ca(106copy+
+50pressure)đạt0lỗi/0skip12723.0523ms.50pressuretrùngđộphủ137cũ,
+distinctlatestNode243/Python77,khôngcộnglượtchạy.245pathidentities
+giữ,chỉhash/runtime-readerfactscầnbổsungsaucheckpointnguồn,CI3mới
+đượcchạysauđủgate. Scope1oldtesthelper,cùngPR843,khôngselfappcode.
