@@ -9,6 +9,7 @@ import {
   voiceLibraryNaturalHistoricalSource as inverse,
   voiceLibraryNaturalHistoricalSnapshot as snapshot,
 } from "./helpers/voice-library-natural-guidance-historical.mjs";
+import { voiceStepsNaturalHistoricalSource } from "./helpers/voice-steps-natural-guidance-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha = value => createHash("sha256").update(value).digest("hex");
@@ -17,7 +18,10 @@ const rawFixture = fs
   .replace(/\r\n/g, "\n");
 const fixture = JSON.parse(rawFixture);
 const OWNED_FILE = fixture.file;
-const currentLF = fs.readFileSync(path.join(ROOT, OWNED_FILE), "utf8").replace(/\r\n/g, "\n");
+const currentLF = voiceStepsNaturalHistoricalSource(
+  fs.readFileSync(path.join(ROOT, OWNED_FILE), "utf8"),
+  OWNED_FILE,
+).replace(/\r\n/g, "\n");
 const baseLF = execFileSync("git", ["show", `${fixture.base_sha}:${OWNED_FILE}`], {
   cwd: ROOT,
   encoding: "utf8",

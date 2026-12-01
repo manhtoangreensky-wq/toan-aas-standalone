@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {customerLanguageHistoricalSource,customerLanguageHistoricalSnapshot} from "./customer-language-cleanup-historical.mjs";
 import {voiceNaturalGuidanceHistoricalSource,voiceNaturalGuidanceHistoricalSnapshot} from "./voice-natural-guidance-historical.mjs";
 import {voiceLibraryNaturalHistoricalSource,voiceLibraryNaturalHistoricalSnapshot} from "./voice-library-natural-guidance-historical.mjs";
+import {voiceStepsNaturalHistoricalSource,voiceStepsNaturalHistoricalSnapshot} from "./voice-steps-natural-guidance-historical.mjs";
 const fail="Unreviewed customer natural-copy history";
 const sha=value=>createHash("sha256").update(value).digest("hex");
 const raw=fs.readFileSync(new URL("../fixtures/customer-natural-followup-history.json",import.meta.url),"utf8").replace(/\r\n/g,"\n");
@@ -21,6 +22,7 @@ for(const row of fixture.records){
 }
 export function customerNaturalHistoricalSource(source,file){
   assert.equal(typeof source,"string");
+  source=voiceStepsNaturalHistoricalSource(source,file);
   source=voiceLibraryNaturalHistoricalSource(source,file);
   source=voiceNaturalGuidanceHistoricalSource(source,file);
   source=customerLanguageHistoricalSource(source,file);
@@ -38,6 +40,7 @@ export function customerNaturalHistoricalSource(source,file){
 }
 export function customerNaturalHistoricalSnapshot(entries,locale){
   assert(Array.isArray(entries)&&locales.includes(locale));
+  entries=voiceStepsNaturalHistoricalSnapshot(entries,locale);
   entries=voiceLibraryNaturalHistoricalSnapshot(entries,locale);
   entries=voiceNaturalGuidanceHistoricalSnapshot(entries,locale);
   entries=customerLanguageHistoricalSnapshot(entries,locale);

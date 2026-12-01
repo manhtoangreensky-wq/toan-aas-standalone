@@ -33,7 +33,7 @@ for (const locale of ['vi', 'en', 'zh']) {
   ctx.voiceUiText = (key, fallback, params) => ctx.uiText(`voiceUi.${key}`, fallback, params);
   vm.runInContext(fn('safeText') + '\n' + source.slice(start, end) + '\n' + fn('flowQuoteExpiry') + '\n' + fn('voiceQuoteExpiryState') + '\n' + source.slice(feedbackStart, feedbackEnd), ctx);
   Object.assign(ctx, {renderSubtitleStudioCompanionLink: () => '', renderInteractiveFeatureWorkbench: () => '', renderHero: () => '', renderEmpty: (title, body) => `<h3>${title}</h3><p>${body}</p>`});
-  vm.runInContext(fn('renderWorkspace'), ctx);
+  vm.runInContext(fn('normalizePath') + '\n' + fn('renderWorkspace'), ctx);
   const page = { path: '/voice/stt', type: 'feature', action: 'feature-estimate', fields: [
     { name: 'source', label: 'Source', type: 'file', accept: 'audio/mpeg,video/mp4', requiredUpload: true },
     { name: 'output_format', label: 'Format', control: 'select', options: [{value: 'txt', label: 'Text'}, {value: 'srt', label: 'SRT'}] }

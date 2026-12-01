@@ -14,6 +14,9 @@ from tests.helpers.voice_natural_guidance_historical import (
 from tests.helpers.voice_library_natural_guidance_historical import (
     voice_library_natural_historical_source,
 )
+from tests.helpers.voice_steps_natural_guidance_historical import (
+    voice_steps_natural_historical_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_FILE = "static/portal/portal-i18n.js"
@@ -60,7 +63,10 @@ def _base_source() -> str:
 @lru_cache(maxsize=1)
 def _current_source() -> str:
     return voice_library_natural_historical_source(
-        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"), TARGET_FILE
+        voice_steps_natural_historical_source(
+            (ROOT / TARGET_FILE).read_bytes().decode("utf-8"), TARGET_FILE
+        ),
+        TARGET_FILE,
     ).replace("\r\n", "\n")
 
 
@@ -102,7 +108,10 @@ def test_fixture_integrity() -> None:
 
 def test_real_current_restores_exact_git_base() -> None:
     raw_current = voice_library_natural_historical_source(
-        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"), TARGET_FILE
+        voice_steps_natural_historical_source(
+            (ROOT / TARGET_FILE).read_bytes().decode("utf-8"), TARGET_FILE
+        ),
+        TARGET_FILE,
     )
     current = _current_source()
     base = _base_source()

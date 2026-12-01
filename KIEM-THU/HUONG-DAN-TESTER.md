@@ -1,5 +1,17 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — hướng dẫn biểu mẫu và thêm giọng, 01/12/2026
+
+Đọc `PHIEN-VOICE-STEPS-NATURAL-20261201.md`, caseVNS vàspecSTEPS03.
+Chỉ localhost tài khoản/SQLite tạm, ba ngôn ngữ/hai cỡ màn/bốn route
+Giọng nói. Không gửi tạo giọng/tải mẫu/xem báo giá/lưu draft hoặc dùng
+dữ liệu thật; chỉ nhập nội dung để kiểm đếm và mở bảng bước thêm giọng.
+LocalNode634/Python101đãđạt, không dùng làm bằng chứng giao diện thật.
+Native và phát hành đợt này chưa đạt, chưa tick. Giữ quyền/giới hạn/
+consent/quy tắc tệp thực tế, không fake dữ liệu/capability để đủ nhánh.
+Library02/PR844 đã giao363ec327; mốc “đang kiểm” bên dưới là lịch sử.
+Toàn goal ACTIVE; Motion cuối.
+
 ## Phiên hiện tại — thư viện giọng và kết quả, 01/12/2026
 
 Đọc `PHIEN-VOICE-LIBRARY-NATURAL-20261201.md`, các case VNL và spec

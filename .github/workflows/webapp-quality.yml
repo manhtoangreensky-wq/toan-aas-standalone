@@ -87,6 +87,10 @@ jobs:
 
       - name: Video Studio locale and navigation presentation regressions
         run: |
+          node --test tests/voice-steps-natural-guidance.test.mjs
+          node --test tests/voice-steps-natural-guidance-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_steps_natural_guidance_historical.py
+          node --test tests/voice-stt-form-presentation.test.mjs
           node --test tests/voice-library-natural-guidance.test.mjs
           node --test tests/voice-library-natural-guidance-history.test.mjs
           node --test tests/voice-library-history-memo.test.mjs

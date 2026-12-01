@@ -1,5 +1,34 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc hiện hành 01/12/2026 — Library02 đã giao, hướng dẫn biểu mẫu đang kiểm
+
+Library02 đã phát hành bằng PR844: merge/runtime
+`363ec327e1fd409cd43576add658b52acb5da5c5`, CI46614298606 có bằng
+chứng18trang/456trường hợp/456ảnh thật, Web46620932284 thành công.
+Đã đối chiếu mã nguồn, ba dịch vụ, health và tài nguyên công khai
+8trực tiếp+8có phiên bản+17cache khớp. Receipt Issue689/comment
+7303916474; các dòng Library02 “đang kiểm/chưa phát hành” bên dưới
+được giữ như lịch sử, không còn là trạng thái phục vụ hiện tại.
+
+Đợt `VOICE-NATURAL-STEPS-03` chỉ thay11dòng/33giá trị Việt/Anh/Trung
+cho hướng dẫn biểu mẫu, bộ đếm, thêm giọng và chờ bản chép lời.
+Hàng `form.draftNote` giữ nguyên. Không đổi form/action/quyền/tải mẫu/
+đếm từ/giới hạn/báo giá/API/auth/CSS/motion/backend/provider/ví.
+Ngoài11hàng đảo về toànBASE LF chính xác; nguồn mới SHA256
+`72619342af3792eba5556ed89aa60aef129263911c59a2ef367bdd33230810de`.
+
+Đã đo primary RED18lỗi chữ/3bảo vệ đạt→21đạt; cụm22tệp JavaScript
+634/634đạt,0bỏqua,53677.3163ms. Cụm11tệp Python101đạt,97.87s.
+Ba lỗi STT cũ thiếu dependency kiểm thử đã sửa bằng đúng1dòng
+Antigravity; cả27ca STT nay đạt. Một lỗi bảo vệ source test-only
+còn sai sau2lượt Antigravity được Codex Sol xhigh sửa đúng1dòng;
+không dùng quyền này để sửa phần ứng dụng hoặc tệp khác.
+
+Kiểm giao diện thật của STEPS03 chưa chạy; bản công cụ R2 đang chờ.
+Metadata/provenance/Tester cuối/CI/merge/deploy đợt này còn mở.
+Không nhầm kết quả kiểm trên máy với đã lên web. Toàn goal ACTIVE;
+Motion cuối; provider/wallet/production-data writes0.
+
 ## Mốc hiện hành 01/12/2026 — PR843 đã giao, Library02 đang kiểm
 
 Tám hướng dẫn chọn giọng/tốc độ/âm lượng/mẫu/chép lời của VNG01 đã
