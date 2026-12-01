@@ -7,7 +7,12 @@ BASE=`e05f3a3410ad5c562016d7c36e51c2eff9569e54`.
 Nhánh `codex/voice-flow-copy-20261201`.
 Ứng dụng LF SHA256:
 `9cc0380c5b82ca003255951eb0c1312fe936abcef04489b17bdbd2701f52f72a`.
-Trạng thái: `LOCAL_SOURCE_AND_BOUNDED_NATIVE_PASS`; chưa phát hành.
+Trạng thái: `DELIVERED_BOUNDED_PR847`; merge/runtime
+`ebd5a96712529995b062655d31f922529fc7e8a2`. CI46705150227 và
+Web-only46712496882 thành công; actual18page/456record/456PNG đã kiểm,
+runtime8hash/3services/health/public8+8+17 khớp. Receipt Issue689/
+comment7316306564 đọc lại44033ký tự; PR847body7324ký tự exact.
+Đây là spec có giới hạn đã giao, không phải toàn goal hoàn tất.
 Source checkpoint: `08ee30e3e93d28206c33bc3933f0054e1636c67c`;
 tree `7f62b02e3eebf0e78fb66bbb3d157f32b23ebb4d`.
 
@@ -19,7 +24,7 @@ tree `7f62b02e3eebf0e78fb66bbb3d157f32b23ebb4d`.
 | VNF-NATIVE | nặng | VI/EN/ZH × 390×844/1440×900, hub→clone/preview thật | 6 nhóm/18 ca/24 quan sát chữ, mọi ca và click attempt1 |
 | VNF-EVIDENCE | nặng | 18 PNG thật; host STOP/counter/source khớp | Toàn18 PNG signature/byte/hash/size;3 ảnh đã xem,5hash nguồn giữ,hostSTOP0 |
 | VNF-PROTECTED | nặng | Ngoài 24 hàng app đúng BASE; provider/ví/data0 | Đảo toàn LF exact; chỉ một tệp app thay đổi |
-| VNF-DELIVERY | nặng | Tài liệu/Tester/metadata/provenance/exact CI/artifacts/merge/Web deploy | Chưa mở PR hoặc deploy; cùng Issue689 |
+| VNF-DELIVERY | nặng | Tài liệu/Tester/metadata/provenance/exact CI/artifacts/merge/Web deploy | PR847/CI46705150227/deploy46712496882/runtimeebd5a967 và receipt đọc lại đạt |
 
 ## Cách kiểm và ranh giới
 

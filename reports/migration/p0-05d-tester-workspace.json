@@ -45,7 +45,7 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-12-01T17:24:14.258Z",
-  "local_files_refresh_scope": "VOICE-FLOW-COPY-04:277 measured paths; all266 baseline identities retained.24copyrows/71values;13inputhooks; rawRED71/4, Node145+882 and Python47+483 disjoint groups; bounded native6groups/18cases/24texts/18PNG. Root/prior/remote facts preserved; Steps03 session/release archived unchanged. CI/merge/Webdeploy remain gated.",
+  "local_files_refresh_scope": "VOICE-FLOW-COPY-04:277 measured paths; all266 baseline identities retained.24copyrows/71values;13inputhooks; rawRED71/4, Node145+882 and Python47+483 disjoint groups; bounded native6groups/18cases/24texts/18PNG. Root/prior/remote facts preserved; Steps03 session/release archived unchanged. PR847/CI46705150227/actual18page456record456PNG/Webdeploy46712496882/runtimeebd5a967/source8/services3/health/public8+8+17/receipt exact; signedProductionUI and wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
     "base_sha": "32ae94bb718ac47f6a8e56ee5ee5dc7a73809e56",
@@ -414,7 +414,7 @@
       "VNF-DELIVERY"
     ],
     "case_count": 7,
-    "status": "LOCAL_SOURCE_AND_BOUNDED_NATIVE_VERIFIED_DELIVERY_PENDING",
+    "status": "DELIVERED_BOUNDED_PR847_RUNTIME_PUBLIC_RECEIPT_EXACT",
     "source_checkpoint": "08ee30e3e93d28206c33bc3933f0054e1636c67c",
     "source_tree": "7f62b02e3eebf0e78fb66bbb3d157f32b23ebb4d",
     "application_files": 1,
@@ -505,11 +505,30 @@
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0,
-    "push": "NO",
-    "pr": null,
-    "ci": "NOT_RUN",
-    "merge": "NO",
-    "deploy": "NO",
+    "push": "YES",
+    "pr": 847,
+    "ci": 46705150227,
+    "ci_status": "SUCCESS",
+    "tested_head": "bc0f8598bf816ef05923275651fcdda54b698004",
+    "merge": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "merge_tree": "973504287de6579d20943accc05df76df218ea2f",
+    "merge_tree_exact": true,
+    "deploy": 46712496882,
+    "deploy_status": "SUCCESS",
+    "runtime": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "runtime_source_hashes": 8,
+    "services_active": 3,
+    "health_validated": true,
+    "public_direct": 8,
+    "public_versioned": 8,
+    "public_cache_resources": 17,
+    "actual_ci_browser_pages": 18,
+    "actual_ci_authenticated_records": 456,
+    "actual_ci_png_hashes_verified": 456,
+    "issue_comment": 7316306564,
+    "issue_readback_chars": 44033,
+    "pr_readback_chars": 7324,
+    "public_receipts_exact": true,
     "signed_production_ui": "NOT_TESTED",
     "whole_goal_complete": false,
     "motion": "LAST",
@@ -2315,9 +2334,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md",
-      "lines": 64,
-      "bytes": 4296,
-      "sha256": "59e7fa4a1a2bd53d75a67af60a0991cbd59f7676fe3be786247f488613e42680"
+      "lines": 69,
+      "bytes": 4683,
+      "sha256": "e2179462f598096784728d765792010c738519278da989d48ba9f9a5741a101f"
     },
     {
       "path": "KIEM-THU/PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md",
@@ -2363,9 +2382,9 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4858,
-      "bytes": 364088,
-      "sha256": "0976cf8b45e4ce91da77df89434d6b6d353cbaddd1ffff2711918e844c41484a"
+      "lines": 4872,
+      "bytes": 364937,
+      "sha256": "2060b24064f66e9a9920e7133a89097aa1a3203030a31ec69ed33386c75d5de8"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
@@ -2429,9 +2448,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 713,
-      "bytes": 57752,
-      "sha256": "1f70a93ced572b1e1b8f9c59dbd8ab084f78cdb8d6b9d16bcd059bdf63f68645"
+      "lines": 735,
+      "bytes": 59218,
+      "sha256": "439ebf9e4a9c3511dd905779f8007884ed913f8156a2ff1ed17bac459ad750ac"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -2549,9 +2568,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-voice-flow-natural-guidance.md",
-      "lines": 157,
-      "bytes": 8905,
-      "sha256": "e1eaa25b9ee22a17154f0f5a6de5df4b876fbdca912f4312c2d019e95516e517"
+      "lines": 165,
+      "bytes": 9328,
+      "sha256": "b25f6448fd16ee783359b101568222889bcdb56cfad653135fae0aa588ad442d"
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-voice-natural-guidance.md",
@@ -2759,9 +2778,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-voice-flow-natural-guidance.md",
-      "lines": 230,
-      "bytes": 14509,
-      "sha256": "1572af7f45512804d8f53037c67485501527dba6294c461c5a13c28e8cb9c028"
+      "lines": 245,
+      "bytes": 15394,
+      "sha256": "0c9e6753cae61e89f5e5d4284e5236d81ecc7a5306d8b08708391b106da33854"
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-voice-natural-guidance.md",
@@ -3847,9 +3866,17 @@
       "VNF-DELIVERY"
     ],
     "case_count": 7,
-    "status": "LOCAL_SOURCE_AND_BOUNDED_NATIVE_VERIFIED_DELIVERY_PENDING",
+    "status": "DELIVERED_BOUNDED_PR847_RUNTIME_PUBLIC_RECEIPT_EXACT",
     "signed_ui_live": "NOT_TESTED",
-    "whole_goal_complete": false
+    "whole_goal_complete": false,
+    "pr": 847,
+    "tested_head": "bc0f8598bf816ef05923275651fcdda54b698004",
+    "merge": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "tree": "973504287de6579d20943accc05df76df218ea2f",
+    "ci": 46705150227,
+    "deploy": 46712496882,
+    "runtime": "ebd5a96712529995b062655d31f922529fc7e8a2",
+    "receipts_exact": true
   },
   "prior_voice_natural_guidance_delivery": {
     "pr": 843,

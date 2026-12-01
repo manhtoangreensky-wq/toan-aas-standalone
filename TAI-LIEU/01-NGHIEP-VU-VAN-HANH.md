@@ -1,5 +1,19 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Bản phục vụ hiện hành — FLOW04 đã giao, 02/12/2026
+
+PR847/merge/runtime `ebd5a96712529995b062655d31f922529fc7e8a2`
+đã thay24hàng/71giá trị Giọng nói. CI46705150227 hai nhóm thành
+công với actual18trang/456trường hợp/456PNG đã kiểm. Web-only
+46712496882 thành công; runtime/tree/nguồn8/dịch vụ3/health và
+public8+8+17 khớp. PR846/phần Phụ đề & Lồng tiếng giữ nguyên.
+
+Biên nhận Issue689/comment7316306564 đọc lại44033ký tự chính xác;
+PR847body7324ký tự chính xác. Các dòng “ứng viên chưa phục vụ khách”
+bên dưới là checkpoint lịch sử. Chỉ câu chữ đổi, điều kiện sử dụng/
+giá/quyền/nội dung khách giữ. Không dùng bằng chứng byte/runtime
+để nhận UI production có đăng nhập hoặc toàn goal đã đạt.
+
 ## Mốc mới nhất — trạng thái và kết quả Giọng nói, 02/12/2026
 
 Bản Web đã xác minh ở lần phát hành trước là PR845, merge/runtime
