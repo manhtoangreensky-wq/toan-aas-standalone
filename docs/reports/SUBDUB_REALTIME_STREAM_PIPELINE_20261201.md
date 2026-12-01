@@ -4,6 +4,9 @@ Status: Web candidate, not deployed and not LIVE PASS.
 Original Web base: `d1e8d017958423c28102a486482ba36bad2a8902`.
 Upstream detected during work: PR845, `e05f3a3410ad5c562016d7c36e51c2eff9569e54`;
 its realtime file is unchanged. Preserve its voice guidance/docs and sync once.
+Single upstream rebase completed as769e66070defa7a3c862aad814c5560efc7883bf.
+Only three shared documentation insertions conflicted; kept both chats' blocks.
+App/i18n/sharedbridge/auth/pricing/deploy files are identical to upstream.
 
 ## Root cause and scope
 
@@ -63,6 +66,10 @@ All unit tests use in-process/fake transport and no real providers.
 | Historical/source-protection Node | 22 passed; original151-source assertion retained |
 | Python compile of four runtime files | Exit0 |
 | git diff --check | Exit0 |
+| Post-sync Python group | 62 passed,4 subtests passed,3 dependency warnings |
+| Post-sync historical Node | 22 passed,0 failed |
+| Web→actual Bot source acceptance | All22legacyitems passed; existing pin unchanged |
+| Generator refresh/verify | ok=true,sourcefingerprint6407a57f44a9b057c7596a9aa6049353aa6acbe67bdb04047b977f39eb08c168 |
 
 Source compatibility is a pinned finite inverse of exactly four reviewed router
 edits, fixture SHA256
@@ -82,8 +89,9 @@ reauthenticate or create duplicate infrastructure just for this patch.
 - [x] Web transport, order/bounds, real socket claims/Stop/reconnect tests.
 - [x] Fix independent review defects before push.
 - [x] Preserve original historical assertions with exact finite compatibility.
-- [ ] Commit then single sync/rebase onto current main; reverify combined source.
-- [ ] Refresh/verify source evidence and exact-head CI; merge sequentially.
+- [x] Commit then single sync/rebase onto current main; reverify combined source.
+- [x] Refresh/verify source evidence using the unchanged generator.
+- [ ] Exact-head CI; merge sequentially.
 - [ ] Exact-SHA Web-only deploy, drift/health/source/service verification.
 - [ ] Authorized bounded visible video; actual text/audio/artifact/timing inspection.
 - [ ] Original LIVE-A/B/C/D, quality, controls, exports and stability acceptance.
