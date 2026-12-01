@@ -1,5 +1,31 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+## Mốc mới nhất01/12/2026 — giao PR842, mở tám hướng dẫn Voice
+
+- [x] PR842 merge/runtime`1d42e089`, đúng reviewedtree`7f20a1af`;
+  exactCI46524563841 và actualartifact18trang/456bản ghi/456PNGđạt;
+  Web-onlydeploy46548574647, runtime7hash/3dịch vụ/health, public8+8+17
+  đều khớp; cùngIssue689/comment7289759213 receipt33317ký tựexact,
+  PRbody4834ký tựexact. Chỉ bounded delivery, không fullauth/signedLIVE.
+- [x] Tám lời hướng dẫn Voice: sáu proposalR1 +haiR2 được đọc, giữ
+  nguyên quyền/đồng ý và không hứa đầu ra/tự điền chưa chứng minh.
+- [x] `VOICE-NATURAL-GUIDANCE-01`: test nguồn thậtRED3/12→tám dòng
+  từ điển nguyên văn→15mớiGREEN;81ca78đạt/3oldSTTFAIL,0lỗi mới;
+  i18n16đạt, history11Node/16Pythonđạt.
+- [x]24ca nativeVI/EN/ZH/mobile/desktop của cùngspec,60help/24PNG
+  kiểmbyte/hash/xemđạidiện,0lỗi/hostSTOP0/5hashheld,POSTkhớpNode/host;
+  [spec](../../docs/superpowers/specs/2026-12-01-voice-natural-guidance.md).
+- [ ] Phát hành đợt tám hướng dẫn: hồ sơ/Tester/provenance/metadata,
+  mộtPR/CIactualartifact/merge/Webdeploy/runtime/assets/receipt riêng.
+- [x] KhôiphụctestepochdictsauCI46560028771:new11JS/8Pyvàlower
+  consumersfinal137JS/77Pyđạt0lỗi/0skip,oldDoc50đạt;giữapp/native/
+  oldexpected/pins/fixtures. Metadata245vàCInewHEADcùngPR843cònmở.
+- [ ] Fullauth/races/fullAX/responsive/device/Safari/offline/signed
+  production/toànlocale vẫn mở; whole goalACTIVE, MotionLAST.
+
+Mốc này có hiệu lực hơn các mục pendingVSP/PR840 cũ dưới đây; giữ
+nguyên lịch sử, không cộng lượt kiểm đã giữ thành ca mới.
+
 ## VSP — nghiệm thu local mới hơn, không đóng toàn goal
 
 - [x] Candidate `644fd1c9` đúng6dòng ứng dụng do Antigravity viết;9ca mới đạt sau BASE3đạt/6lỗi;6góc nhìn native `VI/EN/ZH × tts/saved`/6tương tác/6PNG/3hostSTOP0 đạt; history71Node/51Python đạt0lỗi/0skip. NhómVoice66giữ63đạt/3lỗi STT nền cùngBASE,0lỗi mới; không chạy lại nhóm đã đạt.

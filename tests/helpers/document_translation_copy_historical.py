@@ -7,6 +7,7 @@ from tests.helpers.logout_locale_historical import logout_locale_historical_sour
 from tests.helpers.public_auth_natural_historical import public_auth_natural_historical_source
 from tests.helpers.auth_toggle_contrast_historical import auth_toggle_contrast_historical_source
 from tests.helpers.voice_speed_preset_locale_historical import voice_speed_preset_locale_historical_source
+from tests.helpers.voice_natural_guidance_historical import voice_natural_guidance_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures" / "document-translation-copy-history.json").read_text(
     encoding="utf-8"
@@ -23,6 +24,7 @@ for _row in _fixture["records"]:
 
 def document_translation_historical_source(source: str, file: str) -> str:
     """Reject partial epochs and peel only the pinned exact source records."""
+    source = voice_natural_guidance_historical_source(source, file)
     source = voice_speed_preset_locale_historical_source(source, file)
     source = auth_toggle_contrast_historical_source(source, file)
     source = public_auth_natural_historical_source(source, file)

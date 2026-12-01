@@ -1,5 +1,26 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Mốc đối chiếu01/12/2026 — PR842 đã giao, lời hướng dẫn kế tiếp
+
+PR842 đã merge/runtime1d42e089, CI46524563841/deploy46548574647 cùng
+bằng chứng nguồn/dịch vụ/health/tài nguyên đạt. Không thay chức năng
+gốc; chỉ xác nhận lại phiên trước đưa tab cũ về đăng nhập an toàn.
+Phần pending của đợt này bên dưới được giữ làm lịch sử.
+
+| Chức năng gốc giữ nguyên | Chữ hiện tại | Đợt tám lời hướng dẫn |
+|---|---|---|
+| Chọn giọng/tốc độ/âm lượng | Có diễn giải máy chủ, xác minh, phạm vi hỗ trợ | Đề xuất ngắn gọn cách chọn, giữ nguyên giới hạn và lựa chọn |
+| Đặt tên/tải mẫu với quyền sử dụng | Có câu giải thích hệ thống cấp tên, kiểm quyền | Đề xuất tên tùy chọn, giữ quyền/đồng ý và điều kiện tải mẫu |
+| Chép lời/chọn ngôn ngữ | Có mô tả kiểm tra/xác nhận nội bộ | Đề xuất chọn tệp hợp lệ và Tự nhận diện khi chưa rõ ngôn ngữ |
+
+Đối chiếu `VOICE-NATURAL-GUIDANCE-01` đã có15ca nguồn thật đạt sau
+12lỗi chữ, đúng8dòng từ điển. Giao diện thật24ca/60help/24PNGđãđạt
+cógiớihạntrên9ca07c85;pháthànhvẫnmở. Không làm mất quyền, tự bật dịch vụ hoặc hứa
+đầu ra. Spec `2026-12-01-voice-natural-guidance.md`, Issue689/
+comment7290427857. Toàn mục tiêu và các cổng rộng hơn giữ mở.
+Tươngthíchtestlịchsửsauđổi8câuđãkhôiphục137JS/77Pyđạt;không
+revertcâuchữmới,chỉnholdexpectedhaycoiCIđầuthấtbạilàappđãpháthành.
+
 ## Đối chiếu hiện hành 01/12/2026 — phiên Workspace sau đăng xuất
 
 Giữ nguyên mọi nguồn/tính năng gốc bên dưới. Không thêm sản phẩm hay
