@@ -90,6 +90,44 @@ Fix is ordering only: finalize source/docs commit, run unchangedrefreshgenerator
 then commit only generatedevidence and verify that finalhead. No source-provenance
 assertion or fingerprint algorithm is weakened.
 
+## CI46688165562 follow-up — fixture/readiness only
+
+The exacthead2654c0f9 run passed provenance, realtime64local-equivalent gate,
+presentation/extension/canonicalmatrix/sharedcontracts, safety/integration and
+composer, then stopped after227criticalpasses at
+`test_music_directions_copyright_guard_returns_its_own_all_false_boundary_without_write`:
+its fixture's initialregister gotHTTP503 rather than200, beforeMusicbusinesscode.
+The CI log did not retain the response's errorcode; do not claim a directly
+observedSQLiteexception from that log.
+
+Evidence before any fix:
+
+- ExactMusicfile alone4passed; runtimeauth/throttle/DB/Music have emptydiff.
+- On a temporaryrealSQLiteDB, a controlledstartupwriter owningthelock caused
+  register503/AUTH_THROTTLE_UNAVAILABLE; after actualstartuptaskcompletion,
+  samevalidrequest200. No authguard or timeout changed.
+- A newtest invokes the existingfixturelogin while startup holds the realDB:
+  RED1failed503. Minimaltest-onlyhelpernowawaits the actualstartuptask through
+  TestClientportal, bounded5s, before registration. It does not retry503,
+  stubauth, dropassertions or modifyproductioncode.
+- Fullcriticalrun locally before thisfixturenarrowfix:446passed/2failed.
+  One is the alreadydocumentedWindowsPOSIX0600mismatch, unchangedassertion.
+  Other is readinessmetadata after ourworkflow450lines vs recorded448.
+- Allrecordedlocalfileswere measuredtogether; onlyworkflow and3docs changed
+  by thisPR were stale. Updateexactline/byte/hashentries,notoriginalsourcepins.
+  NewstartupregressionisalsointheexistingcriticalCIlist.
+
+This scopes the fixture to testing Musicafterstartup rather than racing unrelated
+startupmaintenance. It does not claim to fix or dismiss productionauthcontention;
+that remains outside thisrealtimepatch. CIactual503 attributionis consistentwith
+the deterministiccause but lacks its ownerrorcodedetail.
+
+Freshfinalchecks:startup/Music/metadata6passed,3dependencywarnings,exit0.
+Fullunchangedcriticallistplusnewregression:448passed/1failed,17warnings,165.26s;
+solefailureisunchangedWindowsPOSIX0600test. No test skip or assertion weakening;
+UbuntuCI must still validate all449cases. Provider/auth/DB/Musicruntimecomparison
+to upstream is empty. Source/docs finalized before the next provenance refresh.
+
 An additional provider-free actualTCP/HTTP check ran the actual Bot router and
 Web parser/pipeline/socket locally, genuineHMAC, blockedTTS. Output:
 
