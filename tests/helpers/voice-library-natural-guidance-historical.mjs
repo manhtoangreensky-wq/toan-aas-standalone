@@ -109,9 +109,10 @@ function matchesStyle(block, useCRLF) {
   });
 }
 
-export function voiceLibraryNaturalHistoricalSource(source, file) {
-  assert.equal(typeof source, "string", fail + " source");
-  if (file !== fixture.file) return source;
+const SOURCE_MEMO_LIMIT = 2;
+const sourceMemo = [];
+
+function invertOwnedHistoricalSource(source) {
   const blocks = findOwnerBlocks(source);
   const active =
     records.some(row => source.includes(row.after) || source.includes(row.afterCRLF)) ||
@@ -152,6 +153,25 @@ export function voiceLibraryNaturalHistoricalSource(source, file) {
   }
   assert(!records.some(row => row.witnesses.some(w => nextOwnerBlock.includes(w))), fail + " unknown or partial owned source");
   return source.slice(0, block.start) + nextOwnerBlock + source.slice(block.end);
+}
+
+export function voiceLibraryNaturalHistoricalSource(source, file) {
+  assert.equal(typeof source, "string", fail + " source");
+  if (file !== fixture.file) return source;
+  for (let i = 0; i < sourceMemo.length; i += 1) {
+    const entry = sourceMemo[i];
+    if (entry.source === source) {
+      if (i > 0) {
+        sourceMemo.splice(i, 1);
+        sourceMemo.unshift(entry);
+      }
+      return entry.result;
+    }
+  }
+  const result = invertOwnedHistoricalSource(source);
+  if (sourceMemo.length >= SOURCE_MEMO_LIMIT) sourceMemo.pop();
+  sourceMemo.unshift({ source, result });
+  return result;
 }
 
 export function voiceLibraryNaturalHistoricalSnapshot(entries, locale) {

@@ -78,3 +78,19 @@ phát hành riêng Web đúng merge SHA rồi đối chiếu và ghi biên nhậ
 
 PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.
 SIGNED_PRODUCTION_UI=NOT_TESTED; toàn goal ACTIVE; Motion LAST.
+
+## CI đầu vượt ngân sách và sửa hiệu năng kiểm thử
+
+Run46605672996 trêna1770476 bị globalcap35m; presentation đã đạt
+32m03s, bước critical bị cắt sau67s, chưa browser/authartefact.
+Không assertionfailure/merge/deploy Library02. So baselinepresentation
+25m51s; leaf quét lặp catalogue2.8MB100lần current1909.1608ms,
+old1634.1661ms. Không tăngtimeout/drop tests; sameIssue/spec amendment.
+Antigravity R1 thêm memo2successfulpairs exactsource/file trong RAM
+vào đúngleaf và new3pressuretests, ghépRAWexact; mọi guard/oldpins/
+assertions/fixture/snapshot và app/native/Py giữ.14pressuređạt,
+3785.7405ms;100calls0.0300/0.1051ms. CụmNode liên quan đang kiểm lại;
+metadata/provenance/newCIexactHEAD vẫn phải đạt, không dùng run cũ.
+Latest affectedNode263đạt0lỗi/0skip/31752.4327ms; đây không phải
+chứng minh toàn suite nhanh hơn (lượt trước22368.222ms), chỉ benchmark
+đọc lặp đạt. Giữ run cũ/lỗi timeout và chờ CI2 thực nghiệm.
