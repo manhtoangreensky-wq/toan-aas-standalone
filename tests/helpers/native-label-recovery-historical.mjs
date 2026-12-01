@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 import {featureCatalogVideoNativeHistoricalSource} from "./feature-catalog-video-native-historical.mjs";
 import {featureCatalogFullBundle135HistoricalSource,featureCatalogFullBundle135HistoricalSnapshot} from "./feature-catalog-full-bundle135-historical.mjs";
 
@@ -8,8 +9,18 @@ assert.equal(contract.base, "1a57e62152855b1cff39956d43ad0ccfd5f3d5cb");
 assert.equal(contract.records.length, 8);
 const dictionary = new Map(contract.dictionaryRows.map(row => [row[0], row]));
 const changes = [...contract.records, ...(contract.amendments || [])];
+// Undo only the reviewed readiness patch before applying the immutable older inverse.
+const readinessRaw = fs.readFileSync(new URL("../fixtures/realtime-wallet-readiness-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+assert.equal(createHash("sha256").update(readinessRaw).digest("hex"), "1eb1632d78df5f4718ff7593b4947c4e75c2869f45d0bc172285f8af239dd7d4");
+const readiness = JSON.parse(readinessRaw);
+const readinessNew = readiness.newLines.join("\n");
+const readinessOld = changes.find(row => row.id === readiness.priorRecordId).new;
 
 export function nativeLabelRecoveryHistoricalSource(source, file) {
+  if (file === readiness.file && source.includes(readiness.marker)) {
+    assert.equal(source.split(readinessNew).length - 1, 1, "Unreviewed realtime wallet readiness source");
+    source = source.replace(readinessNew, () => readinessOld);
+  }
   source = featureCatalogFullBundle135HistoricalSource(source, file);
   source = featureCatalogVideoNativeHistoricalSource(source, file);
   const records = changes.filter(row => row.file === file);

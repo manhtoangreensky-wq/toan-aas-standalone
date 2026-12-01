@@ -87,3 +87,44 @@ từ môi trường thực thi, không phải bằng chứng VPS đã tắt ho�
 
 Mục tiêu dịch và phụ đề realtime vẫn mở cho đến khi có đầy đủ đầu ra và
 số đo live. Không đóng mục tiêu bằng bản sửa thông báo hoặc unit test.
+
+## Cập nhật điều phối 01/12/2026 — RT-00 / RT-01
+
+Owner cho phép tiếp tục sửa và test live. Lịch sử chat Antigravity
+“Tổng hợp Multi SubDub” đã được import bằng cơ chế `/resume` chính thức.
+Executor nhận phiếu nhưng trả `HTTP 429 / Individual quota reached` trước
+khi tạo bản sửa; Owner sau đó cho Codex xử lý tiếp theo spec hẹp.
+
+Đối chiếu GitHub và SSH chỉ đọc:
+
+- Bot main/runtime: `917155b1a80f6271592c28bc7d2848b7a73f58d3`.
+- Web main/runtime: `363ec327e1fd409cd43576add658b52acb5da5c5`.
+- Bot/Web active/running, `NRestarts=0`; nginx active; hai health payload hợp lệ.
+- Các kết quả này chỉ chứng minh provenance/health, chưa phải nghiệm thu live.
+
+Nguyên nhân RT-01 đã được tái hiện: source PR #836 thay fragment admission
+`REALTIME-LIVE-E2E-copyfast_realtime_translate-py-3`; helper lịch sử vẫn đòi
+fragment trước bản sửa, nên có `0` thay vì `1` lần khớp. Mười bốn fragment
+realtime còn lại đều khớp đúng một lần. Baseline `32ae94bb` chạy test
+Document Convert source đạt `17/17`; cùng ca `151source` trên head
+`275f0385` fail đúng assertion đã thấy trên CI.
+
+Bản sửa bổ sung một fragment được pin SHA-256 riêng, đảo đúng bản sửa
+admission đã review trước khi áp dụng inverse cũ. Fixture native-label gốc,
+151 source pins, hash gốc và các assertion cũ giữ nguyên. Hai helper JS/Python
+đều từ chối fragment bị sửa, thiếu hoặc trùng; phần nguồn ngoài fragment
+được giữ nguyên. Mã chạy và nghiệp vụ ví không đổi trong lượt sửa RT-01.
+
+Bằng chứng local sau sửa:
+
+- Node: `29 passed, 0 failed` cho readiness history, native-label source và
+  toàn bộ Document Convert source regression.
+- Node wallet-readiness behavior: `11 passed, 0 failed`.
+- Python: `17 passed`, `4 subtests passed` cho wallet readiness, realtime
+  bridge/capture contracts và historical compatibility; 3 cảnh báo deprecation.
+- Focused Python compile, JS syntax và `git diff --check`: exit `0`.
+
+CI mới, triển khai, capture video thật, ASR/dịch/TTS/playback, export và
+latency vẫn phải được ghi riêng sau khi thực hiện. Phiên trình duyệt WebApp
+đang chờ Owner đăng nhập. Không nâng quyền, đối soát/cộng Xu hoặc thay ENV
+để vượt cổng thử nghiệm. Goal và Issue #675 vẫn mở.
