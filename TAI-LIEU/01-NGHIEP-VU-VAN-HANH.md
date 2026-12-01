@@ -32,6 +32,32 @@ Phiếu kiểm: `KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md`,
 cùng Issue689. Auth/race/AX/thiết bị/Safari/offline/production có
 đăng nhập và motion vẫn có gate riêng.
 
+## SubDub capture/admission — checkpoint 02/12/2026
+
+SSH chỉ đọc lúc 01:09:44 +07 xác minh Web `ff511cfe`, Bot `6ee5eda3`,
+worker `917155b1`; source sạch, ba dịch vụ active/running, NRestarts 0,
+hai health hợp lệ. Web PR846 đã phát hành; các mục “candidate/chưa phát
+hành Web” ở dưới là lịch sử, không phải trạng thái runtime mới nhất.
+
+Ứng viên capture kế tiếp chỉ sửa Studio: chọn Tab và nhận audio track
+trước khi POST cấp phiên/token. Token vẫn hết hạn sau 300 giây ở server;
+không tăng TTL hoặc bỏ xác thực. Hủy chọn, thiếu audio hoặc trình duyệt
+không hỗ trợ thì không tạo phiên. Admission lỗi phải dừng track đã nhận,
+giữ lỗi rõ ràng và cho phép bấm lại. Chờ chọn Tab hiển thị đúng hướng dẫn,
+không còn ghi nhầm đang khởi tạo trên server.
+
+Test mới trên baseline: 10 lỗi/1 đạt; ứng viên cùng 12 test readiness đạt
+23/23. Source-protection/history 22/22, giữ nguyên fixture/assertion.
+Chrome headless cục bộ kiểm bốn trạng thái và track thật được dừng khi
+admission từ chối; capture consent/API là fixture, không phải demo live.
+0 provider/production/wallet write trong nhóm kiểm này.
+
+Ứng viên này chưa CI/merge/deploy tại lúc ghi checkpoint. Owner đã trả
+quyền; Studio được tải lại để hủy init cũ, chưa bấm Start mới. Âm thanh
+Việt, chất lượng, latency, export
+và LIVE-A/B/C/D chưa nghiệm thu. Không coi bộ test này là LIVE PASS.
+Chi tiết: [báo cáo capture](../docs/reports/SUBDUB_CAPTURE_ADMISSION_20261202.md).
+
 ## Cập nhật kiểm tra phát hành STEPS03 — PR845
 
 ReadonlySSH ngày01/12 đo Web đang phục vụ

@@ -116,7 +116,7 @@ test('studio retries readiness and never creates a session while the wallet is u
 
 test('studio recovers from a wallet failure on the next start without a page reload', async () => {
   let reads = 0;
-  const {api, ui, calls} = studio(() => ++reads === 1 ? unavailable : {ok: true, data: {balance_xu: 25}});
+  const {api, ui, calls} = studio(() => ++reads === 1 ? unavailable : {ok: true, data: {balance_xu: 25}}, {capture: true});
   await api.loadAccountAndWalletOnce();
   await api.startStudioSession(ui);
   assert.equal(api.STATE.balanceXu, 25);
@@ -124,11 +124,12 @@ test('studio recovers from a wallet failure on the next start without a page rel
 });
 
 test('rapid duplicate starts do not create two sessions', async () => {
-  const {api, ui, calls} = studio({ok: true, data: {balance_xu: 25}});
+  const {api, ui, calls} = studio({ok: true, data: {balance_xu: 25}}, {capture: true});
   await api.loadAccountAndWalletOnce();
   await Promise.all([api.startStudioSession(ui), api.startStudioSession(ui)]);
   assert.equal(calls.filter(call => call.url.endsWith('/live-translate/sessions')).length, 1);
-  assert.equal(ui.querySelector('[data-lt-start]').disabled, false);
+  assert.equal(api.STATE.active, true);
+  assert.equal(ui.querySelector('[data-lt-start]').hidden, true);
 });
 
 test('stopping a captured live session makes Start usable for a new session', async () => {

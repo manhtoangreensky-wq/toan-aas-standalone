@@ -504,40 +504,8 @@
     const exportBtn = studioEl.querySelector("[data-lt-export]");
 
     STATE.spentXu = 0;
-    STATE.lastStatus = "Đang khởi tạo phiên trên máy chủ...";
+    STATE.lastStatus = "Chọn Tab video và bật 'Chia sẻ âm thanh thẻ' để bắt đầu.";
     updateStage(studioEl);
-
-    const headers = { "Content-Type": "application/json" };
-    if (STATE.csrfToken) headers["X-CSRF-Token"] = STATE.csrfToken;
-
-    const createRes = await fetch("/api/v1/live-translate/sessions", {
-      method: "POST",
-      credentials: "include",
-      headers,
-      body: JSON.stringify({
-        source_language: sourceLang,
-        target_language: targetLang,
-        mode,
-        voice_profile_id: voiceProfileId,
-        gender_preference: genderPreference,
-        device_id: "web-tab-studio",
-      }),
-    });
-
-    if (!createRes.ok) {
-      let msg = "Không thể bắt đầu phiên dịch trực tiếp.";
-      try {
-        const errJson = await createRes.json();
-        msg = errJson.message || errJson.detail || msg;
-      } catch (_) {}
-      STATE.lastStatus = `Bị từ chối (${createRes.status}): ${msg}`;
-      updateStage(studioEl);
-      return;
-    }
-
-    const sess = await createRes.json();
-    STATE.sessionId = sess.session_id;
-    STATE.streamToken = sess.stream_token;
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
       STATE.lastStatus = "Trình duyệt hiện tại không hỗ trợ bắt âm thanh Tab (hãy dùng Google Chrome trên máy tính).";
@@ -558,7 +526,7 @@
       });
     } catch (err) {
       STATE.lastStatus = "Bạn đã đóng cửa sổ chọn Tab Chrome.";
-      await stopStudioSession(studioEl, { userInitiated: false });
+      updateStage(studioEl);
       return;
     }
 
@@ -567,11 +535,57 @@
       stream.getTracks().forEach((t) => t.stop());
       STATE.lastStatus =
         "Chưa nhận được âm thanh Tab! Vui lòng bấm Bắt đầu lại và bật nút 'Chia sẻ âm thanh thẻ' (Share tab audio).";
-      await stopStudioSession(studioEl, { userInitiated: false });
+      updateStage(studioEl);
       return;
     }
 
+    // Native capture consent can take longer than the signed token's lifetime.
+    // Admit only after valid audio is granted; release it on admission failure.
+    let sess;
+    try {
+      STATE.lastStatus = "Đang khởi tạo phiên trên máy chủ...";
+      updateStage(studioEl);
+      const headers = { "Content-Type": "application/json" };
+      if (STATE.csrfToken) headers["X-CSRF-Token"] = STATE.csrfToken;
+      const createRes = await fetch("/api/v1/live-translate/sessions", {
+        method: "POST",
+        credentials: "include",
+        headers,
+        body: JSON.stringify({
+          source_language: sourceLang,
+          target_language: targetLang,
+          mode,
+          voice_profile_id: voiceProfileId,
+          gender_preference: genderPreference,
+          device_id: "web-tab-studio",
+        }),
+      });
+      if (!createRes.ok) {
+        let msg = "Không thể bắt đầu phiên dịch trực tiếp.";
+        try {
+          const errJson = await createRes.json();
+          msg = errJson.message || errJson.detail || msg;
+        } catch (_) {}
+        STATE.lastStatus = `Bị từ chối (${createRes.status}): ${msg}`;
+        updateStage(studioEl);
+        return;
+      }
+      sess = await createRes.json();
+    } finally {
+      if (!sess) stream.getTracks().forEach((track) => {
+        try { track.stop(); } catch (_) {}
+      });
+    }
+
+    STATE.sessionId = sess.session_id;
+    STATE.streamToken = sess.stream_token;
     STATE.mediaStream = stream;
+    if (audioTracks[0].readyState === "ended") {
+      await stopStudioSession(studioEl, { userInitiated: false });
+      STATE.lastStatus = "Chia sẻ âm thanh đã kết thúc. Bấm Bắt đầu để chọn lại Tab.";
+      updateStage(studioEl);
+      return;
+    }
     STATE.active = true;
     STATE.seqCounter = 0;
     let ackCount = 0;
