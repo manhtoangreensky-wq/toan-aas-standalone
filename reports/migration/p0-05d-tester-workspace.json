@@ -44,86 +44,53 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-11-30T18:55:38.350Z",
-  "local_files_refresh_scope": "Metadata remeasurement after SDF PR 840 delivery (CI 46435311598, deploy 46442156577, signed_ui_live NOT_TESTED), bounded SDFL AUTH-WORKSPACE-SAVED-DRAFT-LOCALE-01 acceptance (EN 3 + ZH 3 rows, no_app_changes true), and local VSP VOICE-SPEED-PRESET-LOCALE-01 verification (9 new unit pass, 63/66 affected Node pass with 3 baseline-equivalent fails, 71 Node and 51 Python historical recovery pass, 3 native runs across vi/en/zh); release pending with no VSP CI, merge, or deploy.",
+  "local_files_refreshed_at": "2026-11-30T22:04:50.155Z",
+  "local_files_refresh_scope": "Metadata remeasurement after prior VSP PR 841 delivery (signed_ui_live NOT_TESTED) and local bounded Workspace AUTH-WORKSPACE-STALE-SESSION-01 verification; current release pending with no CI, merge, or deploy.",
   "current_verification_session": {
-    "id": "VOICE-SPEED-PRESET-LOCALE-01",
-    "base_sha": "c87640a67481b6e3e48ef0e93b90acdee2961933",
-    "candidate_head": "644fd1c9d73807c9092c525fc5e1363fe921dd4d",
-    "candidate_tree": "52099156f7958a35f521fbe5c9f1aea52ba79cf2",
-    "branch": "codex/voice-speed-preset-locale-20261130",
+    "id": "AUTH-WORKSPACE-STALE-SESSION-01",
+    "base_sha": "d987a9f8817bdf77991a1fa06f10d710b433ae4f",
+    "candidate_head": "8117c91dae2f89f77fb26a6f1f29eec8fc243c6e",
+    "application_tested_head": "42b43c65b9cb677b1901038555b2cd990eb988fb",
+    "application_sha256": "534f18e483bb57402ad6e528ca17d9be23eededbe42c60fddb11ed6f5b2593bd",
+    "branch": "codex/workspace-session-handoff-20261201",
     "tracker_issue": 689,
-    "build_contract": 7284086417,
-    "manifest": "KIEM-THU/PHIEN-VOICE-SPEED-PRESET-LOCALE-20261130.md",
+    "build_contract": 7289759213,
+    "manifest": "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
     "case_ids": [
-      "VSP-CAPTIONS",
-      "VSP-PROTECTED",
-      "VSP-BASELINE",
-      "VSP-NATIVE",
-      "VSP-HISTORY",
-      "VSP-DELIVERY"
+      "WSH-EXPIRED",
+      "WSH-AUTHORITY",
+      "WSH-NEGATIVE",
+      "WSH-OWNERSHIP",
+      "WSH-PROTECTED",
+      "WSH-NATIVE",
+      "WSH-REGRESSION",
+      "WSH-DELIVERY"
     ],
+    "case_count": 8,
     "status": "LOCAL_NATIVE_HISTORY_PASS_RELEASE_PENDING",
     "model": "gemini-4-hydrogen-xhigh",
-    "application_code_round": 1,
-    "genuine_application_worker_failures": 0,
     "application_files": 1,
-    "application_inserted_lines": 6,
-    "application_deleted_lines": 0,
-    "new_test_lines": 229,
-    "new_unit_cases": 9,
-    "new_unit_base_pass": 3,
-    "new_unit_base_fail": 6,
-    "new_unit_candidate_pass": 9,
-    "affected_node": {
-      "total": 66,
-      "pass": 63,
-      "fail": 3,
-      "baseline_equivalent_fail": 3,
-      "new_fail": 0,
-      "skip": 0
+    "application_inserted_lines": 40,
+    "application_deleted_lines": 1,
+    "application_round": 2,
+    "genuine_application_failures": {
+      "AUTH_READ_BOUNDED": 1
     },
-    "baseline_failed_only": {
-      "total": 27,
-      "pass": 24,
-      "fail": 3,
-      "error": "normalizePath old STT VM"
-    },
-    "history_node": {
-      "red_total": 60,
-      "red_pass": 57,
-      "red_fail": 3,
-      "recovery_pass": 71,
-      "recovery_fail": 0,
-      "recovery_skip": 0
-    },
-    "history_python": {
-      "red_total": 35,
-      "red_pass": 33,
-      "red_fail": 2,
-      "recovery_pass": 51,
-      "recovery_fail": 0
-    },
-    "history_fixture_sha256": "7943c2efef4b9b64406fe353f5bd4ab7f2473f1fee1b5c377780dc301cd993a5",
-    "native_runs": 3,
-    "native_views": 6,
-    "native_png_files": 6,
-    "native_interactions": 6,
-    "native_errors": 0,
-    "native_host_exits": [
-      0,
-      0,
-      0
-    ],
-    "native_source_hashes_per_run": 5,
+    "new_unit_cases": 25,
+    "base_unit_pass": 7,
+    "base_unit_fail": 18,
+    "candidate_unit_pass": 25,
+    "history_node_distinct_cases": 80,
+    "history_python_distinct_cases": 122,
+    "history_result_policy": "LATEST_RESULT_PER_CASE_NOT_SUM_OF_RERUNS",
+    "unrelated_python_baseline_failures": 2,
+    "native_runs": 1,
     "native_locales": [
-      "vi",
-      "en",
-      "zh"
+      "vi"
     ],
     "native_routes": [
-      "/voice/tts",
-      "/voice/saved"
+      "/workspace",
+      "/login"
     ],
     "native_viewport": {
       "width": 390,
@@ -131,17 +98,36 @@
     },
     "native_theme": "light",
     "native_reduced_motion": true,
-    "native_sdfl_lifecycle_reruns": false,
-    "root_implementation": "NO_NEW_APP_TEST_HELPER_LOGIC_EXACT_AG_INTEGRATION_ONLY",
+    "native_png_files": 2,
+    "native_errors": 0,
+    "native_host_exit": 0,
+    "native_actual_target_statuses": [
+      200,
+      401,
+      401
+    ],
+    "native_auth_posts": {
+      "register": 1,
+      "login": 1,
+      "logout": 1
+    },
+    "native_other_posts": 0,
+    "native_document_navigation": true,
+    "native_locale_return_query_valid": true,
+    "native_old_account_absent": true,
+    "native_password_empty": true,
+    "native_false_success": false,
+    "native_source_hashes_held": 5,
+    "auth401_body_completion": "NOT_PROVEN",
+    "signed_ui_live": "NOT_TESTED",
     "ci": "NOT_RUN",
     "merge": "NO",
     "deploy": "NO",
-    "signed_ui_live": "NOT_TESTED",
     "whole_goal_complete": false,
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0,
-    "metadata_files_measured": 224
+    "metadata_files_measured": 235
   },
   "prior_auth_native_validation_verification_session": {
     "final_delivery": {
@@ -1678,21 +1664,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 429,
-      "bytes": 30711,
-      "sha256": "64fa9e9afbdf020b0bf02cfe20af491f01263bcc35840c565aab32049af77aa0"
+      "lines": 432,
+      "bytes": 31169,
+      "sha256": "aa226dad5449ec8a1ff6390dc37675ebbea913fadee95e9532d3c5c79e072ccc"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2398,
-      "bytes": 248416,
-      "sha256": "c9d33db1a066487b2c0ba0d778d581aa84dd5ad14aa0f37c57d79a5d0aca543b"
+      "lines": 2415,
+      "bytes": 249794,
+      "sha256": "61483534ced7e4caf69ebe7e8dae655bd62dce007cbbd83ab8db09070d72e5a0"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 959,
-      "bytes": 71063,
-      "sha256": "a111567ded57cd1834ef398a88fbd530517653b0fadd9d30bf11f1688897efab"
+      "lines": 973,
+      "bytes": 72056,
+      "sha256": "636c8f5cc8a6490b6560871d0f938e136644670ed682d162425ed640282cbcb0"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -1839,16 +1825,22 @@
       "sha256": "e25853652ebac3232b6a2613413295d0c41c1c9163f2049e71dc050411c79a74"
     },
     {
+      "path": "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
+      "lines": 62,
+      "bytes": 4256,
+      "sha256": "87c85b725eda41e7ec542d88f525eb97feac63b6f9fef2f71ac50d1c1abe36b3"
+    },
+    {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4668,
-      "bytes": 351081,
-      "sha256": "6833f2fb450a62b49b7a2027d2daf5486ddb5b5ff33c6192181ebcb42b505b06"
+      "lines": 4714,
+      "bytes": 354426,
+      "sha256": "122217b115854b8899903bbd04364515e279fb6a944d1245709209f310a50053"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3539,
-      "bytes": 308095,
-      "sha256": "016c37d5b2b1276de1a1052d51baf1edfcedec5872f41d7c32279ddfc1a6148d"
+      "lines": 3567,
+      "bytes": 310737,
+      "sha256": "5b4c5e2686b8111755c76b765ab72dfeca5e2f03da3caed7c0ce784d1348b53c"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2019,10 +2011,16 @@
       "sha256": "295fd53c12fbc05025eba7535b318a6adb74a4714eef9d1046cf9f165b79b08b"
     },
     {
+      "path": "docs/superpowers/plans/2026-12-01-workspace-current401-handoff.md",
+      "lines": 112,
+      "bytes": 6397,
+      "sha256": "f0656cc86044fe68d407e6e7109ae86c9524e3712ff49348ba36c99a2ea20e33"
+    },
+    {
       "path": "docs/superpowers/specs/2026-10-16-r217-03-auth-accessibility.md",
-      "lines": 121,
-      "bytes": 14705,
-      "sha256": "c406c965c1420a3799ace2945342c64a15ee02414896dbcaa066755282a0e4d1"
+      "lines": 134,
+      "bytes": 15538,
+      "sha256": "4ed092e84cc8483731bb370112efaff57dac9a368e1ed7b5b792ce84524a22a7"
     },
     {
       "path": "docs/superpowers/specs/2026-11-26-feature-catalog-descriptions108.md",
@@ -2205,6 +2203,12 @@
       "sha256": "88701586bc89673cb6009794316fbe904f46b3bf1fa18afd98db630835ecf182"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-01-workspace-current401-handoff.md",
+      "lines": 134,
+      "bytes": 8042,
+      "sha256": "c8e49eed8ab8a3e140fee19eff5fb24168578cded4f859505d95d5e47448bbac"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
       "lines": 3968,
       "bytes": 315492,
@@ -2319,6 +2323,12 @@
       "sha256": "0e5af22c172008b99bef4d2c07b408f53f1acbbc940f8522ef75084af44b6c4e"
     },
     {
+      "path": "reports/prepush/WORKSPACE-SESSION-HANDOFF-20261201.md",
+      "lines": 103,
+      "bytes": 5807,
+      "sha256": "31e865d8bfff31e4fd2f2965df90a4e0e3d7bf8c44ccbeb84fdea1ad0379ca29"
+    },
+    {
       "path": "reports/tester/ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
       "lines": 42,
       "bytes": 2376,
@@ -2380,9 +2390,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40157,
-      "bytes": 2523790,
-      "sha256": "900312e9d21ad6236ea15a510370a4b3ae63e4c100f118294cdf20ed143d7a13"
+      "lines": 40196,
+      "bytes": 2525653,
+      "sha256": "534f18e483bb57402ad6e528ca17d9be23eededbe42c60fddb11ed6f5b2593bd"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -2619,6 +2629,12 @@
       "sha256": "7943c2efef4b9b64406fe353f5bd4ab7f2473f1fee1b5c377780dc301cd993a5"
     },
     {
+      "path": "tests/fixtures/workspace-current401-history.json",
+      "lines": 17,
+      "bytes": 3825,
+      "sha256": "af4d492e1851952ae8c54a16324adb5eb5a835e125282dc19c84b8330951cf92"
+    },
+    {
       "path": "tests/fixtures/workspace-draft-feedback-history.json",
       "lines": 21,
       "bytes": 4800,
@@ -2805,6 +2821,12 @@
       "sha256": "68991eb11512c0ca6c4b8db08e2f8348f190b473448aba68e3f4444b5ce1d3cf"
     },
     {
+      "path": "tests/helpers/workspace-current401-historical.mjs",
+      "lines": 82,
+      "bytes": 3805,
+      "sha256": "3b6c8dce69d724c79203154b376947f968fb4425a2d108880173d46271d32889"
+    },
+    {
       "path": "tests/helpers/workspace-draft-feedback-historical.mjs",
       "lines": 70,
       "bytes": 3163,
@@ -2812,9 +2834,21 @@
     },
     {
       "path": "tests/helpers/workspace-draft-native-alias-historical.mjs",
-      "lines": 75,
-      "bytes": 3595,
-      "sha256": "35ddaa0b86d7192f3de6e7250fce7b96eb2f763e6dc6948346bbc271978d45a7"
+      "lines": 77,
+      "bytes": 3748,
+      "sha256": "f59ac875db51a57cfadc33051aa6234bd6566ea8def0afb5efb108ad06ba7130"
+    },
+    {
+      "path": "tests/helpers/workspace-draft-stale-session-harness.mjs",
+      "lines": 259,
+      "bytes": 12648,
+      "sha256": "b57632bfdb1d04f4120f9d069200d01bedbc4c332933652016b2c0315f6f8c60"
+    },
+    {
+      "path": "tests/helpers/workspace_current401_historical.py",
+      "lines": 82,
+      "bytes": 3412,
+      "sha256": "6df23b1e131854c83d475ccfb1e70aa045263648e7c9f771541d7b40f79cab88"
     },
     {
       "path": "tests/helpers/workspace_draft_feedback_historical.py",
@@ -2824,9 +2858,9 @@
     },
     {
       "path": "tests/helpers/workspace_draft_native_alias_historical.py",
-      "lines": 69,
-      "bytes": 2926,
-      "sha256": "9eb90957faa52c088238846e7de0036c022886251bac2552cf593bbcc5307483"
+      "lines": 72,
+      "bytes": 3090,
+      "sha256": "db11510c1064b1c1f37aeda7356c4ee8b0789e68ab67f46947e55811f2af1439"
     },
     {
       "path": "tests/logout-locale-historical.test.mjs",
@@ -2961,6 +2995,12 @@
       "sha256": "e2593c638b8aec39695ac8e0a4797ded6c97cfa87a15a00603cc1055d61622af"
     },
     {
+      "path": "tests/test_workspace_current401_historical.py",
+      "lines": 259,
+      "bytes": 11487,
+      "sha256": "0f180161f24b68c793a8e22478d12225074fc1029e4dcf148349920780ad90c5"
+    },
+    {
       "path": "tests/test_workspace_draft_feedback_historical.py",
       "lines": 155,
       "bytes": 6576,
@@ -2968,9 +3008,9 @@
     },
     {
       "path": "tests/test_workspace_draft_native_alias_historical.py",
-      "lines": 185,
-      "bytes": 8152,
-      "sha256": "fd185b1d5d47e86ef539fd18b1c5b7bc14036751115f9a08d1754199ef6715f5"
+      "lines": 188,
+      "bytes": 8304,
+      "sha256": "5ceb2ba945fd5168fe65a7704de5bf9127900ff999fd485af49b7dcf31baf3cc"
     },
     {
       "path": "tests/voice-speed-preset-locale-history.test.mjs",
@@ -2983,6 +3023,12 @@
       "lines": 229,
       "bytes": 12156,
       "sha256": "bcf0002815adeda86105677c1500e19f3b4ac611212ef18281f0eef77cb074a2"
+    },
+    {
+      "path": "tests/workspace-current401-history.test.mjs",
+      "lines": 255,
+      "bytes": 11591,
+      "sha256": "0ba87e1e75970bf543c0f0b4871ec080b1865ec0a23b2be6fd9986debac1e403"
     },
     {
       "path": "tests/workspace-draft-current-feedback.test.mjs",
@@ -2998,15 +3044,21 @@
     },
     {
       "path": "tests/workspace-draft-native-alias-history.test.mjs",
-      "lines": 130,
-      "bytes": 6758,
-      "sha256": "69ded1a6c0895b733753745bf03a5f279fc623d7d728be0d7e7045c858f1444d"
+      "lines": 131,
+      "bytes": 6900,
+      "sha256": "10cbb08d1a05eb6378c123310fb2031ae089bc8e6278a3f91132c5dd90186bc9"
     },
     {
       "path": "tests/workspace-draft-native-alias.test.mjs",
       "lines": 280,
       "bytes": 13837,
       "sha256": "0157ae378f583f6c507983d612e8aa2984c09046fa6d3559bf7ec131d6179938"
+    },
+    {
+      "path": "tests/workspace-draft-stale-session.test.mjs",
+      "lines": 265,
+      "bytes": 15000,
+      "sha256": "4410a1fdb5f53ebd71bb5003e8edb92a87f14895b272ad219caf62f3142da266"
     }
   ],
   "safety": {
@@ -3017,18 +3069,20 @@
     "github_mutations": 0
   },
   "active_release": {
-    "id": "VOICE-SPEED-PRESET-LOCALE-01",
-    "base_sha": "c87640a67481b6e3e48ef0e93b90acdee2961933",
-    "manifest": "KIEM-THU/PHIEN-VOICE-SPEED-PRESET-LOCALE-20261130.md",
+    "id": "AUTH-WORKSPACE-STALE-SESSION-01",
+    "base_sha": "d987a9f8817bdf77991a1fa06f10d710b433ae4f",
+    "manifest": "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
     "case_ids": [
-      "VSP-CAPTIONS",
-      "VSP-PROTECTED",
-      "VSP-BASELINE",
-      "VSP-NATIVE",
-      "VSP-HISTORY",
-      "VSP-DELIVERY"
+      "WSH-EXPIRED",
+      "WSH-AUTHORITY",
+      "WSH-NEGATIVE",
+      "WSH-OWNERSHIP",
+      "WSH-PROTECTED",
+      "WSH-NATIVE",
+      "WSH-REGRESSION",
+      "WSH-DELIVERY"
     ],
-    "case_count": 6,
+    "case_count": 8,
     "status": "LOCAL_NATIVE_HISTORY_PASS_RELEASE_PENDING",
     "signed_ui_live": "NOT_TESTED",
     "whole_goal_complete": false
@@ -5370,5 +5424,163 @@
     "signed_production": "NOT_TESTED",
     "no_app_changes": true,
     "whole_goal_complete": false
+  },
+  "prior_voice_speed_preset_verification_session": {
+    "id": "VOICE-SPEED-PRESET-LOCALE-01",
+    "base_sha": "c87640a67481b6e3e48ef0e93b90acdee2961933",
+    "candidate_head": "644fd1c9d73807c9092c525fc5e1363fe921dd4d",
+    "candidate_tree": "52099156f7958a35f521fbe5c9f1aea52ba79cf2",
+    "branch": "codex/voice-speed-preset-locale-20261130",
+    "tracker_issue": 689,
+    "build_contract": 7284086417,
+    "manifest": "KIEM-THU/PHIEN-VOICE-SPEED-PRESET-LOCALE-20261130.md",
+    "case_ids": [
+      "VSP-CAPTIONS",
+      "VSP-PROTECTED",
+      "VSP-BASELINE",
+      "VSP-NATIVE",
+      "VSP-HISTORY",
+      "VSP-DELIVERY"
+    ],
+    "status": "DEPLOYED_BOUNDED_SIGNED_PRODUCTION_NOT_TESTED",
+    "model": "gemini-4-hydrogen-xhigh",
+    "application_code_round": 1,
+    "genuine_application_worker_failures": 0,
+    "application_files": 1,
+    "application_inserted_lines": 6,
+    "application_deleted_lines": 0,
+    "new_test_lines": 229,
+    "new_unit_cases": 9,
+    "new_unit_base_pass": 3,
+    "new_unit_base_fail": 6,
+    "new_unit_candidate_pass": 9,
+    "affected_node": {
+      "total": 66,
+      "pass": 63,
+      "fail": 3,
+      "baseline_equivalent_fail": 3,
+      "new_fail": 0,
+      "skip": 0
+    },
+    "baseline_failed_only": {
+      "total": 27,
+      "pass": 24,
+      "fail": 3,
+      "error": "normalizePath old STT VM"
+    },
+    "history_node": {
+      "red_total": 60,
+      "red_pass": 57,
+      "red_fail": 3,
+      "recovery_pass": 71,
+      "recovery_fail": 0,
+      "recovery_skip": 0
+    },
+    "history_python": {
+      "red_total": 35,
+      "red_pass": 33,
+      "red_fail": 2,
+      "recovery_pass": 51,
+      "recovery_fail": 0
+    },
+    "history_fixture_sha256": "7943c2efef4b9b64406fe353f5bd4ab7f2473f1fee1b5c377780dc301cd993a5",
+    "native_runs": 3,
+    "native_views": 6,
+    "native_png_files": 6,
+    "native_interactions": 6,
+    "native_errors": 0,
+    "native_host_exits": [
+      0,
+      0,
+      0
+    ],
+    "native_source_hashes_per_run": 5,
+    "native_locales": [
+      "vi",
+      "en",
+      "zh"
+    ],
+    "native_routes": [
+      "/voice/tts",
+      "/voice/saved"
+    ],
+    "native_viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "native_theme": "light",
+    "native_reduced_motion": true,
+    "native_sdfl_lifecycle_reruns": false,
+    "root_implementation": "NO_NEW_APP_TEST_HELPER_LOGIC_EXACT_AG_INTEGRATION_ONLY",
+    "ci": "NOT_RUN",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_ui_live": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "metadata_files_measured": 224,
+    "final_delivery": {
+      "pr": 841,
+      "tested_head": "00f11169ec8bcd7c187a32ff4886569c35961038",
+      "merge_sha": "d987a9f8817bdf77991a1fa06f10d710b433ae4f",
+      "tree": "cbf41d0385c1b1f40ffbb9952719509f66a928e0",
+      "ci": "46493948101",
+      "deploy": "46499526611",
+      "pages": 18,
+      "authenticated_records": 456,
+      "actual_png_hashes_verified": 456,
+      "source_hashes": 7,
+      "public_direct": 8,
+      "public_versioned": 8,
+      "cache_resources": 17,
+      "services_active": 3,
+      "health_validated": true,
+      "issue_comment": 7284086417,
+      "pr_comment": 7290117418,
+      "receipt_readbacks_exact": true,
+      "signed_ui_live": "NOT_TESTED",
+      "whole_goal_complete": false
+    }
+  },
+  "prior_voice_speed_preset_active_release": {
+    "id": "VOICE-SPEED-PRESET-LOCALE-01",
+    "base_sha": "c87640a67481b6e3e48ef0e93b90acdee2961933",
+    "manifest": "KIEM-THU/PHIEN-VOICE-SPEED-PRESET-LOCALE-20261130.md",
+    "case_ids": [
+      "VSP-CAPTIONS",
+      "VSP-PROTECTED",
+      "VSP-BASELINE",
+      "VSP-NATIVE",
+      "VSP-HISTORY",
+      "VSP-DELIVERY"
+    ],
+    "case_count": 6,
+    "status": "DEPLOYED_BOUNDED_SIGNED_PRODUCTION_NOT_TESTED",
+    "signed_ui_live": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "final_delivery": {
+      "pr": 841,
+      "tested_head": "00f11169ec8bcd7c187a32ff4886569c35961038",
+      "merge_sha": "d987a9f8817bdf77991a1fa06f10d710b433ae4f",
+      "tree": "cbf41d0385c1b1f40ffbb9952719509f66a928e0",
+      "ci": "46493948101",
+      "deploy": "46499526611",
+      "pages": 18,
+      "authenticated_records": 456,
+      "actual_png_hashes_verified": 456,
+      "source_hashes": 7,
+      "public_direct": 8,
+      "public_versioned": 8,
+      "cache_resources": 17,
+      "services_active": 3,
+      "health_validated": true,
+      "issue_comment": 7284086417,
+      "pr_comment": 7290117418,
+      "receipt_readbacks_exact": true,
+      "signed_ui_live": "NOT_TESTED",
+      "whole_goal_complete": false
+    }
   }
 }

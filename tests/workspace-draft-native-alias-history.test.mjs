@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {workspaceDraftNativeAliasHistoricalSource as inverse} from "./helpers/workspace-draft-native-alias-historical.mjs";
+import {workspaceCurrent401HistoricalSource} from "./helpers/workspace-current401-historical.mjs";
 
 const file = "static/portal/integration.js";
 const base = "0855b7ca7840a4420fd437397a00bba804092ff8";
@@ -12,7 +13,7 @@ const fixtureSha = "7f92d2d645091936d243a46a4f35ea5c8e5e51fc8c3549a2efc95f0ebdb1
 const raw = fs.readFileSync(new URL("./fixtures/workspace-draft-native-alias-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const fixture = JSON.parse(raw);
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8", maxBuffer: 12e6}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = workspaceCurrent401HistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed workspace draft native alias history/;
 const expectedError = {name: "AssertionError", message: fail};
 const mutations = [

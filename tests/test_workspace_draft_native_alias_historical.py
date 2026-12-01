@@ -9,6 +9,9 @@ import pytest
 from tests.helpers.workspace_draft_native_alias_historical import (
     workspace_draft_native_alias_historical_source as inverse,
 )
+from tests.helpers.workspace_current401_historical import (
+    workspace_current401_historical_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "static/portal/integration.js"
@@ -25,7 +28,7 @@ FIXTURE_RAW = (
 )
 FIXTURE = json.loads(FIXTURE_RAW)
 RAW_BEFORE = subprocess.check_output(["git", "show", f"{BASE}:{FILE}"], cwd=ROOT).decode("utf-8")
-RAW_AFTER = (ROOT / FILE).read_bytes().decode("utf-8")
+RAW_AFTER = workspace_current401_historical_source((ROOT / FILE).read_bytes().decode("utf-8"), FILE)
 BEFORE = RAW_BEFORE.replace("\r\n", "\n")
 AFTER = RAW_AFTER.replace("\r\n", "\n")
 

@@ -1,5 +1,51 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Trạng thái hiện hành 01/12/2026 — phiên cũ ở thư viện bản nháp
+
+Các dòng VSP “chưa phát hành/runtime PR840” bên dưới là lịch sử trước
+phát hành, không phải trạng thái hiện tại. PR841 đã merge/runtime
+`d987a9f8817bdf77991a1fa06f10d710b433ae4f`, tree `cbf41d03`.
+CI `46493948101` đạt cả hai job; artifact thực có18trang/456bản ghi/
+456PNG đã kiểm hash. Deploy chỉ-Web `46499526611` thành công, source/
+service/health/assets đã có receipt riêng trên Issue689. Không gán
+bằng chứng đó cho bản sửa phiên mới hoặc toàn bộ mục tiêu.
+
+Đợt hiện tại `AUTH-WORKSPACE-STALE-SESSION-01`, nhánh
+`codex/workspace-session-handoff-20261201`, bắt đầu từ main `d987a9f8`:
+
+- Quan sát Workspace trước sửa: sau đăng xuất native ở tab khác, refresh
+  nhận401, danh sách bị xóa và không có thông báo thành công mới nhưng
+  giao diện còn giữ cờ đăng nhập cũ; cần đưa khách về đăng nhập sau khi
+  máy chủ xác minh lại phiên. Không tự suy hết phiên từ một lỗi danh sách.
+- Quan sát Voice riêng đã đạt có giới hạn: khi phiên hợp lệ, refresh giữ
+  nguyên nội dung/tốc độ/âm lượng cùng document; sau native logout và
+  auth/me401, nội dung/tên cũ hết, form khóa, tốc độ1.0/âm lượng100.
+  Hai PNG390×844 đã kiểm byte/hash/xem; hostSTOP0/0lỗi, authPOST1mỗi
+  loại/POSTkhác0. Không chạy lại quan sát đã giữ.
+- Test mới Antigravity đã có BASE RED:25ca,7đạt/18lỗi thiếu bước đọc lại
+  phiên, exit1,278.5354ms; không lỗi thiết lập/skip/hang. Bản sửa ứng
+  dụng R2 đã tích hợp đúng2đoạn, chỉ40dòng thêm/1dòng thay trong một
+  hàm; **GREEN25/25**,exit0,294.7405ms. Đảo2đoạn trả lại nguồn BASE.
+  Kiểm tra riêng runtime thiếu AbortController trả failed/0GET/0timer/
+  0navigation; không có nhánh đọc không giới hạn.
+- Hồi quy liên quan trước sửa:79Node đạt; Python66đạt/2lỗi nền cũ
+  (VM renderer thiếu featureCatalogText, kỳ vọng chuỗi Dashboard cũ).
+  Sau sửa:75Nodeđạt/4lệch lịch sử,Python60đạt/8lỗi (2cũ+6lệch lịch sử).
+  Bộ so sánh toàn nguồn cũ cần adapter hữu hạn cho đúng2đoạn mới, không
+  thay fixture/kỳ vọng hoặc app đã GREEN. Adapter đã khôi phục: kết quả
+  mới nhất từngcase80Node/122Python đạt trong phạm vi lịch sử; chỉ chạy
+  lại haioldaliasfile cần bọc đọc nguồn (31Node/32Python), không cộng
+  lượt chạy thành sốcase mới. Native đãđạt mộtVI390×844 trên42b43c65:
+  drafts200→native logout→drafts401/auth401→login thật đúnglang/next,
+  passwordrỗng/nooldactor/nofalse-success;2PNG/5hash/hostSTOP0/0lỗi.
+  ChưaCI/phát hành đợt này, không dùng nativehẹp thànhfullauth.
+  Không sửa renderer/Dashboard ngoài phạm vi để đổi tổng số.
+
+Spec `docs/superpowers/specs/2026-12-01-workspace-current401-handoff.md`.
+Giữ nguyên backend auth/CSRF, Bot/engine/provider/ví/PayOS/ENV/dữ liệu
+thật. Full auth/races/expiry/device/Safari/offline/AX/signed production
+và Motion LAST vẫn mở; không coi HTTP200 hoặc deploy là đầu ra thật.
+
 > **Số đo bổ sung sau đề xuất VSP:** Sáu góc nhìn Chrome localhost `VI/EN/ZH × tts/saved` đã đạt trên candidate `644fd1c9`, nhãn/ARIA và thao tác thật đúng,6PNG được kiểm/3hostSTOP0/0lỗi. History71Node/51Python đạt sau adapter hữu hạn, không thay kỳ vọng cũ. Mã ứng dụng vẫn đúng6dòng Antigravity;9ca mới đạt, nhóm66Voice giữ63đạt/3lỗi STT nền tương đương. Không lặp SDFL6.
 >
 > Phần native đang chờ trong checkpoint cũ bên dưới nay là lịch sử. Candidate VSP chưa phát hành: metadata/prepush/provenance/CI/PR/merge/deploy/biên nhận còn chờ; runtime phục vụ khách vẫn PR840 `c87640a6`, signed production chưa kiểm. Root chỉ cập nhật báo cáo theo số đo, không viết thêm logic ứng dụng/test/helper.

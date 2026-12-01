@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## WSH — phiên Workspace đã kết thúc,01/12/2026
+
+Nguồn: `PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md`, Issue689/
+comment7289759213, spec `2026-12-01-workspace-current401-handoff.md`.
+Không đánh dấu ứng dụng đạt từ RED hoặc một quan sát Voice riêng.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| WSH-EXPIRED | nặng | Owned drafts401/auth401 -> login đúng2route×3locale |6caGREEN trong25; native chờ |
+| WSH-AUTHORITY | nặng | Auth200/403/5xx/network/timeout không ép logout; hữu hạn8000ms | GREEN trong25; thiếuAbortController failclosed0GET |
+| WSH-NEGATIVE | nặng | Draftsnon401/schema/ready200 giữ hành vi |7BASEcontrols đạt cùng stale controls |
+| WSH-OWNERSHIP | nặng | Request/route/session/token/email mới thắng; oldread không handoff | Pending/competingGREEN |
+| WSH-PROTECTED | nặng | Chỉ loader; không đổi shared/auth/backend/money/provider |2đoạn đảo vềBASE, ngoài loader giữ |
+| WSH-NATIVE | nặng | Native logout tabB -> hai401 -> login thật/VI/next/password rỗng/2PNG | PASS42b43c65/5hash/hostSTOP0/0lỗi |
+| WSH-REGRESSION | vừa |79Node/66Python+2oldFAIL cùngID,0lỗi mới | Lịch sử khôi phục80Node/122Python latestcase;2oldFAIL giữ nguyên |
+| WSH-DELIVERY | nặng | GREEN/CIartifact/merge/Web/runtime/receipt riêng | Mở |
+
 ## AUTH-PASSWORD-TOGGLE-CONTRAST-01 — Issue689/comment7263620197
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |

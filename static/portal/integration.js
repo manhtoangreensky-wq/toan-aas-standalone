@@ -26963,6 +26963,9 @@
     const requestEpoch = ++workspaceDraftHydrationEpoch;
     const sessionEpoch = workspaceDraftSessionEpoch;
     const expectedPath = currentPortalPath();
+    const expectedSession = base().session && typeof base().session === "object" ? base().session : {};
+    const expectedCsrfToken = String(expectedSession.csrfToken || "");
+    const expectedEmail = String(expectedSession.email || "");
     const isLibraryView = workspaceDraftRouteUsesListView();
     const previousListing = base().workspaceDraftListing && typeof base().workspaceDraftListing === "object" ? base().workspaceDraftListing : {};
     const previousFilters = previousListing.filters && typeof previousListing.filters === "object" ? previousListing.filters : {};
@@ -27013,7 +27016,7 @@
         pageStates: { ...(base().pageStates || {}), [expectedPath]: result.status || "read_only" }
       });
       return items;
-    } catch (_) {
+    } catch (error) {
       // Do not retain stale data from a different signed account or invent a
       // browser-owned library after a failed owner-scoped read.
       if (!workspaceDraftRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath)) return [];
@@ -27023,6 +27026,42 @@
         workspaceDraftReadState: "failed",
         pageStates: { ...(base().pageStates || {}), [expectedPath]: "guarded" }
       });
+      if (!error || error.status !== 401) return [];
+      const sessionMatches = () => {
+        const currentSession = base().session && typeof base().session === "object" ? base().session : {};
+        return String(currentSession.csrfToken || "") === expectedCsrfToken
+          && String(currentSession.email || "") === expectedEmail;
+      };
+      if (!workspaceDraftRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath) || !sessionMatches()) return [];
+      if (typeof AbortController !== "function") return [];
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      let authResponse = null;
+      try {
+        authResponse = await fetch(`${API}/auth/me`, {
+          method: "GET",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+      } catch (_) {
+        return [];
+      } finally {
+        clearTimeout(timeoutId);
+      }
+      if (!authResponse || authResponse.status !== 401 || controller.signal.aborted) {
+        return [];
+      }
+      if (!workspaceDraftRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath) || !sessionMatches()) return [];
+      const locale = publicAuthInterfaceLocale();
+      const loginQuery = new URLSearchParams({
+        next: `${expectedPath}?lang=${locale}`,
+        lang: locale
+      });
+      if (typeof window !== "undefined" && window.location && typeof window.location.assign === "function") {
+        window.location.assign(`/login?${loginQuery.toString()}`);
+      }
       return [];
     }
   }
