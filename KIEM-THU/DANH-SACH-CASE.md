@@ -25,7 +25,7 @@ Chỉ làm live sau source/CI/deploy đúng revision. Không gọi provider tron
 |---|---|---|---|
 | RT-STREAM-WIRE | nặng | HMAC body, NDJSON split UTF-8, identity/order, EOF, không retry hoặc lộ lỗi | 22 test đạt |
 | RT-STREAM-ORDER | nặng | Hai job/bốn outstanding; caption sau không đợi TTS trước; audio/commit không đảo hoặc vượt failed gap | 6 test đạt |
-| RT-STREAM-SOCKET | nặng | Token/owner thật, real PCM/ingress/claims; Stop REST/control, reconnect, malformed-control và old-send race | 12 test đạt |
+| RT-STREAM-SOCKET | nặng | Token/owner thật, real PCM/ingress/claims; Stop REST/control, reconnect, malformed-control, old-send/receive race và buffered replay order | 14 ca; chạy cùng nhóm trước push, số đo trong report |
 | RT-STREAM-HISTORY | vừa | Giữ nguyên authority/151-source assertions; chỉ đảo bốn seam đã pin, chặn partial/change/duplicate | 22 Node và 5 Python trong nhóm kiểm đạt |
 | RT-STREAM-LIVE | chặn | Sau deploy: video NASA đã duyệt, phụ đề, tiếng Việt nghe được, render/playback timing và Stop đúng | Chưa chạy bản mới; LIVE-A/B/C/D và quality/export/stability gốc vẫn mở |
 

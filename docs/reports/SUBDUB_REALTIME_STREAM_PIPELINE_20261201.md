@@ -1,6 +1,8 @@
 # SubDub realtime: bounded early-caption pipeline
 
 Status: Web candidate, not deployed and not LIVE PASS.
+PR846. First pushedhead861df885 startedCI46686310548; follow-up reconnect
+regressions below supersede that source, so do not accept an older CI artifact.
 Original Web base: `d1e8d017958423c28102a486482ba36bad2a8902`.
 Upstream detected during work: PR845, `e05f3a3410ad5c562016d7c36e51c2eff9569e54`;
 its realtime file is unchanged. Preserve its voice guidance/docs and sync once.
@@ -70,6 +72,34 @@ All unit tests use in-process/fake transport and no real providers.
 | Post-sync historical Node | 22 passed,0 failed |
 | Web→actual Bot source acceptance | All22legacyitems passed; existing pin unchanged |
 | Generator refresh/verify | ok=true,sourcefingerprint6407a57f44a9b057c7596a9aa6049353aa6acbe67bdb04047b977f39eb08c168 |
+
+Two post-push reconnect mutations were then reproduced:
+bufferedoldercaption vs newerpartial yieldedsequence40,20 rather than20,40;
+stale-receiveexception ended the successor's active session. Each had a focused
+RED1failed, then a minimal fix in the new gateway only: flush chronological
+buffer before partial replay; ignore failed I/O from a superseded lease.
+The earlier source fingerprint and62count above are historical, not evidence
+for this follow-up until fresh verification is recorded.
+Fresh follow-up group:64passed,4subtestspassed,3dependencywarnings,exit0.
+ActualHTTPstreaming rerun alsoexit0 after both reconnect fixes.
+
+CI46686310548 on861df885 failed in source-provenance before applicationtests:
+the metadata commit also edited this report after measuring the fingerprint;
+Markdown is eligible source, so CI correctly rejected6407a57f vs0911f913.
+Fix is ordering only: finalize source/docs commit, run unchangedrefreshgenerator,
+then commit only generatedevidence and verify that finalhead. No source-provenance
+assertion or fingerprint algorithm is weakened.
+
+An additional provider-free actualTCP/HTTP check ran the actual Bot router and
+Web parser/pipeline/socket locally, genuineHMAC, blockedTTS. Output:
+
+```json
+{"result":"CROSS_REPO_ACTUAL_HTTP_STREAM_PASS","genuine_hmac":true,"caption_before_blocked_tts":true,"ack_only_after_terminal_completion":true,"range_commit_count":1,"canonical_stage_calls":["asr","translation","tts"],"real_provider_calls":0,"wallet_mutations":0}
+```
+
+Local uvicorn/listener stopped cleanly; no production or externalprovider call.
+This proves streaming over actualHTTP rather than only a bufferedASGI fake,
+but still does not prove real provider quality or audibleproductionTTS.
 
 Source compatibility is a pinned finite inverse of exactly four reviewed router
 edits, fixture SHA256

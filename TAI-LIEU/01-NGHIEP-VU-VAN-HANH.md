@@ -62,7 +62,9 @@ URL streaming opt-in: phụ đề không chờ TTS, tối đa hai đoạn chạy
 đoạn outstanding; âm thanh/commit vẫn đúng thứ tự. Stop hủy xử lý trước chốt phiên;
 lỗi hoặc quá tải dừng rõ ràng, không tự retry trả phí và không ACK thành công giả.
 
-62 test Python và 22 Node đã đạt ở lượt kiểm; còn sync main/CI/Web deploy/video thật.
+Nhóm kiểm đã đồng bộ main; PR846 đang qua CI. Hai ca reconnect bổ sung sau
+push đã tái hiện rồi sửa: replay caption buffered sai thứ tự và lỗi receive cũ
+hủy nhầm successor. Số đo mới nhất nằm trong báo cáo; Web deploy/video thật còn mở.
 Chi tiết, lệnh đo và tester:
 [SubDub realtime pipeline](../docs/reports/SUBDUB_REALTIME_STREAM_PIPELINE_20261201.md).
 Không thay đổi các lane batch, engine sản phẩm, công thức ví/giá, ENV hoặc secrets.

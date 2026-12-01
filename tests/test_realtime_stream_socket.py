@@ -403,3 +403,81 @@ def test_old_send_completion_cannot_detach_or_poison_new_socket_generation(
         assert len([item for item in new.sent if item["type"] == "tts.audio"]) == 1
         await context.pipeline.close()
     asyncio.run(run())
+
+
+def test_reconnect_replays_older_buffered_output_before_newer_partial_caption(setup):
+    gateway = require_stream_gateway()
+    session, _ = setup
+
+    async def run():
+        context = gateway._SessionGateway(session)
+        old = Socket()
+        first_lease = session.acquire_socket_lease(old)
+        await context.attach(old, first_lease)
+        context.socket = None
+        older = [
+            {"type": "stt.final", "segment_id": "seg-1", "sequence": 20, "source_text": "first"},
+            {"type": "translation.final", "segment_id": "seg-1", "sequence": 20,
+             "translated_text": "thứ nhất"},
+            {"type": "tts.audio", "segment_id": "seg-1", "sequence": 20, "audio_b64": "YQ=="},
+        ]
+        newer = [
+            {"type": "stt.final", "segment_id": "seg-2", "sequence": 40, "source_text": "second"},
+            {"type": "translation.final", "segment_id": "seg-2", "sequence": 40,
+             "translated_text": "thứ hai"},
+        ]
+        for event in older + newer:
+            await context.emit(event)
+        context.partial_text["seg-2"] = newer
+        new = Socket()
+        second_lease = session.acquire_socket_lease(new)
+        await context.attach(new, second_lease)
+        assert [item["sequence"] for item in new.sent if item["type"] == "translation.final"] == [20, 40]
+        assert len(new.sent) == 5, "partial replay must not duplicate buffered media"
+        await context.pipeline.close()
+    asyncio.run(run())
+
+
+def test_stale_receive_exception_cannot_cancel_successor_processing(setup, monkeypatch):
+    gateway = require_stream_gateway()
+    session, _ = setup
+    monkeypatch.setattr(gateway, "_GATEWAYS", {})
+
+    async def run():
+        release = asyncio.Event()
+        calls = []
+
+        class OldSocket(Socket):
+            async def receive(self):
+                message = await super().receive()
+                if message.get("text") == "simulate-closed-old-transport":
+                    raise RuntimeError("receive after old transport closed")
+                return message
+
+        async def execute(body, actor):
+            calls.append(body["sequence"])
+            items = list(events(body))
+            for item in items[:2]:
+                yield item
+            await release.wait()
+            for item in items[2:]:
+                yield item
+
+        monkeypatch.setattr(gateway, "iter_realtime_events", execute)
+        old, new = OldSocket(), Socket()
+        first = await start(old, session)
+        await old.wait(lambda item: item["type"] == "session.ready")
+        old.audio()
+        await old.wait(lambda item: item["type"] == "translation.final")
+        second = await start(new, session)
+        await new.wait(lambda item: item["type"] == "translation.final")
+        await old.input.put({"text": "simulate-closed-old-transport"})
+        await asyncio.wait_for(first, 1.0)
+        assert session.state == rt.RealtimeSessionState.ACTIVE
+        release.set()
+        await new.wait(lambda item: item["type"] == "ack" and item["seq"] == 20)
+        assert calls == [20]
+        assert session.range_commit_count == 1
+        await new.input.put(None)
+        await asyncio.wait_for(second, 1.0)
+    asyncio.run(run())

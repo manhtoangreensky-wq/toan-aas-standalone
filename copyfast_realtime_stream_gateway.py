@@ -32,11 +32,11 @@ class _SessionGateway:
     async def attach(self, socket, lease):
         self.socket, self.lease = socket, lease
         self.sent.clear()
+        await self.flush()
         # Reconnected owner may join an in-flight claim without re-running providers.
         for entries in tuple(self.partial_text.values()):
             for event in tuple(entries):
                 await self.emit(event)
-        await self.flush()
 
     async def emit(self, event, *, terminal=False):
         media = event.get("type") in _MEDIA_EVENTS
@@ -283,6 +283,8 @@ async def run_streaming_socket(websocket, session, ingress, socket_lease):
             await stop_realtime_pipeline(sid)
         raise
     except Exception:
+        if not session.is_socket_lease_active(socket_lease):
+            return
         await stop_realtime_pipeline(sid)
         raise
     finally:
