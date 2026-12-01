@@ -7,7 +7,8 @@ Chỉ localhost tài khoản/SQLite tạm, ba ngôn ngữ/hai cỡ màn/bốn ro
 Giọng nói. Không gửi tạo giọng/tải mẫu/xem báo giá/lưu draft hoặc dùng
 dữ liệu thật; chỉ nhập nội dung để kiểm đếm và mở bảng bước thêm giọng.
 LocalNode634/Python101đãđạt, không dùng làm bằng chứng giao diện thật.
-Native và phát hành đợt này chưa đạt, chưa tick. Giữ quyền/giới hạn/
+Nativeđãđạt24ca/78chữ/24ảnh ởnguồnfbb8f62a; phát hành chưa đạt.
+Ảnhcropkhôngđóngtoànbộresponsive/AX/motion. Giữ quyền/giới hạn/
 consent/quy tắc tệp thực tế, không fake dữ liệu/capability để đủ nhánh.
 Library02/PR844 đã giao363ec327; mốc “đang kiểm” bên dưới là lịch sử.
 Toàn goal ACTIVE; Motion cuối.

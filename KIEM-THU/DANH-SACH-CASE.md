@@ -11,8 +11,8 @@ Library02/PR844 đã giao363ec327; các mốc chưa giao bên dưới là lịch
 | VNS-GUARDS | nặng |Quyền/action/upload/consent/count/0/escape/quotegiữ |RawprimaryvàVoice đạt |
 | VNS-HISTORY | nặng |11rowinverse/10hooks/oldpinsassertionsgiữ |Node634/Python101đạt |
 | VNS-STT-SETUP | vừa |Dependencythật,khôngnớitest |STT27đạt sau1dòngAG |
-| VNS-NATIVE | nặng |24ca/78chữ/24PNGthật,nativeinteraction |Chưa chạy |
-| VNS-EVIDENCE | nặng |Ảnh/hash/host/source/POSTcounterkhớp |Chưa có |
+| VNS-NATIVE | nặng |24ca/78chữ/24PNGthật,nativeinteraction |Đạt9keymới+1giữ;2keyunit-only |
+| VNS-EVIDENCE | nặng |Ảnh/hash/host/source/POSTcounterkhớp |24ảnhđãkiểm,hostexit0/POSTkhớp/0lỗi |
 | VNS-PROTECTED | nặng |Ngoài11hàngappBASEexact,provider/ví/data0 |Đã đo |
 | VNS-DELIVERY | nặng |Metadata/provenance/CI/merge/Webdeploy/receipt |Mở |
 

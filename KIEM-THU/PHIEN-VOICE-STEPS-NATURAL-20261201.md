@@ -7,8 +7,10 @@ BASE=`363ec327e1fd409cd43576add658b52acb5da5c5`.
 Nhánh `codex/voice-natural-steps-20261201`.
 Nguồn ứng dụng SHA256
 `72619342af3792eba5556ed89aa60aef129263911c59a2ef367bdd33230810de`.
-Trạng thái `LOCAL_SOURCE_HISTORY_PASS_NATIVE_RELEASE_PENDING`.
-Chưa có source checkpoint/native/CI/merge/deploy mới.
+Trạng thái `LOCAL_SOURCE_HISTORY_NATIVE_PASS_RELEASE_PENDING`.
+Sourcecheckpoint `fbb8f62af16f3c2633f71ae28365171135c801e0`,
+tree `610bebeedc610a695f00aaae91c90e410f04cdbf`.
+Nativeđạt có giới hạn;CI/merge/deploy mới chưa có.
 
 | Case | Mức | Điều kiện đạt | Bằng chứng hiện tại |
 |---|---|---|---|
@@ -16,8 +18,8 @@ Chưa có source checkpoint/native/CI/merge/deploy mới.
 | VNS-GUARDS | nặng |Giữ quyền/nút/consent/MIME/zero/count/Unicode/escape/quote |3ca bảo vệ và các rawVoice test đạt |
 | VNS-HISTORY | nặng |Leaf11hàng riêng,10inputhooks,không sửa oldassertions/pins |Node634/Python101đạt trong phạm vi đã liệt kê |
 | VNS-STT-SETUP | vừa |Bộ kiểm STT dùng dependency thật, giữ27assertions |Antigravity1dòng,27đạt;3lỗi nền cũ đã khóa |
-| VNS-NATIVE | nặng |VI/EN/ZH×2size×4route, chữ thật/tương tác, không ép dịch vụ |Chưa chạy; dự kiến24ca/78quan sát/24ảnh |
-| VNS-EVIDENCE | nặng |Ảnh thật/hash,0lỗi/tràn/extraPOST,host/source/POSTkhớp |Chưa có, không tick |
+| VNS-NATIVE | nặng |VI/EN/ZH×2size×4route, chữ thật/tương tác, không ép dịch vụ |24ca/78quan sát/24ảnhđạt,9keymới+1giữ |
+| VNS-EVIDENCE | nặng |Ảnh thật/hash,0lỗi/tràn/extraPOST,host/source/POSTkhớp |24PNGsignature/byte/hashđãkiểm,3ảnhđại diệnđãxem,hostexit0 |
 | VNS-PROTECTED | nặng |Ngoài11hàng app đúngBASE,provider/ví/data0 |Đã đo đảo toànsourceLF exact |
 | VNS-DELIVERY | nặng |Tài liệu/metadata/provenance/CIartefact/merge/Webdeploy/receipt |Chưa đạt, không nhầmPR844 |
 
@@ -44,7 +46,16 @@ Không fake DOM/locale/voices/flow/output/manual mount.
 -AntigravityJS R1/R2 cùngfail-closedcriterion chưa đạt; escalation
   CodexSolxhigh sửa đúng1dòng leaf mới, không nới test/fixture/counter.
 -Native R1A317dòng vượt300, trả AntigravityR2 chỉ định dạng, chưa
-  cài/chạy. Quota transport cũ không tính là lỗi thực thi code.
+  cài/chạy tại checkpoint banđầu. R2ghép275dòng/5hunk nguyên;
+  lần chạy1bắt công cụ chờ draftlisting khôngđọcởVoice,khônglỗiapp.
+  Antigravity sửa1hunk routewait; preparevàlượtthật sauđóđạt.
+  Quota transport cũ không tính là lỗi thực thi code.
+-Native24cađềuattempt1,lượtđạt0failurescreens/attemptscreens;
+  0console/pageerror/requestngoàiphạmvi/hostblock/overflowngang.
+  Source5hash/HEAD/treegiữ;POSTregister1/login3/locale2/logout0/khác0
+  khớpNodevàhostđãSTOPexit0. KhôngproductPOST hoặcprovider.
+-Ảnhcropkhôngphảibằngchứngmọivùngkhôngbịthanhcốđịnhcheởmọivịtrí
+  cuộn; không dùngbộnàyđểđóngtoànresponsive/AX/motion.
 
 Không chứng minh toàn suite/full auth/race/account switch/thiết bị/
 Safari/AX/offline/motion/provideroutput/signed-production hoặc fullgoal.

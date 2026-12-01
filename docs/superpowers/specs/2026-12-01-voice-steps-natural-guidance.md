@@ -89,7 +89,8 @@ Thứ tự:khóa tương đối,VI,EN,ZH.
   rồi11dòng nguyên→21ca mới đạt trong lượt kiểm gộp.
 - [x] Hồi quy/input lịch sử có giới hạn:634Node/101Python đạt,
   oldguards/pins/fixtures giữ; một finalLF cơ học ở test cũ ghi riêng.
-- [ ] Native theo đúng nhánh tới được, ảnh/host/source/POSTđủ bằng chứng.
+- [x] Native đúng nhánh tới được24ca/78chữ/24PNG,host/source/POSTkhớp;
+  9keymới+1giữ native,2keykhácunit-only;khôngfullresponsive/AXclaim.
 - [ ] Tài liệu/Tester/metadata/provenance/review.
 - [ ] Một PR/CI/artefact/merge/Web-onlydeploy/đối chiếu/receipt.
 
@@ -132,4 +133,6 @@ Primary21 vẫn đạt. Một test cũ `voice-natural-guidance-history.test.mjs`
 được công cụpatch thêm LF cuối; ngoài inputhook và LF này, đối chiếu
 nội dung cũ giữ nguyên, không sửa assertions hay pins.
 NativeR1A đãreview1lượt, chỉ317>300dòng; AG R2 trả5hunk định dạng,
-ghép275dòng, syntaxNode/Pythonprepaređạt nhưng chưanativefullrun.
+ghép275dòng. Lầnthậtđầubắtwaitunrelateddraftlisting;AGsửa1hunk,
+preparevàlượtthậtsauđạt24ca/78chữ/24PNG,0lỗi/hostexit0/POSTkhớp/
+5hashgiữ. Ảnhđãkiểmbyte/hash/xem3đại diện,khôngfullAX/overlayclaim.

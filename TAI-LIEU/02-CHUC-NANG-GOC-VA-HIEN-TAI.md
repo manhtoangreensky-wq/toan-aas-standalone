@@ -18,7 +18,7 @@ Không tạo danh sách chức năng giả hoặc kiểm kê dữ liệu thật 
 | Thêm giọng có quyền mẫu/xác nhận | Năm nhãn bước và câu điều kiện tự nhiên, đủ7bước | Ready/draft/disabled đều được renderer thật kiểm |
 | Bản chép lời/tải xuống chỉ khi có kết quả | Không hứa đang xử lý hoặc đã có tệp | No-flow STT giữ không audio/download/handoff |
 | Kiểm thử cũ không che thay đổi lạ | Leaf11hàng riêng, giữ toàn oldassertions/BASE/pins/fixtures | Node634/Python101đạt; sửa guard1dòng sau2lượt sai |
-| Tới được giao diện thật và phát hành | Không ép dữ liệu/capability/provider để đủ nhánh | STEPS03 native/CI/phát hành chưa đạt, không tick |
+| Tới được giao diện thật và phát hành | Không ép dữ liệu/capability/provider để đủ nhánh | Native24ca/78chữ/24PNGđạt;CI/phát hành vẫn mở |
 
 Primary21đạt sauRED18lỗi chữ; app chỉ11dòng/33giá trị và1hàng giữ.
 STT setup cũ sửa đúng1dòng dependency thật,27ca nay đạt; không thay

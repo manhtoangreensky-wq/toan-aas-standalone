@@ -3,7 +3,7 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 TASK=`VOICE-NATURAL-STEPS-03`; BASE363ec327; cùngIssue689.
-PUSH_GATE=BLOCKED_PENDING_NATIVE_METADATA_PROVENANCE_TESTER_FINAL.
+PUSH_GATE=BLOCKED_PENDING_METADATA_PROVENANCE_TESTER_FINAL.
 Không dùng tài liệu này như bằng chứng đã push/CI/merge/deploy.
 
 ## Review và vận hành hiện tại
@@ -48,12 +48,19 @@ không tạoIssue/Project/PRtrống, không login mới/mở rộngquyền.
 -JSR1/R2guardfailclosedcriterion sai2lượt;Solchỉ1dòng thêmrawprose
   witness bêntrongowner,oldquoted/prefix/memo/snapshotgiữ.
   HelperSHA d6de7960e4afe9118d4ff32a5bcc72f833c18a0ed2bc91c190b74d26189eb82f.
--Nativechưađạt;R1A317>300linebudgettrảAG R2format-only.
+-NativeR1A317>300linebudgettrảAG R2format-only→275dòng.
+  Lầnthậtđầu0casePASSbắt công cụ chờ draftlisting khôngđọcởVoice;
+  AGsửa1hunk wait,khôngapp/host/timeoutchange. Lượtthậtsauđạt
+  6groups/24cases/78texts/24PNG;allattempt1,0error/overflow/extraPOST,
+  hostexit0/5sourcehashheld,register1/login3/locale2/logout0/khác0
+  khớpNodevàhost.24PNGsignature/bytes/hashđượckiểm,3ảnhđãxem.
+  Chínkeymới+draftNotegiữ;guarded/processingNoteunit-only.
   KhôngnhầmquotaERRORvớioldstructuredoutputhoặc exit0làsuccess.
+  Ảnhcropkhôngchứngminhtoànfixedoverlay/responsive/AX/motion.
 
 ## Cổng còn mở
 
-Nativeprepare/actualrun/ảnh/host/source/POST; Testerfinal;
+Testerfinal;
 metadata253oldpathidentities+newpathsmeasured; provenance/secret/diff;
 mộtPR/CIexactHEAD+actualartefacts;exactmerge/Web-onlydeploy/runtime/
 publicreceipt. Khôngpushtrướccổnglocal,khôngdùngpriorPR844làmcurrent.
