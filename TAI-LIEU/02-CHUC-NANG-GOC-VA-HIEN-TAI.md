@@ -41,6 +41,22 @@ trị mới chỉ thay cách diễn đạt, không đổi chức năng hay cấp
 thành công để mở đủ màn. Responsive/AX/full auth/live/motion không suy
 từ từ điển. Không có tính năng sản phẩm nào bị xóa trong lô này.
 
+## SubDub — đối chiếu capture/admission 02/12/2026
+
+Nguồn yêu cầu gốc: plan `2026-11-30-subdub-realtime-recovery-handoff.md`,
+RT-04/RT-06. Không thay định nghĩa hoàn tất bằng việc tạo được session.
+
+| Cơ chế trước trên Web PR846 | Ứng viên hẹp | Bằng chứng / giới hạn |
+|---|---|---|
+| Cấp token rồi chờ người dùng chọn Tab; thời gian chờ tiêu hao TTL 300 giây | Nhận capture có audio trước, sau đó mới cấp phiên | Test chờ 601 giây: token age 601000ms ở baseline, 0ms ở ứng viên |
+| Hủy/thiếu audio đã tạo session và thông báo bị Stop ghi đè | Không tạo session; giữ thông báo capture và cho phép retry | VM và bốn trạng thái Chrome component cục bộ |
+| Admission trước capture không phải dọn stream đã cấp quyền | Thứ tự mới dọn mọi track khi HTTP/network/JSON lỗi; track ended trong lúc admission không mở socket | Regression provider-free; không sửa ví/settlement/auth |
+| Token guard, provider/giọng và engine | Giữ nguyên toàn bộ source server/Bot/extension/worker | Diff bảo vệ riêng; source authority 22 test đạt |
+
+Lỗi Stop khi picker pending hoặc socket CONNECTING là các spec vòng đời
+riêng còn mở, không tuyên bố đã sửa trong đợt này. Các yêu cầu tiếng Việt
+nghe được, chất lượng/latency, 10 phút ổn định và export vẫn theo plan gốc.
+
 ## Đối chiếu hiện hành 01/12/2026 — hướng dẫn biểu mẫu Giọng nói
 
 Tiền đề Library02 đã giao PR844/runtime363ec327, CI46614298606 và

@@ -8,6 +8,21 @@ VNF-PROTECTED, VNF-DELIVERY. Sửa case phải sửa nguồn trước.
 FLOW04 chỉ 24 hàng từ điển/71 giá trị VI/EN/ZH, giữ một ZH; không đổi
 chức năng. Native và phát hành còn mở, không tạo Issue/Project trống.
 
+## SubDub capture/admission — 02/12/2026, Issue675
+
+Nguồn: [báo cáo capture](../docs/reports/SUBDUB_CAPTURE_ADMISSION_20261202.md).
+Đây là kiểm tra lifecycle, không thay nghiệm thu audio/quality/live.
+
+| Case | Mức | Điều kiện đạt | Bằng chứng tại checkpoint |
+|---|---|---|---|
+| RT-CAP-WAIT | nặng | Picker còn chờ không POST session; chờ hơn TTL vẫn cấp token mới sau capture | RED token age 601000ms → GREEN 0ms |
+| RT-CAP-ABORT | nặng | Unsupported/cancel/no-audio không tạo session; lỗi cụ thể còn hiện; Start retry được | Test VM và Chrome component |
+| RT-CAP-ADMISSION | nặng | HTTP/network/JSON lỗi dừng track; track ended khi POST pending không mở socket và dọn đúng session | Test VM; Chrome kiểm real MediaStreamTrack ended ở nhánh HTTP403 fixture |
+| RT-CAP-DEDUP | nặng | Hai Start dùng một picker, một admission và một socket | Test deferred-picker; readiness/Stop-Start cũ giữ |
+| RT-CAP-PROTECTED | nặng | Không đổi token/auth/ví/provider/engine/Bot/extension/worker; giữ old source pins | 23 client + 22 source/history đạt; không cộng nhóm thành live coverage |
+| RT-CAP-DELIVERY | chặn | Exact-head CI, merge/tree, Web-only deploy, runtime và live smoke riêng | Chưa thực hiện ở checkpoint nguồn |
+| RT-CAP-LIVE | chặn | Capture thật, ASR/dịch, tiếng Việt nghe được, Stop/artifact đúng | Owner đã trả quyền; init cũ được hủy bằng reload; chờ phát hành rồi test, chưa PASS |
+
 ## VNS — hướng dẫn biểu mẫu và thêm giọng, 01/12/2026
 
 Nguồn `PHIEN-VOICE-STEPS-NATURAL-20261201.md`, cùngIssue689.
