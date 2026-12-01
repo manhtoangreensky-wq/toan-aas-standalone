@@ -94,3 +94,20 @@ not deleted or manually changed. Next: deliver this patch, then run the bounded
 visible test with fresh capture and inspect actual audio/artifacts.
 
 `DEPLOY=NOT_YET_FOR_THIS_CANDIDATE; LIVE_PASS=NOT_TESTED; GOAL=ACTIVE_NOT_COMPLETE`.
+
+## Upstream synchronization
+
+PR848 was created at candidate76a173e5. Concurrent main PR847 then advanced to
+`ebd5a96712529995b062655d31f922529fc7e8a2` (Voice guidance copy/test/docs).
+One rebase preserved both chats' insertions in the three operational/tester
+documents. Only the four affected file metadata rows were remeasured.
+The old evidence-only commit was discarded as stale and regenerated; it did
+not contain source changes. The capture client bytes still match the reviewed
+SHA256 above. All Voice dictionary/test/helper additions remain exactly as
+upstream; server/engine/extension diff against this new main is empty.
+
+Post-sync rerun: the five Node files listed above together45PASS/0FAIL,
+Python realtime+metadata65PASS/4subtestsPASS with3dependencywarnings.
+Independent SSH at `2026-12-01T18:28:41.686518Z` confirms PR847 already deployed:
+Webebd5a967, clean tree, Web active/running/NRestarts0; Bot/worker and all four
+realtime Python blobs unchanged. No competing Web deploy remains in progress.
