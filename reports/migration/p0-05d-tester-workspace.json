@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T13:44:38.205Z",
-  "local_files_refresh_scope": "VOICE-NATURAL-STEPS-03:265 measured paths; all prior253 identities retained,12 scoped new paths. Exact LF bytes/lines/SHA remeasured; Library02 session and release archived unchanged. Source/history gates measured, native/release status explicit; historical root/remote facts retained.",
+  "local_files_refreshed_at": "2026-12-01T14:01:24.376Z",
+  "local_files_refresh_scope": "VOICE-NATURAL-STEPS-03:265 measured paths; all prior253 identities retained,12 scoped new paths. Exact LF bytes/lines/SHA remeasured; Library02 session and release archived unchanged. Public main d1e8d017 SUBDUB-REALTIME-RECOVERY retained exactly; its five readiness workflow lines coexist with four Voice commands, combined workflow row remeasured. Earlier source/history/native evidence remains checkpoint-scoped; combined-source CI/release pending. Historical root/remote facts retained.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
     "base_sha": "32ae94bb718ac47f6a8e56ee5ee5dc7a73809e56",
@@ -1966,9 +1966,9 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 443,
-      "bytes": 32093,
-      "sha256": "cf16ae3d2e7783a10fb3dca4f82249af691e9b082ef6a34554e6ac0c44b1e074"
+      "lines": 448,
+      "bytes": 32448,
+      "sha256": "19fdd1f654a3463a9d2a473722974940a1a575516b490dec37b3f382b6cec06c"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",

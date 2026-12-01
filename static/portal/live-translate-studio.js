@@ -22,6 +22,7 @@
     dubMuted: false,
     accountLoaded: false,
     accountPromise: null,
+    startPromise: null,
     voiceProfiles: [],
     lastStatus: "",
     lastOrig: "Sẵn sàng nhận lời thoại từ Tab Chrome...",
@@ -129,15 +130,20 @@
       acctBadge.classList.add("portal-lt-pill--ok");
     }
 
-    const balanceXu = typeof STATE.balanceXu === "number" ? STATE.balanceXu : 0;
+    const balanceXu = Number.isFinite(STATE.balanceXu) ? STATE.balanceXu : null;
     if (balBadge) {
-      balBadge.textContent = `Số dư: ${balanceXu.toLocaleString("vi-VN")} Xu`;
-      balBadge.classList.toggle("portal-lt-pill--ok", balanceXu > 0 || STATE.isAdmin);
-      balBadge.classList.toggle("portal-lt-pill--warn", balanceXu <= 0 && !STATE.isAdmin);
+      balBadge.textContent = balanceXu === null
+        ? "Số dư: Chưa kiểm tra được"
+        : `Số dư: ${balanceXu.toLocaleString("vi-VN")} Xu`;
+      balBadge.classList.toggle("portal-lt-pill--ok", balanceXu !== null && (balanceXu > 0 || STATE.isAdmin));
+      balBadge.classList.toggle("portal-lt-pill--warn", balanceXu === null || (balanceXu <= 0 && !STATE.isAdmin));
     }
 
     if (noticeEl) {
-      if (balanceXu <= 0 && !STATE.isAdmin) {
+      if (balanceXu === null) {
+        noticeEl.hidden = false;
+        noticeEl.textContent = "Chưa thể kiểm tra số dư. Bấm bắt đầu để thử lại kết nối.";
+      } else if (balanceXu <= 0 && !STATE.isAdmin) {
         noticeEl.hidden = false;
         noticeEl.innerHTML =
           'Tài khoản cần nạp Xu (&gt; 0 Xu) để bật Dịch trực tiếp (giá bằng <strong>2x SubDub thông thường</strong>). <a href="/wallet/topup">Nạp Xu ngay</a>';
@@ -161,6 +167,8 @@
   }
 
   async function loadAccountAndWalletOnce() {
+    STATE.balanceXu = null;
+    STATE.voiceProfiles = [];
     try {
       const portalCtx = window.__TOAN_AAS_PORTAL__;
       if (portalCtx && portalCtx.session && portalCtx.session.authenticated === false) {
@@ -188,7 +196,7 @@
       STATE.isAdmin = String(acct.role || acct.role_cache || "").trim().toLowerCase() === "admin";
       STATE.walletLinked = Boolean(acct.telegram_linked || acct.canonical_user_id);
 
-      let balanceXu = 0;
+      let balanceXu = null;
       let walletOk = false;
       let hasWalletBalance = false;
       if (STATE.walletLinked) {
@@ -211,17 +219,18 @@
           if (wRes.ok) {
             const wJson = await wRes.json();
             const wData = wJson.data || {};
-            if (typeof wData.balance_xu === "number") {
+            walletOk = wJson.ok === true;
+            const readableBalance = walletOk || (STATE.isAdmin && wJson.error_code === "WALLET_LEDGER_UNRECONCILED");
+            if (readableBalance && Number.isFinite(wData.balance_xu)) {
               balanceXu = wData.balance_xu;
               hasWalletBalance = true;
-            } else if (typeof wData.balance === "number") {
+            } else if (readableBalance && Number.isFinite(wData.balance)) {
               balanceXu = wData.balance;
               hasWalletBalance = true;
             }
             if (!wJson.ok && wJson.error_code === "ACCOUNT_TELEGRAM_UNLINKED") {
               STATE.walletLinked = false;
             }
-            walletOk = Boolean(wJson.ok);
           }
         }
       }
@@ -415,13 +424,14 @@
       STATE.audioCtx = null;
     }
     if (STATE.ws && STATE.ws.readyState === WebSocket.OPEN) {
+      const stoppedSocket = STATE.ws;
       if (userInitiated) {
         try {
           STATE.ws.send(JSON.stringify({ type: "session.control", action: "stop" }));
         } catch (_) {}
       }
       setTimeout(() => {
-        try { if (STATE.ws) STATE.ws.close(1000, "stopped"); } catch (_) {}
+        try { stoppedSocket.close(1000, "stopped"); } catch (_) {}
       }, 450);
     }
     if (STATE.sessionId) {
@@ -436,16 +446,39 @@
 
     STATE.active = false;
     STATE.lastStatus = "Phiên dịch trực tiếp đã dừng.";
-    if (startBtn) startBtn.hidden = false;
+    if (startBtn) {
+      startBtn.hidden = false;
+      startBtn.disabled = false;
+    }
     if (stopBtn) stopBtn.hidden = true;
     updateStage(studioEl);
     STATE.accountLoaded = false;
     refreshAccountAndWallet(studioEl);
   }
 
-  async function startStudioSession(studioEl) {
+  function startStudioSession(studioEl) {
+    if (STATE.startPromise || STATE.active) return STATE.startPromise;
+    const startBtn = studioEl.querySelector("[data-lt-start]");
+    if (startBtn) startBtn.disabled = true;
+    STATE.startPromise = startStudioSessionAttempt(studioEl)
+      .catch(() => {
+        STATE.lastStatus = "Kết nối bị gián đoạn. Vui lòng thử lại.";
+        updateStage(studioEl);
+      })
+      .finally(() => {
+        STATE.startPromise = null;
+        if (startBtn && !STATE.active) startBtn.disabled = false;
+      });
+    return STATE.startPromise;
+  }
+
+  async function startStudioSessionAttempt(studioEl) {
     // Unlock audio context synchronously on user gesture so delayed TTS playback works smoothly
     ensurePlaybackCtxUnlocked();
+
+    // A prior failed wallet read must be retryable without reloading the page.
+    STATE.accountLoaded = false;
+    await refreshAccountAndWallet(studioEl);
 
     const mode = studioEl.querySelector("[data-lt-mode]")?.value || "LIVE_DUB_BILINGUAL";
     const sourceLang = studioEl.querySelector("[data-lt-source-lang]")?.value || "auto";
@@ -457,6 +490,12 @@
     if (!STATE.account) {
       const nextPath = encodeURIComponent(isFocusLiveMode() ? "/subdub?focus=live" : "/subdub");
       window.location.href = `/login?next=${nextPath}`;
+      return;
+    }
+
+    if (!Number.isFinite(STATE.balanceXu)) {
+      STATE.lastStatus = "Chưa thể kiểm tra số dư. Vui lòng thử lại trước khi bắt đầu dịch.";
+      updateStage(studioEl);
       return;
     }
 
