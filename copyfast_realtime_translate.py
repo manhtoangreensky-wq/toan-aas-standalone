@@ -1351,7 +1351,7 @@ async def create_live_translate_session(
         logger.error(f"Failed to generate stream token (fail closed): {e}")
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Server stream security configuration missing")
 
-    ws_url = f"/api/v1/live-translate/sessions/{session_id}/stream?token={stream_token}"
+    ws_url = f"/api/v1/live-translate/sessions/{session_id}/stream?token={stream_token}&early_events=true"
 
     return SessionResponse(
         ok=True,
@@ -1424,6 +1424,9 @@ async def stop_session(
     if str(session.config.owner_id) != owner_id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden: session belongs to another owner")
 
+    if getattr(session, "_early_events_protocol", False):
+        from copyfast_realtime_stream_gateway import stop_realtime_pipeline
+        await stop_realtime_pipeline(session_id)
     await _settle_realtime_slice(session, block_count=0, is_final=True)
     session.end()
     _persist_realtime_session(session)
@@ -1619,7 +1622,7 @@ async def forward_segment_to_bot(
 
 
 @router.websocket("/sessions/{session_id}/stream")
-async def websocket_live_stream(websocket: WebSocket, session_id: str, token: str = Query(...)):
+async def websocket_live_stream(websocket: WebSocket, session_id: str, token: str = Query(...), early_events: bool = False):
     """WebSocket bidirectional live streaming route for audio and subtitles.
 
     Enforces:
@@ -1662,6 +1665,12 @@ async def websocket_live_stream(websocket: WebSocket, session_id: str, token: st
             "target_language": session.config.target_language,
             "last_ack_seq": session.last_ack_seq,
         })
+
+        if early_events or getattr(session, "_early_events_protocol", False):
+            session._early_events_protocol = True
+            from copyfast_realtime_stream_gateway import run_streaming_socket
+            await run_streaming_socket(websocket, session, ingress, socket_lease)
+            return
 
         while True:
             if not session.is_socket_lease_active(socket_lease):

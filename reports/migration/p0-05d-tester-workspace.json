@@ -2177,15 +2177,15 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 451,
-      "bytes": 32754,
-      "sha256": "61b92968fcf185f60fa0688485f15e1a66caac9fbf635dc1844392e592afe5e2"
+      "lines": 453,
+      "bytes": 33059,
+      "sha256": "a99e87ba8dcaec8ae5bdb92c6ea0a57844c25e59eacceda85001e0db2d79c585"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2473,
-      "bytes": 253989,
-      "sha256": "5504c60031391790c6b4136ee94162f8e6d16d9c46dc609c28042827008d9dae"
+      "lines": 2487,
+      "bytes": 255255,
+      "sha256": "b81ad2699ca3277119697976360f3db7a3593f093c1b050a907ed766605cdbdc"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2363,15 +2363,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4840,
-      "bytes": 362816,
-      "sha256": "50c6f3b543d4105410b0f44ba526d5a37e79496d9685a2486592b5308ed5bde8"
+      "lines": 4858,
+      "bytes": 364088,
+      "sha256": "0976cf8b45e4ce91da77df89434d6b6d353cbaddd1ffff2711918e844c41484a"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3655,
-      "bytes": 317847,
-      "sha256": "e3b4a52b72738a18529a18e6cd01c15d1e117eecb0919abaf011a58599ddaec5"
+      "lines": 3668,
+      "bytes": 319184,
+      "sha256": "d7759e1e70a79db0896de8bd9f7125005de6f8697216b76a7f5ba93b18ef629f"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",

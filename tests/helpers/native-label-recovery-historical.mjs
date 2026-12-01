@@ -15,8 +15,20 @@ assert.equal(createHash("sha256").update(readinessRaw).digest("hex"), "1eb1632d7
 const readiness = JSON.parse(readinessRaw);
 const readinessNew = readiness.newLines.join("\n");
 const readinessOld = changes.find(row => row.id === readiness.priorRecordId).new;
+const earlyRaw = fs.readFileSync(new URL("../fixtures/realtime-early-events-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+assert.equal(createHash("sha256").update(earlyRaw).digest("hex"), "be161d47eb0f9804b215fe3bbba536116bc1db438de1c957c431f5d59afe1146");
+const early = JSON.parse(earlyRaw);
+assert.equal(early.base, "d1e8d017958423c28102a486482ba36bad2a8902");
+assert.equal(early.records.length, 4);
 
 export function nativeLabelRecoveryHistoricalSource(source, file) {
+  if (file === early.file && early.records.some(row => source.includes(row.newLines.join("\n")))) {
+    for (const row of [...early.records].reverse()) {
+      const approved = row.newLines.join("\n");
+      assert.equal(source.split(approved).length - 1, 1, "Unreviewed realtime early-event source");
+      source = source.replace(approved, () => row.oldLines.join("\n"));
+    }
+  }
   if (file === readiness.file && source.includes(readiness.marker)) {
     assert.equal(source.split(readinessNew).length - 1, 1, "Unreviewed realtime wallet readiness source");
     source = source.replace(readinessNew, () => readinessOld);

@@ -1,0 +1,44 @@
+{
+  "id": "REALTIME-EARLY-EVENTS-20261201",
+  "base": "d1e8d017958423c28102a486482ba36bad2a8902",
+  "file": "copyfast_realtime_translate.py",
+  "records": [
+    {
+      "id": "session-url",
+      "oldLines": ["    ws_url = f\"/api/v1/live-translate/sessions/{session_id}/stream?token={stream_token}\""],
+      "newLines": ["    ws_url = f\"/api/v1/live-translate/sessions/{session_id}/stream?token={stream_token}&early_events=true\""]
+    },
+    {
+      "id": "stop-cancels-first",
+      "oldLines": [
+        "    await _settle_realtime_slice(session, block_count=0, is_final=True)",
+        "    session.end()"
+      ],
+      "newLines": [
+        "    if getattr(session, \"_early_events_protocol\", False):",
+        "        from copyfast_realtime_stream_gateway import stop_realtime_pipeline",
+        "        await stop_realtime_pipeline(session_id)",
+        "    await _settle_realtime_slice(session, block_count=0, is_final=True)",
+        "    session.end()"
+      ]
+    },
+    {
+      "id": "socket-opt-in",
+      "oldLines": ["async def websocket_live_stream(websocket: WebSocket, session_id: str, token: str = Query(...)):"],
+      "newLines": ["async def websocket_live_stream(websocket: WebSocket, session_id: str, token: str = Query(...), early_events: bool = False):"]
+    },
+    {
+      "id": "authenticated-dispatch",
+      "oldLines": [""],
+      "newLines": [
+        "        if early_events or getattr(session, \"_early_events_protocol\", False):",
+        "            session._early_events_protocol = True",
+        "            from copyfast_realtime_stream_gateway import run_streaming_socket",
+        "            await run_streaming_socket(websocket, session, ingress, socket_lease)",
+        "            return",
+        "",
+        ""
+      ]
+    }
+  ]
+}

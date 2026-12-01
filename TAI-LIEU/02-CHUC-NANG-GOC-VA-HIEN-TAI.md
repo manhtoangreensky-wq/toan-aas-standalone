@@ -53,6 +53,19 @@ PublicmainSubdubd1e8d017giữnguyên;chờCIexactHEADmới/artefactthật.
 Không fullauth/AX/device/
 Safari/offline/motion/provideroutput/signed-production claim.
 
+## SubDub realtime — đối chiếu pipeline, 01/12/2026
+
+| Trước candidate | Candidate đang kiểm | Bằng chứng / giới hạn |
+|---|---|---|
+| Receive loop đợi ASR → dịch → TTS trước nhận đoạn tiếp | Signed streaming, hai provider job, bốn đoạn outstanding; caption và audio/commit có lane thứ tự riêng | 40 test transport/pipeline/socket; chưa đo latency render/playback production |
+| Caption xuất hiện sau TTS; Stop phải chờ cùng receive loop | Caption được relay sớm; Stop REST/control hủy in-flight và queue | Test PCM/ingress/claim thật, provider giả lập; không suy ra tiếng Việt đã nghe được |
+| Reconnect có nguy cơ socket cũ làm hỏng socket mới khi send đang chờ | Kiểm generation trước/sau I/O và cache riêng cho successor | Hai RED race được tái hiện rồi GREEN; no duplicate provider execution trong test |
+| API JSON legacy | Giữ nguyên; URL phiên mới chọn streaming riêng sau auth/owner | Không đổi shared bridge hoặc các engine |
+
+Kế hoạch nghiệm thu gốc vẫn yêu cầu chất lượng, âm thanh nghe được,
+latency thực, controls/reconnect và SRT/VTT/JSON. Candidate chưa hoàn thành các
+gate đó; xem [báo cáo](../docs/reports/SUBDUB_REALTIME_STREAM_PIPELINE_20261201.md).
+
 ## Đối chiếu mới nhất 01/12/2026 — hướng dẫn và thư viện giọng
 
 VNG01 đã giao bằng PR843/commit32ae94bb, CI46569221475 và phát hành

@@ -8,6 +8,12 @@
       "target": "<dynamic>"
     },
     {
+      "file": "copyfast_realtime_pipeline.py",
+      "kind": "create_task",
+      "line": 43,
+      "target": "<dynamic>"
+    },
+    {
       "file": "copyfast_image_operations.py",
       "kind": "function",
       "line": 1727,
@@ -1664,6 +1670,18 @@
       "target": "sanitize_worker_id"
     },
     {
+      "file": "copyfast_realtime_stream_gateway.py",
+      "kind": "submit",
+      "line": 164,
+      "target": "segment"
+    },
+    {
+      "file": "copyfast_realtime_stream_gateway.py",
+      "kind": "submit",
+      "line": 238,
+      "target": "segment"
+    },
+    {
       "file": "copyfast_product_video_dispatcher.py",
       "kind": "function",
       "line": 716,
@@ -1784,7 +1802,7 @@
   "commands": [],
   "conversations": [],
   "counts": {
-    "background_jobs": 296,
+    "background_jobs": 299,
     "callback_data": 0,
     "callback_handlers": 0,
     "callback_templates": 0,
@@ -13202,7 +13220,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1479,
+      "line": 1482,
       "methods": [
         "GET"
       ],
@@ -13211,7 +13229,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1479,
+      "line": 1482,
       "methods": [
         "GET"
       ],
@@ -16784,7 +16802,7 @@
     {
       "endpoint": "export_session_subtitles",
       "file": "copyfast_realtime_translate.py",
-      "line": 1441,
+      "line": 1444,
       "methods": [
         "GET"
       ],

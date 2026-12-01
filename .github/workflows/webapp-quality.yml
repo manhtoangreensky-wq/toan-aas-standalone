@@ -88,7 +88,9 @@ jobs:
       - name: Realtime wallet readiness regressions
         run: |
           node --test tests/live-translate-wallet-readiness.test.mjs tests/realtime-wallet-readiness-history.test.mjs
+          node --test tests/realtime-early-events-history.test.mjs
           python -m pytest -q tests/test_realtime_wallet_readiness.py tests/test_realtime_e2e_fixes_and_chrome_direct.py tests/test_realtime_wallet_readiness_history.py
+          python -m pytest -q tests/test_realtime_stream_transport.py tests/test_realtime_ordered_pipeline.py tests/test_realtime_stream_socket.py tests/test_realtime_early_events_history.py
 
       - name: Video Studio locale and navigation presentation regressions
         run: |
@@ -360,7 +362,7 @@ jobs:
             tests/test_portal_navigation_ux_contracts.py \
             tests/test_teal_cyan_ui_foundation_contracts.py \
             tests/test_portal_aura_theme_contracts.py \
-            tests/test_copyfast_music_directions.py \
+            tests/test_copyfast_music_directions.py tests/test_music_directions_fixture_startup.py \
             tests/test_music_directions_portal_contracts.py \
             tests/test_copyfast_sfx_cue_sheet.py \
             tests/test_sfx_cue_sheet_portal_contracts.py \
