@@ -10,6 +10,7 @@ any other durable delivery side effect.
 from __future__ import annotations
 
 import importlib
+import asyncio
 import sqlite3
 import sys
 from collections.abc import Iterator
@@ -80,6 +81,13 @@ def make_client(tmp_path, monkeypatch, *, enabled: bool = True) -> TestClient:
 
 
 def login(client: TestClient, email: str) -> str:
+    async def finish_fixture_startup():
+        await asyncio.wait_for(asyncio.shield(
+            client.app.state.copyfast_startup_reconciliation_task), timeout=5)
+
+    # These tests cover Music boundaries, not the deliberately fail-closed auth
+    # behavior during a competing startup write. Keep real auth and SQLite.
+    client.portal.call(finish_fixture_startup)
     registered = client.post(
         "/api/v1/auth/register",
         json={

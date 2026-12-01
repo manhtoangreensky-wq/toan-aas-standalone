@@ -14,9 +14,19 @@ assert hashlib.sha256(READINESS_RAW).hexdigest() == "1eb1632d78df5f4718ff7593b49
 READINESS = json.loads(READINESS_RAW)
 READINESS_NEW = "\n".join(READINESS["newLines"])
 READINESS_OLD = next(row["new"] for row in CHANGES if row["id"] == READINESS["priorRecordId"])
+EARLY_RAW = (ROOT / "tests/fixtures/realtime-early-events-history.json").read_bytes().replace(b"\r\n", b"\n")
+assert hashlib.sha256(EARLY_RAW).hexdigest() == "be161d47eb0f9804b215fe3bbba536116bc1db438de1c957c431f5d59afe1146"
+EARLY = json.loads(EARLY_RAW)
+assert EARLY["base"] == "d1e8d017958423c28102a486482ba36bad2a8902"
+assert len(EARLY["records"]) == 4
 
 
 def native_label_recovery_historical_source(source: str, file: str) -> str:
+    if file == EARLY["file"] and any("\n".join(row["newLines"]) in source for row in EARLY["records"]):
+        for row in reversed(EARLY["records"]):
+            approved = "\n".join(row["newLines"])
+            assert source.count(approved) == 1, "Unreviewed realtime early-event source"
+            source = source.replace(approved, "\n".join(row["oldLines"]), 1)
     if file == READINESS["file"] and READINESS["marker"] in source:
         assert source.count(READINESS_NEW) == 1, "Unreviewed realtime wallet readiness source"
         source = source.replace(READINESS_NEW, READINESS_OLD, 1)

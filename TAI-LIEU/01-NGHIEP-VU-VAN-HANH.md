@@ -51,6 +51,24 @@ CI/merge/deploy đợt này còn mở.
 Không nhầm kết quả kiểm trên máy với đã lên web. Toàn goal ACTIVE;
 Motion cuối; provider/wallet/production-data writes0.
 
+## SubDub realtime — pipeline candidate 01/12/2026, chưa phát hành Web
+
+Bot PR1477 đã CI/merge/deploy tại `6ee5eda3`; Web production của chat hướng dẫn
+giọng hiện tại `e05f3a34`. Bản Web realtime mới vẫn đang kiểm chứng, không coi
+Bot health hoặc phụ đề đã có từ lượt cũ là nghiệm thu bản mới.
+
+Candidate giữ auth/token/owner và canonical provider/giọng/giá. Session mới nhận
+URL streaming opt-in: phụ đề không chờ TTS, tối đa hai đoạn chạy cùng lúc và bốn
+đoạn outstanding; âm thanh/commit vẫn đúng thứ tự. Stop hủy xử lý trước chốt phiên;
+lỗi hoặc quá tải dừng rõ ràng, không tự retry trả phí và không ACK thành công giả.
+
+Nhóm kiểm đã đồng bộ main; PR846 đang qua CI. Hai ca reconnect bổ sung sau
+push đã tái hiện rồi sửa: replay caption buffered sai thứ tự và lỗi receive cũ
+hủy nhầm successor. Số đo mới nhất nằm trong báo cáo; Web deploy/video thật còn mở.
+Chi tiết, lệnh đo và tester:
+[SubDub realtime pipeline](../docs/reports/SUBDUB_REALTIME_STREAM_PIPELINE_20261201.md).
+Không thay đổi các lane batch, engine sản phẩm, công thức ví/giá, ENV hoặc secrets.
+
 ## Mốc hiện hành 01/12/2026 — PR843 đã giao, Library02 đang kiểm
 
 Tám hướng dẫn chọn giọng/tốc độ/âm lượng/mẫu/chép lời của VNG01 đã
