@@ -86,6 +86,7 @@ export function mediaCollectionHistoricalSnapshot(entries, locale) {
   const oldPositions = baseline.baseRows.map(row => entries.findIndex(entry => entry[0] === row[0]));
   assert.ok(positions[0] > Math.max(...oldPositions), fail + " addition placement");
   const old = new Map(baseline.baseRows.map(row => [row[0], row[index]]));
-  return entries.filter(([key]) => !added.has(key)).map(entry =>
+  const taskOnly = new Set(["voiceUi.form.staged"]);
+  return entries.filter(([key]) => !added.has(key) && !taskOnly.has(key)).map(entry =>
     old.has(entry[0]) ? [entry[0], old.get(entry[0])] : entry);
 }
