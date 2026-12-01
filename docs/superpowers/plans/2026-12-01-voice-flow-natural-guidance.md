@@ -138,11 +138,11 @@ keep their own command/count ledger, not duplicate-counted.
 
 ### Task5 — bounded native and delivery
 
-- [ ] AG authors observer for naturally reachable actualapp states on isolated
+- [x] AG authors observer for naturally reachable actualapp states on isolated
   Chrome/temporary account+DB, VI/EN/ZH×390×844/1440×900.
-- [ ] Browser plugin absent; use already approved existing Chrome/Playwright,
+- [x] Browser plugin absent; use already approved existing Chrome/Playwright,
   no install. Verify identity/nonblank/nooverlay/console/screenshot/interaction.
-- [ ] Do not seed an engine success/flow/output merely to make report keys
+- [x] Do not seed an engine success/flow/output merely to make report keys
   visible; mark unit-only keys honestly. Protect source/head/tree/hostPOST/
   stoppedhost/actualPNGhash evidence and crop/overlay limits.
 - [ ] Currentops/original-feature/Tester/metadata/provenance/review/secret/diff.

@@ -21,7 +21,12 @@ tệp có không tự được tải hoặc bàn giao; nội dung khách giữ n
 nhóm 4 tệp JavaScript đạt 145/145 trong 8365.5386ms; nhóm 16 tệp hồi
 quy đạt 882/882 trong 67627.3746ms; nhóm 3 tệp Python đạt 47 trong
 73.31s. Không cộng số đo checkpoint trước vào ứng viên này.
-Native/CI/merge/deploy FLOW04 còn mở; chưa ghi ứng viên đã phục vụ khách.
+Native thật tại checkpoint08ee30e3 đạt6nhóm/18ca/24quan sát/18PNG,
+VI/EN/ZH ×390×844/1440×900, có bấm anchor thật;18PNG đã kiểm hash
+và3ảnh đã xem. Không lỗi/ngoài phạm vi; host tạm dừng exit0,
+register1/login3/locale2/logout0 khớp hai phía,5hash nguồn giữ.
+Chỉ2key tới tự nhiên phủnative,22key giữunit-only. CI/merge/deploy
+FLOW04 còn mở; chưa ghi ứng viên đã phục vụ khách.
 
 Phiếu kiểm: `KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md`,
 cùng Issue689. Auth/race/AX/thiết bị/Safari/offline/production có

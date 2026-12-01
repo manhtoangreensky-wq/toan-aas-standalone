@@ -108,7 +108,7 @@ Clone/STT giữ quyền mẫu/tệp và điều kiện báo giá/xác nhận.
 - [x] Mộtreview/proposal, chốt24tuple/71giátrịđổi/1ZHgiữ.
 - [x] PrimaryRED→applicationtupleexact→GREEN.
 - [x] Protectedhistory/regression và Pythonno-opidentity.
-- [ ] Native bounded hoặc unit-only phânloại từngkey có bằngchứng.
+- [x] Native bounded hoặc unit-only phânloại từngkey có bằngchứng.
 - [ ] Tester/currentdocs/metadata/provenance/secret/diff.
 - [ ] MộtPR/CIartefacts/merge/Webdeploy/runtime/publicreceipt.
 
@@ -203,3 +203,28 @@ Tester: `KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md`.
 Tài liệu vận hành/đối chiếu gốc đã ghi ứng viên riêng với bản đã giao.
 Metadata/provenance, nghiệm thu độc lập, native, PR/CI/merge/deploy
 vẫn mở. Không nhận toàn goal đã hoàn tất; Motion LAST.
+
+## Bằng chứng native — checkpoint 08ee30e3
+
+Sau local gates, commit31tệp `08ee30e3e93d28206c33bc3933f0054e1636c67c`,
+tree `7f62b02e3eebf0e78fb66bbb3d157f32b23ebb4d`, tracked sạch.
+Full Node prepare bắt lỗi khoảng trắng trong literal tìm hàm của
+observer trước, chưa khởi chạy app/host/browser. AG sửa đúng một
+literal; các pin/count/guard/boundary giữ. Prepare sau đó exit0.
+Đây là lỗi công cụ kiểm tra, không sửa ứng dụng và không nới gate.
+
+Runtime localhost trên checkpoint đó exit0: ba locale × hai viewport
+390×844/1440×900,6nhóm/18ca/24quan sát chữ/18PNG thật. Mọi ca và
+click đều attempt1;0failure/attempt screens. Đã kiểm chữ ký, byte,
+SHA256 và kích thước toàn18PNG; xem3ảnh đại diện ởVI/EN/ZH.
+Không console/page error/unexpected/hostblock/overflow;5hash nguồn
+giữ. Host STOPexit0; register1/login3/locale2/logout0 khớp Node/host.
+
+Chỉ hai key mô tả clone/preview được phủ native trên hub và hai hero;
+22key giữ unit-only, câuZHguarded giữ không được nhận native.
+Có tương tác anchor thật, không fake DOM/report/profile/locale hoặc
+tạo công việc/tệp. Fullauth/race/AX/device/Safari/offline/motion/
+provider output và signed production vẫn không được chứng minh.
+Nghiệm thu tích hợp độc lập `LOCAL_INTEGRATION_REVIEW_PASS`, không
+Critical/Important, không chạy lại suite. Metadata/provenance và
+delivery gates tiếp tục mở; chưa có PR/deploy FLOW04.
