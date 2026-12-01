@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T14:01:24.376Z",
-  "local_files_refresh_scope": "VOICE-NATURAL-STEPS-03:265 measured paths; all prior253 identities retained,12 scoped new paths. Exact LF bytes/lines/SHA remeasured; Library02 session and release archived unchanged. Public main d1e8d017 SUBDUB-REALTIME-RECOVERY retained exactly; its five readiness workflow lines coexist with four Voice commands, combined workflow row remeasured. Earlier source/history/native evidence remains checkpoint-scoped; combined-source CI/release pending. Historical root/remote facts retained.",
+  "local_files_refreshed_at": "2026-12-01T14:45:43.253Z",
+  "local_files_refresh_scope": "VOICE-NATURAL-STEPS-03 CI no-op identity amendment:266 measured paths; all265 prior identities retained plus focused regression. AG one-line Python helper correction, RED5/3 and combined106PASS70.22s; old101/Node/native remain checkpoint evidence, CI1failed and freshCIrequired. Public main Subdub preserved; root/prior/session/archives unchanged.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
     "base_sha": "32ae94bb718ac47f6a8e56ee5ee5dc7a73809e56",
@@ -184,6 +184,79 @@
     "status": "LOCAL_NATIVE_HISTORY_PASS_RELEASE_PENDING",
     "signed_ui_live": "NOT_TESTED",
     "whole_goal_complete": false
+  },
+  "current_ci_noop_identity_amendment": {
+    "spec_id": "VOICE-NATURAL-STEPS-03",
+    "status": "FAILED_CI_CORRECTION_LOCAL_PASS_RECHECK_PENDING",
+    "original_public_head": "f588bdd642b857939f997917702592c6f3cbde34",
+    "public_main_preserved": "d1e8d017958423c28102a486482ba36bad2a8902",
+    "pr": 845,
+    "issue": 689,
+    "failed_ci": 46664462789,
+    "failed_ci_seconds": 784,
+    "failed_test": "tests/test_feature_catalog_full_bundle135_historical.py::test_python_leaf_restores_exact_frozen_base_and_is_idempotent",
+    "failed_old_file_ci": {
+      "pass": 21,
+      "fail": 1,
+      "seconds": 11.07
+    },
+    "failed_old_file_local": {
+      "pass": 21,
+      "fail": 1,
+      "seconds": 34.95,
+      "exit": 1
+    },
+    "criterion": "No-op source memo hit returns the current caller's identical input object",
+    "same_python_noop_criterion_failed_handoffs": 1,
+    "author": "Antigravity Gemini 4 Hydrogen Extra High",
+    "cli_model": "gemini-4-hydrogen-xhigh",
+    "helper_conversation": "a8143ca9-6511-4037-a547-3f2281dae16b",
+    "test_conversation": "4a027766-6d96-4426-9eac-55669fba6d67",
+    "source_helper_changed_lines": 1,
+    "helper_sha256": "7967aefb99f978e8679801b153a97ebea6f36bc173517c6a3888d75263410db1",
+    "new_test": "tests/test_voice_steps_noop_identity.py",
+    "new_test_nonblank": 158,
+    "new_test_instances": 8,
+    "new_test_sha256": "cd1d4b161404c7d6ab70559f7905ec782364b9473d8f3cc8fe6b7fbc18955de2",
+    "focused_red": {
+      "pass": 3,
+      "fail": 5,
+      "seconds": 5.57,
+      "exit": 1
+    },
+    "combined_green": {
+      "files": 8,
+      "pass": 106,
+      "fail": 0,
+      "seconds": 70.22,
+      "exit": 0
+    },
+    "green_scope": [
+      "tests/test_voice_steps_noop_identity.py",
+      "tests/test_feature_catalog_full_bundle135_historical.py",
+      "tests/test_voice_steps_natural_guidance_historical.py",
+      "tests/test_voice_library_natural_guidance_historical.py",
+      "tests/test_voice_natural_guidance_historical.py",
+      "tests/test_document_translation_copy_historical.py",
+      "tests/test_customer_language_cleanup_historical.py",
+      "tests/test_gallery_customer_copy_historical.py"
+    ],
+    "previous_101_python_scope_did_not_include_fbc": true,
+    "previous_node_native_unchanged_not_rerun": true,
+    "old_tests_assertions_pins_fixtures_held": true,
+    "prior_current_verification_session_preserved_as_checkpoint_evidence": true,
+    "bounded_tester_review": "CI_NOOP_BOUNDED_REVIEW_PASS",
+    "tester_reruns": 0,
+    "memo_error_test_limit": "Repeated raises and bounded size; size alone does not prove complete cache contents unchanged. Helper throws before insertion.",
+    "metadata_paths": 266,
+    "next_ci": "PENDING",
+    "merge": "NO",
+    "deploy": "NO",
+    "signed_production_ui": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0
   },
   "current_verification_session": {
     "id": "VOICE-NATURAL-STEPS-03",
@@ -1967,8 +2040,8 @@
     {
       "path": ".github/workflows/webapp-quality.yml",
       "lines": 448,
-      "bytes": 32448,
-      "sha256": "19fdd1f654a3463a9d2a473722974940a1a575516b490dec37b3f382b6cec06c"
+      "bytes": 32488,
+      "sha256": "68241828a1c902970dba072d371c852a8ea6e6c328dfc55528aea6f27e51f123"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
@@ -2116,9 +2189,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-VOICE-STEPS-NATURAL-20261201.md",
-      "lines": 63,
-      "bytes": 4194,
-      "sha256": "650287808d6b380e31fda0eb9b599e386af8bf8249ab1f98c88ddfd6d1993358"
+      "lines": 89,
+      "bytes": 5779,
+      "sha256": "2353cda112bc056a859d68627742e775d7890c8f5c6662248c640eda80e22071"
     },
     {
       "path": "KIEM-THU/PHIEN-WORKSPACE-LOCALE-EVIDENCE-20261130.md",
@@ -2146,15 +2219,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4791,
-      "bytes": 359700,
-      "sha256": "fad33f6914fba62314e3ebe52e2a94e2909ca7cc31f2fedaaa43f535cd863981"
+      "lines": 4808,
+      "bytes": 360738,
+      "sha256": "18cffdabc6138e9efacc72eb7af42f0d26ed8e9e6aaa1ddfb0ac78812a26e6d9"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3629,
-      "bytes": 315572,
-      "sha256": "bbf34dfd70f893a534eebe03328d177642de12bfc1c1f67cc86ef4809d09de24"
+      "lines": 3633,
+      "bytes": 315830,
+      "sha256": "8f3b3d6146ae24dabb0205fe9d4ed4ccacbc0487674e388cbd9c9bec3c77a8dc"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2332,9 +2405,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-voice-steps-natural-guidance.md",
-      "lines": 45,
-      "bytes": 3270,
-      "sha256": "add4db14d88f310988c5d7cc779fdab3a6db3abacf4f06df48059f7c651ba901"
+      "lines": 54,
+      "bytes": 3897,
+      "sha256": "abdd8a17a1477df833dae188f9243bf1acf62eb9467cf3309b4cf3c0482dcb80"
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-workspace-current401-handoff.md",
@@ -2536,9 +2609,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-voice-steps-history-inputs.md",
-      "lines": 88,
-      "bytes": 4801,
-      "sha256": "d7d94b44e42d7881d79cce5a9a9e6dbe985ace7c766771384d5d0a57d2568f13"
+      "lines": 119,
+      "bytes": 6786,
+      "sha256": "d7eb38561da5740c49da673008cdc07096975633584000fa8352f291c1371900"
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-voice-steps-natural-guidance.md",
@@ -2656,9 +2729,9 @@
     },
     {
       "path": "reports/prepush/VOICE-STEPS-NATURAL-20261201.md",
-      "lines": 70,
-      "bytes": 3794,
-      "sha256": "a903dd9eb13a54194644cc258b707f0b5616d0ae1655fe594d485986a8b27c6a"
+      "lines": 89,
+      "bytes": 5069,
+      "sha256": "fcd5be4b839d0d0ca3020ae0a971ba8fdbb53e8d8e9c520145828ea889b3acba"
     },
     {
       "path": "reports/prepush/WORKSPACE-LOCALE-EVIDENCE-DOCS-20261130.md",
@@ -3227,8 +3300,8 @@
     {
       "path": "tests/helpers/voice_steps_natural_guidance_historical.py",
       "lines": 196,
-      "bytes": 10485,
-      "sha256": "ad0a669e0be7633f16ccafe453a6ff50e7ec506e510e9159b21b839a4c56be66"
+      "bytes": 10531,
+      "sha256": "7967aefb99f978e8679801b153a97ebea6f36bc173517c6a3888d75263410db1"
     },
     {
       "path": "tests/helpers/workspace-current401-historical.mjs",
@@ -3421,6 +3494,12 @@
       "lines": 337,
       "bytes": 19177,
       "sha256": "18bf1be52f7dadf812755ee90630c0040f6fab6c98f08b65ad3e96ca18230cdc"
+    },
+    {
+      "path": "tests/test_voice_steps_noop_identity.py",
+      "lines": 190,
+      "bytes": 8618,
+      "sha256": "cd1d4b161404c7d6ab70559f7905ec782364b9473d8f3cc8fe6b7fbc18955de2"
     },
     {
       "path": "tests/test_workspace_current401_historical.py",

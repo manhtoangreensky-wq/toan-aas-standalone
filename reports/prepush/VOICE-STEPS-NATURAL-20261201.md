@@ -3,15 +3,16 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 TASK=`VOICE-NATURAL-STEPS-03`; BASE363ec327; cùngIssue689.
-PUSH_GATE=BLOCKED_PENDING_METADATA_PROVENANCE_TESTER_FINAL.
+PUSH_GATE=REQUIRES_FINAL_METADATA_PROVENANCE_RECEIPT.
 Không dùng tài liệu này như bằng chứng đã push/CI/merge/deploy.
 
 ## Review và vận hành hiện tại
 
-Production hiện giữ PR844/runtime363ec327, CI46614298606 và
-Web46620932284 với18trang/456records/456PNG đã kiểm; runtime/
-source/services/health/public8+8+17khớp. Đây là tiền đề, không phải
-đợt11câu mới đã lên web.
+PR844/runtime363ec327 là tiền đề đã giao với18trang/456records/456PNG
+và public8+8+17khớp. ReadonlySSH mới đo runtime
+d1e8d017958423c28102a486482ba36bad2a8902 của bản Subdub vừa có trên
+main;Web/Bot/nginxactive+running. Nhánh Voice ghép giữ nguyên bản đó,
+không nhận11câu mới đã lên web. KhôngRootrestart/productionwrite.
 
 App chỉ11dòng từ điển,33giá trịVI/EN/ZH;form.draftNote giữ nguyên.
 NguồnSHA25672619342af3792eba5556ed89aa60aef129263911c59a2ef367bdd33230810de;
@@ -58,12 +59,30 @@ không tạoIssue/Project/PRtrống, không login mới/mở rộngquyền.
   KhôngnhầmquotaERRORvớioldstructuredoutputhoặc exit0làsuccess.
   Ảnhcropkhôngchứngminhtoànfixedoverlay/responsive/AX/motion.
 
+## Bổ sung sau CI đầu
+
+PR845 được công bố với31tệp tại HEADf588bdd6; body/head/base/tệp
+đọc lại exact. CI46664462789 lỗi13m04s ở một test FBC Python giữ nguyên:
+no-op phải trả chính input hiện tại, memo mới trả object của lần trước.
+CI1fail/21pass11.07s; local1fail/21pass34.95s, không gọi là timeout.
+Khuyết phạm vi101Python cũ được ghi rõ, không nhận fullCI từ bộ đó.
+
+Root giao AntigravityExtraHigh hai phiếu proposal-only trên5bảncopy
+PUBLIC+MAP; helper1dòng từ phiênPythoncũ và testmới158nonblank.
+Root chỉ ghép output:RED5fail/3pass5.57s;combined8Python106PASS
+70.22s/exit0 sau sửa. Không đổi app/oldtest/fixture/pin/leafguard,
+không bỏcache/tăngtimeout/bỏtest. Node634/native24 cũ khôngrerun.
+Scope lần sửa thêm một tệp test, tổngphát hành32tệp so với main đã ghép.
+Workflow chỉ nối testmới vào cùng lệnh Python; không bỏ lệnh cũ.
+Spec/history và phiênTester ghi đúng kết quả/giới hạn, cùngIssue689/PR845.
+
 ## Cổng còn mở
 
-Testerfinal;
-metadata253oldpathidentities+newpathsmeasured; provenance/secret/diff;
-mộtPR/CIexactHEAD+actualartefacts;exactmerge/Web-onlydeploy/runtime/
-publicreceipt. Khôngpushtrướccổnglocal,khôngdùngpriorPR844làmcurrent.
+Tester bounded bổ sung đã trả `CI_NOOP_BOUNDED_REVIEW_PASS`;
+remeasuremetadata265identity+testmới;
+provenance/secret/diff cho correction;CI mới exactHEAD+actualartefacts;
+exactmerge/Web-onlydeploy/runtime/publicreceipt. Một PR845 duy nhất.
+Khôngpushcorrectiontrướccổnglocal,khôngdùngpriorPR844làmcurrent.
 Khôngđọcsửastagexóa10legacyYAML. Chỉremote github,khôngoriginbundle.
 Signedproduction/fullauth/AX/device/Safari/offline/motion/provider
 outputs chưa chứngminh. Toàn goal ACTIVE,MotionLAST.

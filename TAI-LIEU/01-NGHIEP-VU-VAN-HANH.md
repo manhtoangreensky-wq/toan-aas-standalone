@@ -1,5 +1,22 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Cập nhật kiểm tra phát hành STEPS03 — PR845
+
+ReadonlySSH ngày01/12 đo Web đang phục vụ
+`d1e8d017958423c28102a486482ba36bad2a8902` (bảnSubdub trênmain),
+Web/Bot/nginx active+running. Nhánh Voice đã ghép giữ nguyên bản đó;
+11câu hướng dẫn mới chưa merge/deploy. Các mốc363ec327 bên dưới là
+bằng chứng lần phát hành Library02 trước, không ghi đè runtime mới.
+
+CI46664462789 tại HEADf588bdd6 thất bại13m04s ở testFBC Python cũ:
+memohelper STEPS03 vi phạm no-op objectidentity. Test cũ giữ nguyên;
+Antigravity ExtraHigh trả đúng1dòng helper và1testmới. RED5fail/3pass
+5.57s, sau sửa8tệpPython106PASS70.22s. Không đổi ứng dụng, không
+rerunNode/native không đổi, không lấy101Python cũ làm bằng chứng
+criterion thiếu này. Tester bổ sung `CI_NOOP_BOUNDED_REVIEW_PASS`;
+metadata/provenance và CI mới/artefact/merge/Webdeploy vẫn có gate riêng.
+Chức năng/quyền/âm lượng/consent/provider/ví/data không đổi.
+
 ## Mốc hiện hành 01/12/2026 — Library02 đã giao, hướng dẫn biểu mẫu đang kiểm
 
 Library02 đã phát hành bằng PR844: merge/runtime

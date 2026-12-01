@@ -86,3 +86,34 @@ STT cũ đã sửa setup vào cùng nhóm để không bỏ sót prerequisite.
 Chỉ thêm lệnh gọi các tệp test đã nghiệm thu, không đổi nội dung test,
 quyền workflow, timeout35phút, dependency, auth matrix hoặc deploy.
 Không giảm/bỏ kiểm tra cũ. Chưa có file test đạt thì chưa push/CI.
+
+## Bổ sung sau CI đầu — Python no-op identity
+
+Giữ cùng SPEC_ID, PR845 và Issue689. CI46664462789 tại HEADf588bdd6
+thất bại sau13m04s, không phải timeout: test FBC cũ giữ nguyên bắt
+`project(BASE, FILE) is BASE`. CI1fail/21pass; local tái hiện cùng
+test1fail/21pass34.95s. Bộ101Python trước đó không có file FBC này.
+
+Root đã đo hai chuỗi OLD bằng nhau nhưng khác đối tượng: cache-hit trả
+đối tượng của lượt đầu, không phải đầu vào của lượt hiện tại. Chỉ helper
+STEPS03 mới có memo này trong nhánh chạm tới FBC; không sửa FBC/
+Library02/VNG01 leaf hoặc đổi assertion từ `is` thành `==`.
+
+Antigravity ExtraHigh hai phiên proposal-only độc lập: phiên Python cũ
+`a8143ca9-6511-4037-a547-3f2281dae16b` trả một dòng cache-hit return;
+phiên mới `4a027766-6d96-4426-9eac-55669fba6d67` trả
+`tests/test_voice_steps_noop_identity.py` (158 dòng không trống).
+Helper chỉ trả đúng đầu vào hiện tại khi cached pair là no-op; inversion
+thật vẫn trả kết quả đã cache. Bound2/type/file/LRU/guard/pin giữ nguyên.
+Đây là lỗi thật đầu của criterion Python no-op identity, không cộng lịch sử
+guard JS hoặc thiếu fixture-pin do spec vào cùng bộ đếm.
+
+Test mới trước sửahelper:5fail/3pass5.57s đúng identity; Root chưa đổi
+application/test/helperlogic, chỉ ghép exact output. Điều phối nối file
+test mới vào cùng lệnh Python STEPS03 trên workflow; không bỏ test/cap.
+Sau sửa phải chạy bộ Python liên quan có cả FBC, ghi count/exit thực,
+rồi metadata/provenance/CI mới; không lấy số101 cũ làm kết quả sửa này.
+
+Bộ8Python sau sửa thực tế đạt106/106 trong70.22s,exit0; gồm testmới,
+FBC,Steps,Library,VNG,document,customer-language,gallery. Các guard/
+fixture/assertion cũ giữ nguyên. Chưa có CI mới/merge/deploy tại mốc này.

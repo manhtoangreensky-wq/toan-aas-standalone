@@ -31,6 +31,15 @@ Không Bot/engine/provider/ví/PayOS/ENV/data; Motion cuối, goal còn mở.
 
 ## Điểm tiếp tục đã chốt sau lần kiểm local
 
+Mốc cập nhật mới nhất: PR845 đã công bố, mainSubdubd1e8d017 được giữ
+nguyên. CI46664462789 lỗi FBC Python no-op identity, không timeout.
+Antigravity trả1dòng helper và1testmới độc lập, RED5/3→combined
+Python106PASS70.22s;app/Node/native/oldassertionsgiữ. Cùng SPEC_ID,
+Issue689/PR845, khôngtạoPRmới. Metadata/provenance/Tester bổ sung
+rồi pushsamebranch/CI mới;phầnphụthuộc và Motionvẫnkhóa.
+Các dòng quota/R1 dưới đây là lịch sử checkpoint đầu, đã được thay
+bằng proposal mới; không dùng để restart/login hoặc nhận đangblocked.
+
 - Primary đã RED hợp lệ18lỗi chữ/3bảo vệ đạt, rồi21đạt/0lỗi sau11hàng.
 - JS lịch sử R1 chưa đạt: sửa đúng3tệp mới, giữ6hook tốt. Python R1
   cần bổ sung pin toàn-fixture đúng hash đã cung cấp, giữ4hook tốt.

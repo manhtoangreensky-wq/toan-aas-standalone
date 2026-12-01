@@ -188,7 +188,7 @@ def voice_steps_natural_historical_source(source: str, file: str) -> str:
             if idx > 0:
                 _source_memo.pop(idx)
                 _source_memo.insert(0, (cached_source, cached_result))
-            return cached_result
+            return source if cached_result is cached_source else cached_result
     result = _invert_owned_historical_source(source)
     if len(_source_memo) >= _SOURCE_MEMO_LIMIT:
         _source_memo.pop()
