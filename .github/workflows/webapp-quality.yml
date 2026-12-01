@@ -87,6 +87,7 @@ jobs:
 
       - name: Video Studio locale and navigation presentation regressions
         run: |
+          node --test tests/voice-natural-guidance.test.mjs
           node --test tests/voice-speed-preset-locale.test.mjs
           node --test tests/workspace-draft-stale-session.test.mjs
           node --test tests/workspace-current401-history.test.mjs tests/workspace-draft-native-alias-history.test.mjs tests/workspace-draft-feedback-history.test.mjs

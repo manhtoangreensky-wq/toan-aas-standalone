@@ -1,5 +1,23 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Mốc có hiệu lực mới nhất 01/12/2026:** PR841(VSP) đã giao trước đó;
+> PR842(`AUTH-WORKSPACE-STALE-SESSION-01`) nay đã merge/runtime
+> `1d42e089ff752ac0845bc0595252bde36775521c`, tree`7f20a1af`.
+> CI46524563841 kiểm artifact thật18trang/456bản ghi/456ảnh đạt;
+> Web-only deploy46548574647 thành công, VPS7hash/3dịch vụ/health và
+> tài nguyên8direct+8versioned+17cache khớp. Receipt cùngIssue689/
+> comment7289759213 đọc lại33317ký tự, PR842 body4834ký tự.
+> Signed-production UI/fullauth chưa được chứng minh. Các dòng pending
+> VSP/phiên cũ bên dưới là lịch sử, không ghi đè mốc này.
+>
+> Tiếp theo đúng thứ tự: `VOICE-NATURAL-GUIDANCE-01`, chỉ tám lời hướng
+> dẫn từ điển theo [spec](../specs/2026-12-01-voice-natural-guidance.md);
+> test AntigravityR2 đã ghépRAWexact; BASE3đạt/12lỗi câu chữ lên15đạt
+> sau đúng8dòngi18n. Cụm81ca78đạt/3STToldFAIL,0lỗi mới; i18n16đạt,
+> history11Node/16Pythonđạt. Native24ca và phát hành vẫn mở. Whole goal
+> ACTIVE, các cổng auth/AX/device/Safari/offline/signedLIVE giữ mở,
+> Motion LAST. Không đổi Bot/engine/provider/ví/PayOS/ENV/dữ liệu thật.
+
 > **Mốc nghiệm thu mới hơn — VSP local:** Candidate `644fd1c9d73807c9092c525fc5e1363fe921dd4d` (tree `52099156f7958a35f521fbe5c9f1aea52ba79cf2`) đã đạt9ca nhãn/bảo vệ,6góc nhìn thật `VI/EN/ZH × tts/saved`,6PNG được kiểm và3hostSTOP0; đối chiếu lịch sử đã phục hồi71Node/51Python,0lỗi/0skip. Nhóm66Voice vẫn ghi đúng63đạt/3lỗi STT nền tương đương, không nhận cả nhóm xanh. Mã ứng dụng vẫn chỉ6dòng Antigravity.
 >
 > Phần VSP “chưa đo/chưa patch” trong các checkpoint cũ bên dưới nay là lịch sử. Metadata, nguồn cuối/provenance, CI/PR/merge/Web deploy và biên nhận của VSP vẫn chờ; runtime phục vụ khách vẫn PR840 `c87640a6`, signed production chưa kiểm. Xem [spec VSP](../specs/2026-11-30-voice-speed-preset-locale.md), Issue689/comment7284086417; toàn goal ACTIVE, Motion LAST.

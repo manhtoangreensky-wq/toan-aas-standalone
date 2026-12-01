@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## VNG — tám hướng dẫn Giọng nói,01/12/2026
+
+Nguồn `PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md`, Issue689/
+comment7290427857. WSH/PR842 bên dưới đã giao1d42e089, receipt33317
+ký tựexact; các dòng mở phát hành cũ là lịch sử.
+
+| Case | Mức | Điều kiện đạt | Hiện trạng |
+|---|---|---|---|
+| VNG-LOCALE | vừa |12source-rendercase, tám helpVI/EN/ZH và liên kết trợ năng |12đạt sau12REDwording |
+| VNG-CONTROLS | nặng |3case bảo vệ input/0/consent/MIME/Unicode/không mutate |3đạtBASEvàcandidate |
+| VNG-REDGREEN | vừa |15ca nguồn thật từ12lỗi chữ lên15đạt | Đạt; testRAWexactAG |
+| VNG-HISTORY | nặng | CụmVoice vài18n, lỗi cũ tách riêng |81ca78đạt/3STToldFAIL; bundle16đạt, history11Node/16Pythonđạt |
+| VNG-NATIVE | nặng |24caVI/EN/ZH×2size×4route,60help, ngôn ngữ thật | Chưa chạy |
+| VNG-EVIDENCE | vừa |24ảnh thật/byte/hash,0tràn/lỗi/ngoài scope, sạch nguồn/host | Chưa chạy |
+| VNG-PROTECTED | nặng | App chỉ8dòngi18n, ngoài scope giữ |8dòng đảo toànBASELF; testRAWexact |
+| VNG-DELIVERY | nặng | CIactualartifact/mergeexacttree/Webdeploy/runtime/receipt | Mở |
+
 ## WSH — phiên Workspace đã kết thúc,01/12/2026
 
 Nguồn: `PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md`, Issue689/

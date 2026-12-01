@@ -1,5 +1,17 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — tám lời hướng dẫn Giọng nói,01/12/2026
+
+Đọc `PHIEN-VOICE-NATURAL-GUIDANCE-20261201.md`, caseVNG trong
+`DANH-SACH-CASE.md`, spec `2026-12-01-voice-natural-guidance.md`,
+cùngIssue689/comment7290427857. Kiểm đúng ba ngôn ngữ trên bốn màn
+Giọng nói, mobile390×844/desktop1440×900. Không gửi tạo giọng/tải mẫu/
+xem báo giá hay dùng dữ liệu/tài khoản thật. Chỉ DB/tài khoản tạm.
+Mười lăm ca mới đã đạt sau12lỗi chữ; không đổi nút/chức năng/quyền.
+Native24ca và phát hành vẫn mở. Các bộ cũ giữ lỗi nền đúngID.
+PhiênWSH phía dưới đã giaoPR842/runtime1d42e089 với receipt riêng;
+các dòng phát hành mở cũ là lịch sử. Whole goalACTIVE, MotionLAST.
+
 ## Phiên hiện tại — tab bản nháp còn mở sau đăng xuất,01/12/2026
 
 Đọc `PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md`, case WSH trong

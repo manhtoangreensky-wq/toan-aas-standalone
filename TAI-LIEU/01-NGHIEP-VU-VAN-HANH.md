@@ -1,5 +1,23 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc hiện hành mới nhất01/12/2026 — đã giao PR842
+
+Phần chuyển về đăng nhập khi phiên ở tab bản nháp đã kết thúc đã được
+phát hành trong phạm vi đã kiểm: PR842 merge/runtime`1d42e089`,
+CI46524563841 có bằng chứng thực18trang/456bản ghi/456ảnh đạt;
+Web-onlydeploy46548574647, runtime7hash/3dịch vụ/health và tài nguyên
+8+8+17khớp. Không đồng nghĩa mọi tình huống đăng nhập đã đạt trên web
+production có tài khoản. Chi tiết tại Issue689/comment7289759213.
+Các mục pending phát hành PR842 bên dưới là lịch sử trước giao hàng.
+
+Đợt kế tiếp `VOICE-NATURAL-GUIDANCE-01` chỉ làm tám lời hướng dẫn sẵn
+có trong Giọng nói ở VI/EN/ZH; không thêm chức năng hoặc thay lựa chọn,
+quyền sử dụng mẫu/đồng ý/giới hạn. Sáu câu đề xuấtR1 và hai câu sửaR2
+đã đọc, ứng dụng đã đổi đúng8dòng. Test nguồn thật BASE3đạt/12lỗi chữ
+đã lên15đạt; cụm81ca78đạt/3lỗi STT VM nền,0lỗi mới. i18n16đạt,
+history11Node/16Pythonđạt. Test/helper/câu chữ do Antigravity soạn,
+Root ghép nguyên và kiểm. Giao diện24ca và phát hành còn mở.
+
 ## Trạng thái hiện hành 01/12/2026 — phiên cũ ở thư viện bản nháp
 
 Các dòng VSP “chưa phát hành/runtime PR840” bên dưới là lịch sử trước
