@@ -1,5 +1,22 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Mốc có hiệu lực 01/12/2026 — STEPS03 đã giao, FLOW04 bắt đầu:**
+> PR844/Library02 đã giao trước; PR845/11câu hướng dẫn nay cũng đã
+> merge/runtime`e05f3a3410ad5c562016d7c36e51c2eff9569e54`,tree
+> `5b424b5a2e4950048cddb1a90dd0fed62d64511e` exacttestedf661de12.
+> CI46672201919SUCCESS25m42s/5m07s,actual18page/456record/456PNG
+> đãkiểm; Web-only46679003135SUCCESS,8sourcehash/3services/health/
+> public8+8+17khớp. ReceiptIssue689/comment7307520576đọc lại10286
+> ký tựexact,PRbody6907exact. CI1failurePythonno-opidentity giữlịch sử;
+> AG1dònghelper+testmớiRED5/3→106PASS70.22s,khôngnớiassertion.
+>
+> Tiếp đúng `VOICE-FLOW-COPY-04`, spec01/12 riêng:24câu trạng thái/
+> kếtquả/biểumẫutựnhiên, bốnnhóm6keyproposal-onlyAGExtraHigh.
+> Chưa đổiapp/test, chưa nhậnproposal/RED/GREEN/nativeCI của FLOW04.
+> Nhữngmốc pendingLibrary02/STEPS03 dưới đây là lịch sử. Toàn goal
+> ACTIVE,auth/race/fullAX/responsive/device/Safari/offline/signedUI
+> vẫn mở;MotionLAST. KhôngBot/engine/provider/ví/PayOS/ENV/datathật.
+
 > **Mốc có hiệu lực mới nhất 01/12/2026:** VNG01/PR843 đã giao:
 > merge/runtime32ae94bb, CI46569221475 có artefact thật18 trang/
 > 456 bản ghi/456 ảnh; Web-only46596100170 đạt, đối chiếu bản phục vụ

@@ -1,5 +1,32 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc mới nhất — trạng thái và kết quả Giọng nói, 02/12/2026
+
+Bản Web đã xác minh ở lần phát hành trước là PR845, merge/runtime
+`e05f3a3410ad5c562016d7c36e51c2eff9569e54`. CI46672201919 và
+Web deploy46679003135 đạt; đã kiểm 18 trang, 456 trường hợp, 456 ảnh
+thật, nguồn, ba dịch vụ, health và tài nguyên công khai 8+8+17.
+Các dòng STEPS03 “chưa merge/deploy” bên dưới là checkpoint lịch sử.
+
+Ứng viên FLOW04 chỉ thay 24 hàng từ điển, gồm 71 giá trị Việt/Anh/Trung
+trong hướng dẫn, trạng thái, báo giá và thông tin kết quả. Riêng
+`voiceUi.library.state.guarded` tiếng Trung giữ `暂不可用`.
+Đảo 24 hàng về chữ cũ khôi phục toàn bộ nguồn LF đúng BASE. Không
+sửa renderer, API, quyền, biểu mẫu, giá, theo dõi, file, backend, ví
+hay motion. Giá chưa biết không thành 0; xử lý xong không tự có tệp;
+tệp có không tự được tải hoặc bàn giao; nội dung khách giữ nguyên.
+
+Đã đo raw primary trên BASE: 75 ca, gồm 71 lỗi đúng câu chữ và 4 đạt
+(ba ca bảo vệ + một câu Trung giữ nguyên), 7525.618ms. Sau đổi câu,
+nhóm 4 tệp JavaScript đạt 145/145 trong 8365.5386ms; nhóm 16 tệp hồi
+quy đạt 882/882 trong 67627.3746ms; nhóm 3 tệp Python đạt 47 trong
+73.31s. Không cộng số đo checkpoint trước vào ứng viên này.
+Native/CI/merge/deploy FLOW04 còn mở; chưa ghi ứng viên đã phục vụ khách.
+
+Phiếu kiểm: `KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md`,
+cùng Issue689. Auth/race/AX/thiết bị/Safari/offline/production có
+đăng nhập và motion vẫn có gate riêng.
+
 ## Cập nhật kiểm tra phát hành STEPS03 — PR845
 
 ReadonlySSH ngày01/12 đo Web đang phục vụ

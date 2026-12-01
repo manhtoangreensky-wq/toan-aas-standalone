@@ -8,6 +8,7 @@ import subprocess
 
 import pytest
 
+from tests.helpers.voice_flow_natural_guidance_historical import voice_flow_natural_historical_source
 import tests.helpers.voice_steps_natural_guidance_historical as helper_mod
 from tests.helpers.voice_steps_natural_guidance_historical import voice_steps_natural_historical_source
 
@@ -35,7 +36,10 @@ def _base_source() -> str:
 
 @lru_cache(maxsize=1)
 def _current_source() -> str:
-    text = (ROOT / TARGET_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    text = voice_flow_natural_historical_source(
+        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+        TARGET_FILE,
+    ).replace("\r\n", "\n")
     assert _sha256(text) == CURRENT_SOURCE_SHA256
     return text
 
@@ -81,7 +85,10 @@ def test_current_inversion_and_interleave_memo_bounded() -> None:
     current, base = _current_source(), _base_source()
     assert current != base
     current_crlf, base_crlf = current.replace("\n", "\r\n"), base.replace("\n", "\r\n")
-    raw_current = (ROOT / TARGET_FILE).read_bytes().decode("utf-8")
+    raw_current = voice_flow_natural_historical_source(
+        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+        TARGET_FILE,
+    )
     raw_expected = base_crlf if "\r\n" in raw_current else base
     raw_out = voice_steps_natural_historical_source(raw_current, TARGET_FILE)
     assert raw_out == raw_expected and raw_out is not raw_current

@@ -1,5 +1,13 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — trạng thái và kết quả Giọng nói, 02/12/2026
+
+Đọc `PHIEN-VOICE-FLOW-NATURAL-20261202.md`, case VNF và spec FLOW04.
+Kiểm câu chữ trên hub, thêm giọng, nghe thử: VI/EN/ZH và hai kích thước.
+Trạng thái xử lý kiểm bằng renderer đã khóa, không tạo việc thật hoặc
+ép dịch vụ mở để đủ màn. Native/ảnh/phát hành chưa đạt thì giữ mở.
+Không gọi provider/ví/PayOS/production data; motion để cuối.
+
 ## Phiên hiện tại — hướng dẫn biểu mẫu và thêm giọng, 01/12/2026
 
 Đọc `PHIEN-VOICE-STEPS-NATURAL-20261201.md`, caseVNS vàspecSTEPS03.

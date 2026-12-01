@@ -1,5 +1,13 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## VNF — trạng thái và kết quả Giọng nói, 02/12/2026
+
+Nguồn `PHIEN-VOICE-FLOW-NATURAL-20261202.md`, cùng Issue689.
+Case: VNF-COPY, VNF-GUARDS, VNF-HISTORY, VNF-NATIVE, VNF-EVIDENCE,
+VNF-PROTECTED, VNF-DELIVERY. Sửa case phải sửa nguồn trước.
+FLOW04 chỉ 24 hàng từ điển/71 giá trị VI/EN/ZH, giữ một ZH; không đổi
+chức năng. Native và phát hành còn mở, không tạo Issue/Project trống.
+
 ## VNS — hướng dẫn biểu mẫu và thêm giọng, 01/12/2026
 
 Nguồn `PHIEN-VOICE-STEPS-NATURAL-20261201.md`, cùngIssue689.
