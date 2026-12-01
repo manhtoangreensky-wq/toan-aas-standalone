@@ -70,3 +70,28 @@ NativefilepickerChromeEN/ZHcòntiếngViệt theo máy; cácfooternotescũ
 cònđợtsau. Khôngclaimwholelocale/fullauth/AX/device/Safari/offline/
 motion/provideroutput/signedproduction. WholegoalACTIVE/MotionLAST.
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0.
+
+## 5. CIđầuđãchạy — khôiphụctươngthíchlịchsửđúngscope
+
+Gói70a4d5e1/16tệpđãpushPR843;CI46560028771red3testDocdictcũ,
+new15pass. Mãapp/nativekhôngđổi. LocaloldDoc50=47/3,broaderJS66=59/7;
+purePython34đạt. Chưađủmerge/deploy. Rootbổsungpreflightcònthiếutừ
+phépso toàndictionaryepoch;khôngtínhAGapplicationsai.
+Fixture8records/24valuesimmutable,2workerinverse/testJS+Py,oldhelper
+chỉimport/prepend,giữmọiassertion/pin/fixture/BASE. Metadata240đãđạt
+ởcheckpointtrước;5historypathmớicần245refreshsauactualhistoryreceipt.
+HaiCIpressurecommandđượcđặttảtrướcsửa. Chưaclaimnewpressure/CIgreen.
+Khôngchạynguồn/nativeacceptedlạihoặcsửangoàitest-onlyscope.
+
+## 6. Khôiphụclocalđãđo,sẵnsàngrefresh245
+
+Final137JS/77Pyđạt0lỗi/0skip,17421.6624ms/24.81s,exit0.
+Đãkiểmlowerdictreaders60JS/35PycònthiếutrướcđẩyCI2;thêmleafhooks
+đúng2DocTranslationtesthelpers,khôngsửa5oldtestinputs/assertions.
+Oldfixtures/BASE/pinsgiữ;new8recordfixtureimmutable. PendingoldCustomer
+readerpatch2recordkhôngghépvìlowerhooksđãphủđúngđiểmđọc.
+RootchỉtiếpquảnPythonpartialguard sau2genuinefailurecùngcriterion:
+1dòngshortestprefix+1regressionvector,testRED1fail→new8pass. Không
+Rootappcode haylogicngoàiphầnescalated. App/new15/native24giữđạt.
+HaiCIpressurecommandsđãthêmđúngphụlục. Metadata245utilityAGreviewed,
+chờfinalsourcecommit+actualacceptedreceipt,khôngrerun240initialtransition.

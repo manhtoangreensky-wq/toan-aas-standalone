@@ -77,3 +77,22 @@ soạn ngoài repo, chỉ cho auth và preference ngôn ngữ localhost.
 - [ ] Merge đúng tree; workflow Web-only exactSHA, runtime/services/
   health/public assets và biên nhận đọc lại chính xác.
 - [ ] Giữ whole goal và mọi giới hạn chưa chứng minh OPEN.
+
+## Task 4 — Khép đúng lỗi lịch sử do CI chỉ ra
+
+CI đầu46560028771head70a4d5e1red vì3full-dictionaryoldDoccomparators;
+new15pass. Khôngmerge/deploykhicổnglịch sửchưađạt,khôngđổicodeapp.
+
+- [x] Local táihiệnoldDoc50=47/3 vàbroaderoldJS66=59/7;
+  purePython34đạt;fixture8recordimmutableđãtạođúngapproveddelta.
+- [x] AG JSinverse+11pressurecase+3tinyhooks vàPyinverse+8case+2hooks
+  quaRootreview1lượt/proposal,giữoldassertions/BASE/fixtures.
+- [x] New11JS/8Pyvàold66JS/34Pyđạt;no-signal/foreignEOL/partialguards
+  đúngcontract. Thêmlower60JS/35Pyqua2oldhelperleafhooksmớivẫn
+  giữoldassertions;final137JS/77Pyđạt0lỗi/0skip. Rootchỉsửa1dòng
+  partialguard+1vectorregression sau2AGfailurecùngcriterion,RED→GREEN.
+  Chỉlặpđúngcasebịảnhhưởng,khôngnativelại.
+- [ ] Docs/CI2commands/finalsourcecommit;AGmetadata245vớireceiptthật,
+  Web-onlyproof/finalreview/provenance,đẩytiếpcùngnhánhPR843.
+- [ ] CIexactnewHEADactualartifacts→merge→Webdeploy/runtime/assets/
+  receipt;khôngđóngwholegoal.

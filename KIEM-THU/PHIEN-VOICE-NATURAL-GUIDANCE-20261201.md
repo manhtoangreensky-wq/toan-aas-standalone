@@ -29,3 +29,9 @@ Không chứng minh fullauth/fullAX/Safari/thiết bị thật/offline/motion/
 NativeauthPOSTregister1/login3/locale2/logout0/khác0khớpNodevàhost.
 R3observer349dòng chỉretryDOMdetachhữu hạn, khôngđổimotion/app.
 NhãnfilepickerChromeEN/ZHcòntiếngViệt của máy, khôngtoànlocalePASS.
+
+PhụlụchistoricaldictsauCI46560028771: new11JS/8Py vàold/lowerreaders
+final137JS/77Pyđạt0lỗi/0skip. OldDoc50khôiphụcđạt,oldassertions/pins/
+fixturesgiữ.4oldtesthelperschỉimport/prependleafinverse;khôngsửaold
+testfiles. Rootchỉsửapartialguard1dòng+1newregressionvector sau2AGfail
+cùngcriterion. Mãapp/new15/native24giữđạt,CInewHEAD/pháthànhvẫnmở.

@@ -108,3 +108,46 @@ voice-speed-preset-locale hiện có trong bước
 `.github/workflows/webapp-quality.yml`. Giữ nguyên trigger/quyền/
 runner/ENV/job, mọi lệnh cũ và workflow triển khai. Đây là orchestration
 để kiểm bản sửa, không thêm hành vi ứng dụng hay quyền provider.
+
+## 7. Phụ lục lịch sử sau CI đầu tiên — cùng SPEC_ID
+
+PR843,CI46560028771HEAD70a4d5e1 thất bại ở3testDocumentso sánh
+toàn từ điển cũ; new15đạt. Local50cũ=47đạt/3lỗi; cụm rộng66cũ=
+59đạt/7lỗi (thêmCustomerinverse/snapshotVI/EN/ZH). Python5consumer
+34đạt. Đây là lỗi tương thích đầu vào của phép so lịch sử sau đổi8câu,
+không phải lỗi app/native và không cho phép hạ assertion hoặc revertUI.
+
+Scope test-only: fixtureimmutable8record
+`tests/fixtures/voice-natural-guidance-history.json`,SHAcanonicalLF
+`ed14bf4c73401932c9125be0a123f7958709bdc759086de6d839be9479e982c3`;
+newJShelper+test vàPythonhelper+test mang tênvoice-natural-guidance-
+historical/history. Chỉ import/prependinverse mới trong2customer-
+natural-followup historicalreaders, giữchữký/fixture/BASE/assertionscũ.
+Newprimary15đọcmãthật, khôngquaadapter. Khôngchạynativelại vìtest-only.
+
+Inversehữu hạnđúng8tupleline/24giátrị,oldBASE/no-signal/foreignidentity,
+unknownbytes/EOLstylegiữ,ownedpartial/missing/changed/duplicate/mixedEOL
+phảidừng. JSsnapshotgiữunknownkeys/order/inputkhôngmutate,EN1giátrị
+chungbefore/afterhợplệ. Impactscan13directconsumerfiles,khôngruntime.
+Rootreview1lượt/proposal,workerviếtlogic. PythonR1new8+old34=41đạt/
+1lỗipartial_in_base;AG R2sửachỉguard;old34giữđạt. JS R1cầnthuEOLguard
+vềownedspan,khôngápchốtchomọiforeignsuffix. Chưaghiđạtnewpressure.
+
+Sau localgates, chỉthêm2lệnhCItrongpresentationblockhiệncó:
+`node --test tests/voice-natural-guidance-history.test.mjs` và
+`python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_natural_guidance_historical.py`.
+Mọilệnhcũ/trigger/quyền/runner/ENV/deploygiữ.5pathmớităngmetadata240→245
+quautilityAGriêngsauhistoryacceptedreceiptthật,giữmọinative/root/prior/
+docs/safety/remotevalues. MộtPR843cậpnhật,khôngtracker/PRmới.
+
+### Kết quả khôi phục local mới nhất
+
+JS137đạt/0lỗi/0skip,17421.6624ms;Python77đạt/0lỗi/0skip24.81s,
+exit0. Gồmnew11JS/8Pypressure,oldDoc50vàcácreaderbậcthấpđãđo.
+Scopebổsung2DocTranslationtesthelpers(import/prependleafinverse) để
+phủcả5inputbypass,khôngcầnsửaoldtestfiles. NămrecordAGnhỏđãreview/
+ghépnguyên;khôngvòngimport,nooldassertion/pin/fixturechange.
+PythonpartialguardAGsai2lần cùngcriterion;Rootchỉđổi1dòng ngưỡng
+prefixvàthêm1vector tối thiểuvàotestmới:RED1lỗi1.25s→new8đạt2.54s.
+Mọiapp/nativegiữ,khôngđổichữkýmiềnchung/app/motion/backend.
+Metadatacầntăng245/provenance/finalreview/CInewHEADtrướckhimerge.

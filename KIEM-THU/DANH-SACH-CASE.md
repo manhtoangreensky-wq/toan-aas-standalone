@@ -11,7 +11,7 @@ ký tựexact; các dòng mở phát hành cũ là lịch sử.
 | VNG-LOCALE | vừa |12source-rendercase, tám helpVI/EN/ZH và liên kết trợ năng |12đạt sau12REDwording |
 | VNG-CONTROLS | nặng |3case bảo vệ input/0/consent/MIME/Unicode/không mutate |3đạtBASEvàcandidate |
 | VNG-REDGREEN | vừa |15ca nguồn thật từ12lỗi chữ lên15đạt | Đạt; testRAWexactAG |
-| VNG-HISTORY | nặng | CụmVoice vài18n, lỗi cũ tách riêng |81ca78đạt/3STToldFAIL; bundle16đạt, history11Node/16Pythonđạt |
+| VNG-HISTORY | nặng | CụmVoice vài18n, lỗi cũ tách riêng |81ca78đạt/3STToldFAIL; bundle16đạt;historicaldict137JS/77Pyđạt0lỗi sauCIamendment |
 | VNG-NATIVE | nặng |24caVI/EN/ZH×2size×4route,60help, ngôn ngữ thật |24đạt/60help/6groupstrên9ca07c85 |
 | VNG-EVIDENCE | vừa |24ảnh thật/byte/hash,0tràn/lỗi/ngoài scope, sạch nguồn/host |24PNGkiểm/hash/xemđạidiện,hostSTOP0/5hashheld/POSTkhớp |
 | VNG-PROTECTED | nặng | App chỉ8dòngi18n, ngoài scope giữ |8dòng đảo toànBASELF; testRAWexact |

@@ -17,6 +17,9 @@
   [spec](../../docs/superpowers/specs/2026-12-01-voice-natural-guidance.md).
 - [ ] Phát hành đợt tám hướng dẫn: hồ sơ/Tester/provenance/metadata,
   mộtPR/CIactualartifact/merge/Webdeploy/runtime/assets/receipt riêng.
+- [x] KhôiphụctestepochdictsauCI46560028771:new11JS/8Pyvàlower
+  consumersfinal137JS/77Pyđạt0lỗi/0skip,oldDoc50đạt;giữapp/native/
+  oldexpected/pins/fixtures. Metadata245vàCInewHEADcùngPR843cònmở.
 - [ ] Fullauth/races/fullAX/responsive/device/Safari/offline/signed
   production/toànlocale vẫn mở; whole goalACTIVE, MotionLAST.
 

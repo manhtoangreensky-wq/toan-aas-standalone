@@ -18,6 +18,8 @@ Phần pending của đợt này bên dưới được giữ làm lịch sử.
 cógiớihạntrên9ca07c85;pháthànhvẫnmở. Không làm mất quyền, tự bật dịch vụ hoặc hứa
 đầu ra. Spec `2026-12-01-voice-natural-guidance.md`, Issue689/
 comment7290427857. Toàn mục tiêu và các cổng rộng hơn giữ mở.
+Tươngthíchtestlịchsửsauđổi8câuđãkhôiphục137JS/77Pyđạt;không
+revertcâuchữmới,chỉnholdexpectedhaycoiCIđầuthấtbạilàappđãpháthành.
 
 ## Đối chiếu hiện hành 01/12/2026 — phiên Workspace sau đăng xuất
 

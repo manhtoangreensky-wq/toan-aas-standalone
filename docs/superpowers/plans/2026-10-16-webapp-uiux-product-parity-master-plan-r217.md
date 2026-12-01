@@ -19,6 +19,12 @@
 > ACTIVE, các cổng auth/AX/device/Safari/offline/signedLIVE giữ mở,
 > Motion LAST. Không đổi Bot/engine/provider/ví/PayOS/ENV/dữ liệu thật.
 
+> **Phụ lục VNG01 sau CI đầu:** PR843HEAD70a4d5e1CI46560028771red
+> 3oldDocumentdictcomparators,new15pass. Test-onlyfinite8rowinverse
+> đãkhôiphục137JS/77Pyđạt0lỗi/0skip,giữoldassertions/fixtures/BASE;
+> app/native24giữ. Metadata245/provenance/CInewHEADtrướckhimerge/
+> Webdeployvẫnmở,cùngPR843khôngtrackerhayPRmới.
+
 > **Mốc nghiệm thu mới hơn — VSP local:** Candidate `644fd1c9d73807c9092c525fc5e1363fe921dd4d` (tree `52099156f7958a35f521fbe5c9f1aea52ba79cf2`) đã đạt9ca nhãn/bảo vệ,6góc nhìn thật `VI/EN/ZH × tts/saved`,6PNG được kiểm và3hostSTOP0; đối chiếu lịch sử đã phục hồi71Node/51Python,0lỗi/0skip. Nhóm66Voice vẫn ghi đúng63đạt/3lỗi STT nền tương đương, không nhận cả nhóm xanh. Mã ứng dụng vẫn chỉ6dòng Antigravity.
 >
 > Phần VSP “chưa đo/chưa patch” trong các checkpoint cũ bên dưới nay là lịch sử. Metadata, nguồn cuối/provenance, CI/PR/merge/Web deploy và biên nhận của VSP vẫn chờ; runtime phục vụ khách vẫn PR840 `c87640a6`, signed production chưa kiểm. Xem [spec VSP](../specs/2026-11-30-voice-speed-preset-locale.md), Issue689/comment7284086417; toàn goal ACTIVE, Motion LAST.

@@ -20,6 +20,10 @@ Root ghép nguyên và kiểm. Giao diện24ca/60help/24PNGđãđạttrên9ca07c
 5hash nguồn giữ/0lỗi/hostSTOP0;phát hành còn mở. Đây không phải kiểm
 production có tài khoản hay toànlocale/AX/motion; nhãnfilepicker của
 Chrome còn theo ngôn ngữ máy trongEN/ZH. Không bật dịch vụ xử lý.
+PhụlụcsauCIđầu:3oldDocumentdictcomparatorskhôngchấpnhậnepoch8câu
+mớinêncổngdừng.4testhelperđãbổsungfiniteinversechỉđầuvàolịchsử;
+137JS/77Pyđạt0lỗi/0skip,mọipin/fixture/assertioncũgiữ,app/nativekhông
+đổi. CùngPR843chờCInewHEAD/triểnkhai,khôngphảiđãlênproduction.
 
 ## Trạng thái hiện hành 01/12/2026 — phiên cũ ở thư viện bản nháp
 
