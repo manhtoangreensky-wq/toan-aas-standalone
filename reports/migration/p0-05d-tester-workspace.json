@@ -44,12 +44,12 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T03:16:50.227Z",
+  "local_files_refreshed_at": "2026-12-01T03:28:59.003Z",
   "local_files_refresh_scope": "Metadata remeasurement for VOICE-NATURAL-GUIDANCE-01 historical-reader compatibility amendment (245 files; signed_ui_live NOT_TESTED; bounded local history pass only, not application CI or live pass).",
   "current_verification_session": {
     "id": "VOICE-NATURAL-GUIDANCE-01",
     "base_sha": "1d42e089ff752ac0845bc0595252bde36775521c",
-    "candidate_head": "abde0347e2e7bd731aa2be50ecaf1663b4a18005",
+    "candidate_head": "db98ab277e715153515ce4f5641db9f52527c045",
     "application_tested_head": "9ca07c853c77a9926eb7a7c7a1c3de9fdc13d310",
     "application_sha256": "5c60899014bbabdb16bb7ef826a0c91b88a5efe00eae5f1c02ed5c61ed31ef53",
     "branch": "codex/voice-natural-guidance-20261201",
@@ -154,6 +154,23 @@
         "head": "70a4d5e12249d68170a3203327193902c4a4b7f0",
         "reason": "three historical dictionary epoch comparisons"
       }
+    },
+    "runtime_reader_compatibility": {
+      "prior_failed_ci": 46567600878,
+      "prior_failed_head": "cb62bddaec218fb6ef1ddd5d56c62864910960c7",
+      "test_helper": "tests/helpers/document-translation-runtime.mjs",
+      "ag_exact_records": 2,
+      "local_cases": 156,
+      "local_passed": 156,
+      "local_failed": 0,
+      "local_skipped": 0,
+      "duration_ms": 12723.0523,
+      "overlap_with_prior_node_pressure": 50,
+      "additional_distinct_node_cases": 106,
+      "total_distinct_node_latest": 243,
+      "prior_python77_held": true,
+      "old_assertions_unchanged": true,
+      "application_and_native_acceptance_held": true
     }
   },
   "prior_auth_native_validation_verification_session": {
@@ -2045,9 +2062,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-voice-natural-guidance.md",
-      "lines": 102,
-      "bytes": 5999,
-      "sha256": "f10acaf9c6f3e04d567332a501d8cee96cca4ad150127b2f7b53b7f8e78c218c"
+      "lines": 109,
+      "bytes": 6416,
+      "sha256": "6d9db88ac3e516cd4e0f3b069c920ce6379f0bb9ac340c093667a079ff08fd2e"
     },
     {
       "path": "docs/superpowers/plans/2026-12-01-workspace-current401-handoff.md",
@@ -2243,9 +2260,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-voice-natural-guidance.md",
-      "lines": 164,
-      "bytes": 11267,
-      "sha256": "c466b91fac6a7378ed9582463ff729026b08e9d9e864dd65caf3fb593a960222"
+      "lines": 177,
+      "bytes": 12084,
+      "sha256": "1ca3ab860287fd3cc1249fd7668a38e6db4656897b81dbfc128434e3b0eb32ce"
     },
     {
       "path": "docs/superpowers/specs/2026-12-01-workspace-current401-handoff.md",
@@ -2345,9 +2362,9 @@
     },
     {
       "path": "reports/prepush/VOICE-NATURAL-GUIDANCE-20261201.md",
-      "lines": 107,
-      "bytes": 6368,
-      "sha256": "99e540bcc6f2e30905b33646958e89e9275fe24b44632ebcc049f7172b1e5d93"
+      "lines": 117,
+      "bytes": 6920,
+      "sha256": "64bfe7b272a3a3772a0c06b4733fe302f96aad30d2c72d5eeaabc4a7bda5eb80"
     },
     {
       "path": "reports/prepush/VOICE-SPEED-PRESET-LOCALE-20261130.md",
@@ -2825,9 +2842,9 @@
     },
     {
       "path": "tests/helpers/document-translation-runtime.mjs",
-      "lines": 66,
-      "bytes": 4464,
-      "sha256": "287813a02a6d49366504981338b4a3b63a8f2cae63b5cc44ffd3a802ca453bd2"
+      "lines": 69,
+      "bytes": 4613,
+      "sha256": "3b188d67388fdbf6101a046ba06ac63bff466e24940e1dd4ee3d12a104a1f890"
     },
     {
       "path": "tests/helpers/document_translation_copy_historical.py",
