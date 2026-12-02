@@ -41,8 +41,9 @@
 - [x] Independently verify the in-memory proposal:104passed,4warnings,exit0; source hash unchanged. This is proposal evidence, not applied-file or live proof.
 - [x] Owner resolved the narrow507→515line exception: “xử lý trong goal miễn xử lý đúng trọng tâm là được”.
 - [x] Apply only the accepted eight-line source patch; physical group104passed/3warnings, exit0. Protected source remains otherwise unchanged.
-- [ ] Add only the finite reviewed historical-source compatibility inverse and mutation tests. The current in-memory guard accepts the baseline but rejects the proposed new source; do not alter the immutable151-source assertion or its fixture.
-- [ ] Register the new test in current CI, refresh required measured provenance, update current operations/feature comparison and make the Tester session READY.
+- [x] Finite historical inverse and nine mutation classes accepted in both languages; immutable151-source assertion/fixture unchanged. JavaScript21passed; Python15passed/13subtests.
+- [x] Register the new tests in CI, refresh/verify measured provenance, update operations/feature comparison and make the Tester session READY.
+- [x] Integrate main c06f6376 at41a60e89; preserve unrelated runtime source. Fresh121Python/13subtests and47Node cases pass; migration critical test passes.
 - [ ] Commit/push the exact accepted change, open one PR and require complete CI on its actual head.
 - [ ] Normal merge and exact-SHA Web-only deploy; independently check revision, source, services and health.
 - [ ] In the same normal signed-in browser, verify wallet GET, wallet/history and Start behavior. Record actual request responses and UI; a200 response alone does not prove translation output.

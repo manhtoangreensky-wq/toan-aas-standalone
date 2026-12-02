@@ -4,11 +4,12 @@ SPEC_ID=RT-ADMISSION-PREFIX
 REPO=manhtoangreensky-wq/toan-aas-standalone
 BRANCH=codex/subdub-wallet-read-identity-20261202
 ORIGINAL_BASE_SHA=01566a7e26dd866db9dbf4ac54d90ca4d245b12c
-MAIN_INTEGRATION_REQUIRED=c06f6376c220a6b174c6f22d4e910ad97c32d530
+MAIN_INTEGRATED=c06f6376c220a6b174c6f22d4e910ad97c32d530
+INTEGRATED_SOURCE_SHA=41a60e8929fc1c4b09883cb78376249c3de3ea97
 TRACKING_ISSUE=675
 TESTER_PROJECT_ID=TESTER-RT-ADMISSION-PREFIX-20261202
 TESTER_PROJECT_STATUS=READY
-PUSH_GATE=READY_AFTER_MAIN_INTEGRATION_AND_PROVENANCE_VERIFY
+PUSH_GATE=READY
 
 ## Problem and resulting behavior
 
@@ -92,9 +93,16 @@ templates remain available; Issue675 is the single product tracker.
 
 ## Status at this report
 
-Source/test support is locally verified against the original BASE.
-The unrelated main Voice release must be integrated before push. No new PR,
-merge or deploy has happened for this fix at this checkpoint.
+Main Voice release c06f6376 was integrated at41a60e89. Both documentation
+sections were retained; all unrelated Voice/application runtime source is
+byte-identical to current main. Fresh integrated checks:121Python cases,
+13subtests,3dependency warnings,exit0;47Node cases,0failed/skip,exit0.
+Measured Web provenance refreshed and verified ok=true; its exact critical
+test passed. LF normalization avoided a spurious metadata-wide newline diff.
+The final evidence commit records only the generated measured deltas.
+
+Source/test support and pre-push documents are ready. No new PR, merge or
+deploy has happened for this fix at this checkpoint.
 LIVE_PASS=NO: the actual unpatched browser remains blocked at wallet readiness.
 PROVIDER_CALLS=0; WALLET_MUTATIONS=0 for this continuation.
 Complete realtime quality/latency/controls/export/stability acceptance remains

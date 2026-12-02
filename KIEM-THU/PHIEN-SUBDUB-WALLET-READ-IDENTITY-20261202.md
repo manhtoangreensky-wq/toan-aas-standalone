@@ -6,6 +6,8 @@ SPEC_ID=RT-ADMISSION-PREFIX
 REPO=manhtoangreensky-wq/toan-aas-standalone
 BRANCH=codex/subdub-wallet-read-identity-20261202
 BASE_SHA=01566a7e26dd866db9dbf4ac54d90ca4d245b12c
+INTEGRATED_MAIN_SHA=c06f6376c220a6b174c6f22d4e910ad97c32d530
+TESTED_SOURCE_SHA=41a60e8929fc1c4b09883cb78376249c3de3ea97
 TRACKING_ISSUE=675
 BUILDER=Antigravity
 INDEPENDENT_REVIEW_AND_VERIFICATION=Codex
@@ -41,6 +43,8 @@ Sau áp dụng bản vá, nhóm wire và bộ nền đạt 104 ca, 3 cảnh báo
 Không cộng các nhóm trùng ca thành tổng mới; không thay kiểm thử live.
 Ngoại lệ tệp cũ đã được Owner cho phép: bản vá đúng trọng tâm từ 507
 lên 515 dòng, chỉ thêm 8 dòng.
+Sau đồng bộ main: 121 ca Python, 13 subtest và 47 ca Node đạt.
+Kiểm tra metadata migration riêng đạt; chưa có kết quả live sau phát hành.
 
 ## Ca chạy trên bản đã triển khai
 
