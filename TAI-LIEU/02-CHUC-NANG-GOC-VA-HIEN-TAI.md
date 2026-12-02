@@ -3740,3 +3740,19 @@ Source acceptance đọc rawBASE+8+2records,năm mươi ba record Composer
 trước giữ nguyên pin. Các helper test lịch sử chỉ đảo đúng phần đã duyệt,
 không vào ứng dụng. Không suy bản dịch banner thành xác nhận xử lý
 video, mức phí, provider, số dư hay việc cài/chạy tiện ích.
+
+## SubDub realtime export — đối chiếu tài liệu bàn giao, 03/12/2026
+
+Nguồn gốc: `docs/superpowers/plans/2026-11-30-subdub-realtime-recovery-handoff.md`,
+mục 5–9 và Issue #675. Các tiêu chí chất lượng/latency/live còn nguyên.
+
+| Chức năng trong kế hoạch gốc | Hiện trạng có bằng chứng | Thay đổi ứng viên / giới hạn |
+|---|---|---|
+| “xuất SRT/VTT/JSON từ phiên thật” | API hiện hỗ trợ SRT/VTT; phiên thật có 10 cue DB nhưng export xen kẽ rỗng | Snapshot chỉ đọc cho SRT/VTT; không tự nhận JSON đã có hoặc video hoàn tất |
+| “không mất/nhân đôi câu âm thầm” | Cache từng worker che transcript mới | Kiểm 5 trạng thái cache, partial cache, newer RAM, owner và DB lỗi; không đổi provider/stream |
+| “settlement/receipt theo rate card hiện hành” | Lượt user trước dừng INSUFFICIENT_FUNDS; lượt admin mới đi qua 43 block, chưa đủ receipt acceptance | Không sửa settlement/giá/ví; export không thay actor/unbilled/settlement registries |
+| “Reconnect phải cho biết rõ phần đã giữ” | Journal latest ghi reconnectable detach, DB active | Không biến persisted active thành khẳng định socket live; không thêm timeout suy đoán |
+| “CI bắt buộc đầy đủ đạt trên đúng head” | Local 107 Python + 13 subtest và 26 Node; chưa chạy CI ứng viên | Giữ mọi gate cũ; thêm behavioral export và finite source-history pressure |
+
+Không dùng dữ liệu bảng này để đóng RT-07/RT-08. Các mốc 95%, median/p95,
+LIVE-A/B/C/D, demo có tiếng và receipt là các gate chưa đủ bằng chứng.
