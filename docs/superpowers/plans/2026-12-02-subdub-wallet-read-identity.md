@@ -59,4 +59,3 @@ git diff --check
 ```
 
 Expected after accepted implementation:8new cases and the96-case group pass with zero failures. Dependency warnings remain separately reported. The exact-head CI and live browser gate are additional requirements.
-

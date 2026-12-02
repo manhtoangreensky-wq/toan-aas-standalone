@@ -71,4 +71,3 @@ Live trước sửa:1Start/0createPOST/0WebSocket, số dư chưa xác minh.
 
 Không ghi toàn bộ SubDub PASS khi mới đọc ví được. Chất lượng, âm thanh, độ trễ,
 export, ổn định và các ca original LIVE-A/B/C/D vẫn giữ tiêu chí riêng.
-
