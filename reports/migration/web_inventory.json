@@ -10582,7 +10582,7 @@
         "reports/audit/R218-SUBDUB-AUTHORING-READINESS-QA-20261024.json",
         "reports/audit/R218-SUBDUB-EMPTY-REVIEW-QA-20261024.json"
       ],
-      "occurrences": 91,
+      "occurrences": 92,
       "provider": "Gemini"
     },
     {
@@ -18871,9 +18871,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 796,
-  "source_files_scanned": 796,
-  "source_fingerprint_sha256": "870a9cb8e3e5a025798eb83f261315c70c5f2d6fc49180290a2a4cb8c1a24da1",
+  "source_files_discovered": 797,
+  "source_files_scanned": 797,
+  "source_fingerprint_sha256": "d1e750dfc6becefb4ab5c18603fd4d5edb6b0176a66c22d6f69ed8bb9b565025",
   "source_root": "repository-root",
   "ui_path_references": [
     {
