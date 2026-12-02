@@ -27,6 +27,45 @@ Nguồn kiểm: `KIEM-THU/PHIEN-SUBDUB-WALLET-READ-IDENTITY-20261202.md`;
 plan `2026-12-02-subdub-wallet-read-identity.md`, Issue675.
 Sau phát hành phải kiểm lại ví từ chính Studio rồi mới tiếp tục bài NASA.
 
+## Ứng viên tiếp theo — thông báo tệp Giọng nói, 02/12/2026
+
+VOICE-UPLOAD-SELECTION-COPY-05 đang kiểm cục bộ, chưa phát hành.
+PR850 đã mở. Lượt CI46779257363 gặp3phép so Gallery cũ chưa biết khóa
+Voice mới; bản vá một dòng do Antigravity đề xuất đã qua104/104test
+Gallery trên máy,0lỗi0skip. Đây là sửa phép kiểm lịch sử, không thêm
+thay đổi chức năng ứng dụng. Cần CI mới trước merge/phát hành.
+Khi biểu mẫu STT/Thêm giọng đã giữ tệp, thông báo tệp sẽ theo đúng
+Việt/Anh/Trung thay vì câu diễn giải nội bộ bằng tiếng Việt ở mọi locale.
+Chỉ thêm một thuộc tính cho fieldVoice và một rowdịch; không đổi tải lên,
+quyền, báo giá/xác nhận, xử lý, phí hoặc dữ liệu. Trước sửa18test6đạt/
+12lỗi đúng chữ; sau sửa combined51đạt0lỗi0skip. Các phép so bản mã cũ
+đã giữ nghiêm ngặt bằng hai adaptertest-only; không dùng chúng để che
+rawtestUI mới. Native05 đã đạt36ca/12ảnh ở checkpointd3777534,
+VI/EN/ZH ×390×844/1440×900 ×STT/Clone ×1/2/0tệp; ảnh thật đã kiểm
+hash và mở3ảnh. Không lỗi trình duyệt, STOPexit0,5nguồn giữ; số POST
+register1/login3/logout0/locale2 khớp hai phía. Chỉ RAM giả để kiểm chữ,
+không upload/xử lý/provider/thufí. CI/merge/Webdeploy/receipt05còn mở.
+Mốc runtime gần nhất phiên này xác minh là PR847/runtimeebd5a967,
+không suy trạng thái VPS từ main. MainPR848/SubDub được giữ nguyên.
+18inputhookfiles/42record giữ các so sánh cũ; snapshot7PASS và hai nhóm
+lân cận Node447/Python53 ghi riêng, lượt447 đếm lại không cần thiết.
+Ảnh cho thấy style thông báo cũ10px/#9acfc6 nhạt trên nền sáng; giữ
+followup hẹp trước06, không tuyên bố contrast đã đạt hoặc sửa CSS ngoài05.
+
+## Bản phục vụ hiện hành — FLOW04 đã giao, 02/12/2026
+
+PR847/merge/runtime `ebd5a96712529995b062655d31f922529fc7e8a2`
+đã thay24hàng/71giá trị Giọng nói. CI46705150227 hai nhóm thành
+công với actual18trang/456trường hợp/456PNG đã kiểm. Web-only
+46712496882 thành công; runtime/tree/nguồn8/dịch vụ3/health và
+public8+8+17 khớp. PR846/phần Phụ đề & Lồng tiếng giữ nguyên.
+
+Biên nhận Issue689/comment7316306564 đọc lại44033ký tự chính xác;
+PR847body7324ký tự chính xác. Các dòng “ứng viên chưa phục vụ khách”
+bên dưới là checkpoint lịch sử. Chỉ câu chữ đổi, điều kiện sử dụng/
+giá/quyền/nội dung khách giữ. Không dùng bằng chứng byte/runtime
+để nhận UI production có đăng nhập hoặc toàn goal đã đạt.
+
 ## SubDub realtime — kết quả thật và chẩn đoán dừng, 02/12/2026
 
 Web PR848 đã merge/deploy `fe0ec622`; Bot `6ee5eda3`, worker `917155b1`

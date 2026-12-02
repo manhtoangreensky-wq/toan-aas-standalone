@@ -9,6 +9,7 @@ import {voiceSpeedPresetLocaleHistoricalSource} from "./voice-speed-preset-local
 import {voiceNaturalGuidanceHistoricalSource, voiceNaturalGuidanceHistoricalSnapshot} from "./voice-natural-guidance-historical.mjs";
 import {voiceLibraryNaturalHistoricalSource, voiceLibraryNaturalHistoricalSnapshot} from "./voice-library-natural-guidance-historical.mjs";
 import {voiceStepsNaturalHistoricalSource, voiceStepsNaturalHistoricalSnapshot} from "./voice-steps-natural-guidance-historical.mjs";
+import {voiceUploadSelectionHistoricalSource} from "./voice-upload-selection-historical.mjs";
 import {voiceFlowNaturalHistoricalSource, voiceFlowNaturalHistoricalSnapshot} from "./voice-flow-natural-guidance-historical.mjs";
 
 const fail = "Unreviewed document translation history";
@@ -27,6 +28,7 @@ for (const row of fixture.records) {
 const owned = new Map(fixture.values.map(row => [row.key, row]));
 export function documentTranslationHistoricalSource(source, file) {
   assert.equal(typeof source, "string");
+  source = voiceUploadSelectionHistoricalSource(source, file);
   source = voiceFlowNaturalHistoricalSource(source, file);
   source = voiceStepsNaturalHistoricalSource(source, file);
   source = voiceLibraryNaturalHistoricalSource(source, file);

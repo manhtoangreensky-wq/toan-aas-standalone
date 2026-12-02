@@ -85,5 +85,6 @@ export function mediaReadFeedbackHistoricalSnapshot(entries, locale) {
   if (!namespace.length) return entries;
   assert.deepEqual(namespace, fixture.copyRows.map(row => ["mediaReadFeedback." + row[0], row[index]]),
     fail + " exact ordered unique namespace");
-  return entries.filter(([key]) => !keys.includes(key));
+  const taskOnly = new Set(["voiceUi.form.staged"]);
+  return entries.filter(([key]) => !keys.includes(key) && !taskOnly.has(key));
 }

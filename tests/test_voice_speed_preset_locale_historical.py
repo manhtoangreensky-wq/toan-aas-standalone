@@ -11,6 +11,9 @@ import pytest
 from tests.helpers.voice_speed_preset_locale_historical import (
     voice_speed_preset_locale_historical_source,
 )
+from tests.helpers.voice_upload_selection_historical import (
+    voice_upload_selection_historical_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_FILE = "static/portal/portal.js"
@@ -37,7 +40,10 @@ def _base_source() -> str:
 
 @lru_cache(maxsize=1)
 def _current_source() -> str:
-    return (ROOT / TARGET_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    return voice_upload_selection_historical_source(
+        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+        TARGET_FILE,
+    ).replace("\r\n", "\n")
 
 
 @lru_cache(maxsize=1)
@@ -62,7 +68,10 @@ def test_fixture_raw_sha_and_pinned_metadata() -> None:
 
 
 def test_current_portal_restores_exact_committed_base() -> None:
-    raw_current = (ROOT / TARGET_FILE).read_bytes().decode("utf-8")
+    raw_current = voice_upload_selection_historical_source(
+        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+        TARGET_FILE,
+    )
     current = _current_source()
     base = _base_source()
     assert current != base

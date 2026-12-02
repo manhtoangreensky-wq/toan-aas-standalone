@@ -1,5 +1,49 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> **Tiếp tục02/12 — Antigravity hoạt động,05đang nghiệm thu:**
+> Thử lại theo báo hạn mức mới của Owner đã nhận đủ3báo cáo nguồn
+> Giọng nói/Nhạc/thông báo chung bằng4ExtraHigh; không login/account/
+> settingschange. PhiếuNhạc từngtimeout vìrgtreo, đã nối đúngphiên
+> trảreport; không phải quota. Findings được review một lần, nhánh
+> khôngchứng minh/initialmarkup/navmapping/styleheld không nhậnLIVEbug.
+>
+> `VOICE-UPLOAD-SELECTION-COPY-05` sửa đúng2appinsertions cho câu tệp
+> STT/Clone,RED18=6/12→combined51PASS. Haihistoryhelpers+18inputhookfiles
+> giữ oldassertion/fixture/BASE; pressureJS8/Py10 vàoldJS70/Py68PASS.
+> Native đã đạt36ca/12PNG/0lỗi;12ảnh đã kiểm hash và mở3ảnh,
+> POSTregister1/login3/logout0/locale2MATCHED/STOP0/source5giữ.
+> Checkpointd3777534 gộp mainPR848 đúnghợp, không đổi SubDub.
+> Reviewđộc lập source/test/workflow Critical0/Important0, không reruntest.
+> CI/PR/merge/Webdeploy05còn mở. Spec/plan/Tester riêng02/12.
+> Trước06 có followup hẹp: style staged cũ10px/#9acfc6 nhạt trên nền
+> sáng trongảnh;05chỉsửa chữ, không nhận contrast/readabilityPASS.
+> Tiếp06VoiceStudio18keys đã chuẩn bị câu chữ, chưaapp/test; sau đó
+> Music/generic theo dependency; phần đã giaoPR847vẫnđược bảo vệ.
+> Không coi toàn bộlocale/auth/responsive/AX/device/offline/signedUIđạt.
+> Motion vẫn LAST; toàngoal chưa hoàn thành.
+
+> **Mốc hiện hành 02/12/2026 — FLOW04 đã cập nhật Web:**
+> PR847 đã merge/runtime `ebd5a96712529995b062655d31f922529fc7e8a2`,
+> tree `973504287de6579d20943accc05df76df218ea2f` đúng bản kiểm
+> `bc0f8598`. CI46705150227 hai nhóm thành công, bằng chứng thực
+> 18trang/456trường hợp/456PNG đã kiểm. Web-only46712496882 thành
+> công; runtime,8nguồn,3dịch vụ,health và public8+8+17 khớp.
+> Receipt Issue689/comment7316306564 đọc lại44033ký tự chính xác;
+> PR847body7324ký tự chính xác. Không còn gate phát hành FLOW04 chờ.
+>
+> 24hàng/71giá trị VI/EN/ZH đã đổi, một ZH giữ; ngoài24tuple ứng
+> dụng giữ nguyên. Native18ca/24chữ/18PNG phủ2key tự tới được;
+> 22key unit-only. PR846/phần Phụ đề & Lồng tiếng được giữ nguyên.
+> Các dòng FLOW04 chưa đổiapp/test/chưaCI bên dưới là lịch sử.
+>
+> Tiếp tục đúng trọng tâm: ba phiếu READ-only độc lập cho phần Giọng
+> nói còn lại, Nhạc/âm thanh và thông báo dùng chung. Chưa có finding
+> hay quyền BUILD mới: ba phiên Antigravity hiện trả lỗi hạn mức,
+> không phải lỗi mã hoặc đăng nhập; mốc thử lại chỉ là ước tính.
+> Không tạo PR trống, không tự sửa trước hai lỗi cùng tiêu chí.
+> Toàn goal vẫn ACTIVE; auth/races/fullAX/responsive/device/Safari/
+> offline/signed-production còn mở, Motion LAST.
+
 > **Mốc có hiệu lực 01/12/2026 — STEPS03 đã giao, FLOW04 bắt đầu:**
 > PR844/Library02 đã giao trước; PR845/11câu hướng dẫn nay cũng đã
 > merge/runtime`e05f3a3410ad5c562016d7c36e51c2eff9569e54`,tree

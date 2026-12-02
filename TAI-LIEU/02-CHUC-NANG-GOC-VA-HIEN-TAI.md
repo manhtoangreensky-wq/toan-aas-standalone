@@ -18,6 +18,29 @@ PR849 đã merge/deploy; các dòng bên dưới nói ứng viên chẩn đoán 
 là lịch sử. Chỉ sau CI và deploy RT-ADMISSION-PREFIX mới đo lại browser.
 Ngưỡng nghĩa95%, latency,10phút, các caLIVE-A/B/C/D và export giữ nguyên.
 
+## Đối chiếu05 — tệp Giọng nói, 02/12/2026
+
+Mốc FLOW04 “chưa phát hành” bên dưới là lịch sử; PR847 đã giao runtime
+ebd5a967, CI46705150227/Web46712496882 và actualartefacts đã đối chiếu.
+Ứng viên tiếp theo05chưa giao. Nguồn chức năng gốc:
+`docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md`,
+fieldVoiceStt/VoiceClone và actualrenderFormCard/renderFields.
+
+|Chức năng giữ|Điều chỉnh05|Bằng chứng|
+|---|---|---|
+|Tệp đã giữ không cần chọn lại khi tiếp tục|Chữ theo locale, đếm/filter không đổi|18newcases,trong51focusedPASS|
+|Không mở tải tệp/xử lý khi thiếu quyền|Chỉ mapperfieldVoice, không đổicanAct/API|Blockedcases+33existingPASS|
+|Clone đủconsent/sample/name và7bước|Không đổi thứ tự/chức năng|ActualClone renderer trongnewtests|
+|Không tựtạoâmthanh/file/giá/thu phí|Không thayprovider/quote/confirm/wallet|2appinsertionsfullinverseBASEexact|
+
+Không kiểm kê dữ liệu thật, không xác nhận engine/provider hay thật sự
+upload bằng unitcopytest. Native controlledRAM đạt36ca/12ảnh, không
+phải upload hay đầu ra thật. CI/deliverycòn gate riêng.18filehook/42record
+giữ nguyên so sánh/assertion/fixture/GitBASE cũ; nguồn SubDubPR848 không
+đổi trong mergecheckpointd3777534. Không có chức năng sản phẩm nào bị
+bỏ hoặc quyền nào được mở trong05. Style thông báo cũ nhỏ/nhạt giữ
+followup trước06, không nhận readability/contrast toàn phần từ kiểm chữ.
+
 ## SubDub — chẩn đoán không thay tiêu chí hoàn tất, 02/12/2026
 
 Yêu cầu gốc giữ ở `2026-11-30-subdub-realtime-recovery-handoff.md`.

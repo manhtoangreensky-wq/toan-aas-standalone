@@ -12012,6 +12012,7 @@
         labelKey: `voiceUi.field.${field.name}.label`,
         placeholderKey: field.placeholder ? `voiceUi.field.${field.name}.placeholder` : undefined,
         helpKey: field.help ? `voiceUi.field.${field.name}.help` : undefined,
+        stagedHelpKey: field.type === "file" ? "voiceUi.form.staged" : undefined,
         checkboxLabelKey: field.type === "checkbox" ? "voiceUi.field.consent.confirm" : undefined,
         presetAriaLabelKey: field.presets ? "voiceUi.field.speed.presetLabel" : undefined,
         presets: field.name === "speed" && Array.isArray(field.presets)

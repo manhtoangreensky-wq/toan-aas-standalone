@@ -4,6 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import {execFileSync} from "node:child_process";
 import {customerNaturalHistoricalSource as inverse,customerNaturalHistoricalSnapshot as snapshot} from "./helpers/customer-natural-followup-historical.mjs";
+import {voiceUploadSelectionHistoricalSource} from "./helpers/voice-upload-selection-historical.mjs";
 import {customerLanguageHistoricalSource} from "./helpers/customer-language-cleanup-historical.mjs";
 const fixture=JSON.parse(fs.readFileSync(new URL("./fixtures/customer-natural-followup-history.json",import.meta.url),"utf8"));
 const lf=value=>value.replace(/\r\n/g,"\n");
@@ -29,7 +30,7 @@ for(const row of fixture.records){
 for(const locale of ["vi","en","zh"])test(locale+": restores only exact existing values and preserves key order and foreign customer data",()=>{
   const read=source=>{const box=vm.createContext({});vm.runInContext(source,box);return JSON.parse(JSON.stringify(Object.entries(box.TOANAASI18n.messages[locale])));};
   const before=read(baseline("static/portal/portal-i18n.js"));
-  const after=read(fs.readFileSync(new URL("../static/portal/portal-i18n.js",import.meta.url),"utf8"));
+  const after=read(voiceUploadSelectionHistoricalSource(fs.readFileSync(new URL("../static/portal/portal-i18n.js",import.meta.url),"utf8"),"static/portal/portal-i18n.js"));
   assert.deepEqual(snapshot(after,locale),before);
   assert.deepEqual(snapshot(before,locale),before);
   const customer=["CUSTOMER","QA metadata Studio Facebook TikTok"];
