@@ -23,6 +23,23 @@ giữ nguyên so sánh/assertion/fixture/GitBASE cũ; nguồn SubDubPR848 không
 bỏ hoặc quyền nào được mở trong05. Style thông báo cũ nhỏ/nhạt giữ
 followup trước06, không nhận readability/contrast toàn phần từ kiểm chữ.
 
+## SubDub — chẩn đoán không thay tiêu chí hoàn tất, 02/12/2026
+
+Yêu cầu gốc giữ ở `2026-11-30-subdub-realtime-recovery-handoff.md`.
+“HTTP200”, có chữ hoặc có TTS event không thay thế video hoàn tất, nghĩa
+đúng và tiếng Việt nghe được. Lượt thật mới nhất có 6 cue nhưng dừng sớm
+và dịch sai hai mảnh “black holes”; chưa đạt nghiệm thu.
+
+| Cơ chế nguồn đang chạy | Ứng viên chẩn đoán | Phần không thay đổi |
+|---|---|---|
+| Pipeline gom exception thành REALTIME_PROCESSING_FAILED | Warning mã allowlist, media-event cuối, complete, pending; mã lạ UNCLASSIFIED | Lỗi public, cancellation, execution order và fail-closed |
+| Gateway dừng phiên nhưng thiếu phân loại bền vững | Warning code hữu hạn và pending trước cleanup | Event/persistence/close4410 và claims |
+| Thành công hoặc chủ động hủy | Không warning failure | Không gọi lại provider, không thay accounting |
+
+Đây không phải bản sửa ASR/TTS/segmentation/status-cache; chưa kết luận lỗi
+nằm ở nhà cung cấp. Tài liệu capture “đang chờ consent” phía dưới là lịch sử:
+lượt này đã capture/phát nguồn thật. Chưa mở rộng sang engine sản phẩm khác.
+
 ## Đối chiếu mới nhất 02/12/2026 — trạng thái và kết quả Giọng nói
 
 STEPS03 đã giao bằng PR845/runtime e05f3a34; các dòng “đang kiểm”

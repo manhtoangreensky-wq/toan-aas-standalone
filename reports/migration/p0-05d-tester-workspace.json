@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-01T21:44:26.446Z",
+  "local_files_refreshed_at": "2026-12-02T08:45:49.998Z",
   "local_files_refresh_scope": "VOICE-UPLOAD-SELECTION-COPY-05:286 measured paths; all277prior path identities and root/archive/upstream facts retained.2appinsertions,18oldinputhookfiles/42records; rawRED6/12 to51PASS; JSpressure8/Pypressure10/oldJS70/oldPy68 disjointPASS; adjacentNode447/Py53/snapshot7 separately recorded, unnecessaryNode recount disclosed. NativeCONTROLLED_RENDER_STATE_ONLY actual36cases12PNG,not actualupload/provider/E2E/authproof. PriorFLOW04session/release archived exact; PR848SubDub retained. CI/merge/Webdeploy/signedProductionUI/wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
@@ -2461,15 +2461,15 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 455,
-      "bytes": 33341,
-      "sha256": "086cbefae57d1c750e463ec336bcebb2b17c573b8bcb471d2d2799747056f6ce"
+      "lines": 457,
+      "bytes": 33528,
+      "sha256": "21984f90cc172d51cfd23b0e2c776051eeeaf1cfb1f5d5b09a28e72dedaec0a6"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2502,
-      "bytes": 256816,
-      "sha256": "8bcff8188511a4aa3015672cb510dbf9af39c16c83d14244299f2daefe3a887d"
+      "lines": 2516,
+      "bytes": 258092,
+      "sha256": "926bde04cb05c0593107e74ec5ada9cb6fd9ff36988d3cca346d4205912a7d8f"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2623,9 +2623,9 @@
     },
     {
       "path": "KIEM-THU/PHIEN-VOICE-UPLOAD-SELECTION-20261202.md",
-      "lines": 46,
-      "bytes": 3099,
-      "sha256": "e8714e1318ac9fc69e2794e3d419f27c56e2d83f20445ddf2cce1bf59b4a2169"
+      "lines": 53,
+      "bytes": 3615,
+      "sha256": "f34b486dce802cc053b60a1e69149eb7d4788f115f3846434e16287f923f6855"
     },
     {
       "path": "KIEM-THU/PHIEN-WORKSPACE-LOCALE-EVIDENCE-20261130.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4919,
-      "bytes": 368229,
-      "sha256": "f7b4d8dec5911def60979b556d0022e29586bde612442f5a52da65443b674b16"
+      "lines": 4943,
+      "bytes": 369948,
+      "sha256": "10d56249adcb372c14ae8e7866a2597eebf02edf9131b95e9aaf0c0ad4504291"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3707,
-      "bytes": 322264,
-      "sha256": "a5bda23ebc2f5e5e538ed2c3c0f387349a0737a7ed203532bd9195b76d7dd27f"
+      "lines": 3724,
+      "bytes": 323576,
+      "sha256": "c628e5435db12200bd5fb39532e3526d64c2b49d45c129345e27c9070134d73a"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2719,9 +2719,9 @@
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
-      "lines": 103,
-      "bytes": 5900,
-      "sha256": "dd4a1a38956b06d30c9354d500934977cfaff31b0109b374a98873e50ec9f302"
+      "lines": 123,
+      "bytes": 7222,
+      "sha256": "2ad309123fbae8732f0a1db5acb5842ddf6507c9a087e4c3c0f26217c127695b"
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
@@ -3427,9 +3427,9 @@
     },
     {
       "path": "tests/customer-language-cleanup.test.mjs",
-      "lines": 73,
-      "bytes": 6789,
-      "sha256": "2721ebe6ae7557af7bc22b8160750684a311bf6b0d33b94cc9eeeb49f8880b04"
+      "lines": 74,
+      "bytes": 6897,
+      "sha256": "defbdd03face09ee56f1bf8f68ad80caa56f9d06a2cc30c10b6fa2d586c65b54"
     },
     {
       "path": "tests/customer-natural-followup-copy.test.mjs",

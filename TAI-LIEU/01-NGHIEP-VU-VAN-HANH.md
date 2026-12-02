@@ -3,6 +3,10 @@
 ## Ứng viên tiếp theo — thông báo tệp Giọng nói, 02/12/2026
 
 VOICE-UPLOAD-SELECTION-COPY-05 đang kiểm cục bộ, chưa phát hành.
+PR850 đã mở. Lượt CI46779257363 gặp3phép so Gallery cũ chưa biết khóa
+Voice mới; bản vá một dòng do Antigravity đề xuất đã qua104/104test
+Gallery trên máy,0lỗi0skip. Đây là sửa phép kiểm lịch sử, không thêm
+thay đổi chức năng ứng dụng. Cần CI mới trước merge/phát hành.
 Khi biểu mẫu STT/Thêm giọng đã giữ tệp, thông báo tệp sẽ theo đúng
 Việt/Anh/Trung thay vì câu diễn giải nội bộ bằng tiếng Việt ở mọi locale.
 Chỉ thêm một thuộc tính cho fieldVoice và một rowdịch; không đổi tải lên,
@@ -34,6 +38,26 @@ PR847body7324ký tự chính xác. Các dòng “ứng viên chưa phục vụ k
 bên dưới là checkpoint lịch sử. Chỉ câu chữ đổi, điều kiện sử dụng/
 giá/quyền/nội dung khách giữ. Không dùng bằng chứng byte/runtime
 để nhận UI production có đăng nhập hoặc toàn goal đã đạt.
+
+## SubDub realtime — kết quả thật và chẩn đoán dừng, 02/12/2026
+
+Web PR848 đã merge/deploy `fe0ec622`; Bot `6ee5eda3`, worker `917155b1`
+giữ nguyên. Lượt NASA thật nhận WSS lúc 03:32:49 +07, phát nguồn một lần
+03:34:33 +07, có 6 đoạn dịch lưu/xuất SRT, nhưng dừng 03:35:02 +07
+trước khi hết nguồn. 133400ms input có cả preroll, không phải thời lượng lời
+nói. Hai đoạn cắt “black holes” dịch sai nghĩa; tiếng Việt nghe được chưa xác
+nhận. API status trả 0 trong khi DB/export có 6 cue là lỗi riêng, chưa xác định
+gây dừng. Capture/login không còn là chốt đang chờ của lượt test này.
+
+Ứng viên RT-STOP-DIAGNOSTICS chỉ thêm warning với mã hữu hạn, loại sự kiện
+cuối, cờ complete và số pending chặn ở 4. Không ghi ID/nội dung/audio/URL/
+token/exception/traceback. Không đổi event, fail-closed, 2 active/4 pending,
+provider/engine, auth, ví hay accounting. Baseline 8 lỗi/2 đạt; sau thêm log,
+74 test và 4 subtest đạt, 3 cảnh báo dependency cũ. Chưa CI/deploy ứng viên.
+Chỉ test thật tiếp sau khi đưa chẩn đoán lên đúng runtime; không replay mù.
+
+Nguồn chi tiết: `docs/reports/SUBDUB_STOP_DIAGNOSTICS_20261202.md`;
+Issue675 và checkpoint PR836 giữ nguyên, không mở tracker trùng.
 
 ## Mốc mới nhất — trạng thái và kết quả Giọng nói, 02/12/2026
 

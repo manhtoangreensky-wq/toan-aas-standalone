@@ -17,7 +17,14 @@ Native/source checkpointd3777534b35bbef074f03100920a3a5cb6e7eb94
 |VUS-EXACT|nặng|Ngoài2appinsertion nguyênBASE|FullLFhashinverseexact;2lineappdiff|
 |VUS-HISTORY|nặng|Strictfiniteinverse, oldpins/expected/assertions giữ|JS8/Py10pressure;oldJS70/Py68PASS,tách nhóm|
 |VUS-NATIVE|nặng|Actualmountedrender/controlledRAMstateonly,36ca/12PNG|PASS36ca/12PNG;controller74448exit0;POSTMATCHED/STOP0/source5|
-|VUS-DELIVERY|nặng|Docs/metadata/CI/artifacts/merge/Webdeploy/receipt|OPEN, chưaPRmới|
+|VUS-DELIVERY|nặng|Docs/metadata/CI/artifacts/merge/Webdeploy/receipt|OPEN; PR850; cần exactHEADCI mới sau Gallery compatibility|
+
+CI46779257363 trênfd4dab9f có3lỗi Gallery VI/EN/ZH ở phép so toàn
+từ điển cũ,152/155đạt. AntigravityR1 trả một dòng lọc đúng khóa Voice
+đã khai báo;Rootáp dụng và tự chạy Gallery104/104đạt,0lỗi0skip,
+5819.735ms. Commit0e24d1dd. Assertion/fixture/BASE và ứng dụng giữ.
+Đồng bộmain01566a7e giữ nguyên các sửa SubDub; không dùng phép so
+nguồn này thay nghiệm thu chức năng SubDub hoặc UI production.
 
 Không dùng testexpected lấy từ outputhelper. UIrawtest đọc fullphysical
 current và actualrenderer; historyadapter không được chen vào testnày.

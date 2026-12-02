@@ -10,7 +10,7 @@
     {
       "file": "copyfast_realtime_pipeline.py",
       "kind": "create_task",
-      "line": 43,
+      "line": 56,
       "target": "<dynamic>"
     },
     {
@@ -1672,13 +1672,13 @@
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 164,
+      "line": 173,
       "target": "segment"
     },
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 238,
+      "line": 247,
       "target": "segment"
     },
     {

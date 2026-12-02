@@ -2,6 +2,19 @@
 from __future__ import annotations
 
 import asyncio
+import logging
+
+from copyfast_realtime_stream import RealtimeStreamError
+
+_LOGGER = logging.getLogger(__name__)
+_FAILURE_CAUSES = frozenset({
+    "CORE_BRIDGE_NOT_CONFIGURED", "CORE_BRIDGE_INVALID_CONFIGURATION",
+    "CORE_BRIDGE_BAD_REQUEST", "CORE_BRIDGE_UNAUTHORIZED", "CORE_BRIDGE_FORBIDDEN",
+    "CORE_BRIDGE_NOT_AVAILABLE", "VERSION_CONFLICT_STALE_WRITE",
+    "CORE_BRIDGE_UNPROCESSABLE", "CORE_BRIDGE_RATE_LIMITED",
+    "CORE_BRIDGE_UNAVAILABLE", "CORE_BRIDGE_INVALID_RESPONSE",
+    "ACTOR_OR_SEGMENT_INVALID", "INVALID_REALTIME_MODE", "REALTIME_PROCESSING_FAILED",
+})
 
 
 class RealtimePipelineBusy(Exception):
@@ -49,6 +62,7 @@ class OrderedRealtimePipeline:
     async def _run(self, segment, previous_text, previous_commit, text_done, commit_done):
         events, completed, committed = [], False, False
         stream = None
+        last_event = "none"
         try:
             async with self._slots:
                 if self.stopped:
@@ -58,6 +72,8 @@ class OrderedRealtimePipeline:
                     if self.stopped:
                         return
                     kind = event.get("type")
+                    if kind in ("stt.final", "translation.final", "tts.audio"):
+                        last_event = kind
                     if kind == "chunk.complete":
                         if event.get("ok") is not True:
                             raise RuntimeError("REALTIME_PROCESSING_FAILED")
@@ -80,8 +96,13 @@ class OrderedRealtimePipeline:
                 committed = True
         except asyncio.CancelledError:
             raise
-        except Exception:
+        except Exception as exc:
             if not self.stopped:
+                cause = exc.code if type(exc) is RealtimeStreamError else None
+                cause = cause if type(cause) is str and cause in _FAILURE_CAUSES else "UNCLASSIFIED"
+                _LOGGER.warning(
+                    "realtime_pipeline_failure cause=%s last_event=%s complete=%d pending=%d",
+                    cause, last_event, int(completed), min(self.pending_count, 4))
                 self.stopped = True
                 current = asyncio.current_task()
                 for task in tuple(self._tasks.values()):

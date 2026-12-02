@@ -28,7 +28,9 @@ jobs:
     # stuck and blocked otherwise valid, independently reviewable PRs.
     # Keep setup allowance for a cold runner; the test process itself is
     # independently capped below, which is the anti-stall control.
-    timeout-minutes: 35
+    # The measured presentation matrix can consume ~31m46s before the
+    # critical/browser gates. Retain every gate and let the full job finish.
+    timeout-minutes: 45
 
     steps:
       - name: Check out source
@@ -90,7 +92,7 @@ jobs:
           node --test tests/live-translate-wallet-readiness.test.mjs tests/live-translate-capture-admission.test.mjs tests/realtime-wallet-readiness-history.test.mjs
           node --test tests/realtime-early-events-history.test.mjs
           python -m pytest -q tests/test_realtime_wallet_readiness.py tests/test_realtime_e2e_fixes_and_chrome_direct.py tests/test_realtime_wallet_readiness_history.py
-          python -m pytest -q tests/test_realtime_stream_transport.py tests/test_realtime_ordered_pipeline.py tests/test_realtime_stream_socket.py tests/test_realtime_early_events_history.py
+          python -m pytest -q tests/test_realtime_stream_transport.py tests/test_realtime_ordered_pipeline.py tests/test_realtime_stream_socket.py tests/test_realtime_early_events_history.py tests/test_realtime_stop_diagnostics.py
 
       - name: Video Studio locale and navigation presentation regressions
         run: |

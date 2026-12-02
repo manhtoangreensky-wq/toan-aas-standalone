@@ -5,6 +5,26 @@
 PUSH_GATE=REPORT_AND_TESTER_READY; final source provenance is a separate gate.
 Không dùng báo cáo này thay bằng chứng CI/merge/deploy hoặc toàn goal.
 
+## Cập nhật tiếp tục PR850 — Gallery và main mới
+
+PR850 vẫn là PR duy nhất của đợt05. CI46779257363 trên
+fd4dab9ffd4d91b2a2d99eeefd982e39872cfefa dừng ở ba phép so từ điển
+Gallery VI/EN/ZH: cả lệnh155test/152đạt/3lỗi/0skip. Antigravity
+gemini-4-hydrogen-xhigh R1 đề xuất đúng một dòng ở đầu vào phép so cũ:
+loại riêng khóa voiceUi.form.staged đã có test Voice hiện tại sở hữu.
+Hai assertion, mọi khóa khác, fixture/hash/BASE/helper giữ nguyên.
+Root áp dụng nguyên văn; bộ Gallery104test đạt104/0/0,5819.735ms.
+Commit bản vá một dòng:0e24d1dd1cec422042b4acdc4f6177964cb02c0b.
+
+Đã đối chiếu merge với main01566a7e26dd866db9dbf4ac54d90ca4d245b12c:
+11pathincoming;5pathkhônggiao nhau giữ nguyên toàn file;2tài liệu
+giữ đúng hợp các đoạn;workflow bằng main khi bỏ đúng2lệnh05.
+286định danh metadata của hai phía giữ đủ;rootfacts/Bot/parity/nonWeb
+giữ. Đây là đối chiếu nguồn, không phải chạy lại hay nhận nghiệm thu
+SubDub. Hai dòng ứng dụng Voice và native đã kiểm trước được giữ.
+Metadata/hash/provenance sẽ đo lại trên checkpoint hợp nhất sạch.
+CI46779257363 vẫn là FAIL; cần CI mới trên đúng HEAD trước merge.
+
 ## Mã ứng dụng và vùng bảo vệ
 
 BASE ứng dụng ebd5a96712529995b062655d31f922529fc7e8a2.
