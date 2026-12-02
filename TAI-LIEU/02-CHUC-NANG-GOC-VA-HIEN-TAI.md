@@ -1,5 +1,23 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## SubDub — định danh đọc ví canonical, 02/12/2026
+
+Nguồn gốc: plan `2026-11-30-subdub-realtime-recovery-handoff.md`, RT-02/
+RT-03 và mốc nghiệm thu quyền/tính phí. Yêu cầu đọc ví đúng không cho phép
+đổi role, số dư, giả admin hoặc bỏ chữ ký.
+
+| Yêu cầu gốc | Hiện trạng đã đo / ứng viên hẹp | Bằng chứng |
+|---|---|---|
+| Đọc ví canonical từ phiên đã liên kết | Web ký `telegram-` nhưng Bot kiểm suffix; live bị401 ở bridge | Đúng tài khoản:cách gửi cũ401/SIGNATURE_INVALID, cùng canonical chuẩn200/oktrue |
+| Ví lỗi không được giả là0và không được cấp phiên | Studio báo chưa xác minh;0POST tạo phiên,0WSS sau1Start | Chrome thật trên runtime01566a7e |
+| Không đổi chủ thể hoặc quyền | Chỉ GET wallet/history với actor/target trùng và suffix hợp lệ |8wire-contract cases và bộ nền;104đạt sau sửa |
+| Giữ write/settlement/giá hiện hành | POST và body/chữ ký cũ giữ nguyên; không ghi ví thật | MockTransport control, không provider/wallet mutation |
+| Đầu ra dịch và lồng tiếng thật | Chưa mở được lượt mới do admission; bản vá đọc ví chưa phát hành | Không dùng104unit cases thay live output |
+
+PR849 đã merge/deploy; các dòng bên dưới nói ứng viên chẩn đoán chưa giao
+là lịch sử. Chỉ sau CI và deploy RT-ADMISSION-PREFIX mới đo lại browser.
+Ngưỡng nghĩa95%, latency,10phút, các caLIVE-A/B/C/D và export giữ nguyên.
+
 ## Đối chiếu05 — tệp Giọng nói, 02/12/2026
 
 Mốc FLOW04 “chưa phát hành” bên dưới là lịch sử; PR847 đã giao runtime

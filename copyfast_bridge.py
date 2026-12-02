@@ -232,6 +232,14 @@ class CoreBridgeClient:
         # a legitimate retry as a replay.  Keep the caller-facing argument for
         # API compatibility, but mint an opaque server-side nonce per attempt.
         _ = request_id
+        if method.upper() == "GET" and normalized_path in {"/internal/v1/wallet", "/internal/v1/wallet/history"} and isinstance(params, dict):
+            _actor_raw = str(actor_id or "").strip()
+            _query_uid = params.get("user_id")
+            if isinstance(_query_uid, str) and _actor_raw == _query_uid and _actor_raw.startswith("telegram-"):
+                _bare_uid = _actor_raw[9:]
+                if _TELEGRAM_OWNER_ID_RE.fullmatch(_bare_uid):
+                    actor_id = _bare_uid
+                    params = {**params, "user_id": _bare_uid}
         body = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8") if payload is not None else b""
         # Retrying an unsafe write could create a duplicate payment, credit or
         # job. Most read-only GETs are safe to retry, but an asset download GET

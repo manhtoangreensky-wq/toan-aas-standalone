@@ -20,8 +20,20 @@ assert.equal(createHash("sha256").update(earlyRaw).digest("hex"), "be161d47eb0f9
 const early = JSON.parse(earlyRaw);
 assert.equal(early.base, "d1e8d017958423c28102a486482ba36bad2a8902");
 assert.equal(early.records.length, 4);
+const walletIdentityRaw = fs.readFileSync(new URL("../fixtures/bridge-wallet-read-identity-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+assert.equal(createHash("sha256").update(walletIdentityRaw).digest("hex"), "293a7c99a89380afc238cf3fa783e55aed61b42c2a1ae58d09c0957fcfa5de8f");
+const walletIdentity = JSON.parse(walletIdentityRaw);
+assert.equal(walletIdentity.spec, "RT-ADMISSION-PREFIX");
+assert.equal(walletIdentity.base, "01566a7e26dd866db9dbf4ac54d90ca4d245b12c");
+assert.equal(walletIdentity.file, "copyfast_bridge.py");
+const walletIdentityNew = walletIdentity.newLines.join("\n");
+const walletIdentityOld = walletIdentity.oldLines.join("\n");
 
 export function nativeLabelRecoveryHistoricalSource(source, file) {
+  if (file === walletIdentity.file && walletIdentity.markers.some(marker => source.includes(marker))) {
+    assert.equal(source.split(walletIdentityNew).length - 1, 1, "Unreviewed bridge wallet read identity source");
+    source = source.replace(walletIdentityNew, () => walletIdentityOld);
+  }
   if (file === early.file && early.records.some(row => source.includes(row.newLines.join("\n")))) {
     for (const row of [...early.records].reverse()) {
       const approved = row.newLines.join("\n");

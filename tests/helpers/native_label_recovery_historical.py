@@ -19,9 +19,20 @@ assert hashlib.sha256(EARLY_RAW).hexdigest() == "be161d47eb0f9804b215fe3bbba5361
 EARLY = json.loads(EARLY_RAW)
 assert EARLY["base"] == "d1e8d017958423c28102a486482ba36bad2a8902"
 assert len(EARLY["records"]) == 4
+WALLET_IDENTITY_RAW = (ROOT / "tests/fixtures/bridge-wallet-read-identity-history.json").read_bytes().replace(b"\r\n", b"\n")
+assert hashlib.sha256(WALLET_IDENTITY_RAW).hexdigest() == "293a7c99a89380afc238cf3fa783e55aed61b42c2a1ae58d09c0957fcfa5de8f"
+WALLET_IDENTITY = json.loads(WALLET_IDENTITY_RAW)
+assert WALLET_IDENTITY["spec"] == "RT-ADMISSION-PREFIX"
+assert WALLET_IDENTITY["base"] == "01566a7e26dd866db9dbf4ac54d90ca4d245b12c"
+assert WALLET_IDENTITY["file"] == "copyfast_bridge.py"
+WALLET_IDENTITY_NEW = "\n".join(WALLET_IDENTITY["newLines"])
+WALLET_IDENTITY_OLD = "\n".join(WALLET_IDENTITY["oldLines"])
 
 
 def native_label_recovery_historical_source(source: str, file: str) -> str:
+    if file == WALLET_IDENTITY["file"] and any(marker in source for marker in WALLET_IDENTITY["markers"]):
+        assert source.count(WALLET_IDENTITY_NEW) == 1, "Unreviewed bridge wallet read identity source"
+        source = source.replace(WALLET_IDENTITY_NEW, WALLET_IDENTITY_OLD, 1)
     if file == EARLY["file"] and any("\n".join(row["newLines"]) in source for row in EARLY["records"]):
         for row in reversed(EARLY["records"]):
             approved = "\n".join(row["newLines"])
