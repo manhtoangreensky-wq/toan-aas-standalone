@@ -47,7 +47,7 @@ for (const [index, locale] of ["vi", "en", "zh"].entries()) {
     const interleaved = freeze([rows[0], first, ...rows.slice(1), last]);
     assert.deepEqual(historical(interleaved, locale), [first, last], "Arbitrary unrelated entries are not removed");
     const base = freeze(mediaDetailCustomerCopyHistoricalSnapshot(Object.entries(messages[locale]), locale)
-      .filter(([key]) => !key.startsWith("mediaReadFeedback")));
+      .filter(([key]) => !key.startsWith("mediaReadFeedback") && key !== "voiceUi.form.staged"));
     assert.equal(historical(base, locale), base);
     assert.deepEqual(historical(freeze(Object.entries(messages[locale])), locale), base);
   });

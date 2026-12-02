@@ -8,6 +8,7 @@ import {voiceSpeedPresetLocaleHistoricalSource} from "./voice-speed-preset-local
 import {voiceNaturalGuidanceHistoricalSource} from "./voice-natural-guidance-historical.mjs";
 import {voiceLibraryNaturalHistoricalSource} from "./voice-library-natural-guidance-historical.mjs";
 import {voiceStepsNaturalHistoricalSource} from "./voice-steps-natural-guidance-historical.mjs";
+import {voiceUploadSelectionHistoricalSource} from "./voice-upload-selection-historical.mjs";
 import {voiceFlowNaturalHistoricalSource} from "./voice-flow-natural-guidance-historical.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -22,8 +23,10 @@ const current = files.map(file => voiceSpeedPresetLocaleHistoricalSource(
     voiceLibraryNaturalHistoricalSource(
       voiceStepsNaturalHistoricalSource(
         voiceFlowNaturalHistoricalSource(
-          fs.readFileSync(candidateDirectory
-            ? path.join(candidateDirectory, path.basename(file)) : path.join(root, file), "utf8"),
+          voiceUploadSelectionHistoricalSource(
+            fs.readFileSync(candidateDirectory
+              ? path.join(candidateDirectory, path.basename(file)) : path.join(root, file), "utf8"),
+            file),
           file),
         file),
       file),

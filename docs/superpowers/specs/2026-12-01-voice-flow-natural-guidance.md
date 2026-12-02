@@ -8,6 +8,21 @@ tree=`5b424b5a2e4950048cddb1a90dd0fed62d64511e`.
 Nhánh `codex/voice-flow-copy-20261201`.
 Trạng thái đầu: CONTRACT_COPY_PROPOSALS_ONLY; chưa sửa ứng dụng/test.
 
+## Trạng thái hiện hành — đã giao có giới hạn, 02/12/2026
+
+PR847 đã merge/runtime `ebd5a96712529995b062655d31f922529fc7e8a2`,
+tree `973504287de6579d20943accc05df76df218ea2f` khớp đúng HEAD đã
+kiểm `bc0f8598bf816ef05923275651fcdda54b698004`. CI46705150227
+hai nhóm thành công, thực18trang/456trường hợp/456PNG đã kiểm;
+Web-only46712496882 thành công. Runtime/source8/services3/health/
+public8+8+17 khớp; không ảnh hưởng runtime PR846 trước đó.
+
+Receipt cùng Issue689/comment7316306564 được đọc lại44033ký tự;
+PR847body7324ký tự khớp. Các mốc “chưa phát hành” bên dưới là lịch
+sử tại checkpoint; không còn gate phát hành riêng FLOW04 đang chờ.
+Hoàn tất spec này không có nghĩa fullgoal/signed-productionUI/auth/
+AX/races/device/Safari/offline/motion/provideroutput đã đạt.
+
 ## Tiền đề đã giao, không chạy lại
 
 STEPS03/PR845 đã merge/deploy Web-only và đối chiếu runtime/source/
@@ -109,8 +124,8 @@ Clone/STT giữ quyền mẫu/tệp và điều kiện báo giá/xác nhận.
 - [x] PrimaryRED→applicationtupleexact→GREEN.
 - [x] Protectedhistory/regression và Pythonno-opidentity.
 - [x] Native bounded hoặc unit-only phânloại từngkey có bằngchứng.
-- [ ] Tester/currentdocs/metadata/provenance/secret/diff.
-- [ ] MộtPR/CIartefacts/merge/Webdeploy/runtime/publicreceipt.
+- [x] Tester/currentdocs/metadata/provenance/secret/diff.
+- [x] MộtPR/CIartefacts/merge/Webdeploy/runtime/publicreceipt.
 
 Trong pha copy-only, lệnh kiểm là validator JSON/envelope/6keys thật ở
 thư mục điều phối; workerverifyNOT_RUN. Lệnh primary/history/native phải

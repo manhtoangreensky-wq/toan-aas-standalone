@@ -8,6 +8,7 @@ import pytest
 
 import tests.helpers.voice_flow_natural_guidance_historical as helper_mod
 from tests.helpers.voice_flow_natural_guidance_historical import voice_flow_natural_historical_source
+from tests.helpers.voice_upload_selection_historical import voice_upload_selection_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_FILE = "static/portal/portal-i18n.js"
@@ -62,7 +63,10 @@ def _base_source() -> str:
 
 @lru_cache(maxsize=1)
 def _current_source() -> str:
-    return (ROOT / TARGET_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    return voice_upload_selection_historical_source(
+        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+        TARGET_FILE,
+    ).replace("\r\n", "\n")
 
 
 @lru_cache(maxsize=1)
@@ -138,7 +142,10 @@ def test_fixture_integrity() -> None:
 
 
 def test_real_current_restores_exact_git_base() -> None:
-    raw_current = (ROOT / TARGET_FILE).read_bytes().decode("utf-8")
+    raw_current = voice_upload_selection_historical_source(
+        (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+        TARGET_FILE,
+    )
     current, base = _current_source(), _base_source()
     assert _sha256(base) == BASE_SOURCE_SHA256 and _sha256(current) == CURRENT_SOURCE_SHA256 and current != base
     restored_raw = voice_flow_natural_historical_source(raw_current, TARGET_FILE)

@@ -77,11 +77,11 @@ for (const locale of LOCALES) {
     // independently checks all38 reviewed rows and the complete physical files.
     const current = Object.fromEntries(mediaCollectionHistoricalSnapshot(Object.entries(clone(now.messages[locale])), locale)),
       previous = clone(old.messages[locale]);
-    assert.deepEqual(Object.keys(current).filter(key => !Object.hasOwn(previous, key)).sort(), [...KEYS].sort());
+    assert.deepEqual(Object.keys(current).filter(key => !Object.hasOwn(previous, key) && key !== "voiceUi.form.staged").sort(), [...KEYS].sort());
     assert.deepEqual(Object.keys(previous).filter(key => !Object.hasOwn(current, key)), []);
     for (const family of TARGETS) assert.equal(current[keyFor(family)], COPY[locale][family]);
     assert.equal(current[KEYS[3]], COPY[locale].suffix);
-    for (const key of KEYS) delete current[key];
+    for (const key of [...KEYS, "voiceUi.form.staged"]) delete current[key];
     assert.deepEqual(current, previous, "Every unrelated catalogue value remains BASE-exact");
     assert.deepEqual(Object.keys(now.messages[locale]).filter(key => key.startsWith("sharedSelect.")).sort(), [...KEYS].sort());
   });

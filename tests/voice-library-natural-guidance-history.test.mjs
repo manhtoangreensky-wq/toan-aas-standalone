@@ -10,6 +10,7 @@ import {
   voiceLibraryNaturalHistoricalSource as inverse,
   voiceLibraryNaturalHistoricalSnapshot as snapshot,
 } from "./helpers/voice-library-natural-guidance-historical.mjs";
+import { voiceUploadSelectionHistoricalSource } from "./helpers/voice-upload-selection-historical.mjs";
 import { voiceFlowNaturalHistoricalSource } from "./helpers/voice-flow-natural-guidance-historical.mjs";
 import { voiceStepsNaturalHistoricalSource } from "./helpers/voice-steps-natural-guidance-historical.mjs";
 
@@ -23,7 +24,10 @@ const fixture = JSON.parse(rawFixture);
 const OWNED_FILE = fixture.file;
 const currentLF = voiceStepsNaturalHistoricalSource(
   voiceFlowNaturalHistoricalSource(
-    fs.readFileSync(path.join(ROOT, OWNED_FILE), "utf8"),
+    voiceUploadSelectionHistoricalSource(
+      fs.readFileSync(path.join(ROOT, OWNED_FILE), "utf8"),
+      OWNED_FILE,
+    ),
     OWNED_FILE,
   ),
   OWNED_FILE,

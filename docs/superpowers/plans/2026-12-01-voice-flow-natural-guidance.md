@@ -17,6 +17,14 @@ existing isolated Chrome native runner; existing GitHub/VPS Web-only pipeline.
 
 **Spec:** `../specs/2026-12-01-voice-flow-natural-guidance.md`.
 
+**Current delivery:** PR847 merged and Web-only deployed at
+`ebd5a96712529995b062655d31f922529fc7e8a2`; exact tested tree
+`973504287de6579d20943accc05df76df218ea2f`. CI46705150227 and
+actual18page/456record/456PNG proof passed; deploy46712496882,
+runtime8hash/3services/health/public8+8+17 passed. SameIssue689
+comment7316306564 readback44033chars and PRbody7324chars exact.
+The broader goal remains open and Motion LAST.
+
 ## Global constraints
 
 - BASEe05f3a3410ad5c562016d7c36e51c2eff9569e54, appLF72619342af3792eba5556ed89aa60aef129263911c59a2ef367bdd33230810de.
@@ -145,10 +153,10 @@ keep their own command/count ledger, not duplicate-counted.
 - [x] Do not seed an engine success/flow/output merely to make report keys
   visible; mark unit-only keys honestly. Protect source/head/tree/hostPOST/
   stoppedhost/actualPNGhash evidence and crop/overlay limits.
-- [ ] Currentops/original-feature/Tester/metadata/provenance/review/secret/diff.
-- [ ] OnePR, exactHEADCI and actual18/456/PNGartefacts before merge; exacttree,
+- [x] Currentops/original-feature/Tester/metadata/provenance/review/secret/diff.
+- [x] OnePR, exactHEADCI and actual18/456/PNGartefacts before merge; exacttree,
   Web-only exactmergeSHAdeploy, runtime/source/services/health/public receipt.
-- [ ] Update sameIssue689 and masterledger, leave broaderauth/AX/device/
+- [x] Update sameIssue689 and masterledger, leave broaderauth/AX/device/
   Safari/offline/signedproduction and wholegoal open; MotionLAST.
 
 No application/test/helper implementation is supplied by Root in this plan:
