@@ -10467,7 +10467,7 @@
         "copyfast_admin_document_archive.py",
         "copyfast_admin_erp_navigation.py"
       ],
-      "occurrences": 1287,
+      "occurrences": 1288,
       "provider": "PayOS"
     },
     {
@@ -13220,7 +13220,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1482,
+      "line": 1512,
       "methods": [
         "GET"
       ],
@@ -13229,7 +13229,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1482,
+      "line": 1512,
       "methods": [
         "GET"
       ],
@@ -18871,9 +18871,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 799,
-  "source_files_scanned": 799,
-  "source_fingerprint_sha256": "3bbc0f989c30da2204ecd9588a61b2a116d717031ce753039b5c4ea2500845e9",
+  "source_files_discovered": 801,
+  "source_files_scanned": 801,
+  "source_fingerprint_sha256": "7e34a2e124e64aaeb8adbe44926d7406a3099f5f4280765b0358d890c6322293",
   "source_root": "repository-root",
   "ui_path_references": [
     {

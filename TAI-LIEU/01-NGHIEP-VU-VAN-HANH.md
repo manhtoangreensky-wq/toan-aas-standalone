@@ -4968,3 +4968,29 @@ Nhóm83observations có76pass/7harnessfail do thiếu dependencydịch trong
 test trích renderer; giữassertions, phục hồi56/56.16Pythonhistorical,
 compile/syntax/diffđạt; reviewC0/I0/M0. Cổng CI/merge/deploy/runtime/
 asset/receipt riêng của ứng viên còn chờ, không nhận đã lên web.
+
+## SubDub trực tiếp — export nhiều worker, 03/12/2026
+
+Runtime trước bản sửa này: Web `80d18067`, Bot `bd17f16f`, worker
+`917155b1`; kiểm SSH 02/12/2026 20:27:52 UTC, nguồn sạch và các dịch vụ
+active/running/NRestarts=0. Đây không phải bằng chứng nghiệm thu toàn luồng.
+
+Một phiên NASA đã lưu 10 cue cuối trong SQLite nhưng GET SRT/VTT lặp qua
+hai worker trả xen kẽ 10 cue và rỗng/header-only. `_get_or_load_session`
+ưu tiên cache riêng của tiến trình, nên HTTP 200 không chứng minh export đủ.
+Ứng viên chỉ sửa `export_session_subtitles`: đọc snapshot transcript mới từ
+SQLite, giữ snapshot RAM nếu có committed sequence mới hơn, không thay đối
+tượng session/ingress/counter hoặc ghi lại dữ liệu khi export. Owner được
+kiểm ở cả cache và hàng DB. Shared loader, stream, Stop, settlement, giá,
+wallet, ASR/dịch/TTS và mọi engine khác giữ nguyên.
+
+Nghiệm thu local: Git BASE nạp nguyên mã trong bộ nhớ cho 8 lỗi export mới,
+79 ca còn lại đạt; candidate đạt 107 Python và 13 subtest, 26 Node. Ba cảnh
+báo dependency Python được giữ, không hạ assertion/pin cũ. Đây là unit và
+contract QA, chưa phải CI/merge/deploy/live. Case và gate phát hành:
+`KIEM-THU/PHIEN-RT-EXPORT-MULTIWORKER-20261203.md`.
+
+Lượt Codex Web mới nhất accepted 18:42:11 UTC và disconnect 19:25:46 UTC;
+journal ghi reconnectable detach, DB vẫn active. Không suy “active” là
+socket còn chạy hoặc tự thêm idle timeout. 43 block settled, 653 bridge
+success và 12 cue không đủ chứng minh hoàn tất video/chất lượng/độ trễ.

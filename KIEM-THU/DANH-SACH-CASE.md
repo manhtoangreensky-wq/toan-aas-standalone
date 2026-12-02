@@ -2514,3 +2514,18 @@ Phiên: [MEMBERSHIP-PLAIN-LANGUAGE-20261111](PHIEN-MEMBERSHIP-PLAIN-LANGUAGE-202
 | D108-READABLE | nặng | 12viewVIENZH/sángtối375/1440 | Text≥4,5/focus≥3,target44,0overflow/error/external | Browser5220samples,min5,0856/focus5,8601 |
 | D108-PROTECTED | nặng | SoBASE+exactrecords,source/provenance | Mộtappfile;auth/API/Bot/tiền/data/CSS/motionheld | Afterhash6ca65ab5…c74b1a6;QA2/2recovery |
 | D108-DELIVERY | nặng | ExactCI→merge/tree→Webdeploy→runtime/assets/receipt | Từnggateđộc lập;khôngclaimsignedUI từassets | CHƯA PUSH/PHÁT HÀNH |
+
+## RT-STOP-DIAGNOSTICS / RT-EXPORT-MULTIWORKER — Issue #675
+
+Nguồn case và evidence: [phiên kiểm thử riêng](PHIEN-RT-EXPORT-MULTIWORKER-20261203.md).
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTEXP-CACHE | nặng | Persist cue thật trên SQLite QA, cache cũ ở 5 trạng thái | SRT/VTT giữ đủ cue DB | 5 behavioral cases |
+| RTEXP-PARTIAL | nặng | Cache chỉ có cue đầu, DB có cue sau | Không mất cue sau | Behavioral test |
+| RTEXP-ACTIVE | nặng | Active RAM có committed cue mới hơn DB | Cue mới giữ; object/state/ingress/counters không đổi | Behavioral preservation |
+| RTEXP-OWNER | chặn-bán-hàng | Request khác owner, cả cache/DB owner conflict | 403, không lộ transcript | 2 owner cases |
+| RTEXP-READONLY | nặng | Export chỉ từ DB, hoặc row vắng/DB lỗi | Không ghi registry; fallback cache đúng khi có | 3 fallback/side-effect cases |
+| RTEXP-HISTORY | nặng | Đảo đúng block sửa, thử xóa/lặp/sai predicate/owner/query/state/marker | Nguồn ngoài export bằng BASE, pin cũ giữ | Python8 + Node8 history cases |
+| RTEXP-DELIVERY | nặng | CI exact-head → merge/tree → Web-only deploy/runtime | Không đưa Bot/worker/engine delta lên | CHƯA TRIỂN KHAI |
+| RTEXP-LIVE | nặng | Đọc export chính chủ nhiều lần sau deploy, parse artifacts thật | SRT/VTT cùng cue/timeline, không provider retry | CHƯA KIỂM |

@@ -28,8 +28,18 @@ assert.equal(walletIdentity.base, "01566a7e26dd866db9dbf4ac54d90ca4d245b12c");
 assert.equal(walletIdentity.file, "copyfast_bridge.py");
 const walletIdentityNew = walletIdentity.newLines.join("\n");
 const walletIdentityOld = walletIdentity.oldLines.join("\n");
+const exportRaw = fs.readFileSync(new URL("../fixtures/realtime-export-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+assert.equal(createHash("sha256").update(exportRaw).digest("hex"), "92bc5ff93fac95efd748330774d25eeebf2c6883143273bf57c286f88d47ea51");
+const exportReview = JSON.parse(exportRaw);
+const exportNew = exportReview.newLines.join("\n");
+const exportOld = exportReview.oldLines.join("\n");
 
 export function nativeLabelRecoveryHistoricalSource(source, file) {
+  if (file === exportReview.file && exportReview.markers.some(marker => source.includes(marker))) {
+    assert.equal(source.split(exportNew).length - 1, 1, "Unreviewed realtime export snapshot source");
+    for (const marker of exportReview.markers) assert.equal(source.split(marker).length - 1, 1, "Duplicate realtime export snapshot source");
+    source = source.replace(exportNew, () => exportOld);
+  }
   if (file === walletIdentity.file && walletIdentity.markers.some(marker => source.includes(marker))) {
     assert.equal(source.split(walletIdentityNew).length - 1, 1, "Unreviewed bridge wallet read identity source");
     source = source.replace(walletIdentityNew, () => walletIdentityOld);
