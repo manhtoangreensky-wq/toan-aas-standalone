@@ -1,5 +1,21 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu05A — độ đọc thông báo tệp Voice, 02/12/2026
+
+Nguồn gốc: `docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md`
+và shared file-field renderer. PR850 đã giao đúng câu giữ tệp VI/EN/ZH;
+những đoạn phía dưới nói05chưa phát hành là lịch sử.
+
+| Chức năng gốc | Hiện trạng đã đo | Điều chỉnh05A |
+|---|---|---|
+| Giữ và đếm tệp của biểu mẫu STT/Clone |05đã có thông báo theo locale, nhưng10px và tương phản sáng1.7334 | Chỉ tăng độ đọc bằng rule CSS hẹp |
+| Dùng cùng renderer file với workspace khác | Document Translate/Audio Hub cũng dùng class staged | Giữ shared rule, đối chiếu CSS probe ngoài Voice |
+| Quyền và báo giá do trạng thái thật quyết định | STT và Clone có thể khác enabled-state | Giữ nguyên từng route, không giả tất cả bị khóa |
+| Kết quả xử lý âm thanh thật | Kiểm chữ bằng IDgiả không chứng minh upload/provider/E2E | Không thay kết luận bằng CI/HTTP200 |
+
+Phiên05A có108ca được định nghĩa và36ảnh dự kiến; chưa gọi đó là số ca
+đã đạt trước khi có output. Chưa sửa chức năng hoặc tài liệu gốc.
+
 ## SubDub — định danh đọc ví canonical, 02/12/2026
 
 Nguồn gốc: plan `2026-11-30-subdub-realtime-recovery-handoff.md`, RT-02/

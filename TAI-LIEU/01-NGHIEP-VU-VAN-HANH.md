@@ -1,5 +1,21 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Giọng nói — câu chữ05 đã giao, độ đọc05A đang kiểm, 02/12/2026
+
+PR850 đã merge/deploy và kiểm câu chữ trong Chrome có phiên đăng nhập.
+Báo cáo cũ “chờ đăng nhập” đã được đính chính; Dashboard vẫn mở.
+Mốc VPS mới nhất của lượt05A là `80d180677cdec3859fae6c868e868bd75dabc818`,
+bao gồm PR851. Thông báo giữ tệp ở STT/Clone vẫn dùngstyle10px,
+tương phản nền sáng đo được1.7334. Đây là phần còn thiếu sau phạm vi
+câu chữ05, không phải lỗi upload hay kết quả của nhà cung cấp.
+
+05A chỉ đề xuất tăng chữ lên14px, line-height1.6 và dùng màu chữ theo
+theme trong đúng hai form. Không đổi tệp giữ trong RAM, số tệp, quyền
+STT/Clone, báo giá/xác nhận, phí hoặc dữ liệu. Phiên kiểm độc lập:
+`KIEM-THU/PHIEN-VOICE-NOTICE-READABILITY-20261202.md`; Issue689.
+Chưa có bằng chứng GREEN/CI/deploy/live cho05A ở mốc tài liệu này.
+Các đoạn “05chưa giao” bên dưới là lịch sử trước PR850.
+
 ## SubDub — chặn đọc ví đã tái hiện trên trình duyệt, 02/12/2026
 
 Runtime đã đối chiếu độc lập: Web `01566a7e` từ PR849, Bot `6ee5eda3`,
