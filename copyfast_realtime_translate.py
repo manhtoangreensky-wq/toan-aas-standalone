@@ -1448,7 +1448,37 @@ async def export_session_subtitles(
 ) -> Dict[str, Any]:
     """Exports transcript as SRT or WebVTT subtitles, enforcing owner scope (EXPORT_OWNER_AUTH)."""
     owner_id = str(account.get("id") or account.get("account_id") or "").strip()
-    session = _get_or_load_session(session_id)
+    session = _ACTIVE_SESSIONS.get(session_id)
+    if session is not None and str(session.config.owner_id) != owner_id:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden: session belongs to another owner")
+
+    # Export a detached snapshot, never replacing a live worker's session/counters.
+    if _db_persistence_enabled():
+        try:
+            from copyfast_db import read_transaction
+
+            with read_transaction() as conn:
+                row = conn.execute(
+                    """SELECT owner_id, last_processed_seq, segments_json
+                       FROM realtime_translate_sessions WHERE session_id=?""",
+                    (session_id,),
+                ).fetchone()
+            if row:
+                if str(row[0]) != owner_id:
+                    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden: session belongs to another owner")
+                if session is None or int(row[1] or 0) >= session.last_processed_seq:
+                    snapshot = RealtimeTranslateSession(
+                        session_id, RealtimeSessionConfig(owner_id=owner_id),
+                    )
+                    snapshot.segments = [
+                        RealtimeTranscriptSegment(**entry)
+                        for entry in json.loads(row[2] or "[]")
+                    ]
+                    session = snapshot
+        except HTTPException:
+            raise
+        except Exception:
+            logger.debug("Realtime export snapshot unavailable; preserving cached transcript")
     if not session:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found")
     if str(session.config.owner_id) != owner_id:
