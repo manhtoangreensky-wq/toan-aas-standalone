@@ -1,5 +1,25 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub realtime — kết quả thật và chẩn đoán dừng, 02/12/2026
+
+Web PR848 đã merge/deploy `fe0ec622`; Bot `6ee5eda3`, worker `917155b1`
+giữ nguyên. Lượt NASA thật nhận WSS lúc 03:32:49 +07, phát nguồn một lần
+03:34:33 +07, có 6 đoạn dịch lưu/xuất SRT, nhưng dừng 03:35:02 +07
+trước khi hết nguồn. 133400ms input có cả preroll, không phải thời lượng lời
+nói. Hai đoạn cắt “black holes” dịch sai nghĩa; tiếng Việt nghe được chưa xác
+nhận. API status trả 0 trong khi DB/export có 6 cue là lỗi riêng, chưa xác định
+gây dừng. Capture/login không còn là chốt đang chờ của lượt test này.
+
+Ứng viên RT-STOP-DIAGNOSTICS chỉ thêm warning với mã hữu hạn, loại sự kiện
+cuối, cờ complete và số pending chặn ở 4. Không ghi ID/nội dung/audio/URL/
+token/exception/traceback. Không đổi event, fail-closed, 2 active/4 pending,
+provider/engine, auth, ví hay accounting. Baseline 8 lỗi/2 đạt; sau thêm log,
+74 test và 4 subtest đạt, 3 cảnh báo dependency cũ. Chưa CI/deploy ứng viên.
+Chỉ test thật tiếp sau khi đưa chẩn đoán lên đúng runtime; không replay mù.
+
+Nguồn chi tiết: `docs/reports/SUBDUB_STOP_DIAGNOSTICS_20261202.md`;
+Issue675 và checkpoint PR836 giữ nguyên, không mở tracker trùng.
+
 ## Mốc mới nhất — trạng thái và kết quả Giọng nói, 02/12/2026
 
 Bản Web đã xác minh ở lần phát hành trước là PR845, merge/runtime

@@ -10,7 +10,7 @@
     {
       "file": "copyfast_realtime_pipeline.py",
       "kind": "create_task",
-      "line": 43,
+      "line": 56,
       "target": "<dynamic>"
     },
     {
@@ -1672,13 +1672,13 @@
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 164,
+      "line": 173,
       "target": "segment"
     },
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 238,
+      "line": 247,
       "target": "segment"
     },
     {
@@ -18871,9 +18871,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 794,
-  "source_files_scanned": 794,
-  "source_fingerprint_sha256": "5067a2c963755913bd197e0022541fd56be716a4b158a267fce0b50366aab2eb",
+  "source_files_discovered": 795,
+  "source_files_scanned": 795,
+  "source_fingerprint_sha256": "4f4228719703255703ffbd95c2eecadd2b1f9d2d8c7463c912b91de561b042b8",
   "source_root": "repository-root",
   "ui_path_references": [
     {

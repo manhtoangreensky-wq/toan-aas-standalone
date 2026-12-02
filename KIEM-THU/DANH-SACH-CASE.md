@@ -1,5 +1,19 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT-STOP-DIAGNOSTICS — 02/12/2026, Issue675
+
+Nguồn: [báo cáo hẹp](../docs/reports/SUBDUB_STOP_DIAGNOSTICS_20261202.md).
+Sửa case phải sửa nguồn trước; dùng tracker/checkpoint hiện hữu.
+
+| Case | Mức | Điều kiện đạt | Bằng chứng tại source checkpoint |
+|---|---|---|---|
+| RT-STOP-CAUSE | nặng | Lỗi trước/sau STT, dịch, TTS có một warning mã hữu hạn và media-event cuối | 4 ca thực thi pipeline thật, in-memory transport |
+| RT-STOP-PRIVATE | chặn | Exception/code lạ không ghi ID/text/token/URL/traceback; chỉ UNCLASSIFIED | Sentinel privacy; không exc_info |
+| RT-STOP-CLEAN | nặng | Thành công/hủy không log failure; không đổi commit, public error, close/persist | 2 ca success/cancel và 3 terminal gateway |
+| RT-STOP-REGRESSION | nặng | Không đổi 2 active/4 pending, claims, wallet/accounting, transport/auth | 74 test + 4 subtest đạt; diff/semantic comparator riêng |
+| RT-STOP-DELIVERY | chặn | Exact-head CI, merge/tree, Web-only deploy và runtime đúng | Chưa thực hiện ở checkpoint nguồn |
+| RT-STOP-LIVE | chặn | Một replay hữu hạn sau deploy xác định first stop; không suy từ HTTP200 | Chưa chạy; không báo toàn bộ realtime PASS |
+
 ## VNF — trạng thái và kết quả Giọng nói, 02/12/2026
 
 Nguồn `PHIEN-VOICE-FLOW-NATURAL-20261202.md`, cùng Issue689.

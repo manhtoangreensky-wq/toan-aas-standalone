@@ -5,6 +5,7 @@ import asyncio
 import base64
 from collections import deque
 import json
+import logging
 import struct
 
 from fastapi import WebSocketDisconnect
@@ -15,6 +16,11 @@ from copyfast_realtime_stream import iter_realtime_events
 
 _GATEWAYS = {}
 _MEDIA_EVENTS = {"stt.final", "translation.final", "tts.audio"}
+_LOGGER = logging.getLogger(__name__)
+_FAILURE_CODES = frozenset({
+    "REALTIME_BACKPRESSURE", "REALTIME_PROCESSING_FAILED",
+    "INVALID_AUDIO_FRAME", "INSUFFICIENT_FUNDS",
+})
 
 
 class _SessionGateway:
@@ -140,6 +146,9 @@ class _SessionGateway:
         rt._persist_realtime_session(session)
 
     async def failure(self, segment, code):
+        safe_code = code if type(code) is str and code in _FAILURE_CODES else "UNCLASSIFIED"
+        _LOGGER.warning("realtime_session_failure code=%s pending=%d",
+                        safe_code, min(self.pipeline.pending_count, 4))
         self.session.fail(code)
         await self.pipeline.close()
         await self.emit({
