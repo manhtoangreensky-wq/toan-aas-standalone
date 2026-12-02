@@ -1,5 +1,32 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub — chặn đọc ví đã tái hiện trên trình duyệt, 02/12/2026
+
+Runtime đã đối chiếu độc lập: Web `01566a7e` từ PR849, Bot `6ee5eda3`,
+worker `917155b1`. CI46770817516 và Web deploy46778718116 đạt; SSH xác minh
+nguồn sạch, dịch vụ active/running, NRestarts0. Các dòng chẩn đoán “chưa
+CI/deploy” bên dưới là lịch sử; điều đó không đồng nghĩa SubDub đã đạt live.
+
+Lượt kiểm tiếp trên Chrome thật dừng ở điều kiện đọc ví:1lần Start,
+0create-session POST,0WebSocket. Ví và lịch sử ví trả
+`CORE_BRIDGE_UNAUTHORIZED`. Không có job/provider hoặc thay đổi ví.
+Kiểm tra chỉ đọc đúng phiên cho thấy Web ký mã có tiền tố `telegram-`,
+trong khi Bot bỏ tiền tố trước khi kiểm chữ ký: cách gửi hiện tại401/
+SIGNATURE_INVALID; cùng chủ thể theo định dạng canonical200/oktrue.
+Không sửa cấu hình, tài khoản, quyền hoặc số dư để vượt điều kiện.
+
+Ứng viên RT-ADMISSION-PREFIX thêm8dòng, chỉ chuẩn hóa actor/target trùng
+nhau trên GET wallet/history và suffix mã số hợp lệ. Yêu cầu ghi, target
+khác actor, mã sai định dạng và route khác giữ nguyên.8test mới:trước sửa
+2lỗi/6đạt; sau áp dụng cùng bộ nền104đạt/3cảnh báo dependency. Chưa CI/
+merge/deploy ứng viên này. Bộ bảo vệ nguồn lịch sử được giữ nguyên và
+cần đối chiếu hữu hạn riêng trước push. Owner cho phép ngoại lệ cục bộ
+để tệp bridge cũ từ507thành515dòng, không mở refactor ngoài lỗi.
+
+Nguồn kiểm: `KIEM-THU/PHIEN-SUBDUB-WALLET-READ-IDENTITY-20261202.md`;
+plan `2026-12-02-subdub-wallet-read-identity.md`, Issue675.
+Sau phát hành phải kiểm lại ví từ chính Studio rồi mới tiếp tục bài NASA.
+
 ## SubDub realtime — kết quả thật và chẩn đoán dừng, 02/12/2026
 
 Web PR848 đã merge/deploy `fe0ec622`; Bot `6ee5eda3`, worker `917155b1`

@@ -1,0 +1,25 @@
+{
+  "spec": "RT-ADMISSION-PREFIX",
+  "base": "01566a7e26dd866db9dbf4ac54d90ca4d245b12c",
+  "file": "copyfast_bridge.py",
+  "markers": [
+    "_actor_raw",
+    "_bare_uid"
+  ],
+  "oldLines": [
+    "        _ = request_id",
+    "        body = json.dumps(payload, separators=(\",\", \":\"), ensure_ascii=False).encode(\"utf-8\") if payload is not None else b\"\""
+  ],
+  "newLines": [
+    "        _ = request_id",
+    "        if method.upper() == \"GET\" and normalized_path in {\"/internal/v1/wallet\", \"/internal/v1/wallet/history\"} and isinstance(params, dict):",
+    "            _actor_raw = str(actor_id or \"\").strip()",
+    "            _query_uid = params.get(\"user_id\")",
+    "            if isinstance(_query_uid, str) and _actor_raw == _query_uid and _actor_raw.startswith(\"telegram-\"):",
+    "                _bare_uid = _actor_raw[9:]",
+    "                if _TELEGRAM_OWNER_ID_RE.fullmatch(_bare_uid):",
+    "                    actor_id = _bare_uid",
+    "                    params = {**params, \"user_id\": _bare_uid}",
+    "        body = json.dumps(payload, separators=(\",\", \":\"), ensure_ascii=False).encode(\"utf-8\") if payload is not None else b\"\""
+  ]
+}
