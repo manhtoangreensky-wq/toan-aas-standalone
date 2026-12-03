@@ -1,5 +1,12 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên realtime Stop — 03/12/2026
+
+Đọc`PHIEN-RT-PLAYBACK-STOP-20261203.md`;chỉ fixture local provider-free.
+ContextPR1480/854đãgiao,khôngchạylạichỉđểcộngsố. Kiểm audio chưadecode,
+Stop trùng/đóng chậm/successor/oldsocket vàlate settlement;không gọi dịchvụ,
+đổi ví/ENV hoặc dùngâmthanhprivate. Live/loa thật/latency có gate riêng.
+
 ## Phiên SubDub context — 03/12/2026
 
 Đọc `PHIEN-RT-CONTEXT-20261203.md`; dùng Issue675, mẫu issue và nhãn

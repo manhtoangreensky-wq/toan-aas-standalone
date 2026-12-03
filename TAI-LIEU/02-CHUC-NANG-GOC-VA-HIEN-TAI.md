@@ -1,5 +1,16 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## SubDub Stop — đối chiếu03/12/2026
+
+Plan30/11mục7 yêu cầu:“Stop kết thúc capture/playback/phiên đúng chính sách”.
+Nguồn cũ dừng capture/socket nhưng không đóng playback context hoặc chặn
+decode/oldsocketTTS;fixture1đạt/4lỗi đã chứng minh thiếu hành vi đó.
+Candidate chỉ khép lifecycle:detach/close/reset,identity fence,single-flight
+Stop vàchặnStarttrongStop.50test+review10đạt;không đổi tính phí/route.
+ContextPR1480/854đãgiao,khônglàm lại. Close-reject fixture không chứng minh
+loa đã im khi thiết bị từ chối close;decodeordercùngrun vàquality/latency/
+controls/LIVE-A/B/C/D còn mở. Không hạ tiêu chí gốc hoặc nhận candidate live.
+
 ## Đối chiếu SubDub context/admission — 03/12/2026
 
 Nguồn gốc: `docs/superpowers/plans/2026-11-30-subdub-realtime-recovery-handoff.md`,

@@ -1,5 +1,14 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT-PLAYBACK-STOP-20261203 — cùng Issue675/RT-AUDIO-CLARITY
+
+Nguồn Tester:`PHIEN-RT-PLAYBACK-STOP-20261203.md`;không mở trackertrùng.
+Case PS1:actualprocessor/socket/DOM/decode kiểm normal;PS2:Stop close/reset;
+PS3:pendingdecode sauStop/successor vàoldsocket bị chặn;PS4:mutegiữa decode;
+PS5:closereject cleanup;PS6:Stopchồng/StarttrongStop không tạo phiênsớm;
+PS7:late settlement vẫn hiện.10case executable đạt trong nhóm50.
+PS-LIVE vẫn mở:physicalplayback/Stop thật,không suy từ fixture Node.
+
 ## RT-CONTEXT-WEB-20261203 — Issue675, cùng RT-AUDIO-CLARITY
 
 Phiên READY: `PHIEN-RT-CONTEXT-20261203.md`. Sửa case tại đây trước;

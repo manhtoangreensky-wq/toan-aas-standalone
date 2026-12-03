@@ -1,5 +1,20 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub — Stop/callback audio, candidate03/12/2026
+
+Context đã giao:BotPR1480/runtimec444efa,WebPR854/runtime5a381a8,
+worker917155b1 giữ nguyên;SSH02:34:09Z sạch,3dịch vụactive/NRestarts0.
+Ứng viên tiếp theo chỉ sửa clientStudio:Stop đóng/detach playback,reset
+lịch phát;callback decode giữ identity context,oldsocket không phát vào
+phiên mới. Stop chồng nhau dùng chung một promise;Start chờ Stop xong.
+Không đổi provider/engine/route/voice/ví/ENV hoặc settlement/status events.
+
+Actual-IIFE fixture trên nguồn cũ:normal1đạt,4lỗi lifecycle;review tái
+hiện thêm2race đóng chậm trước sửa. Sau sửa:50testgồm10mới+23readiness/
+capture+17history đều đạt;reviewđộc lập10đạt,0must-fix. Đây là software
+fixture,không phải nghe loa thật. Candidate chưaCI/deploy/livetại mốc này.
+Đọc`KIEM-THU/PHIEN-RT-PLAYBACK-STOP-20261203.md`;Issue675 giữ master.
+
 ## SubDub realtime — context/admission, 03/12/2026
 
 Mốc runtime được kiểm gần nhất: Web `37dddba7`, Bot `bd17f16f`,
