@@ -16483,7 +16483,7 @@
     ["action.continue", "Tiếp tục", "Continue", "继续"],
     ["action.confirm", "Xác nhận tạo nhạc", "Confirm music creation", "确认创建音乐"],
     ["action.confirmPrompt", "Tạo nhạc theo lựa chọn và báo giá đã xem?", "Create music using the settings and quote you reviewed?", "按已查看的设置和报价创建音乐？"],
-    ["action.waiting", "Chưa thể xác nhận xử lý trong phiên này.", "Processing cannot be confirmed in this session yet.", "当前会话尚不能确认处理。"],
+    ["action.waiting", "Hiện chưa thể xác nhận yêu cầu này.", "This request cannot be confirmed yet.", "目前暂无法确认此请求。"],
     ["step.input.title", "Mô tả ý tưởng", "Describe your idea", "描述创意"],
     ["step.input.description", "Nêu mục tiêu, phong cách, cảm xúc và bối cảnh sử dụng.", "Describe the goal, style, mood and intended use.", "说明目标、风格、情绪和使用场景。"],
     ["step.options.title", "Chọn thông số", "Choose options", "选择参数"],
@@ -16543,7 +16543,7 @@
     ["report.delivery", "Bàn giao", "Delivery", "交付"],
     ["report.deliveryReady", "Sẵn sàng", "Ready", "已准备"],
     ["report.deliveryPending", "Chưa sẵn sàng", "Not ready", "未准备"],
-    ["report.reason", "Thông tin máy chủ", "Server information", "服务器信息"],
+    ["report.reason", "Thông tin bổ sung", "Additional information", "补充信息"],
     ["report.state.guarded", "Chưa xác minh", "Not verified", "尚未验证"],
     ["report.state.queued", "Đang xếp hàng", "Queued", "排队中"],
     ["report.state.processing", "Đang xử lý", "Processing", "处理中"],
@@ -16563,13 +16563,13 @@
     ["form.draft", "Soạn mô tả và lưu bản nháp để tiếp tục sau.", "Write a description and save a draft to continue later.", "填写描述并保存草稿，稍后继续。"],
     ["form.processingNote", "Chỉ bắt đầu xử lý sau khi bạn xác nhận báo giá.", "Processing starts only after you confirm the quote.", "确认报价后才开始处理。"],
     ["form.draftNote", "Lưu bản nháp chưa tạo âm thanh hoặc trừ Xu.", "Saving a draft does not create audio or spend Xu.", "保存草稿不会生成音频或扣除 Xu。"],
-    ["form.guardedNote", "Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.", "Fields stay locked until the server grants the required capability.", "在服务器提供所需能力前，字段保持锁定。"],
+    ["form.guardedNote", "Các lựa chọn đang bị khóa hiện chưa thể sử dụng.", "Locked options cannot be used at the moment.", "当前锁定的选项暂无法使用。"],
     ["field.brief.label", "Mô tả âm nhạc", "Music brief", "音乐说明"],
     ["field.brief.placeholder", "Mục tiêu, phong cách, cảm xúc, nhạc cụ và bối cảnh sử dụng…", "Goal, style, mood, instruments and intended use…", "目标、风格、情绪、乐器和使用场景…"],
     ["field.brief.help", "Không yêu cầu mô phỏng nghệ sĩ, bài hát hoặc giai điệu có bản quyền.", "Do not request an imitation of an artist, song or copyrighted melody.", "不要要求模仿艺人、歌曲或受版权保护的旋律。"],
     ["field.tier.label", "Gói chất lượng", "Quality tier", "质量档位"],
     ["field.tier.empty", "Chọn gói chất lượng", "Choose a quality tier", "选择质量档位"],
-    ["field.tier.help", "Giá và khả năng chỉ được lấy từ báo giá máy chủ; Web không tự tính Xu.", "Price and capability come from the server quote; the Web App never calculates Xu.", "价格和能力来自服务器报价；网页不会自行计算 Xu。"],
+    ["field.tier.help", "Chọn gói để xem báo giá Xu trước khi xác nhận.", "Select a tier to see the Xu quote before confirming.", "选择套餐后，可在确认前查看 Xu 报价。"],
     ["field.mode.label", "Loại sản phẩm", "Product type", "产品类型"],
     ["field.mode.help", "Đổi loại sản phẩm vẫn giữ mô tả và các lựa chọn của bạn.", "Changing the product type keeps your description and choices.", "更改产品类型会保留描述与选项。"],
     ["field.vocal_mode.label", "Kiểu giọng hát", "Vocal mode", "演唱方式"],
@@ -17655,11 +17655,11 @@
     ["lane.saved.title","Giọng đã lưu","Saved voices","已保存语音"],
     ["lane.saved.description","Dùng lại hồ sơ đã được máy chủ xác nhận thuộc tài khoản của bạn.","Reuse profiles the server has confirmed belong to your account.","重复使用服务器确认属于您账户的档案。"],
     ["lane.add.title","Thêm giọng","Add a voice","添加语音"],
-    ["lane.add.description","Gửi mẫu giọng để xin kiểm tra quyền; chưa tạo tệp hoặc mở dịch vụ clone.","Submit a voice sample for rights review; no file or cloning service is created here.","提交语音样本以审核使用权；此处不会生成文件或启用克隆服务。"],
+    ["lane.add.description","Chỉ gửi mẫu giọng để kiểm tra quyền và điều kiện sử dụng; bước này chưa tạo âm thanh hoặc mở tính năng nhân bản giọng.","Submit a voice sample for rights and eligibility review only; this does not create audio or enable voice cloning.","仅用于提交语音样本以审核使用权和资格；不会生成音频或启用语音克隆。"],
     ["lane.open","Mở khu vực","Open workspace","打开工作区"],
     ["lane.guarded","Đang được bảo vệ","Protected","受保护"],
     ["access.title","Hồ sơ giọng nói đang được bảo vệ","Voice profiles are protected","语音档案受到保护"],
-    ["access.description","Đăng nhập để mở hồ sơ và lời thoại riêng tư. Trang này không đọc kho giọng của Bot hoặc nhận mã Telegram thô.","Sign in to open private profiles and scripts. This page does not read the Bot voice library or accept raw Telegram IDs.","登录后可查看私密档案和台词。此页面不会读取 Bot 语音库，也不会接收原始 Telegram 编号。"],
+    ["access.description","Bạn cần có quyền xem hồ sơ giọng nói và lời thoại riêng tư.","Permission is needed to view private voice profiles and scripts.","查看私密语音档案和台词需要相应权限。"],
     ["activity.kicker","HOẠT ĐỘNG TÀI KHOẢN","ACCOUNT ACTIVITY","账户活动"],
     ["activity.title","Hoạt động gần đây","Recent activity","近期活动"],
     ["activity.description","Lịch sử chỉ ghi lại thao tác và thời điểm; không hiển thị lời thoại, ghi chú quyền sử dụng hoặc nội dung âm thanh.","History records actions and timestamps only; it does not show scripts, rights notes or audio content.","历史仅记录操作和时间，不显示台词、使用权说明或音频内容。"],
@@ -17693,16 +17693,16 @@
     ["empty.events.title","Chưa có hoạt động","No recent activity","暂无近期活动"],
     ["empty.events.description","Lịch sử chỉ ghi lại thao tác và thời điểm; không hiển thị lời thoại hoặc ghi chú quyền sử dụng.","History records actions and timestamps only; it does not show scripts or rights notes.","历史记录仅显示操作和时间，不显示台词或使用权说明。"],
     ["read.loading.title","Đang tải hồ sơ riêng tư","Loading private profiles","正在加载私密档案"],
-    ["read.loading.description","Chờ máy chủ xác minh tài khoản; không dùng dữ liệu cũ hoặc hồ sơ từ Bot để thay thế.","Waiting for the server to verify your account; old or Bot profiles are never used as a fallback.","等待服务器验证账户；不会使用旧数据或 Bot 档案作为替代。"],
+    ["read.loading.description","Đang tải hồ sơ cho tài khoản hiện tại.","Loading profiles for your current account.","正在加载当前账户的档案。"],
     ["read.failed.title","Chưa thể tải hồ sơ","Profiles could not be loaded","无法加载档案"],
-    ["read.failed.description","Dữ liệu cũ không được giữ lại hoặc thay bằng dữ liệu từ Bot. Hãy thử làm mới sau.","Old data is not retained or replaced with Bot data. Try refreshing later.","不会保留旧数据或用 Bot 数据替代。请稍后刷新。"],
+    ["read.failed.description","Không thể tải hồ sơ lúc này. Vui lòng thử lại sau.","Cannot load profiles right now. Please try again later.","暂时无法加载档案。请稍后重试。"],
     ["read.guarded.title","Danh sách đang được bảo vệ","Profile list is protected","档案列表受到保护"],
     ["read.guarded.description","Chưa sẵn sàng xác minh quyền sở hữu nên nội dung riêng tư chưa được hiển thị.","Private content stays hidden until ownership can be verified.","在确认所有权之前，私密内容不会显示。"],
     ["policy.kicker","GIỚI HẠN CỦA TRANG","WORKSPACE LIMITS","工作区范围"],
     ["policy.title","Soạn và lưu hồ sơ, không tạo giọng nói","Manage profiles; do not generate voices","管理档案，不生成语音"],
     ["policy.description","Trang chỉ giữ thông tin riêng tư và lời thoại. Không tải lên âm thanh hoặc kết nối dịch vụ tạo giọng.","This workspace stores private information and scripts only. It does not accept audio uploads or connect to voice-generation services.","此工作区仅保存私密信息和台词，不接收音频上传，也不连接语音生成服务。"],
-    ["policy.runtimeGuarded","Tạo giọng, nhân bản, nghe thử và bàn giao chỉ mở khi máy chủ công bố capability tương ứng.","Voice creation, cloning, preview and delivery open only when the server publishes the matching capability.","生成语音、克隆、试听和交付仅在服务器公布相应能力后开放。"],
-    ["policy.runtimeReady","Một số capability đã được máy chủ công bố; từng thao tác vẫn cần kiểm tra quyền và trạng thái riêng.","Some capabilities are published by the server; each action still requires its own permission and state check.","服务器已公布部分能力；每项操作仍需单独检查权限和状态。"],
+    ["policy.runtimeGuarded","Lưu hồ sơ không tự tạo giọng, nghe thử, nhân bản hay giao tệp âm thanh. Mỗi tính năng cần quyền và điều kiện riêng.","Saving a profile does not by itself create a voice, preview, clone, or deliver an audio file. Each option depends on its own permission and availability.","仅保存档案不会生成语音、试听、克隆或交付音频文件。每项功能仍取决于各自的权限和可用情况。"],
+    ["policy.runtimeReady","Bạn có thể dùng các thao tác hiện được phép, và mỗi thao tác vẫn phụ thuộc vào quyền của bạn.","You can use the actions currently allowed for you, and each still depends on your permission.","您可以使用当前允许您进行的操作，且每项仍取决于您的权限。"],
     ["policy.consent.title","Xác nhận quyền là do bạn tự khai báo","Rights confirmation is self-reported","使用权由您自行声明"],
     ["policy.consent.description","Hệ thống lưu lời xác nhận để tham khảo nội bộ; không xác minh danh tính, cấp quyền sử dụng hoặc mở tính năng nhân bản giọng.","The workspace stores your statement for internal review; it does not verify identity, grant usage rights or enable voice cloning.","工作区保存您的声明供内部审核；不会验证身份、授予使用权或启用语音克隆。"],
     ["policy.features.speech","Chuyển văn bản thành giọng nói","Text-to-speech","文字转语音"],
@@ -17735,7 +17735,7 @@
     ["field.consentNote.label","Ghi chú xác nhận quyền","Rights confirmation note","使用权确认说明"],
     ["field.consentNote.placeholder","Ghi rõ căn cứ xác nhận hoặc việc thu hồi quyền (ít nhất 12 ký tự).","Describe the basis for your confirmation or its revocation (at least 12 characters).","说明确认依据或撤销情况（至少 12 个字符）。"],
     ["field.isDefault.label","Ưu tiên hồ sơ này trong phòng thu","Prefer this profile in Voice Studio","在语音工作室优先使用此档案"],
-    ["field.isDefault.help","Chỉ áp dụng trong không gian này; không thay đổi lựa chọn của Bot hoặc dịch vụ bên ngoài.","This applies only in this workspace; it does not change Bot or external-service preferences.","此设置仅用于当前工作区，不会更改 Bot 或外部服务中的偏好。"],
+    ["field.isDefault.help","Tùy chọn này chỉ áp dụng trong không gian làm việc này, không làm thay đổi cài đặt ở các công cụ hoặc dịch vụ khác.","This preference applies only in this workspace and does not update settings in other tools or services.","此偏好设置仅适用于当前工作区，不会更改其他工具或服务中的设置。"],
     ["field.tags.label","Từ khóa","Keywords","关键词"],
     ["field.tags.placeholder","thương hiệu, ra mắt, duyệt","brand, launch, review","品牌、发布、审核"],
     ["field.project.label","Dự án (không bắt buộc)","Project (optional)","项目（可选）"],
@@ -17869,20 +17869,20 @@
     ,["composer.direction.guard.audio","Bản nghe thử và âm thanh","Preview and audio","试听与音频"]
     ,["composer.direction.guard.provider","Dịch vụ ngoài và Telegram","External service and Telegram","外部服务与 Telegram"]
     ,["composer.direction.guard.job","Công việc, ví và thanh toán","Jobs, wallet and payment","任务、钱包与付款"]
-    ,["detail.scripts.description","Mỗi lời thoại có phiên bản riêng; cue-sheet chỉ ước lượng từ văn bản và nhịp đọc.","Each script has its own version; cue sheets estimate text pacing only.","每条台词都有独立版本；提示表只估算文本节奏。"]
+    ,["detail.scripts.description","Mỗi lời thoại có phiên bản riêng; bảng nhịp đọc chỉ ước lượng từ văn bản và nhịp đọc, không phải âm thanh thật.","Each script has its own version; the reading timing guide is estimated from text and reading pace only, not actual audio.","每条台词都有独立版本；朗读节奏指南仅根据文本和语速估算，并非真实音频。"]
     ,["detail.scripts.empty","Chưa có lời thoại","No scripts yet","暂无台词"]
     ,["detail.scripts.emptyDescription","Thêm lời thoại hoặc tạo khung để bắt đầu rà soát. Không có âm thanh thay thế được tạo.","Add a script or create an outline to begin review. No substitute audio is created.","添加台词或创建提纲以开始审核。不会生成替代音频。"]
     ,["detail.history.description","Khôi phục sẽ tạo phiên bản mới và không xóa lịch sử cũ.","Restoring creates a new version and never deletes old history.","恢复会创建新版本，不会删除旧历史。"]
-    ,["detail.sections.scripts","Lời thoại và cue-sheet","Scripts and cue sheets","台词与提示表"]
+    ,["detail.sections.scripts","Lời thoại và bảng nhịp đọc","Scripts and reading timing guide","台词与朗读节奏指南"]
     ,["detail.sections.history","Lịch sử phiên bản","Version history","版本历史"]
     ,["detail.sections.activity","Hoạt động trong hồ sơ","Profile activity","档案活动"]
     ,["detail.sections.policy","Giới hạn xử lý","Processing limits","处理范围"]
     ,["detail.editor.title","Cách thể hiện và quyền sử dụng","Delivery style and usage rights","表达方式与使用权"]
     ,["detail.editor.description","Mỗi lần lưu tạo một phiên bản mới. Máy chủ kiểm tra quyền sở hữu và phiên bản trước khi ghi.","Each save creates a new version. The server checks ownership and revision before writing.","每次保存都会创建新版本。服务器写入前会检查所有权和版本。"]
-    ,["detail.editor.note","Ưu tiên hồ sơ chỉ áp dụng trong không gian này; không đổi lựa chọn của Bot hoặc dịch vụ khác.","The preference applies only in this workspace; it does not change Bot or external-service choices.","此偏好仅用于当前工作区，不会更改 Bot 或外部服务的选择。"]
+    ,["detail.editor.note","Lựa chọn hồ sơ ưu tiên chỉ có hiệu lực trong không gian làm việc này, không ảnh hưởng đến các công cụ hay dịch vụ khác.","Your preferred profile setting applies only within this workspace and does not change preferences in other tools or services.","优先档案设置仅在当前工作区内生效，不会影响其他工具或服务中的偏好。"]
     ,["detail.consent.revoked.title","Quyền sử dụng đã thu hồi","Usage rights were revoked","使用权已撤销"]
-    ,["detail.consent.revoked.description","Hồ sơ vẫn được giữ để kiểm tra. Các thao tác tạo nội dung, sao chép và cue-sheet đang bị khóa.","The profile remains for review. Authoring, copying and cue-sheet actions are locked.","档案仍保留供审核。编写、复制和提示表操作已锁定。"]
-    ,["script.action.cue","Xem cue-sheet","View cue sheet","查看提示表"]
+    ,["detail.consent.revoked.description","Hồ sơ vẫn được giữ lại để kiểm tra. Các thao tác soạn lời thoại, sao chép và dùng bảng nhịp đọc đang bị khóa.","The profile remains available for review. Script writing, copying, and reading timing guide actions are locked.","档案仍保留供审核。台词编写、复制和朗读节奏指南操作已锁定。"]
+    ,["script.action.cue","Xem bảng nhịp đọc","View reading timing guide","查看朗读节奏指南"]
     ,["script.action.archive","Lưu trữ lời thoại","Archive script","归档台词"]
     ,["script.action.restore","Khôi phục lời thoại","Restore script","恢复台词"]
     ,["script.action.duplicate","Sao chép lời thoại","Copy script","复制台词"]
@@ -17893,9 +17893,9 @@
     ,["script.confirm.archive","Lưu trữ lời thoại này? Nội dung và lịch sử vẫn được giữ riêng tư.","Archive this script? Its content and history remain private.","要归档此台词吗？内容和历史仍会保持私密。"]
     ,["script.confirm.restoreVersion","Khôi phục phiên bản này thành một phiên bản lời thoại mới?","Restore this version as a new script version?","要将此版本恢复为新的台词版本吗？"]
     ,["script.form.note","Lưu lời thoại không gửi nội dung tới dịch vụ tạo giọng, bản nghe thử hoặc công việc xử lý.","Saving a script does not send it to voice generation, preview or processing jobs.","保存台词不会将内容发送到语音生成、试听或处理任务。"]
-    ,["cue.title","Cue-sheet nhịp lời thoại","Speech pacing cue sheet","语音节奏提示表"]
+    ,["cue.title","Bảng nhịp đọc ước lượng","Estimated reading timing guide","预估朗读节奏指南"]
     ,["cue.description","Chỉ là ước lượng từ văn bản và nhịp đọc; không phải âm thanh, phụ đề hoặc bản nghe thử.","An estimate from text and reading pace; not audio, subtitles or a preview.","根据文本和语速估算；不是音频、字幕或试听内容。"]
-    ,["cue.empty","Chưa có câu để chia cue","No sentences to cue yet","暂无可分配提示的句子"]
+    ,["cue.empty","Chưa có câu để lập bảng nhịp đọc","No sentences for a reading timing guide yet","暂无可生成朗读节奏指南的句子"]
     ,["cue.words","từ","words","词"]
     ,["cue.sentences","câu","sentences","句"]
     ,["cue.seconds","giây","seconds","秒"]
@@ -17903,13 +17903,13 @@
     ,["detail.boundary.title","Không tạo âm thanh giả","No fabricated audio","不生成虚假音频"]
     ,["detail.boundary.description","Tạo giọng, nghe thử và bàn giao tệp phải đi qua phạm vi riêng. Trang này chỉ quản lý hồ sơ và lời thoại.","Voice generation, preview and delivery use a separate contract. This page only manages profiles and scripts.","语音生成、试听和交付使用独立契约。此页面仅管理档案和台词。"]
     ,["detail.notes.integrationTitle","Phạm vi của hồ sơ","Profile scope","档案范围"]
-    ,["detail.notes.integration","Hồ sơ này là thông tin do Web quản lý, không phải kho giọng của Bot hoặc hồ sơ dịch vụ bên ngoài.","This profile is Web-managed information, not a Bot voice library or external-service profile.","此档案由 Web 管理，不是 Bot 语音库或外部服务档案。"]
+    ,["detail.notes.integration","Hồ sơ chỉ lưu tham khảo và hướng thể hiện, không phải âm thanh giọng nói hay hồ sơ giọng thật của công cụ khác.","Stored reference and direction notes are not an audio voice output or another tool's actual voice profile.","此处保存的参考与表达指导不是语音音频成品，也不是其他工具中的实际语音档案。"]
     ,["detail.notes.safetyTitle","Nguyên tắc an toàn","Safety boundary","安全范围"]
-    ,["detail.notes.safety","Cue-sheet chỉ ước lượng từ văn bản; không gọi tạo giọng, nghe thử, tải âm thanh, công việc xử lý hoặc thanh toán.","Cue sheets estimate text only; no voice generation, preview, audio upload, processing job or payment is called.","提示表仅估算文本；不会调用语音生成、试听、音频上传、处理任务或付款。"]
+    ,["detail.notes.safety","Bảng nhịp đọc chỉ ước lượng từ văn bản và nhịp đọc, không phải bản thu âm. Thao tác này không tạo, phát, tải xuống âm thanh hay phát sinh thanh toán.","The reading timing guide is estimated from text and pace, not recorded audio. It does not create, play, or download audio, or charge any payment.","朗读节奏指南仅根据文本和语速估算，并非录制音频。该操作不会生成、播放或下载音频，也不会收取费用。"]
     ,["script.source.manual","Thủ công","Manual","手动"]
     ,["script.source.composer","Từ bộ soạn thảo","Composer","来自编排器"]
     ,["detail.missing.title","Không tìm thấy hồ sơ","Profile not found","未找到档案"]
-    ,["detail.missing.description","Hồ sơ không thuộc tài khoản hiện tại hoặc đã được gỡ. Không dùng dữ liệu thay thế từ Bot.","This profile is not in the current account or was removed. No Bot data is used as a fallback.","此档案不属于当前账户或已被删除。不会使用 Bot 数据替代。"]
+    ,["detail.missing.description","Hồ sơ này có thể đã bị gỡ hoặc không thể truy cập bằng tài khoản hiện tại; hệ thống không sử dụng hồ sơ thay thế.","This profile may have been removed or may not be accessible to this account; no substitute profile is used.","此档案可能已被移除，或当前账户无法访问；不会使用替代档案。"]
     ,["detail.read.loading","Đang nạp hồ sơ riêng tư","Loading private profile","正在加载私密档案"]
     ,["detail.read.failed","Chưa thể nạp hồ sơ","Profile could not be loaded","无法加载档案"]
     ,["detail.read.guarded","Hồ sơ đang được bảo vệ","Profile is protected","档案受到保护"]
@@ -17920,7 +17920,7 @@
     ,["script.field.audience","Người nghe","Audience","听众"]
     ,["script.field.audiencePlaceholder","Ví dụ: khách hàng mới","For example: new customers","例如：新客户"]
     ,["script.field.pace","Nhịp đọc ước lượng","Estimated reading pace","预计语速"]
-    ,["script.field.paceHelp","Chỉ dùng để ước lượng cue-sheet từ văn bản; không phản ánh âm thanh thật.","Used only to estimate a text cue sheet; it does not represent real audio.","仅用于根据文本估算提示表；不代表真实音频。"]
+    ,["script.field.paceHelp","Chỉ dùng để ước lượng bảng nhịp đọc từ văn bản; không phản ánh âm thanh thật.","Used only to estimate a reading timing guide from your text; it does not represent real audio.","仅用于结合文本估算朗读节奏指南；不代表真实音频。"]
     ,["script.field.text","Lời thoại","Script text","台词内容"]
     ,["script.field.textPlaceholder","Viết lời thoại để rà soát…","Write the script for review…","输入台词以供审核…"]
     ,["script.field.delivery","Cách thể hiện","Delivery notes","表达说明"]

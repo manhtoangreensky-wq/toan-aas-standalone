@@ -18,11 +18,42 @@ const voiceBlock = [
 ].join("\n");
 const voiceAfter = voiceBefore + "\n" + voiceBlock;
 const voiceMarker = /(?:\.portal-feature-workspace--voice-task[^\n{}]*(?:form:is\(|\.portal-field-staged)|form:is\(\[data-portal-route="\/voice\/stt"\],\s*\[data-portal-route="\/voice\/clone"\]\)[^\n{}]*\.portal-field-staged)/g;
+const mobileBefore = ".portal-voice-studio :is(input, textarea)::placeholder { color: var(--portal-muted); opacity: 1; }";
+const mobileBlock = [
+  "@media (max-width: 700px) {",
+  "  .portal-page:is(.portal-voice-studio, .portal-voice-studio-detail) :is(.portal-input, .portal-select, .portal-textarea) {",
+  "    font-size: 16px;",
+  "  }",
+  "}"
+].join("\n");
+const mobileAfter = mobileBefore + "\n" + mobileBlock;
+const mobileMarker = new RegExp(
+  "(?:" +
+    "@media[^{};]*\\{(?:" +
+      '[^{};]*(?:\\.portal-voice(?:-(?:studio(?:-detail)?|list|new|other|task))?(?![A-Za-z0-9_-])|data-portal-route=["\']?/voice/)[^{};]*(?:\\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|:is\\([^{};]*(?:\\binput\\b|\\bselect\\b|\\btextarea\\b)[^{};]*\\)(?!::placeholder))' +
+      "|[^{};]*\\.portal-page[^\\s{};]*(?:\\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\\([^{};]*\\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^{};]*\\))[^{};]*\\{[^}]*font-size\\s*:\\s*16px\\b" +
+      "|\\s*(?:\\.portal-page\\s+|:root\\s+(?:\\.portal-page\\s+)?)?:is\\([^{};]*\\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])[^{};]*\\)[^{};]*\\{[^}]*font-size\\s*:\\s*16px\\b" +
+    ")" +
+    "|\\.portal-voice-studio :is\\(input, textarea\\)::placeholder \\{ color: var\\(--portal-muted\\); opacity: 1; \\}\\r?\\n[ \\t]*(?:\\.portal-page[^\\s\\r\\n{};]*\\s*)?(?:\\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\\([^\\r\\n{}]*\\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^\\r\\n{}]*\\))[^\\r\\n{}]*:is\\([^\\r\\n{}]*(?:\\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|\\b(?:input|select|textarea)\\b)[^\\r\\n{}]*\\)(?!::placeholder)[^{};]*\\{[^}]*font-size\\s*:" +
+    "|(?:\\.portal-page[^\\s\\r\\n{};]*\\s*)?(?:\\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\\([^\\r\\n{}]*\\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^\\r\\n{}]*\\))[^\\r\\n{}]*:is\\([^\\r\\n{}]*(?:\\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|\\b(?:input|select|textarea)\\b)[^\\r\\n{}]*\\)(?!::placeholder)[^{};]*\\{[^}]*font-size\\s*:\\s*16px\\b" +
+  ")",
+  "g"
+);
 const countMatches = (text, re) => (text.match(re) || []).length;
 export function authToggleContrastHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail);
   if (file !== fixture.file) return source;
   let result = source;
+  let mobileEnding = null;
+  if (countMatches(result, mobileMarker) > 0) {
+    assert.equal(countMatches(result, mobileMarker), 1, fail + " mobile marker");
+    const mobileVersions = [mobileAfter, mobileAfter.replace(/\n/g, "\r\n")];
+    assert.equal(mobileVersions.reduce((count, version) => count + result.split(version).length - 1, 0), 1, fail + " mobile");
+    const matchedMobile = mobileVersions.find(version => result.includes(version));
+    mobileEnding = matchedMobile.includes("\r\n") ? "\r\n" : "\n";
+    result = result.replace(matchedMobile, () => mobileBefore);
+    assert.equal(countMatches(result, mobileMarker), 0, fail + " mobile residual");
+  }
   let voiceEnding = null;
   if (countMatches(result, voiceMarker) > 0) {
     assert.equal(countMatches(result, voiceMarker), 1, fail + " voice marker");
@@ -30,6 +61,7 @@ export function authToggleContrastHistoricalSource(source, file) {
     assert.equal(voiceVersions.reduce((count, version) => count + result.split(version).length - 1, 0), 1, fail + " voice");
     const matchedVoice = voiceVersions.find(version => result.includes(version));
     voiceEnding = matchedVoice.includes("\r\n") ? "\r\n" : "\n";
+    if (mobileEnding !== null) assert.equal(voiceEnding, mobileEnding, fail + " mixed eol");
     result = result.replace(matchedVoice, () => voiceBefore);
     assert.equal(countMatches(result, voiceMarker), 0, fail + " voice residual");
   }
@@ -38,6 +70,7 @@ export function authToggleContrastHistoricalSource(source, file) {
   assert.equal(versions.reduce((count, version) => count + result.split(version).length - 1, 0), 1, fail);
   assert.equal(result.split(fixture.marker).length - 1, 1, fail + " marker");
   const after = versions.find(version => result.includes(version));
-  if (voiceEnding !== null) assert.equal(after.includes("\r\n") ? "\r\n" : "\n", voiceEnding, fail + " mixed eol");
+  const priorEnding = voiceEnding ?? mobileEnding;
+  if (priorEnding !== null) assert.equal(after.includes("\r\n") ? "\r\n" : "\n", priorEnding, fail + " mixed eol");
   return result.replace(after, () => fixture.before.replace(/\n/g, after.includes("\r\n") ? "\r\n" : "\n"));
 }

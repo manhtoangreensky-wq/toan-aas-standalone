@@ -1,6 +1,9 @@
 """Exact finite source inverse for VOICE-UPLOAD-SELECTION-COPY-05 historical checks."""
 import re
 
+from tests.helpers.voice_music_ui_historical import voice_music_ui_historical_source
+from tests.helpers.voice_studio_detail_label_historical import voice_studio_detail_label_historical_source
+
 ERROR_MSG = "Unreviewed Voice upload selection history"
 PORTAL_FILE = "static/portal/portal.js"
 I18N_FILE = "static/portal/portal-i18n.js"
@@ -183,6 +186,8 @@ def voice_upload_selection_historical_source(source: str, file: str) -> str:
         raise TypeError("source must be str")
     if not isinstance(file, str):
         raise TypeError("file must be str")
+    source = voice_studio_detail_label_historical_source(source, file)
+    source = voice_music_ui_historical_source(source, file)
     if file == PORTAL_FILE:
         return _peel_portal(source)
     if file == I18N_FILE:

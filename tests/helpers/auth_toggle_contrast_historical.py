@@ -23,6 +23,26 @@ VOICE_MARKER_RE = re.compile(
     r'(?:\.portal-feature-workspace--voice-task[^\n{}]*(?:form:is\(|\.portal-field-staged)'
     r'|form:is\(\[data-portal-route="/voice/stt"\],\s*\[data-portal-route="/voice/clone"\]\)[^\n{}]*\.portal-field-staged)'
 )
+MOBILE_BEFORE = ".portal-voice-studio :is(input, textarea)::placeholder { color: var(--portal-muted); opacity: 1; }"
+MOBILE_BLOCK = "\n".join([
+    "@media (max-width: 700px) {",
+    "  .portal-page:is(.portal-voice-studio, .portal-voice-studio-detail) :is(.portal-input, .portal-select, .portal-textarea) {",
+    "    font-size: 16px;",
+    "  }",
+    "}",
+])
+MOBILE_AFTER = MOBILE_BEFORE + "\n" + MOBILE_BLOCK
+MOBILE_MARKER_RE = re.compile(
+    r"(?:"
+    r"@media[^{};]*\{(?:"
+    r'[^{};]*(?:\.portal-voice(?:-(?:studio(?:-detail)?|list|new|other|task))?(?![A-Za-z0-9_-])|data-portal-route=' '["\']?' r'/voice/)[^{};]*(?:\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|:is\([^{};]*(?:\binput\b|\bselect\b|\btextarea\b)[^{};]*\)(?!::placeholder))'
+    r"|[^{};]*\.portal-page[^\s{};]*(?:\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\([^{};]*\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^{};]*\))[^{};]*\{[^}]*font-size\s*:\s*16px\b"
+    r"|\s*(?:\.portal-page\s+|:root\s+(?:\.portal-page\s+)?)?:is\([^{};]*\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])[^{};]*\)[^{};]*\{[^}]*font-size\s*:\s*16px\b"
+    r")"
+    r"|\.portal-voice-studio :is\(input, textarea\)::placeholder \{ color: var\(--portal-muted\); opacity: 1; \}\r?\n[ \t]*(?:\.portal-page[^\s\r\n{};]*\s*)?(?:\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\([^\r\n{}]*\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^\r\n{}]*\))[^\r\n{}]*:is\([^\r\n{}]*(?:\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|\b(?:input|select|textarea)\b)[^\r\n{}]*\)(?!::placeholder)[^{};]*\{[^}]*font-size\s*:"
+    r"|(?:\.portal-page[^\s\r\n{};]*\s*)?(?:\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\([^\r\n{}]*\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^\r\n{}]*\))[^\r\n{}]*:is\([^\r\n{}]*(?:\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|\b(?:input|select|textarea)\b)[^\r\n{}]*\)(?!::placeholder)[^{};]*\{[^}]*font-size\s*:\s*16px\b"
+    r")"
+)
 
 
 def auth_toggle_contrast_historical_source(source: str, file: str) -> str:
@@ -30,6 +50,16 @@ def auth_toggle_contrast_historical_source(source: str, file: str) -> str:
     if file != FIXTURE["file"]:
         return source
     result = source
+    mobile_ending = None
+    mobile_markers = MOBILE_MARKER_RE.findall(result)
+    if mobile_markers:
+        assert len(mobile_markers) == 1, FAIL + " mobile marker"
+        mobile_versions = [MOBILE_AFTER, MOBILE_AFTER.replace("\n", "\r\n")]
+        assert sum(result.count(version) for version in mobile_versions) == 1, FAIL + " mobile"
+        matched_mobile = next(version for version in mobile_versions if version in result)
+        mobile_ending = "\r\n" if "\r\n" in matched_mobile else "\n"
+        result = result.replace(matched_mobile, MOBILE_BEFORE, 1)
+        assert not MOBILE_MARKER_RE.search(result), FAIL + " mobile residual"
     voice_ending = None
     voice_markers = VOICE_MARKER_RE.findall(result)
     if voice_markers:
@@ -38,6 +68,8 @@ def auth_toggle_contrast_historical_source(source: str, file: str) -> str:
         assert sum(result.count(version) for version in voice_versions) == 1, FAIL + " voice"
         matched_voice = next(version for version in voice_versions if version in result)
         voice_ending = "\r\n" if "\r\n" in matched_voice else "\n"
+        if mobile_ending is not None:
+            assert voice_ending == mobile_ending, FAIL + " mixed eol"
         result = result.replace(matched_voice, VOICE_BEFORE, 1)
         assert not VOICE_MARKER_RE.search(result), FAIL + " voice residual"
     if FIXTURE["marker"] not in result:
@@ -47,6 +79,7 @@ def auth_toggle_contrast_historical_source(source: str, file: str) -> str:
     assert result.count(FIXTURE["marker"]) == 1, FAIL + " marker"
     after = next(version for version in versions if version in result)
     ending = "\r\n" if "\r\n" in after else "\n"
-    if voice_ending is not None:
-        assert ending == voice_ending, FAIL + " mixed eol"
+    prior_ending = voice_ending if voice_ending is not None else mobile_ending
+    if prior_ending is not None:
+        assert ending == prior_ending, FAIL + " mixed eol"
     return result.replace(after, FIXTURE["before"].replace("\n", ending), 1)

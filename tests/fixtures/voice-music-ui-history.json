@@ -1,0 +1,139 @@
+{
+  "spec_id": "VOICE-MUSIC-UI-20261203",
+  "base_sha": "c9e266f1c83080e1f379a3b20e5458616f868188",
+  "file": "static/portal/portal-i18n.js",
+  "records": [
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.policy.runtimeGuarded",
+      "before": "    [\"policy.runtimeGuarded\",\"Tạo giọng, nhân bản, nghe thử và bàn giao chỉ mở khi máy chủ công bố capability tương ứng.\",\"Voice creation, cloning, preview and delivery open only when the server publishes the matching capability.\",\"生成语音、克隆、试听和交付仅在服务器公布相应能力后开放。\"],",
+      "after": "    [\"policy.runtimeGuarded\",\"Lưu hồ sơ không tự tạo giọng, nghe thử, nhân bản hay giao tệp âm thanh. Mỗi tính năng cần quyền và điều kiện riêng.\",\"Saving a profile does not by itself create a voice, preview, clone, or deliver an audio file. Each option depends on its own permission and availability.\",\"仅保存档案不会生成语音、试听、克隆或交付音频文件。每项功能仍取决于各自的权限和可用情况。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.policy.runtimeReady",
+      "before": "    [\"policy.runtimeReady\",\"Một số capability đã được máy chủ công bố; từng thao tác vẫn cần kiểm tra quyền và trạng thái riêng.\",\"Some capabilities are published by the server; each action still requires its own permission and state check.\",\"服务器已公布部分能力；每项操作仍需单独检查权限和状态。\"],",
+      "after": "    [\"policy.runtimeReady\",\"Bạn có thể dùng các thao tác hiện được phép, và mỗi thao tác vẫn phụ thuộc vào quyền của bạn.\",\"You can use the actions currently allowed for you, and each still depends on your permission.\",\"您可以使用当前允许您进行的操作，且每项仍取决于您的权限。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.lane.add.description",
+      "before": "    [\"lane.add.description\",\"Gửi mẫu giọng để xin kiểm tra quyền; chưa tạo tệp hoặc mở dịch vụ clone.\",\"Submit a voice sample for rights review; no file or cloning service is created here.\",\"提交语音样本以审核使用权；此处不会生成文件或启用克隆服务。\"],",
+      "after": "    [\"lane.add.description\",\"Chỉ gửi mẫu giọng để kiểm tra quyền và điều kiện sử dụng; bước này chưa tạo âm thanh hoặc mở tính năng nhân bản giọng.\",\"Submit a voice sample for rights and eligibility review only; this does not create audio or enable voice cloning.\",\"仅用于提交语音样本以审核使用权和资格；不会生成音频或启用语音克隆。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.access.description",
+      "before": "    [\"access.description\",\"Đăng nhập để mở hồ sơ và lời thoại riêng tư. Trang này không đọc kho giọng của Bot hoặc nhận mã Telegram thô.\",\"Sign in to open private profiles and scripts. This page does not read the Bot voice library or accept raw Telegram IDs.\",\"登录后可查看私密档案和台词。此页面不会读取 Bot 语音库，也不会接收原始 Telegram 编号。\"],",
+      "after": "    [\"access.description\",\"Bạn cần có quyền xem hồ sơ giọng nói và lời thoại riêng tư.\",\"Permission is needed to view private voice profiles and scripts.\",\"查看私密语音档案和台词需要相应权限。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.read.loading.description",
+      "before": "    [\"read.loading.description\",\"Chờ máy chủ xác minh tài khoản; không dùng dữ liệu cũ hoặc hồ sơ từ Bot để thay thế.\",\"Waiting for the server to verify your account; old or Bot profiles are never used as a fallback.\",\"等待服务器验证账户；不会使用旧数据或 Bot 档案作为替代。\"],",
+      "after": "    [\"read.loading.description\",\"Đang tải hồ sơ cho tài khoản hiện tại.\",\"Loading profiles for your current account.\",\"正在加载当前账户的档案。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.read.failed.description",
+      "before": "    [\"read.failed.description\",\"Dữ liệu cũ không được giữ lại hoặc thay bằng dữ liệu từ Bot. Hãy thử làm mới sau.\",\"Old data is not retained or replaced with Bot data. Try refreshing later.\",\"不会保留旧数据或用 Bot 数据替代。请稍后刷新。\"],",
+      "after": "    [\"read.failed.description\",\"Không thể tải hồ sơ lúc này. Vui lòng thử lại sau.\",\"Cannot load profiles right now. Please try again later.\",\"暂时无法加载档案。请稍后重试。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.field.isDefault.help",
+      "before": "    [\"field.isDefault.help\",\"Chỉ áp dụng trong không gian này; không thay đổi lựa chọn của Bot hoặc dịch vụ bên ngoài.\",\"This applies only in this workspace; it does not change Bot or external-service preferences.\",\"此设置仅用于当前工作区，不会更改 Bot 或外部服务中的偏好。\"],",
+      "after": "    [\"field.isDefault.help\",\"Tùy chọn này chỉ áp dụng trong không gian làm việc này, không làm thay đổi cài đặt ở các công cụ hoặc dịch vụ khác.\",\"This preference applies only in this workspace and does not update settings in other tools or services.\",\"此偏好设置仅适用于当前工作区，不会更改其他工具或服务中的设置。\"],"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.editor.note",
+      "before": "    ,[\"detail.editor.note\",\"Ưu tiên hồ sơ chỉ áp dụng trong không gian này; không đổi lựa chọn của Bot hoặc dịch vụ khác.\",\"The preference applies only in this workspace; it does not change Bot or external-service choices.\",\"此偏好仅用于当前工作区，不会更改 Bot 或外部服务的选择。\"]",
+      "after": "    ,[\"detail.editor.note\",\"Lựa chọn hồ sơ ưu tiên chỉ có hiệu lực trong không gian làm việc này, không ảnh hưởng đến các công cụ hay dịch vụ khác.\",\"Your preferred profile setting applies only within this workspace and does not change preferences in other tools or services.\",\"优先档案设置仅在当前工作区内生效，不会影响其他工具或服务中的偏好。\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.notes.integration",
+      "before": "    ,[\"detail.notes.integration\",\"Hồ sơ này là thông tin do Web quản lý, không phải kho giọng của Bot hoặc hồ sơ dịch vụ bên ngoài.\",\"This profile is Web-managed information, not a Bot voice library or external-service profile.\",\"此档案由 Web 管理，不是 Bot 语音库或外部服务档案。\"]",
+      "after": "    ,[\"detail.notes.integration\",\"Hồ sơ chỉ lưu tham khảo và hướng thể hiện, không phải âm thanh giọng nói hay hồ sơ giọng thật của công cụ khác.\",\"Stored reference and direction notes are not an audio voice output or another tool's actual voice profile.\",\"此处保存的参考与表达指导不是语音音频成品，也不是其他工具中的实际语音档案。\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.missing.description",
+      "before": "    ,[\"detail.missing.description\",\"Hồ sơ không thuộc tài khoản hiện tại hoặc đã được gỡ. Không dùng dữ liệu thay thế từ Bot.\",\"This profile is not in the current account or was removed. No Bot data is used as a fallback.\",\"此档案不属于当前账户或已被删除。不会使用 Bot 数据替代。\"]",
+      "after": "    ,[\"detail.missing.description\",\"Hồ sơ này có thể đã bị gỡ hoặc không thể truy cập bằng tài khoản hiện tại; hệ thống không sử dụng hồ sơ thay thế.\",\"This profile may have been removed or may not be accessible to this account; no substitute profile is used.\",\"此档案可能已被移除，或当前账户无法访问；不会使用替代档案。\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.scripts.description",
+      "before": "    ,[\"detail.scripts.description\",\"Mỗi lời thoại có phiên bản riêng; cue-sheet chỉ ước lượng từ văn bản và nhịp đọc.\",\"Each script has its own version; cue sheets estimate text pacing only.\",\"每条台词都有独立版本；提示表只估算文本节奏。\"]",
+      "after": "    ,[\"detail.scripts.description\",\"Mỗi lời thoại có phiên bản riêng; bảng nhịp đọc chỉ ước lượng từ văn bản và nhịp đọc, không phải âm thanh thật.\",\"Each script has its own version; the reading timing guide is estimated from text and reading pace only, not actual audio.\",\"每条台词都有独立版本；朗读节奏指南仅根据文本和语速估算，并非真实音频。\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.sections.scripts",
+      "before": "    ,[\"detail.sections.scripts\",\"Lời thoại và cue-sheet\",\"Scripts and cue sheets\",\"台词与提示表\"]",
+      "after": "    ,[\"detail.sections.scripts\",\"Lời thoại và bảng nhịp đọc\",\"Scripts and reading timing guide\",\"台词与朗读节奏指南\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.consent.revoked.description",
+      "before": "    ,[\"detail.consent.revoked.description\",\"Hồ sơ vẫn được giữ để kiểm tra. Các thao tác tạo nội dung, sao chép và cue-sheet đang bị khóa.\",\"The profile remains for review. Authoring, copying and cue-sheet actions are locked.\",\"档案仍保留供审核。编写、复制和提示表操作已锁定。\"]",
+      "after": "    ,[\"detail.consent.revoked.description\",\"Hồ sơ vẫn được giữ lại để kiểm tra. Các thao tác soạn lời thoại, sao chép và dùng bảng nhịp đọc đang bị khóa.\",\"The profile remains available for review. Script writing, copying, and reading timing guide actions are locked.\",\"档案仍保留供审核。台词编写、复制和朗读节奏指南操作已锁定。\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.script.action.cue",
+      "before": "    ,[\"script.action.cue\",\"Xem cue-sheet\",\"View cue sheet\",\"查看提示表\"]",
+      "after": "    ,[\"script.action.cue\",\"Xem bảng nhịp đọc\",\"View reading timing guide\",\"查看朗读节奏指南\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.cue.title",
+      "before": "    ,[\"cue.title\",\"Cue-sheet nhịp lời thoại\",\"Speech pacing cue sheet\",\"语音节奏提示表\"]",
+      "after": "    ,[\"cue.title\",\"Bảng nhịp đọc ước lượng\",\"Estimated reading timing guide\",\"预估朗读节奏指南\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.cue.empty",
+      "before": "    ,[\"cue.empty\",\"Chưa có câu để chia cue\",\"No sentences to cue yet\",\"暂无可分配提示的句子\"]",
+      "after": "    ,[\"cue.empty\",\"Chưa có câu để lập bảng nhịp đọc\",\"No sentences for a reading timing guide yet\",\"暂无可生成朗读节奏指南的句子\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.detail.notes.safety",
+      "before": "    ,[\"detail.notes.safety\",\"Cue-sheet chỉ ước lượng từ văn bản; không gọi tạo giọng, nghe thử, tải âm thanh, công việc xử lý hoặc thanh toán.\",\"Cue sheets estimate text only; no voice generation, preview, audio upload, processing job or payment is called.\",\"提示表仅估算文本；不会调用语音生成、试听、音频上传、处理任务或付款。\"]",
+      "after": "    ,[\"detail.notes.safety\",\"Bảng nhịp đọc chỉ ước lượng từ văn bản và nhịp đọc, không phải bản thu âm. Thao tác này không tạo, phát, tải xuống âm thanh hay phát sinh thanh toán.\",\"The reading timing guide is estimated from text and pace, not recorded audio. It does not create, play, or download audio, or charge any payment.\",\"朗读节奏指南仅根据文本和语速估算，并非录制音频。该操作不会生成、播放或下载音频，也不会收取费用。\"]"
+    },
+    {
+      "owner": "VOICE_STUDIO_UI_COPY_ROWS",
+      "key": "customerVoiceStudio.script.field.paceHelp",
+      "before": "    ,[\"script.field.paceHelp\",\"Chỉ dùng để ước lượng cue-sheet từ văn bản; không phản ánh âm thanh thật.\",\"Used only to estimate a text cue sheet; it does not represent real audio.\",\"仅用于根据文本估算提示表；不代表真实音频。\"]",
+      "after": "    ,[\"script.field.paceHelp\",\"Chỉ dùng để ước lượng bảng nhịp đọc từ văn bản; không phản ánh âm thanh thật.\",\"Used only to estimate a reading timing guide from your text; it does not represent real audio.\",\"仅用于结合文本估算朗读节奏指南；不代表真实音频。\"]"
+    },
+    {
+      "owner": "MUSIC_PRODUCT_COPY_ROWS",
+      "key": "musicProduct.action.waiting",
+      "before": "    [\"action.waiting\", \"Chưa thể xác nhận xử lý trong phiên này.\", \"Processing cannot be confirmed in this session yet.\", \"当前会话尚不能确认处理。\"],",
+      "after": "    [\"action.waiting\", \"Hiện chưa thể xác nhận yêu cầu này.\", \"This request cannot be confirmed yet.\", \"目前暂无法确认此请求。\"],"
+    },
+    {
+      "owner": "MUSIC_PRODUCT_COPY_ROWS",
+      "key": "musicProduct.report.reason",
+      "before": "    [\"report.reason\", \"Thông tin máy chủ\", \"Server information\", \"服务器信息\"],",
+      "after": "    [\"report.reason\", \"Thông tin bổ sung\", \"Additional information\", \"补充信息\"],"
+    },
+    {
+      "owner": "MUSIC_PRODUCT_COPY_ROWS",
+      "key": "musicProduct.form.guardedNote",
+      "before": "    [\"form.guardedNote\", \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\", \"Fields stay locked until the server grants the required capability.\", \"在服务器提供所需能力前，字段保持锁定。\"],",
+      "after": "    [\"form.guardedNote\", \"Các lựa chọn đang bị khóa hiện chưa thể sử dụng.\", \"Locked options cannot be used at the moment.\", \"当前锁定的选项暂无法使用。\"],"
+    },
+    {
+      "owner": "MUSIC_PRODUCT_COPY_ROWS",
+      "key": "musicProduct.field.tier.help",
+      "before": "    [\"field.tier.help\", \"Giá và khả năng chỉ được lấy từ báo giá máy chủ; Web không tự tính Xu.\", \"Price and capability come from the server quote; the Web App never calculates Xu.\", \"价格和能力来自服务器报价；网页不会自行计算 Xu。\"],",
+      "after": "    [\"field.tier.help\", \"Chọn gói để xem báo giá Xu trước khi xác nhận.\", \"Select a tier to see the Xu quote before confirming.\", \"选择套餐后，可在确认前查看 Xu 报价。\"],"
+    }
+  ]
+}

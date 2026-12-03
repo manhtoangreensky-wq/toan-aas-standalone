@@ -22419,6 +22419,11 @@ html[data-portal-theme="dark"] .portal-voice-studio-detail .portal-button--prima
 .portal-voice-studio :is(.portal-card-subtitle, .portal-field-help, .portal-form-note, .portal-empty p) { color: var(--portal-muted); line-height: 1.6; }
 .portal-voice-studio :is(input, textarea, select) { background: var(--portal-field); color: var(--portal-ink); border-color: var(--portal-control-border); }
 .portal-voice-studio :is(input, textarea)::placeholder { color: var(--portal-muted); opacity: 1; }
+@media (max-width: 700px) {
+  .portal-page:is(.portal-voice-studio, .portal-voice-studio-detail) :is(.portal-input, .portal-select, .portal-textarea) {
+    font-size: 16px;
+  }
+}
 .portal-voice-studio :is(.portal-card, .portal-empty, .portal-notice) { background: var(--portal-surface-light); color: var(--portal-ink); border-color: var(--portal-border); }
 .portal-voice-studio .portal-voice-default { color: var(--portal-ink); background: var(--portal-surface-soft); }
 .portal-voice-studio-create-panel > summary { padding: 18px 24px; min-height: 44px; cursor: pointer; font-weight: 700; }

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
+import { voiceMusicUiHistoricalSnapshot } from "./voice-music-ui-historical.mjs";
 
 const fail = "Unreviewed voice flow natural-guidance history";
 const sha = value => createHash("sha256").update(value).digest("hex");
@@ -191,12 +192,13 @@ export function voiceFlowNaturalHistoricalSource(source, file) {
 
 export function voiceFlowNaturalHistoricalSnapshot(entries, locale) {
   assert(Array.isArray(entries) && locales.includes(locale), fail + " snapshot input");
-  const found = entries.filter(row => Array.isArray(row) && owned.has(row[0]));
-  if (!found.length) return entries;
+  const baseEntries = voiceMusicUiHistoricalSnapshot(entries, locale);
+  const found = baseEntries.filter(row => Array.isArray(row) && owned.has(row[0]));
+  if (!found.length) return baseEntries;
   for (const row of found) assert.equal(row.length, 2, fail + " entry shape");
   assert.equal(new Set(found.map(row => row[0])).size, found.length, fail + " duplicate values");
-  if (found.every(([key, value]) => value === owned.get(key).before_values[locale])) return entries;
+  if (found.every(([key, value]) => value === owned.get(key).before_values[locale])) return baseEntries;
   assert.equal(found.length, 24, fail + " incomplete values");
   for (const [key, value] of found) assert.equal(value, owned.get(key).after_values[locale], fail + " changed value");
-  return entries.map(row => (Array.isArray(row) && owned.has(row[0]) ? [row[0], owned.get(row[0]).before_values[locale]] : row));
+  return baseEntries.map(row => (Array.isArray(row) && owned.has(row[0]) ? [row[0], owned.get(row[0]).before_values[locale]] : row));
 }

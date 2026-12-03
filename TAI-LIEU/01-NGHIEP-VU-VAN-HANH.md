@@ -1,5 +1,25 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## WebApp — mốc giao diện 03/12/2026
+
+PR852 đã merge và deploy Web-only, runtime được kiểm là
+`c9e266f1c83080e1f379a3b20e5458616f868188`.
+CI47092878455 có 18 trang/456 bản ghi kiểm thử đạt; 474 ảnh đã được
+kiểm hash và giải mã. Deploy47117103866 thành công; nguồn sạch, Web,
+Bot và nginx active/running ở mốc kiểm. Receipt:
+`docs/reports/voice05a-release-20261203.md`.
+Kiểm trình duyệt sau deploy mới phủ hai route ở trạng thái chưa chọn
+tệp; full108ca/36ảnh live vẫn mở, không nhận toàn bộ 05A đã nghiệm thu.
+
+Đợt kế tiếp đang ở local: câu chữ Hồ sơ giọng đọc/Âm nhạc, nhãn đúng
+ô nhập và cỡ chữ điện thoại. Trên DB tạm đã thao tác thật tạo hồ sơ,
+lưu lời thoại và lập bảng nhịp đọc; chưa tạo hoặc phát âm thanh.
+Hai lỗi nền đã tái hiện là nhãn chi tiết trỏ sai form và input chi tiết
+còn 15px ở 390px. Chưa phát hành bản sửa này, không coi local là live.
+Đọc spec và phiên `VOICE-MUSIC-CLARITY-20261203`; motion làm cuối.
+Các mốc “05A đang chờ deploy” bên dưới giữ làm lịch sử trước PR852.
+Không thay đổi trạng thái hoặc công việc của SubDub trong đợt WebApp này.
+
 ## SubDub socket-close candidate03/12/2026
 
 Runtime13:31:51Z:Web`ce877279`,Bot`888e33f`,worker`917155b1`,dịch vụ
