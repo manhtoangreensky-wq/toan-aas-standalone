@@ -131,3 +131,25 @@ không trống đo được lần lượt128/111/126/130, trong các trần đã
 Nhóm workspace kèm test mới84Node/148Python đạt, không lỗi; các phép
 so qua chuỗi logout/document/auth-return/gallery/media/vault và cue
 đạt360Node/397Python. Cổng CI mới vẫn phải đạt trước merge/deploy.
+
+## Phụ lục từ điển sau lượt CI47188176276
+
+Lượt mới xác nhận80/80ca workspace cũ đạt, rồi dừng ở phép so toàn
+từ điển của Tài liệu:49/50ca ghép đạt. Chạy riêng tệp đó trên local
+cho33/34đạt. Các đầu đọc snapshot khác cùng chuỗi cũng cần giữ
+đúng thời điểm từ điển cũ; không sửa lần lượt các kỳ vọng.
+
+`VOICE-STUDIO-DICTIONARY-HISTORY-06D2A` cho phép đúng một helper
+snapshot mới(tối đa100dòng không trống), một tệp test mới(150dòng),
+và import/một lời gọi ở `voiceMusicUiHistoricalSnapshot` sau guard.
+Chỉ đảo4hàng06D1 và bỏ3khóa cue theoVI/EN/ZH; dùng các record hữu
+hạn đã có, giữidentity/entrylạ/thứtự, từ chối thiếu/trùng/sai giá trị.
+Hai nhóm độc lập; không thay22record cũ, hàm source-inverse, fixture,
+hash,BASE,assertion hoặc mã ứng dụng. Cần kiểm nhóm từ điển/planner/
+landing/Gallery/Media/sharedselect trước khi cập nhật lại cùngPR859.
+
+Bổ sung từ điển đã áp đúng đề xuất: helper89/test136dòng không trống,
+chỉ import/một lời gọi trong helper hiện hữu. Nhóm65ca cho64đạt và
+một ca tạo thư mục tạm lỗi môi trường sandbox; chính ca đó chạy nguyên
+vẹn trênhost đạt1/1. Mười nhóm planner/landing/Gallery/Media/sharedselect
+đạt706/706. Giữ nguyên mọi kỳ vọng/fixture và mã ứng dụng; chờCI mới.

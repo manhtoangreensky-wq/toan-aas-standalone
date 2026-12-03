@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { voiceStudioDictionaryHistoricalSnapshot } from "./voice-studio-dictionary-historical.mjs";
 
 const FAIL = "Unreviewed voice/music UI history";
 const I18N_FILE = "static/portal/portal-i18n.js";
@@ -207,6 +208,7 @@ export function voiceMusicUiHistoricalSource(source, file) {
 
 export function voiceMusicUiHistoricalSnapshot(entries, locale) {
   assert(Array.isArray(entries) && LOCALES.includes(locale), `${FAIL}: invalid snapshot input`);
+  entries = voiceStudioDictionaryHistoricalSnapshot(entries, locale);
   const records = loadVoiceMusicUiHistoryFixture();
   const peelMap = new Map();
   for (const [owner, spec] of OWNER_SPECS) {

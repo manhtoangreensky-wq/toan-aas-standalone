@@ -25,6 +25,11 @@ CI47180780867. Adapter integration hữu hạn đã bổ sung, giữ kỳ vọng
 84Node/148Python cùngchuỗi360Node/397Python đạt trênlocal. Không nhận
 các kết quả cục bộ làCI mới hoặc đã cập nhật production.
 
+CI47188176276 đã qua80workspace nhưng còn phép so từ điển Tài liệu.
+Đã bổ sung một đầu snapshot hữu hạn cho4hàng/3khóa Voice; không đổi
+hash/BASE/assertion. Nhóm chính64ca+1ca tệp tạmhost đạt,706ca phụ
+thuộc đạt trênlocal. Chức năng gốc và mã ứng dụng không đổi trong lượt này.
+
 ## SubDub realtime — đối chiếu candidate snapshot/receipt
 
 Nguồn gốc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục “Điều kiện hoàn tất

@@ -14,6 +14,12 @@ workspace và360Node/397Python của chuỗi phụ thuộc đạt trên local.
 Không thay mã ứng dụng, hash hoặc kỳ vọng cũ. Chờ CI mới; chưa
 merge/deploy bản sửa này.
 
+LượtCI47188176276 xác nhận80/80ca workspace đạt, sau đó còn một lỗi
+phép so từ điển Tài liệu(49/50ca ghép). Adapter snapshot hữu hạn đã
+bổ sung tại một đầu chung: nhóm65ca local có64đạt và một ca tệp tạm
+đạt riêng trênhost;706ca planner/landing/Gallery/Media/sharedselect đạt.
+Không thay ứng dụng hoặc kỳ vọng cũ; tiếp tục chờCI đúng bản bổ sung.
+
 ## Thay đổi dành cho người dùng
 
 - Tên khu vực theo ngôn ngữ giao diện.
@@ -44,6 +50,8 @@ không được ứng dụng nạp.
 | Cùng nhóm integration/workspace trên Python | `python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_studio_cue_integration_history.py tests/test_workspace_current401_historical.py tests/test_workspace_draft_native_alias_historical.py tests/test_workspace_draft_feedback_historical.py` |148đạt,0lỗi |
 | Chuỗi phụ thuộc và phản hồi cue | `node --test tests/logout-locale-historical.test.mjs tests/document-natural-copy-history.test.mjs tests/auth-return-historical.test.mjs tests/gallery-native-runtime-history.test.mjs tests/media-fixed-feedback-snapshot.test.mjs tests/vault-action-feedback-source.test.mjs tests/voice-studio-cue-current-feedback.test.mjs tests/voice-studio-cue-feedback-locale.test.mjs` |360đạt,0lỗi |
 | Chuỗi phụ thuộc Python | `python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_logout_locale_historical.py tests/test_auth_return_historical.py tests/test_gallery_native_transport_historical.py tests/test_gallery_native_historical.py` |397đạt,0lỗi |
+| Từ điển Voice và các đầu so lịch sử | `node --test tests/voice-studio-dictionary-history.test.mjs tests/voice-music-ui-history.test.mjs tests/document-workspace-natural-copy.test.mjs tests/customer-language-cleanup.test.mjs` |64đạt;1ca fixtureTEMP chạy riênghostđạt1/1;khôngsửatest |
+| Phép so từ điển qua các trang | `node --test tests/remaining-planner-ui.test.mjs tests/last-two-planner-outer.test.mjs tests/last-two-planner-results.test.mjs tests/video-planning-result-locale.test.mjs tests/video-planner-header-locale.test.mjs tests/video-inner-first-three-locale.test.mjs tests/landing-workflow-plain-language.test.mjs tests/gallery-customer-copy.test.mjs tests/media-collection-locale.test.mjs tests/shared-select-labels.test.mjs` |706đạt,0lỗi |
 
 Trước sửa, ca null-result của action bảng nhịp đọc thất bại; sau sửa
 ca này và ba ca đồng hành đều đạt. Giữ nguyên hash, BASE và các kỳ vọng

@@ -33,6 +33,11 @@ local84Node/148Python vàchuỗi phụ thuộc360Node/397Python đạt, không l
 Chưa merge/deploy ứng viên06D1; vẫn cầnCI mới. Phụ lục chỉ bổ sung
 kiểm thử, không thay chức năng đang vận hành.
 
+CI47188176276 đã xác nhận80/80workspace, còn một phép so từ điển
+Tài liệu đọc chữ Voice mới. Một adapter snapshot đã bổ sung;64ca
+nhóm chính đạt và1ca tệp tạm đạt riênghost,706ca phụ thuộc đạt.
+Không thay giao diện trong lượt bổ sung này; chờCI mới trước phát hành.
+
 ## SubDub realtime — candidate sửa snapshot/receipt, chưa triển khai
 
 Cùng Issue #675, ROOT `RT-STOP-DIAGNOSTICS`, SPEC `RT-AUDIO-CLARITY`.
