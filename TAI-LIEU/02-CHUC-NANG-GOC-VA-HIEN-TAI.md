@@ -3851,3 +3851,19 @@ mục 5–9 và Issue #675. Các tiêu chí chất lượng/latency/live còn ng
 
 Không dùng dữ liệu bảng này để đóng RT-07/RT-08. Các mốc 95%, median/p95,
 LIVE-A/B/C/D, demo có tiếng và receipt là các gate chưa đủ bằng chứng.
+
+## SubDub — đối chiếu tín hiệu thu, 04/12/2026
+
+Nguồn yêu cầu gốc vẫn là `docs/superpowers/plans/2026-11-30-subdub-realtime-recovery-handoff.md`
+và `docs/reports/SUBDUB-LIVE-20261130.md`; không giảm tiêu chí nghiệm thu.
+
+| Yêu cầu gốc | Bằng chứng hiện tại | Ứng viên và giới hạn |
+|---|---|---|
+| “không mất/nhân đôi câu âm thầm” | Lượt NASA có 34 ACK/0 cue; chưa biết nguyên nhân tín hiệu | Đo đúng PCM đang gửi, không suy ACK là có lời nói |
+| Dịch và lồng tiếng trực tiếp | Chỉ tồn tại audio track chưa chứng minh có mẫu âm thanh | Hiện RMS/đỉnh/nonzero, context/track/freshness; không tự sửa VAD/engine |
+| Stop/restart an toàn | Review tái hiện socket mở sau Stop vẫn tạo timer | Guard active/current socket; hai regression race đạt |
+| 95% nghĩa, latency, LIVE-A/B/C/D | Chưa đủ bằng chứng cuối | Giữ nguyên; bộ đo và oscillator không thay test thật |
+
+Không đổi route, phiên/request body, transport, provider/model/giọng, ví hoặc
+cách tính phí. Tài liệu dùng ACK như bằng chứng đầu ra là không đủ; phải kiểm
+cue, bản dịch, âm thanh nghe được và đồng hồ nguồn độc lập.
