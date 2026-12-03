@@ -27,6 +27,14 @@ nháp điều phối ngày 03/12 đặt SubDub lên đầu chưa được giao w
 không còn là thứ tự thực hiện. Các phát hiện SubDub chỉ giữ làm thông
 tin chuyển giao, không nằm trong batch WebApp.
 
+## Ưu tiên giao diện và cách kiểm
+
+Owner03/12 xác định ba kết quả chính: giao diện đẹp mắt/dễ dùng, chức
+năng hoạt động được, hiệu ứng đẹp/nhẹ. Câu chữ là một phần của trải nghiệm;
+mỗi batch phải xem cả bố cục, contrast, focus, thao tác và kết quả.
+Owner cho phép gom kiểm live các phần cùng luồng hoặc kiểm riêng từng
+phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế tiếp chuẩn bị.
+
 ## Trạng thái bằng chứng
 
 - `SOURCE_CONFIRMED`: đã xác định chuỗi/nhánh trong nguồn, chưa chứng minh
@@ -41,8 +49,10 @@ tin chuyển giao, không nằm trong batch WebApp.
 
 | Thứ tự / SPEC_ID | Phát hiện hoặc việc còn thiếu | Điều kiện nghiệm thu | Trạng thái |
 |---|---|---|---|
-| 0 / `VOICE-UPLOAD-NOTICE-READABILITY-05A` | Thông báo tệp STT/Clone nhỏ và nhạt; bản sửa đã được kiểm cục bộ | CI của PR852; kiểm artifact; merge/deploy Web; 108 ca/36 ảnh dùng CSS đã phát hành; receipt | OPEN_RELEASE |
-| 1 / `VOICE-STUDIO-NATURAL-COPY-06` | 18 khóa/54 giá trị còn giải thích kỹ thuật, gồm chính sách, đọc dữ liệu, hồ sơ, lời thoại và nhịp đọc | Dùng 18 hàng đề xuất đã lưu; bảo toàn ý nghĩa quyền/đầu ra; VI/EN/ZH; profile/list/new/detail; hồi quy và kiểm giao diện | PREPARATION; BUILD sau 05A |
+| 0 / `VOICE-UPLOAD-NOTICE-READABILITY-05A` | Bản sửa đã lên VPS quaPR852,c9e266f1 | CI47092878455+474ảnhđạt,deploy47117103866; hai route0tệpvàClone7bướcđạt;108ca/36ảnh sau phát hành giữ mở để kiểm chung | DEPLOYED; GROUPED_LIVE_OPEN |
+| 1 / `VOICE-STUDIO-NATURAL-COPY-06` | 18 khóa/54 giá trị đã tích hợp từ đề xuất, còn các nhóm chữ khác ở detail ghi dưới bảng | Bảo toàn quyền/đầu ra, VI/EN/ZH, lưu/đọc lại hồ sơ/lời thoại/nhịp đọc; giữ nội dung khách | LOCAL_VERIFIED; RELEASE_OPEN |
+| 1a / `VOICE-STUDIO-DETAIL-LABEL-TARGET-06B` | Ba callsite đã có namespace riêng |18testđạt;nativeVI/EN/ZHfocusđúng;khôngIDtrùng;sharedrenderer/name/action/quyềngiữ | LOCAL_VERIFIED; RELEASE_OPEN |
+| 1b / `VOICE-STUDIO-DETAIL-MOBILE-FIELDS-06C` | Rule mobile đã gồm list/detail |390/70016px,actual702/128015px;focusrõ/khôngtràn;chưađoexactinner701 | LOCAL_VERIFIED_SCOPED; RELEASE_OPEN |
 | 2a / Music product | Bốn khóa: `action.waiting`, `report.reason`, `form.guardedNote`, `field.tier.help` còn lời kỹ thuật | Chỉ đổi chữ cố định; giữ lý do từ dữ liệu, lựa chọn, quyền, báo giá và xác nhận; đủ ba ngôn ngữ | SOURCE_CONFIRMED |
 | 2b / Music planning/SFX | Các lời boundary/receipt, mô tả SFX và legend cần tự nhiên hơn | Gom các chuỗi cùng luồng; có caller thực; không tuyên bố đã sinh âm thanh hoặc đã lưu khi chưa có kết quả | SOURCE_CONFIRMED |
 | 2c / Music upload/Copilot | `/music/upload` có đường fallback; câu trả lời Copilot có chữ cố định và khẳng định giá/provider chưa có bằng chứng | Tái hiện nhánh thật; sửa lời UI theo dữ kiện đã có; không đổi giá, engine hoặc thao tác tạo việc | SOURCE_CONDITIONAL |
@@ -63,6 +73,12 @@ Các nghi vấn Music phải giữ riêng: `state.song` có thể được thay 
 khi mount; membership của `shellNav.sfxCueSheet` chưa được chứng minh;
 không sửa chỉ vì tìm thấy literal. `failed_no_charge`/`failedNoCharge`
 là nghi vấn riêng, chưa có lỗi runtime xác nhận.
+
+Native detail03/12 đã thấy thêm breadcrumb “Voice Studio & Consent Vault”,
+note “máy chủ/phiên bản”, panel giải thích giới hạn lặp và toast cue-sheet
+ở integration.js. Chưa sửa trong06B/06C; gom chính xác source/caller thành
+follow-up06D, không nhận18hàng06 là đã làm sạchtoànVoiceStudio. Music4
+đã tích hợp,VI native/ba locale rendererđạt;Music07B/C vẫnđúngthứtự.
 
 ## Cách giao Antigravity và gom việc
 
@@ -94,8 +110,11 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 - [x] PR852 hòa giải với main; phần ứng dụng của PR vẫn chỉ là rule CSS Voice.
 - [x] CI47071710407: giữ kết quả FAIL ở metadata; không đổi thành PASS.
 - [x] Sửa cách ghi metadata; 286 tệp được đo, 7 hàng thay đổi; test metadata đạt.
-- [ ] PR852 CI mới, artifact, merge/deploy/live và receipt.
+- [x] PR852 CI mới/artifact/merge/deploy/source/services:47092878455,474PNG,c9e266f1,47117103866.
+- [ ] PR852 full108ca/36ảnhLIVE và receipt cuối; hai route0tệp đã kiểm.
 - [ ] VoiceStudio06 accepted.
+- [ ] VoiceStudio06B nhãn/focus trang chi tiết đúng từng form; không ID trùng.
+- [ ] VoiceStudio06C ô nhập chi tiết trên điện thoại đủ 16px, không đổi desktop.
 - [ ] Music accepted theo các nhóm đã xác nhận.
 - [ ] Generic accepted theo ba nhóm phụ thuộc.
 - [ ] Auth/lifecycle/responsive/accessibility/offline accepted theo checklist gốc.

@@ -4,7 +4,7 @@ ID=VOICE-UPLOAD-NOTICE-READABILITY-05A
 BASE_SHA=80d180677cdec3859fae6c868e868bd75dabc818
 BRANCH=codex/voice-upload-notice-readability-20261202
 TRACKER=Issue689/comment7346044484
-STATUS=LOCAL_GREEN_PUSH_GATE
+STATUS=DEPLOYED_GROUPED_LIVE_MATRIX_OPEN
 BUILDER=Antigravity
 VERIFIER=Codex
 
@@ -44,8 +44,8 @@ kiểm toàn bộ route sản phẩm.
 Live đã đo10px/14.5px, màu rgb154,207,198; nền sáng trắng cho tương phản
 1.733448773705032, nền tối rgb10,45,53 cho8.414837210959583.
 Mọi ancestor opacity1 ở lúc đo, không dùng ép style để tạo bằng chứng.
-Harness 05A đã chạy candidate với108ca/36ảnh; bản sửa05A vẫn chưa
-phát hành live.
+Harness 05A đã chạy candidate với108ca/36ảnh. Bản sửa đã phát hành qua
+PR852 ngày03/12; ma trận108trạng thái sau phát hành còn mở.
 
 ## Nguồn bằng chứng và ranh giới kết luận
 
@@ -62,8 +62,15 @@ Không lấy CI hoặc HTTP200 làm bằng chứng kết quả xử lý âm than
 - [x] GREEN108ca/36ảnh và hồi quy: candidate exit0, cỡ chữ tối thiểu14px, line-height1.6, contrast thấp nhất12.3516, 0 lỗi.
 - [x] Hồi quy Node50/50 và Python26/26; `node --check` cho portal/theme/integration đạt.
 - [x] Báo cáo trước push, tài liệu vận hành và đối chiếu gốc.
-- [ ] Exact-head CI và artifact thực tế.
-- [ ] PR merge/Web deploy/runtime/source/services.
+- [x] Exact-head CI47092878455 trên04943efb; hai jobSUCCESS,18page và456record,474PNGhash/decodeđạt.
+- [x] PR852 mergec9e266f1,tree385501c4 khớp bản đã kiểm; deploy47117103866SUCCESS, runtime/source sạch, ba serviceactive.
 - [ ] Live108ca/36ảnh, PR/Issue receipt đọc lại đúng.
 
-Chỉ mở VoiceStudio06 sau khi toàn bộ05A đạt. Motion vẫn cuối hàng đợi.
+Web sau deploy đã kiểm hai route STT/Clone trạng thái0tệp, CSSOM có
+rule14px/1.6/--portal-ink, Clone đủ7bước mở/đóng được,overflowfalse
+và consoleerror0. PublicCSS/VPS/local cùngSHA256faf1278d…ef8c1.
+Đây không thay108ca với1/2tệp giả.
+
+Owner03/12 cho phép gomtestlive. Do đó VoiceStudio06 được chuẩn bị và
+tích hợp theo thứ tự trong batch kế tiếp, còn gate108ca của05A giữ mở
+để kiểm chung; không đánh05A ACCEPTED_LIVE khi thiếu ca. Motion cuối.

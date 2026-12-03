@@ -2,6 +2,8 @@
 from functools import lru_cache; import hashlib; from pathlib import Path; import subprocess
 
 import pytest; import tests.helpers.voice_upload_selection_historical as helper_mod; from tests.helpers.voice_upload_selection_historical import voice_upload_selection_historical_source
+from tests.helpers.voice_music_ui_historical import voice_music_ui_historical_source
+from tests.helpers.voice_studio_detail_label_historical import voice_studio_detail_label_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = "ebd5a96712529995b062655d31f922529fc7e8a2"
@@ -29,7 +31,7 @@ def _assert_hashed_eq(actual: str, expected: str) -> None:
 
 def _raw_current(rel: str) -> str:
     with (ROOT / rel).open(encoding="utf-8", newline="") as handle:
-        return handle.read()
+        return voice_music_ui_historical_source(voice_studio_detail_label_historical_source(handle.read(), rel), rel)
 
 
 @lru_cache(maxsize=2)

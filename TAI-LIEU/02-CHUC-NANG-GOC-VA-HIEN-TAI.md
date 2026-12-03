@@ -1,5 +1,24 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Hồ sơ giọng đọc / Âm nhạc — đối chiếu 03/12/2026
+
+Nguồn gốc: `docs/migration/VOICE_STUDIO_CONTRACT.md` và
+`docs/superpowers/plans/2026-07-31-voice-studio-light-surface.md`.
+
+| Chức năng gốc | Hiện trạng có bằng chứng | Điều chỉnh trong đợt này |
+|---|---|---|
+| Tổ chức hồ sơ, lời thoại và lịch sử riêng tư | Localhost thực đã lưu hồ sơ/lời thoại, đọc lại đúng | Chỉ đổi chữ, nhãn và cỡ chữ; không thay ownership/quyền |
+| Cue-sheet là ước lượng từ văn bản và tốc độ | Kết quả thật có 18 từ, hai câu, khoảng tám giây | Chữ hiển thị gọi là bảng nhịp đọc; không đổi kết quả thành âm thanh |
+| Shared field renderer | Các form chi tiết trước sửa trùng ID title, nhãn sang sai form | Ba callsite dùng namespace; shared renderer/name/action giữ nguyên |
+| VoiceStudio list/detail có giao diện riêng | List/new đã dùng 16px trên mobile; detail trước sửa còn 15px | Rule hẹp cho hai class; 390/700px 16px, actual702/1280px 15px |
+| Music cần xem báo giá trước xác nhận | Giao diện cục bộ giữ trạng thái và lựa chọn thật; không xác nhận tạo nhạc | Bốn hàng chữ cố định, giữ giá/quyền/engine |
+| Không gọi provider qua authoring | Host thử chặn outbound, không có yêu cầu âm thanh hoặc tài chính | Không đổi boundary hoặc tuyên bố sản phẩm âm thanh đã đạt |
+
+Tài liệu gốc vẫn đúng ranh giới chức năng; chữ `cue-sheet`, giải thích
+kỹ thuật và nhãn chung không phải yêu cầu buộc giữ trên giao diện khách.
+Không thay stack, dọn dependency hoặc sửa source Bot trong đợt này.
+Các kết quả trên là local; PR/deploy/live của ứng viên chưa hoàn tất.
+
 ## Đối chiếu05A — độ đọc thông báo tệp Voice, 02/12/2026
 
 Nguồn gốc: `docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md`
