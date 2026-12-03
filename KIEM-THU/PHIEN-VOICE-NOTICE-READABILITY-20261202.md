@@ -4,7 +4,7 @@ ID=VOICE-UPLOAD-NOTICE-READABILITY-05A
 BASE_SHA=80d180677cdec3859fae6c868e868bd75dabc818
 BRANCH=codex/voice-upload-notice-readability-20261202
 TRACKER=Issue689/comment7346044484
-STATUS=LOCAL_VERIFIED_PUSH_GATE
+STATUS=LOCAL_GREEN_PUSH_GATE
 BUILDER=Antigravity
 VERIFIER=Codex
 
@@ -44,7 +44,8 @@ kiểm toàn bộ route sản phẩm.
 Live đã đo10px/14.5px, màu rgb154,207,198; nền sáng trắng cho tương phản
 1.733448773705032, nền tối rgb10,45,53 cho8.414837210959583.
 Mọi ancestor opacity1 ở lúc đo, không dùng ép style để tạo bằng chứng.
-Hiện chưa chạy harness mới, chưa phát hành bản sửa05A.
+Harness 05A đã chạy candidate với108ca/36ảnh; bản sửa05A vẫn chưa
+phát hành live.
 
 ## Nguồn bằng chứng và ranh giới kết luận
 
@@ -60,7 +61,7 @@ Không lấy CI hoặc HTTP200 làm bằng chứng kết quả xử lý âm than
 - [x] RED đúng lỗi cỡ chữ/tương phản: baseline dừng ở `/voice/stt|vi|light|390x844|1`, 10px, line-height1.45, contrast1.733448773705032.
 - [x] GREEN108ca/36ảnh và hồi quy: candidate exit0, cỡ chữ tối thiểu14px, line-height1.6, contrast thấp nhất12.3516, 0 lỗi.
 - [x] Hồi quy Node50/50 và Python26/26; `node --check` cho portal/theme/integration đạt.
-- [ ] Báo cáo trước push, tài liệu vận hành và đối chiếu gốc.
+- [x] Báo cáo trước push, tài liệu vận hành và đối chiếu gốc.
 - [ ] Exact-head CI và artifact thực tế.
 - [ ] PR merge/Web deploy/runtime/source/services.
 - [ ] Live108ca/36ảnh, PR/Issue receipt đọc lại đúng.

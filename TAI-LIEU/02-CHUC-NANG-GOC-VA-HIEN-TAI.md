@@ -13,8 +13,10 @@ những đoạn phía dưới nói05chưa phát hành là lịch sử.
 | Quyền và báo giá do trạng thái thật quyết định | STT và Clone có thể khác enabled-state | Giữ nguyên từng route, không giả tất cả bị khóa |
 | Kết quả xử lý âm thanh thật | Kiểm chữ bằng IDgiả không chứng minh upload/provider/E2E | Không thay kết luận bằng CI/HTTP200 |
 
-Phiên05A có108ca được định nghĩa và36ảnh dự kiến; chưa gọi đó là số ca
-đã đạt trước khi có output. Chưa sửa chức năng hoặc tài liệu gốc.
+Phiên05A đã đạt108ca/36ảnh cục bộ, chữ14px, line-height1.6, tương phản
+thấp nhất12.3516,0 lỗi trình duyệt và0 yêu cầu ghi. Đây là controlled
+render với mã tệp giả trong RAM, không phải upload/provider/E2E. Chưa
+sửa chức năng hoặc tài liệu gốc; CI/deploy/live còn mở.
 
 ## SubDub — định danh đọc ví canonical, 02/12/2026
 

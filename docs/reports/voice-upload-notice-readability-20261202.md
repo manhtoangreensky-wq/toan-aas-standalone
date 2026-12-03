@@ -32,8 +32,11 @@ unchanged; no package or production helper is added.
 Local RED→GREEN đã đạt: baseline dừng đúng lỗi10px/contrast1.7334;
 candidate108/108ca,36/36ảnh, min14px/1.6/12.3516,0 console/page/
 failed-request/http-error/mutation. Node hồi quy50/50, Python theme26/26,
-`node --check` các bundle liên quan đạt. CI/merge/deploy/live production
-chưa chạy cho05A ở mốc tài liệu này.
+`node --check` các bundle liên quan đạt. CSS history comparator mới
+28 Node/28 Python đạt; source/index sạch ở HEAD
+`0e418e6a010f98034521b9e71a88ec36558317d6`.
+CI/merge/deploy/live production chưa chạy cho05A ở mốc tài liệu này;
+candidate local đã chạy và đạt các số đo nêu trên.
 
 Required delivery chain: local rendered RED→GREEN and regression,
 pre-push docs/Tester gate, exact-head CI and real artifacts, merge,

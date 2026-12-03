@@ -5,15 +5,17 @@
 PR850 đã merge/deploy và kiểm câu chữ trong Chrome có phiên đăng nhập.
 Báo cáo cũ “chờ đăng nhập” đã được đính chính; Dashboard vẫn mở.
 Mốc VPS mới nhất của lượt05A là `80d180677cdec3859fae6c868e868bd75dabc818`,
-bao gồm PR851. Thông báo giữ tệp ở STT/Clone vẫn dùngstyle10px,
-tương phản nền sáng đo được1.7334. Đây là phần còn thiếu sau phạm vi
-câu chữ05, không phải lỗi upload hay kết quả của nhà cung cấp.
+bao gồm PR851. Thông báo giữ tệp ở STT/Clone trước sửa dùngstyle10px,
+tương phản nền sáng đo được1.7334. Bản cục bộ05A đã đo lại108/108ca,
+36ảnh, chữ14px, line-height1.6, tương phản thấp nhất12.3516,0 lỗi trình
+duyệt và0 yêu cầu ghi. Đây là phần còn thiếu sau phạm vi câu chữ05,
+không phải lỗi upload hay kết quả của nhà cung cấp.
 
 05A chỉ đề xuất tăng chữ lên14px, line-height1.6 và dùng màu chữ theo
 theme trong đúng hai form. Không đổi tệp giữ trong RAM, số tệp, quyền
 STT/Clone, báo giá/xác nhận, phí hoặc dữ liệu. Phiên kiểm độc lập:
 `KIEM-THU/PHIEN-VOICE-NOTICE-READABILITY-20261202.md`; Issue689.
-Chưa có bằng chứng GREEN/CI/deploy/live cho05A ở mốc tài liệu này.
+Đã có bằng chứng GREEN cục bộ; CI, deploy và live05A còn mở.
 Các đoạn “05chưa giao” bên dưới là lịch sử trước PR850.
 
 ## SubDub — chặn đọc ví đã tái hiện trên trình duyệt, 02/12/2026
