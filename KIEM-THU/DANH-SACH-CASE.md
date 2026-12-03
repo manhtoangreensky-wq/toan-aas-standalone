@@ -2569,3 +2569,15 @@ Nguồn case và evidence: [phiên kiểm thử riêng](PHIEN-RT-EXPORT-MULTIWOR
 | RTEXP-HISTORY | nặng | Đảo đúng block sửa, thử xóa/lặp/sai predicate/owner/query/state/marker | Nguồn ngoài export bằng BASE, pin cũ giữ | Python8 + Node8 history cases |
 | RTEXP-DELIVERY | nặng | CI exact-head → merge/tree → Web-only deploy/runtime | Không đưa Bot/worker/engine delta lên | CHƯA TRIỂN KHAI |
 | RTEXP-LIVE | nặng | Đọc export chính chủ nhiều lần sau deploy, parse artifacts thật | SRT/VTT cùng cue/timeline, không provider retry | CHƯA KIỂM |
+
+## RT-CAPTURE-SIGNAL-20261204 — Issue #675
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTSIG-PCM | nặng | Chạy IIFE thật với PCM 0/16383/1 | Số mẫu, RMS, peak đúng; packet 6404 byte nguyên vẹn | 4 actual-client cases |
+| RTSIG-STATE | nặng | Chưa callback, track muted/disabled/ended, context suspended, mẫu cũ | Trạng thái thật; không gọi đó là speech/translation | 6 actual-client cases |
+| RTSIG-STOP | nặng | Stop, timer cũ, socket mở muộn, phiên kế tiếp | Không timer/graph thừa hoặc ghi đè phiên mới | 3 actual-client cases |
+| RTSIG-OPTIONAL | nặng | Làm render diagnostic lỗi, nhận ACK | Packet vẫn gửi; ACK chỉ nói đã nhận | 2 assertions in focused cases |
+| RTSIG-UI | vừa | Oscillator qua WebAudio thật ở 390/1280 | 0→nonzero, Stop, không tràn/lỗi/request ngoài | [Phiên kiểm tra](PHIEN-RT-CAPTURE-SIGNAL-20261204.md) |
+| RTSIG-DELIVERY | nặng | Exact-head CI/merge/tree/Web-only deploy/runtime | Chỉ phạm vi client đã duyệt | PENDING |
+| RTSIG-LIVE | nặng | Kiểm nguồn audio thật trước retry provider | Chứng minh mẫu nguồn/context/track; không tự nhận full LIVE | PENDING |

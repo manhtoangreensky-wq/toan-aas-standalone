@@ -5156,3 +5156,27 @@ Lượt Codex Web mới nhất accepted 18:42:11 UTC và disconnect 19:25:46 UTC
 journal ghi reconnectable detach, DB vẫn active. Không suy “active” là
 socket còn chạy hoặc tự thêm idle timeout. 43 block settled, 653 bridge
 success và 12 cue không đủ chứng minh hoàn tất video/chất lượng/độ trễ.
+
+## SubDub — quan sát tín hiệu thu, ứng viên 04/12/2026
+
+PR858 đã triển khai Web tại `e97cf6aebb06893d661ddbbeb2d60bc884670c02`.
+Lượt NASA15065 sau đó có 34 ACK bridge nhưng không có cue dịch. Vì ACK cũng
+có thể xác nhận khung im lặng, không dùng số ACK làm bằng chứng dịch thành công.
+Nguồn video phát 24,362667 giây; thời lượng capture 138.200ms có cả thời gian
+chờ. Nguyên nhân tín hiệu live chưa được xác định.
+
+Ứng viên chỉ thêm bộ đo cục bộ ngay trên khung PCM 3.200 mẫu đang gửi:
+RMS, đỉnh, số mẫu khác 0; trạng thái AudioContext và đầu thu. Cập nhật mỗi
+500ms, báo mẫu cũ sau 1.500ms, Stop hủy bộ đo. Không có mẫu là chưa đo được,
+không phải im lặng; biên độ không chứng minh có lời nói hoặc chọn đúng tab.
+Không giữ/gửi thêm âm thanh, ID thiết bị, nội dung hoặc telemetry. ACK ghi
+“đã nhận” thay vì “đã xử lý”. Socket mở muộn sau Stop/phiên kế tiếp bị chặn
+trước khi tạo graph/bộ đo. Packet, resample, VAD, server, engine/provider,
+giọng, giá, ví, xác thực và ENV không đổi.
+
+Đã kiểm 14 ca mới, 43 ca hồi quy client/readiness, 27 ca lịch sử nguồn.
+Browser localhost với oscillator tổng hợp ở 390/1280px: RMS 0→2316,7,
+không lỗi/tràn/yêu cầu ngoài, Stop đúng. Đây không phải test provider/live.
+Phiên Tester: `KIEM-THU/PHIEN-RT-CAPTURE-SIGNAL-20261204.md`.
+CI/merge/deploy và xác minh nguồn thu thật là các cổng tiếp theo; goal
+chất lượng, độ trễ, âm lượng, phụ đề, giọng và độ bền vẫn chưa hoàn tất.

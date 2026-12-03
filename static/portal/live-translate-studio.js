@@ -24,6 +24,8 @@
     accountPromise: null,
     startPromise: null,
     stopPromise: null,
+    captureHealth: null,
+    captureTimer: null,
     voiceProfiles: [],
     lastStatus: "",
     lastOrig: "Sẵn sàng nhận lời thoại từ Tab Chrome...",
@@ -330,6 +332,48 @@
     return pcm;
   }
 
+  function measureCaptureSignal(samples) {
+    if (!ArrayBuffer.isView(samples) ||
+        Object.prototype.toString.call(samples) !== "[object Int16Array]") {
+      return { valid: false, samples: 0, nonzero: 0, rms: 0, peak: 0 };
+    }
+    const length = samples.length;
+    if (length === 0) return { valid: true, samples: 0, nonzero: 0, rms: 0, peak: 0 };
+    let nonzero = 0, sumSquares = 0, peak = 0;
+    for (let i = 0; i < length; i += 1) {
+      const value = samples[i];
+      if (value !== 0) nonzero += 1;
+      const abs = value < 0 ? -value : value;
+      if (abs > peak) peak = abs;
+      sumSquares += value * value;
+    }
+    return { valid: true, samples: length, nonzero, rms: Math.sqrt(sumSquares / length), peak };
+  }
+
+  function captureClock() {
+    return typeof performance !== "undefined" ? performance.now() : Date.now();
+  }
+
+  function renderCaptureHealth(studioEl, ctx, ws, track, health) {
+    if (!STATE.active || STATE.audioCtx !== ctx || STATE.ws !== ws ||
+        STATE.captureHealth !== health) return;
+    try {
+      let text = "Chưa đo được tín hiệu thu";
+      if (health.valid && health.samples > 0) {
+        text = `Tín hiệu PCM: RMS ${health.rms.toFixed(1)} · đỉnh ${health.peak} · khác 0: ${health.nonzero}/${health.samples}`;
+        if (captureClock() - health.at > 1500) text += " · chưa có mẫu mới";
+      }
+      const contextState = ["running", "suspended", "closed", "interrupted"].includes(ctx.state)
+        ? ctx.state : "unknown";
+      const trackState = track.readyState === "ended" ? "đã kết thúc"
+        : track.enabled === false ? "bị vô hiệu"
+        : track.muted === true ? "bị tắt tiếng"
+        : track.readyState === "live" ? "đang mở" : "chưa rõ";
+      const el = studioEl.querySelector("[data-lt-capture-health]");
+      if (el) el.textContent = `${text} · AudioContext: ${contextState} · đầu thu: ${trackState}`;
+    } catch (_) {} // Optional local diagnostics must not alter capture/transport.
+  }
+
   function ensurePlaybackCtxUnlocked() {
     try {
       if (!STATE.playbackCtx || STATE.playbackCtx.state === "closed") {
@@ -425,6 +469,15 @@
     const startBtn = studioEl.querySelector("[data-lt-start]");
     const stopBtn = studioEl.querySelector("[data-lt-stop]");
     STATE.active = false;
+    if (STATE.captureTimer !== null && typeof clearInterval === "function") {
+      clearInterval(STATE.captureTimer);
+    }
+    STATE.captureTimer = null;
+    STATE.captureHealth = null;
+    try {
+      const healthEl = studioEl.querySelector("[data-lt-capture-health]");
+      if (healthEl) healthEl.textContent = "Đã dừng thu âm";
+    } catch (_) {}
     const playbackCtx = STATE.playbackCtx;
     STATE.playbackCtx = null;
     STATE.nextPlaybackTime = 0;
@@ -624,6 +677,7 @@
     STATE.ws = ws;
 
     ws.onopen = function () {
+      if (!STATE.active || STATE.ws !== ws) return;
       STATE.lastStatus = "Đang nghe âm thanh Tab Chrome & dịch trực tiếp...";
       updateStage(studioEl);
 
@@ -638,6 +692,14 @@
       let pcmStash = [];
       let stashSamples = 0;
       const FRAME_SAMPLES = 3200; // 200ms @ 16kHz
+      const health = { valid: false, samples: 0, nonzero: 0, rms: 0, peak: 0, at: null };
+      STATE.captureHealth = health;
+      try {
+        if (typeof setInterval === "function") STATE.captureTimer = setInterval(() => {
+          renderCaptureHealth(studioEl, ctx, ws, audioTracks[0], health);
+        }, 500);
+        renderCaptureHealth(studioEl, ctx, ws, audioTracks[0], health);
+      } catch (_) {}
 
       processor.onaudioprocess = function (ev) {
         if (!STATE.active || !STATE.ws || STATE.ws.readyState !== WebSocket.OPEN) return;
@@ -654,6 +716,9 @@
             off += chunk.length;
           }
           const slice = merged.subarray(0, FRAME_SAMPLES);
+          if (STATE.audioCtx === ctx && STATE.ws === ws && STATE.captureHealth === health) {
+            try { Object.assign(health, measureCaptureSignal(slice), { at: captureClock() }); } catch (_) {}
+          }
           const rem = merged.subarray(FRAME_SAMPLES);
           pcmStash = rem.length > 0 ? [rem] : [];
           stashSamples = rem.length;
@@ -696,7 +761,7 @@
           }
         } else if (msg.type === "ack") {
           ackCount += 1;
-          STATE.lastStatus = `Đang hoạt động · đã xử lý ${ackCount} đoạn âm thanh.`;
+          STATE.lastStatus = `Đang hoạt động · đã nhận ${ackCount} đoạn âm thanh.`;
         } else if (msg.type === "settlement.updated" || msg.type === "usage.updated") {
           if (typeof msg.total_xu_consumed === "number") {
             STATE.spentXu = msg.total_xu_consumed;
@@ -797,6 +862,9 @@
       <div class="portal-lt-stage">
         <div class="portal-lt-caption-orig" data-lt-orig></div>
         <div class="portal-lt-caption-trans" data-lt-trans></div>
+        <div class="portal-lt-status-row">
+          <span data-lt-capture-health>Chưa đo được tín hiệu thu</span>
+        </div>
         <div class="portal-lt-status-row">
           <span data-lt-status>Sẵn sàng chạy trực tiếp trên Tab Chrome.</span>
           <span data-lt-fee>Đã khấu trừ phiên này: 0 Xu</span>
