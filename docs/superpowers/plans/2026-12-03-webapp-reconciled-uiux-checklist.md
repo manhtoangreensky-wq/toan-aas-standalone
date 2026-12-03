@@ -1,0 +1,108 @@
+# WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+## Mục tiêu và nguồn hiện hành
+
+Hoàn thiện UI/UX và các chức năng WebApp còn lại; ngôn ngữ VI/EN/ZH tự
+nhiên, thao tác có kết quả thật, sử dụng tốt trên điện thoại và máy tính.
+Owner xác nhận ngày 03/12: SubDub đang được xử lý trong chat khác.
+Chat này không triển khai thay đổi SubDub, Bot, route-engine, provider,
+wallet, PayOS, ENV hoặc dữ liệu production.
+
+Tiếp tục kế hoạch R217/R218, không thay thế yêu cầu còn mở bằng kết quả
+của một bài test. Thứ tự đã khôi phục từ lịch sử:
+05A → VoiceStudio06 → Music → các phần dùng chung → lifecycle,
+responsive, accessibility, offline và kiểm bản phát hành → motion cuối.
+
+Các nguồn phải dùng cùng nhau:
+
+- `docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md`
+- `reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md`
+- `KIEM-THU/PHIEN-VOICE-NOTICE-READABILITY-20261202.md`
+- `docs/AGY-DISPATCH-POINT-20261107.md`
+
+Bảng này điều phối phần còn mở, không đánh lại các kết quả đã có. Bản
+nháp điều phối ngày 03/12 đặt SubDub lên đầu chưa được giao worker và
+không còn là thứ tự thực hiện. Các phát hiện SubDub chỉ giữ làm thông
+tin chuyển giao, không nằm trong batch WebApp.
+
+## Trạng thái bằng chứng
+
+- `SOURCE_CONFIRMED`: đã xác định chuỗi/nhánh trong nguồn, chưa chứng minh
+  mọi trạng thái đều xuất hiện trên bản đang chạy.
+- `RECHECK_REQUIRED`: báo cáo cũ hoặc nghi vấn; phải tái hiện trên bản
+  hiện hành trước khi giao sửa.
+- `PREPARATION`: worker có thể đọc gói nguồn và trả đề xuất trong thư
+  mục riêng; không sửa ứng dụng hay tự nhận nghiệm thu.
+- Mỗi hàng chỉ hoàn tất khi có bằng chứng đúng các tiêu chí của hàng đó.
+
+## Hàng đợi triển khai
+
+| Thứ tự / SPEC_ID | Phát hiện hoặc việc còn thiếu | Điều kiện nghiệm thu | Trạng thái |
+|---|---|---|---|
+| 0 / `VOICE-UPLOAD-NOTICE-READABILITY-05A` | Thông báo tệp STT/Clone nhỏ và nhạt; bản sửa đã được kiểm cục bộ | CI của PR852; kiểm artifact; merge/deploy Web; 108 ca/36 ảnh dùng CSS đã phát hành; receipt | OPEN_RELEASE |
+| 1 / `VOICE-STUDIO-NATURAL-COPY-06` | 18 khóa/54 giá trị còn giải thích kỹ thuật, gồm chính sách, đọc dữ liệu, hồ sơ, lời thoại và nhịp đọc | Dùng 18 hàng đề xuất đã lưu; bảo toàn ý nghĩa quyền/đầu ra; VI/EN/ZH; profile/list/new/detail; hồi quy và kiểm giao diện | PREPARATION; BUILD sau 05A |
+| 2a / Music product | Bốn khóa: `action.waiting`, `report.reason`, `form.guardedNote`, `field.tier.help` còn lời kỹ thuật | Chỉ đổi chữ cố định; giữ lý do từ dữ liệu, lựa chọn, quyền, báo giá và xác nhận; đủ ba ngôn ngữ | SOURCE_CONFIRMED |
+| 2b / Music planning/SFX | Các lời boundary/receipt, mô tả SFX và legend cần tự nhiên hơn | Gom các chuỗi cùng luồng; có caller thực; không tuyên bố đã sinh âm thanh hoặc đã lưu khi chưa có kết quả | SOURCE_CONFIRMED |
+| 2c / Music upload/Copilot | `/music/upload` có đường fallback; câu trả lời Copilot có chữ cố định và khẳng định giá/provider chưa có bằng chứng | Tái hiện nhánh thật; sửa lời UI theo dữ kiện đã có; không đổi giá, engine hoặc thao tác tạo việc | SOURCE_CONDITIONAL |
+| 3a / Generic flow + payload | Lời bao quanh flow/draft/estimate còn kỹ thuật | Dịch chữ cố định ở nhánh thật; giữ nguyên `flow.message`, reason và source tùy ý của khách/server | SOURCE_CONFIRMED |
+| 3b / Generic suggestions | Nhãn chọn và hành động của suggestion chưa tự nhiên | Giữ tên/prompt/mood/tempo từ dữ liệu; không tự chọn thay khách | SOURCE_CONFIRMED |
+| 3c / Generic confirm/tracking/status | Lời xác nhận, trạng thái và tiến trình chưa nhất quán | Giữ điều kiện thực thi/giá, identity, trạng thái và liên kết `/jobs`; lỗi không báo thành công | SOURCE_CONFIRMED |
+| 4a / Auth continuation | Auth bundle thực có OAuth `next=/dashboard` và đường login/register cần đối chiếu | Kiểm bundle thực và safe-return; các cách đăng nhập giữ đích hợp lệ; external/API/auth-loop bị chặn; dùng fixture cô lập | RECHECK_REQUIRED |
+| 4b / Auth provider surface | Capability server và phương thức trên auth bundle cần đối chiếu | Chỉ hiện phương thức server cho phép; phân biệt Telegram OIDC và Bot login nếu cả hai thực sự được hỗ trợ; không tự bật cấu hình | RECHECK_REQUIRED |
+| 4c / Lifecycle | Session/draft/logout/race/failed read trên các workspace còn thiếu bằng chứng tổng hợp | Dùng checklist gốc, account A/B và phản hồi cũ trong môi trường tạm; không lộ dữ liệu phiên cũ; lỗi không báo đã lưu | OPEN |
+| 5a / Responsive + accessibility | Landing header/PWA và nút Account có báo cáo cũ cần đo lại | 320/375/390/414/768/1440, sáng/tối; không tràn/che; bàn phím/focus/label; target theo contract gốc; chữ đủ tương phản | RECHECK_REQUIRED |
+| 5b / Admin locale | Customer Directory có fixed copy VI và detail title cần đối chiếu | Kiểm route thật VI/EN/ZH; giữ dữ liệu khách; chỉ sửa sau khi xác nhận còn lỗi trên bản hiện hành | SOURCE_CONFIRMED; DEFERRED |
+| 5c / Offline/PWA | Phạm vi offline và hành vi sau cập nhật chưa đủ bằng chứng hiện hành | Không giả thành công khi mất mạng; trang riêng tư không bị cache sai; cập nhật và quay lại app giữ route/session đúng contract | OPEN |
+| 6 / Release/live | Nhiều báo cáo local cũ không gắn bản hiện hành | Ghi riêng SHA merge/deploy/runtime, source, services, artifact và giao diện; chức năng bị khóa hoặc chưa chạy ghi rõ chưa kiểm | OPEN |
+| 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
+| 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
+
+Các nghi vấn Music phải giữ riêng: `state.song` có thể được thay đồng bộ
+khi mount; membership của `shellNav.sfxCueSheet` chưa được chứng minh;
+không sửa chỉ vì tìm thấy literal. `failed_no_charge`/`failedNoCharge`
+là nghi vấn riêng, chưa có lỗi runtime xác nhận.
+
+## Cách giao Antigravity và gom việc
+
+Model đã được kiểm tra bằng CLI trong phiên này:
+`gemini-4-hydrogen-xhigh` (Gemini 4 Extra High). Dùng phiên đăng nhập có sẵn.
+
+Có thể chạy 2–3 session proposal-only song song trên các gói nguồn riêng:
+
+1. VoiceStudio06: dùng bản câu chữ đã chốt, soạn kiểm thử hành vi/đề xuất
+   tích hợp. Không yêu cầu dịch lại 18 hàng đã được duyệt.
+2. Music product: đúng bốn khóa đã xác định, đề xuất câu chữ và điều kiện
+   bảo toàn ý nghĩa.
+3. Các phần dùng chung: gom tám nhóm đã rà theo caller và dependency,
+   chuẩn bị phiếu tiếp theo khi gói đầu đủ rõ.
+
+Mỗi session nhận trọn MAP và đúng phần nguồn được nêu; không đọc tài khoản,
+ENV, cookie, DB, phản hồi API thật hoặc source Bot. Worker trả đề xuất,
+không trực tiếp ghi vào worktree đang phát hành. Codex kiểm một lần
+mỗi proposal hoặc một lượt tổng hợp, tích hợp tuần tự và chạy kiểm tra
+phù hợp. Chỉ kiểm lại khi nguồn thay đổi, phát hiện lỗi hoặc còn tiêu chí
+chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới tự sửa
+đúng phần đó; thiếu spec và lỗi transport không tính vào số lần này.
+
+## Checklist đóng từng đợt
+
+- [x] Tìm đúng lịch sử Codex `web app`, đọc yêu cầu tách SubDub và thứ tự còn mở.
+- [x] Tái dùng inventory Voice/Music/generic và 18 hàng VoiceStudio đã lưu.
+- [x] Phân biệt lỗi nguồn, nghi vấn cần tái hiện và thiếu bằng chứng live.
+- [x] PR852 hòa giải với main; phần ứng dụng của PR vẫn chỉ là rule CSS Voice.
+- [x] CI47071710407: giữ kết quả FAIL ở metadata; không đổi thành PASS.
+- [x] Sửa cách ghi metadata; 286 tệp được đo, 7 hàng thay đổi; test metadata đạt.
+- [ ] PR852 CI mới, artifact, merge/deploy/live và receipt.
+- [ ] VoiceStudio06 accepted.
+- [ ] Music accepted theo các nhóm đã xác nhận.
+- [ ] Generic accepted theo ba nhóm phụ thuộc.
+- [ ] Auth/lifecycle/responsive/accessibility/offline accepted theo checklist gốc.
+- [ ] Rà giao diện VI/EN/ZH toàn phạm vi cuối; tên riêng được giữ.
+- [ ] Motion trên bản hiện hành được đo, sửa nếu có lỗi và nghiệm thu.
+- [ ] Checklist gốc/local/GitHub đã đối chiếu từng mục với bằng chứng.
+
+`WHOLE_GOAL_COMPLETE=false`. Bản plan không phải xác nhận mọi chức năng
+đã hoạt động. Kết nối Web với nguồn chuẩn chỉ kiểm ở phía Web trong
+phạm vi hiện tại; các sửa Bot/engine/SubDub được giữ ở luồng riêng.
