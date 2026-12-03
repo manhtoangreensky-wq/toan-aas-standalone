@@ -1,5 +1,34 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub realtime — context/admission, 03/12/2026
+
+Mốc runtime được kiểm gần nhất: Web `37dddba7`, Bot `bd17f16f`,
+worker `917155b1`; ba dịch vụ active/running, NRestarts0. Đây là lần
+đọc trước, không phải kết quả deploy trong đợt này. GitHub main đọc lại
+ngày03/12 vẫn đúng hai BASE đó. Những checkpoint cũ bên dưới giữ ngày gốc.
+
+Ứng viên `codex/rt-audio-mix-controls-20261203` chưa merge/deploy.
+Tên nhánh không có nghĩa điều khiển âm lượng đã được làm. Đợt này chỉ
+nối context dịch: request sau chờ bản dịch trước, không chờ TTS/commit;
+lấy tối đa ba turn từ session/partial hiện có, không tạo kho phiên mới.
+Body ký HMAC mang context; Web đòi Bot xác nhận version đúng số nguyên1,
+kể cả context rỗng. Vì vậy không triển khai Web trước consumer Bot.
+
+Đã đo offline: Web80test đạt (28mới+52nền),2cảnh báo dependency cũ;
+Bot58test và38subtest đạt. TCP liên repo thật với I/O provider giả:
+5request ký đúng,request5 nhận turn2/3/4,translation2 tiến khi TTS1
+chưa xong,5commit/5ACK,cleanup không còn task/listener. Không phải
+chất lượng dịch thật, âm thanh nghe được hay latency trên trình duyệt.
+Không thay route URL, engine/provider/model/ví/ENV, UI hoặc extension.
+
+Quyền hiện tại chỉ push+PR ở hai repo; chưa merge/deploy/paid live.
+Theo dõi Issue675 và Bot1479; dossier
+`KIEM-THU/PHIEN-RT-CONTEXT-20261203.md` nêu lệnh và gate còn thiếu.
+Nguyên nhân cần tránh: thứ tự hiển thị đúng không chứng minh request
+dịch nhận context đúng; đợi cả TTS lại gây tuần tự hóa không cần thiết.
+Chưa đo dữ liệu/DB, nghĩa95%, client latency, controls hoặc10phút ở
+bản này; không dùng số test thay nghiệm thuLIVE-A/B/C/D.
+
 ## SubDub — chặn đọc ví đã tái hiện trên trình duyệt, 02/12/2026
 
 Runtime đã đối chiếu độc lập: Web `01566a7e` từ PR849, Bot `6ee5eda3`,

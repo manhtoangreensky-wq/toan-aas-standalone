@@ -10,7 +10,7 @@
     {
       "file": "copyfast_realtime_pipeline.py",
       "kind": "create_task",
-      "line": 56,
+      "line": 59,
       "target": "<dynamic>"
     },
     {
@@ -1672,13 +1672,13 @@
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 173,
+      "line": 194,
       "target": "segment"
     },
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 247,
+      "line": 268,
       "target": "segment"
     },
     {
@@ -10533,10 +10533,11 @@
     },
     {
       "files": [
+        "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
         "reports/audit/P0-WEBAPP-V3-SUBDUB-CANONICAL-PRODUCT-AUTHORITY-R1.json",
         "reports/audit/P0-WEBAPP-V3-SUBDUB-CANONICAL-PRODUCT-AUTHORITY-R1.md"
       ],
-      "occurrences": 2,
+      "occurrences": 3,
       "provider": "DeepL"
     },
     {
@@ -18871,9 +18872,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 801,
-  "source_files_scanned": 801,
-  "source_fingerprint_sha256": "7e34a2e124e64aaeb8adbe44926d7406a3099f5f4280765b0358d890c6322293",
+  "source_files_discovered": 802,
+  "source_files_scanned": 802,
+  "source_fingerprint_sha256": "075c2a3a16aa2ea421b4a701e7e9b9b39441fd636d2cdc2674e1d2a4cdc9d80c",
   "source_root": "repository-root",
   "ui_path_references": [
     {

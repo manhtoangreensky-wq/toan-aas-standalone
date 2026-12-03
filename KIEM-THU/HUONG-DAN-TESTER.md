@@ -1,5 +1,13 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên SubDub context — 03/12/2026
+
+Đọc `PHIEN-RT-CONTEXT-20261203.md`; dùng Issue675, mẫu issue và nhãn
+hiện có. Chỉ test local với provider giả; không bấm Start production,
+không gọi dịch vụ, không tạo account/job hoặc sửa ví. Kết quả offline
+không thay kiểm nghĩa/latency/âm thanh/controls thật. Không deploy Web
+trước Bot version1. Không chạy lại bước đã khóa nếu sourcehash giữ nguyên.
+
 ## Phiên hiện tại — trạng thái và kết quả Giọng nói, 02/12/2026
 
 Đọc `PHIEN-VOICE-FLOW-NATURAL-20261202.md`, case VNF và spec FLOW04.

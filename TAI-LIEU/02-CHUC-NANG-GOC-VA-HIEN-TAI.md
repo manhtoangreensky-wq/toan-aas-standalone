@@ -1,5 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu SubDub context/admission — 03/12/2026
+
+Nguồn gốc: `docs/superpowers/plans/2026-11-30-subdub-realtime-recovery-handoff.md`,
+mục5–7. Trích đúng yêu cầu: “Có transcript gốc, câu dịch và âm thanh thật
+tương ứng video đang phát”; “không mất/lặp câu âm thầm”.
+
+| Chức năng gốc | Hiện trạng / ứng viên | Bằng chứng và phần chưa đạt |
+|---|---|---|
+| Câu đúng thứ tự, không lặp | Candidate chặn request sau tới khi context trước sẵn; không đợi TTS | Web80test, TCP5turn; chưa chứng minh nghĩa trên video |
+| Đường ASR → dịch → TTS hiện hữu | Reuse session/claims/pipeline; signed context tối đa3turn, exact version1 | Bot58test+38subtest; legacy không context giữ nguyên |
+| Tiếng Việt nghe được,≥95% nghĩa và latency theo nguồn | Không được suy ra từ DeepL MockTransport hoặc42timestamp server | Chưa test thật bản này; original ngưỡng giữ nguyên |
+| Điều khiển âm lượng/CC/voice và Studio/extension | Không thay UI/extension trong PR context | Còn mở ở master Issue675 |
+| Phát hành và nghiệm thu LIVE-A/B/C/D | Chỉ mới có quyền push+PR | Chưa merge/deploy/paid live; không đóng goal |
+
+Chỗ tài liệu cũ không còn là trạng thái hiện tại: ghi chú “Web hiện chưa
+dùng early events” trong các checkpoint01/12 là lịch sử; pipeline đã có
+trên BASE37dddba7. Pipeline cũ chưa bảo đảm context/admission: đó là
+phần ứng viên này sửa, chưa phải production. Không bỏ tính năng gốc,
+không dọn dependency/mã ngoài phạm vi, không xác nhận dữ liệu thực chưa đo.
+
 ## SubDub — định danh đọc ví canonical, 02/12/2026
 
 Nguồn gốc: plan `2026-11-30-subdub-realtime-recovery-handoff.md`, RT-02/
