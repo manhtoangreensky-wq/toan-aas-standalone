@@ -4,6 +4,7 @@
 
 ROOT_SPEC_ID=RT-STOP-DIAGNOSTICS; SPEC_ID=RT-AUDIO-CLARITY unchanged.
 BASE_SHA=baed92da19ddf663e7f0fb226e0c25cd17265864.
+SOURCE_HEAD_SHA=5e960baf7f598785f9fabce26fb7133d9acd2343.
 One batch/PR. This report does not claim deployment or full LIVE acceptance.
 
 ## Defect and correction
@@ -62,6 +63,10 @@ source. Existing Issue675 is the only GitHub tracker. Migration/runbook in
 PUSH_GATE remains held until final source SHA/secret/provenance checks are
 resolved. CI adds only two regression commands; no old gate is removed, no
 timeout/deploy behavior changed.
+SOURCE_GATE=READY: reviewed runtime/test source committed at the exact SHA
+above. TESTER_PROJECT=RTRECEIPT-20261203, ready for CI. Final clean-worktree
+provenance generation/readback is the remaining pre-push evidence operation;
+it may not modify runtime source.
 
 Whole-file secret scanner found three unchanged baseline literals: one runtime
 variable expression and two existing documentation Bearer-shaped phrases.

@@ -4,7 +4,7 @@ ROOT_SPEC_ID=RT-STOP-DIAGNOSTICS; SPEC_ID=RT-AUDIO-CLARITY.
 BASE_SHA=baed92da19ddf663e7f0fb226e0c25cd17265864.
 BRANCH=codex/subdub-stop-snapshot-guard-20261203.
 STATUS=OFFLINE_REVIEW_PASSED_READY_FOR_EXACT_HEAD_CI.
-SOURCE_HEAD=RESOLVE_FROM_REVIEWED_SOURCE_COMMIT_BEFORE_PUSH.
+SOURCE_HEAD=5e960baf7f598785f9fabce26fb7133d9acd2343.
 
 Use the existing Issue675 tracker, labels/templates and case source
 `KIEM-THU/DANH-SACH-CASE.md`; no parallel tracker or paid job.
@@ -28,6 +28,9 @@ Independent reviewer reproduced must-fix branches before corrections; final
 targeted outer-finalizer review: 2passed/10deselected/1existingwarning, exit0.
 Primary storage/history group: 70passed/4subtests, Node26passed. No real
 provider calls, production DB operations, wallet/ENV changes or live capture.
+Final combined regression176passed/13subtests13.09s; Node46passed8.174s.
+Subsequent commits may update only delivery/provenance evidence; runtime
+source must remain byte-identical to this reviewed source commit.
 
 Commands:
 
