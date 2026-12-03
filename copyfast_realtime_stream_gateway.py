@@ -33,7 +33,8 @@ class _SessionGateway:
         self.buffered_output = []
         self.sent = deque(maxlen=128)
         self.pipeline = OrderedRealtimePipeline(
-            session.config.mode.value, self.execute, self.text, self.complete, self.failure)
+            session.config.mode.value, self.execute, self.text, self.complete, self.failure,
+            wait_for_previous_translation=True)
 
     async def attach(self, socket, lease):
         self.socket, self.lease = socket, lease
@@ -82,6 +83,24 @@ class _SessionGateway:
         for event in buffered:
             await self.emit(event)
 
+    def translation_context(self, before_sequence):
+        """Snapshot existing committed and TTS-pending turns; own no new history."""
+        records = [(item.segment_id, item.sequence, item.source_text, item.translated_text)
+                   for item in self.session.segments if item.is_final]
+        records.extend(
+            (segment_id, event.get("sequence"), event.get("source_text"),
+             event.get("translated_text"))
+            for segment_id, events in self.partial_text.items() for event in events
+            if event.get("type") == "translation.final")
+        turns = {}
+        for segment_id, sequence, source, target in records:
+            if (segment_id and type(sequence) is int and sequence < before_sequence
+                    and isinstance(source, str) and source.strip()
+                    and isinstance(target, str) and target.strip()):
+                turns[segment_id] = (sequence, source.strip(), target.strip())
+        return [{"source_text": source, "translated_text": target}
+                for _, source, target in sorted(turns.values(), key=lambda turn: turn[0])[-3:]]
+
     async def execute(self, segment):
         session = self.session
         actor = str(rt._SESSION_CANONICAL_ACTORS.get(session.session_id) or session.config.owner_id)
@@ -99,6 +118,8 @@ class _SessionGateway:
             "voice_profile_id": session.config.voice_profile_id,
             "gender_preference": session.config.gender_preference,
         }
+        if session.config.mode.value != "CAPTION_ONLY":
+            body["translation_context"] = self.translation_context(segment.sequence_end)
         stream = iter_realtime_events(body, actor)
         try:
             async for event in stream:

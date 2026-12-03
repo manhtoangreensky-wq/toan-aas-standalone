@@ -1,5 +1,17 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT-CONTEXT-WEB-20261203 — Issue675, cùng RT-AUDIO-CLARITY
+
+Phiên READY: `PHIEN-RT-CONTEXT-20261203.md`. Sửa case tại đây trước;
+không mở tracker hoặc test trả phí trùng.
+
+| Case | Mức | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|
+| CTX-W1 | nặng | Request2 đợi translation1, không đợi TTS1; cancellation không hủy predecessor | admission tests + cross-repo TCP5 |
+| CTX-W2 | nặng | Latest3 prior turns, gồm TTS-pending, dedup/order/isolation; không current/future/empty | snapshot tests |
+| CTX-W3 | nặng | Context kể cả[] đòi exact int1; legacy/Caption-only giữ nguyên | transport tests +52legacy |
+| CTX-W4 | nặng | Hai PR đúng HEAD/CI; chưa deploy Web trước Bot capability | release gate còn mở; không phải LIVE |
+
 ## RT-STOP-DIAGNOSTICS — 02/12/2026, Issue675
 
 Nguồn: [báo cáo hẹp](../docs/reports/SUBDUB_STOP_DIAGNOSTICS_20261202.md).

@@ -58,6 +58,11 @@ def _event(event, payload, expected, position, source_text, translated_text):
             raise _invalid()
         result = dict(identity, source_text=source_text, translated_text=translated_text,
                       target_language=event["target_language"])
+        if "translation_context" in payload:
+            version = event.get("translation_context_version")
+            if type(version) is not int or version != 1:
+                raise _invalid()
+            result["translation_context_version"] = 1
     elif kind == "tts.audio":
         audio = text("audio_b64", 2_000_000)
         if event.get("error") or (translated_text.strip() and not audio):
