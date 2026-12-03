@@ -94,6 +94,8 @@ jobs:
           node --test tests/realtime-early-events-history.test.mjs
           node --test tests/bridge-wallet-read-identity-history.test.mjs
           node --test tests/realtime-export-history.test.mjs
+          node --test tests/realtime-snapshot-receipt-history.test.mjs
+          python -m pytest -q tests/test_realtime_projection.py tests/test_realtime_receipt_coordination.py tests/test_realtime_snapshot_receipt_history.py
           python -m pytest -q tests/test_realtime_wallet_readiness.py tests/test_realtime_e2e_fixes_and_chrome_direct.py tests/test_realtime_wallet_readiness_history.py
           python -m pytest -q tests/test_bridge_wallet_read_identity.py tests/test_bridge_wallet_read_identity_history.py
           python -m pytest -q tests/test_realtime_stream_transport.py tests/test_realtime_ordered_pipeline.py tests/test_realtime_stream_socket.py tests/test_realtime_early_events_history.py tests/test_realtime_stop_diagnostics.py

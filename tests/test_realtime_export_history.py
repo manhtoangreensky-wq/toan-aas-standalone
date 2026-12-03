@@ -6,10 +6,13 @@ import subprocess
 import pytest
 
 from tests.helpers.native_label_recovery_historical import native_label_recovery_historical_source
+from tests.helpers.realtime_snapshot_receipt_historical import realtime_snapshot_receipt_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = json.loads((ROOT / "tests/fixtures/realtime-export-history.json").read_bytes())
-SOURCE = (ROOT / REVIEW["file"]).read_text(encoding="utf-8")
+SOURCE = realtime_snapshot_receipt_historical_source(
+    (ROOT / REVIEW["file"]).read_text(encoding="utf-8"), REVIEW["file"],
+)
 BASELINE = subprocess.check_output(
     ["git", "show", REVIEW["base"] + ":" + REVIEW["file"]], cwd=ROOT,
 ).decode().replace("\r\n", "\n")

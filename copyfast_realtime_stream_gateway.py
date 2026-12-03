@@ -135,7 +135,7 @@ class _SessionGateway:
         session = self.session
         if session.state in (rt.RealtimeSessionState.ENDED, rt.RealtimeSessionState.ERROR):
             raise asyncio.CancelledError()
-        is_new, ack_seq, _ = session.commit_segment_success(segment, events)
+        is_new, ack_seq, _ = rt._commit_realtime_segment_success(session, segment, events)
         outcome = rt.SegmentClaimOutcome(
             segment_id=segment.segment_id, sequence_start=segment.sequence_start,
             sequence_end=segment.sequence_end, status="success", events=events,
@@ -144,16 +144,6 @@ class _SessionGateway:
         future = self.claims[segment.segment_id][1]
         if not future.done():
             future.set_result(outcome)
-        if is_new:
-            sid = session.session_id
-            # Preserve existing canonical accounting inputs, only once per success.
-            for event in events:
-                if event.get("type") in ("stt.final", "translation.final"):
-                    text = str(event.get("translated_text") or event.get("source_text") or "").strip()
-                    if text:
-                        rt._SESSION_UNBILLED_CHARS[sid] = (
-                            rt._SESSION_UNBILLED_CHARS.get(sid, 0) + len(text))
-            rt._SESSION_BOT_BRIDGE_OK[sid] = rt._SESSION_BOT_BRIDGE_OK.get(sid, 0) + 1
         for event in events:
             if event.get("type") == "tts.audio":
                 await self.emit(event)

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {realtimeSnapshotReceiptHistoricalSource} from "./realtime-snapshot-receipt-historical.mjs";
 import {featureCatalogVideoNativeHistoricalSource} from "./feature-catalog-video-native-historical.mjs";
 import {featureCatalogFullBundle135HistoricalSource,featureCatalogFullBundle135HistoricalSnapshot} from "./feature-catalog-full-bundle135-historical.mjs";
 
@@ -35,6 +36,7 @@ const exportNew = exportReview.newLines.join("\n");
 const exportOld = exportReview.oldLines.join("\n");
 
 export function nativeLabelRecoveryHistoricalSource(source, file) {
+  source = realtimeSnapshotReceiptHistoricalSource(source, file);
   if (file === exportReview.file && exportReview.markers.some(marker => source.includes(marker))) {
     assert.equal(source.split(exportNew).length - 1, 1, "Unreviewed realtime export snapshot source");
     for (const marker of exportReview.markers) assert.equal(source.split(marker).length - 1, 1, "Duplicate realtime export snapshot source");

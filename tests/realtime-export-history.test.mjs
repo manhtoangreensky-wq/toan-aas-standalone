@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {nativeLabelRecoveryHistoricalSource} from "./helpers/native-label-recovery-historical.mjs";
+import {realtimeSnapshotReceiptHistoricalSource} from "./helpers/realtime-snapshot-receipt-historical.mjs";
 
 const root = new URL("../", import.meta.url);
 const review = JSON.parse(fs.readFileSync(new URL("tests/fixtures/realtime-export-history.json", root), "utf8"));
-const source = fs.readFileSync(new URL(review.file, root), "utf8").replace(/\r\n/g, "\n");
+const source = realtimeSnapshotReceiptHistoricalSource(
+  fs.readFileSync(new URL(review.file, root), "utf8").replace(/\r\n/g, "\n"), review.file);
 const base = execFileSync("git", ["show", review.base + ":" + review.file], {encoding:"utf8"}).replace(/\r\n/g, "\n");
 const approved = review.newLines.join("\n"), prior = review.oldLines.join("\n");
 const project = value => nativeLabelRecoveryHistoricalSource(value, review.file);

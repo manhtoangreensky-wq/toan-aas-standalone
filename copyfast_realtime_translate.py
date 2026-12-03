@@ -849,7 +849,7 @@ def _db_persistence_enabled() -> bool:
     )
 
 
-def _persist_realtime_session(session: RealtimeTranslateSession) -> None:
+def _persist_realtime_session(session: RealtimeTranslateSession, *, _usage=None) -> None:
     if not _db_persistence_enabled():
         return
     try:
@@ -896,6 +896,65 @@ def _persist_realtime_session(session: RealtimeTranslateSession) -> None:
                 )
                 """
             )
+            row = conn.execute(
+                "SELECT state,total_audio_ms,last_processed_seq,consumed_blocks,"
+                "settled_blocks,settled_xu,unbilled_chars,bot_bridge_ok,"
+                "processed_seqs_json,segments_json,owner_id "
+                "FROM realtime_translate_sessions WHERE session_id=?", (sid,),
+            ).fetchone()
+            terminal = ("ended", "error")
+            if row and str(row[10]) != str(session.config.owner_id):
+                raise ValueError("Realtime snapshot owner conflict")
+            stale = row and (session.last_processed_seq < row[2]
+                             or session.total_audio_ms < row[1])
+            closed = row and row[0] in terminal and (
+                session.state.value not in terminal
+                or session.last_processed_seq != row[2]
+                or session.total_audio_ms != row[1])
+            if stale or closed:
+                if _usage is not None:
+                    raise ValueError("Realtime usage snapshot is stale or terminal")
+                if row[0] not in terminal and session.state.value in terminal:
+                    conn.execute(
+                        "UPDATE realtime_translate_sessions SET state=?,updated_at=? "
+                        "WHERE session_id=?", (session.state.value, time.time(), sid),
+                    )
+                return
+            accounting = None
+            if _usage is not None:
+                import copyfast_realtime_projection as projection
+
+                projection.ensure(conn)
+                projection.bootstrap(
+                    conn, sid, settled_blocks=int(row[4]) if row else 0,
+                    settled_xu=int(row[5]) if row else 0,
+                    unbilled_chars=int(row[6]) if row else 0,
+                    bridge_ok=int(row[7]) if row else 0,
+                    covered_through=int(row[2]) if row else 0,
+                )
+                segment, chars = _usage
+                projection.record_usage(
+                    conn, sid, segment.segment_id,
+                    sequence_start=segment.sequence_start,
+                    sequence_end=segment.sequence_end, char_count=chars,
+                )
+                accounting = projection.project(conn, sid)
+            elif conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' "
+                "AND name='realtime_translate_projection_events'"
+            ).fetchone() and conn.execute(
+                "SELECT 1 FROM realtime_translate_projection_events "
+                "WHERE session_id=? AND event_key='baseline'", (sid,),
+            ).fetchone():
+                import copyfast_realtime_projection as projection
+
+                accounting = projection.project(conn, sid)
+            if row:
+                processed_ranges = sorted(set(processed_ranges) | set(json.loads(row[8])))
+                # A same-progress writer may not have every committed cue in RAM.
+                cues = {cue["segment_id"]: cue for cue in json.loads(row[9])}
+                cues.update({cue["segment_id"]: cue for cue in seg_payload})
+                seg_payload = sorted(cues.values(), key=lambda cue: cue["sequence"])
             conn.execute(
                 """
                 INSERT INTO realtime_translate_sessions (
@@ -931,18 +990,84 @@ def _persist_realtime_session(session: RealtimeTranslateSession) -> None:
                     session.config.client_device_id,
                     int(session.total_audio_ms),
                     int(session.last_processed_seq),
-                    int(session.consumed_blocks),
-                    int(session.settled_blocks),
-                    int(session.settled_xu),
-                    int(_SESSION_UNBILLED_CHARS.get(sid, 0)),
-                    int(_SESSION_BOT_BRIDGE_OK.get(sid, 0)),
+                    max(int(session.consumed_blocks), int(row[3]) if row else 0),
+                    accounting["settled_blocks"] if accounting else int(session.settled_blocks),
+                    accounting["settled_xu"] if accounting else int(session.settled_xu),
+                    accounting["unbilled_chars"] if accounting else int(_SESSION_UNBILLED_CHARS.get(sid, 0)),
+                    accounting["bridge_ok"] if accounting else int(_SESSION_BOT_BRIDGE_OK.get(sid, 0)),
                     json.dumps(processed_ranges),
                     json.dumps(seg_payload, ensure_ascii=False),
                     time.time(),
                 ),
             )
+        if _usage is not None:
+            _apply_realtime_projection(session, accounting)
     except Exception as exc:
+        if _usage is not None:
+            raise
         logger.debug(f"Persist realtime session skipped/failed: {exc}")
+
+
+def _apply_realtime_projection(session, values):
+    sid = session.session_id
+    session.settled_blocks = values["settled_blocks"]
+    session.settled_xu = values["settled_xu"]
+    _SESSION_UNBILLED_CHARS[sid] = values["unbilled_chars"]
+    _SESSION_BOT_BRIDGE_OK[sid] = values["bridge_ok"]
+
+
+def _record_realtime_usage(session, segment, events):
+    """Persist the existing successful-event character inputs before settlement."""
+    chars = sum(len(str(event.get("translated_text") or event.get("source_text") or "").strip())
+                for event in events if event.get("type") in ("stt.final", "translation.final"))
+    if _db_persistence_enabled():
+        _persist_realtime_session(session, _usage=(segment, chars))
+    else:
+        sid = session.session_id
+        _SESSION_UNBILLED_CHARS[sid] = _SESSION_UNBILLED_CHARS.get(sid, 0) + chars
+        _SESSION_BOT_BRIDGE_OK[sid] = _SESSION_BOT_BRIDGE_OK.get(sid, 0) + 1
+
+
+def _commit_realtime_segment_success(session, segment, events):
+    """Commit durable usage before exposing successful progress to live finalizers."""
+    if _db_persistence_enabled():
+        snapshot = RealtimeTranslateSession(session.session_id, session.config)
+        snapshot.state = session.state
+        snapshot.total_audio_ms = session.total_audio_ms
+        snapshot.last_processed_seq = session.last_processed_seq
+        snapshot.consumed_blocks = session.consumed_blocks
+        snapshot.settled_blocks, snapshot.settled_xu = session.settled_blocks, session.settled_xu
+        snapshot.processed_seq_set = set(session.processed_seq_set)
+        snapshot.committed_range_keys = set(session.committed_range_keys)
+        snapshot.segments = list(session.segments)
+        is_new, _, _ = snapshot.commit_segment_success(segment, events)
+        if is_new:
+            _record_realtime_usage(snapshot, segment, events)
+            session.settled_blocks, session.settled_xu = snapshot.settled_blocks, snapshot.settled_xu
+    result = session.commit_segment_success(segment, events)
+    if result[0] and not _db_persistence_enabled():
+        _record_realtime_usage(session, segment, events)
+    return result
+
+
+def _realtime_settlement_remainder(session):
+    if not _db_persistence_enabled():
+        return (_SESSION_UNBILLED_CHARS.get(session.session_id, 0),
+                max(0, session.consumed_blocks - session.settled_blocks), False)
+    from copyfast_db import read_transaction
+
+    with read_transaction() as conn:
+        row = conn.execute(
+            "SELECT unbilled_chars,consumed_blocks,settled_blocks FROM "
+            "realtime_translate_sessions WHERE session_id=?", (session.session_id,),
+        ).fetchone()
+        pending = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='realtime_translate_projection_events'"
+        ).fetchone() and conn.execute(
+            "SELECT 1 FROM realtime_translate_projection_events WHERE session_id=? "
+            "AND kind='receipt' AND state='pending'", (session.session_id,),
+        ).fetchone()
+    return (int(row[0]), max(0, int(row[1]) - int(row[2])), bool(pending)) if row else (0, 0, False)
 
 
 def _get_or_load_session(session_id: str) -> Optional[RealtimeTranslateSession]:
@@ -1028,35 +1153,88 @@ async def _settle_realtime_slice(
     *,
     block_count: int = 0,
     is_final: bool = False,
+    _tail_pass: bool = False,
 ) -> Optional[Dict[str, Any]]:
     """Debits canonical 2x SubDub Xu in Bot ledger for processed realtime audio/text."""
     sid = session.session_id
-    unbilled_chars = int(_SESSION_UNBILLED_CHARS.get(sid, 0))
-    if block_count <= 0 and not (is_final and unbilled_chars > 0 and _SESSION_BOT_BRIDGE_OK.get(sid, 0) > 0):
-        return None
+    if is_final:
+        session._final_settlement_attempted = True
     try:
         from copyfast_bridge import CoreBridgeClient, bridge_request
 
         if not CoreBridgeClient().configured:
             return None
-        actor_id = str(_SESSION_CANONICAL_ACTORS.get(sid) or session.config.owner_id).strip()
-        if not actor_id:
-            return None
-        idemp = f"rt:{sid}:{'final' if is_final else 'blk'}:b{session.settled_blocks}:seq{session.last_processed_seq}:c{unbilled_chars}"
-        res = await bridge_request(
-            "POST",
-            "/internal/v1/realtime/settle",
-            payload={
-                "session_id": sid,
-                "actor_id": actor_id,
-                "idempotency_key": idemp,
-                "mode": session.config.mode.value,
-                "char_count": unbilled_chars,
+        durable = _db_persistence_enabled()
+        if durable:
+            import copyfast_realtime_projection as projection
+            from copyfast_db import transaction
+
+            _persist_realtime_session(session)
+            with transaction() as conn:
+                projection.ensure(conn)
+                row = conn.execute(
+                    "SELECT canonical_actor_id,settled_blocks,settled_xu,unbilled_chars,"
+                    "bot_bridge_ok,last_processed_seq,total_audio_ms,mode,voice_profile_id,consumed_blocks "
+                    "FROM realtime_translate_sessions WHERE session_id=?", (sid,),
+                ).fetchone()
+                if row is None:
+                    raise ValueError("Realtime receipt requires a durable session")
+                projection.bootstrap(
+                    conn, sid, settled_blocks=int(row[1]), settled_xu=int(row[2]),
+                    unbilled_chars=int(row[3]), bridge_ok=int(row[4]),
+                    covered_through=int(row[5]),
+                )
+                values = projection.project(conn, sid)
+                pending = conn.execute(
+                    "SELECT payload_json FROM realtime_translate_projection_events "
+                    "WHERE session_id=? AND kind='receipt' AND state='pending'", (sid,),
+                ).fetchone()
+                if pending:
+                    payload = json.loads(pending[0])["request"]
+                else:
+                    unbilled_chars = values["unbilled_chars"]
+                    if is_final:
+                        block_count = max(int(block_count), int(row[9]) - values["settled_blocks"])
+                    if block_count <= 0 and not (
+                        is_final and unbilled_chars > 0 and values["bridge_ok"] > 0
+                    ):
+                        _apply_realtime_projection(session, values)
+                        return None
+                    actor_id = str(row[0]).strip()
+                    if not actor_id:
+                        return None
+                    idemp = f"rt:{sid}:{'final' if is_final else 'blk'}:b{values['settled_blocks']}:seq{row[5]}:c{unbilled_chars}"
+                    payload = projection.prepare(conn, sid, {
+                        "session_id": sid, "actor_id": actor_id,
+                        "idempotency_key": idemp, "mode": row[7],
+                        "char_count": unbilled_chars, "block_count": max(0, int(block_count)),
+                        "audio_seconds": round(row[6] / 1000.0, 2),
+                        "voice_profile_id": row[8], "is_final": bool(is_final),
+                    })
+            _apply_realtime_projection(session, values)
+        else:
+            unbilled_chars = int(_SESSION_UNBILLED_CHARS.get(sid, 0))
+            if block_count <= 0 and not (
+                is_final and unbilled_chars > 0 and _SESSION_BOT_BRIDGE_OK.get(sid, 0) > 0
+            ):
+                return None
+            actor_id = str(_SESSION_CANONICAL_ACTORS.get(sid) or session.config.owner_id).strip()
+            if not actor_id:
+                return None
+            idemp = f"rt:{sid}:{'final' if is_final else 'blk'}:b{session.settled_blocks}:seq{session.last_processed_seq}:c{unbilled_chars}"
+            payload = {
+                "session_id": sid, "actor_id": actor_id, "idempotency_key": idemp,
+                "mode": session.config.mode.value, "char_count": unbilled_chars,
                 "block_count": max(0, int(block_count)),
                 "audio_seconds": round(session.total_audio_ms / 1000.0, 2),
                 "voice_profile_id": session.config.voice_profile_id,
                 "is_final": bool(is_final),
-            },
+            }
+        actor_id = payload["actor_id"]
+        res = await bridge_request(
+            "POST",
+            "/internal/v1/realtime/settle",
+            payload=payload,
             actor_id=actor_id,
         )
         if not isinstance(res, dict):
@@ -1064,13 +1242,26 @@ async def _settle_realtime_slice(
         data = res.get("data") if isinstance(res.get("data"), dict) and "amount_xu" not in res else res
         if res.get("ok"):
             charged = int(data.get("amount_xu") or 0)
-            _SESSION_UNBILLED_CHARS[sid] = 0
-            session.settled_blocks += max(0, int(block_count))
-            session.settled_xu += charged
+            if durable:
+                with transaction() as conn:
+                    values = projection.acknowledge(
+                        conn, sid, payload["idempotency_key"], amount_xu=charged,
+                    )
+                    conn.execute(
+                        "UPDATE realtime_translate_sessions SET settled_blocks=?,settled_xu=?,"
+                        "unbilled_chars=?,bot_bridge_ok=?,updated_at=? WHERE session_id=?",
+                        (values["settled_blocks"], values["settled_xu"],
+                         values["unbilled_chars"], values["bridge_ok"], time.time(), sid),
+                    )
+                _apply_realtime_projection(session, values)
+            else:
+                _SESSION_UNBILLED_CHARS[sid] = 0
+                session.settled_blocks += max(0, int(block_count))
+                session.settled_xu += charged
+                _persist_realtime_session(session)
             bal_after = data.get("balance_after")
             if isinstance(bal_after, (int, float)):
                 _SESSION_LAST_BALANCE_AFTER[sid] = int(bal_after)
-            _persist_realtime_session(session)
             settle_status = str(data.get("status") or "").strip()
             if settle_status in ("", "failed", "completed"):
                 if data.get("exempt"):
@@ -1079,7 +1270,7 @@ async def _settle_realtime_slice(
                     settle_status = "settled"
                 else:
                     settle_status = "no_billable_usage"
-            return {
+            event = {
                 "type": "settlement.updated",
                 "session_id": sid,
                 "status": settle_status,
@@ -1088,6 +1279,19 @@ async def _settle_realtime_slice(
                 "balance_after": bal_after,
                 "exempt": bool(data.get("exempt", False)),
             }
+            if durable and is_final:
+                chars, blocks, pending_receipt = _realtime_settlement_remainder(session)
+                if chars > 0 or blocks > 0 or pending_receipt:
+                    # One separate uncovered tail is not a retry of the frozen intent.
+                    tail = (await _settle_realtime_slice(
+                        session, block_count=blocks, is_final=True, _tail_pass=True,
+                    )) if not _tail_pass else None
+                    if tail and tail.get("type") == "settlement.updated":
+                        tail["xu_charged"] += event["xu_charged"]
+                        return tail
+                    event["status"] = "pending"
+                    event["settlement_pending"] = True
+            return event
         err_code = str(res.get("error_code") or "")
         if err_code in {"INSUFFICIENT_FUNDS", "CORE_BRIDGE_PAYMENT_REQUIRED"} or res.get("status_code") == 402:
             return {
@@ -1431,12 +1635,17 @@ async def stop_session(
     session.end()
     _persist_realtime_session(session)
     _ACTIVE_INGRESS_BUFFERS.pop(session_id, None)
+    try:
+        settlement_pending = any(_realtime_settlement_remainder(session))
+    except Exception:
+        settlement_pending = True
     return {
         "ok": True,
         "session_id": session_id,
         "state": session.state.value,
         "settled_xu": session.settled_xu,
         "balance_after": _SESSION_LAST_BALANCE_AFTER.get(session_id),
+        "settlement_pending": settlement_pending,
     }
 
 
@@ -1789,7 +1998,7 @@ async def websocket_live_stream(websocket: WebSocket, session_id: str, token: st
                                     claim_outcome = None
                                 elif bridge_res.status == "success":
                                     # Exactly-once session outcome commit by claim leader:
-                                    _, ack_seq, _ = session.commit_segment_success(speech_seg, bridge_res)
+                                    _, ack_seq, _ = _commit_realtime_segment_success(session, speech_seg, bridge_res)
                                     claim_outcome = SegmentClaimOutcome(
                                         segment_id=speech_seg.segment_id,
                                         sequence_start=speech_seg.sequence_start,
@@ -1862,12 +2071,6 @@ async def websocket_live_stream(websocket: WebSocket, session_id: str, token: st
 
                             for ev in claim_outcome.events:
                                 await websocket.send_json(ev)
-                                if ev.get("type") in ("stt.final", "translation.final"):
-                                    txt = str(ev.get("translated_text") or ev.get("source_text") or "").strip()
-                                    if txt:
-                                        _SESSION_UNBILLED_CHARS[session_id] = _SESSION_UNBILLED_CHARS.get(session_id, 0) + len(txt)
-
-                            _SESSION_BOT_BRIDGE_OK[session_id] = _SESSION_BOT_BRIDGE_OK.get(session_id, 0) + 1
                             await websocket.send_json({"type": "ack", "seq": claim_outcome.ack_seq})
 
                             new_blocks = session.compute_pending_metering_blocks()
@@ -1954,7 +2157,8 @@ async def websocket_live_stream(websocket: WebSocket, session_id: str, token: st
         _persist_realtime_session(session)
     finally:
         if explicitly_ended or session.state in (RealtimeSessionState.ENDED, RealtimeSessionState.ERROR):
-            await _settle_realtime_slice(session, block_count=0, is_final=True)
+            if not getattr(session, "_final_settlement_attempted", False):
+                await _settle_realtime_slice(session, block_count=0, is_final=True)
             session.end()
             _persist_realtime_session(session)
             _ACTIVE_INGRESS_BUFFERS.pop(session_id, None)

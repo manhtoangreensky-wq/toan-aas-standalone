@@ -1,5 +1,16 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT snapshot/receipt — cùng Issue675/RT-AUDIO-CLARITY
+
+Phiên `PHIEN-RT-SNAPSHOT-RECEIPT-20261203.md`, ID `RTRECEIPT-20261203`.
+RS1 stale seq/audio/terminal snapshot; RS2 committed usage trước POST;
+RS3 RAM không advance khi usage write lỗi; RS4 ACK rollback/restart exact-body
+replay; RS5 duplicate ACK hai worker; RS6 legacy boundary và overlap conflict;
+RS7 tail/block debt và HTTP pending; RS8 legacy/early WebSocket Stop không
+retry tail trong outer finalizer; RS9 caller transaction rollback/schema;
+RS10 old source authority/pins và protected engine/auth/route comparators.
+Mỗi case có DB tạm/fixture giả, không provider; runtime/live gate riêng.
+
 ## RT socket-close follow-up — cùng Issue675/RT-AUDIO-CLARITY
 
 Giữ Tester`PHIEN-RT-PLAYBACK-STOP-20261203.md`. SC1:currentclose
