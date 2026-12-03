@@ -1043,3 +1043,8 @@ tự thay bằng link đoán. Không thao tác tiện ích/provider/số dư.
 Chi tiết [phiên kiểm tra](PHIEN-NATIVE-LABEL-RECOVERY-20261126.md).
 Các bước đang chờCI/phát hành không được tự ghi đã lên web; full
 auth/draft/device/Safari/signedproduction vàmotion vẫn kiểm riêng.
+
+SubDub realtime: phiên `RT-CAPTURE-SIGNAL-20261204` tại
+[hướng dẫn riêng](PHIEN-RT-CAPTURE-SIGNAL-20261204.md). Không xem ACK hoặc
+biên độ khác 0 là đã dịch thành công. Không bấm Start production để thử lại
+khi chưa qua cổng nguồn thu và quyền provider của lượt test.
