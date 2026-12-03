@@ -23,6 +23,7 @@
     accountLoaded: false,
     accountPromise: null,
     startPromise: null,
+    stopPromise: null,
     voiceProfiles: [],
     lastStatus: "",
     lastOrig: "Sẵn sàng nhận lời thoại từ Tab Chrome...",
@@ -286,7 +287,7 @@
   }
 
   function playTtsBase64(b64) {
-    if (!b64 || STATE.dubMuted) return;
+    if (!b64 || !STATE.active || STATE.dubMuted) return;
     try {
       if (!STATE.playbackCtx || STATE.playbackCtx.state === "closed") {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -301,11 +302,14 @@
       for (let i = 0; i < bin.length; i += 1) {
         bytes[i] = bin.charCodeAt(i);
       }
-      STATE.playbackCtx.decodeAudioData(bytes.buffer.slice(0), function (decoded) {
-        const src = STATE.playbackCtx.createBufferSource();
+      const playbackCtx = STATE.playbackCtx;
+      playbackCtx.decodeAudioData(bytes.buffer.slice(0), function (decoded) {
+        if (!STATE.active || STATE.dubMuted || STATE.playbackCtx !== playbackCtx ||
+            playbackCtx.state === "closed") return;
+        const src = playbackCtx.createBufferSource();
         src.buffer = decoded;
-        src.connect(STATE.playbackCtx.destination);
-        const now = STATE.playbackCtx.currentTime;
+        src.connect(playbackCtx.destination);
+        const now = playbackCtx.currentTime;
         const startAt = Math.max(now + 0.02, STATE.nextPlaybackTime || now);
         src.start(startAt);
         STATE.nextPlaybackTime = startAt + decoded.duration;
@@ -409,9 +413,24 @@
     } catch (_) {}
   }
 
-  async function stopStudioSession(studioEl, { userInitiated = true } = {}) {
+  function stopStudioSession(studioEl, { userInitiated = true } = {}) {
+    if (STATE.stopPromise) return STATE.stopPromise;
+    STATE.stopPromise = performStudioStop(studioEl, userInitiated).finally(() => {
+      STATE.stopPromise = null;
+    });
+    return STATE.stopPromise;
+  }
+
+  async function performStudioStop(studioEl, userInitiated) {
     const startBtn = studioEl.querySelector("[data-lt-start]");
     const stopBtn = studioEl.querySelector("[data-lt-stop]");
+    STATE.active = false;
+    const playbackCtx = STATE.playbackCtx;
+    STATE.playbackCtx = null;
+    STATE.nextPlaybackTime = 0;
+    if (playbackCtx && playbackCtx.state !== "closed") {
+      try { await playbackCtx.close(); } catch (_) {}
+    }
 
     if (STATE.mediaStream) {
       STATE.mediaStream.getTracks().forEach((t) => {
@@ -457,6 +476,7 @@
   }
 
   function startStudioSession(studioEl) {
+    if (STATE.stopPromise) return STATE.stopPromise;
     if (STATE.startPromise || STATE.active) return STATE.startPromise;
     const startBtn = studioEl.querySelector("[data-lt-start]");
     if (startBtn) startBtn.disabled = true;
@@ -668,6 +688,7 @@
             STATE.lastStatus = "Đang phát lồng tiếng & cập nhật phụ đề...";
           }
         } else if (msg.type === "tts.audio") {
+          if (!STATE.active || STATE.ws !== ws) return;
           if (msg.audio_b64) {
             playTtsBase64(msg.audio_b64);
           } else if (msg.error) {
