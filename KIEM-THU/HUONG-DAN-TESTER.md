@@ -1,5 +1,12 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## SubDub socket-close follow-up03/12/2026
+
+Đọc cập nhật`PHIEN-RT-PLAYBACK-STOP-20261203.md`,casesSC1..SC3.
+Chỉ VM actual-IIFE/regression,không tạo phiên/provider thật. Socket đóng phải
+thoát Active;socket cũ không được dừng successor. Không suy nguyên nhân mạng
+hoặc LIVE PASS từ software close giả;route/engine/provider/ví giữ nguyên.
+
 ## Phiên realtime Stop — 03/12/2026
 
 Đọc`PHIEN-RT-PLAYBACK-STOP-20261203.md`;chỉ fixture local provider-free.

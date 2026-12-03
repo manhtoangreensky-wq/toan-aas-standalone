@@ -20,6 +20,20 @@ còn 15px ở 390px. Chưa phát hành bản sửa này, không coi local là li
 Các mốc “05A đang chờ deploy” bên dưới giữ làm lịch sử trước PR852.
 Không thay đổi trạng thái hoặc công việc của SubDub trong đợt WebApp này.
 
+## SubDub socket-close candidate03/12/2026
+
+Runtime13:31:51Z:Web`ce877279`,Bot`888e33f`,worker`917155b1`,dịch vụ
+active/running/NRestarts0/health đạt. Phiên thật accepted13:34:52Z,
+disconnect13:35:22Z nhưng UI Active;nguồn phát sau đó8.005213s,
+Stop20013:38:07Z,bản ghi ended29600ms/7bridge/0cue. Mã đóng/nguyên nhân UNKNOWN.
+Candidate chỉ sửa `ws.onclose`:mọi current-close dùng Stop hiện hữu;guard
+identity trước/sau await;báo mất kết nối không raw reason;socket cũ không
+dừng successor. Không reconnect/retry hoặc sửa route/engine/provider/voice/ví/ENV.
+RED17test:11pass/6assertionfail;GREEN68pass/483.3721ms;review độc lập
+17pass/159.1426ms/0must-fix. Postawaitguard được đọc source,chưa có forced
+race test riêng. ChưaCI/merge/deploy/LIVE,không nhận sửa nguyên nhân30s.
+Tester hiện hữu`KIEM-THU/PHIEN-RT-PLAYBACK-STOP-20261203.md`;Issue675.
+
 ## Giọng nói — câu chữ05 đã giao, độ đọc05A đang kiểm, 02/12/2026
 
 PR850 đã merge/deploy và kiểm câu chữ trong Chrome có phiên đăng nhập.

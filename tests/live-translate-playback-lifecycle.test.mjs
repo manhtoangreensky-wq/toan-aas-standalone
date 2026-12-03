@@ -220,3 +220,51 @@ test('Start while Stop is closing audio cannot create a successor prematurely', 
   assert.equal(f.api.STATE.active, true);
   await f.stop();
 });
+
+for (const code of [1000, 1001, 1006, 1011, 4001]) {
+  test(`current socket close ${code} clears capture and exposes disconnection`, async () => {
+    const f = fixture(), ws = await f.start();
+    const track = f.api.STATE.mediaStream.getAudioTracks()[0];
+    const capture = f.api.STATE.audioCtx;
+    const playback = f.api.STATE.playbackCtx;
+    ws.readyState = 3;
+    await ws.onclose({code, reason: 'synthetic-private-close-reason'});
+    assert.equal(f.api.STATE.active, false);
+    assert.equal(track.readyState, 'ended');
+    assert.equal(capture.state, 'closed');
+    assert.equal(playback.state, 'closed');
+    assert.equal(f.ui.querySelector('[data-lt-start]').hidden, false);
+    assert.equal(f.ui.querySelector('[data-lt-start]').disabled, false);
+    assert.equal(f.requests.filter(row => row.url.endsWith('/stop')).length, 1);
+    assert.match(f.api.STATE.lastStatus, new RegExp(String(code)));
+    assert.doesNotMatch(f.api.STATE.lastStatus, /synthetic-private-close-reason/);
+  });
+}
+
+test('old socket close cannot stop or rewrite an active successor', async () => {
+  const f = fixture(), oldSocket = await f.start();
+  await f.stop();
+  const successor = await f.start();
+  const track = f.api.STATE.mediaStream.getAudioTracks()[0];
+  const oldStatus = f.api.STATE.lastStatus;
+  const priorStops = f.requests.filter(row => row.url.endsWith('/stop')).length;
+  oldSocket.readyState = 3;
+  await oldSocket.onclose({code: 4001, reason: 'old'});
+  assert.equal(f.api.STATE.ws, successor);
+  assert.equal(f.api.STATE.active, true);
+  assert.equal(track.readyState, 'live');
+  assert.equal(f.api.STATE.audioCtx.state, 'running');
+  assert.equal(f.api.STATE.lastStatus, oldStatus);
+  assert.equal(f.requests.filter(row => row.url.endsWith('/stop')).length, priorStops);
+  await f.stop();
+});
+
+test('late close after user Stop does not duplicate Stop or replace its status', async () => {
+  const f = fixture(), ws = await f.start();
+  await f.stop();
+  const status = f.api.STATE.lastStatus;
+  ws.readyState = 3;
+  await ws.onclose({code: 1006, reason: 'late'});
+  assert.equal(f.api.STATE.lastStatus, status);
+  assert.equal(f.requests.filter(row => row.url.endsWith('/stop')).length, 1);
+});

@@ -19,6 +19,16 @@ kỹ thuật và nhãn chung không phải yêu cầu buộc giữ trên giao di
 Không thay stack, dọn dependency hoặc sửa source Bot trong đợt này.
 Các kết quả trên là local; PR/deploy/live của ứng viên chưa hoàn tất.
 
+## SubDub socket-close — đối chiếu03/12/2026
+
+Plan30/11mục7: “Stop kết thúc capture/playback/phiên đúng chính sách”.
+PR855 bảo vệ Stop/decode nhưng chưa bao phủ mọi close. Actual-IIFE chứng
+minh1000/1001/1006/1011 để UI Active giả;old4001 dừng nhầm successor.
+Candidate chỉ guard identity/cleanup mọi current-close,không đổi
+provider/engine/route/reconnect. Mã đóng/bên đóng/nguyên nhân live UNKNOWN;
+nginx explicit300/900s không chứng minh nguyên nhân30s. RED11pass/6fail
+→GREEN68;review17pass/0must-fix. Unit không là LIVE/quality/latency acceptance.
+
 ## Đối chiếu05A — độ đọc thông báo tệp Voice, 02/12/2026
 
 Nguồn gốc: `docs/superpowers/specs/2026-10-18-r218-02-03-voice-music-controls.md`
