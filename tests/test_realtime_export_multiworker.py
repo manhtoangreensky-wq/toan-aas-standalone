@@ -223,3 +223,114 @@ def test_unavailable_database_preserves_cached_transcript(isolated_export_env, m
         ))
         assert "Dong bo nho van con." in result["content"]
     assert realtime._ACTIVE_SESSIONS[sid] is cached
+
+
+def _stored_snapshot(sid):
+    from copyfast_db import read_transaction
+
+    with read_transaction() as db:
+        row = db.execute(
+            "SELECT state,total_audio_ms,last_processed_seq,segments_json,"
+            "consumed_blocks,settled_blocks,settled_xu,unbilled_chars,bot_bridge_ok "
+            "FROM realtime_translate_sessions WHERE session_id=?", (sid,),
+        ).fetchone()
+    assert row is not None
+    return tuple(row)
+
+
+def _persist_progressed_snapshot(sid, *, state=None, seq=4, audio_ms=4000):
+    progressed = _make_session(
+        sid, state=state or realtime.RealtimeSessionState.ACTIVE,
+    )
+    _add_segment(progressed, seq, "Synthetic source.", "Dong dich gia lap.")
+    progressed.total_audio_ms = audio_ms
+    progressed.consumed_blocks = progressed.settled_blocks = 1
+    progressed.settled_xu = 7
+    realtime._SESSION_UNBILLED_CHARS[sid] = 31
+    realtime._SESSION_BOT_BRIDGE_OK[sid] = 1
+    realtime._persist_realtime_session(progressed)
+    return progressed
+
+
+@pytest.mark.parametrize("terminal", [False, True])
+@pytest.mark.parametrize("seq,audio_ms", [(0, 0), (3, 5000), (4, 3000)])
+def test_stale_snapshot_preserves_all_committed_fields(
+    isolated_export_env, terminal, seq, audio_ms,
+):
+    sid = "rts-stale-snapshot-guard"
+    _persist_progressed_snapshot(sid)
+    before = _stored_snapshot(sid)
+    stale = _make_session(sid, state=(
+        realtime.RealtimeSessionState.ENDED if terminal
+        else realtime.RealtimeSessionState.ACTIVE
+    ))
+    stale.last_processed_seq, stale.total_audio_ms = seq, audio_ms
+    realtime._SESSION_UNBILLED_CHARS[sid] = 0
+    realtime._SESSION_BOT_BRIDGE_OK[sid] = 0
+    realtime._persist_realtime_session(stale)
+    after = _stored_snapshot(sid)
+    assert after[0] == ("ended" if terminal else before[0])
+    assert after[1:] == before[1:], "A stale writer erased committed snapshot fields"
+    assert (stale.last_processed_seq, stale.total_audio_ms) == (seq, audio_ms)
+    assert stale.segments == []
+    assert realtime._SESSION_UNBILLED_CHARS[sid] == 0
+    assert realtime._SESSION_BOT_BRIDGE_OK[sid] == 0
+
+
+@pytest.mark.parametrize("terminal_state", [
+    realtime.RealtimeSessionState.ENDED, realtime.RealtimeSessionState.ERROR,
+])
+def test_late_active_snapshot_cannot_resurrect_terminal_session(
+    isolated_export_env, terminal_state,
+):
+    sid = "rts-terminal-snapshot-guard"
+    _persist_progressed_snapshot(sid, state=terminal_state)
+    before = _stored_snapshot(sid)
+    _persist_progressed_snapshot(sid, seq=8, audio_ms=8000)
+    assert _stored_snapshot(sid) == before
+
+
+def test_current_progress_snapshot_still_persists(isolated_export_env):
+    sid = "rts-current-snapshot-control"
+    _persist_progressed_snapshot(sid)
+    _persist_progressed_snapshot(sid, seq=8, audio_ms=8000)
+    after = _stored_snapshot(sid)
+    assert after[:3] == ("active", 8000, 8)
+    assert after[4:] == (1, 1, 7, 31, 1)
+
+
+def test_equal_progress_terminal_snapshot_keeps_existing_final_update_path(isolated_export_env):
+    sid = "rts-final-snapshot-control"
+    current = _persist_progressed_snapshot(sid, state=realtime.RealtimeSessionState.ENDED)
+    current.settled_blocks, current.settled_xu = 2, 9
+    realtime._SESSION_UNBILLED_CHARS[sid] = 0
+    realtime._persist_realtime_session(current)
+    assert _stored_snapshot(sid)[4:] == (1, 2, 9, 0, 1)
+
+
+def test_actual_http_stop_does_not_erase_another_worker_snapshot(
+    isolated_export_env, monkeypatch,
+):
+    sid = "rts-http-stop-snapshot-guard"
+    stale = _make_session(sid)
+    realtime._persist_realtime_session(stale)
+    realtime._ACTIVE_SESSIONS[sid] = stale
+    _persist_progressed_snapshot(sid)
+    before = _stored_snapshot(sid)
+    realtime._SESSION_UNBILLED_CHARS[sid] = 0
+    realtime._SESSION_BOT_BRIDGE_OK[sid] = 0
+    calls = []
+
+    async def isolated_settlement(*args, **kwargs):
+        calls.append("stub-only")
+        return None
+
+    monkeypatch.setattr(realtime, "_settle_realtime_slice", isolated_settlement)
+    response = asyncio.run(realtime.stop_session(
+        sid, request=None, token=None, account={"id": "fixture-owner"},
+    ))
+    assert response["ok"] and response["state"] == "ended"
+    assert calls == ["stub-only"]
+    after = _stored_snapshot(sid)
+    assert after[0] == "ended"
+    assert after[1:] == before[1:]

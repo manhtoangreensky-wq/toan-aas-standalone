@@ -3,6 +3,7 @@ import json
 import hashlib
 from pathlib import Path
 from tests.helpers.feature_catalog_full_bundle135_historical import feature_catalog_full_bundle135_historical_source
+from tests.helpers.realtime_snapshot_receipt_historical import realtime_snapshot_receipt_historical_source
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = json.loads((ROOT / "tests/fixtures/native-label-recovery-contract.json").read_bytes())
@@ -35,6 +36,7 @@ EXPORT_OLD = "\n".join(EXPORT["oldLines"])
 
 
 def native_label_recovery_historical_source(source: str, file: str) -> str:
+    source = realtime_snapshot_receipt_historical_source(source, file)
     if file == EXPORT["file"] and any(marker in source for marker in EXPORT["markers"]):
         assert source.count(EXPORT_NEW) == 1, "Unreviewed realtime export snapshot source"
         assert all(source.count(marker) == 1 for marker in EXPORT["markers"]), "Duplicate realtime export snapshot source"
