@@ -1,5 +1,13 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT socket-close follow-up — cùng Issue675/RT-AUDIO-CLARITY
+
+Giữ Tester`PHIEN-RT-PLAYBACK-STOP-20261203.md`. SC1:currentclose
+1000/1001/1006/1011/4001 cleanup track/audio,Start dùng lại,một ownedStop,
+báo disconnection không raw reason. SC2:oldclose không dừng/ghi đè successor.
+SC3:lateclose sau userStop không lặp Stop/status. Giữ đủ10lifecycle cũ,
+late-settlement. SC-LIVE:disconnect/fulloutput còn mở,không đổi timeout/engine.
+
 ## RT-PLAYBACK-STOP-20261203 — cùng Issue675/RT-AUDIO-CLARITY
 
 Nguồn Tester:`PHIEN-RT-PLAYBACK-STOP-20261203.md`;không mở trackertrùng.
