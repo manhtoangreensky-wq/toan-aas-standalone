@@ -20,6 +20,11 @@ rút gọn card để bỏ quyền hoặc biến phần soạn lời thoại th�
 Phép so lịch sử06D1/06D2A đã đạt; các cổng phát hành chưa hoàn tất tại mốc này.
 Không dọn dependency/mã chết hoặc đổi tính năng ngoài phạm vi.
 
+Cổng lịch sử toàn tệp workspace củaPR859 từng có9/80ca lỗi ở
+CI47180780867. Adapter integration hữu hạn đã bổ sung, giữ kỳ vọng gốc:
+84Node/148Python cùngchuỗi360Node/397Python đạt trênlocal. Không nhận
+các kết quả cục bộ làCI mới hoặc đã cập nhật production.
+
 ## SubDub realtime — đối chiếu candidate snapshot/receipt
 
 Nguồn gốc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục “Điều kiện hoàn tất

@@ -7,6 +7,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {workspaceCurrent401HistoricalSource} from "./helpers/workspace-current401-historical.mjs";
 import {workspaceDraftNativeAliasHistoricalSource} from "./helpers/workspace-draft-native-alias-historical.mjs";
+import {voiceStudioCueIntegrationHistoricalSource} from "./helpers/voice-studio-cue-integration-historical.mjs";
 
 const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(TESTS_DIR, "..");
@@ -116,7 +117,10 @@ test("git BASE postimage matches actual integration.js, reverses cleanly, and re
   const expectedPostimageLf = applyFixtureForward(baseLf);
   assert.equal(sha256(expectedPostimageLf), SOURCE_AFTER_SHA256);
 
-  const actualRaw = fs.readFileSync(path.join(REPO_ROOT, TARGET_FILE), "utf8");
+  const actualRaw = voiceStudioCueIntegrationHistoricalSource(
+    fs.readFileSync(path.join(REPO_ROOT, TARGET_FILE), "utf8"),
+    TARGET_FILE
+  );
   const actualLf = actualRaw.replace(/\r\n/g, "\n");
   assert.equal(actualLf, expectedPostimageLf);
   assert.equal(sha256(actualLf), SOURCE_AFTER_SHA256);

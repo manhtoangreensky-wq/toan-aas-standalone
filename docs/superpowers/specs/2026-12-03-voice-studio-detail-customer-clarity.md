@@ -102,3 +102,32 @@ Sau hook, helperclarityJS147/Python151dòng khôngtrống; trần chung160
 để giữimport tương thích dễđọc. Haihelper3row115/115 vàtests93/96,
 đều trong trần phiếu. Không dùng kết quả trước khâu tích hợp cuối thay
 cho bằng chứng này.
+
+## Phụ lục PR859 — ranh giới lịch sử của bảng nhịp đọc
+
+CI47180780867 dừng ở 9/80 ca lịch sử workspace: một ca current401,
+bốn ca native-alias và bốn ca draft-feedback. Các phép so toàn tệp
+chưa đảo phần thông báo/guard mới trong `integration.js`; adapter ba
+hàng catalogue phía trên không xử lý tệp này. Đây là thiếu sót của
+phiếu điều phối trước, không phải bằng chứng lỗi giao diện hay lý do
+đổi hash/BASE/kỳ vọng cũ.
+
+`VOICE-STUDIO-CUE-INTEGRATION-HISTORY-06D2A` chỉ cho phép:
+
+- Hai adapter JS/Python mới, chỉ đảo đúng hàm tải bảng nhịp đọc và
+  nhánh thao tác đã được duyệt; tối đa 140 dòng không trống mỗi tệp.
+- Hai tệp kiểm thử mới, mỗi tệp tối đa 150 dòng không trống.
+- Import và một lời gọi ở mỗi helper current401 và đầu đọc nguồn thật
+  của hai tệp kiểm current401. Các phép so toàn tệp hiện hữu giữ nguyên.
+
+Native-alias/draft-feedback nhận việc xử lý qua chuỗi helper đã có,
+không thêm hook rải rác vào các bài kiểm khác. Phải giữ byte ngoài hai
+đoạn, LF/CRLF, Unicode, identity của nguồn cũ và từ chối bản thiếu,
+trùng, sửa hoặc sai tín hiệu. Mã ứng dụng không thay đổi trong phụ lục.
+Chỉ mở lại cổng phát hành khi các ca thất bại và nhóm phụ thuộc đạt.
+
+Bổ sung đã được áp dụng: bốn tệp mới khớp nguyên đề xuất; số dòng
+không trống đo được lần lượt128/111/126/130, trong các trần đã nêu.
+Nhóm workspace kèm test mới84Node/148Python đạt, không lỗi; các phép
+so qua chuỗi logout/document/auth-return/gallery/media/vault và cue
+đạt360Node/397Python. Cổng CI mới vẫn phải đạt trước merge/deploy.

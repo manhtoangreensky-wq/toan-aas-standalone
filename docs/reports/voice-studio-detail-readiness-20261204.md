@@ -7,6 +7,13 @@ BRANCH=codex/voice-studio-detail-cleanup-20261203
 DEPLOY=NO cho bản sửa này
 LIVE_PASS=NOT_TESTED trên production
 
+PR859 đã mở. CI47180780867 thất bại ở 9/80 ca lịch sử workspace, trước
+các cổng ảnh và kiểm đăng nhập. Đã bổ sung đúng adapter kiểm thử cho
+delta bảng nhịp đọc trong `integration.js`;84Node/148Python của nhóm
+workspace và360Node/397Python của chuỗi phụ thuộc đạt trên local.
+Không thay mã ứng dụng, hash hoặc kỳ vọng cũ. Chờ CI mới; chưa
+merge/deploy bản sửa này.
+
 ## Thay đổi dành cho người dùng
 
 - Tên khu vực theo ngôn ngữ giao diện.
@@ -33,6 +40,10 @@ không được ứng dụng nạp.
 | Lịch sử đã phát hành | `node --test tests/voice-upload-selection-history.test.mjs tests/voice-music-ui-history.test.mjs` |13đạt,0lỗi |
 | Cùng lịch sử đã phát hành trên Python | `python -m pytest -q tests/test_voice_upload_selection_historical.py tests/test_voice_music_ui_history.py` |16đạt,1cảnh báo dependency |
 | Cổng chức năng VoiceStudio | `python -m pytest -q tests/test_voice_studio_portal_contracts.py` |4đạt,1cảnh báo dependency |
+| Integration cue và lịch sử workspace | `node --test tests/voice-studio-cue-integration-history.test.mjs tests/workspace-current401-history.test.mjs tests/workspace-draft-native-alias-history.test.mjs tests/workspace-draft-feedback-history.test.mjs` |84đạt,0lỗi;trước đó71/80đạt |
+| Cùng nhóm integration/workspace trên Python | `python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_studio_cue_integration_history.py tests/test_workspace_current401_historical.py tests/test_workspace_draft_native_alias_historical.py tests/test_workspace_draft_feedback_historical.py` |148đạt,0lỗi |
+| Chuỗi phụ thuộc và phản hồi cue | `node --test tests/logout-locale-historical.test.mjs tests/document-natural-copy-history.test.mjs tests/auth-return-historical.test.mjs tests/gallery-native-runtime-history.test.mjs tests/media-fixed-feedback-snapshot.test.mjs tests/vault-action-feedback-source.test.mjs tests/voice-studio-cue-current-feedback.test.mjs tests/voice-studio-cue-feedback-locale.test.mjs` |360đạt,0lỗi |
+| Chuỗi phụ thuộc Python | `python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_logout_locale_historical.py tests/test_auth_return_historical.py tests/test_gallery_native_transport_historical.py tests/test_gallery_native_historical.py` |397đạt,0lỗi |
 
 Trước sửa, ca null-result của action bảng nhịp đọc thất bại; sau sửa
 ca này và ba ca đồng hành đều đạt. Giữ nguyên hash, BASE và các kỳ vọng

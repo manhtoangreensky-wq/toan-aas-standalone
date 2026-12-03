@@ -21,6 +21,7 @@ SPEC=docs/superpowers/specs/2026-12-03-voice-studio-detail-customer-clarity.md
 | VD-10 | Toast bảng nhịp đọc tự nhiên theo locale, không hứa âm thanh |15Node/4Py;nativeVIthấy `Đã hiển thị bảng nhịp đọc.`;EN/ZH bằng test locale;inverse16Node/16Pythonđạt |
 | VD-08 | Không provider/ví/data production | HostSTOPexit0; counter không productwrite/provider/payment |
 | VD-09 | Bản phát hành đúng ứng viên | ChưaCI/merge/deploy/runtime/live06D1 |
+| VD-11 | Các phép so toàn tệp workspace vẫn phát hiện drift ngoài phạm vi | CI47180780867:71/80đạt,9lỗi;đã bổ sung adapter;local84Node/148Python vàchuỗi360Node/397Python đạt;hash/BASE/assertion giữ;chờCI mới |
 
 Đã kiểm native trên ứng dụng thật ở môi trường tạm, không dùng dữ liệu
 khách. Report công bố: `docs/reports/voice-studio-detail-readiness-20261204.md`.
@@ -31,3 +32,7 @@ Chỉ tick theo từng bằng chứng. Phiên này không chứng minh tạo âm
 toàn accessibility, lifecycle/offline, full108LIVE05A hoặc motion.
 Không lấy báo cáo Builder làm kết quả Tester; Root đã trực tiếp kiểm
 trình duyệt và các lệnh ở các mục được ghi nhận phía trên.
+
+PR859 chưa được merge hoặc triển khai vì cổng CI mới chưa đạt. Các số
+đạt local phía trên chỉ áp dụng đúng nhóm đã chạy, không thay kết quả
+CI đang thất bại hoặc nghiệm thu toàn bộ WebApp.

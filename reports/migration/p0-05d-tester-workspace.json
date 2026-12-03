@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5141,
-      "bytes": 383219,
-      "sha256": "eebbb7a2a5a60ac99a01a8aa05c641a7d5e19f090e07e38ece8a7cf4cbc4bf63"
+      "lines": 5147,
+      "bytes": 383625,
+      "sha256": "0015e4282d25d4c69c96e532efd5fa3375a553fc07f2ae3aae860647e4a44f18"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3873,
-      "bytes": 336846,
-      "sha256": "a03e4611ddfe1514a952982b31b5417a00d33dbed6758adcb9f66e52d6f9e3f5"
+      "lines": 3878,
+      "bytes": 337171,
+      "sha256": "92fc8e062446c785ba991fc8f1b619c6a8d7275bedd5292bb939f9c89b910284"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3811,9 +3811,9 @@
     },
     {
       "path": "tests/helpers/workspace-current401-historical.mjs",
-      "lines": 82,
-      "bytes": 3805,
-      "sha256": "3b6c8dce69d724c79203154b376947f968fb4425a2d108880173d46271d32889"
+      "lines": 84,
+      "bytes": 3978,
+      "sha256": "08d8f1e573170f8c5842dee293ba36230f71224b83a196448cd991a5193f2b23"
     },
     {
       "path": "tests/helpers/workspace-draft-feedback-historical.mjs",
@@ -3835,9 +3835,9 @@
     },
     {
       "path": "tests/helpers/workspace_current401_historical.py",
-      "lines": 82,
-      "bytes": 3412,
-      "sha256": "6df23b1e131854c83d475ccfb1e70aa045263648e7c9f771541d7b40f79cab88"
+      "lines": 87,
+      "bytes": 3609,
+      "sha256": "87731ab119db399179891e004daacb9a6f70b7f84974961b50e1737f34d5c816"
     },
     {
       "path": "tests/helpers/workspace_draft_feedback_historical.py",
@@ -4021,9 +4021,9 @@
     },
     {
       "path": "tests/test_workspace_current401_historical.py",
-      "lines": 259,
-      "bytes": 11487,
-      "sha256": "0f180161f24b68c793a8e22478d12225074fc1029e4dcf148349920780ad90c5"
+      "lines": 263,
+      "bytes": 11700,
+      "sha256": "efec74643edd73734335f630a6ef6f8d978a98a9da71947bfe44b68030182761"
     },
     {
       "path": "tests/test_workspace_draft_feedback_historical.py",
@@ -4129,9 +4129,9 @@
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",
-      "lines": 255,
-      "bytes": 11591,
-      "sha256": "0ba87e1e75970bf543c0f0b4871ec080b1865ec0a23b2be6fd9986debac1e403"
+      "lines": 259,
+      "bytes": 11772,
+      "sha256": "cf2f319e3255a1683edc726cb083b25e88e06e08a5b1c806009f575e8e5e786f"
     },
     {
       "path": "tests/workspace-draft-current-feedback.test.mjs",

@@ -27,6 +27,12 @@ và thao tác tiếng Việt trên giao diện thử đạt. Các thông báo th
 khác đang được gom trong06D2; không nhận toàn VoiceStudio đã
 làm sạch. Motion vẫn làm cuối; không sửa Bot/engine/SubDub/tài chính.
 
+PR859 đã bổ sung cổng kiểm lịch sử sauCI47180780867 có9/80ca workspace
+thất bại do thiếu đảo delta integration của bảng nhịp đọc. Sau bổ sung,
+local84Node/148Python vàchuỗi phụ thuộc360Node/397Python đạt, không lỗi.
+Chưa merge/deploy ứng viên06D1; vẫn cầnCI mới. Phụ lục chỉ bổ sung
+kiểm thử, không thay chức năng đang vận hành.
+
 ## SubDub realtime — candidate sửa snapshot/receipt, chưa triển khai
 
 Cùng Issue #675, ROOT `RT-STOP-DIAGNOSTICS`, SPEC `RT-AUDIO-CLARITY`.
