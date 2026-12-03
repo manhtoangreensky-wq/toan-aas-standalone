@@ -115,7 +115,10 @@ function peelI18n(source) {
   }
   const newValues = I18N_RECORDS.map((r) => JSON.parse(r.new.trim().replace(/^,/, "")).slice(1));
   for (const line of source.matchAll(/^.*$/gm)) {
-    let row; try { row = JSON.parse(line[0].trim().replace(/^,/, "").replace(/,$/, "")); } catch { continue; }
+    const candidate = line[0].trim().replace(/^,/, "").replace(/,$/, "");
+    if (!/^[ \t\r]*\[/.test(candidate)) continue;
+    if (!candidate.includes("\\") && !newValues.some((values) => values.every((value) => candidate.includes(value)))) continue;
+    let row; try { row = JSON.parse(candidate); } catch { continue; }
     if (!Array.isArray(row) || row.length !== 4) continue;
     const index = newValues.findIndex((values) => values.every((value, i) => row[i + 1] === value));
     if (index >= 0 && (!owner || line.index < owner.start || line.index >= owner.end || line[0].replace(/\r$/, "") !== I18N_RECORDS[index].new)) fail("changed or misplaced i18n tuple");

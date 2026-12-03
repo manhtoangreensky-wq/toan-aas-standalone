@@ -153,3 +153,32 @@ chỉ import/một lời gọi trong helper hiện hữu. Nhóm65ca cho64đạt 
 một ca tạo thư mục tạm lỗi môi trường sandbox; chính ca đó chạy nguyên
 vẹn trênhost đạt1/1. Mười nhóm planner/landing/Gallery/Media/sharedselect
 đạt706/706. Giữ nguyên mọi kỳ vọng/fixture và mã ứng dụng; chờCI mới.
+
+## Cổng thời lượng sau CI47196166189
+
+Job dừng vì giới hạn45phút, thời lượng45phút16giây;81nhómNode đã
+hoàn tất đều0lỗi. Nhóm cuối đủ14/14, sau đó chưa có kết quả nhóm
+kế tiếp khi bị hủy; chưa chạy cổng ảnh hoặc đăng nhập.
+
+`VOICE-HISTORY-PERFORMANCE-06D2A` chỉ mở bước chẩn đoán: đối chiếu
+thời lượng nhóm trùng với lượt thành công47136753441, đo các helper
+mới trên cùng đầu vào. Không tăng timeout, chạy lại mù, bỏ test,
+nới assertion, thay hash/BASE hoặc thêm memo/cache. Mã ứng dụng và
+workflow giữ nguyên. Chỉ giao bản sửa helper/test hữu hạn sau khi có
+hotspot thực nghiệm, allowlist và phép so bảo toàn các ca âm đầy đủ.
+
+R1 đã tối ưu đúng vòng lọc ứng viên trướcJSONparse trong hai helper
+JS/Python. Dòng không thể là mảngJSON được bỏ qua; mảng có dấu
+backslash vẫn parse đầy đủ; mảng thuần chỉ parse khi chứa một bộ ba
+giá trị mới hữu hạn. Kiểmtuple/owner/dòngnguyênvăn và mọi guard khác
+giữ nguyên. Khôngcache/memo hoặc đổi lexer cue.
+
+Hai test thêm ca escape toàn bộASCII/Unicode/surrogate, đổi khóa,
+khoảng trắng, owner sai và800hàng không liên quan. R2 mở rộng đúng
+cả4record, giữtestcũ;Python dùng cú pháp phù hợp3.11. Số dòngkhông
+trốngJShelper150/Pyhelper154/JStest155/Pytest158, trong trần160.
+Đầu ra/hash/identity trên current/old giữ nguyên;medianJScurrent
+454,4965→115,4809ms,old406,4287→95,3854ms đạt mục tiêu giảm còn
+không quá50%. Nhóm kiểm34Node gồm33đạt và1fixturetạm đạt riênghost;
+33Python/28ImageEdit đạt,hai testpressure mở rộng đạt riêng. Không
+cộng các nhóm giao nhau. Kết quảlocal không tự chứng minhCI45phút đạt.

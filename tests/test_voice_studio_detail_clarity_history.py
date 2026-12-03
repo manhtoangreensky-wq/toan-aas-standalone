@@ -113,3 +113,46 @@ def test_new_tuple_values_cannot_hide_behind_renamed_spaced_or_escaped_keys():
     for changed in (row.replace('"composer.description",', '"composer.changed",'), row.replace('"composer.description",', '"composer.description" ,'), escaped):
         for owner in ("VOICE_STUDIO_UI_COPY_ROWS", "OTHER_ROWS"):
             with pytest.raises(ValueError): peel(f"const {owner} = [\n{changed}\n];\n", I18N_FILE)
+def test_candidate_prefilter_preserves_all_ascii_escapes_whitespace_variants_and_noise_identity():
+    def esc_all(s: str) -> str:
+        raw = s.encode("utf-16-be")
+        return "".join(f"\\u{(raw[i] << 8) | raw[i + 1]:04x}" for i in range(0, len(raw), 2))
+    def values_of(row: str) -> list[str]:
+        return json.loads(row.strip().lstrip(","))[1:]
+    for rec in I18N_RECORDS:
+        key, row = rec["key"], rec["new"]
+        all_escaped = "    ,[" + ",".join(f'"{esc_all(s)}"' for s in (f"{key}.changed." + chr(0x1f600), *values_of(row))) + "]"
+        variants = (
+            all_escaped,
+            row.replace(",[", ", ["),
+            row.replace(f'"{key}",', f'"{key}" ,'),
+            row.replace('"]', '" ]'),
+            row.replace(f'"{key}",', f'"{key}.renamed",'),
+        )
+        for variant in variants:
+            for prefix in ("const VOICE_STUDIO_UI_COPY_ROWS = [\n", "const OTHER_ROWS = [\n", "const VOICE_STUDIO_UI_COPY_ROWS = [\n];\nconst OTHER_ROWS = [\n"):
+                with pytest.raises(ValueError):
+                    peel(f"{prefix}{variant}\n];\n", I18N_FILE)
+    values = values_of(I18N_RECORDS[0]["new"])
+    escaped_unrelated = esc_all("Test " + chr(0x1f600))
+    pre = [f'    ,["pre.{i}","Mục {i}","Item {i}","项目 {i}"]' for i in range(400)]
+    suf = [f'    ,["suf.{i}","Mục {i}","Item {i}","项目 {i}"]' for i in range(400)]
+    noise = "\n".join([
+        *pre,
+        f'    ,["escaped.unrelated","{escaped_unrelated}","\\u0054\\u0065\\u0073\\u0074","\\u6d4b\\u8bd5\\ud83d\\ude00"]',
+        f'    ,["false.pos.five","{values[0]}","{values[1]}","{values[2]}","extra"]',
+        f'    ,["false.pos.swap","{values[1]}","{values[0]}","{values[2]}"]',
+        f'    ,["false.pos.sub","x {values[0]}","{values[1]}","{values[2]}"]',
+        '    ,["malformed.row", "unterminated',
+        "    ,[1, 2,",
+        f'    {{"nonArray": "{values[0]}"}}',
+        '    "plain string line"',
+        '    // ["composer.description", "comment"]',
+        *suf,
+    ])
+    old_rows = "\n".join(r["old"] for r in I18N_RECORDS)
+    owned = f"const VOICE_STUDIO_UI_COPY_ROWS = [\n{noise}\n{old_rows}\n];\n"
+    other = f"const OTHER_ROWS = [\n{noise}\n];\n"
+    assert peel(owned, I18N_FILE) == f"const VOICE_STUDIO_UI_COPY_ROWS = [\n{noise}\n{old_rows}\n];\n"
+    assert peel(_to_crlf(owned), I18N_FILE) == _to_crlf(f"const VOICE_STUDIO_UI_COPY_ROWS = [\n{noise}\n{old_rows}\n];\n")
+    assert peel(other, I18N_FILE) == f"const OTHER_ROWS = [\n{noise}\n];\n"

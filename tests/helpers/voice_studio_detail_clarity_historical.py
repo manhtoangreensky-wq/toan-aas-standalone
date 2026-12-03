@@ -120,7 +120,10 @@ def _peel_i18n(source: str) -> str:
         owner = (start, end, source[start:end])
     new_values = [json.loads(r["new"].strip().lstrip(","))[1:] for r in I18N_RECORDS]
     for line in re.finditer(r"^.*$", source, re.MULTILINE):
-        try: row = json.loads(line[0].strip().lstrip(",").rstrip(","))
+        candidate = line[0].strip().lstrip(",").rstrip(",")
+        if not candidate.lstrip(" \t\r").startswith("["): continue
+        if "\\" not in candidate and not any(v[0] in candidate and v[1] in candidate and v[2] in candidate for v in new_values): continue
+        try: row = json.loads(candidate)
         except ValueError: continue
         if not isinstance(row, list) or len(row) != 4: continue
         for index, values in enumerate(new_values):

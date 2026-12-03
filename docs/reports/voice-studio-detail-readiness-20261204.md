@@ -20,6 +20,12 @@ bổ sung tại một đầu chung: nhóm65ca local có64đạt và một ca t�
 đạt riêng trênhost;706ca planner/landing/Gallery/Media/sharedselect đạt.
 Không thay ứng dụng hoặc kỳ vọng cũ; tiếp tục chờCI đúng bản bổ sung.
 
+CI47196166189 sau đó chạm giới hạn45phút(job45phút16giây), với81nhóm
+Node hoàn tất đều0lỗi. Chưa chạyảnh/auth. Đã khoanh chi phí parse
+lặp trong helper lịch sử và tối ưu đúng hai vòng lọc ứng viên; không
+đổi app/CI/fixture/hash/kỳ vọng hoặc thêmcache. Bằng chứng chi tiết:
+`docs/reports/voice-history-performance-20261204.md`.
+
 ## Thay đổi dành cho người dùng
 
 - Tên khu vực theo ngôn ngữ giao diện.
@@ -52,6 +58,9 @@ không được ứng dụng nạp.
 | Chuỗi phụ thuộc Python | `python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_logout_locale_historical.py tests/test_auth_return_historical.py tests/test_gallery_native_transport_historical.py tests/test_gallery_native_historical.py` |397đạt,0lỗi |
 | Từ điển Voice và các đầu so lịch sử | `node --test tests/voice-studio-dictionary-history.test.mjs tests/voice-music-ui-history.test.mjs tests/document-workspace-natural-copy.test.mjs tests/customer-language-cleanup.test.mjs` |64đạt;1ca fixtureTEMP chạy riênghostđạt1/1;khôngsửatest |
 | Phép so từ điển qua các trang | `node --test tests/remaining-planner-ui.test.mjs tests/last-two-planner-outer.test.mjs tests/last-two-planner-results.test.mjs tests/video-planning-result-locale.test.mjs tests/video-planner-header-locale.test.mjs tests/video-inner-first-three-locale.test.mjs tests/landing-workflow-plain-language.test.mjs tests/gallery-customer-copy.test.mjs tests/media-collection-locale.test.mjs tests/shared-select-labels.test.mjs` |706đạt,0lỗi |
+| Tối ưu helper lịch sử và ca âm | `node --test tests/voice-studio-detail-clarity-history.test.mjs tests/voice-studio-cue-copy-history.test.mjs tests/voice-studio-dictionary-history.test.mjs tests/voice-upload-selection-history.test.mjs tests/voice-music-ui-history.test.mjs` |33đạt,1fixtureTEMPđạt riênghost;testpressure mở rộng4rowđạt1/1 |
+| Cùng nhóm helper trên Python | `python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_studio_detail_clarity_history.py tests/test_voice_studio_cue_copy_history.py tests/test_voice_upload_selection_historical.py tests/test_voice_music_ui_history.py` |33đạt;pressure mở rộng4rowđạt1/1 |
+| Nhóm tiêu thụ từng chậm trênCI | `node --test tests/image-edit-customer-copy.test.mjs tests/image-edit-customer-copy-source.test.mjs` |28đạt,0lỗi |
 
 Trước sửa, ca null-result của action bảng nhịp đọc thất bại; sau sửa
 ca này và ba ca đồng hành đều đạt. Giữ nguyên hash, BASE và các kỳ vọng

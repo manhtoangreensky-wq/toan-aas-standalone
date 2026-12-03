@@ -30,6 +30,11 @@ CI47188176276 đã qua80workspace nhưng còn phép so từ điển Tài liệu.
 hash/BASE/assertion. Nhóm chính64ca+1ca tệp tạmhost đạt,706ca phụ
 thuộc đạt trênlocal. Chức năng gốc và mã ứng dụng không đổi trong lượt này.
 
+SauCI47196166189timeout45phút,hai vòngparsecủa helper lịch sử được
+tốiưu mà không đổi chức năng sản phẩm hoặc yêu cầu gốc. Guard/fixture/
+hash/BASE/kỳ vọng giữ;khôngnớiCI45phút. Local33Node+1fixturehost,
+33Python/28ImageEditđạt;vẫn cầnCI/ảnh/runtime/live trước nhận phát hành.
+
 ## SubDub realtime — đối chiếu candidate snapshot/receipt
 
 Nguồn gốc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục “Điều kiện hoàn tất

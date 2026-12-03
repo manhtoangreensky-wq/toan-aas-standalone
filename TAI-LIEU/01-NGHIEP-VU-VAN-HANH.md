@@ -38,6 +38,12 @@ Tài liệu đọc chữ Voice mới. Một adapter snapshot đã bổ sung;64ca
 nhóm chính đạt và1ca tệp tạm đạt riênghost,706ca phụ thuộc đạt.
 Không thay giao diện trong lượt bổ sung này; chờCI mới trước phát hành.
 
+CI47196166189 chạm45phút trướcảnh/auth,81nhómNode hoàn tất0lỗi.
+Helperkiểm lịch sử đã bỏ phầnparsekhôngliênquan,giữmọiguard/đầu ra;
+medianJSgiảmtừ454→115ms/currentvà406→95ms/old. Nhóm33Node+
+1fixturehost,33Pythonvà28ImageEditđạt. Không đổi ứng dụng hoặcCI,
+chưa merge/deploy; cầnCI đúng bản tối ưu trước cập nhậtWeb.
+
 ## SubDub realtime — candidate sửa snapshot/receipt, chưa triển khai
 
 Cùng Issue #675, ROOT `RT-STOP-DIAGNOSTICS`, SPEC `RT-AUDIO-CLARITY`.

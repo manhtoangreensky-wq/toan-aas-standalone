@@ -113,3 +113,43 @@ test("new tuple values cannot hide behind renamed or spaced keys, even with Unic
     assert.throws(() => peel(`const OTHER_ROWS = [\n${changed}\n];\n`, I18N_FILE));
   }
 });
+test("candidate prefilter preserves all-ASCII Unicode escapes, whitespace/key variants, and large unrelated bundles", () => {
+  const escAll = (s) => s.replace(/[\s\S]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+  const valuesOf = (row) => JSON.parse(row.trim().replace(/^,/, "")).slice(1);
+  for (const rec of I18N_RECORDS) {
+    const row = rec.new;
+    const allEscaped = `    ,[${[`${rec.key}.changed.${String.fromCodePoint(0x1f600)}`, ...valuesOf(row)].map((s) => `"${escAll(s)}"`).join(",")}]`;
+    const variants = [
+      allEscaped,
+      row.replace(",[", ", ["),
+      row.replace(`"${rec.key}",`, `"${rec.key}" ,`),
+      row.replace('"]', '" ]'),
+      row.replace(`"${rec.key}",`, `"${rec.key}.renamed",`),
+    ];
+    for (const variant of variants) {
+      assert.throws(() => peel(`const VOICE_STUDIO_UI_COPY_ROWS = [\n${variant}\n];\n`, I18N_FILE));
+      assert.throws(() => peel(`const OTHER_ROWS = [\n${variant}\n];\n`, I18N_FILE));
+      assert.throws(() => peel(`const VOICE_STUDIO_UI_COPY_ROWS = [\n];\nconst OTHER_ROWS = [\n${variant}\n];\n`, I18N_FILE));
+    }
+  }
+  const values = valuesOf(I18N_RECORDS[0].new);
+  const makeLines = (tag, n) => Array.from({ length: n }, (_, i) => `    ,["${tag}.${i}","Mục ${i}","Item ${i}","项目 ${i}"]`);
+  const noise = [
+    ...makeLines("pre", 400),
+    `    ,["escaped.unrelated","${escAll("Test " + String.fromCodePoint(0x1f600))}","\\u0054\\u0065\\u0073\\u0074","\\u6d4b\\u8bd5\\ud83d\\ude00"]`,
+    `    ,["false.pos.five","${values[0]}","${values[1]}","${values[2]}","extra"]`,
+    `    ,["false.pos.swap","${values[1]}","${values[0]}","${values[2]}"]`,
+    `    ,["false.pos.sub","x ${values[0]}","${values[1]}","${values[2]}"]`,
+    '    ,["malformed.row", "unterminated',
+    "    ,[1, 2,",
+    `    {"nonArray": "${values[0]}"}`,
+    '    "plain string line"',
+    '    // ["composer.description", "comment"]',
+    ...makeLines("suf", 400),
+  ].join("\n");
+  const wrapOwned = () => `const VOICE_STUDIO_UI_COPY_ROWS = [\n${noise}\n${I18N_RECORDS.map((r) => r.old).join("\n")}\n];\n`;
+  const wrapOther = () => `const OTHER_ROWS = [\n${noise}\n];\n`;
+  assert.equal(peel(wrapOwned(), I18N_FILE), wrapOwned());
+  assert.equal(peel(toCrlf(wrapOwned()), I18N_FILE), toCrlf(wrapOwned()));
+  assert.equal(peel(wrapOther(), I18N_FILE), wrapOther());
+});
