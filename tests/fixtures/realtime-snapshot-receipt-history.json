@@ -1,0 +1,32 @@
+{
+  "spec": "RT-AUDIO-CLARITY",
+  "base": "baed92da19ddf663e7f0fb226e0c25cd17265864",
+  "file": "copyfast_realtime_translate.py",
+  "markers": ["def _record_realtime_usage(", "session._final_settlement_attempted = True", "*, _usage=None"],
+  "records": [
+    {
+      "start": "def _persist_realtime_session(",
+      "end": "def _get_or_load_session(",
+      "includeEnd": false,
+      "sha256": "d70f808aedad5f8bfb93db8efe0ced94d35d36ce4862a1e8c4b0677809fdcc0f"
+    },
+    {
+      "start": "async def _settle_realtime_slice(",
+      "end": "_ACTIVE_INGRESS_BUFFERS: Dict[",
+      "includeEnd": false,
+      "sha256": "064d69e7209bb1ace33eb2c6b83f86e981d99cc8ced85a32823d4dd959c28c42"
+    },
+    {
+      "start": "@router.post(\"/sessions/{session_id}/stop\")",
+      "end": "@router.get(\"/sessions/{session_id}/export\")",
+      "includeEnd": false,
+      "sha256": "3534f9142e661dbb06664d6b21d221a8ab0434825ce00b6cbe25431a3366b4b7"
+    },
+    {
+      "start": "@router.websocket(\"/sessions/{session_id}/stream\")",
+      "end": "                    f\"Session {session_id} stale socket lease {socket_lease} detached. Active lease {session.current_socket_lease} retained.\"\n                )\n",
+      "includeEnd": true,
+      "sha256": "5fa60d8261254b2c1f2274250d16993970b7cde3e18c5a62b559dda275fb9871"
+    }
+  ]
+}

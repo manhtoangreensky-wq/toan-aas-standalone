@@ -27,6 +27,28 @@ và thao tác tiếng Việt trên giao diện thử đạt. Các thông báo th
 khác đang được gom trong06D2; không nhận toàn VoiceStudio đã
 làm sạch. Motion vẫn làm cuối; không sửa Bot/engine/SubDub/tài chính.
 
+## SubDub realtime — candidate sửa snapshot/receipt, chưa triển khai
+
+Cùng Issue #675, ROOT `RT-STOP-DIAGNOSTICS`, SPEC `RT-AUDIO-CLARITY`.
+Không dùng mục này thay bằng chứng runtime của các bản đã giao.
+
+Đã tái hiện việc cache cũ ghi đè tiến độ khi Stop. Candidate lưu contribution
+và snapshot cùng transaction trước khi xác nhận thành công; request tất toán
+được đóng băng trước POST. ACK áp dụng một lần, không xóa usage đến sau.
+SQLite bổ sung đúng một bảng coordination và một unique index pending/session,
+không thay ledger Bot, giá, provider, engine hoặc biến môi trường.
+
+Stop cuối xử lý tối đa một pending intent và một tail khác; không retry tự động
+trong outer finalizer. Tail chưa xác nhận được giữ pending, HTTP Stop trả thêm
+`settlement_pending=true`. `ok=true` nói capture đã dừng, không tự chứng minh
+đã tất toán đầy đủ. Không suy số dư hoặc tự sửa ví từ bảng Web này.
+
+Local: 70 test Python/4 subtest và 26 test Node đạt ở nhóm storage/history;
+nhóm behavioral trước đó 133 test đạt. Hai lỗi import khi trộn test P0 từ repo
+Bot được cô lập bằng tiến trình riêng, không sửa config sản phẩm.
+Test chỉ dùng DB tạm và bridge giả; chưa chứng minh production/LIVE.
+Chi tiết, migration additive và giới hạn: [contract](../docs/migration/REALTIME_SNAPSHOT_RECEIPT_CONTRACT.md).
+
 ## WebApp — mốc giao diện 03/12/2026
 
 PR852 đã merge và deploy Web-only, runtime được kiểm là

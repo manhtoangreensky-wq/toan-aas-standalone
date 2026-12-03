@@ -20,6 +20,23 @@ rút gọn card để bỏ quyền hoặc biến phần soạn lời thoại th�
 Phép so lịch sử06D1/06D2A đã đạt; các cổng phát hành chưa hoàn tất tại mốc này.
 Không dọn dependency/mã chết hoặc đổi tính năng ngoài phạm vi.
 
+## SubDub realtime — đối chiếu candidate snapshot/receipt
+
+Nguồn gốc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục “Điều kiện hoàn tất
+bài thử live”; header/route contracts trong `copyfast_realtime_translate.py`.
+
+| Yêu cầu gốc | Bằng chứng hiện tại | Candidate này |
+|---|---|---|
+| Monotonic ACK/reconnect và owner isolation | Test thật với token/DB/transport giả; lớp session, token, admission và 7 đăng ký route bất biến | Ghi durable contribution trước live RAM success; không thay URL hoặc engine |
+| Stop và trạng thái thật | BASE tái hiện stale Stop làm mất tiến độ; review tái hiện outer-finalizer gửi lại tail thất bại | Guard snapshot, frozen intent/ack, pending flag; không báo mọi receipt hoàn tất từ `ok=true` |
+| Phụ đề/giọng Việt và chất lượng | Có đầu ra live lịch sử nhưng chưa đạt toàn bộ chất lượng/latency | Không thêm bằng chứng LIVE hoặc đổi provider/giọng trong patch storage |
+| SRT/VTT đúng nội dung/mốc | Export detached đã có bản sửa riêng, hàm export bất biến trong candidate | Bảo vệ snapshot nguồn khỏi bị stale writer xóa; JSON/source alignment vẫn thuộc goal mở |
+| Quản lý chi phí và quyền | Bot tiếp tục là nguồn chuẩn, amount chỉ lấy từ response hiện hữu | Web giữ projection và request idempotent, không tính lại giá/số dư |
+
+Tài liệu cũ dùng “chưa có đầu ra” là mốc 30/11, không phải khẳng định hiện tại.
+Các gate 95% nghĩa, common-clock latency, voice/volume/CC, LIVE-A/B/C/D và
+demo không được tick chỉ vì bộ storage test xanh.
+
 ## Hồ sơ giọng đọc / Âm nhạc — đối chiếu 03/12/2026
 
 Nguồn gốc: `docs/migration/VOICE_STUDIO_CONTRACT.md` và

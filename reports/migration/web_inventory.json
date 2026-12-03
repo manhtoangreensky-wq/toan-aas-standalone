@@ -1672,13 +1672,13 @@
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 194,
+      "line": 184,
       "target": "segment"
     },
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 268,
+      "line": 258,
       "target": "segment"
     },
     {
@@ -2375,8 +2375,20 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 901,
+      "line": 919,
+      "operation": "UPDATE",
+      "table": "realtime_translate_sessions"
+    },
+    {
+      "file": "copyfast_realtime_translate.py",
+      "line": 960,
       "operation": "INSERT INTO",
+      "table": "realtime_translate_sessions"
+    },
+    {
+      "file": "copyfast_realtime_translate.py",
+      "line": 1251,
+      "operation": "UPDATE",
       "table": "realtime_translate_sessions"
     },
     {
@@ -9013,12 +9025,12 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1187,
+      "line": 1391,
       "name": "ENV"
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1228,
+      "line": 1432,
       "name": "ENV"
     },
     {
@@ -9033,7 +9045,7 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1188,
+      "line": 1392,
       "name": "ENVIRONMENT"
     },
     {
@@ -9158,7 +9170,7 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1231,
+      "line": 1435,
       "name": "PYTEST_CURRENT_TEST"
     },
     {
@@ -9178,12 +9190,12 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1233,
+      "line": 1437,
       "name": "REALTIME_ALLOW_UNPRICED_TEST_SESSION"
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1106,
+      "line": 1310,
       "name": "REALTIME_STREAM_SECRET"
     },
     {
@@ -9233,7 +9245,7 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1229,
+      "line": 1433,
       "name": "TESTING"
     },
     {
@@ -9243,7 +9255,7 @@
     },
     {
       "file": "copyfast_realtime_translate.py",
-      "line": 1189,
+      "line": 1393,
       "name": "TOAN_AAS_ENV"
     },
     {
@@ -13221,7 +13233,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1512,
+      "line": 1721,
       "methods": [
         "GET"
       ],
@@ -13230,7 +13242,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1512,
+      "line": 1721,
       "methods": [
         "GET"
       ],
@@ -16785,7 +16797,7 @@
     {
       "endpoint": "create_live_translate_session",
       "file": "copyfast_realtime_translate.py",
-      "line": 1258,
+      "line": 1462,
       "methods": [
         "POST"
       ],
@@ -16794,7 +16806,7 @@
     {
       "endpoint": "get_session_status",
       "file": "copyfast_realtime_translate.py",
-      "line": 1367,
+      "line": 1571,
       "methods": [
         "GET"
       ],
@@ -16803,7 +16815,7 @@
     {
       "endpoint": "export_session_subtitles",
       "file": "copyfast_realtime_translate.py",
-      "line": 1444,
+      "line": 1653,
       "methods": [
         "GET"
       ],
@@ -16812,7 +16824,7 @@
     {
       "endpoint": "stop_session",
       "file": "copyfast_realtime_translate.py",
-      "line": 1382,
+      "line": 1586,
       "methods": [
         "POST"
       ],
