@@ -716,11 +716,12 @@
       } catch (_) {}
     };
 
-    ws.onclose = function (ev) {
-      if (STATE.active && ev.code >= 4000) {
-        STATE.lastStatus = `Kết nối đã đóng (${ev.code}): ${ev.reason || "Hết phiên"}`;
-        stopStudioSession(studioEl, { userInitiated: false });
-      }
+    ws.onclose = async function (ev) {
+      if (STATE.ws !== ws || !STATE.active) return;
+      await stopStudioSession(studioEl, { userInitiated: false });
+      if (STATE.ws !== ws || STATE.active) return;
+      STATE.lastStatus = `Kết nối đã đóng (${ev.code}). Bấm Bắt đầu để kết nối lại.`;
+      updateStage(studioEl);
     };
   }
 
