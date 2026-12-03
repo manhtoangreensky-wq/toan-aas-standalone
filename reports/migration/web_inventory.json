@@ -10479,7 +10479,7 @@
         "copyfast_admin_document_archive.py",
         "copyfast_admin_erp_navigation.py"
       ],
-      "occurrences": 1291,
+      "occurrences": 1292,
       "provider": "PayOS"
     },
     {
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 818,
-  "source_files_scanned": 818,
-  "source_fingerprint_sha256": "86fde1018a0ba47875717ea903ef6953f8f069ff442760fcbda256105661b7d9",
+  "source_files_discovered": 819,
+  "source_files_scanned": 819,
+  "source_fingerprint_sha256": "a947627dc9fb429ac418708901b1f3953f216a8b375f5e91d5499f97c0efec65",
   "source_root": "repository-root",
   "ui_path_references": [
     {
