@@ -2461,21 +2461,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 459,
-      "bytes": 33723,
-      "sha256": "2be0fecaa4baa3d72cdec53b199b015074df3c58f0c98f202702486a74ba051f"
+      "lines": 463,
+      "bytes": 34117,
+      "sha256": "1c83828354be63b849e23c7269571560e89ef1075d40d283a9fa738619ef89b3"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2516,
-      "bytes": 258092,
-      "sha256": "926bde04cb05c0593107e74ec5ada9cb6fd9ff36988d3cca346d4205912a7d8f"
+      "lines": 2552,
+      "bytes": 260919,
+      "sha256": "edb38c6cb75ab4c56fe7a19e1e9e3282c947d516446baf9f1f5169f0e5f363b3"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 1023,
-      "bytes": 75363,
-      "sha256": "cc9e9382d3d6b0cecc69447cf8abb8d08fd320bf998e04e067d30ad662db1d36"
+      "lines": 1038,
+      "bytes": 76211,
+      "sha256": "dc04d9613d9e3a0d2c3a1ceb998d1729cf258ff7682c2624489b57e8814f8912"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 4970,
-      "bytes": 371832,
-      "sha256": "6c89cb99695495b5a330dc4159a0eda2817f29b4385e4d00effba50417136fa7"
+      "lines": 5040,
+      "bytes": 376402,
+      "sha256": "a13168f1c92a0074a7ee0faec52e0c671d83b1e1b7679272a28d314b0dfe0774"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3742,
-      "bytes": 325151,
-      "sha256": "77329c8345f951195441a323a2dc7615d9467df92212d509269e13e331d0f142"
+      "lines": 3789,
+      "bytes": 329324,
+      "sha256": "0d9f7db002c22e23dd428aef4620dae8c839f90925c5a1d7e3b406fb8f474494"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",

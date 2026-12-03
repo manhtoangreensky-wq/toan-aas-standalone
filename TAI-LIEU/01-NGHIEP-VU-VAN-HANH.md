@@ -18,6 +18,50 @@ STT/Clone, báo giá/xác nhận, phí hoặc dữ liệu. Phiên kiểm độc 
 Đã có bằng chứng GREEN cục bộ; CI, deploy và live05A còn mở.
 Các đoạn “05chưa giao” bên dưới là lịch sử trước PR850.
 
+## SubDub — Stop/callback audio, candidate03/12/2026
+
+Context đã giao:BotPR1480/runtimec444efa,WebPR854/runtime5a381a8,
+worker917155b1 giữ nguyên;SSH02:34:09Z sạch,3dịch vụactive/NRestarts0.
+Ứng viên tiếp theo chỉ sửa clientStudio:Stop đóng/detach playback,reset
+lịch phát;callback decode giữ identity context,oldsocket không phát vào
+phiên mới. Stop chồng nhau dùng chung một promise;Start chờ Stop xong.
+Không đổi provider/engine/route/voice/ví/ENV hoặc settlement/status events.
+
+Actual-IIFE fixture trên nguồn cũ:normal1đạt,4lỗi lifecycle;review tái
+hiện thêm2race đóng chậm trước sửa. Sau sửa:50testgồm10mới+23readiness/
+capture+17history đều đạt;reviewđộc lập10đạt,0must-fix. Đây là software
+fixture,không phải nghe loa thật. Candidate chưaCI/deploy/livetại mốc này.
+Đọc`KIEM-THU/PHIEN-RT-PLAYBACK-STOP-20261203.md`;Issue675 giữ master.
+
+## SubDub realtime — context/admission, 03/12/2026
+
+Mốc runtime được kiểm gần nhất: Web `37dddba7`, Bot `bd17f16f`,
+worker `917155b1`; ba dịch vụ active/running, NRestarts0. Đây là lần
+đọc trước, không phải kết quả deploy trong đợt này. GitHub main đọc lại
+ngày03/12 vẫn đúng hai BASE đó. Những checkpoint cũ bên dưới giữ ngày gốc.
+
+Ứng viên `codex/rt-audio-mix-controls-20261203` chưa merge/deploy.
+Tên nhánh không có nghĩa điều khiển âm lượng đã được làm. Đợt này chỉ
+nối context dịch: request sau chờ bản dịch trước, không chờ TTS/commit;
+lấy tối đa ba turn từ session/partial hiện có, không tạo kho phiên mới.
+Body ký HMAC mang context; Web đòi Bot xác nhận version đúng số nguyên1,
+kể cả context rỗng. Vì vậy không triển khai Web trước consumer Bot.
+
+Đã đo offline: Web80test đạt (28mới+52nền),2cảnh báo dependency cũ;
+Bot58test và38subtest đạt. TCP liên repo thật với I/O provider giả:
+5request ký đúng,request5 nhận turn2/3/4,translation2 tiến khi TTS1
+chưa xong,5commit/5ACK,cleanup không còn task/listener. Không phải
+chất lượng dịch thật, âm thanh nghe được hay latency trên trình duyệt.
+Không thay route URL, engine/provider/model/ví/ENV, UI hoặc extension.
+
+Quyền hiện tại chỉ push+PR ở hai repo; chưa merge/deploy/paid live.
+Theo dõi Issue675 và Bot1479; dossier
+`KIEM-THU/PHIEN-RT-CONTEXT-20261203.md` nêu lệnh và gate còn thiếu.
+Nguyên nhân cần tránh: thứ tự hiển thị đúng không chứng minh request
+dịch nhận context đúng; đợi cả TTS lại gây tuần tự hóa không cần thiết.
+Chưa đo dữ liệu/DB, nghĩa95%, client latency, controls hoặc10phút ở
+bản này; không dùng số test thay nghiệm thuLIVE-A/B/C/D.
+
 ## SubDub — chặn đọc ví đã tái hiện trên trình duyệt, 02/12/2026
 
 Runtime đã đối chiếu độc lập: Web `01566a7e` từ PR849, Bot `6ee5eda3`,
@@ -4986,3 +5030,29 @@ Nhóm83observations có76pass/7harnessfail do thiếu dependencydịch trong
 test trích renderer; giữassertions, phục hồi56/56.16Pythonhistorical,
 compile/syntax/diffđạt; reviewC0/I0/M0. Cổng CI/merge/deploy/runtime/
 asset/receipt riêng của ứng viên còn chờ, không nhận đã lên web.
+
+## SubDub trực tiếp — export nhiều worker, 03/12/2026
+
+Runtime trước bản sửa này: Web `80d18067`, Bot `bd17f16f`, worker
+`917155b1`; kiểm SSH 02/12/2026 20:27:52 UTC, nguồn sạch và các dịch vụ
+active/running/NRestarts=0. Đây không phải bằng chứng nghiệm thu toàn luồng.
+
+Một phiên NASA đã lưu 10 cue cuối trong SQLite nhưng GET SRT/VTT lặp qua
+hai worker trả xen kẽ 10 cue và rỗng/header-only. `_get_or_load_session`
+ưu tiên cache riêng của tiến trình, nên HTTP 200 không chứng minh export đủ.
+Ứng viên chỉ sửa `export_session_subtitles`: đọc snapshot transcript mới từ
+SQLite, giữ snapshot RAM nếu có committed sequence mới hơn, không thay đối
+tượng session/ingress/counter hoặc ghi lại dữ liệu khi export. Owner được
+kiểm ở cả cache và hàng DB. Shared loader, stream, Stop, settlement, giá,
+wallet, ASR/dịch/TTS và mọi engine khác giữ nguyên.
+
+Nghiệm thu local: Git BASE nạp nguyên mã trong bộ nhớ cho 8 lỗi export mới,
+79 ca còn lại đạt; candidate đạt 107 Python và 13 subtest, 26 Node. Ba cảnh
+báo dependency Python được giữ, không hạ assertion/pin cũ. Đây là unit và
+contract QA, chưa phải CI/merge/deploy/live. Case và gate phát hành:
+`KIEM-THU/PHIEN-RT-EXPORT-MULTIWORKER-20261203.md`.
+
+Lượt Codex Web mới nhất accepted 18:42:11 UTC và disconnect 19:25:46 UTC;
+journal ghi reconnectable detach, DB vẫn active. Không suy “active” là
+socket còn chạy hoặc tự thêm idle timeout. 43 block settled, 653 bridge
+success và 12 cue không đủ chứng minh hoàn tất video/chất lượng/độ trễ.

@@ -1,5 +1,26 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT-PLAYBACK-STOP-20261203 — cùng Issue675/RT-AUDIO-CLARITY
+
+Nguồn Tester:`PHIEN-RT-PLAYBACK-STOP-20261203.md`;không mở trackertrùng.
+Case PS1:actualprocessor/socket/DOM/decode kiểm normal;PS2:Stop close/reset;
+PS3:pendingdecode sauStop/successor vàoldsocket bị chặn;PS4:mutegiữa decode;
+PS5:closereject cleanup;PS6:Stopchồng/StarttrongStop không tạo phiênsớm;
+PS7:late settlement vẫn hiện.10case executable đạt trong nhóm50.
+PS-LIVE vẫn mở:physicalplayback/Stop thật,không suy từ fixture Node.
+
+## RT-CONTEXT-WEB-20261203 — Issue675, cùng RT-AUDIO-CLARITY
+
+Phiên READY: `PHIEN-RT-CONTEXT-20261203.md`. Sửa case tại đây trước;
+không mở tracker hoặc test trả phí trùng.
+
+| Case | Mức | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|
+| CTX-W1 | nặng | Request2 đợi translation1, không đợi TTS1; cancellation không hủy predecessor | admission tests + cross-repo TCP5 |
+| CTX-W2 | nặng | Latest3 prior turns, gồm TTS-pending, dedup/order/isolation; không current/future/empty | snapshot tests |
+| CTX-W3 | nặng | Context kể cả[] đòi exact int1; legacy/Caption-only giữ nguyên | transport tests +52legacy |
+| CTX-W4 | nặng | Hai PR đúng HEAD/CI; chưa deploy Web trước Bot capability | release gate còn mở; không phải LIVE |
+
 ## RT-STOP-DIAGNOSTICS — 02/12/2026, Issue675
 
 Nguồn: [báo cáo hẹp](../docs/reports/SUBDUB_STOP_DIAGNOSTICS_20261202.md).
@@ -2514,3 +2535,18 @@ Phiên: [MEMBERSHIP-PLAIN-LANGUAGE-20261111](PHIEN-MEMBERSHIP-PLAIN-LANGUAGE-202
 | D108-READABLE | nặng | 12viewVIENZH/sángtối375/1440 | Text≥4,5/focus≥3,target44,0overflow/error/external | Browser5220samples,min5,0856/focus5,8601 |
 | D108-PROTECTED | nặng | SoBASE+exactrecords,source/provenance | Mộtappfile;auth/API/Bot/tiền/data/CSS/motionheld | Afterhash6ca65ab5…c74b1a6;QA2/2recovery |
 | D108-DELIVERY | nặng | ExactCI→merge/tree→Webdeploy→runtime/assets/receipt | Từnggateđộc lập;khôngclaimsignedUI từassets | CHƯA PUSH/PHÁT HÀNH |
+
+## RT-STOP-DIAGNOSTICS / RT-EXPORT-MULTIWORKER — Issue #675
+
+Nguồn case và evidence: [phiên kiểm thử riêng](PHIEN-RT-EXPORT-MULTIWORKER-20261203.md).
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTEXP-CACHE | nặng | Persist cue thật trên SQLite QA, cache cũ ở 5 trạng thái | SRT/VTT giữ đủ cue DB | 5 behavioral cases |
+| RTEXP-PARTIAL | nặng | Cache chỉ có cue đầu, DB có cue sau | Không mất cue sau | Behavioral test |
+| RTEXP-ACTIVE | nặng | Active RAM có committed cue mới hơn DB | Cue mới giữ; object/state/ingress/counters không đổi | Behavioral preservation |
+| RTEXP-OWNER | chặn-bán-hàng | Request khác owner, cả cache/DB owner conflict | 403, không lộ transcript | 2 owner cases |
+| RTEXP-READONLY | nặng | Export chỉ từ DB, hoặc row vắng/DB lỗi | Không ghi registry; fallback cache đúng khi có | 3 fallback/side-effect cases |
+| RTEXP-HISTORY | nặng | Đảo đúng block sửa, thử xóa/lặp/sai predicate/owner/query/state/marker | Nguồn ngoài export bằng BASE, pin cũ giữ | Python8 + Node8 history cases |
+| RTEXP-DELIVERY | nặng | CI exact-head → merge/tree → Web-only deploy/runtime | Không đưa Bot/worker/engine delta lên | CHƯA TRIỂN KHAI |
+| RTEXP-LIVE | nặng | Đọc export chính chủ nhiều lần sau deploy, parse artifacts thật | SRT/VTT cùng cue/timeline, không provider retry | CHƯA KIỂM |

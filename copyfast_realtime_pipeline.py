@@ -24,12 +24,15 @@ class RealtimePipelineBusy(Exception):
 class OrderedRealtimePipeline:
     """Two provider jobs, at most four outstanding segments; never skip a failed gap."""
 
-    def __init__(self, mode, execute, on_text, on_success, on_failure):
+    def __init__(self, mode, execute, on_text, on_success, on_failure, *,
+                 wait_for_previous_translation=False):
         self.execute = execute
         self.on_text = on_text
         self.on_success = on_success
         self.on_failure = on_failure
         self.last_text_type = "stt.final" if mode == "CAPTION_ONLY" else "translation.final"
+        self.wait_for_previous_translation = (
+            bool(wait_for_previous_translation) and self.last_text_type == "translation.final")
         self.stopped = False
         self._slots = asyncio.Semaphore(2)
         self._tasks = {}
@@ -64,6 +67,10 @@ class OrderedRealtimePipeline:
         stream = None
         last_event = "none"
         try:
+            if self.stopped:
+                return
+            if self.wait_for_previous_translation and not await asyncio.shield(previous_text):
+                raise RuntimeError("REALTIME_PROCESSING_FAILED")
             async with self._slots:
                 if self.stopped:
                     return

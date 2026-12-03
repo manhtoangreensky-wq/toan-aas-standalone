@@ -27,9 +27,18 @@ assert WALLET_IDENTITY["base"] == "01566a7e26dd866db9dbf4ac54d90ca4d245b12c"
 assert WALLET_IDENTITY["file"] == "copyfast_bridge.py"
 WALLET_IDENTITY_NEW = "\n".join(WALLET_IDENTITY["newLines"])
 WALLET_IDENTITY_OLD = "\n".join(WALLET_IDENTITY["oldLines"])
+EXPORT_RAW = (ROOT / "tests/fixtures/realtime-export-history.json").read_bytes().replace(b"\r\n", b"\n")
+assert hashlib.sha256(EXPORT_RAW).hexdigest() == "92bc5ff93fac95efd748330774d25eeebf2c6883143273bf57c286f88d47ea51"
+EXPORT = json.loads(EXPORT_RAW)
+EXPORT_NEW = "\n".join(EXPORT["newLines"])
+EXPORT_OLD = "\n".join(EXPORT["oldLines"])
 
 
 def native_label_recovery_historical_source(source: str, file: str) -> str:
+    if file == EXPORT["file"] and any(marker in source for marker in EXPORT["markers"]):
+        assert source.count(EXPORT_NEW) == 1, "Unreviewed realtime export snapshot source"
+        assert all(source.count(marker) == 1 for marker in EXPORT["markers"]), "Duplicate realtime export snapshot source"
+        source = source.replace(EXPORT_NEW, EXPORT_OLD, 1)
     if file == WALLET_IDENTITY["file"] and any(marker in source for marker in WALLET_IDENTITY["markers"]):
         assert source.count(WALLET_IDENTITY_NEW) == 1, "Unreviewed bridge wallet read identity source"
         source = source.replace(WALLET_IDENTITY_NEW, WALLET_IDENTITY_OLD, 1)

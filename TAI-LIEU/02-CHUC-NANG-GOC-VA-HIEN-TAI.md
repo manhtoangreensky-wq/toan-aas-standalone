@@ -18,6 +18,37 @@ thấp nhất12.3516,0 lỗi trình duyệt và0 yêu cầu ghi. Đây là contr
 render với mã tệp giả trong RAM, không phải upload/provider/E2E. Chưa
 sửa chức năng hoặc tài liệu gốc; CI/deploy/live còn mở.
 
+## SubDub Stop — đối chiếu03/12/2026
+
+Plan30/11mục7 yêu cầu:“Stop kết thúc capture/playback/phiên đúng chính sách”.
+Nguồn cũ dừng capture/socket nhưng không đóng playback context hoặc chặn
+decode/oldsocketTTS;fixture1đạt/4lỗi đã chứng minh thiếu hành vi đó.
+Candidate chỉ khép lifecycle:detach/close/reset,identity fence,single-flight
+Stop vàchặnStarttrongStop.50test+review10đạt;không đổi tính phí/route.
+ContextPR1480/854đãgiao,khônglàm lại. Close-reject fixture không chứng minh
+loa đã im khi thiết bị từ chối close;decodeordercùngrun vàquality/latency/
+controls/LIVE-A/B/C/D còn mở. Không hạ tiêu chí gốc hoặc nhận candidate live.
+
+## Đối chiếu SubDub context/admission — 03/12/2026
+
+Nguồn gốc: `docs/superpowers/plans/2026-11-30-subdub-realtime-recovery-handoff.md`,
+mục5–7. Trích đúng yêu cầu: “Có transcript gốc, câu dịch và âm thanh thật
+tương ứng video đang phát”; “không mất/lặp câu âm thầm”.
+
+| Chức năng gốc | Hiện trạng / ứng viên | Bằng chứng và phần chưa đạt |
+|---|---|---|
+| Câu đúng thứ tự, không lặp | Candidate chặn request sau tới khi context trước sẵn; không đợi TTS | Web80test, TCP5turn; chưa chứng minh nghĩa trên video |
+| Đường ASR → dịch → TTS hiện hữu | Reuse session/claims/pipeline; signed context tối đa3turn, exact version1 | Bot58test+38subtest; legacy không context giữ nguyên |
+| Tiếng Việt nghe được,≥95% nghĩa và latency theo nguồn | Không được suy ra từ DeepL MockTransport hoặc42timestamp server | Chưa test thật bản này; original ngưỡng giữ nguyên |
+| Điều khiển âm lượng/CC/voice và Studio/extension | Không thay UI/extension trong PR context | Còn mở ở master Issue675 |
+| Phát hành và nghiệm thu LIVE-A/B/C/D | Chỉ mới có quyền push+PR | Chưa merge/deploy/paid live; không đóng goal |
+
+Chỗ tài liệu cũ không còn là trạng thái hiện tại: ghi chú “Web hiện chưa
+dùng early events” trong các checkpoint01/12 là lịch sử; pipeline đã có
+trên BASE37dddba7. Pipeline cũ chưa bảo đảm context/admission: đó là
+phần ứng viên này sửa, chưa phải production. Không bỏ tính năng gốc,
+không dọn dependency/mã ngoài phạm vi, không xác nhận dữ liệu thực chưa đo.
+
 ## SubDub — định danh đọc ví canonical, 02/12/2026
 
 Nguồn gốc: plan `2026-11-30-subdub-realtime-recovery-handoff.md`, RT-02/
@@ -3758,3 +3789,19 @@ Source acceptance đọc rawBASE+8+2records,năm mươi ba record Composer
 trước giữ nguyên pin. Các helper test lịch sử chỉ đảo đúng phần đã duyệt,
 không vào ứng dụng. Không suy bản dịch banner thành xác nhận xử lý
 video, mức phí, provider, số dư hay việc cài/chạy tiện ích.
+
+## SubDub realtime export — đối chiếu tài liệu bàn giao, 03/12/2026
+
+Nguồn gốc: `docs/superpowers/plans/2026-11-30-subdub-realtime-recovery-handoff.md`,
+mục 5–9 và Issue #675. Các tiêu chí chất lượng/latency/live còn nguyên.
+
+| Chức năng trong kế hoạch gốc | Hiện trạng có bằng chứng | Thay đổi ứng viên / giới hạn |
+|---|---|---|
+| “xuất SRT/VTT/JSON từ phiên thật” | API hiện hỗ trợ SRT/VTT; phiên thật có 10 cue DB nhưng export xen kẽ rỗng | Snapshot chỉ đọc cho SRT/VTT; không tự nhận JSON đã có hoặc video hoàn tất |
+| “không mất/nhân đôi câu âm thầm” | Cache từng worker che transcript mới | Kiểm 5 trạng thái cache, partial cache, newer RAM, owner và DB lỗi; không đổi provider/stream |
+| “settlement/receipt theo rate card hiện hành” | Lượt user trước dừng INSUFFICIENT_FUNDS; lượt admin mới đi qua 43 block, chưa đủ receipt acceptance | Không sửa settlement/giá/ví; export không thay actor/unbilled/settlement registries |
+| “Reconnect phải cho biết rõ phần đã giữ” | Journal latest ghi reconnectable detach, DB active | Không biến persisted active thành khẳng định socket live; không thêm timeout suy đoán |
+| “CI bắt buộc đầy đủ đạt trên đúng head” | Local 107 Python + 13 subtest và 26 Node; chưa chạy CI ứng viên | Giữ mọi gate cũ; thêm behavioral export và finite source-history pressure |
+
+Không dùng dữ liệu bảng này để đóng RT-07/RT-08. Các mốc 95%, median/p95,
+LIVE-A/B/C/D, demo có tiếng và receipt là các gate chưa đủ bằng chứng.

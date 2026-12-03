@@ -10,7 +10,7 @@
     {
       "file": "copyfast_realtime_pipeline.py",
       "kind": "create_task",
-      "line": 56,
+      "line": 59,
       "target": "<dynamic>"
     },
     {
@@ -1672,13 +1672,13 @@
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 173,
+      "line": 194,
       "target": "segment"
     },
     {
       "file": "copyfast_realtime_stream_gateway.py",
       "kind": "submit",
-      "line": 247,
+      "line": 268,
       "target": "segment"
     },
     {
@@ -10533,10 +10533,11 @@
     },
     {
       "files": [
+        "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
         "reports/audit/P0-WEBAPP-V3-SUBDUB-CANONICAL-PRODUCT-AUTHORITY-R1.json",
         "reports/audit/P0-WEBAPP-V3-SUBDUB-CANONICAL-PRODUCT-AUTHORITY-R1.md"
       ],
-      "occurrences": 2,
+      "occurrences": 3,
       "provider": "DeepL"
     },
     {
@@ -13220,7 +13221,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1482,
+      "line": 1512,
       "methods": [
         "GET"
       ],
@@ -13229,7 +13230,7 @@
     {
       "endpoint": "download_live_translate_extension",
       "file": "copyfast_realtime_translate.py",
-      "line": 1482,
+      "line": 1512,
       "methods": [
         "GET"
       ],
@@ -18928,7 +18929,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 182,
+      "line": 183,
       "path": "/api/v1/auth/me"
     },
     {
@@ -18978,7 +18979,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 209,
+      "line": 210,
       "path": "/api/v1/core/status"
     },
     {
@@ -19103,7 +19104,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 550,
+      "line": 570,
       "path": "/api/v1/live-translate/sessions"
     },
     {
@@ -19133,12 +19134,12 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 241,
+      "line": 242,
       "path": "/api/v1/voice/profiles"
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 218,
+      "line": 219,
       "path": "/api/v1/wallet"
     },
     {
