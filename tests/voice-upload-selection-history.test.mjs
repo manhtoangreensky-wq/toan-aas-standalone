@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { voiceUploadSelectionHistoricalSource as inverse } from "./helpers/voice-upload-selection-historical.mjs";
 import { voiceMusicUiHistoricalSource } from "./helpers/voice-music-ui-historical.mjs";
+import { voiceStudioDetailClarityHistoricalSource } from "./helpers/voice-studio-detail-clarity-historical.mjs";
 import { voiceStudioDetailLabelHistoricalSource } from "./helpers/voice-studio-detail-label-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,7 +16,7 @@ const PORTAL_FILE = "static/portal/portal.js";
 const I18N_FILE = "static/portal/portal-i18n.js";
 const FAIL_RE = /Unreviewed voice upload selection history/;
 const sha = value => createHash("sha256").update(value, "utf8").digest("hex");
-const readRaw = file => voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file), file);
+const readRaw = file => voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(voiceStudioDetailClarityHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file), file), file);
 const readBaseLF = file => execFileSync("git", ["show", `${BASE_SHA}:${file}`], {
   cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024,
 }).replace(/\r\n/g, "\n");

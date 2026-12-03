@@ -17637,6 +17637,9 @@
   });
 
   const VOICE_STUDIO_UI_COPY_ROWS = [
+    ["feedback.cueReady","Đã hiển thị bảng nhịp đọc.","Reading timing guide is ready.","已显示朗读节奏指南。"],
+    ["feedback.cueUnavailable","Chưa tải được bảng nhịp đọc. Hãy thử lại.","Couldn't load the reading timing guide. Please try again.","未能加载朗读节奏指南，请重试。"],
+    ["feedback.cueSelectionInvalid","Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang.","The profile or script is invalid. Please reload the page.","档案或台词无效，请刷新页面。"],
     ["feedback.filtered","Đã áp dụng bộ lọc.","Filters applied.","已应用筛选条件。"],
     ["feedback.all","Đã hiển thị tất cả hồ sơ.","Showing all profiles.","已显示全部档案。"],
     ["feedback.page","Đã tải trang hồ sơ.","Profile page loaded.","档案页已加载。"],
@@ -17797,8 +17800,8 @@
     ,["detail.scriptCount","Lời thoại","Scripts","台词"]
     ,["composer.kicker","Soạn khung lời thoại","Script outline","台词提纲"]
     ,["composer.title","Tạo khung lời thoại để biên tập","Create script outlines for editing","创建台词提纲供编辑"]
-    ,["composer.description","Chỉ tạo khung văn bản có nhãn rõ ràng; không tạo âm thanh hay công việc xử lý.","Creates labeled text outlines only; no audio or processing job is created.","仅创建带标签的文本提纲；不会生成音频或处理任务。"]
-    ,["composer.note","Khung được lưu riêng tư để rà soát thủ công.","Outlines are saved privately for manual review.","提纲会私密保存以供人工审核。"]
+    ,["composer.description","Soạn khung lời thoại để chỉnh sửa; không tạo âm thanh.","Draft a script outline to edit; no audio is generated.","编写可编辑的台词提纲；不会生成音频。"]
+    ,["composer.note","Bạn có thể chỉnh sửa khung lời thoại sau khi tạo.","You can edit the script outline after creating it.","创建后可以编辑台词提纲。"]
     ,["composer.action","Tạo khung lời thoại","Create script outlines","创建台词提纲"]
     ,["detail.scripts.create.title","Thêm lời thoại","Add a script","添加台词"]
     ,["detail.scripts.create.description","Lời thoại được lưu trong tài khoản riêng tư và có lịch sử phiên bản.","Scripts are stored privately with version history.","台词会私密保存并保留版本历史。"]
@@ -17878,7 +17881,7 @@
     ,["detail.sections.activity","Hoạt động trong hồ sơ","Profile activity","档案活动"]
     ,["detail.sections.policy","Giới hạn xử lý","Processing limits","处理范围"]
     ,["detail.editor.title","Cách thể hiện và quyền sử dụng","Delivery style and usage rights","表达方式与使用权"]
-    ,["detail.editor.description","Mỗi lần lưu tạo một phiên bản mới. Máy chủ kiểm tra quyền sở hữu và phiên bản trước khi ghi.","Each save creates a new version. The server checks ownership and revision before writing.","每次保存都会创建新版本。服务器写入前会检查所有权和版本。"]
+    ,["detail.editor.description","Mỗi lần lưu sẽ tạo một phiên bản mới.","Each save creates a new version.","每次保存都会创建一个新版本。"]
     ,["detail.editor.note","Lựa chọn hồ sơ ưu tiên chỉ có hiệu lực trong không gian làm việc này, không ảnh hưởng đến các công cụ hay dịch vụ khác.","Your preferred profile setting applies only within this workspace and does not change preferences in other tools or services.","优先档案设置仅在当前工作区内生效，不会影响其他工具或服务中的偏好。"]
     ,["detail.consent.revoked.title","Quyền sử dụng đã thu hồi","Usage rights were revoked","使用权已撤销"]
     ,["detail.consent.revoked.description","Hồ sơ vẫn được giữ lại để kiểm tra. Các thao tác soạn lời thoại, sao chép và dùng bảng nhịp đọc đang bị khóa.","The profile remains available for review. Script writing, copying, and reading timing guide actions are locked.","档案仍保留供审核。台词编写、复制和朗读节奏指南操作已锁定。"]
@@ -17892,7 +17895,7 @@
     ,["script.guard.description","Hãy bỏ yêu cầu mô phỏng người cụ thể trước khi lưu. Hồ sơ không tự xác nhận quyền sử dụng.","Remove requests to imitate a specific person before saving. The profile does not verify rights automatically.","保存前请删除模仿特定人物的要求。档案不会自动验证使用权。"]
     ,["script.confirm.archive","Lưu trữ lời thoại này? Nội dung và lịch sử vẫn được giữ riêng tư.","Archive this script? Its content and history remain private.","要归档此台词吗？内容和历史仍会保持私密。"]
     ,["script.confirm.restoreVersion","Khôi phục phiên bản này thành một phiên bản lời thoại mới?","Restore this version as a new script version?","要将此版本恢复为新的台词版本吗？"]
-    ,["script.form.note","Lưu lời thoại không gửi nội dung tới dịch vụ tạo giọng, bản nghe thử hoặc công việc xử lý.","Saving a script does not send it to voice generation, preview or processing jobs.","保存台词不会将内容发送到语音生成、试听或处理任务。"]
+    ,["script.form.note","Lời thoại được lưu riêng tư để bạn tiếp tục chỉnh sửa.","Scripts are saved privately so you can keep editing.","台词会私密保存，方便继续编辑。"]
     ,["cue.title","Bảng nhịp đọc ước lượng","Estimated reading timing guide","预估朗读节奏指南"]
     ,["cue.description","Chỉ là ước lượng từ văn bản và nhịp đọc; không phải âm thanh, phụ đề hoặc bản nghe thử.","An estimate from text and reading pace; not audio, subtitles or a preview.","根据文本和语速估算；不是音频、字幕或试听内容。"]
     ,["cue.empty","Chưa có câu để lập bảng nhịp đọc","No sentences for a reading timing guide yet","暂无可生成朗读节奏指南的句子"]

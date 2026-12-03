@@ -2,6 +2,7 @@
 import re
 
 from tests.helpers.voice_music_ui_historical import voice_music_ui_historical_source
+from tests.helpers.voice_studio_detail_clarity_historical import voice_studio_detail_clarity_historical_source
 from tests.helpers.voice_studio_detail_label_historical import voice_studio_detail_label_historical_source
 
 ERROR_MSG = "Unreviewed Voice upload selection history"
@@ -186,6 +187,7 @@ def voice_upload_selection_historical_source(source: str, file: str) -> str:
         raise TypeError("source must be str")
     if not isinstance(file, str):
         raise TypeError("file must be str")
+    source = voice_studio_detail_clarity_historical_source(source, file)
     source = voice_studio_detail_label_historical_source(source, file)
     source = voice_music_ui_historical_source(source, file)
     if file == PORTAL_FILE:

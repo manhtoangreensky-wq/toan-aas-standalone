@@ -50,9 +50,14 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 | Thứ tự / SPEC_ID | Phát hiện hoặc việc còn thiếu | Điều kiện nghiệm thu | Trạng thái |
 |---|---|---|---|
 | 0 / `VOICE-UPLOAD-NOTICE-READABILITY-05A` | Bản sửa đã lên VPS quaPR852,c9e266f1 | CI47092878455+474ảnhđạt,deploy47117103866; hai route0tệpvàClone7bướcđạt;108ca/36ảnh sau phát hành giữ mở để kiểm chung | DEPLOYED; GROUPED_LIVE_OPEN |
-| 1 / `VOICE-STUDIO-NATURAL-COPY-06` | 18 khóa/54 giá trị đã tích hợp từ đề xuất, còn các nhóm chữ khác ở detail ghi dưới bảng | Bảo toàn quyền/đầu ra, VI/EN/ZH, lưu/đọc lại hồ sơ/lời thoại/nhịp đọc; giữ nội dung khách | LOCAL_VERIFIED; RELEASE_OPEN |
-| 1a / `VOICE-STUDIO-DETAIL-LABEL-TARGET-06B` | Ba callsite đã có namespace riêng |18testđạt;nativeVI/EN/ZHfocusđúng;khôngIDtrùng;sharedrenderer/name/action/quyềngiữ | LOCAL_VERIFIED; RELEASE_OPEN |
-| 1b / `VOICE-STUDIO-DETAIL-MOBILE-FIELDS-06C` | Rule mobile đã gồm list/detail |390/70016px,actual702/128015px;focusrõ/khôngtràn;chưađoexactinner701 | LOCAL_VERIFIED_SCOPED; RELEASE_OPEN |
+| 1 / `VOICE-STUDIO-NATURAL-COPY-06` | 18 khóa/54 giá trị đã phát hành quaPR857, còn các nhóm chữ khác ở detail ghi dưới bảng | CI47136753441/merge-runtimebaed92da/deploy47146914436đạt;liveVIlist/newvàMusicđạt;detailVI/EN/ZHlocal | DEPLOYED; SCOPED_LIVE; DETAIL_LIVE_OPEN |
+| 1a / `VOICE-STUDIO-DETAIL-LABEL-TARGET-06B` | Ba callsite đã phát hành namespace riêng |18testđạt;nativeVI/EN/ZHfocusđúngởlocal;khôngIDtrùng;productionchưacórecordđểkiểmdetail | DEPLOYED; DETAIL_LIVE_OPEN |
+| 1b / `VOICE-STUDIO-DETAIL-MOBILE-FIELDS-06C` | Rule mobile đã phát hành gồm list/detail |LiveVIlist/new39016px;localdetail390/70016px,actual702/128015px;chưađoexact701 | DEPLOYED; SCOPED_LIVE; DETAIL_LIVE_OPEN |
+| 1c / `VOICE-STUDIO-DETAIL-CUSTOMER-CLARITY-06D1` | Breadcrumb Anh, card boundary/runtime lặp, bốn câu còn máy chủ/tác vụ |49Node/native12tổhợpđạt;historyđạt;giữquyền/nộidung/form;reportreadiness04/12;chitiếtmôitrườnggiữcụcbộ | LOCAL_VERIFIED; NOT_DEPLOYED |
+| 1d / `VOICE-STUDIO-CUE-CURRENT-FEEDBACK-06D` | Loader cũ trảnull nhưng caller vẫn toastthànhcông | RED3pass/1fail→GREEN4/4;null/throwkhôngsuccess,finallybusyfalse,receiptmộttoast;native-racecònmở | LOCAL_BOUNDARY_VERIFIED; NATIVE_RACE_OPEN |
+| 1e / `VOICE-STUDIO-ACTION-FEEDBACK-06D2` | Thông báo thao tác và loader còn thuật ngữ; nhiều caller ưu tiênresult.message | Gom literal/mapping hữu hạn VI/EN/ZH; giữ unknownmessage/dữ liệu khách,guard/quyền;nativecueđãthấytoastlẫnAnh | PREPARATION; không chặn phát hành phần độc lập đã đạt |
+| 1e1 / `VOICE-STUDIO-CUE-NATURAL-FEEDBACK-06D2A` | Ba thông báo bảng nhịp đọc có từ kỹ thuật |15Node/4Py;VI/EN/ZH test6/6;nativeVIthấy `Đã hiển thị bảng nhịp đọc.`;inverse3row16Node/16Pythonđạt;oldhistory13Node/16Pythonđạt | LOCAL_VERIFIED; NOT_DEPLOYED |
+| 1e2 / `VOICE-STUDIO-VALIDATION-COPY-READINESS-06D2B` | Dynamiclabel/template do hàm kiểm form dựng cònphaAnh/VIởlocale khác | Inventoryđủ8hàm/caller/điềukiện;khôngđổiguard/độdài/enum/payload/API;contracttrướcBUILD | PREPARATION_ONLY |
 | 2a / Music product | Bốn khóa: `action.waiting`, `report.reason`, `form.guardedNote`, `field.tier.help` còn lời kỹ thuật | Chỉ đổi chữ cố định; giữ lý do từ dữ liệu, lựa chọn, quyền, báo giá và xác nhận; đủ ba ngôn ngữ | SOURCE_CONFIRMED |
 | 2b / Music planning/SFX | Các lời boundary/receipt, mô tả SFX và legend cần tự nhiên hơn | Gom các chuỗi cùng luồng; có caller thực; không tuyên bố đã sinh âm thanh hoặc đã lưu khi chưa có kết quả | SOURCE_CONFIRMED |
 | 2c / Music upload/Copilot | `/music/upload` có đường fallback; câu trả lời Copilot có chữ cố định và khẳng định giá/provider chưa có bằng chứng | Tái hiện nhánh thật; sửa lời UI theo dữ kiện đã có; không đổi giá, engine hoặc thao tác tạo việc | SOURCE_CONDITIONAL |
@@ -74,6 +79,8 @@ khi mount; membership của `shellNav.sfxCueSheet` chưa được chứng minh;
 không sửa chỉ vì tìm thấy literal. `failed_no_charge`/`failedNoCharge`
 là nghi vấn riêng, chưa có lỗi runtime xác nhận.
 
+Receiptpháthành857: `docs/reports/voice-music-clarity-release-20261203.md`;
+Issue689/comment7384548309 vàPR857/comment7384549029 đãđọclạikhớp2962ký tự.
 Native detail03/12 đã thấy thêm breadcrumb “Voice Studio & Consent Vault”,
 note “máy chủ/phiên bản”, panel giải thích giới hạn lặp và toast cue-sheet
 ở integration.js. Chưa sửa trong06B/06C; gom chính xác source/caller thành

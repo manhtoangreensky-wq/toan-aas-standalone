@@ -1,5 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Chi tiết hồ sơ giọng đọc06D1 — đối chiếu sauPR857
+
+Nguồn gốc: `docs/migration/VOICE_STUDIO_CONTRACT.md`, mục Mục đích,
+Scope đã có và Quy tắc an toàn. PR857 đã phát hành tại `baed92da`;
+các đoạn “chưa phát hành” bên dưới là mốc lịch sử.
+
+| Yêu cầu gốc | Ứng viên06D1 | Bằng chứng và điều còn mở |
+|---|---|---|
+| Tổ chức hồ sơ/lời thoại/lịch sử riêng tư | Giữ form và dữ liệu, chỉ gọn phần giải thích |49renderer/nhãn đạt;12tổ hợp native giữ tên/lời thoại đã lưu |
+| Quyền tự khai báo không phải cấp phép hoặc xác minh | Một card giữ toàn bộ thông tin này | CảVI/EN/ZH có notice đầy đủ,review không mất guard |
+| Bảng nhịp đọc không phải âm thanh | Giữ mô tả cần thiết ở đầu trang/composer/bảng; bỏ card boundary lặp | Native18từ/2câu/~8giây; ba thông báo tự nhiên ởVI/EN/ZH; khôngsuccessvớinull |
+| Không Bot/provider/bridge/PWA private data | Không thay mã liên quan | Protected diff và30Python hợp đồng đạt; không provider/ví/data production |
+| Ngôn ngữ giao diện và nội dung người dùng tách biệt | Breadcrumb theo catalogue; bốn câu dễ hiểu ở ba ngôn ngữ | Nội dung hồ sơ tiếng Việt giữ nguyên trongEN/ZH; chưa phải full-app locale audit |
+
+Tên kỹ thuật “Voice Studio & Consent Vault” trong tài liệu gốc là tên
+module, không bắt buộc phải hiện nguyên văn với khách. Không dùng việc
+rút gọn card để bỏ quyền hoặc biến phần soạn lời thoại thành tạo âm thanh.
+Phép so lịch sử06D1/06D2A đã đạt; các cổng phát hành chưa hoàn tất tại mốc này.
+Không dọn dependency/mã chết hoặc đổi tính năng ngoài phạm vi.
+
 ## Hồ sơ giọng đọc / Âm nhạc — đối chiếu 03/12/2026
 
 Nguồn gốc: `docs/migration/VOICE_STUDIO_CONTRACT.md` và

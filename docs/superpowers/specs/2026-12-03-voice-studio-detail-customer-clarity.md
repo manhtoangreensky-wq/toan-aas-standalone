@@ -1,0 +1,104 @@
+# Hồ sơ giọng đọc — gọn phần chi tiết, giữ chức năng thật
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+BASE: `baed92da19ddf663e7f0fb226e0c25cd17265864` đã phát hành qua PR857.
+Nhánh: `codex/voice-studio-detail-cleanup-20261203`. Tracker: Issue689.
+Đây là phần kế tiếp06D, không mở lại phần nhãn/cỡ chữ đã được giao.
+
+## Hiện trạng và kết quả cần đạt
+
+Đã thấy trên trang chi tiết trong môi trường thử thật VI/EN/ZH:
+breadcrumb còn “Voice Studio & Consent Vault”; mô tả editor nhắc máy
+chủ; các khối riêng lặp lại việc không tạo âm thanh, có tiêu đề “Không
+tạo âm thanh giả”. Thông báo lập bảng nhịp đọc còn trộn chữ Anh.
+Không lấy một literal fallback hoặc khối đang ẩn làm lỗi hiển thị.
+
+Màn hình phải ưu tiên hồ sơ và lời thoại. Giữ một lời giải thích đúng
+chức năng và cảnh báo quyền tự khai báo; bỏ các khối phòng vệ trùng lặp.
+Không thay palette, font, bố cục toàn app hoặc hiệu ứng trong đợt này.
+
+## Các spec theo thứ tự
+
+| Spec | Phạm vi | Điều kiện nghiệm thu |
+|---|---|---|
+| `VOICE-STUDIO-DETAIL-CUSTOMER-CLARITY-06D1` | Breadcrumb, card hướng dẫn và bốn hàng chữ | Ba locale; không breadcrumb Anh lẫn vào VI/ZH; không card boundary/trùng runtime; cảnh báo quyền vẫn đầy đủ; form/quyền/ID không đổi |
+| `VOICE-STUDIO-CUE-CURRENT-FEEDBACK-06D` | Chặn báo thành công khi lượt đọc bị coi là cũ | Test boundary đã RED1/3; null/throw không báo thành công; finally luôn trả busyfalse; kết quả thật vẫn báo một lần |
+| `VOICE-STUDIO-ACTION-FEEDBACK-06D2` | Chữ cố định của action/loader VoiceStudio | Gom lỗi/fallback theo caller, dùng VI/EN/ZH; giữ dữ liệu tùy ý, quyền và lỗi nguyên gốc không thuộc danh sách chữ cố định |
+| Release/live | Một PR cho các phần đã đủ bằng chứng | Local, CI, ảnh, merge, Web deploy, runtime và live tách biệt; không đóng các phần chưa kiểm |
+
+Có thể chuẩn bị đề xuất trong gói riêng song song; tích hợp lần lượt.
+Không sửa chữ action ở06D1, không tự mở rộng sang Voice engine/SubDub.
+
+## Thiết kế06D1 tối thiểu
+
+- Chỉ `section` của route detail dùng `voiceStudioText("page.title",...)`
+  đã có; không sửa shared breadcrumb/header/route parser.
+- `renderVoiceStudioPolicy` giữ chữ ký, card và toàn bộ
+  `policy.consent.title/description`; tiêu đề dùng `policy.toggle` có
+  sẵn. Bỏ badge guarded và phần runtime-summary lặp. Không đọc hoặc
+  thay quyền để làm giao diện trông có thể thao tác.
+- Bỏ riêng section `.portal-voice-studio-boundary` ở cuối detail.
+  Các cảnh báo quyền bị thu hồi, chống mô phỏng, metadata và no-audio
+  guard vẫn giữ. Phạm vi “không tạo âm thanh” vẫn có ở mô tả đầu trang
+  và bảng nhịp đọc, không cần nhắc thành một card riêng.
+- Bốn key `detail.editor.description`, `composer.description`,
+  `composer.note`, `script.form.note` dùng câu tự nhiên, không mô tả
+  máy chủ/tác vụ xử lý. Không đổi18hàng đã chốt trong PR857.
+
+File ứng dụng cho06D1 chỉ `portal.js`, `portal-i18n.js`.
+Test mới tập trung renderer/cảnh báo/quyền/breadcrumb, sau đó chạy nhóm
+VoiceStudio cũ; không rewrite shared renderer hoặc nới snapshot.
+Trần test renderer170dòng không trống để giữ dễ đọc; R1 có167dòng,
+không ép gộp câu lệnh. R2 chỉ sửa cách cắt đủ nhánh route trong test:
+R1 dừng ở dấu đóng object nên VM báo SyntaxError trước khi chạy ca.
+Nếu có phép so lịch sử bị ảnh hưởng, giao inverse hữu hạn riêng và giữ
+nguyên kỳ vọng/hash gốc. Không cập nhật metadata giữa từng sửa.
+
+## Giới hạn bất biến
+
+Không Bot/route-engine/provider/ví/PayOS/ENV/production data/auth/backend/
+motion. Không tạo hồ sơ giả lên production để đóng gate detail.
+Lưu/đọc lại hồ sơ/lời thoại và nhịp đọc kiểm trên DB tạm; live dùng phần
+giao diện có thể mở bằng phiên hiện hữu và ghi rõ phần chưa kiểm.
+SubDub giữ chat riêng; toàn goal/motion/lifecycle/AX/offline vẫn mở.
+
+## Phụ lục kiểm lịch sử, 04/12 giờ Việt Nam
+
+Adapter chỉ đảo đúng ba đoạn portal và bốn hàng i18n của06D1 vềBASEbaed.
+R1A/R2 cùng bỏ lọt tuple mới đã đổi khóa; Root đã chạy cả hai phiên bản
+trongRAM trênJS/Python, bốn kết quả đềuidentity thay vìthrow. Root tiếp
+quản đúng guard nhận diện tuple đãparse và test hồi quy, không sửaapp.
+Giá trị escapeUnicode không né guard; chuỗi khách không nhận diện giữ.
+
+Trần haihelper nâng từ140lên150dòng không trống để giữ guard dễ đọc,
+không ép gộp dòng: số đoJS145/Python141; hai test mới đều115, dưới160.
+Hai falsepositive classactivity/chuỗiVI phổ thông và maxBuffer đọcGit
+được Antigravity sửa, không phải Root tự vá. Hash/BASE/assertion cũ giữ.
+Rawreader của phép so22hàng cần import/callclarity riêng, không đổi
+logic inverse22. Đây là phụ thuộc kiểm thử, không thêm chức năng app.
+
+Chi tiết môi trường thử giữ cục bộ. Gói công bố chỉ có phạm vi mã,
+hành vi và kết quả kiểm tra có thể lặp lại; không kèm định danh tài khoản thử.
+
+## 06D2A — thông báo bảng nhịp đọc
+
+Gói đầu06D2 chỉ đổi ba ý ở loader/action bảng nhịp đọc: kết quả đã hiện,
+không tải được và lựa chọn hồ sơ/lời thoại không hợp lệ. Ba key mới
+VI/EN/ZH dùng catalogue tập trung, không thêm bảng dịch trongintegration.
+Giữ helperlookup hiện có, nullguard06D, epoch/API/merge/finally và lỗi
+không thuộc ba câu. Thông báo thành công không nhắc lại giới hạn âm thanh.
+
+Hai phiếu proposal-only độc lập: UI/test hành vi và inverse hữu hạn3row
+cho các phép so lịch sử. Hook duy nhất ở adapterclarity đã có, không đổi
+hash/assertion cũ. Trước áp dụng phải REDtest; sau áp dụng phải locale
+test, protected comparator và thấy toast thật trên môi trường tạm.
+Không nhận chỉ cataloguePASS là thao tác thật hoặcproduction đãđạt.
+
+Adapter3row đã có16Node/16Pythonđạt cùng adapterclarity; kiểm lại lịch
+sử05/22đạt13Node/16Python. Bốn file3row được đối chiếu byteexact với
+đề xuất Antigravity; chỉ haihookclarity, không mở thêmhooktest cũ.
+Sau hook, helperclarityJS147/Python151dòng khôngtrống; trần chung160
+để giữimport tương thích dễđọc. Haihelper3row115/115 vàtests93/96,
+đều trong trần phiếu. Không dùng kết quả trước khâu tích hợp cuối thay
+cho bằng chứng này.

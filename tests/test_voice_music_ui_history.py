@@ -6,6 +6,9 @@ import subprocess
 
 import pytest
 
+from tests.helpers.voice_studio_detail_clarity_historical import (
+    voice_studio_detail_clarity_historical_source,
+)
 from tests.helpers.voice_music_ui_historical import (
     FAIL,
     load_voice_music_ui_history_fixture,
@@ -25,7 +28,7 @@ def _sha256(text: str) -> str:
 
 def _raw_read(rel: str) -> str:
     with (ROOT / rel).open(encoding="utf-8", newline="") as handle:
-        return handle.read()
+        return voice_studio_detail_clarity_historical_source(handle.read(), rel)
 
 
 def _base_lf(rel: str) -> str:

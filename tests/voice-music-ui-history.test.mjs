@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadVoiceMusicUiHistoryFixture, voiceMusicUiHistoricalSnapshot, voiceMusicUiHistoricalSource } from "./helpers/voice-music-ui-historical.mjs";
+import { voiceStudioDetailClarityHistoricalSource } from "./helpers/voice-studio-detail-clarity-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_SHA = "c9e266f1c83080e1f379a3b20e5458616f868188";
@@ -15,7 +16,7 @@ const FIXTURE_PATH = path.join(ROOT, "tests/fixtures/voice-music-ui-history.json
 const FIXTURE_SHA256 = "f041f9e5e51e5146bd10182d63353064fcaa569f40fd83e2a44b86a19968089d";
 const FAIL_RE = /Unreviewed voice\/music UI history/;
 const sha = value => createHash("sha256").update(value, "utf8").digest("hex");
-const readRaw = file => fs.readFileSync(path.join(ROOT, file), "utf8");
+const readRaw = file => voiceStudioDetailClarityHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file);
 const readBaseLF = file => execFileSync("git", ["show", `${BASE_SHA}:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }).replace(/\r\n/g, "\n");
 const assertExact = (actual, expected, label = "source") => { assert.equal(sha(actual), sha(expected), `${label} sha256`); assert.ok(actual === expected, `${label} eq`); };
 
