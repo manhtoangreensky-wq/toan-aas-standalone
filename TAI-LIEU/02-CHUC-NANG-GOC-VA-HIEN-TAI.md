@@ -2,6 +2,13 @@
 
 ## Chi tiết hồ sơ giọng đọc06D1 — đối chiếu sauPR857
 
+Yêu cầu “CI/ảnh/đăng nhập đầy đủ trên đúng bản” chưa đạt ở
+CI47211501090:172lệnh trình bày đã qua nhưng job45phút hết trước
+ảnh/auth. Contract04/12 chuyển nguyên90/82lệnh thành matrix2runner,
+giữ thứ tự trong mỗi nửa và không đổi172lệnh/timeout/assertion.
+Mọi job phải đạt trước phát hành; không dùng trạng thái một job
+thành công thay cho toàn bộ CI hoặc kết quả Web đang chạy.
+
 Nguồn gốc: `docs/migration/VOICE_STUDIO_CONTRACT.md`, mục Mục đích,
 Scope đã có và Quy tắc an toàn. PR857 đã phát hành tại `baed92da`;
 các đoạn “chưa phát hành” bên dưới là mốc lịch sử.

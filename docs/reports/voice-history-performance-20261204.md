@@ -59,6 +59,27 @@ No suite overlap is added into a misleading grand total. A complete
 new CI run, its artifacts, merge, Web-only deploy and live verification
 are still required; this report does not close those gates.
 
+## Completed corrective CI and next bounded scheduling contract
+
+CI47211501090 on eebc8bbe3f39c90604b7b8496d7d0e4c44d4057f completed
+all172presentationcommands successfully:128NodeTAPgroups/9512tests and
+44pytestgroups/1853tests, with no observed assertion-failure lines.
+The exact command inventory matches the committed workflow.
+Presentation took42m21s; the whole45-minute job then cancelled critical
+contracts after56seconds, before their own12-minute process timeout.
+Browser and authenticated evidence did not run. Optimization therefore
+does not establish a successful release, regardless of local speed gains.
+
+The next contract splits the unchanged commands after command90:
+90commands64Node/26Python and82commands64Node/18Python. Timestamped
+halves measured21m15.186s/21m06.051s excluding new-runner setup.
+They share no observed generated-fixture dependency. Two isolated
+presentation runners will gate Verify; authenticatedQA still needs Verify.
+No command, timeout, assertion, fixture, app source or final gate is removed.
+Spec: `docs/superpowers/specs/2026-12-04-webapp-presentation-partition.md`;
+Issue689/comment7394730325 readback matches the4574-character contract.
+Implementation and new CI remain open at this point.
+
 PROVIDER_CALLS=0
 WALLET_MUTATIONS=0
 PRODUCTION_DATA_MUTATIONS=0

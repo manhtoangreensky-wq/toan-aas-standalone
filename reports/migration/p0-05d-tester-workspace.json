@@ -2461,9 +2461,9 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 466,
-      "bytes": 34411,
-      "sha256": "63e9ab915685a6e70aa663d199cae7d409612cc1cae610670443e9beeefa61bd"
+      "lines": 340,
+      "bytes": 15983,
+      "sha256": "121fe4b7e4b82d66ed2b21a792bc5cd375f2e49966c4a4d94677c8703bd73bc8"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5182,
-      "bytes": 386076,
-      "sha256": "0b1ed566c64807fe95018bf5a444327fc8db0b42cb5c12ff58f437944b682500"
+      "lines": 5191,
+      "bytes": 386735,
+      "sha256": "94378b6936a26c3f7fccf29f5c861be45070fafdfdbf40ea20189212b839088d"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3904,
-      "bytes": 339144,
-      "sha256": "868784abd97a24816c0337b96a1bcf210a4580cc34902d2897e36d4eea7fab1e"
+      "lines": 3911,
+      "bytes": 339625,
+      "sha256": "21db44dc30fb010274cc237a94cff55134f558b68d6c847166b62e5f3b89d25e"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",

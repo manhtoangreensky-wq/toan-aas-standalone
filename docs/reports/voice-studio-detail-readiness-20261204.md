@@ -26,6 +26,14 @@ lặp trong helper lịch sử và tối ưu đúng hai vòng lọc ứng viên;
 đổi app/CI/fixture/hash/kỳ vọng hoặc thêmcache. Bằng chứng chi tiết:
 `docs/reports/voice-history-performance-20261204.md`.
 
+CI47211501090 trênHEADeeb tiếp tục bị job45phút hủy, nhưng nhóm giao
+diện lần này đã hoàn tất172lệnh:9512Node/1853Pythonđạt,0assertionlỗi
+quan sát được. Nhóm này mất42phút21giây, để lại không đủ thời gian
+cho critical/browser. Chưa có ảnh/authenticated evidence, chưamerge/deploy.
+Contract tách nguyên90/82lệnh sang hai runner độc lập đã được đăng
+Issue689/comment7394730325; mọi gate vàtimeoutgiữ. Đây là sửa đường
+kiểm phát hành, không thay UI ứng viên hoặc nhận chức năng đãLIVE.
+
 ## Thay đổi dành cho người dùng
 
 - Tên khu vực theo ngôn ngữ giao diện.

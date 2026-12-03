@@ -24,6 +24,7 @@ SPEC=docs/superpowers/specs/2026-12-03-voice-studio-detail-customer-clarity.md
 | VD-11 | Các phép so toàn tệp workspace vẫn phát hiện drift ngoài phạm vi | CI47180780867:71/80đạt,9lỗi;đã bổ sung adapter;local84Node/148Python vàchuỗi360Node/397Python đạt;hash/BASE/assertion giữ;chờCI mới |
 | VD-12 | Phép so từ điển cũ giữ đúng các giá trị còn lại, không sửa kỳ vọng | CI47188176276:80workspaceđạt,49/50nhómtừđiển;đãbổsung3file;local64ca+1tệptạmhostđạt,706ca phụ thuộc đạt;chờCI mới |
 | VD-13 | Bộ kiểm lịch sử không làm vượt thời gian phát hành và vẫn bắt đủ ca sai | CI47196166189timeout45phút;đãtốiưu2loop;medianJSgiảmcòn25,4%/23,5%,outputgiữ;nhóm33Node+1fixturehost/33Python/28Imageđạt;chờCI45phút mới |
+| VD-14 | Mọi bài kiểm giao diện chạy đủ, không chặn ảnh/auth vì chung giới hạn job | CI47211501090:172lệnh/9512Node/1853Pythonđạt nhưng42m21 vàjobtimeout;contract04/12 tách90/82lệnh,giữ45phút;RED6→R1 5/6→R2 6/6;26Python/reviewC0I0M0đạt;CI4job còn mở |
 
 Đã kiểm native trên ứng dụng thật ở môi trường tạm, không dùng dữ liệu
 khách. Report công bố: `docs/reports/voice-studio-detail-readiness-20261204.md`.

@@ -2,6 +2,15 @@
 
 ## Hồ sơ giọng đọc — phát hành857 và ứng viên chi tiết06D1
 
+Ngày04/12, CI47211501090 đã qua toàn172lệnh giao diện trênHEADeeb:
+9512testNode và1853testPythonđạt, nhưng riêng nhóm mất42m21, khiến
+job hết45phút trước cổng ảnh/auth. Bản06D1 vẫn chưa phát hành.
+Contract tách nguyên90/82lệnh sang hai runner độc lập đã được công bố;
+Verify phải chờ cả hai đạt, authenticatedQA tiếp tục chờ Verify.
+Không tăng timeout, bỏ bài kiểm hoặc thay chức năng sản phẩm.
+Spec: `docs/superpowers/specs/2026-12-04-webapp-presentation-partition.md`.
+Đây là trạng thái đang sửa đường kiểm, không phải xác nhậnCI mới đã đạt.
+
 PR857 đã phát hành Web-only ở runtime
 `baed92da19ddf663e7f0fb226e0c25cd17265864`. CI47136753441 đạt18trang/
 456bản ghi;474ảnh hiện hành được giải mã. Deploy47146914436 thành công;
