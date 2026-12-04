@@ -8,3 +8,7 @@ pytest>=8,<10
 # a latest release that removes that compatibility API.
 trio==0.22.2
 websockets>=12.0
+
+# FastAPI 0.165.1 calls the legacy three-positional-argument logging API.
+# Keep the last CI-verified compatible API for tests; production requirements stay unchanged.
+opentelemetry-api==1.45.3

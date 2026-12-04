@@ -177,3 +177,43 @@ evidence saved. No unset-DB workaround or default/user database access.
 Current runtime artifact remains4a63ce04…dbeaabe, since this correction changes
 metadata/report only. Same PR863, same runtime delta, no provider/engine/route/
 wallet/ENV/permission changes. Provenance refreshed mechanically after commit.
+
+## Third fullCI — external dependency API drift, test-only compatibility pin
+
+FullCI47384303746 on D96 FAILED. Both presentation groups SUCCESS29m01s/
+28m37s. Verify58s stopped at readiness9FAIL8PASS4subtests1.27s with FastAPI
+telemetry `get_logger` TypeError before application assertions. Later gates
+including critical/browser/auth SKIPPED, not PASS. No merge/deploy.
+
+Actual installation logs: old/new FastAPI0.165.1,HTTPX0.29.0,Starlette1.10.0
+are equal; OpenTelemetryAPI alone among those four changed1.45.3→1.46.0.
+Antigravity27 authored a two-case public framework probe and dev pin candidate.
+Coordinator independently reproduced in a separate QA venv: same unchanged
+probe/other installed distribution versions, API1.45.3 baseline2PASS0.159s;
+upgrade only API1.46.0 gives2ERROR0.118s/exit1, including the exact same real
+FastAPI `_asgi.py:332` TypeError; restore1.45.3 gives2PASS0.129s/exit0.
+All distribution versions restored exactly; probe SHA256
+09b3c731ba0332d8c604d99c035d5393d4a7256f8b0ab8b40710c3c9d98812ba.
+First sandbox attempt hung in synthetic HTTP; only its exact owned QA process
+was stopped, no child remained. Identical bounded20s probe outside sandbox
+completed; no test source/behavior/exception handling changed.
+
+Integrate only Antigravity's test-dependency pin `opentelemetry-api==1.45.3`
+and explanation in requirements-dev.txt. All prior entries, production
+requirements.txt, application source and old CI/deploy workflows unchanged.
+No telemetry disabling, logger shim, assertion waiver or skipped gate. This
+repair stabilizes the demonstrated dev/CI API incompatibility, not a wallet,
+engine or provider change. New exact-head full CI remains mandatory.
+
+Installed actual PR test requirements into that separate QA venv, pipcheck
+reports no broken requirements. Re-ran the three actually failed readiness
+files plus two metadata checks with normal conftest, temporary DB and
+external-socket guard:19PASS/4subtests/2warnings3.88s/exit0,externalattempts0/
+TEMPDBcleaned. Node18PASS0FAIL856.4365ms/exit0; integrated candidate exact,
+production requirements and old quality/deploy workflows exact to BASE.
+
+All52unchanged critical selectors in the new QA venv then completed:
+448PASS/1FAIL/16warnings172.66s. Sole failure remains the already-observed
+WindowsPOSIX0600-vs0666 assertion; no waiver or security change. TemporaryDB
+cleaned/externalattempts0. The issue-create text was from the test double,
+not an actual GitHub issue. No new failure in this critical selector comparison.
