@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {nativeLabelRecoveryHistoricalSource, nativeLabelRecoveryHistoricalSnapshot} from "./native-label-recovery-historical.mjs";
+import {voiceLaneReadabilityHistoricalSource} from "./voice-lane-readability-historical.mjs";
 
 const contract = JSON.parse(fs.readFileSync(new URL("../fixtures/image-composer-native-locale-contract.json", import.meta.url), "utf8"));
 assert.equal(contract.base, "6ec003dbf8f80739f5fb93ff7bd1d7cc703c6792");
@@ -23,6 +24,7 @@ for (const rows of nav.values()) assert.equal(rows.length, 3);
 
 export function imageComposerNativeLocaleHistoricalSource(source, file) {
   source = nativeLabelRecoveryHistoricalSource(source, file);
+  source = voiceLaneReadabilityHistoricalSource(source, file);
   const records = changes.filter(row => row.file === file);
   if (!records.some(row => source.includes(row.new))) return source;
   for (const row of [...records].reverse()) {

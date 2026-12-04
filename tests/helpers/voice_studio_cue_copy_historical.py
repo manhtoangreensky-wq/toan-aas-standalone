@@ -1,5 +1,11 @@
 """Finite historical compatibility adapter for VOICE-STUDIO-CUE-NATURAL-FEEDBACK-HISTORY-06D2A."""
 import json
+
+if __package__:
+    from .voice_studio_form_copy_historical import voice_studio_form_copy_historical_source
+else:
+    from voice_studio_form_copy_historical import voice_studio_form_copy_historical_source
+
 FAIL = "Unreviewed Voice studio cue copy history"
 I18N_FILE = "static/portal/portal-i18n.js"
 _OWNER_LINE = "  const VOICE_STUDIO_UI_COPY_ROWS = ["
@@ -107,6 +113,7 @@ def voice_studio_cue_copy_historical_source(source: str, file: str) -> str:
     if not isinstance(source, str): raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str): raise TypeError(f"{FAIL}: file must be str")
     if file != I18N_FILE: return source
+    source = voice_studio_form_copy_historical_source(source, file)
     hits = _find_exact_matches(source)
     if len(hits) > 1: raise ValueError(f"{FAIL}: duplicate cue copy block")
     match_start, skip_start, skip_end = hits[0] if hits else (-1, -1, -1)

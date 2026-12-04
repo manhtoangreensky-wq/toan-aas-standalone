@@ -1,5 +1,6 @@
 // Only old-test source inputs. Never imported by application code.
 import assert from "node:assert/strict";
+import { voiceStudioFormCopyHistoricalSource } from "./voice-studio-form-copy-historical.mjs";
 
 const TARGET_FILE = "static/portal/integration.js";
 const FAILURE = "Unreviewed voice studio cue integration history";
@@ -106,6 +107,11 @@ function hasOwnedSignal(normalized) {
 export function voiceStudioCueIntegrationHistoricalSource(source, file) {
   assert.equal(typeof source, "string", FAILURE);
   if (file !== TARGET_FILE) return source;
+  try {
+    source = voiceStudioFormCopyHistoricalSource(source, file);
+  } catch {
+    assert.fail(FAILURE);
+  }
   const normalized = source.replace(/\r\n/g, "\n");
   if (!hasOwnedSignal(normalized)) return source;
   const plans = RECORDS.map((row) => {

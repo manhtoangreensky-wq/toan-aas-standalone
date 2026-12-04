@@ -69,6 +69,11 @@ jobs:
       - name: Check presentation partition contract
         run: node --test tests/webapp-presentation-partition.test.mjs
 
+      - name: Voice form copy regressions
+        run: |
+          node --test tests/voice-studio-validation-locale.test.mjs tests/voice-studio-lane-natural-copy.test.mjs tests/voice-studio-form-copy-history.test.mjs tests/voice-lane-readability-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_studio_form_copy_historical.py tests/test_voice_lane_readability_historical.py
+
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

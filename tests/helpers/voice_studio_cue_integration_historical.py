@@ -1,5 +1,7 @@
 """Finite input for old readers only, never application code."""
 
+from tests.helpers.voice_studio_form_copy_historical import voice_studio_form_copy_historical_source
+
 _ERROR = "Unreviewed voice studio cue integration history"
 _TARGET_FILE = "static/portal/integration.js"
 _INVALID_OLD = 'throw new Error("Mã Voice Vault hoặc script không hợp lệ.");'
@@ -97,6 +99,7 @@ def voice_studio_cue_integration_historical_source(source: str, file: str) -> st
     assert isinstance(source, str), _ERROR
     if file != _TARGET_FILE:
         return source
+    source = voice_studio_form_copy_historical_source(source, file)
     normalized = source.replace("\r\n", "\n")
     if not _has_owned_signal(normalized):
         return source

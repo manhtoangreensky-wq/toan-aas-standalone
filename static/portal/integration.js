@@ -7740,23 +7740,72 @@
     const normalized = String(path || "").split("?")[0];
     return normalized === "/voice-studio" || normalized === "/voice-studio/new" || isNativeVoiceDirectionComposerPath(normalized) || Boolean(voiceVaultIdFromPath(normalized));
   }
+  const VOICE_STUDIO_VALIDATION_LABELS = Object.freeze({
+    "Tag": ["label_01", "Từ khóa"],
+    "Tên voice direction": ["label_02", "Tên hồ sơ"],
+    "Loại voice direction": ["label_03", "Loại hồ sơ"],
+    "Ngôn ngữ": ["label_04", "Ngôn ngữ"],
+    "Mô tả cách thể hiện": ["label_05", "Cách thể hiện"],
+    "Ngữ cảnh sử dụng": ["label_06", "Ngữ cảnh sử dụng"],
+    "Trạng thái consent": ["label_07", "Xác nhận quyền sử dụng"],
+    "Ghi chú consent": ["label_08", "Ghi chú xác nhận quyền"],
+    "Project liên kết": ["label_09", "Dự án liên kết"],
+    "Content Brief liên kết": ["label_10", "Đề cương nội dung liên kết"],
+    "Tên script": ["label_11", "Tên lời thoại"],
+    "Loại script": ["label_12", "Loại lời thoại"],
+    "Đối tượng": ["label_13", "Người nghe"],
+    "Lời thoại": ["label_14", "Lời thoại"],
+    "Chỉ dẫn thể hiện": ["label_15", "Chỉ dẫn thể hiện"],
+    "Ghi chú phát âm": ["label_16", "Ghi chú phát âm"],
+    "Từ khóa tìm kiếm": ["label_17", "Từ khóa tìm kiếm"]
+  });
+  function voiceStudioValidationText(key, fallback, params) {
+    const i18n = typeof window !== "undefined" && window ? window.TOANAASI18n : null;
+    const fullKey = "customerVoiceStudio.validation." + key;
+    if (i18n && typeof i18n.t === "function") {
+      const translated = i18n.t(fullKey, params);
+      if (typeof translated === "string" && translated && translated !== fullKey) return translated;
+    }
+    const base = typeof fallback === "string" ? fallback : "";
+    if (!params || typeof params !== "object" || Array.isArray(params)) return base;
+    return base.replace(/\{(label|minimum|maximum)\}/g, (token, name) => {
+      if (!Object.prototype.hasOwnProperty.call(params, name)) return token;
+      const value = params[name];
+      if (value === null || value === undefined) return "";
+      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") return String(value);
+      return "";
+    });
+  }
+  function voiceStudioValidationLabel(label) {
+    if (typeof label !== "string" || !Object.prototype.hasOwnProperty.call(VOICE_STUDIO_VALIDATION_LABELS, label)) return label;
+    const entry = VOICE_STUDIO_VALIDATION_LABELS[label];
+    return voiceStudioValidationText(entry[0], entry[1]);
+  }
+  function voiceStudioValidationMaxText(maximum) {
+    const i18n = typeof window !== "undefined" && window ? window.TOANAASI18n : null;
+    if (i18n && typeof i18n.formatNumber === "function") {
+      const formatted = i18n.formatNumber(maximum);
+      if (typeof formatted === "string" && formatted) return formatted;
+    }
+    return maximum.toLocaleString("vi-VN");
+  }
   function voiceStudioSafetyError(...values) {
     const text = values.map((value) => String(value || "")).join("\n");
-    if (PROMPT_UNSAFE_CONTROL_PATTERN.test(text)) return "Voice Studio không nhận ký tự điều khiển không an toàn.";
+    if (PROMPT_UNSAFE_CONTROL_PATTERN.test(text)) return voiceStudioValidationText("safety_01", "Nội dung có ký tự không được hỗ trợ. Hãy xóa ký tự lạ rồi thử lại.");
     const sensitiveKind = supportSensitiveContentKind(text);
-    if (sensitiveKind === "manual-payment") return "Voice Studio không nhận bill, TXID, QR, số tài khoản hoặc chứng từ thanh toán.";
-    if (sensitiveKind || PROMPT_QUOTED_SECRET_PATTERN.test(text) || PROMPT_PRIVATE_KEY_PATTERN.test(text)) return "Voice Studio không nhận API key, khóa riêng, token, mật khẩu, OTP/CVV hoặc số thẻ.";
-    if (VOICE_STUDIO_IMITATION_PATTERN.test(text)) return "Voice Studio không nhận chỉ dẫn mô phỏng, nhái hoặc clone giọng của một người cụ thể.";
+    if (sensitiveKind === "manual-payment") return voiceStudioValidationText("safety_02", "Không nhập thông tin hoặc giấy tờ thanh toán tại đây.");
+    if (sensitiveKind || PROMPT_QUOTED_SECRET_PATTERN.test(text) || PROMPT_PRIVATE_KEY_PATTERN.test(text)) return voiceStudioValidationText("safety_03", "Không nhập mật khẩu, mã xác minh, thông tin thẻ hoặc thông tin truy cập riêng tư tại đây.");
+    if (VOICE_STUDIO_IMITATION_PATTERN.test(text)) return voiceStudioValidationText("safety_04", "Không nhập yêu cầu bắt chước giọng của một người cụ thể.");
     return "";
   }
   function voiceStudioLine(value, label, minimum, maximum, allowEmpty) {
     const text = String(value || "").replace(/\s+/g, " ").trim();
-    if (text.length > maximum || (!allowEmpty && text.length < minimum) || text.includes("\u0000")) throw new Error(label + " cần từ " + minimum + " đến " + maximum + " ký tự hợp lệ.");
+    if (text.length > maximum || (!allowEmpty && text.length < minimum) || text.includes("\u0000")) throw new Error(voiceStudioValidationText("template_line", "{label} cần từ {minimum} đến {maximum} ký tự.", { label: voiceStudioValidationLabel(label), minimum, maximum }));
     return text;
   }
   function voiceStudioBody(value, label, maximum, allowEmpty) {
     const text = String(value || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
-    if (text.length > maximum || (!allowEmpty && !text) || text.includes("\u0000")) throw new Error(label + " tối đa " + maximum.toLocaleString("vi-VN") + " ký tự hợp lệ.");
+    if (text.length > maximum || (!allowEmpty && !text) || text.includes("\u0000")) throw new Error(voiceStudioValidationText("template_body", "{label} tối đa {maximum} ký tự.", { label: voiceStudioValidationLabel(label), maximum: voiceStudioValidationMaxText(maximum) }));
     return text;
   }
   function voiceStudioTags(value) {
@@ -7769,12 +7818,12 @@
       const fingerprint = tag.toLocaleLowerCase("vi-VN");
       if (!seen.has(fingerprint)) { seen.add(fingerprint); result.push(tag); }
     });
-    if (result.length > 20) throw new Error("Tối đa 20 tags cho mỗi Voice Vault hoặc script.");
+    if (result.length > 20) throw new Error(voiceStudioValidationText("tag_limit_01", "Mỗi hồ sơ hoặc lời thoại được thêm tối đa 20 từ khóa."));
     return result;
   }
   function voiceStudioReference(value, label) {
     const id = String(value || "").trim();
-    if (id && !validVoiceStudioVaultId(id)) throw new Error(label + " không hợp lệ.");
+    if (id && !validVoiceStudioVaultId(id)) throw new Error(voiceStudioValidationText("template_reference", "{label} không hợp lệ.", { label: voiceStudioValidationLabel(label) }));
     return id;
   }
   function voiceVaultPayload(fields) {
@@ -7786,14 +7835,14 @@
     const consentStatus = voiceStudioLine(fields.consent_status || "not_required", "Trạng thái consent", 1, 32, false).toLowerCase();
     const consentNote = voiceStudioBody(fields.consent_note, "Ghi chú consent", 1400, true);
     const tags = voiceStudioTags(fields.tags);
-    if (!VOICE_STUDIO_VAULT_KINDS.has(vaultKind)) throw new Error("Loại Voice Vault không hợp lệ.");
-    if (!VOICE_STUDIO_CONSENT_STATUSES.has(consentStatus)) throw new Error("Trạng thái consent không hợp lệ.");
+    if (!VOICE_STUDIO_VAULT_KINDS.has(vaultKind)) throw new Error(voiceStudioValidationText("payload_01", "Loại hồ sơ không hợp lệ."));
+    if (!VOICE_STUDIO_CONSENT_STATUSES.has(consentStatus)) throw new Error(voiceStudioValidationText("payload_02", "Xác nhận quyền sử dụng không hợp lệ."));
     const isDefault = fields.is_default === true;
     if (vaultKind === "consented_reference") {
-      if (!new Set(["self_attested", "revoked"]).has(consentStatus) || consentNote.length < 12) throw new Error("Reference cần self-attestation hoặc trạng thái đã thu hồi, cùng ghi chú tối thiểu 12 ký tự.");
-      if (consentStatus === "revoked" && isDefault) throw new Error("Reference đã thu hồi consent không thể đặt làm direction mặc định local.");
+      if (!new Set(["self_attested", "revoked"]).has(consentStatus) || consentNote.length < 12) throw new Error(voiceStudioValidationText("payload_03", "Hãy tự xác nhận quyền sử dụng hoặc chọn đã thu hồi, kèm ghi chú ít nhất 12 ký tự."));
+      if (consentStatus === "revoked" && isDefault) throw new Error(voiceStudioValidationText("payload_04", "Hồ sơ đã thu hồi quyền sử dụng không thể dùng làm mặc định."));
     } else if (consentStatus !== "not_required") {
-      throw new Error("Chỉ consented reference mới được gắn consent trong Voice Studio.");
+      throw new Error(voiceStudioValidationText("payload_05", "Chỉ hồ sơ cần xác nhận quyền sử dụng mới có thông tin xác nhận quyền."));
     }
     const safety = voiceStudioSafetyError(title, vaultKind, language, styleNotes, useContext, consentStatus, consentNote, ...tags);
     if (safety) throw new Error(safety);
@@ -7816,8 +7865,8 @@
     const deliveryNotes = voiceStudioBody(fields.delivery_notes, "Chỉ dẫn thể hiện", 5000, true);
     const pronunciationNotes = voiceStudioBody(fields.pronunciation_notes, "Ghi chú phát âm", 3000, true);
     const tags = voiceStudioTags(fields.tags);
-    if (!VOICE_STUDIO_SCRIPT_KINDS.has(scriptKind)) throw new Error("Loại script Voice Studio không hợp lệ.");
-    if (!Number.isInteger(paceWpm) || paceWpm < 80 || paceWpm > 240) throw new Error("Nhịp đọc cần là số nguyên từ 80 đến 240 WPM.");
+    if (!VOICE_STUDIO_SCRIPT_KINDS.has(scriptKind)) throw new Error(voiceStudioValidationText("payload_06", "Loại lời thoại không hợp lệ."));
+    if (!Number.isInteger(paceWpm) || paceWpm < 80 || paceWpm > 240) throw new Error(voiceStudioValidationText("payload_07", "Nhịp đọc cần là số nguyên từ 80 đến 240 từ mỗi phút."));
     const safety = voiceStudioSafetyError(title, scriptKind, language, audience, scriptText, deliveryNotes, pronunciationNotes, ...tags);
     if (safety) throw new Error(safety);
     return {
@@ -7830,7 +7879,7 @@
     const q = voiceStudioLine(source.q, "Từ khóa tìm kiếm", 0, 100, true);
     const tag = voiceStudioLine(source.tag, "Tag", 0, 48, true);
     const state = String(source.state || "all").trim().toLowerCase();
-    if (state !== "all" && !VOICE_STUDIO_STATES.has(state)) throw new Error("Bộ lọc trạng thái Voice Studio không hợp lệ.");
+    if (state !== "all" && !VOICE_STUDIO_STATES.has(state)) throw new Error(voiceStudioValidationText("payload_08", "Bộ lọc trạng thái không hợp lệ."));
     const safety = voiceStudioSafetyError(q, tag, state);
     if (safety) throw new Error(safety);
     return { q, tag, state };
