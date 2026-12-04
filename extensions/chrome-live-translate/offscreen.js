@@ -23,7 +23,9 @@ let isReconnecting = false;
 let isDubMuted = false;
 let stopConfirmationResolver = null;
 let nextTtsPlayTime = 0;
-let activeTtsSources = 0;
+let ttsPlaybackGeneration = 0;
+let ttsDecodeTail = Promise.resolve();
+const ttsSources = new Set();
 
 const MAX_RECONNECT_ATTEMPTS = 5;
 const INITIAL_RECONNECT_DELAY_MS = 500;
@@ -57,6 +59,7 @@ if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
       return true;
     } else if (message.type === "SET_DUB_MUTED") {
       isDubMuted = Boolean(message.muted);
+      if (isDubMuted) cancelTtsPlayback();
       if (typeof sendResponse === "function") sendResponse({ ok: true, muted: isDubMuted });
     }
   });
@@ -80,7 +83,6 @@ async function startCapture(streamId, config) {
   isReplaying = false;
   isReconnecting = false;
   nextTtsPlayTime = 0;
-  activeTtsSources = 0;
   unackedFrames.clear();
   currentConfig = config;
   isCapturing = true;
@@ -216,6 +218,7 @@ function attachWebSocketHandlers(ws) {
   };
 
   ws.onmessage = (event) => {
+    if (ws !== webSocket) return;
     handleDownstreamEvent(event.data);
   };
 }
@@ -317,6 +320,22 @@ function downsampleAndConvertToPcm16(inputData, inputSampleRate, targetSampleRat
   return pcm16;
 }
 
+function cancelTtsPlayback() {
+  ttsPlaybackGeneration += 1;
+  ttsDecodeTail = Promise.resolve();
+  nextTtsPlayTime = 0;
+  for (const source of ttsSources) {
+    source.onended = null;
+    try { source.stop(); } catch (_) {}
+    try { source.disconnect(); } catch (_) {}
+  }
+  ttsSources.clear();
+  if (originalGainNode && audioContext && audioContext.state !== "closed") {
+    originalGainNode.gain.cancelScheduledValues(audioContext.currentTime);
+    originalGainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
+  }
+}
+
 async function handleDownstreamEvent(rawData) {
   if (typeof rawData !== "string") return;
 
@@ -369,10 +388,8 @@ async function handleDownstreamEvent(rawData) {
 
     // 3. Audio Ducking & TTS playback (consumes canonical Bot audio_b64, fallback audio_base64)
     const rawAudioB64 = event.audio_b64 || event.audio_base64;
-    if (event.type === "tts.audio" && rawAudioB64 && !isDubMuted && originalGainNode && audioContext) {
-      originalGainNode.gain.cancelScheduledValues(audioContext.currentTime);
-      originalGainNode.gain.setValueAtTime(0.25, audioContext.currentTime);
-
+    if (event.type === "tts.audio" && rawAudioB64 && isCapturing && !isDubMuted && originalGainNode && audioContext) {
+      const ctx = audioContext, gain = originalGainNode, generation = ttsPlaybackGeneration;
       const atobFn = typeof atob === "function" ? atob : (b64) => Buffer.from(b64, "base64").toString("binary");
       const binaryString = atobFn(rawAudioB64);
       const len = binaryString.length;
@@ -381,25 +398,39 @@ async function handleDownstreamEvent(rawData) {
         bytes[i] = binaryString.charCodeAt(i);
       }
 
-      const audioBuffer = await audioContext.decodeAudioData(bytes.buffer);
-      const ttsSource = audioContext.createBufferSource();
-      ttsSource.buffer = audioBuffer;
-      ttsSource.connect(audioContext.destination);
-
-      const now = Number(audioContext.currentTime) || 0;
-      const startAt = Math.max(now, nextTtsPlayTime || now);
-      const dur = Number(audioBuffer?.duration) || 0;
-      nextTtsPlayTime = startAt + dur;
-      activeTtsSources += 1;
-
-      ttsSource.onended = () => {
-        activeTtsSources = Math.max(0, activeTtsSources - 1);
-        if (activeTtsSources === 0 && originalGainNode && audioContext) {
-          originalGainNode.gain.cancelScheduledValues(audioContext.currentTime);
-          originalGainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
+      const decoded = ctx.decodeAudioData(bytes.buffer);
+      decoded.catch(() => {}); // A later arrival may reject before its ordered turn.
+      const scheduled = ttsDecodeTail.then(async () => {
+        const audioBuffer = await decoded;
+        if (generation !== ttsPlaybackGeneration || isDubMuted ||
+            audioContext !== ctx || ctx.state === "closed") return;
+        const ttsSource = ctx.createBufferSource();
+        ttsSource.buffer = audioBuffer;
+        ttsSource.connect(ctx.destination);
+        const now = Number(ctx.currentTime) || 0;
+        const startAt = Math.max(now, nextTtsPlayTime || now);
+        ttsSource.onended = () => {
+          if (!ttsSources.delete(ttsSource) || generation !== ttsPlaybackGeneration ||
+              audioContext !== ctx) return;
+          try { ttsSource.disconnect(); } catch (_) {}
+          if (ttsSources.size === 0) {
+            gain.gain.cancelScheduledValues(ctx.currentTime);
+            gain.gain.setValueAtTime(1.0, ctx.currentTime);
+          }
+        };
+        ttsSources.add(ttsSource);
+        try {
+          ttsSource.start(startAt);
+          gain.gain.cancelScheduledValues(ctx.currentTime);
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          nextTtsPlayTime = startAt + (Number(audioBuffer?.duration) || 0);
+        } catch (error) {
+          ttsSource.onended();
+          throw error;
         }
-      };
-      ttsSource.start(startAt);
+      });
+      ttsDecodeTail = scheduled.catch(() => {});
+      await scheduled;
     }
 
     // Relay to content script for subtitle rendering
@@ -490,6 +521,7 @@ async function requestServerStop() {
 }
 
 async function stopCapture(options = {}) {
+  cancelTtsPlayback();
   isCapturing = false;
   if (reconnectTimer) {
     clearTimeout(reconnectTimer);
@@ -610,6 +642,7 @@ if (typeof module !== "undefined" && module.exports) {
     setOriginalGainNode: (gain) => { originalGainNode = gain; },
     getOriginalGainNode: () => originalGainNode,
     resetTestState: () => {
+      cancelTtsPlayback();
       unackedFrames.clear();
       currentSeq = 0;
       lastAckSeq = 0;
@@ -629,7 +662,7 @@ if (typeof module !== "undefined" && module.exports) {
       scriptProcessor = null;
       mediaStream = null;
       nextTtsPlayTime = 0;
-      activeTtsSources = 0;
+      isDubMuted = false;
     },
   };
 }

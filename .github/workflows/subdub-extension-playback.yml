@@ -1,0 +1,37 @@
+name: SubDub extension playback lifecycle
+
+on:
+  pull_request:
+    paths:
+      - extensions/chrome-live-translate/offscreen.js
+      - tests/test_extension_tts_lifecycle.test.cjs
+      - tests/test_extension_offscreen_reconnect.test.js
+      - .github/workflows/subdub-extension-playback.yml
+  push:
+    branches:
+      - main
+    paths:
+      - extensions/chrome-live-translate/offscreen.js
+      - tests/test_extension_tts_lifecycle.test.cjs
+      - tests/test_extension_offscreen_reconnect.test.js
+      - .github/workflows/subdub-extension-playback.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-playback:
+    name: SubDub extension mute and Stop
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run playback lifecycle checks
+        run: |
+          node --check extensions/chrome-live-translate/offscreen.js
+          node --test tests/test_extension_tts_lifecycle.test.cjs
+          node tests/test_extension_offscreen_reconnect.test.js

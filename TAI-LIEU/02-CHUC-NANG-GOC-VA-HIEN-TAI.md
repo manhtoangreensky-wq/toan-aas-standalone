@@ -3944,3 +3944,18 @@ và `docs/reports/SUBDUB-LIVE-20261130.md`; không giảm tiêu chí nghiệm th
 Không đổi route, phiên/request body, transport, provider/model/giọng, ví hoặc
 cách tính phí. Tài liệu dùng ACK như bằng chứng đầu ra là không đủ; phải kiểm
 cue, bản dịch, âm thanh nghe được và đồng hồ nguồn độc lập.
+
+## SubDub extension — đối chiếu điều khiển tiếng,04/12/2026
+
+Nguồn gốc: recovery handoff30/11, mụcRT-06/RT-07/RT-08. Không đổi tiêu chí.
+
+| Yêu cầu gốc | Bằng chứng hiện tại | Ứng viên/giới hạn |
+|---|---|---|
+| Bật/tắt lồng tiếng, Stop kết thúc playback | Shipped code kiểm mute trước awaitdecode, không hủy queued source; RED9/10 | Generation/context/cancel,12test đạt; chưa extension LIVE |
+| Start lại không phát dữ liệu cũ | Oldsocket/decode/ended có thể chạm context mới | Hai findingP1 tái hiện rồi đóng bằng test, currentACK giữ |
+| Không mất/đảo câu âm thầm | Decode2 có thể xong trước decode1 | Giữ thứ tự scheduling; không hứa ASR/nghĩa đúng |
+| CI/phát hành/production smoke | LocalDSP3pass, ZIP9entries; chưa CI/release bản này | Giữ cổng riêng trênIssue675 |
+| Nghĩa95%, độ trễ, ổn định10phút, Studio/extension | Chưa đủ bằng chứng;64pendingdecode vẫn quan sát được | Không dùng local playback PASS thayRT-07/RT-08 |
+
+Chỉ đặt cờ mute không còn đủ mô tả hành vi đúng: phải hủy cả âm đang phát,
+đã xếp lịch và tác vụ giải mã. Server Stop/receipt vẫn phải xác nhận riêng.

@@ -5229,3 +5229,24 @@ không lỗi/tràn/yêu cầu ngoài, Stop đúng. Đây không phải test prov
 Phiên Tester: `KIEM-THU/PHIEN-RT-CAPTURE-SIGNAL-20261204.md`.
 CI/merge/deploy và xác minh nguồn thu thật là các cổng tiếp theo; goal
 chất lượng, độ trễ, âm lượng, phụ đề, giọng và độ bền vẫn chưa hoàn tất.
+
+## SubDub extension — ứng viên hủy tiếng đúng vòng đời,04/12/2026
+
+BASE Webdbfb7b6f, Bot runtime647daeee tại checkpoint đã xác minh. Ứng viên
+chưa deploy chỉ đổi offscreen playback: mute/Stop hủy nguồn âm đã xếp lịch
+và bỏ decode trễ; callback/socket cũ không phát trong phiên mới. Decode giữ
+thứ tự đến; decode lỗi không giữ âm nguồn ở mức duck0.25. Raw PCM/capture,
+reconnect/ACK, Stop server, giá/ví, provider/model/voice và engine không đổi.
+Stop thất bại vẫn báo thất bại/giữ quyền retry, dù âm cục bộ đã tắt.
+
+Kiểm mã thật: RED9assertionfail/1preservationpass; sau review thêm hai ca RED;
+cuối12pass, độc lập12pass. DSP thật của trình duyệt: baseline fail2mute cases,
+candidate3pass; mẫu render sau mute bằng0. Đây không phải nghe loa hoặc LIVE.
+ZIP cục bộ23423bytes/9entries/CRC PASS, tất cả entry khớp source. Bản cài sẵn
+không tự cập nhật; manifest vẫn1.0.0, phải đối chiếu hash/reload side-load.
+
+Tài liệu gốc coi bật/tắt TTS là đủ; thực tế phải hủy cả nguồn đang xếp lịch
+và decode chưa xong. Chi tiết và cổng CI/release/extension LIVE:
+`docs/reports/SUBDUB_EXTENSION_PLAYBACK_20261204.md`,
+`KIEM-THU/PHIEN-RT-EXTENSION-PLAYBACK-20261204.md`.
+Resource/backlog64decode quan sát offline vẫn mở; không nhận đã ổn định10phút.
