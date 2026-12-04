@@ -2462,8 +2462,8 @@
     {
       "path": ".github/workflows/webapp-quality.yml",
       "lines": 345,
-      "bytes": 16370,
-      "sha256": "a5a9e37b19fe1d4649faaf2540b46e69274d32e914d456e373548e49bf96cda0"
+      "bytes": 16418,
+      "sha256": "641d599bcee053dde15147f8baa3148e9fee4fced9d9538edc15e46a23d88da8"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",

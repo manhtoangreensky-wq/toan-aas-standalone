@@ -21,9 +21,9 @@ SubDub, engine/provider, ví/PayOS, ENV và dữ liệu production bảo vệ.
 | VF-05 | Toàn HTML ngoài hai đoạn chữ và dữ liệu khách giữ nguyên | WholeHTMLcomparatorPASS,portal.jsunchanged |
 | VF-06 | Phép so lịch sử chỉ đảo4record, không che drift | JS8/Py7PASS;fixture35230B/hash6a725828…c788giữ |
 | VF-07 |14nhóm nhãn trùng chữ cũ không bị báo nhầm | JS/Pyalias/failclosedtestsPASS;Rootkhônggiữdiagnosticself-edits |
-| VF-08 | Test mới chạy thật trên CI, không bỏ172lệnh cũ | CIstepđãáp;partition6/6PASS;CIremotechưachạy |
+| VF-08 | Test mới chạy thật trên CI, không bỏ172lệnh cũ | Hai lượt CI đã chạy; lượt đầu lỗi Image/Chat CSS, lượt hai còn hai lỗi Free Tools; gate mới phải kiểm lại đúng HEAD |
 | VF-09 | Native tạm đủ VI/EN/ZH×390/1280, focus/layout/thông báo thật |12tổhợpsáng/tốiđạt;titleerrorđúnglocale;focusoutline;nooverflow;save→reread1hồsơgiả |
-| VF-10 | Merge/deploy/runtime/assets/live đúng bản cuối | PR862OPEN;CIđầuFAIL,đangbổsunggatekiểm;chưamerge/deploy |
+| VF-10 | Merge/deploy/runtime/assets/live đúng bản cuối | PR862OPEN;CI47252099772 và47259115428FAIL;chưamerge/deploy;khôngdùngHEAD07afđểpháthành |
 | VF-11 | Thẻ chọn giọng dễ đọc cả sáng/tối |12tổhợpcontrastmin12,35/13,90;description/action12px;kicker4trạngtháicontrastmin7,04/font12đạt |
 
 Lệnh đã chạy:
@@ -54,6 +54,14 @@ comparators;Verify/authSKIPPED,khôngmerge/deploy. CùngSPEC06E1thêm
 finiteCSShelper/history+commonImagePresentationhook. R1exact46PASS;
 partition6PASS;commonrawpin19+2PASS/directconsumer11PASS;
 oldfixture/hash/BASE/assertionvàappgiữ. ChờCI4jobtrênHEADmới.
+
+Bổ sung sau CI47259115428: chuyển hook duy nhất xuống Composer
+JS/Python sau delegate đầu tiên, ImagePresentation về đúng BASE730.
+Exact10record/7tệp; Python mới6PASS2,04s, FreeTools/ComposerNode18PASS
+14201,8319ms, Python16PASS23,31s; hai consumer cũ11PASS16400,8984ms;
+partition6PASS966,2331ms. Các nhóm chạy đúng một lượt, exit0/0FAIL.
+Giữ app/fixture/hash/BASE/assertion; không chạy lại app36/native12+4.
+VF-08 còn cần CI bốn job đúng HEAD cuối; VF-10 chưa được tick.
 
 Native kiểm bằng ứng dụng thật và SQLite tạm; không provider/payment/
 job. Một POST tạo hồ sơ giả thành công rồi GET chi tiết đọc lại đúng

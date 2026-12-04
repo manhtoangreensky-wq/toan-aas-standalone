@@ -86,3 +86,49 @@ Localgateđãđạt:exactR1+R1A;46testR1PASS,partition6PASS;commonhook
 đãreviewvà17pinreaderfiles19PASS+2predicatekhác tên2PASS;
 ImagePresentation/AudioReadability11PASS. AppCSS/JSvàoldfixturesdiff0
 sovớiHEAD2168. CI47252099772giữFAIL/khôngđượcdùngđểmerge.
+
+## CI47259115428 — đối chiếu nhánh mới hơn
+
+Presentationa144793878502FAIL2caFreeToolsReadableColors:16/:32,
+nguồnCSS3ruleđượcreadquaImageComposer/NativeLabelbỏquaImagePresentation.
+Khôngcoi common151hook là đủmọinhánhcataloguemớihơn;đangtracecảJS/
+PythonwholeCSSreaders trướcpushlượt kế. HelperJS6testvàappgiữkhóa.
+Chochuẩnbịđộclập2filePythonmớicùnginversehữuhạn:
+`tests/helpers/voice_lane_readability_historical.py`≤120nonblank và
+`tests/test_voice_lane_readability_historical.py`≤180nonblank.
+Khôngapp/oldfixture/hash/assertionchanges. HookpointcụthểvàCIcommand
+phảicóphụlụctrướctíchhợp;khôngdùngtesthỏngđểtựđổikỳ vọng.
+
+Traceđủ17fixtureliteralportal.css:16thuộcchuỗi151/ImageEdit,
+duynhấtFreeToolsquaComposerbỏquaImagePresentation. ChốtchuyểnhookJS
+từImagePresentationđếnImageComposerngaysauNativeLabeldelegate;
+Pythoncùngđiểmtươngứngsaufirstdelegate. Khôngđặttrướcguardcũ.
+Allowthêm2helperComposerJS/Py,đưaImagePresentationvềnguyênBASE;
+workflowPythoncommandthêmnewtestvàpartitionexpectedrunbodytươngứng.
+Khôngđổibấtkỳassertion/hash/fixture/appnào. Khôngchu kỳvìinverse
+stdlibonly. Catalogue108/video/full135khôngpinportal.css,nênkhông
+chạmthêmcáchelpersđó. LegacyrawMotionlinecountgatekhôngchạytrong
+phầnCIhiệntại,vàkhôngđượcnớitrongscope.
+
+## Cổng local của điểm nối chung — 04/12/2026
+
+Hai proposal Antigravity đã được chuyển nguyên văn: 10 record trên
+7 tệp. Hai tệp Python mới có 116/165 dòng không trống, trong trần
+120/180; tám OLD anchor khớp duy nhất. Toàn bộ nguồn vật lý khớp
+HEAD07af cộng đúng proposal, chỉ chuẩn hóa EOF LF.
+ImagePresentation trở về đúng BASE730; ứng dụng và fixture cũ
+không có diff so HEAD07af.
+
+| Kiểm tra một lượt | Kết quả |
+|---|---|
+| Python inverse mới, trước khi đặt hook |6 PASS /0 FAIL;2,04s;exit0 |
+| Free Tools + Composer lịch sử Node |18 PASS /0 FAIL;14201,8319ms;exit0 |
+| Free Tools + Composer lịch sử Python |16 PASS /0 FAIL;23,31s;exit0 |
+| ImagePresentation + AudioReadability |11 PASS /0 FAIL;16400,8984ms;exit0 |
+| Partition |6 PASS /0 FAIL;966,2331ms;exit0 |
+
+Partition giữ nguyên 172 lệnh cũ chia 90/82, bốn job, thời hạn
+45 phút và các dependency fail-closed. Không chạy lại JS inverse6,
+36 ca ứng dụng hoặc native12+4 khi nguồn liên quan không đổi.
+Review độc lập bảy tệp không có Critical/Important/Minor. CI đúng HEAD
+mới vẫn là cổng phát hành riêng; chưa merge/deploy.

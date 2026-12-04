@@ -136,6 +136,55 @@ Provenance/fingerprintbêntrênlàmốc2168;phảirefreshtrêncommitnguồn
 sạchcuốicủabổsungnàyvàverifyHEADtrướcpush,khôngdùngFPcũ.
 MọipháthànhvẫnchờCI4job/474ảnhđúngHEADmới.
 
+## CI lượt hai — giữ nguyên giao diện, hoàn thiện đầu vào kiểm thử
+
+HEAD `07af5ac9243ecebc902e44f4db8b96080bce5f08`, run
+`47259115428` kết thúc thất bại. Presentation (a) thất bại đúng hai
+ca Free Tools so toàn bộ CSS; Presentation (b) thành công. Verify
+và Authenticated QA bị bỏ qua theo dependency, không phải đã đạt.
+PR862 chưa merge, chưa deploy.
+
+Đã đối chiếu đủ 17 fixture chứa toàn nguồn `portal.css`: 16 chuỗi
+kiểm cũ và nhánh Free Tools đều đi qua Composer, nhưng Free Tools
+không đi qua ImagePresentation. Vì vậy bản bổ sung chuyển một hook
+JS xuống Composer sau delegate đầu tiên, không đặt thêm hook trùng.
+Python cần inverse hữu hạn tương ứng và hook ở cùng tầng.
+
+Antigravity đã trả hai proposal độc lập: hai tệp Python mới và tám
+thay thế chính xác trên năm tệp helper/CI. Không thay CSS ứng dụng,
+hash/BASE/fixture hay assertion cũ; byte ngoài ba rule đã duyệt phải
+tiếp tục được giữ và lộ ra nếu sai. Kết quả giao diện 12+4 trường hợp
+và lưu/đọc lại hồ sơ giả giữ nguyên vì nguồn ứng dụng không thay đổi.
+Phải có kiểm mới, review, provenance và CI đúng HEAD mới trước ship.
+
+### Kết quả local của bản bổ sung cuối
+
+Đã áp nguyên 10 record Antigravity trên 7 tệp; tám OLD anchor duy nhất,
+hai tệp mới trước đó chưa tồn tại. So byte chuẩn LF đạt7/7, chỉ cho
+EOF chuẩn. ImagePresentation khớp lại BASE730; app/oldfixture diff0.
+Python helper116/test165 dòng không trống, trong trần120/180.
+
+| Lệnh đã chạy đúng một lượt | Kết quả |
+|---|---|
+| `pytest tests/test_voice_lane_readability_historical.py` với `--noconftest -o addopts= -p no:cacheprovider -q` |6PASS0FAIL;2,04s;exit0 |
+| `node --test --test-reporter=spec tests/free-tools-readable-colors.test.mjs tests/image-composer-native-locale-history.test.mjs` |18PASS0FAIL;14201,8319ms;exit0 |
+| `pytest tests/test_free_tools_readable_colors_historical.py tests/test_image_prompt_composer_portal_contracts.py` cùng flags trên |16PASS0FAIL;23,31s;exit0 |
+| `node --test --test-reporter=spec tests/image-studio-presentation.test.mjs tests/audio-review-readability.test.mjs` |11PASS0FAIL;16400,8984ms;exit0 |
+| `node --test --test-reporter=spec tests/webapp-presentation-partition.test.mjs` |6PASS0FAIL;966,2331ms;exit0 |
+
+Executable Python dùng `.venv` của workspace kỹ thuật đã có pytest,
+không cài package. Các phép so cũ tiếp tục kiểm nguyên BASE và dữ liệu
+lạ; không đổi kỳ vọng để làm xanh. Mọi kết quả giao diện/chức năng tạm
+ở phần trên được giữ, không chạy lại do chỉ thay helper kiểm thử.
+Không dùng kết quả của CI47259115428 thất bại làm bằng chứng phát hành.
+
+Review độc lập đã đọc hai proposal và đối chiếu bảy tệp vật lý một
+lượt: không có Critical/Important/Minor. Typeguard/foreign identity,
+byte ngoài phạm vi, các vector âm, thứ tự delegate và việc bỏ hook
+trùng đều được đối chiếu. Review không thay cho CI hoặc LIVE.
+PUSH_GATE=READY sau refresh metadata, provenance trên commit sạch
+và verify exact HEAD cuối; phát hành vẫn chờ đủ bốn job/474 ảnh.
+
 PROTECTED_COMPARATORS=Auth/backend/API/renderer/motion/Bot/SubDubdiff0;
 fixturecũgiữ;guard/payload/19callsPASS.
 PROVIDER_CALLS=0
