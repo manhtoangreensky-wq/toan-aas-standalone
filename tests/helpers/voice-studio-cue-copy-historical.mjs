@@ -1,4 +1,6 @@
 // Finite historical compatibility adapter for VOICE-STUDIO-CUE-NATURAL-FEEDBACK-HISTORY-06D2A. Never loaded by the app.
+import { voiceStudioFormCopyHistoricalSource } from "./voice-studio-form-copy-historical.mjs";
+
 const FAIL = "Unreviewed Voice studio cue copy history";
 export const I18N_FILE = "static/portal/portal-i18n.js";
 const OWNER_LINE = "  const VOICE_STUDIO_UI_COPY_ROWS = [";
@@ -106,6 +108,7 @@ export function voiceStudioCueCopyHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
   if (file !== I18N_FILE) return source;
+  source = voiceStudioFormCopyHistoricalSource(source, file);
   const hits = findExactMatches(source);
   if (hits.length > 1) throw new Error(`${FAIL}: duplicate cue copy block`);
   const hit = hits[0] || { matchStart: -1, skipStart: -1, skipEnd: -1 };

@@ -1,5 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Mốc04/12 — đối chiếu biểu mẫu và khả năng đọc
+
+Nguồn gốc vẫn là `docs/migration/VOICE_STUDIO_CONTRACT.md`, không lập
+danh sách tính năng giả từ tên trang. PR859đãpháthành tại7307323b;
+các đoạn cũ “chưapháthành06D1” dưới đây giữ làm lịch sử.
+
+| Chức năng gốc | Ứng viên hiện tại | Bằng chứng / giới hạn |
+|---|---|---|
+| Tổ chức hồ sơ và lời thoại riêng tư | Giữ toàn bộ điều kiện/payload/giới hạn, chỉ đổi thông báo |36testbiểu mẫu/rendererđạt; hồ sơ giả lưu→đọc lại đúng |
+| Quyền sử dụng tự khai báo không phải cấp phép | Giữ kiểm an toàn, thứ tự và câu cảnh báo ởVI/EN/ZH | Các ca safety/precedence/acceptance bằngBASE trong24testvalidation |
+| Ngôn ngữ giao diện tách nội dung người dùng | Dịch17nhãn cố định và mẫu câu, không dịch unknownlabel/dữ liệu khách |36test; native12tổ hợp tênquángắn đúngVI/EN/ZH |
+| Chọn ba khu vực giọng nói | Hai mô tả tự nhiên, link/thứtự/quyền giữ nguyên | Renderer12test; native12tổ hợp giữhrefvàkhôngtràn |
+| Giao diện đọc được ở sáng/tối | Bổ sung rulecục bộ thay chữ quá nhạt ở thẻ | Contrast12,35/13,90;description/action12px;khôngđổimotion |
+
+Tên module kỹ thuật trong tài liệu gốc không bắt buộc hiển thị với
+khách; đợt này không thêm khả năng tạo âm thanh, nhân bản giọng hoặc
+thay engine/quyền. Bộ so lịch sử chỉ đảo delta hữu hạn, không thay
+fixture/hash/BASE/assertion gốc. Không dọn mã/dependency ngoài scope.
+Phát hành ứng viên biểu mẫu còn phải qua CI/runtime/live đúng revision.
+
 ## Chi tiết hồ sơ giọng đọc06D1 — đối chiếu sauPR857
 
 Yêu cầu “CI/ảnh/đăng nhập đầy đủ trên đúng bản” chưa đạt ở

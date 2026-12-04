@@ -1,0 +1,283 @@
+{
+  "spec_id": "VOICE-STUDIO-FORM-COPY-20261204",
+  "base_sha": "7307323b5e92f6457ebed209b96af6b6ecd23989",
+  "records": [
+    {
+      "id": "validation-integration",
+      "file": "static/portal/integration.js",
+      "owner_start": "  function isNativeVoiceStudioPath(",
+      "owner_end": "  function voiceStudioListOffset(",
+      "before": "  function voiceStudioSafetyError(...values) {\n    const text = values.map((value) => String(value || \"\")).join(\"\\n\");\n    if (PROMPT_UNSAFE_CONTROL_PATTERN.test(text)) return \"Voice Studio không nhận ký tự điều khiển không an toàn.\";\n    const sensitiveKind = supportSensitiveContentKind(text);\n    if (sensitiveKind === \"manual-payment\") return \"Voice Studio không nhận bill, TXID, QR, số tài khoản hoặc chứng từ thanh toán.\";\n    if (sensitiveKind || PROMPT_QUOTED_SECRET_PATTERN.test(text) || PROMPT_PRIVATE_KEY_PATTERN.test(text)) return \"Voice Studio không nhận API key, khóa riêng, token, mật khẩu, OTP/CVV hoặc số thẻ.\";\n    if (VOICE_STUDIO_IMITATION_PATTERN.test(text)) return \"Voice Studio không nhận chỉ dẫn mô phỏng, nhái hoặc clone giọng của một người cụ thể.\";\n    return \"\";\n  }\n  function voiceStudioLine(value, label, minimum, maximum, allowEmpty) {\n    const text = String(value || \"\").replace(/\\s+/g, \" \").trim();\n    if (text.length > maximum || (!allowEmpty && text.length < minimum) || text.includes(\"\\u0000\")) throw new Error(label + \" cần từ \" + minimum + \" đến \" + maximum + \" ký tự hợp lệ.\");\n    return text;\n  }\n  function voiceStudioBody(value, label, maximum, allowEmpty) {\n    const text = String(value || \"\").replace(/\\r\\n/g, \"\\n\").replace(/\\r/g, \"\\n\").trim();\n    if (text.length > maximum || (!allowEmpty && !text) || text.includes(\"\\u0000\")) throw new Error(label + \" tối đa \" + maximum.toLocaleString(\"vi-VN\") + \" ký tự hợp lệ.\");\n    return text;\n  }\n  function voiceStudioTags(value) {\n    const raw = Array.isArray(value) ? value : String(value || \"\").split(\",\");\n    const result = [];\n    const seen = new Set();\n    raw.forEach((candidate) => {\n      if (!String(candidate || \"\").trim()) return;\n      const tag = voiceStudioLine(candidate, \"Tag\", 1, 48, false);\n      const fingerprint = tag.toLocaleLowerCase(\"vi-VN\");\n      if (!seen.has(fingerprint)) { seen.add(fingerprint); result.push(tag); }\n    });\n    if (result.length > 20) throw new Error(\"Tối đa 20 tags cho mỗi Voice Vault hoặc script.\");\n    return result;\n  }\n  function voiceStudioReference(value, label) {\n    const id = String(value || \"\").trim();\n    if (id && !validVoiceStudioVaultId(id)) throw new Error(label + \" không hợp lệ.\");\n    return id;\n  }\n  function voiceVaultPayload(fields) {\n    const title = voiceStudioLine(fields.title, \"Tên voice direction\", 2, 180, false);\n    const vaultKind = voiceStudioLine(fields.vault_kind || \"delivery_style\", \"Loại voice direction\", 1, 32, false).toLowerCase();\n    const language = voiceStudioLine(fields.language || \"vi\", \"Ngôn ngữ\", 1, 100, false);\n    const styleNotes = voiceStudioBody(fields.style_notes, \"Mô tả cách thể hiện\", 1600, true);\n    const useContext = voiceStudioBody(fields.use_context, \"Ngữ cảnh sử dụng\", 1600, true);\n    const consentStatus = voiceStudioLine(fields.consent_status || \"not_required\", \"Trạng thái consent\", 1, 32, false).toLowerCase();\n    const consentNote = voiceStudioBody(fields.consent_note, \"Ghi chú consent\", 1400, true);\n    const tags = voiceStudioTags(fields.tags);\n    if (!VOICE_STUDIO_VAULT_KINDS.has(vaultKind)) throw new Error(\"Loại Voice Vault không hợp lệ.\");\n    if (!VOICE_STUDIO_CONSENT_STATUSES.has(consentStatus)) throw new Error(\"Trạng thái consent không hợp lệ.\");\n    const isDefault = fields.is_default === true;\n    if (vaultKind === \"consented_reference\") {\n      if (!new Set([\"self_attested\", \"revoked\"]).has(consentStatus) || consentNote.length < 12) throw new Error(\"Reference cần self-attestation hoặc trạng thái đã thu hồi, cùng ghi chú tối thiểu 12 ký tự.\");\n      if (consentStatus === \"revoked\" && isDefault) throw new Error(\"Reference đã thu hồi consent không thể đặt làm direction mặc định local.\");\n    } else if (consentStatus !== \"not_required\") {\n      throw new Error(\"Chỉ consented reference mới được gắn consent trong Voice Studio.\");\n    }\n    const safety = voiceStudioSafetyError(title, vaultKind, language, styleNotes, useContext, consentStatus, consentNote, ...tags);\n    if (safety) throw new Error(safety);\n    return {\n      title, vault_kind: vaultKind, language, style_notes: styleNotes, use_context: useContext,\n      consent_status: consentStatus, consent_note: consentNote,\n      is_default: isDefault,\n      tags,\n      project_id: voiceStudioReference(fields.project_id, \"Project liên kết\") || null,\n      content_brief_id: voiceStudioReference(fields.content_brief_id, \"Content Brief liên kết\") || null\n    };\n  }\n  function voiceScriptPayload(fields) {\n    const title = voiceStudioLine(fields.title, \"Tên script\", 2, 180, false);\n    const scriptKind = voiceStudioLine(fields.script_kind || \"narration\", \"Loại script\", 1, 32, false).toLowerCase();\n    const language = voiceStudioLine(fields.language || \"vi\", \"Ngôn ngữ\", 1, 100, false);\n    const audience = voiceStudioLine(fields.audience, \"Đối tượng\", 0, 500, true);\n    const paceWpm = Number(fields.pace_wpm || 145);\n    const scriptText = voiceStudioBody(fields.script_text, \"Lời thoại\", 24000, false);\n    const deliveryNotes = voiceStudioBody(fields.delivery_notes, \"Chỉ dẫn thể hiện\", 5000, true);\n    const pronunciationNotes = voiceStudioBody(fields.pronunciation_notes, \"Ghi chú phát âm\", 3000, true);\n    const tags = voiceStudioTags(fields.tags);\n    if (!VOICE_STUDIO_SCRIPT_KINDS.has(scriptKind)) throw new Error(\"Loại script Voice Studio không hợp lệ.\");\n    if (!Number.isInteger(paceWpm) || paceWpm < 80 || paceWpm > 240) throw new Error(\"Nhịp đọc cần là số nguyên từ 80 đến 240 WPM.\");\n    const safety = voiceStudioSafetyError(title, scriptKind, language, audience, scriptText, deliveryNotes, pronunciationNotes, ...tags);\n    if (safety) throw new Error(safety);\n    return {\n      title, script_kind: scriptKind, language, audience, pace_wpm: paceWpm,\n      script_text: scriptText, delivery_notes: deliveryNotes, pronunciation_notes: pronunciationNotes, tags\n    };\n  }\n  function voiceStudioFilterPayload(value) {\n    const source = value && typeof value === \"object\" ? value : {};\n    const q = voiceStudioLine(source.q, \"Từ khóa tìm kiếm\", 0, 100, true);\n    const tag = voiceStudioLine(source.tag, \"Tag\", 0, 48, true);\n    const state = String(source.state || \"all\").trim().toLowerCase();\n    if (state !== \"all\" && !VOICE_STUDIO_STATES.has(state)) throw new Error(\"Bộ lọc trạng thái Voice Studio không hợp lệ.\");\n    const safety = voiceStudioSafetyError(q, tag, state);\n    if (safety) throw new Error(safety);\n    return { q, tag, state };\n  }",
+      "after": "  const VOICE_STUDIO_VALIDATION_LABELS = Object.freeze({\n    \"Tag\": [\"label_01\", \"Từ khóa\"],\n    \"Tên voice direction\": [\"label_02\", \"Tên hồ sơ\"],\n    \"Loại voice direction\": [\"label_03\", \"Loại hồ sơ\"],\n    \"Ngôn ngữ\": [\"label_04\", \"Ngôn ngữ\"],\n    \"Mô tả cách thể hiện\": [\"label_05\", \"Cách thể hiện\"],\n    \"Ngữ cảnh sử dụng\": [\"label_06\", \"Ngữ cảnh sử dụng\"],\n    \"Trạng thái consent\": [\"label_07\", \"Xác nhận quyền sử dụng\"],\n    \"Ghi chú consent\": [\"label_08\", \"Ghi chú xác nhận quyền\"],\n    \"Project liên kết\": [\"label_09\", \"Dự án liên kết\"],\n    \"Content Brief liên kết\": [\"label_10\", \"Đề cương nội dung liên kết\"],\n    \"Tên script\": [\"label_11\", \"Tên lời thoại\"],\n    \"Loại script\": [\"label_12\", \"Loại lời thoại\"],\n    \"Đối tượng\": [\"label_13\", \"Người nghe\"],\n    \"Lời thoại\": [\"label_14\", \"Lời thoại\"],\n    \"Chỉ dẫn thể hiện\": [\"label_15\", \"Chỉ dẫn thể hiện\"],\n    \"Ghi chú phát âm\": [\"label_16\", \"Ghi chú phát âm\"],\n    \"Từ khóa tìm kiếm\": [\"label_17\", \"Từ khóa tìm kiếm\"]\n  });\n  function voiceStudioValidationText(key, fallback, params) {\n    const i18n = typeof window !== \"undefined\" && window ? window.TOANAASI18n : null;\n    const fullKey = \"customerVoiceStudio.validation.\" + key;\n    if (i18n && typeof i18n.t === \"function\") {\n      const translated = i18n.t(fullKey, params);\n      if (typeof translated === \"string\" && translated && translated !== fullKey) return translated;\n    }\n    const base = typeof fallback === \"string\" ? fallback : \"\";\n    if (!params || typeof params !== \"object\" || Array.isArray(params)) return base;\n    return base.replace(/\\{(label|minimum|maximum)\\}/g, (token, name) => {\n      if (!Object.prototype.hasOwnProperty.call(params, name)) return token;\n      const value = params[name];\n      if (value === null || value === undefined) return \"\";\n      if (typeof value === \"string\" || typeof value === \"number\" || typeof value === \"boolean\") return String(value);\n      return \"\";\n    });\n  }\n  function voiceStudioValidationLabel(label) {\n    if (typeof label !== \"string\" || !Object.prototype.hasOwnProperty.call(VOICE_STUDIO_VALIDATION_LABELS, label)) return label;\n    const entry = VOICE_STUDIO_VALIDATION_LABELS[label];\n    return voiceStudioValidationText(entry[0], entry[1]);\n  }\n  function voiceStudioValidationMaxText(maximum) {\n    const i18n = typeof window !== \"undefined\" && window ? window.TOANAASI18n : null;\n    if (i18n && typeof i18n.formatNumber === \"function\") {\n      const formatted = i18n.formatNumber(maximum);\n      if (typeof formatted === \"string\" && formatted) return formatted;\n    }\n    return maximum.toLocaleString(\"vi-VN\");\n  }\n  function voiceStudioSafetyError(...values) {\n    const text = values.map((value) => String(value || \"\")).join(\"\\n\");\n    if (PROMPT_UNSAFE_CONTROL_PATTERN.test(text)) return voiceStudioValidationText(\"safety_01\", \"Nội dung có ký tự không được hỗ trợ. Hãy xóa ký tự lạ rồi thử lại.\");\n    const sensitiveKind = supportSensitiveContentKind(text);\n    if (sensitiveKind === \"manual-payment\") return voiceStudioValidationText(\"safety_02\", \"Không nhập thông tin hoặc giấy tờ thanh toán tại đây.\");\n    if (sensitiveKind || PROMPT_QUOTED_SECRET_PATTERN.test(text) || PROMPT_PRIVATE_KEY_PATTERN.test(text)) return voiceStudioValidationText(\"safety_03\", \"Không nhập mật khẩu, mã xác minh, thông tin thẻ hoặc thông tin truy cập riêng tư tại đây.\");\n    if (VOICE_STUDIO_IMITATION_PATTERN.test(text)) return voiceStudioValidationText(\"safety_04\", \"Không nhập yêu cầu bắt chước giọng của một người cụ thể.\");\n    return \"\";\n  }\n  function voiceStudioLine(value, label, minimum, maximum, allowEmpty) {\n    const text = String(value || \"\").replace(/\\s+/g, \" \").trim();\n    if (text.length > maximum || (!allowEmpty && text.length < minimum) || text.includes(\"\\u0000\")) throw new Error(voiceStudioValidationText(\"template_line\", \"{label} cần từ {minimum} đến {maximum} ký tự.\", { label: voiceStudioValidationLabel(label), minimum, maximum }));\n    return text;\n  }\n  function voiceStudioBody(value, label, maximum, allowEmpty) {\n    const text = String(value || \"\").replace(/\\r\\n/g, \"\\n\").replace(/\\r/g, \"\\n\").trim();\n    if (text.length > maximum || (!allowEmpty && !text) || text.includes(\"\\u0000\")) throw new Error(voiceStudioValidationText(\"template_body\", \"{label} tối đa {maximum} ký tự.\", { label: voiceStudioValidationLabel(label), maximum: voiceStudioValidationMaxText(maximum) }));\n    return text;\n  }\n  function voiceStudioTags(value) {\n    const raw = Array.isArray(value) ? value : String(value || \"\").split(\",\");\n    const result = [];\n    const seen = new Set();\n    raw.forEach((candidate) => {\n      if (!String(candidate || \"\").trim()) return;\n      const tag = voiceStudioLine(candidate, \"Tag\", 1, 48, false);\n      const fingerprint = tag.toLocaleLowerCase(\"vi-VN\");\n      if (!seen.has(fingerprint)) { seen.add(fingerprint); result.push(tag); }\n    });\n    if (result.length > 20) throw new Error(voiceStudioValidationText(\"tag_limit_01\", \"Mỗi hồ sơ hoặc lời thoại được thêm tối đa 20 từ khóa.\"));\n    return result;\n  }\n  function voiceStudioReference(value, label) {\n    const id = String(value || \"\").trim();\n    if (id && !validVoiceStudioVaultId(id)) throw new Error(voiceStudioValidationText(\"template_reference\", \"{label} không hợp lệ.\", { label: voiceStudioValidationLabel(label) }));\n    return id;\n  }\n  function voiceVaultPayload(fields) {\n    const title = voiceStudioLine(fields.title, \"Tên voice direction\", 2, 180, false);\n    const vaultKind = voiceStudioLine(fields.vault_kind || \"delivery_style\", \"Loại voice direction\", 1, 32, false).toLowerCase();\n    const language = voiceStudioLine(fields.language || \"vi\", \"Ngôn ngữ\", 1, 100, false);\n    const styleNotes = voiceStudioBody(fields.style_notes, \"Mô tả cách thể hiện\", 1600, true);\n    const useContext = voiceStudioBody(fields.use_context, \"Ngữ cảnh sử dụng\", 1600, true);\n    const consentStatus = voiceStudioLine(fields.consent_status || \"not_required\", \"Trạng thái consent\", 1, 32, false).toLowerCase();\n    const consentNote = voiceStudioBody(fields.consent_note, \"Ghi chú consent\", 1400, true);\n    const tags = voiceStudioTags(fields.tags);\n    if (!VOICE_STUDIO_VAULT_KINDS.has(vaultKind)) throw new Error(voiceStudioValidationText(\"payload_01\", \"Loại hồ sơ không hợp lệ.\"));\n    if (!VOICE_STUDIO_CONSENT_STATUSES.has(consentStatus)) throw new Error(voiceStudioValidationText(\"payload_02\", \"Xác nhận quyền sử dụng không hợp lệ.\"));\n    const isDefault = fields.is_default === true;\n    if (vaultKind === \"consented_reference\") {\n      if (!new Set([\"self_attested\", \"revoked\"]).has(consentStatus) || consentNote.length < 12) throw new Error(voiceStudioValidationText(\"payload_03\", \"Hãy tự xác nhận quyền sử dụng hoặc chọn đã thu hồi, kèm ghi chú ít nhất 12 ký tự.\"));\n      if (consentStatus === \"revoked\" && isDefault) throw new Error(voiceStudioValidationText(\"payload_04\", \"Hồ sơ đã thu hồi quyền sử dụng không thể dùng làm mặc định.\"));\n    } else if (consentStatus !== \"not_required\") {\n      throw new Error(voiceStudioValidationText(\"payload_05\", \"Chỉ hồ sơ cần xác nhận quyền sử dụng mới có thông tin xác nhận quyền.\"));\n    }\n    const safety = voiceStudioSafetyError(title, vaultKind, language, styleNotes, useContext, consentStatus, consentNote, ...tags);\n    if (safety) throw new Error(safety);\n    return {\n      title, vault_kind: vaultKind, language, style_notes: styleNotes, use_context: useContext,\n      consent_status: consentStatus, consent_note: consentNote,\n      is_default: isDefault,\n      tags,\n      project_id: voiceStudioReference(fields.project_id, \"Project liên kết\") || null,\n      content_brief_id: voiceStudioReference(fields.content_brief_id, \"Content Brief liên kết\") || null\n    };\n  }\n  function voiceScriptPayload(fields) {\n    const title = voiceStudioLine(fields.title, \"Tên script\", 2, 180, false);\n    const scriptKind = voiceStudioLine(fields.script_kind || \"narration\", \"Loại script\", 1, 32, false).toLowerCase();\n    const language = voiceStudioLine(fields.language || \"vi\", \"Ngôn ngữ\", 1, 100, false);\n    const audience = voiceStudioLine(fields.audience, \"Đối tượng\", 0, 500, true);\n    const paceWpm = Number(fields.pace_wpm || 145);\n    const scriptText = voiceStudioBody(fields.script_text, \"Lời thoại\", 24000, false);\n    const deliveryNotes = voiceStudioBody(fields.delivery_notes, \"Chỉ dẫn thể hiện\", 5000, true);\n    const pronunciationNotes = voiceStudioBody(fields.pronunciation_notes, \"Ghi chú phát âm\", 3000, true);\n    const tags = voiceStudioTags(fields.tags);\n    if (!VOICE_STUDIO_SCRIPT_KINDS.has(scriptKind)) throw new Error(voiceStudioValidationText(\"payload_06\", \"Loại lời thoại không hợp lệ.\"));\n    if (!Number.isInteger(paceWpm) || paceWpm < 80 || paceWpm > 240) throw new Error(voiceStudioValidationText(\"payload_07\", \"Nhịp đọc cần là số nguyên từ 80 đến 240 từ mỗi phút.\"));\n    const safety = voiceStudioSafetyError(title, scriptKind, language, audience, scriptText, deliveryNotes, pronunciationNotes, ...tags);\n    if (safety) throw new Error(safety);\n    return {\n      title, script_kind: scriptKind, language, audience, pace_wpm: paceWpm,\n      script_text: scriptText, delivery_notes: deliveryNotes, pronunciation_notes: pronunciationNotes, tags\n    };\n  }\n  function voiceStudioFilterPayload(value) {\n    const source = value && typeof value === \"object\" ? value : {};\n    const q = voiceStudioLine(source.q, \"Từ khóa tìm kiếm\", 0, 100, true);\n    const tag = voiceStudioLine(source.tag, \"Tag\", 0, 48, true);\n    const state = String(source.state || \"all\").trim().toLowerCase();\n    if (state !== \"all\" && !VOICE_STUDIO_STATES.has(state)) throw new Error(voiceStudioValidationText(\"payload_08\", \"Bộ lọc trạng thái không hợp lệ.\"));\n    const safety = voiceStudioSafetyError(q, tag, state);\n    if (safety) throw new Error(safety);\n    return { q, tag, state };\n  }",
+      "signals": [
+        "VOICE_STUDIO_VALIDATION_LABELS",
+        "voiceStudioValidationText("
+      ]
+    },
+    {
+      "id": "validation-catalogue",
+      "file": "static/portal/portal-i18n.js",
+      "owner_start": "  const VOICE_STUDIO_UI_COPY_ROWS = [",
+      "owner_end": "    VOICE_STUDIO_UI_COPY_ROWS.forEach",
+      "before": "    [\"feedback.filtered\",\"Đã áp dụng bộ lọc.\",\"Filters applied.\",\"已应用筛选条件。\"],",
+      "after": "    [\"validation.label_01\",\"Từ khóa\",\"Keyword\",\"关键词\"],\n    [\"validation.label_02\",\"Tên hồ sơ\",\"Profile name\",\"档案名称\"],\n    [\"validation.label_03\",\"Loại hồ sơ\",\"Profile type\",\"档案类型\"],\n    [\"validation.label_04\",\"Ngôn ngữ\",\"Language\",\"语言\"],\n    [\"validation.label_05\",\"Cách thể hiện\",\"Delivery style\",\"表达方式\"],\n    [\"validation.label_06\",\"Ngữ cảnh sử dụng\",\"Usage context\",\"使用场景\"],\n    [\"validation.label_07\",\"Xác nhận quyền sử dụng\",\"Usage-rights confirmation\",\"使用权确认\"],\n    [\"validation.label_08\",\"Ghi chú xác nhận quyền\",\"Rights confirmation note\",\"使用权确认说明\"],\n    [\"validation.label_09\",\"Dự án liên kết\",\"Linked project\",\"关联项目\"],\n    [\"validation.label_10\",\"Đề cương nội dung liên kết\",\"Linked content brief\",\"关联内容提纲\"],\n    [\"validation.label_11\",\"Tên lời thoại\",\"Script title\",\"台词名称\"],\n    [\"validation.label_12\",\"Loại lời thoại\",\"Script type\",\"台词类型\"],\n    [\"validation.label_13\",\"Người nghe\",\"Audience\",\"听众\"],\n    [\"validation.label_14\",\"Lời thoại\",\"Script text\",\"台词内容\"],\n    [\"validation.label_15\",\"Chỉ dẫn thể hiện\",\"Delivery notes\",\"表达说明\"],\n    [\"validation.label_16\",\"Ghi chú phát âm\",\"Pronunciation notes\",\"发音说明\"],\n    [\"validation.label_17\",\"Từ khóa tìm kiếm\",\"Search terms\",\"搜索内容\"],\n    [\"validation.template_line\",\"{label} cần từ {minimum} đến {maximum} ký tự.\",\"{label} must be between {minimum} and {maximum} characters.\",\"{label}长度须在 {minimum} 至 {maximum} 个字符之间。\"],\n    [\"validation.template_body\",\"{label} tối đa {maximum} ký tự.\",\"{label} must be at most {maximum} characters.\",\"{label}不能超过 {maximum} 个字符。\"],\n    [\"validation.template_reference\",\"{label} không hợp lệ.\",\"{label} is invalid.\",\"{label}无效。\"],\n    [\"validation.safety_01\",\"Nội dung có ký tự không được hỗ trợ. Hãy xóa ký tự lạ rồi thử lại.\",\"This text contains unsupported characters. Remove unusual characters and try again.\",\"内容中含有不支持的字符，请删除异常字符后重试。\"],\n    [\"validation.safety_02\",\"Không nhập thông tin hoặc giấy tờ thanh toán tại đây.\",\"Don't enter payment details or payment documents here.\",\"请勿在此输入付款信息或提交付款凭证。\"],\n    [\"validation.safety_03\",\"Không nhập mật khẩu, mã xác minh, thông tin thẻ hoặc thông tin truy cập riêng tư tại đây.\",\"Don't enter passwords, verification codes, card details or private access information here.\",\"请勿在此输入密码、验证码、银行卡信息或私密访问信息。\"],\n    [\"validation.safety_04\",\"Không nhập yêu cầu bắt chước giọng của một người cụ thể.\",\"Don't request imitation of a specific person's voice.\",\"请勿要求模仿特定人物的声音。\"],\n    [\"validation.tag_limit_01\",\"Mỗi hồ sơ hoặc lời thoại được thêm tối đa 20 từ khóa.\",\"Each profile or script can have up to 20 keywords.\",\"每个档案或台词最多可添加20个关键词。\"],\n    [\"validation.payload_01\",\"Loại hồ sơ không hợp lệ.\",\"Profile type is invalid.\",\"档案类型无效。\"],\n    [\"validation.payload_02\",\"Xác nhận quyền sử dụng không hợp lệ.\",\"Usage-rights confirmation is invalid.\",\"使用权确认无效。\"],\n    [\"validation.payload_03\",\"Hãy tự xác nhận quyền sử dụng hoặc chọn đã thu hồi, kèm ghi chú ít nhất 12 ký tự.\",\"Confirm your usage rights or choose revoked, and add a note of at least 12 characters.\",\"请自行确认使用权或选择已撤回，并填写至少 12 个字符的说明。\"],\n    [\"validation.payload_04\",\"Hồ sơ đã thu hồi quyền sử dụng không thể dùng làm mặc định.\",\"A profile with revoked usage rights can't be used as the default.\",\"已撤回使用权的档案不能设为默认档案。\"],\n    [\"validation.payload_05\",\"Chỉ hồ sơ cần xác nhận quyền sử dụng mới có thông tin xác nhận quyền.\",\"Usage-rights confirmation applies only to profiles that require it.\",\"仅需确认使用权的档案才可填写使用权确认信息。\"],\n    [\"validation.payload_06\",\"Loại lời thoại không hợp lệ.\",\"Script type is invalid.\",\"台词类型无效。\"],\n    [\"validation.payload_07\",\"Nhịp đọc cần là số nguyên từ 80 đến 240 từ mỗi phút.\",\"Reading pace must be a whole number between 80 and 240 words per minute.\",\"语速必须为 80 至 240 词/分钟之间的整数。\"],\n    [\"validation.payload_08\",\"Bộ lọc trạng thái không hợp lệ.\",\"Status filter is invalid.\",\"状态筛选条件无效。\"],\n    [\"feedback.filtered\",\"Đã áp dụng bộ lọc.\",\"Filters applied.\",\"已应用筛选条件。\"],",
+      "signals": [
+        "[\"validation."
+      ]
+    },
+    {
+      "id": "lane-0",
+      "file": "static/portal/portal-i18n.js",
+      "owner_start": "  const VOICE_STUDIO_UI_COPY_ROWS = [",
+      "owner_end": "    VOICE_STUDIO_UI_COPY_ROWS.forEach",
+      "before": "    [\"lane.description\",\"Giọng mặc định dùng nhanh, giọng đã lưu dùng lại, còn thêm giọng chỉ mở khi hệ thống xác nhận đủ quyền. Mỗi lựa chọn đều giữ nguyên trạng thái thật của máy chủ.\",\"Use a default voice for a quick start, reuse a saved voice, or add a voice only when the server confirms the required rights. Every choice keeps the server's real state.\",\"使用默认语音快速开始、重复使用已保存的语音，或仅在服务器确认使用权后添加语音。每个选项都保留服务器真实状态。\"],",
+      "after": "    [\"lane.description\",\"Chọn giọng mặc định, giọng đã lưu hoặc tìm hiểu cách thêm giọng.\",\"Choose a default voice, reuse a saved voice, or see how to add a voice.\",\"选择默认语音、重复使用已保存的语音，或了解如何添加语音。\"],",
+      "signals": [
+        "\"Chọn giọng mặc định, giọng đã lưu hoặc tìm hiểu cách thêm giọng.\"",
+        "\"Choose a default voice, reuse a saved voice, or see how to add a voice.\"",
+        "\"选择默认语音、重复使用已保存的语音，或了解如何添加语音。\""
+      ]
+    },
+    {
+      "id": "lane-1",
+      "file": "static/portal/portal-i18n.js",
+      "owner_start": "  const VOICE_STUDIO_UI_COPY_ROWS = [",
+      "owner_end": "    VOICE_STUDIO_UI_COPY_ROWS.forEach",
+      "before": "    [\"lane.saved.description\",\"Dùng lại hồ sơ đã được máy chủ xác nhận thuộc tài khoản của bạn.\",\"Reuse profiles the server has confirmed belong to your account.\",\"重复使用服务器确认属于您账户的档案。\"],",
+      "after": "    [\"lane.saved.description\",\"Xem các hồ sơ giọng đã lưu trong tài khoản của bạn.\",\"View the voice profiles saved in your account.\",\"查看保存在您账户中的语音档案。\"],",
+      "signals": [
+        "\"Xem các hồ sơ giọng đã lưu trong tài khoản của bạn.\"",
+        "\"View the voice profiles saved in your account.\"",
+        "\"查看保存在您账户中的语音档案。\""
+      ]
+    }
+  ],
+  "added_rows": [
+    {
+      "key": "customerVoiceStudio.validation.label_01",
+      "vi": "Từ khóa",
+      "en": "Keyword",
+      "zh": "关键词"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_02",
+      "vi": "Tên hồ sơ",
+      "en": "Profile name",
+      "zh": "档案名称"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_03",
+      "vi": "Loại hồ sơ",
+      "en": "Profile type",
+      "zh": "档案类型"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_04",
+      "vi": "Ngôn ngữ",
+      "en": "Language",
+      "zh": "语言"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_05",
+      "vi": "Cách thể hiện",
+      "en": "Delivery style",
+      "zh": "表达方式"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_06",
+      "vi": "Ngữ cảnh sử dụng",
+      "en": "Usage context",
+      "zh": "使用场景"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_07",
+      "vi": "Xác nhận quyền sử dụng",
+      "en": "Usage-rights confirmation",
+      "zh": "使用权确认"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_08",
+      "vi": "Ghi chú xác nhận quyền",
+      "en": "Rights confirmation note",
+      "zh": "使用权确认说明"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_09",
+      "vi": "Dự án liên kết",
+      "en": "Linked project",
+      "zh": "关联项目"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_10",
+      "vi": "Đề cương nội dung liên kết",
+      "en": "Linked content brief",
+      "zh": "关联内容提纲"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_11",
+      "vi": "Tên lời thoại",
+      "en": "Script title",
+      "zh": "台词名称"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_12",
+      "vi": "Loại lời thoại",
+      "en": "Script type",
+      "zh": "台词类型"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_13",
+      "vi": "Người nghe",
+      "en": "Audience",
+      "zh": "听众"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_14",
+      "vi": "Lời thoại",
+      "en": "Script text",
+      "zh": "台词内容"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_15",
+      "vi": "Chỉ dẫn thể hiện",
+      "en": "Delivery notes",
+      "zh": "表达说明"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_16",
+      "vi": "Ghi chú phát âm",
+      "en": "Pronunciation notes",
+      "zh": "发音说明"
+    },
+    {
+      "key": "customerVoiceStudio.validation.label_17",
+      "vi": "Từ khóa tìm kiếm",
+      "en": "Search terms",
+      "zh": "搜索内容"
+    },
+    {
+      "key": "customerVoiceStudio.validation.template_line",
+      "vi": "{label} cần từ {minimum} đến {maximum} ký tự.",
+      "en": "{label} must be between {minimum} and {maximum} characters.",
+      "zh": "{label}长度须在 {minimum} 至 {maximum} 个字符之间。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.template_body",
+      "vi": "{label} tối đa {maximum} ký tự.",
+      "en": "{label} must be at most {maximum} characters.",
+      "zh": "{label}不能超过 {maximum} 个字符。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.template_reference",
+      "vi": "{label} không hợp lệ.",
+      "en": "{label} is invalid.",
+      "zh": "{label}无效。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.safety_01",
+      "vi": "Nội dung có ký tự không được hỗ trợ. Hãy xóa ký tự lạ rồi thử lại.",
+      "en": "This text contains unsupported characters. Remove unusual characters and try again.",
+      "zh": "内容中含有不支持的字符，请删除异常字符后重试。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.safety_02",
+      "vi": "Không nhập thông tin hoặc giấy tờ thanh toán tại đây.",
+      "en": "Don't enter payment details or payment documents here.",
+      "zh": "请勿在此输入付款信息或提交付款凭证。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.safety_03",
+      "vi": "Không nhập mật khẩu, mã xác minh, thông tin thẻ hoặc thông tin truy cập riêng tư tại đây.",
+      "en": "Don't enter passwords, verification codes, card details or private access information here.",
+      "zh": "请勿在此输入密码、验证码、银行卡信息或私密访问信息。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.safety_04",
+      "vi": "Không nhập yêu cầu bắt chước giọng của một người cụ thể.",
+      "en": "Don't request imitation of a specific person's voice.",
+      "zh": "请勿要求模仿特定人物的声音。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.tag_limit_01",
+      "vi": "Mỗi hồ sơ hoặc lời thoại được thêm tối đa 20 từ khóa.",
+      "en": "Each profile or script can have up to 20 keywords.",
+      "zh": "每个档案或台词最多可添加20个关键词。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_01",
+      "vi": "Loại hồ sơ không hợp lệ.",
+      "en": "Profile type is invalid.",
+      "zh": "档案类型无效。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_02",
+      "vi": "Xác nhận quyền sử dụng không hợp lệ.",
+      "en": "Usage-rights confirmation is invalid.",
+      "zh": "使用权确认无效。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_03",
+      "vi": "Hãy tự xác nhận quyền sử dụng hoặc chọn đã thu hồi, kèm ghi chú ít nhất 12 ký tự.",
+      "en": "Confirm your usage rights or choose revoked, and add a note of at least 12 characters.",
+      "zh": "请自行确认使用权或选择已撤回，并填写至少 12 个字符的说明。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_04",
+      "vi": "Hồ sơ đã thu hồi quyền sử dụng không thể dùng làm mặc định.",
+      "en": "A profile with revoked usage rights can't be used as the default.",
+      "zh": "已撤回使用权的档案不能设为默认档案。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_05",
+      "vi": "Chỉ hồ sơ cần xác nhận quyền sử dụng mới có thông tin xác nhận quyền.",
+      "en": "Usage-rights confirmation applies only to profiles that require it.",
+      "zh": "仅需确认使用权的档案才可填写使用权确认信息。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_06",
+      "vi": "Loại lời thoại không hợp lệ.",
+      "en": "Script type is invalid.",
+      "zh": "台词类型无效。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_07",
+      "vi": "Nhịp đọc cần là số nguyên từ 80 đến 240 từ mỗi phút.",
+      "en": "Reading pace must be a whole number between 80 and 240 words per minute.",
+      "zh": "语速必须为 80 至 240 词/分钟之间的整数。"
+    },
+    {
+      "key": "customerVoiceStudio.validation.payload_08",
+      "vi": "Bộ lọc trạng thái không hợp lệ.",
+      "en": "Status filter is invalid.",
+      "zh": "状态筛选条件无效。"
+    }
+  ],
+  "changed_rows": [
+    {
+      "key": "customerVoiceStudio.lane.description",
+      "before": {
+        "vi": "Giọng mặc định dùng nhanh, giọng đã lưu dùng lại, còn thêm giọng chỉ mở khi hệ thống xác nhận đủ quyền. Mỗi lựa chọn đều giữ nguyên trạng thái thật của máy chủ.",
+        "en": "Use a default voice for a quick start, reuse a saved voice, or add a voice only when the server confirms the required rights. Every choice keeps the server's real state.",
+        "zh": "使用默认语音快速开始、重复使用已保存的语音，或仅在服务器确认使用权后添加语音。每个选项都保留服务器真实状态。"
+      },
+      "after": {
+        "vi": "Chọn giọng mặc định, giọng đã lưu hoặc tìm hiểu cách thêm giọng.",
+        "en": "Choose a default voice, reuse a saved voice, or see how to add a voice.",
+        "zh": "选择默认语音、重复使用已保存的语音，或了解如何添加语音。"
+      }
+    },
+    {
+      "key": "customerVoiceStudio.lane.saved.description",
+      "before": {
+        "vi": "Dùng lại hồ sơ đã được máy chủ xác nhận thuộc tài khoản của bạn.",
+        "en": "Reuse profiles the server has confirmed belong to your account.",
+        "zh": "重复使用服务器确认属于您账户的档案。"
+      },
+      "after": {
+        "vi": "Xem các hồ sơ giọng đã lưu trong tài khoản của bạn.",
+        "en": "View the voice profiles saved in your account.",
+        "zh": "查看保存在您账户中的语音档案。"
+      }
+    }
+  ]
+}

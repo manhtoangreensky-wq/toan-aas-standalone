@@ -155,9 +155,9 @@ test('5. presentation copies BASE prerequisites and runs new test before shell s
   const pres = needJob(cur.jobs, 'presentation');
   assert.ok(pres.steps.startsWith(basePrereq), 'Presentation prerequisites must copy BASE exactly');
   const tail = parseSteps(pres.steps.slice(basePrereq.length));
-  assert.equal(tail.length, 2, 'Expected partition test step followed by shell invocation');
+  assert.equal(tail.length, 3, 'Expected partition test step, voice form copy regression step, and shell invocation');
   for (const s of tail) assert.ok(!/^(?:      - |        )(?:if|continue-on-error):/m.test(s), 'Step cannot skip');
-  assert.deepEqual(tail.map(findRun), ['node --test tests/webapp-presentation-partition.test.mjs', SHELL_CMD]);
+  assert.deepEqual(tail.map(findRun), ['node --test tests/webapp-presentation-partition.test.mjs', 'node --test tests/voice-studio-validation-locale.test.mjs tests/voice-studio-lane-natural-copy.test.mjs tests/voice-studio-form-copy-history.test.mjs\npython -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_studio_form_copy_historical.py', SHELL_CMD]);
 });
 
 test('6. actual script headers fail fast on false and failing pipeline without sentinel', () => {

@@ -1,5 +1,31 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc hiện hành04/12 — biểu mẫu giọng nói và thẻ chọn giọng
+
+PR859 đã phát hành tại `7307323b5e92f6457ebed209b96af6b6ecd23989`,
+CI47226315425 đủ4job,18trang/456bản ghi và474ảnh hiện hành hợp lệ;
+deploy47232548069 Web-only đạt. Bằng chứng và giới hạn chi tiết:
+`docs/reports/voice-studio-detail-release-20261204.md`.
+Các đoạn dưới ghi06D1chưapháthành là lịch sử trước mốc này.
+
+Ứng viên kế tiếp chỉ sửa lời nhắc biểu mẫu và hai mô tả chọn giọng:
+17nhãn cố định,33hàngVI/EN/ZH và16biểu thức thông báo trong8hàm.
+19vị trí truyền nhãn, điều kiện nhận dữ liệu, chuẩn hóa, giới hạn,
+quyền và payload giữ nguyên; nội dung khách nhập không bị dịch.
+Ứng dụng vật lý có36ca kiểm đạt, không phải chỉ bản đề xuất trong RAM.
+
+Kiểm ứng dụng thật với dữ liệu tạm đã đi qua12tổ hợpVI/EN/ZH×sáng/tối
+×390/1280: nhập tên quá ngắn nhận đúng ngôn ngữ, không tràn ngang;
+ô nhập16pxtrên390 và15pxtrên1280. Một hồ sơ giả đã lưu và đọc lại đúng
+tên/cách thể hiện; không có thao tác dữ liệu production.
+Không dùng kiểm hồ sơ này để khẳng định đã tạo âm thanh.
+
+Lượt xem phát hiện ba thẻ chọn giọng nền trắng/chữ sáng. Antigravity
+đã sửa hai rule màu/cỡ chữ theo theme, đủ12tổ hợp cho contrast nhỏ
+nhất12,35:1sáng/13,90:1tối và mô tả/hành động12px. Dòng chữ nhỏ trên
+rail được xử lý riêng theo spec06E1; không đổi nền/bố cục/motion.
+CI/merge/deploy/live của đợt biểu mẫu vẫn là cổng riêng chưa hoàn tất.
+
 ## Hồ sơ giọng đọc — phát hành857 và ứng viên chi tiết06D1
 
 Ngày04/12, CI47211501090 đã qua toàn172lệnh giao diện trênHEADeeb:

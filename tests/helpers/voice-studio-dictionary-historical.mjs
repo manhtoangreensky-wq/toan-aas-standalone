@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { I18N_RECORDS } from "./voice-studio-detail-clarity-historical.mjs";
 import { RECORDS as CUE_RECORDS } from "./voice-studio-cue-copy-historical.mjs";
+import { voiceStudioFormCopyHistoricalSnapshot } from "./voice-studio-form-copy-historical.mjs";
 
 const FAIL = "VOICE-STUDIO-DICTIONARY-HISTORY-06D2A";
 const PREFIX = "customerVoiceStudio.";
@@ -53,6 +54,7 @@ function collectGroupEntries(entries, keyMap, groupName) {
  */
 export function voiceStudioDictionaryHistoricalSnapshot(entries, locale) {
   assert(Array.isArray(entries) && LOCALES.includes(locale), `${FAIL}: invalid snapshot input`);
+  entries = voiceStudioFormCopyHistoricalSnapshot(entries, locale);
   for (const row of entries) {
     assert(Array.isArray(row), `${FAIL}: malformed dictionary entry`);
   }

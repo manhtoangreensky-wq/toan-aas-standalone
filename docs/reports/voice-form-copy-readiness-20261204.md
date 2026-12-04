@@ -1,0 +1,93 @@
+# Biểu mẫu giọng nói — báo cáo trước phát hành04/12/2026
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+TASK=VOICE-STUDIO-FORM-COPY-20261204 /06E1
+BASE_SHA=7307323b5e92f6457ebed209b96af6b6ecd23989
+BRANCH=codex/voice-validation-lane-copy-20261204
+TRACKER=Issue689;contract7396664183;readability7398421503
+STATUS=LOCAL_UI_VERIFIED_RELEASE_GATES_OPEN
+
+## Kết quả người dùng
+
+Lời nhắc kiểm tra form cóVI/EN/ZH, các mô tả chọn giọng ngắn và tự
+nhiên hơn. Thẻ chọn giọng đọc rõ ở sáng/tối thay vì chữ nhạt trên nền
+trắng. Không thay điều kiện nhập liệu, quyền, payload, URL hoặc engine.
+
+Ứng dụng đổi đúng hai tệpJS theo4record Antigravity và CSS cục bộ cho
+rail. 19callsite/normalization/guard/catch/payload giữ;33cataloguerow
+mới/2lanerow được đối chiếu fixture đóng băng35230byte.
+Nội dung khách và unknownlabel không qua dịch.
+
+## Bằng chứng không trùng lặp
+
+| Cổng | Kết quả thực tế |
+|---|---|
+| RED biểu mẫu |36test,11PASS25copyFAIL,917,2738ms |
+| GREEN vật lý |36PASS0FAIL825,4812ms |
+| Lịch sử mớiJS |8PASS0FAIL3210,0423ms;helper279/test256nonblank |
+| Lịch sử mớiPython |7PASS0FAIL28,96s;helper276/test254nonblank |
+| Exact transfer | R1+R1A+R2helper/testkhớp;appBASE+exact4record |
+| Hiệu năng so lịch sửJS |3calls/source,medianBASE8,1982ms/candidate10,6638ms;outputBASEexact |
+| OldconsumerNode |22/23trướcfixerrortype;Antigravityhookfix→focused4/4đạt |
+| OldconsumerPython |84PASS8,68s |
+| Detail/locale |40PASS+1TEMPfail;focusedhostTEMPcase1PASS,khôngsửatest |
+| Voicefeedback/label/clarity |28PASS1363,2868ms |
+| Pythoncontracts/history/portability |14PASS5,62s |
+| Partition CI contract |6PASS792,2961ms;172lệnhcũgiữ;4jobs45phút |
+
+Không cộng các nhóm có thể giao nhau thành tổng “tất cả test”.
+Sai lệch spec/alias/guardplacement của người điều phối được phân biệt
+với lỗi codeworker. Không tự sửa source ứng dụng; proposal được áp
+nguyên văn. Bộ so cũ không đổihash/BASE/assertion/fixture kỳ vọng.
+
+## Giao diện thật và chức năng
+
+Ứng dụng trênloopback, tài khoản/SQLite/tệp giả riêng, không nguồn
+dữ liệu production.12tổhợpVI/EN/ZH×sáng/tối×390/1280:
+
+- Nhập tên1ký tự nhận đúng thông báo2–180ký tự theo ngôn ngữ.
+- Không tràn ngang;ô nhập16pxtrên390/15pxtrên1280.
+- Thẻ chọn giọnggiữ3href/thứtự;description/action12px;
+  contrast nhỏ nhất12,3516:1sáng/13,9028:1tối.
+- Bấm nhãn tên profilefocusđúngtitle, outline solid;Tab giữa thẻ có ring.
+- Console error/warn của tab kiểm trống sau tương tác.
+- Một hồ sơ giả đã POSTlưu→GETchi tiết→hiển thị đúngtên/cách thể hiện,
+  gồmTikTok/Facebook;khôngđổinộidungkhách.
+- Thử lời thoại chưa đủ trường chỉ hiện hướng dẫn bắt buộc, không tạo
+  lời thoại hoặc âm thanh.
+
+Native phát hiện thêm dòngkicker11px/màuchìm trênrail. AntigravityR1A
+font12đúngnhưngrulechungghiđèmàu;R2sửaduy nhấtselector6-class.
+Gatekicker4tổhợpsáng/tối×390/1280đạt,màutheorailtext;contrast
+đốihaigradientendpointđãcompose:7,0392/17,3455sáng,
+14,4376/18,0159tối.12cardcasesgiữnguồnkhôngchạylại.
+HostthửđãSTOPexit0,blocked{};khôngprovider/payment/jobrequests.
+Hai lỗi điều khiển browser do DOM thay lúcfill/click đã được đọc lại
+trạng thái rồi tiếp tục đúngcase,chưađạtthìkhôngtínhPASS.
+
+Không nhận đã kiểm mọi điều kiện validator bằngbrowser: các safety/
+precedence/payload/unknownlabel được kiểm bằngtest runtimeJS thật.
+Không nhậnprovider/Bot/tạoâmthanh/LIVE từ hồ sơ giả.
+
+## Ba phần trước push
+
+1. Vận hành: `TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md`, phân biệt runtime
+   PR859 với ứng viên biểu mẫu.
+2. Đối chiếu gốc: `TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md`, nguồn
+   `docs/migration/VOICE_STUDIO_CONTRACT.md`; không thêm chức năng giả.
+3. Tester: `KIEM-THU/PHIEN-VOICE-FORM-COPY-20261204.md`,VF01–11;
+   trackerIssue689duynhất,khôngtạoissue/projecttrùng.
+
+Reviewđộclập không cóCritical/Important choJS/i18n/hook vàhaiCSSrule
+thẻ. Metadata/provenance phải refresh bằngsốđo thật trướcpush.
+CI4job/474ảnh,merge,deployment,runtime/live còn gate riêng.
+
+PROTECTED_COMPARATORS=Auth/backend/API/renderer/motion/Bot/SubDubdiff0;
+fixturecũgiữ;guard/payload/19callsPASS.
+PROVIDER_CALLS=0
+WALLET_MUTATIONS=0
+PRODUCTION_DATA_MUTATIONS=0
+DEPLOY=NO
+LIVE_PASS=NOT_TESTED
+WHOLE_GOAL_COMPLETE=false
