@@ -142,3 +142,38 @@ Every executed harness reported zero external socket attempts and temp cleanup.
 
 FullCI must rerun on the corrected exact head. Prior first-head failures and
 skipped gates remain historical evidence, not relabeled PASS.
+
+## Second fullCI — source passed realtime; Tester metadata corrected
+
+FullCI47375859712onheadedf89319: bothpresentationgroupsSUCCESS. Verify passed
+all realtime regression groups (including five locally persistent-mode
+failures), executable extension, pinned Bot acceptance, shared contracts,
+route/safety/R37–40 and Composer. Critical then stopped at1FAIL/295PASS
+because measured case registry had2607lines while its metadata recorded2593.
+Browser/authQA afterward SKIPPED, notPASS; no merge/deploy.
+
+Coordinator reproduced exact metadata test RED1fail0.83s, then reused existing
+portable refresh utility. Only9measurement values(lines/bytes/SHA256) in three
+existing document rows changed; identity/history/date/remote/safety fields
+remain exact, source/runtime/tests/workflows unchanged. No new repair code.
+Same metadata+LF tests2PASS0.74s. Entire Tester suite32PASS/1FAIL on Windows
+at POSIX mode0600vs0666, unchanged security assertion; not relaxed.
+
+Fresh complete critical list from unchanged workflow,52selectors, returned
+448PASS/1FAIL/17dependencywarnings175.06s, with only the same Windows POSIX
+file-mode mismatch. Every invocation used temporarySQLite/external-socket
+guard and reported0externalattempts. No actual GitHub issue was created by
+the Tester simulated-write case. Linux CI on the same prior source had passed
+this mode case before its later metadata failure. Full new-head Linux CI
+is still required; do not label local449green or skip/modify the security test.
+
+Five earlier local socket/context failures were subsequently compared on
+immutableBASEdbfb7b6f/CANDedf89319 temporary snapshots with SQLite connects
+confined to each QAroot. Both5FAIL/same5nodeIDs/call/exceptions;5relevant files
+byte-identical;NEW_FAILURES0 for that5case/persistent-harness comparison only.
+BothDBdeny/networkdeny0; exact owned snapshots/syntheticDB removed after JSON
+evidence saved. No unset-DB workaround or default/user database access.
+
+Current runtime artifact remains4a63ce04…dbeaabe, since this correction changes
+metadata/report only. Same PR863, same runtime delta, no provider/engine/route/
+wallet/ENV/permission changes. Provenance refreshed mechanically after commit.
