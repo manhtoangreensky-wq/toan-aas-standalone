@@ -1,5 +1,31 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub05/12 — lỗi kết nối không đồng nghĩa đã đăng xuất
+
+Ứng viên trên `codex/subdub-auth-read-status-20261205`, BASE
+`e5d29572d47f328ac820634005bc07910cff8266`, chưa merge/deploy.
+VPS đối chiếu20:12:04UTC04/12 vẫn chạy BASE; Bot/worker không đổi,
+ba dịch vụ active/running và NRestarts0. Không tải lại tab/chia sẻ đang chờ.
+
+Hiện trạng trước sửa: HTTP503 hoặc mất mạng lúc mở Studio có thể bị
+chuyển nhầm về login. Đây là lỗi UI đã tái hiện, không phải bằng chứng
+cookie thực sự hết hạn hoặc nguyên nhân lần thoát trước của Owner.
+Ứng viên giữ trạng thái “chưa kiểm tra được” khi auth gặp lỗi kết nối,
+JSON lỗi/rỗng; không mở capture/phiên và cho thử lại bằng Start.
+401/403 hoặc bootstrap xác nhận đã đăng xuất vẫn chuyển login;
+không bỏ auth/CSRF/expiry, không giữ quyền hay số dư giả.
+Lỗi riêng khi đọc ví vẫn báo chưa đọc được số dư, không thành lỗi login.
+
+Mã chạy chỉ thêm18dòng trong một client; không đổi backend, route,
+engine/provider, quy tắc ví, ENV hoặc workflow. Test mới14ca dùng IIFE
+thật với HTTP/capture giả; lệnh CI cũ nhận test qua một import.
+Nhánh thật trước sửa15PASS11assertionFAIL; sau sửa nhóm4file69PASS0FAIL
+375.1021ms, test riêng14PASS0FAIL256.9506ms. Đây không phải audio/LIVE.
+Dữ liệu/bảng/khách/giá không được đọc hoặc đếm lại trong đợt UI này.
+Nguồn case: `KIEM-THU/PHIEN-RT-AUTH-READ-STATUS-20261205.md`;
+báo cáo: `docs/reports/SUBDUB_AUTH_READ_STATUS_20261205.md`.
+Chỉ phát hành sau CI và gate bảo toàn phiên hiện tại; toàn goal còn mở.
+
 ## Mốc hiện hành04/12 — biểu mẫu giọng nói và thẻ chọn giọng
 
 PR859 đã phát hành tại `7307323b5e92f6457ebed209b96af6b6ecd23989`,

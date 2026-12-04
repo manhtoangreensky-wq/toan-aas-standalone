@@ -2605,3 +2605,17 @@ Phiên nguồn: [RT-EXTENSION-PLAYBACK](PHIEN-RT-EXTENSION-PLAYBACK-20261204.md)
 | RTPLAY-PROTECTED | chặn-bán-hàng | PCM/replay/ACK/Stop authority/ZIP | Bảy helper exact,9archiveentries exact | Scope comparator/legacy executable suite |
 | RTPLAY-DELIVERY | nặng | CI→merge/tree→Webonly→archive hash | Bằng chứng từng gate | PENDING |
 | RTPLAY-LIVE | nặng | Extension đã cài, audio thật và controls | Output/nghe/latency/receipts riêng | NOT_RUN |
+
+## RT-AUDIO-CLARITY — auth-read status05/12, Issue675
+
+Phiên nguồn: [RT-AUTH-READ-STATUS](PHIEN-RT-AUTH-READ-STATUS-20261205.md).
+Sửa case tại bảng nguồn này trước; không tạo checklist sản phẩm cạnh tranh.
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTAR-TRANSIENT | nặng | 503cold/warm,networkcold/warm,429,JSONparseerror | Báo chưa kiểm tra được,không login/capture/session;Start dùng lại | 6ca actualIIFE |
+| RTAR-REJECTION | chặn-bán-hàng | 401/403 và signedoutbootstrap sau lỗi | Giữ login/thẩm quyền;bootstrap không gọi lạiauth | 3ca actualIIFE |
+| RTAR-WALLET | nặng | Auth200 rồi riêngwalletnetworkfail | Báo số dư chưa biết,không nhầm login | 1ca actualIIFE |
+| RTAR-RETRY | nặng | Sau503/network,Start tiếp theo với auth hợp lệ | CùngVM,khôngreload;đến fakecapture1lần/session0 | 2ca actualIIFE |
+| RTAR-SHAPE | nặng | Auth200 JSONnull/thiếuaccount | Giữ unknown,không login/capture/session | 2ca actualIIFE |
+| RTAR-DELIVERY | nặng | Exact-headCI rồi gate runtime riêng | Không ngắt phiên đang chờ;không nhận unit là LIVE | PENDING |
