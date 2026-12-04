@@ -20,6 +20,21 @@ thay engine/quyền. Bộ so lịch sử chỉ đảo delta hữu hạn, không 
 fixture/hash/BASE/assertion gốc. Không dọn mã/dependency ngoài scope.
 Phát hành ứng viên biểu mẫu còn phải qua CI/runtime/live đúng revision.
 
+## SubDub — pending-Start cancellation, 04/12/2026
+
+Nguồn gốc: `docs/reports/SUBDUB-LIVE-20261130.md` điều kiện Stop;
+`docs/reports/SUBDUB_CAPTURE_ADMISSION_20261202.md`.
+
+| Yêu cầu gốc | Bằng chứng trước sửa | Candidate hẹp |
+|---|---|---|
+| Không mở phiên trước capture grant | PR848/860 giữ admission sau native grant | Giữ constraints/body/token/PCM; fence grant sau Cancel |
+| Stop đúng vòng đời | Actual main IIFE17cases14 assertionfail/3preservationpass | Retire attempt, caller không đợi native promise; successor được giữ |
+| Trạng thái thật | HTTP200 không đủ chứng minh ended | Cleanup exact ID/CSRF, kiểm JSON; unknown giữ chốt |
+| Giọng Việt/chất lượng/latency | Live cũ chỉ từng phần, Owner hiện không thấy chooser | Không dùng72client/10browser tổng hợp để nhận native/LIVE pass |
+
+Giữ nguyên gate nghĩa/âm lượng/phụ đề/đổi giọng/stability/export của Issue675.
+Không thêm capture mode, extension hoặc backend trong correction này.
+
 ## Chi tiết hồ sơ giọng đọc06D1 — đối chiếu sauPR857
 
 Yêu cầu “CI/ảnh/đăng nhập đầy đủ trên đúng bản” chưa đạt ở

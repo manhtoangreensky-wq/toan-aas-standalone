@@ -23,6 +23,8 @@
     accountLoaded: false,
     accountPromise: null,
     startPromise: null,
+    startAttempt: null,
+    pendingAdmission: null,
     stopPromise: null,
     captureHealth: null,
     captureTimer: null,
@@ -258,8 +260,10 @@
     }
   }
 
-  async function refreshAccountAndWallet(studioEl) {
+  async function refreshAccountAndWallet(studioEl, attempt) {
     if (STATE.accountLoaded) {
+      if (attempt && STATE.startAttempt !== attempt) return;
+      if (!attempt && (STATE.startAttempt || STATE.pendingAdmission)) return;
       applyAccountStateToStudio(studioEl);
       return;
     }
@@ -267,6 +271,8 @@
       STATE.accountPromise = loadAccountAndWalletOnce();
     }
     await STATE.accountPromise;
+    if (attempt && STATE.startAttempt !== attempt) return;
+    if (!attempt && (STATE.startAttempt || STATE.pendingAdmission)) return;
     applyAccountStateToStudio(studioEl);
   }
 
@@ -457,9 +463,81 @@
     } catch (_) {}
   }
 
+  function releasePendingCapture(attempt) {
+    const stream = attempt.stream;
+    attempt.stream = null;
+    if (stream) stream.getTracks().forEach((track) => {
+      try { track.stop(); } catch (_) {}
+    });
+  }
+
+  function renderPendingAdmission(studioEl) {
+    const pending = STATE.pendingAdmission;
+    if (!pending || !pending.cancelled) return false;
+    STATE.lastStatus = pending.outcomeUnknown
+      ? "Đã dừng thu âm. Kết quả tạo phiên chưa xác định; cần xác minh trước khi mở phiên mới."
+      : pending.cleanupFailed
+      ? "Chưa xác nhận kết thúc yêu cầu đã hủy. Bấm Dừng để thử xác nhận lại; chưa mở phiên mới."
+      : "Đã hủy thao tác. Đang chờ xác nhận yêu cầu trên máy chủ; chưa mở phiên mới.";
+    const startBtn = studioEl.querySelector("[data-lt-start]");
+    const stopBtn = studioEl.querySelector("[data-lt-stop]");
+    if (startBtn) { startBtn.hidden = false; startBtn.disabled = true; }
+    if (stopBtn) { stopBtn.hidden = !pending.sessionId; stopBtn.textContent = "■ Thử dừng lại"; }
+    updateStage(studioEl);
+    return true;
+  }
+
+  function finishCanceledAdmission(attempt, studioEl, message) {
+    if (STATE.pendingAdmission !== attempt) return;
+    STATE.pendingAdmission = null;
+    STATE.lastStatus = message;
+    const startBtn = studioEl.querySelector("[data-lt-start]");
+    const stopBtn = studioEl.querySelector("[data-lt-stop]");
+    if (startBtn) startBtn.disabled = false;
+    if (stopBtn) stopBtn.hidden = true;
+    updateStage(studioEl);
+  }
+
+  function closeAbandonedAdmission(attempt, studioEl) {
+    if (attempt.cleanupPromise) return attempt.cleanupPromise;
+    if (!attempt.sessionId) {
+      renderPendingAdmission(studioEl);
+      return Promise.resolve();
+    }
+    attempt.cleanupPromise = (async () => {
+      try {
+        const response = await fetch(`/api/v1/live-translate/sessions/${encodeURIComponent(attempt.sessionId)}/stop`, {
+          method: "POST", credentials: "include",
+          headers: attempt.csrfToken ? { "X-CSRF-Token": attempt.csrfToken } : {},
+        });
+        const result = response.ok ? await response.json() : null;
+        if (!result || result.ok !== true || result.state !== "ended") {
+          throw new Error("Unconfirmed canceled admission");
+        }
+        finishCanceledAdmission(attempt, studioEl, "Đã hủy yêu cầu và xác nhận kết thúc phiên chưa bắt đầu.");
+      } catch (_) {
+        attempt.cleanupFailed = true;
+        renderPendingAdmission(studioEl);
+      }
+    })().finally(() => { attempt.cleanupPromise = null; });
+    return attempt.cleanupPromise;
+  }
+
   function stopStudioSession(studioEl, { userInitiated = true } = {}) {
     if (STATE.stopPromise) return STATE.stopPromise;
-    STATE.stopPromise = performStudioStop(studioEl, userInitiated).finally(() => {
+    const attempt = STATE.startAttempt;
+    if (attempt && !attempt.handedOff) {
+      attempt.cancelled = true;
+      STATE.startAttempt = null;
+      STATE.startPromise = null;
+      attempt.cancel();
+      releasePendingCapture(attempt);
+    }
+    const pending = STATE.pendingAdmission;
+    const operation = pending && pending.cancelled && pending.sessionId
+      ? closeAbandonedAdmission(pending, studioEl)
+      : performStudioStop(studioEl, userInitiated);
+    STATE.stopPromise = operation.finally(() => {
       STATE.stopPromise = null;
     });
     return STATE.stopPromise;
@@ -526,32 +604,58 @@
     updateStage(studioEl);
     STATE.accountLoaded = false;
     refreshAccountAndWallet(studioEl);
+    renderPendingAdmission(studioEl);
   }
 
   function startStudioSession(studioEl) {
     if (STATE.stopPromise) return STATE.stopPromise;
     if (STATE.startPromise || STATE.active) return STATE.startPromise;
+    if (STATE.pendingAdmission) {
+      renderPendingAdmission(studioEl);
+      return Promise.resolve();
+    }
     const startBtn = studioEl.querySelector("[data-lt-start]");
+    const stopBtn = studioEl.querySelector("[data-lt-stop]");
     if (startBtn) startBtn.disabled = true;
-    STATE.startPromise = startStudioSessionAttempt(studioEl)
+    if (stopBtn) { stopBtn.hidden = false; stopBtn.textContent = "Hủy chờ bắt đầu"; }
+    let cancel;
+    const cancelledPromise = new Promise((resolve) => { cancel = resolve; });
+    const attempt = { cancelled: false, cancel, stream: null, sessionId: null };
+    STATE.startAttempt = attempt;
+    const work = startStudioSessionAttempt(studioEl, attempt)
       .catch(() => {
+        if (STATE.startAttempt !== attempt) {
+          if (STATE.pendingAdmission === attempt) {
+            attempt.outcomeUnknown = !attempt.sessionId;
+            attempt.cleanupFailed = Boolean(attempt.sessionId);
+            renderPendingAdmission(studioEl);
+          }
+          return;
+        }
+        if (STATE.pendingAdmission === attempt) STATE.pendingAdmission = null;
         STATE.lastStatus = "Kết nối bị gián đoạn. Vui lòng thử lại.";
         updateStage(studioEl);
       })
+      .finally(() => { releasePendingCapture(attempt); });
+    STATE.startPromise = Promise.race([work, cancelledPromise])
       .finally(() => {
+        if (STATE.startAttempt !== attempt) return;
+        STATE.startAttempt = null;
         STATE.startPromise = null;
         if (startBtn && !STATE.active) startBtn.disabled = false;
+        if (stopBtn && !STATE.active) stopBtn.hidden = true;
       });
     return STATE.startPromise;
   }
 
-  async function startStudioSessionAttempt(studioEl) {
+  async function startStudioSessionAttempt(studioEl, attempt) {
     // Unlock audio context synchronously on user gesture so delayed TTS playback works smoothly
     ensurePlaybackCtxUnlocked();
 
     // A prior failed wallet read must be retryable without reloading the page.
     STATE.accountLoaded = false;
-    await refreshAccountAndWallet(studioEl);
+    await refreshAccountAndWallet(studioEl, attempt);
+    if (STATE.startAttempt !== attempt) return;
 
     const mode = studioEl.querySelector("[data-lt-mode]")?.value || "LIVE_DUB_BILINGUAL";
     const sourceLang = studioEl.querySelector("[data-lt-source-lang]")?.value || "auto";
@@ -598,14 +702,20 @@
         systemAudio: "include",
       });
     } catch (err) {
+      if (STATE.startAttempt !== attempt) return;
       STATE.lastStatus = "Bạn đã đóng cửa sổ chọn Tab Chrome.";
       updateStage(studioEl);
       return;
     }
 
+    attempt.stream = stream;
+    if (STATE.startAttempt !== attempt) {
+      releasePendingCapture(attempt);
+      return;
+    }
     const audioTracks = stream.getAudioTracks();
     if (!audioTracks || audioTracks.length === 0) {
-      stream.getTracks().forEach((t) => t.stop());
+      releasePendingCapture(attempt);
       STATE.lastStatus =
         "Chưa nhận được âm thanh Tab! Vui lòng bấm Bắt đầu lại và bật nút 'Chia sẻ âm thanh thẻ' (Share tab audio).";
       updateStage(studioEl);
@@ -620,6 +730,8 @@
       updateStage(studioEl);
       const headers = { "Content-Type": "application/json" };
       if (STATE.csrfToken) headers["X-CSRF-Token"] = STATE.csrfToken;
+      attempt.csrfToken = STATE.csrfToken;
+      STATE.pendingAdmission = attempt;
       const createRes = await fetch("/api/v1/live-translate/sessions", {
         method: "POST",
         credentials: "include",
@@ -639,20 +751,41 @@
           const errJson = await createRes.json();
           msg = errJson.message || errJson.detail || msg;
         } catch (_) {}
+        if (STATE.startAttempt !== attempt) {
+          // These endpoint refusals occur before session creation; 5xx may not.
+          if ([401, 402, 403, 422].includes(createRes.status)) {
+            finishCanceledAdmission(attempt, studioEl, "Đã hủy yêu cầu; máy chủ từ chối tạo phiên.");
+          } else {
+            attempt.outcomeUnknown = true;
+            renderPendingAdmission(studioEl);
+          }
+          return;
+        }
+        if (STATE.pendingAdmission === attempt) STATE.pendingAdmission = null;
         STATE.lastStatus = `Bị từ chối (${createRes.status}): ${msg}`;
         updateStage(studioEl);
         return;
       }
       sess = await createRes.json();
+      attempt.sessionId = sess && typeof sess.session_id === "string" && sess.session_id.trim()
+        ? sess.session_id : null;
+      if (STATE.startAttempt !== attempt) {
+        releasePendingCapture(attempt);
+        attempt.outcomeUnknown = !attempt.sessionId;
+        await closeAbandonedAdmission(attempt, studioEl);
+        return;
+      }
+      if (!attempt.sessionId) throw new Error("Missing admission identity");
+      if (STATE.pendingAdmission === attempt) STATE.pendingAdmission = null;
     } finally {
-      if (!sess) stream.getTracks().forEach((track) => {
-        try { track.stop(); } catch (_) {}
-      });
+      if (!sess) releasePendingCapture(attempt);
     }
 
     STATE.sessionId = sess.session_id;
     STATE.streamToken = sess.stream_token;
     STATE.mediaStream = stream;
+    attempt.stream = null;
+    attempt.handedOff = true;
     if (audioTracks[0].readyState === "ended") {
       await stopStudioSession(studioEl, { userInitiated: false });
       STATE.lastStatus = "Chia sẻ âm thanh đã kết thúc. Bấm Bắt đầu để chọn lại Tab.";
@@ -663,10 +796,11 @@
     STATE.seqCounter = 0;
     let ackCount = 0;
     if (startBtn) startBtn.hidden = true;
-    if (stopBtn) stopBtn.hidden = false;
+    if (stopBtn) { stopBtn.hidden = false; stopBtn.textContent = "■ Dừng phiên dịch"; }
     if (exportBtn) exportBtn.hidden = false;
 
     audioTracks[0].onended = function () {
+      if (STATE.mediaStream !== stream) return;
       stopStudioSession(studioEl, { userInitiated: true });
     };
 
