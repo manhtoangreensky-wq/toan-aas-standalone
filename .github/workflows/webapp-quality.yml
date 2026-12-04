@@ -141,6 +141,7 @@ jobs:
           node --test tests/live-translate-wallet-readiness.test.mjs tests/live-translate-capture-admission.test.mjs tests/realtime-wallet-readiness-history.test.mjs
           node --test tests/live-translate-playback-lifecycle.test.mjs
           node --test tests/live-translate-capture-signal.test.mjs
+          node --test tests/live-translate-capture-cancel.test.mjs
           node --test tests/realtime-early-events-history.test.mjs
           node --test tests/bridge-wallet-read-identity-history.test.mjs
           node --test tests/realtime-export-history.test.mjs
