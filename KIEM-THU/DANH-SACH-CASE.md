@@ -2591,3 +2591,17 @@ Nguồn case và evidence: [phiên kiểm thử riêng](PHIEN-RT-EXPORT-MULTIWOR
 | RTSIG-UI | vừa | Oscillator qua WebAudio thật ở 390/1280 | 0→nonzero, Stop, không tràn/lỗi/request ngoài | [Phiên kiểm tra](PHIEN-RT-CAPTURE-SIGNAL-20261204.md) |
 | RTSIG-DELIVERY | nặng | Exact-head CI/merge/tree/Web-only deploy/runtime | Chỉ phạm vi client đã duyệt | PENDING |
 | RTSIG-LIVE | nặng | Kiểm nguồn audio thật trước retry provider | Chứng minh mẫu nguồn/context/track; không tự nhận full LIVE | PENDING |
+
+## RT-EXTENSION-PLAYBACK-20261204 — Issue675
+
+Phiên nguồn: [RT-EXTENSION-PLAYBACK](PHIEN-RT-EXTENSION-PLAYBACK-20261204.md).
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTPLAY-MUTE | nặng | Mute khi decode pending/đang phát/đã xếp lịch | Không audio cũ phát sau mute/unmute | Focused4behavioral cases, realDSP2mute cases |
+| RTPLAY-STOP | nặng | Stop force/failure, successor, stale ended | Không tiếng cũ; failedStop vẫn failure | FocusedStop/context cases |
+| RTPLAY-SOCKET | nặng | Oldsocket TTS/ACK rồi currentACK | Không tác động phiên kế; currentACK giữ | ReviewRED rồi regression |
+| RTPLAY-ORDER | nặng | Decode2xongtrước1; decoder throw | Phát theo arrival; lỗi không duck giả | Focusedorder/error cases |
+| RTPLAY-PROTECTED | chặn-bán-hàng | PCM/replay/ACK/Stop authority/ZIP | Bảy helper exact,9archiveentries exact | Scope comparator/legacy executable suite |
+| RTPLAY-DELIVERY | nặng | CI→merge/tree→Webonly→archive hash | Bằng chứng từng gate | PENDING |
+| RTPLAY-LIVE | nặng | Extension đã cài, audio thật và controls | Output/nghe/latency/receipts riêng | NOT_RUN |
