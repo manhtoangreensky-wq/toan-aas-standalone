@@ -9,6 +9,13 @@ Branch=codex/subdub-pending-capture-cancel-20261204.
 HEAD=commit containing this file; exact-head CI provenance on Issue675.
 TESTER_STATUS=READY_FOR_EXACT_HEAD_CI; whole goal remains incomplete.
 
+Superseding final count:18focused+54existingclient+30history+6partition=
+108pass0fail0skip1.1835091s,exit0. The18thcase catches background auth401
+refresh re-enabling heldStart afterCancel (RED17pass1assertionfail before
+two UI-application fences; no accountloader/notice/balance logic changed).
+Initial sandbox combined107/1 failed at GitBash launch, not assertion
+semantics; same suite outside sandbox108/108. Browser10cases rerun pass.
+
 ## Scope / ordered evidence
 
 - [x] Actual immutable main IIFE17cases14 expected assertion failures,

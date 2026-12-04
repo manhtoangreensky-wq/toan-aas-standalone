@@ -9,7 +9,7 @@ Candidate chỉ sửa Start đang chờ: nút Dừng hiện thành “Hủy ch�
 hủy giải phóng thao tác, late grant tự đóng track và không mở phiên.
 POST đã gửi thì đóng đúng mã phiên trả về; chỉ mở lại Start khi JSON
 xác nhận `ok=true/state=ended`. Unknown ID giữ chốt, không retry giả.
-Local71 test client/30 lịch sử/8 helper và10 ca browser390/1280px đạt;
+Local72 test client/30 lịch sử/6 CI partition/8 helper và10 ca browser390/1280px đạt;
 không lỗi trang/outbound/overflow. Không productionStart/provider/ví/ENV/
 engine/route. [Báo cáo](../docs/reports/SUBDUB_CAPTURE_CANCEL_20261204.md).
 Chưa merge/deploy candidate này; toàn goal live vẫn chưa nghiệm thu.

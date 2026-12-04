@@ -8,7 +8,7 @@ function deferred(){let resolve,reject;const promise=new Promise((a,b)=>{resolve
 const reply=(data,status=200)=>({ok:status===200,status,json:async()=>data});
 function fixture({readinessPending=false,admissionPending=false,jsonPending=false,stopStatus=200,admissionStatus=200,jsonThrows=false,stopState="ended",sessionId="synthetic-session"}={}){
  const ready=deferred(),admission=deferred(),json=deferred(),nodes=new Map(),calls=[],pickers=[],sockets=[],streams=[];
- let stopHttp=stopStatus;
+ let stopHttp=stopStatus,authHttp=200;
  const ui={querySelector(selector){
   if(!nodes.has(selector))nodes.set(selector,{hidden:false,disabled:false,textContent:"",innerHTML:"",value:"",options:[],
    classList:{add(){},toggle(){}},appendChild(value){this.options.push(value);}});
@@ -19,7 +19,7 @@ function fixture({readinessPending=false,admissionPending=false,jsonPending=fals
   calls.push({url,opts});
   if(url.endsWith("/auth/me")){
    if(readinessPending)await ready.promise;
-   return reply({data:{csrf_token:"synthetic",account:{id:"synthetic",role:"user",telegram_linked:true}}});
+   return reply({data:{csrf_token:"synthetic",account:{id:"synthetic",role:"user",telegram_linked:true}}},authHttp);
   }
   if(url.endsWith("/core/status"))return reply({ok:true,data:{bridge_configured:true}});
   if(url.endsWith("/wallet"))return reply({ok:true,data:{balance_xu:25}});
@@ -55,6 +55,7 @@ function fixture({readinessPending=false,admissionPending=false,jsonPending=fals
   status:()=>ui.querySelector("[data-lt-status]").textContent,
   ready:()=>ready.resolve(),admit:()=>admission.resolve(),json:()=>json.resolve(),
   stopHttp(value){stopHttp=value;},
+  authHttp(value){authHttp=value;},
  };
 }
 test("pending picker exposes a cancel control before any session",async()=>{
@@ -171,4 +172,11 @@ test("canceled success without a valid session ID has no pretend Stop retry targ
  assert.match(f.status(),/chưa xác định|cần xác minh/i);f.start();await flush();
  assert.equal(f.pickers.length,1);
  assert.equal(f.calls.filter(c=>c.url.endsWith("/stop")).length,0);
+});
+test("late account refresh cannot re-enable Start while canceled admission is unresolved",async()=>{
+ const f=fixture({admissionPending:true}),p=f.start();await flush();f.grant();await flush();
+ f.authHttp(401);await f.stop();await flush();await p;
+ assert.equal(f.ui.querySelector("[data-lt-start]").disabled,true);
+ f.start();await flush();assert.equal(f.pickers.length,1);
+ f.admit();await flush();
 });

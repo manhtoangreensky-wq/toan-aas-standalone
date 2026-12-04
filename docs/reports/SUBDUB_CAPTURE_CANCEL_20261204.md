@@ -76,6 +76,23 @@ partition6pass724.516ms and focused17pass163.8104ms; new workflow parsed
 with one fail-closed job/no continue-on-error. No product source changed.
 Require all four original jobs plus new focused gate on corrected exacthead.
 
+## Final pending-control ownership edge
+
+ActualIIFE exposed background account refresh after Cancel with auth401
+re-enabling Start while canceled POST unresolved:18cases17pass1assertionfail,
+0setup errors,exit1,211.2492ms. Two UI-application fences now skip unowned
+background refresh while startAttempt/pendingAdmission owns controls.
+Auth loader/account notice/balance computation byte-exact; no auth policy edit.
+Fresh combined108pass0fail0skip1183.5091ms,exit0 (18focused+54client+
+30history+6partition). Earlier sandbox107pass1fail was GitBash launch failure
+3221225794; no test change, identical suite outside sandbox passed.
+Browser10cases rerun0errors/outbound/overflow;11definitions/3fragments/
+12protected paths exact. No production Start/provider calls.
+Independent follow-up reviewed the two guards, explicitly checked current
+Start and initial mount preservation, ran18focused/18pass/0skip/exit0;
+0must-fix. First focused CI47235687721 at predecessor195057cd SUCCESS,
+but final corrected head must rerun all gates; no premature release claim.
+
 Full goal remains open: native source/actualVI, meaning/common-clock latency,
 independent volumes/CC/hot-voice/stability/export/demo. Cancel proof is not
 native capture or live translation. No rollback/unapproved protected delta.

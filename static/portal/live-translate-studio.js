@@ -263,6 +263,7 @@
   async function refreshAccountAndWallet(studioEl, attempt) {
     if (STATE.accountLoaded) {
       if (attempt && STATE.startAttempt !== attempt) return;
+      if (!attempt && (STATE.startAttempt || STATE.pendingAdmission)) return;
       applyAccountStateToStudio(studioEl);
       return;
     }
@@ -271,6 +272,7 @@
     }
     await STATE.accountPromise;
     if (attempt && STATE.startAttempt !== attempt) return;
+    if (!attempt && (STATE.startAttempt || STATE.pendingAdmission)) return;
     applyAccountStateToStudio(studioEl);
   }
 

@@ -7,7 +7,7 @@ pending; CC2 late grant/reject không admission/ghi đè successor; CC3 hủy gi
 fetch/JSON cleanup exact session/CSRF; CC4 cleanup lỗi có explicit singleflight
 Stop retry; CC5 unknown/5xx/missing ID giữ chốt, không targetStop giả; CC6 known
 refusal mở lại Start; CC7 capture/Stop/playback/meter/readiness/history giữ.
-Local17focused+54surrounding client test và30history đạt;10browser tổng hợp.
+Local18focused+54surrounding client test và30history/6partition đạt;10browser tổng hợp.
 CC-LIVE: native chooser/capture thật/đầu raVI chưa chứng minh.
 
 ## RT snapshot/receipt — cùng Issue675/RT-AUDIO-CLARITY
