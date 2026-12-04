@@ -80,7 +80,17 @@ Không nhậnprovider/Bot/tạoâmthanh/LIVE từ hồ sơ giả.
    trackerIssue689duynhất,khôngtạoissue/projecttrùng.
 
 Reviewđộclập không cóCritical/Important choJS/i18n/hook vàhaiCSSrule
-thẻ. Metadata/provenance phải refresh bằngsốđo thật trướcpush.
+thẻ;selectorR2kicker cũng đã reviewđộc lập khôngfinding.
+Metadata286đườngdẫnđãđolại;targetedreadiness1PASS0,91s.
+Ghépmain97671de9đãpháthànhởchatSubDub:7filecode/test/workflow/
+tester/reportgiữbyteexact;haiđoạntàiliệugiữđủcảhai,khôngsửachức năng.
+Ứng dụngdelta soMainvẫnchỉintegration.js/portal-i18n.js/portal.css.
+Commitnguồnsạch3c1672f73527f8fe79f9d9d8aa4de636bb86b0a4;
+refreshprovenanceWeb-onlyfingerprint
+`90a7f5f65976ee40d566d0214d78cb761f0376cc4393073b0e285637e95e6b50`.
+GitHubnhãnTesterđủ,haimẫuissuehiệnhữu,Issue689OPEN;khôngtạothêm.
+MườiYAMLcũgiữnguyênkhôngstage;khôngclaimworkingtreehoàntoànsạch.
+PUSH_GATE=READY saucommitprovenancevàverifyexactHEAD.
 CI4job/474ảnh,merge,deployment,runtime/live còn gate riêng.
 
 PROTECTED_COMPARATORS=Auth/backend/API/renderer/motion/Bot/SubDubdiff0;

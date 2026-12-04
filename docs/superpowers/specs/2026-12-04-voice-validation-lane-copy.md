@@ -91,7 +91,7 @@ phảifail. Không sửa hash/BASE/assertions/fixture cũ để hợp ứng viê
 - [x] Nhómconsumerworkspace/history/dictionary cũ khônglỗimới.
 - [x] Native tạmVI/EN/ZH/mobile/desktop nhập sai đúnglời;khôngnetwork/
   provider;unknownlabel/dữliệukhách giữ;formquyền/option/link giữ.
-- [ ] Tài liệu vận hành/đối chiếu gốc/Tester/provenance vàreview trướcpush.
+- [x] Tài liệu vận hành/đối chiếu gốc/Tester/provenance vàreview trướcpush.
 - [ ] CI4jobs/18page/456record/474currentPNGđạt trênexactHEAD.
 - [ ] Merge/Webdeploy/runtime/assets vàscopedLIVE theođúngbản.
 

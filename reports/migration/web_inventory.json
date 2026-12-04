@@ -10461,6 +10461,7 @@
         "KIEM-THU/PHIEN-PDF-COMPRESS-META-20261118.md",
         "KIEM-THU/PHIEN-PDF-SPLIT-META-20261117.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
+        "KIEM-THU/PHIEN-VOICE-FORM-COPY-20261204.md",
         "KIEM-THU/PHIEN-VOICE-STEPS-NATURAL-20261201.md",
         "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
         "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
@@ -10476,10 +10477,9 @@
         "config.py",
         "control_status.py",
         "copyfast_admin_automation.py",
-        "copyfast_admin_document_archive.py",
-        "copyfast_admin_erp_navigation.py"
+        "copyfast_admin_document_archive.py"
       ],
-      "occurrences": 1292,
+      "occurrences": 1293,
       "provider": "PayOS"
     },
     {
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 821,
-  "source_files_scanned": 821,
-  "source_fingerprint_sha256": "4e209a8f97f5c5ce9a695404e9577c9899069a67668a61c577ccd00d211d907d",
+  "source_files_discovered": 824,
+  "source_files_scanned": 824,
+  "source_fingerprint_sha256": "90a7f5f65976ee40d566d0214d78cb761f0376cc4393073b0e285637e95e6b50",
   "source_root": "repository-root",
   "ui_path_references": [
     {
