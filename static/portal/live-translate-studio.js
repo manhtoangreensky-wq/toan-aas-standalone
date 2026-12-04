@@ -21,6 +21,7 @@
     active: false,
     dubMuted: false,
     accountLoaded: false,
+    authCheckUnavailable: false,
     accountPromise: null,
     startPromise: null,
     startAttempt: null,
@@ -115,6 +116,13 @@
     const noticeEl = studioEl.querySelector("[data-lt-auth-notice]");
     const voiceSelect = studioEl.querySelector("[data-lt-voice]");
 
+    if (STATE.authCheckUnavailable) {
+      if (acctBadge) { acctBadge.textContent = "Chưa kiểm tra được tài khoản"; acctBadge.classList.toggle("portal-lt-pill--ok", false); }
+      if (balBadge) { balBadge.textContent = "Số dư: Chưa kiểm tra được"; balBadge.classList.toggle("portal-lt-pill--ok", false); }
+      if (noticeEl) { noticeEl.hidden = false; noticeEl.textContent = "Chưa thể kiểm tra phiên đăng nhập. Vui lòng thử lại kết nối."; }
+      if (startBtn) startBtn.disabled = false;
+      return;
+    }
     if (!STATE.account) {
       if (acctBadge) acctBadge.textContent = "Chưa đăng nhập";
       if (balBadge) balBadge.textContent = "Số dư: — Xu";
@@ -172,11 +180,13 @@
   }
 
   async function loadAccountAndWalletOnce() {
+    STATE.authCheckUnavailable = true;
     STATE.balanceXu = null;
     STATE.voiceProfiles = [];
     try {
       const portalCtx = window.__TOAN_AAS_PORTAL__;
       if (portalCtx && portalCtx.session && portalCtx.session.authenticated === false) {
+        STATE.authCheckUnavailable = false;
         STATE.account = null;
         STATE.csrfToken = "";
         STATE.balanceXu = null;
@@ -186,6 +196,7 @@
 
       const authRes = await fetch("/api/v1/auth/me", { credentials: "include" });
       if (!authRes.ok) {
+        STATE.authCheckUnavailable = authRes.status !== 401 && authRes.status !== 403;
         STATE.account = null;
         STATE.csrfToken = "";
         STATE.balanceXu = null;
@@ -196,6 +207,8 @@
       const authJson = await authRes.json();
       const data = authJson.data || {};
       const acct = data.account || {};
+      if (typeof acct !== "object" || Array.isArray(acct) || Object.keys(acct).length === 0) return;
+      STATE.authCheckUnavailable = false;
       STATE.account = acct;
       STATE.csrfToken = data.csrf_token || "";
       STATE.isAdmin = String(acct.role || acct.role_cache || "").trim().toLowerCase() === "admin";
@@ -664,6 +677,11 @@
     const voiceProfileId = voiceRaw.startsWith("vault:") ? voiceRaw.slice(6) : null;
     const genderPreference = voiceRaw.startsWith("vault:") ? "male" : voiceRaw;
 
+    if (STATE.authCheckUnavailable) {
+      STATE.lastStatus = "Chưa thể kiểm tra phiên đăng nhập. Vui lòng thử lại kết nối.";
+      updateStage(studioEl);
+      return;
+    }
     if (!STATE.account) {
       const nextPath = encodeURIComponent(isFocusLiveMode() ? "/subdub?focus=live" : "/subdub");
       window.location.href = `/login?next=${nextPath}`;

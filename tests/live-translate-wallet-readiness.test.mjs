@@ -179,3 +179,5 @@ test('existing positive unreconciled admin balances stay available in both clien
   assert.equal(api.STATE.balanceXu, 500);
   assert.equal((await popup(wallet, {admin: true})).balanceXu, 500);
 });
+
+import './live-translate-auth-read-status.test.mjs';
