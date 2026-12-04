@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 826,
-  "source_files_scanned": 826,
-  "source_fingerprint_sha256": "95a65a2e38a970d66b0b79598b2bf5e7542f4bb31f216091826e3ba4c82d511f",
+  "source_files_discovered": 828,
+  "source_files_scanned": 828,
+  "source_fingerprint_sha256": "9de4a42db481de298fa5b7651a55dba6a9bf286e336ea35cc187bfcbb9c1ff48",
   "source_root": "repository-root",
   "ui_path_references": [
     {
@@ -18941,7 +18941,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 187,
+      "line": 197,
       "path": "/api/v1/auth/me"
     },
     {
@@ -18991,7 +18991,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 214,
+      "line": 227,
       "path": "/api/v1/core/status"
     },
     {
@@ -19116,7 +19116,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 735,
+      "line": 753,
       "path": "/api/v1/live-translate/sessions"
     },
     {
@@ -19146,12 +19146,12 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 246,
+      "line": 259,
       "path": "/api/v1/voice/profiles"
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 223,
+      "line": 236,
       "path": "/api/v1/wallet"
     },
     {
