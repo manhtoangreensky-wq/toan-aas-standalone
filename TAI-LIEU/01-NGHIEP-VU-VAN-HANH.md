@@ -1,5 +1,21 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Phát hành biểu mẫu và thẻ chọn giọng — 04/12/2026
+
+PR862 đã merge; runtime `dbfb7b6fc921e451488406ce9f7b66e1c67ceb73`.
+CI47265571483 đủ4job/18trang/456bản ghi và474ảnh hiện hành hợp lệ;
+deployWeb47270448589SUCCESS. VPS trackedclean,10sourcehashkhớp,
+Web/Bot/nginxactive/running;Bot/nginxkhôngrestart. Public8direct+
+8versioned+17cache-resourcesđạt. Báo cáo đầy đủ:
+`docs/reports/voice-form-copy-release-20261204.md`.
+
+VIproductionlist/form:4tổhợp390/1280×sáng/tối không tràn;ba thẻ
+contrast12,35/13,90,mô tả/hành động12px;input16pxmobile/15desktop,
+focusđúng/outline solid. Không submit hồ sơ production. VI/EN/ZH
+validation và save/readbackgiả được kiểm môi trường tạm trước đó,
+không đồng nghĩa mọi nhánh production hay tạo âm thanh đã chạy.
+Các đoạn “ứng viên/chưa phát hành biểu mẫu” bên dưới là lịch sử.
+
 ## Mốc hiện hành04/12 — biểu mẫu giọng nói và thẻ chọn giọng
 
 PR859 đã phát hành tại `7307323b5e92f6457ebed209b96af6b6ecd23989`,
