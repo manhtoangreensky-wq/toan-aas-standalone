@@ -3,6 +3,10 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.voice_studio_cue_integration_historical import (
+    voice_studio_cue_integration_historical_source,
+)
+
 _ERROR = "Unreviewed workspace current401 history"
 _SPEC_ID = "AUTH-WORKSPACE-STALE-SESSION-01"
 _TARGET_FILE = "static/portal/integration.js"
@@ -57,6 +61,7 @@ def workspace_current401_historical_source(source: str, file: str) -> str:
     assert isinstance(source, str), _ERROR
     if file != _TARGET_FILE:
         return source
+    source = voice_studio_cue_integration_historical_source(source, file)
     normalized = source.replace("\r\n", "\n")
     if (
         not any(after_lf in normalized for after_lf, _, _ in _RECORDS)

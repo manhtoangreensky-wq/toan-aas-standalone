@@ -1,5 +1,58 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hồ sơ giọng đọc — phát hành857 và ứng viên chi tiết06D1
+
+Ngày04/12, CI47211501090 đã qua toàn172lệnh giao diện trênHEADeeb:
+9512testNode và1853testPythonđạt, nhưng riêng nhóm mất42m21, khiến
+job hết45phút trước cổng ảnh/auth. Bản06D1 vẫn chưa phát hành.
+Contract tách nguyên90/82lệnh sang hai runner độc lập đã được công bố;
+Verify phải chờ cả hai đạt, authenticatedQA tiếp tục chờ Verify.
+Không tăng timeout, bỏ bài kiểm hoặc thay chức năng sản phẩm.
+Spec: `docs/superpowers/specs/2026-12-04-webapp-presentation-partition.md`.
+Đây là trạng thái đang sửa đường kiểm, không phải xác nhậnCI mới đã đạt.
+
+PR857 đã phát hành Web-only ở runtime
+`baed92da19ddf663e7f0fb226e0c25cd17265864`. CI47136753441 đạt18trang/
+456bản ghi;474ảnh hiện hành được giải mã. Deploy47146914436 thành công;
+kiểm VPS16:10:32UTC đúng SHA/tree, nguồn sạch, ba dịch vụ active/running.
+Receipt: `docs/reports/voice-music-clarity-release-20261203.md`.
+Các dòng phía dưới nói đợt Voice/Music còn local là lịch sử trướcPR857.
+
+Ứng viên06D1 chỉ đổi ba vị trí trình bày và bốn hàng VI/EN/ZH ở trang
+chi tiết: tên khu vực đúng ngôn ngữ, một card quyền gọn, bỏ card giới
+hạn lặp ở cuối. Form, lịch sử, dữ liệu đã lưu, quyền bị thu hồi và chống
+mô phỏng vẫn giữ. Không có khả năng tạo âm thanh mới.
+
+49phép kiểm renderer/nhãn và9phép kiểm phản hồi đọc đạt.30Python
+hợp đồng VoiceStudio/theme đạt, một cảnh báo dependency được giữ.
+Ứng dụng thật với DB tạm đã kiểm12tổ hợp VI/EN/ZH × sáng/tối ×390/1280:
+không tràn ngang, một card quyền/không card boundary, nội dung khách giữ.
+Bấm nhãn focus đúng; bảng nhịp đọc thật vẫn18từ/2câu/~8giây.
+Kết quả và giới hạn: `docs/reports/voice-studio-detail-readiness-20261204.md`.
+
+06D1 đã qua phép so lịch sử; CI/merge/deploy/live vẫn là cổng riêng.
+Ba thông báo bảng nhịp đọc đã có bản dịch tự nhiên, kiểm15Node/4Python
+và thao tác tiếng Việt trên giao diện thử đạt. Các thông báo thao tác
+khác đang được gom trong06D2; không nhận toàn VoiceStudio đã
+làm sạch. Motion vẫn làm cuối; không sửa Bot/engine/SubDub/tài chính.
+
+PR859 đã bổ sung cổng kiểm lịch sử sauCI47180780867 có9/80ca workspace
+thất bại do thiếu đảo delta integration của bảng nhịp đọc. Sau bổ sung,
+local84Node/148Python vàchuỗi phụ thuộc360Node/397Python đạt, không lỗi.
+Chưa merge/deploy ứng viên06D1; vẫn cầnCI mới. Phụ lục chỉ bổ sung
+kiểm thử, không thay chức năng đang vận hành.
+
+CI47188176276 đã xác nhận80/80workspace, còn một phép so từ điển
+Tài liệu đọc chữ Voice mới. Một adapter snapshot đã bổ sung;64ca
+nhóm chính đạt và1ca tệp tạm đạt riênghost,706ca phụ thuộc đạt.
+Không thay giao diện trong lượt bổ sung này; chờCI mới trước phát hành.
+
+CI47196166189 chạm45phút trướcảnh/auth,81nhómNode hoàn tất0lỗi.
+Helperkiểm lịch sử đã bỏ phầnparsekhôngliênquan,giữmọiguard/đầu ra;
+medianJSgiảmtừ454→115ms/currentvà406→95ms/old. Nhóm33Node+
+1fixturehost,33Pythonvà28ImageEditđạt. Không đổi ứng dụng hoặcCI,
+chưa merge/deploy; cầnCI đúng bản tối ưu trước cập nhậtWeb.
+
 ## SubDub realtime — candidate sửa snapshot/receipt, chưa triển khai
 
 Cùng Issue #675, ROOT `RT-STOP-DIAGNOSTICS`, SPEC `RT-AUDIO-CLARITY`.

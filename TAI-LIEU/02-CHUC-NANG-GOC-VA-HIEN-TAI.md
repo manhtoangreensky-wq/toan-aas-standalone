@@ -1,5 +1,47 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Chi tiết hồ sơ giọng đọc06D1 — đối chiếu sauPR857
+
+Yêu cầu “CI/ảnh/đăng nhập đầy đủ trên đúng bản” chưa đạt ở
+CI47211501090:172lệnh trình bày đã qua nhưng job45phút hết trước
+ảnh/auth. Contract04/12 chuyển nguyên90/82lệnh thành matrix2runner,
+giữ thứ tự trong mỗi nửa và không đổi172lệnh/timeout/assertion.
+Mọi job phải đạt trước phát hành; không dùng trạng thái một job
+thành công thay cho toàn bộ CI hoặc kết quả Web đang chạy.
+
+Nguồn gốc: `docs/migration/VOICE_STUDIO_CONTRACT.md`, mục Mục đích,
+Scope đã có và Quy tắc an toàn. PR857 đã phát hành tại `baed92da`;
+các đoạn “chưa phát hành” bên dưới là mốc lịch sử.
+
+| Yêu cầu gốc | Ứng viên06D1 | Bằng chứng và điều còn mở |
+|---|---|---|
+| Tổ chức hồ sơ/lời thoại/lịch sử riêng tư | Giữ form và dữ liệu, chỉ gọn phần giải thích |49renderer/nhãn đạt;12tổ hợp native giữ tên/lời thoại đã lưu |
+| Quyền tự khai báo không phải cấp phép hoặc xác minh | Một card giữ toàn bộ thông tin này | CảVI/EN/ZH có notice đầy đủ,review không mất guard |
+| Bảng nhịp đọc không phải âm thanh | Giữ mô tả cần thiết ở đầu trang/composer/bảng; bỏ card boundary lặp | Native18từ/2câu/~8giây; ba thông báo tự nhiên ởVI/EN/ZH; khôngsuccessvớinull |
+| Không Bot/provider/bridge/PWA private data | Không thay mã liên quan | Protected diff và30Python hợp đồng đạt; không provider/ví/data production |
+| Ngôn ngữ giao diện và nội dung người dùng tách biệt | Breadcrumb theo catalogue; bốn câu dễ hiểu ở ba ngôn ngữ | Nội dung hồ sơ tiếng Việt giữ nguyên trongEN/ZH; chưa phải full-app locale audit |
+
+Tên kỹ thuật “Voice Studio & Consent Vault” trong tài liệu gốc là tên
+module, không bắt buộc phải hiện nguyên văn với khách. Không dùng việc
+rút gọn card để bỏ quyền hoặc biến phần soạn lời thoại thành tạo âm thanh.
+Phép so lịch sử06D1/06D2A đã đạt; các cổng phát hành chưa hoàn tất tại mốc này.
+Không dọn dependency/mã chết hoặc đổi tính năng ngoài phạm vi.
+
+Cổng lịch sử toàn tệp workspace củaPR859 từng có9/80ca lỗi ở
+CI47180780867. Adapter integration hữu hạn đã bổ sung, giữ kỳ vọng gốc:
+84Node/148Python cùngchuỗi360Node/397Python đạt trênlocal. Không nhận
+các kết quả cục bộ làCI mới hoặc đã cập nhật production.
+
+CI47188176276 đã qua80workspace nhưng còn phép so từ điển Tài liệu.
+Đã bổ sung một đầu snapshot hữu hạn cho4hàng/3khóa Voice; không đổi
+hash/BASE/assertion. Nhóm chính64ca+1ca tệp tạmhost đạt,706ca phụ
+thuộc đạt trênlocal. Chức năng gốc và mã ứng dụng không đổi trong lượt này.
+
+SauCI47196166189timeout45phút,hai vòngparsecủa helper lịch sử được
+tốiưu mà không đổi chức năng sản phẩm hoặc yêu cầu gốc. Guard/fixture/
+hash/BASE/kỳ vọng giữ;khôngnớiCI45phút. Local33Node+1fixturehost,
+33Python/28ImageEditđạt;vẫn cầnCI/ảnh/runtime/live trước nhận phát hành.
+
 ## SubDub realtime — đối chiếu candidate snapshot/receipt
 
 Nguồn gốc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục “Điều kiện hoàn tất

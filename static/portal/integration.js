@@ -18896,7 +18896,7 @@
   }
 
   async function hydrateVoiceCueSheet(vaultId, scriptId) {
-    if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error("Mã Voice Vault hoặc script không hợp lệ.");
+    if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText("cueSelectionInvalid", "Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang."));
     const route = "/voice-studio/" + encodeURIComponent(String(vaultId));
     const requestEpoch = ++voiceStudioCueSheetHydrationEpoch;
     const sessionEpoch = voiceStudioSessionEpoch;
@@ -18913,7 +18913,7 @@
         || data.audio_created !== false
         || !data.metrics || typeof data.metrics !== "object"
       ) {
-        throw new Error("Máy chủ chưa trả cue-sheet cục bộ hợp lệ.");
+        throw new Error(voiceStudioFeedbackText("cueUnavailable", "Chưa tải được bảng nhịp đọc. Hãy thử lại."));
       }
       if (!voiceStudioRequestIsCurrent(requestEpoch, voiceStudioCueSheetHydrationEpoch, sessionEpoch, route)) return null;
       merge({ voiceCueSheet: { ...data, items, vault_id: String(vaultId), script_id: String(scriptId) } });
@@ -35294,11 +35294,12 @@
       if (action === "voice-script-cue-sheet") {
         const vaultId = String(detail.voiceVaultId || "").trim();
         const scriptId = String(detail.voiceScriptId || "").trim();
-        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error("Mã Voice Vault hoặc script không hợp lệ.");
+        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText("cueSelectionInvalid", "Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang."));
         setActionBusy(action, route, true);
         try {
-          await hydrateVoiceCueSheet(vaultId, scriptId);
-          toast("Đã tạo cue-sheet cục bộ để review script; không có audio hoặc preview.");
+          const result = await hydrateVoiceCueSheet(vaultId, scriptId);
+          if (!result) return;
+          toast(voiceStudioFeedbackText("cueReady", "Đã hiển thị bảng nhịp đọc."));
         } finally {
           setActionBusy(action, route, false);
         }

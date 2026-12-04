@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {voiceStudioCueIntegrationHistoricalSource} from "./voice-studio-cue-integration-historical.mjs";
 
 const TARGET_FILE = "static/portal/integration.js";
 const SPEC_ID = "AUTH-WORKSPACE-STALE-SESSION-01";
@@ -56,6 +57,7 @@ function hasOwnedSignal(normalized) {
 export function workspaceCurrent401HistoricalSource(source, file) {
   assert.equal(typeof source, "string", failure);
   if (file !== TARGET_FILE) return source;
+  source = voiceStudioCueIntegrationHistoricalSource(source, file);
   const normalized = source.replace(/\r\n/g, "\n");
   if (!hasOwnedSignal(normalized)) return source;
   const plans = fixture.records.map(row => {

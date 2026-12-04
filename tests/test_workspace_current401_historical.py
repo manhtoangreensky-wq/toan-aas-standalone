@@ -5,6 +5,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from tests.helpers.voice_studio_cue_integration_historical import (
+    voice_studio_cue_integration_historical_source,
+)
 
 from tests.helpers.workspace_current401_historical import (
     workspace_current401_historical_source,
@@ -98,6 +101,7 @@ def ctx() -> dict:
     i0, i1 = base_lf.index(b0), base_lf.index(b1)
     assert i0 + len(b0) < i1
     raw_current = (REPO_ROOT / TARGET_FILE).read_bytes().decode("utf-8")
+    raw_current = voice_studio_cue_integration_historical_source(raw_current, TARGET_FILE)
     return {
         "records": records,
         "base_lf": base_lf,
