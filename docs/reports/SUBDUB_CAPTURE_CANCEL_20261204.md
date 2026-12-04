@@ -63,6 +63,19 @@ literal/customer data. Do not weaken scanner or rewrite source to evade it.
 Contract/checkpoint/worker evaluation scan3files PASS. Pre-push docs, source/
 test review and Tester READY gates satisfied; exact CI/release still pending.
 
+## Exact-head CI correction, same PR861
+
+Head5d754dcc CI47234705351 failed both presentation jobs at partition
+contract4: our added Verify command violated immutable workflow byte equality.
+Both source-provenance checks passed; Verify/auth skipped, not passed.
+Restore original webapp-quality.yml exactly vs synced7307323b and use
+separate `subdub-capture-cancel.yml` to run17focused cases. Existing tests,
+172presentation commands, timeouts/deploy/release chain stay unchanged.
+After fetching the exact baseline object required by test6, unchanged
+partition6pass724.516ms and focused17pass163.8104ms; new workflow parsed
+with one fail-closed job/no continue-on-error. No product source changed.
+Require all four original jobs plus new focused gate on corrected exacthead.
+
 Full goal remains open: native source/actualVI, meaning/common-clock latency,
 independent volumes/CC/hot-voice/stability/export/demo. Cancel proof is not
 native capture or live translation. No rollback/unapproved protected delta.

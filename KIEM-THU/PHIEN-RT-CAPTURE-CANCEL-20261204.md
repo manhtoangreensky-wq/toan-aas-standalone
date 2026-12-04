@@ -23,6 +23,11 @@ TESTER_STATUS=READY_FOR_EXACT_HEAD_CI; whole goal remains incomplete.
 - [ ] Merge tree equality, scoped Web deployment and runtime/source check.
 - [ ] Native capture, actual Vietnamese output and original whole-goal gates.
 
+First CI47234705351 failed partition contract4 because added command changed
+the locked Verify block. Corrected with original workflow exact and separate
+focused workflow; no old fixture/pin changed. Partition6pass/focused17pass
+locally; corrected exact-head full CI still required, not first-run PASS.
+
 ## Reproduction
 
 ```powershell
