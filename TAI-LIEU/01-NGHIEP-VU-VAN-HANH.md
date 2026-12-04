@@ -1,5 +1,19 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub — candidate hủy Start đang chờ, 04/12/2026
+
+PR860 đã giao Web tại `895d0489478967fd27962a6e956a658f7538b27c`;
+không mở lại meter/PCM đã khóa. Owner báo không thấy hộp chia sẻ trong
+Codex Web; chưa chứng minh nguyên nhân môi trường capture.
+Candidate chỉ sửa Start đang chờ: nút Dừng hiện thành “Hủy chờ bắt đầu”;
+hủy giải phóng thao tác, late grant tự đóng track và không mở phiên.
+POST đã gửi thì đóng đúng mã phiên trả về; chỉ mở lại Start khi JSON
+xác nhận `ok=true/state=ended`. Unknown ID giữ chốt, không retry giả.
+Local72 test client/30 lịch sử/6 CI partition/8 helper và10 ca browser390/1280px đạt;
+không lỗi trang/outbound/overflow. Không productionStart/provider/ví/ENV/
+engine/route. [Báo cáo](../docs/reports/SUBDUB_CAPTURE_CANCEL_20261204.md).
+Chưa merge/deploy candidate này; toàn goal live vẫn chưa nghiệm thu.
+
 ## Hồ sơ giọng đọc — phát hành857 và ứng viên chi tiết06D1
 
 Ngày04/12, CI47211501090 đã qua toàn172lệnh giao diện trênHEADeeb:

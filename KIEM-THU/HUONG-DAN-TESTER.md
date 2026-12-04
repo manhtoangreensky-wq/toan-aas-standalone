@@ -1,5 +1,14 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Hủy Start SubDub đang chờ — 04/12/2026
+
+Đọc `PHIEN-RT-CAPTURE-CANCEL-20261204.md`; dùng Issue675, không tracker/
+Project trùng. Chỉ synthetic/local, không Start production/provider/ví.
+Hủy giải phóng caller dù native picker chưa trả lời; late grant không mở
+phiên. POST đã dispatch nhưng chưa biết outcome thì giữ chốt, không báo đã
+hủy hoàn toàn. Cleanup knownID phải được server xác nhận ended. Owner báo
+chooser không hiện trong Codex Web; chưa chứng minh lỗi engine.
+
 ## SubDub socket-close follow-up03/12/2026
 
 Đọc cập nhật`PHIEN-RT-PLAYBACK-STOP-20261203.md`,casesSC1..SC3.

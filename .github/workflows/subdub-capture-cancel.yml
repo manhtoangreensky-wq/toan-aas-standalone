@@ -1,0 +1,30 @@
+name: SubDub capture cancellation regression
+
+on:
+  pull_request:
+    paths:
+      - static/portal/live-translate-studio.js
+      - tests/live-translate-capture-cancel.test.mjs
+      - .github/workflows/subdub-capture-cancel.yml
+  push:
+    branches: [main]
+    paths:
+      - static/portal/live-translate-studio.js
+      - tests/live-translate-capture-cancel.test.mjs
+      - .github/workflows/subdub-capture-cancel.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cancellation:
+    name: SubDub pending Start cancellation
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --test tests/live-translate-capture-cancel.test.mjs
