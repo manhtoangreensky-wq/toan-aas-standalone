@@ -18886,7 +18886,7 @@
   "schema_version": "2.0",
   "source_files_discovered": 821,
   "source_files_scanned": 821,
-  "source_fingerprint_sha256": "a62ccf1f0ec17db77972ce75172144cffbd2ca6bfb9f27faff0860e41544df85",
+  "source_fingerprint_sha256": "4e209a8f97f5c5ce9a695404e9577c9899069a67668a61c577ccd00d211d907d",
   "source_root": "repository-root",
   "ui_path_references": [
     {
@@ -19116,7 +19116,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 733,
+      "line": 735,
       "path": "/api/v1/live-translate/sessions"
     },
     {
