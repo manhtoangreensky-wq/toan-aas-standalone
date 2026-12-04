@@ -93,6 +93,49 @@ MườiYAMLcũgiữnguyênkhôngstage;khôngclaimworkingtreehoàntoànsạch.
 PUSH_GATE=READY saucommitprovenancevàverifyexactHEAD.
 CI4job/474ảnh,merge,deployment,runtime/live còn gate riêng.
 
+## CI862 lượt đầu — giữ mở, không phát hành
+
+HEAD2168f40fdacfa197e69e4c385643e40952f8045a,
+run47252099772 kết thúcFAIL. Hai nhóm đều qua provenance, partition
+contract và các test biểu mẫu mới. Presentationa144770166160 chạy9m51s,
+thất bại3/15ca trongnhóm ImageEdit wholeCSS.
+Presentationb144770165870 chạy15m20s,thất bại2/42ca trongnhóm
+ChatrequestpanelCSS. Verify/authenticatedQA SKIPPED,khôngcóproof4job
+hay474ảnhchoHEADnày;khôngmerge/deploy.
+
+Cảhai nhómcùngcònnhìnthấy3rulemàuVoice mới khi so toànCSS cũ.
+Chungđiểmvào `documentConvertCustomerHistoricalSource`,nên bổ sung
+duynhất một đầu vào hữu hạn;khôngđổiCSS/renderer/hành viImage/Chat.
+Spec06E1đãcóphụlục5tệpkiểm/CI;Antigravityđãtrảproposalhelper/
+test/hook/CI. R1exact5tệp/new6+old40=46PASS151859,8915ms;
+partition6PASS964,5099ms. Consumerbổsung30ca29PASS1raw151pinFAIL.
+Read-onlytracechốtmộtcommonentryImagePresentationchohai nhánh
+AudioPending/Visualvàtoànbộ151reader;đangchuyểnhookR1đếnđúng
+điểmnày,khôngsửahelper88dòng/test144đãđạt. Đây là thiếu gate của
+người điều phối, khôngquythành hai lỗiworkerđểtựsửacode.
+Mọikếtquảnative12+4vàsave/readbackcủaứngdụnggiữnguyênvìappkhôngđổi.
+
+## Sửa cổng đối chiếu — bằng chứng local cuối
+
+AntigravityR1Ađãchuyểnđúng4record;DCCtrởlạinguyênHEAD2168,hook
+duynhấtImagePresentation sauasserttrướcdelegate. Các file vật lý khớp
+chuỗiR1+R1Aexact;newhelper88/test144nonblank,khôngđổiapp/oldfixture.
+
+- Nhóm151pin trên17tệp:19kếtquảPASS,38175,8184ms. Hai tên test
+  khôngchứa151đãđượcchọnriêng,2PASS9058,8715ms;khôngbỏsótpredicate.
+- Hai consumertrực tiếpImagePresentation/AudioReadability:11PASS,
+  33116,3932ms. Import/call/typeguardorderđượcreviewđộc lập,0Critical/
+  Important;khôngchu kỳhayhooktrùng.
+- NhómR1trướcđó6new+40Image/Chat=46PASS và6partitionPASS giữ
+  bằngchứngriêng;khôngcộngthànhtổngkhôngtrùngvàkhôngsửaexpectation.
+
+Scope cuối chỉ5tệpkiểm/CI:helpermới,testmới,ImagePresentationhook,
+workflowNodecommand,partitionexpectedrunbody. DCCkhôngcòndiff.
+Khôngchạylạinative/app36testchỉvìtesthelperthayđổi.
+Provenance/fingerprintbêntrênlàmốc2168;phảirefreshtrêncommitnguồn
+sạchcuốicủabổsungnàyvàverifyHEADtrướcpush,khôngdùngFPcũ.
+MọipháthànhvẫnchờCI4job/474ảnhđúngHEADmới.
+
 PROTECTED_COMPARATORS=Auth/backend/API/renderer/motion/Bot/SubDubdiff0;
 fixturecũgiữ;guard/payload/19callsPASS.
 PROVIDER_CALLS=0

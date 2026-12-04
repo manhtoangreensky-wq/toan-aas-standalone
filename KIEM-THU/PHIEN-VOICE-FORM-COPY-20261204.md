@@ -23,7 +23,7 @@ SubDub, engine/provider, ví/PayOS, ENV và dữ liệu production bảo vệ.
 | VF-07 |14nhóm nhãn trùng chữ cũ không bị báo nhầm | JS/Pyalias/failclosedtestsPASS;Rootkhônggiữdiagnosticself-edits |
 | VF-08 | Test mới chạy thật trên CI, không bỏ172lệnh cũ | CIstepđãáp;partition6/6PASS;CIremotechưachạy |
 | VF-09 | Native tạm đủ VI/EN/ZH×390/1280, focus/layout/thông báo thật |12tổhợpsáng/tốiđạt;titleerrorđúnglocale;focusoutline;nooverflow;save→reread1hồsơgiả |
-| VF-10 | Merge/deploy/runtime/assets/live đúng bản cuối | Chưa mở PR hoặc phát hành đợt này |
+| VF-10 | Merge/deploy/runtime/assets/live đúng bản cuối | PR862OPEN;CIđầuFAIL,đangbổsunggatekiểm;chưamerge/deploy |
 | VF-11 | Thẻ chọn giọng dễ đọc cả sáng/tối |12tổhợpcontrastmin12,35/13,90;description/action12px;kicker4trạngtháicontrastmin7,04/font12đạt |
 
 Lệnh đã chạy:
@@ -48,6 +48,12 @@ chạyriêngduynhấtcaTEMPngoàisandbox→1PASS134,727ms,khôngsửatest.
 NhómVoicefeedback/label/customerclarity28PASS1363,2868ms.
 PythonVoicecontracts/history/portability14PASS5,62s.
 Không cộng các nhóm có giao nhau thành một tổng nghiệm thu.
+
+PR862HEAD2168đãmởnhưngCI47252099772FAIL:3ImageCSS+2ChatCSSold
+comparators;Verify/authSKIPPED,khôngmerge/deploy. CùngSPEC06E1thêm
+finiteCSShelper/history+commonImagePresentationhook. R1exact46PASS;
+partition6PASS;commonrawpin19+2PASS/directconsumer11PASS;
+oldfixture/hash/BASE/assertionvàappgiữ. ChờCI4jobtrênHEADmới.
 
 Native kiểm bằng ứng dụng thật và SQLite tạm; không provider/payment/
 job. Một POST tạo hồ sơ giả thành công rồi GET chi tiết đọc lại đúng

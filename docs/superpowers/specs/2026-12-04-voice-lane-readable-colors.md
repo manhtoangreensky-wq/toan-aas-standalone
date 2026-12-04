@@ -62,3 +62,27 @@ khôngchạylại. HostSTOPexit0,blocked{};consoleerror/warntrống.
 Giữ mọi việc còn mở của kế hoạch mẹ; motion làm cuối.
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_MUTATIONS=0.
 DEPLOY=NO;LIVE_PASS=NOT_TESTED;WHOLE_GOAL_COMPLETE=false.
+
+## Phụ lục CI47252099772 — không đổi ứng dụng
+
+Joba tại144770166160 phát hiện3/15ca ImageEdit cũ còn so nguyênCSS
+trước3ruleVoice. Không đổiCSSđãnativeđạt,hash/BASE/fixture/assertion cũ.
+Jobb144770165870cùngnguyênnhân2/42caChatrequestpanelCSS;đi qua
+cùnghookdocumentConvert,khôngcầnthêmhookhayphạmviứngdụng.
+Thêm helperJS `voice-lane-readability-historical.mjs` vàtestmới
+`voice-lane-readability-history.test.mjs`. R1hooktạiDocumentConvertđã
+giải46ca,nhưng151sourcepinreaderbỏqualớpnày. Read-onlytracechốthook
+duynhất ở `image-studio-presentation-historical.mjs` sau typeguard
+trướcdelegateImageDetail;đưaDCCvềnguyênHEADđểkhôngquétCSShai lần.
+Helpernewchỉimportnodeassert,khôngchu kỳ;chuỗicũ/fixture/guardgiữ.
+CIstep/partitionexpectation chỉthêmnewtest vào lệnh hiện có.
+Allowlist5tệpkiểm/CI,khôngPython/app. Đảo hữu hạn đúnghai record/
+barule;unknownbytesgiữ,partial/changed/duplicate/detachedfailclosed.
+Đây là thiếu gate staging của Root, không phải lỗi chức năng hay
+quyền tự author. Antigravity trả proposal; còn phải targetedGREEN,
+consumerregression,metadata/provenancevàCI4jobmới trướcpháthành.
+
+Localgateđãđạt:exactR1+R1A;46testR1PASS,partition6PASS;commonhook
+đãreviewvà17pinreaderfiles19PASS+2predicatekhác tên2PASS;
+ImagePresentation/AudioReadability11PASS. AppCSS/JSvàoldfixturesdiff0
+sovớiHEAD2168. CI47252099772giữFAIL/khôngđượcdùngđểmerge.
