@@ -25,7 +25,7 @@ let stopConfirmationResolver = null;
 let nextTtsPlayTime = 0;
 let ttsPlaybackGeneration = 0;
 let ttsDecodeTail = Promise.resolve();
-const ttsSources = new Set();
+const activeTtsSources = new Set();
 
 const MAX_RECONNECT_ATTEMPTS = 5;
 const INITIAL_RECONNECT_DELAY_MS = 500;
@@ -324,12 +324,12 @@ function cancelTtsPlayback() {
   ttsPlaybackGeneration += 1;
   ttsDecodeTail = Promise.resolve();
   nextTtsPlayTime = 0;
-  for (const source of ttsSources) {
+  for (const source of activeTtsSources) {
     source.onended = null;
     try { source.stop(); } catch (_) {}
     try { source.disconnect(); } catch (_) {}
   }
-  ttsSources.clear();
+  activeTtsSources.clear();
   if (originalGainNode && audioContext && audioContext.state !== "closed") {
     originalGainNode.gain.cancelScheduledValues(audioContext.currentTime);
     originalGainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
@@ -410,15 +410,15 @@ async function handleDownstreamEvent(rawData) {
         const now = Number(ctx.currentTime) || 0;
         const startAt = Math.max(now, nextTtsPlayTime || now);
         ttsSource.onended = () => {
-          if (!ttsSources.delete(ttsSource) || generation !== ttsPlaybackGeneration ||
+          if (!activeTtsSources.delete(ttsSource) || generation !== ttsPlaybackGeneration ||
               audioContext !== ctx) return;
           try { ttsSource.disconnect(); } catch (_) {}
-          if (ttsSources.size === 0) {
+          if (activeTtsSources.size === 0) {
             gain.gain.cancelScheduledValues(ctx.currentTime);
             gain.gain.setValueAtTime(1.0, ctx.currentTime);
           }
         };
-        ttsSources.add(ttsSource);
+        activeTtsSources.add(ttsSource);
         try {
           ttsSource.start(startAt);
           gain.gain.cancelScheduledValues(ctx.currentTime);

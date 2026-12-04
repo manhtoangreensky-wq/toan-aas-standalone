@@ -55,3 +55,20 @@ No synthetic test proves real speech recognition, translation meaning,
 physical Vietnamese listening, latency or ten-minute behavior.
 Do not close original RT-07/RT-08 or Issue675 from these results.
 No test needs paid provider, financial mutation, role bypass or ENV change.
+
+## Same-PR CI correction
+
+First fullCI47366382106 FAILED at one unchanged private-identifier assertion;
+both presentation groups passed, downstream/auth gates skipped.
+Antigravity24 restores actualSet name in six references, no old-test change.
+Inverse rename exactly restores previously reviewed source hash.
+Current source SHA256:
+`4a63ce047e5b07853486ecd4a31f9e2b1fc880fddb5306ad7c05b5598dbeaabe`.
+Independent12pass183.6306ms; newZIP23426bytes/9entriesCRC/everyentryexact.
+102Nodecases pass. The actual failed pytest now passes with same assertions.
+
+Broader safe local Python groups:30P;17P+4subtests;12P+9subtests;53P/4F;
+27P/1F;32P. Five socket/context failures use forced persistent temporaryDB
+instead of their RAM-mode fixture; no broad regression PASS inferred and
+no server/payment/engine change made. Unset-DB rerun denied pre-execution,
+disabled rather than worked around. Corrected head fullCI remains required.

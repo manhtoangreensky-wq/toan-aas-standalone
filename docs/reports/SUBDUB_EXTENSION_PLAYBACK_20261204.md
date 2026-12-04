@@ -103,3 +103,42 @@ following “bearer” and six synthetic session-ID fixtures; each exact line
 is unchanged in BASE. No scanner pattern was weakened. All110addedlines
 have zero matching secret shapes; all four new files pass the full scanner.
 Do not call the raw whole-file scanner clean: findings were classified.
+
+## FullCI first-head failure and Antigravity24 correction
+
+PR863head9209b0b0/fullCI47366382106: both presentation groups SUCCESS;
+Verify failed at unchanged `test_focus_live_mode_and_extension_admin_guards`
+because the actual private Set was renamed from activeTtsSources to ttsSources.
+CI output1failed/16passed/4subtests; later gates and authQA SKIPPED.
+No merge/deploy occurred. This missed compatibility check is not a wallet
+production failure and does not justify weakening the old assertion.
+
+Antigravity24 authored exactly six identifier substitutions restoring the
+meaningful original Set name. Parent integrated and verified inverse rename
+recovers reviewed1f59a629…20f266 exactly. No dead numeric counter/comment,
+assertion or unrelated code change. Actual failed pytest reproduced RED,
+then GREEN1pass0.54s with normalCI fixtures; Node12pass139.8831ms and
+independent12pass183.6306ms. Final candidate offscreen SHA256:
+`4a63ce047e5b07853486ecd4a31f9e2b1fc880fddb5306ad7c05b5598dbeaabe`.
+ZIP now23426bytes/9entriesCRC/everyentryexact; previous23423bytes/hash is
+the prior reviewed source, not the current release identifier.
+
+Broader local check:102Nodecases pass0fail1174.4983ms; legacy suite passes.
+Six Python groups with explicit temporarySQLite produced30pass,
+17pass+4subtests,12pass+9subtests,53pass/4fail,27pass/1fail,32pass.
+The five socket/context failures take the durable branch because this local
+safety harness supplies a temporaryDB while upstream fixtures mock persistence
+and expect RAM mode. Do not call all local Python green or fix server code
+inside this client-only patch. Five failures require independent baseline/CI
+comparison before a regression classification; prior source hashes unchanged.
+
+Initial harness also forced ENV=test over fixtures' TOAN_AAS_ENV=production
+and Windows patch.dict removed empty Git environment values from child
+inheritance. Both were isolated and corrected only in the outside-repo runner:
+no forced mode, full explicit child environment preserves existing values.
+An attempted unset-DB mode was rejected before execution for risk of default
+database access and has been disabled; no workaround/defaultDB run performed.
+Every executed harness reported zero external socket attempts and temp cleanup.
+
+FullCI must rerun on the corrected exact head. Prior first-head failures and
+skipped gates remain historical evidence, not relabeled PASS.
