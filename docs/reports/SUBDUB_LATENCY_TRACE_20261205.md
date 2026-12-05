@@ -45,4 +45,3 @@ Provenance/registry must use existing measured refresh tools; do not weaken
 test assertions, security, original95%meaning or median/p95 acceptance.
 Scheduled start is not audible onset; a capped missing row is not evidence
 that playback was absent. Instrumentation is not a latency fix.
-
