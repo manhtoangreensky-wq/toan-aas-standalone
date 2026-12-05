@@ -16,6 +16,9 @@
     audioCtx: null,
     playbackCtx: null,
     nextPlaybackTime: 0,
+    playbackQueue: [],
+    activePlaybackItem: null,
+    playbackGeneration: 0,
     timing: null,
     seqCounter: 0,
     pipWindow: null,
@@ -615,10 +618,176 @@
     }
   }
 
+  const PITCH_PRESERVE_PROPS = ["preservesPitch", "mozPreservesPitch", "webkitPreservesPitch"];
+  const CATCHUP_BACKLOG_THRESHOLD_SEC = 0.75;
+  const CATCHUP_PLAYBACK_RATE = 1.5;
+
+  function getMediaAudioCtor() {
+    if (typeof Audio === "function") return Audio;
+    if (typeof window !== "undefined" && typeof window.Audio === "function") return window.Audio;
+    return null;
+  }
+
+  function findPitchPreserveProp(el, AudioCtor) {
+    for (let i = 0; i < PITCH_PRESERVE_PROPS.length; i += 1) {
+      const prop = PITCH_PRESERVE_PROPS[i];
+      if ((el && prop in el) || (AudioCtor && AudioCtor.prototype && prop in AudioCtor.prototype)) {
+        return prop;
+      }
+    }
+    return null;
+  }
+
+  function canUseMediaBlobUrl() {
+    return (
+      typeof Blob === "function" &&
+      typeof URL !== "undefined" &&
+      typeof URL.createObjectURL === "function" &&
+      typeof URL.revokeObjectURL === "function"
+    );
+  }
+
+  function releaseMediaItem(item) {
+    if (!item || item.released) return;
+    item.released = true;
+    try {
+      item.el.onended = null;
+      item.el.onerror = null;
+    } catch (_) {}
+    try {
+      if (typeof item.el.pause === "function") item.el.pause();
+    } catch (_) {}
+    try {
+      item.el.src = "";
+    } catch (_) {}
+    try {
+      if (item.url) URL.revokeObjectURL(item.url);
+    } catch (_) {}
+    item.url = null;
+  }
+
+  function clearPlaybackQueue() {
+    STATE.playbackGeneration += 1;
+    STATE.nextPlaybackTime = 0;
+    const active = STATE.activePlaybackItem;
+    STATE.activePlaybackItem = null;
+    if (active) releaseMediaItem(active);
+    const queued = STATE.playbackQueue;
+    STATE.playbackQueue = [];
+    for (let i = 0; i < queued.length; i += 1) {
+      releaseMediaItem(queued[i]);
+    }
+  }
+
+  function onMediaItemDone(item) {
+    if (!item || item.released) return;
+    releaseMediaItem(item);
+    if (STATE.activePlaybackItem === item) {
+      STATE.activePlaybackItem = null;
+    }
+    if (item.generation !== STATE.playbackGeneration || !STATE.active || STATE.dubMuted) {
+      clearPlaybackQueue();
+      return;
+    }
+    pumpPlaybackQueue();
+  }
+
+  function pumpPlaybackQueue() {
+    if (STATE.activePlaybackItem || STATE.playbackQueue.length === 0) return;
+    if (!STATE.active || STATE.dubMuted) {
+      clearPlaybackQueue();
+      return;
+    }
+    const item = STATE.playbackQueue.shift();
+    if (!item || item.released || item.generation !== STATE.playbackGeneration) {
+      if (item) releaseMediaItem(item);
+      pumpPlaybackQueue();
+      return;
+    }
+    const nowSec = captureClock() / 1000;
+    const waitSec = Math.max(0, nowSec - item.enqueuedAt);
+    let queuedDurationSec = 0;
+    for (let i = 0; i < STATE.playbackQueue.length; i += 1) {
+      const queued = STATE.playbackQueue[i];
+      if (queued && queued.el && Number.isFinite(queued.el.duration) && queued.el.duration > 0) {
+        queuedDurationSec += queued.el.duration;
+      }
+    }
+    const backlogSec = waitSec + queuedDurationSec;
+    const rate = backlogSec >= CATCHUP_BACKLOG_THRESHOLD_SEC ? CATCHUP_PLAYBACK_RATE : 1;
+    item.el[item.pitchProp] = true;
+    item.el.playbackRate = rate;
+    item.el.onended = function () { onMediaItemDone(item); };
+    item.el.onerror = function () { onMediaItemDone(item); };
+    STATE.activePlaybackItem = item;
+    if (item.timing) {
+      const dur = Number.isFinite(item.el.duration) && item.el.duration >= 0 ? item.el.duration / rate : 0;
+      item.timing.decoded(item.timingReceipt, item.enqueuedAt, Math.max(item.enqueuedAt, nowSec), dur);
+    }
+    let playPromise;
+    try {
+      playPromise = item.el.play();
+    } catch (_) {
+      onMediaItemDone(item);
+      return;
+    }
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(
+        function () {
+          if (item.released || item.generation !== STATE.playbackGeneration || !STATE.active || STATE.dubMuted) {
+            releaseMediaItem(item);
+            if (STATE.activePlaybackItem === item) STATE.activePlaybackItem = null;
+          }
+        },
+        function () {
+          onMediaItemDone(item);
+        }
+      );
+    }
+  }
+
+  function enqueueMediaPlayback(bytes, timingReceipt, timing) {
+    const AudioCtor = getMediaAudioCtor();
+    if (!AudioCtor || !canUseMediaBlobUrl()) return false;
+    try {
+      let pitchProp = findPitchPreserveProp(null, AudioCtor);
+      const el = new AudioCtor();
+      if (!pitchProp) pitchProp = findPitchPreserveProp(el, AudioCtor);
+      if (!pitchProp) return false;
+      const blob = new Blob([bytes]);
+      const url = URL.createObjectURL(blob);
+      el.src = url;
+      STATE.playbackQueue.push({
+        el,
+        url,
+        pitchProp,
+        generation: STATE.playbackGeneration,
+        enqueuedAt: captureClock() / 1000,
+        timingReceipt,
+        timing,
+        released: false,
+      });
+      if (!STATE.activePlaybackItem) {
+        pumpPlaybackQueue();
+      }
+    } catch (_) {
+      return false;
+    }
+    return true;
+  }
+
   function playTtsBase64(b64, timingReceipt) {
     if (!b64 || !STATE.active || STATE.dubMuted) return;
     const timing = STATE.timing;
     try {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      if (enqueueMediaPlayback(bytes, timingReceipt, timing)) {
+        return;
+      }
       if (!STATE.playbackCtx || STATE.playbackCtx.state === "closed") {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         STATE.playbackCtx = new AudioCtx();
@@ -626,11 +795,6 @@
       }
       if (STATE.playbackCtx.state === "suspended") {
         STATE.playbackCtx.resume().catch(() => {});
-      }
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i += 1) {
-        bytes[i] = bin.charCodeAt(i);
       }
       const playbackCtx = STATE.playbackCtx;
       playbackCtx.decodeAudioData(bytes.buffer.slice(0), function (decoded) {
@@ -760,6 +924,7 @@
       pipMute.textContent = STATE.dubMuted ? "🔇 Tắt dub" : "🔊 Lồng tiếng";
       pipMute.addEventListener("click", () => {
         STATE.dubMuted = !STATE.dubMuted;
+        if (STATE.dubMuted) clearPlaybackQueue();
         syncMuteUi(studioEl);
       });
       const pipStop = doc.createElement("button");
@@ -882,6 +1047,7 @@
       const healthEl = studioEl.querySelector("[data-lt-capture-health]");
       if (healthEl) healthEl.textContent = "Đã dừng thu âm";
     } catch (_) {}
+    clearPlaybackQueue();
     const playbackCtx = STATE.playbackCtx;
     STATE.playbackCtx = null;
     STATE.nextPlaybackTime = 0;
@@ -1123,6 +1289,7 @@
       updateStage(studioEl);
       return;
     }
+    clearPlaybackQueue();
     STATE.active = true;
     STATE.seqCounter = 0;
     try {
@@ -1414,6 +1581,7 @@
 
     el.querySelector("[data-lt-mute]").addEventListener("click", function () {
       STATE.dubMuted = !STATE.dubMuted;
+      if (STATE.dubMuted) clearPlaybackQueue();
       syncMuteUi(el);
     });
 

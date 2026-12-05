@@ -1,5 +1,23 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub realtime — Web playback catch-up — 05/12/2026
+
+The Web Studio playback layer now serializes TTS media items and selects a
+bounded browser-native catch-up rate only when the queue is at least `0.75s`
+behind. The catch-up rate is `1.5x` with the browser's pitch-preserving media
+property enabled. Ordinary playback remains `1.0x`; unsupported media keeps
+the existing AudioBuffer path at `1.0x`.
+
+This is a client playback correction only. Bot TTS wait policy is separately
+delivered at Bot `4ece3a60`; provider/model/route/auth/ENV/wallet/data and
+all completed product engines are unchanged. The correction does not claim
+that upstream ASR/translation/TTS latency is solved.
+
+Offline evidence: focused playback `5/5`, lifecycle/timing `22/22`, syntax
+and diff checks exit `0`, provider calls `0`, wallet mutations `0`.
+Real foreign-video acceptance, human audibility and production runtime
+delivery remain separate gates.
+
 ## Hiện hành PR866 và ứng viên nhãn âm nhạc — 05/12/2026
 
 Runtime đã xác minh hiện hành:

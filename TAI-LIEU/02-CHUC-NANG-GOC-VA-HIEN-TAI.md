@@ -1,5 +1,17 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Realtime playback correction — 05/12/2026
+
+| Contract | Current behavior | Evidence/limit |
+|---|---|---|
+| TTS clips were always scheduled after the previous clip's end | Serial queue remains, but delayed clips may use native pitch-preserving `1.5x` catch-up | 5 focused tests; no live proof |
+| Playback speed must not change voice pitch | `preservesPitch`/vendor property is required; AudioBuffer fallback stays at `1.0x` | 5 focused tests and prior browser tone proof |
+| Stop/mute must not let stale audio play | Generation-aware queue pauses/releases all media and Blob URLs | 22 lifecycle/timing regressions |
+| A green fixture means live meaning/latency is solved | False; real foreign-video acceptance remains open | Offline/provider-free evidence only |
+
+No provider, model, route, ENV, wallet, extension or batch-engine change is
+part of this correction.
+
 ## Music07B1 và mốc phát hành Voice06D2 — 05/12/2026
 
 Voice06D2bên dưới đã phát hànhPR866/runtimef641378b,CI47467945883/
