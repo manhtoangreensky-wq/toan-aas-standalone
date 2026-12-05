@@ -15,6 +15,12 @@ Protected comparators: lifecycle/timing suites, capture/admission/cancel
 43-test suite, executable extension offscreen suite. No diff in Bot,
 services, routes, provider/model, ENV, wallet, extension or other engines.
 
+Generated provenance refresh required by the current Web quality gate:
+`reports/migration/preflight.json` and `reports/migration/web_inventory.json`
+were refreshed with the exact PR head fingerprint. They contain no runtime
+behavior change; the stale gate recorded `446671727a0c`, while the current
+eligible source records `4766e84acc60`.
+
 Root behavior: old AudioBuffer fallback remains the normal path when native
 pitch-preserving media is unavailable. Native media catch-up is serial,
 generation-aware, bounded at `1.5x`, and only selected at backlog `>=0.75s`.
