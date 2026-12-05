@@ -20,7 +20,8 @@ Generated provenance refresh required by the current Web quality gate:
 were refreshed with the exact PR head fingerprint. They contain no runtime
 behavior change; the stale gate recorded `446671727a0c`, while the current
 eligible source for the initial head recorded `4766e84acc60`; the final
-branch head `8b43114e` records `86e05bcec929` and the local verifier exits0.
+synthetic merge snapshot records `951c16c57095` and the official merge
+checkout verifier exits0. These generated files are provenance only.
 
 Root behavior: old AudioBuffer fallback remains the normal path when native
 pitch-preserving media is unavailable. Native media catch-up is serial,
