@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
-import {authToggleContrastHistoricalSource as inverse} from "./helpers/auth-toggle-contrast-historical.mjs";
+import {authToggleContrastHistoricalSource as inverse, musicPresetCueHistoricalSource} from "./helpers/auth-toggle-contrast-historical.mjs";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/auth-toggle-contrast-history.json", import.meta.url), "utf8"));
 const file = "static/portal/portal-theme.css", fail = /Unreviewed auth toggle contrast history/;
 const before = execFileSync("git", ["show", "04ff62e27584239eb1e9d527f36f9bf825607f7e:" + file],
   {encoding: "utf8", maxBuffer: 8e6}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const rawAfter = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = musicPresetCueHistoricalSource(rawAfter, file);
 const voiceBefore = ":root .portal-feature-workspace--voice-task :is(.portal-field-help, .portal-form-note) { color: var(--portal-muted); }";
 const voiceBlock = [
   ':root .portal-feature-workspace--voice-task form:is([data-portal-route="/voice/stt"], [data-portal-route="/voice/clone"]) .portal-field-staged {',
@@ -100,4 +101,94 @@ test("foreign targets and non-owned inputs remain exact; invalid types fail", ()
   assert.equal(inverse(unrelatedVoiceMedia, file), unrelatedVoiceMedia);
   assert.equal(inverse(mobileBefore + "\r\n", file), mobileBefore + "\r\n");
   assert.throws(() => inverse(null, file), fail);
+});
+
+const musicBefore = [
+  ".portal-page.portal-music-directions :is(.portal-music-directions-preset-cue, .portal-music-directions-guard-list em, .portal-music-directions-meta span, .portal-music-directions-index, .portal-music-directions-list-head em),",
+  ".portal-page.portal-sfx-cue-sheet :is(.portal-sfx-cue-sheet-preset-cue, .portal-sfx-cue-sheet-guard-list em, .portal-sfx-cue-sheet-meta span, .portal-sfx-cue-sheet-index, .portal-sfx-cue-sheet-list-head em) {",
+  "  border-color: color-mix(in srgb, var(--portal-brand) 32%, var(--portal-border));",
+  "  background: color-mix(in srgb, var(--portal-brand) 10%, var(--portal-surface-light));",
+  "  color: var(--portal-action);",
+  "}"
+].join("\n");
+const musicBlock = [
+  ":root .portal-page.portal-music-directions .portal-music-directions-preset-cue,",
+  ":root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue {",
+  "  color: var(--portal-ink);",
+  "  font-size: 12px;",
+  "}"
+].join("\n");
+const musicAfter = musicBefore + "\n\n" + musicBlock;
+
+test("music preset-cue historical inverse reconstructs f641 base and preserves identity", () => {
+  const musicBase = execFileSync("git", ["show", "f641378bb6b143866d5bba6f7e8cfe0b549abc68:" + file],
+    {encoding: "utf8", maxBuffer: 8e6}).replace(/\r\n/g, "\n");
+  assert.equal(musicPresetCueHistoricalSource(rawAfter, file), musicBase);
+  assert.equal(musicPresetCueHistoricalSource(musicBase, file), musicBase);
+  assert.equal(musicPresetCueHistoricalSource(after, file), musicBase);
+  assert.equal(musicPresetCueHistoricalSource(before, file), before);
+  assert.equal(musicPresetCueHistoricalSource(musicAfter, file), musicBefore);
+  assert.equal(musicPresetCueHistoricalSource(rawAfter, "static/portal/portal.css"), rawAfter);
+  assert.equal(musicPresetCueHistoricalSource(musicAfter, "static/portal/portal.css"), musicAfter);
+  assert.throws(() => musicPresetCueHistoricalSource(null, file), fail);
+  assert.throws(() => musicPresetCueHistoricalSource(123, file), fail);
+});
+
+test("music preset-cue inverse preserves prefix, interior, suffix bytes and unrelated font-12 rules under LF and CRLF", () => {
+  const prefix = "/* PREFIX */\n.unrelated-head { color: var(--portal-ink); }\n\n";
+  const bracePrefix = '/* unmatched { */\n.other::after { content: "}"; }\n.esc { content: "\\"}"; --q: "\\\\"; }\n\n';
+  const interior = "/* INTERIOR */\n.portal-page.portal-music-directions .portal-music-directions-meta span {\n  color: var(--portal-ink);\n  font-size: 12px;\n}\n";
+  const suffix = "\n.portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-index { font-size: 12px; }\n";
+  for (const p of [prefix, bracePrefix]) {
+    const lfInput = p + musicAfter + "\n\n" + interior + suffix;
+    const lfExpected = p + musicBefore + "\n\n" + interior + suffix;
+    assert.equal(musicPresetCueHistoricalSource(lfInput, file), lfExpected);
+    assert.equal(musicPresetCueHistoricalSource(lfInput.replace(/\n/g, "\r\n"), file), lfExpected.replace(/\n/g, "\r\n"));
+  }
+  assert.equal(musicPresetCueHistoricalSource(interior, file), interior);
+  const unrelatedPreset = ".portal-page.portal-document-translate .portal-document-translate-preset-cue {\n  color: var(--portal-ink);\n  font-size: 12px;\n}\n";
+  assert.equal(musicPresetCueHistoricalSource(unrelatedPreset, file), unrelatedPreset);
+  assert.equal(musicPresetCueHistoricalSource(musicBefore + "\r\n", file), musicBefore + "\r\n");
+});
+
+test("music preset-cue inverse fails closed on mutated, partial, duplicate, mixed-EOL, or detached inputs", () => {
+  const reordered = musicBefore + "\n\n" + [
+    ":root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue,",
+    ":root .portal-page.portal-music-directions .portal-music-directions-preset-cue {",
+    "  color: var(--portal-ink);",
+    "  font-size: 12px;",
+    "}"
+  ].join("\n");
+  const badVariants = [
+    musicAfter.replace("var(--portal-ink)", "var(--portal-muted)"),
+    musicAfter.replace("font-size: 12px;", "font-size: 13px;"),
+    musicBefore + "\n\n" + musicBlock.replace(/:root /g, ""),
+    musicBefore + "\n\n" + musicBlock.replace(/:root /g, "html "),
+    musicBefore + "\n\n" + musicBlock.replace(/\.portal-page\./g, "."),
+    musicAfter.replace(" .portal-music-directions-preset-cue,", " :is(.portal-music-directions-preset-cue),"),
+    musicAfter.replace(".portal-music-directions-preset-cue,", ".portal-music-directions-preset-cue.is-active,"),
+    musicAfter.replace(":root .portal-page.portal-music-directions", ":root .portal-page.portal-music-directions.extra"),
+    reordered,
+    musicBefore + "\n\n:root .portal-page.portal-music-directions .portal-music-directions-preset-cue {\n  color: var(--portal-ink);\n  font-size: 12px;\n}",
+    musicAfter.replace("  font-size: 12px;\n", ""),
+    musicAfter + "\n\n" + musicAfter,
+    musicAfter + "\n\n" + musicBlock,
+    musicAfter + "\n\n" + musicAfter.replace(/\n/g, "\r\n"),
+    musicAfter + "\n\n" + musicBlock.replace(/\n/g, "\r\n"),
+    musicBefore + "\n\n" + musicBlock.replace(";\n", ";\r\n"),
+    musicBefore.replace(";\n", ";\r\n") + "\n\n" + musicBlock,
+    musicBefore + "\r\n\r\n" + musicBlock,
+    musicBefore + "\n\n" + musicBlock.replace(/\n/g, "\r\n"),
+    musicBefore + "\n" + musicBlock,
+    musicBlock + "\n",
+    musicBefore + "\n\n.other { color: var(--portal-ink); }\n\n" + musicBlock,
+    "@media (max-width: 700px) {\n" + musicAfter + "\n}\n",
+    "@supports (color: color-mix(in srgb, red, blue)) {\n" + musicAfter + "\n}\n",
+    ".portal-page {\n" + musicAfter + "\n}\n"
+  ];
+  for (const bad of badVariants) {
+    assert.throws(() => musicPresetCueHistoricalSource(bad, file), fail);
+  }
+  assert.throws(() => inverse(musicBlock + "\n", file), fail);
+  assert.throws(() => inverse(musicAfter.replace("font-size: 12px;", "font-size: 13px;"), file), fail);
 });

@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5349,
-      "bytes": 397204,
-      "sha256": "081b6b157f265d1a21ef8a8b0995699702e4255a573f902a6b13a80ba215a0ee"
+      "lines": 5353,
+      "bytes": 397538,
+      "sha256": "469636015163b7098838274cf4454524c581f8a504086f2eafc0f6e3bb63f929"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4039,
-      "bytes": 349950,
-      "sha256": "faf864afa239e3058990184959df1ac3d8c36c68c6df86fb4774c5fbdb365ea6"
+      "lines": 4041,
+      "bytes": 350128,
+      "sha256": "ce327085e088d13c0c66dbef919a9348d31b7c17774a453f62f2e3fec8a5d809"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3415,9 +3415,9 @@
     },
     {
       "path": "tests/auth-toggle-contrast-history.test.mjs",
-      "lines": 103,
-      "bytes": 8104,
-      "sha256": "f3d7cc8d82b3335cb865e75489f2c60d8aeb975416a24a554100a3cb57dfd985"
+      "lines": 194,
+      "bytes": 14009,
+      "sha256": "56e81d208dd9763e5d925d249b7286a815ffd15ce54978ddf1401bac7f552d1f"
     },
     {
       "path": "tests/customer-language-cleanup-history.test.mjs",
@@ -3607,9 +3607,9 @@
     },
     {
       "path": "tests/helpers/auth-toggle-contrast-historical.mjs",
-      "lines": 76,
-      "bytes": 5808,
-      "sha256": "97935eb19321ce7f51823d6346285adccbf614798ab4da6620758e9057fc6343"
+      "lines": 131,
+      "bytes": 8684,
+      "sha256": "35312cb36cfbf154790948b9780ab46709f23506cc88a8a27f77cf8c8a2ee06f"
     },
     {
       "path": "tests/helpers/auth_login_error_historical.py",
@@ -3643,9 +3643,9 @@
     },
     {
       "path": "tests/helpers/auth_toggle_contrast_historical.py",
-      "lines": 85,
-      "bytes": 5483,
-      "sha256": "d37780589e7d58ba2ad66e5e9b90874032739e7580cd6157576456c4494bb84e"
+      "lines": 147,
+      "bytes": 8309,
+      "sha256": "ef567fcbac2bc347c00fe64a0b4664b38fbc347f9a9f9782ddd44501ac9e76df"
     },
     {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
@@ -3931,9 +3931,9 @@
     },
     {
       "path": "tests/test_auth_toggle_contrast_historical.py",
-      "lines": 164,
-      "bytes": 9416,
-      "sha256": "3dc04098957d9eca81f2b251d7f342471ffb8a380ccd27f5bce675f5bd500ea8"
+      "lines": 259,
+      "bytes": 16624,
+      "sha256": "517604a984fe41366c21554166608ab9e4eb6245192e3fb6e1c8aaf3b60316c1"
     },
     {
       "path": "tests/test_customer_language_cleanup_historical.py",

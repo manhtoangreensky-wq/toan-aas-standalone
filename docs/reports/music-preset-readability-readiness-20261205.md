@@ -6,7 +6,7 @@ TASK=MUSIC-PLANNING-CUE-READABILITY-07B1
 BASE_SHA=f641378bb6b143866d5bba6f7e8cfe0b549abc68
 BRANCH=codex/music-preset-readability-20261205
 TRACKER=Issue689/comment7431224773
-STATUS=LOCAL_NATIVE_PASS_RELEASE_OPEN
+STATUS=CORRECTIVE_LOCAL_PASS_CI_OPEN
 
 ## Kết quả cho người sử dụng
 
@@ -72,3 +72,54 @@ auth/Bot/SubDub/wallet/provider/motion không đổi
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0
 DEPLOY=NO;LIVE_PASS=NOT_TESTED
 WHOLE_GOAL_COMPLETE=false;LESSON_CANDIDATE=NONE
+
+## CI và cổng lịch sử bổ sung — không đổi giao diện
+
+PR867 tạiHEAD0afa0ef4858e7f3f204bf2864be9cc90d73fe128 đã mở.
+CI47477428831 terminalFAIL: partitiona3auth-toggle-history,
+partitionb1ComposeroldCSShash; hai jobảnh/auth sau đóSKIPPED.
+Các số0failuretrên là những nhóm local ứng dụng đã nêu, không phải
+kếtquả toànCI. Không merge/deploy khi cổng này còn thất bại.
+
+Phụ lục spec trước sửa mở đúng4tệp helper/test hiện có để đảo hữu hạn
+rule07B1 cho các phép so nguồn lịch sử. Không đổi ứng dụng, assertion/
+fixture/hash/BASE cũ. R1exacttransfer7records:JS71pass/0fail5883,5812ms;
+Python85pass/1fail13,06s. Lỗi duy nhấtPython là combo bị đặt trong
+@media vẫn được bóc; directJSprobe cùngcaseREDexit1 xác nhận chungAC.
+R2đượcgiaoAntigravity4ExtraHigh/xhigh ởhai capsuleproposal-only.
+SameACcodefailure1mỗi language;khôngtựsửa trước lượt2.
+
+Authority `f641` trong hai test mới do phiếuRootghi ngắn, R2 làm rõ
+fullSHAf641378bb6b143866d5bba6f7e8cfe0b549abc68; old04ffpin không đổi.
+Đây là thiếu chính xácspecRoot, không cộng lỗiworker. Native/appsource
+giữ nguyên nên không chạy lại24tổhợp chỉ vì sửa test-only.
+Issue689/comment7431224773đãcóphụlụctrướcsửa/readbackEXACT9586chars.
+TARGETED_HISTORY=FAILED_R1;DOWNSTREAM=NOT_RUN_AFTER_R2;
+CORRECTIVE_CI=NOT_RUN;MERGE=NO;DEPLOY=NO;LIVE_PASS=NOT_TESTED.
+
+### R2 nghiệm thu local, không thay kết quả CI cũ
+
+Hai capsule R2 terminal0, modelgemini-4-hydrogen-xhigh/effortxhigh.
+Root review1lần và chuyển nguyên8records; actual4tệp trùng candidate
+HEAD0afa+R1+R2. AddednonblankJShelper56/test89,Pyhelper57/test89.
+Tất cả trong trần60/90; không đổi code ứng dụng hoặc fixture cũ.
+
+- `node --test --test-reporter=tap tests/auth-toggle-contrast-history.test.mjs tests/image-composer-native-locale.test.mjs`
+  →71pass/0fail,11917,4694ms.
+- `node --test --test-reporter=tap tests/document-translation-history-pressure.test.mjs tests/gallery-readability-history.test.mjs tests/media-detail-customer-copy-source.test.mjs tests/media-audio-read-feedback-source.test.mjs tests/media-fixed-feedback-source.test.mjs tests/image-resize-control-height-source.test.mjs tests/pdf-utilities-customer-copy-source.test.mjs tests/pdf-input-font16.test.mjs`
+  →151pass/0fail,62777,9482ms.
+- ConfiguredPython `-m pytest -q tests/test_auth_toggle_contrast_historical.py tests/test_document_translation_copy_historical.py tests/test_gallery_readability_historical.py tests/test_gallery_customer_copy_historical.py`
+  →172pass/0fail,114,74s;1Pydanticwarningcũ.
+- `py_compile` hai Python sửa, `node --check` haiJS sửa và
+  `git diff --check` →exit0.
+
+394test trongba lệnhkhônggiaonhau;khôngcộngtrùngvớinhómlocalappcũ.
+CSSshaLF3d9242ed…d0ee5/layouttest550a1881…5e40vẫnkhớpHEAD0afa.
+SAME_DEFECT_FAILED_HANDOFFS=1;R2đạt,khôngtựsửacode/vòngba.
+TARGETED_HISTORY=PASS_R2;DOWNSTREAM=PASS_R2;
+CORRECTIVE_CI=NOT_RUN;MERGE=NO;DEPLOY=NO;LIVE_PASS=NOT_TESTED.
+Metadata286pathsmeasured;6rowschangedTAI01/02+4helper/test.
+`tests/test_p0_05d_tester_workspace.py::test_readiness_json_has_explicit_truth_and_file_metadata`
+→1pass/0fail0,92s. Đây là cổng metadata riêng, không cộng vào394ca.
+Finalreviewđộc lậpbốntệpcorrection:0Critical/0Important/0Minor.
+Reviewerchỉđọcdiff/source,khôngchạytestlầnhaivàkhôngnhậnCI/LIVE.

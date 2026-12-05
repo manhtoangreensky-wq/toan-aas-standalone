@@ -18,9 +18,12 @@ SPEC=docs/superpowers/specs/2026-12-05-music-preset-cue-readability.md
 | MP-05 | Điện thoại/máy tính không tràn |VI/EN/ZH×light/dark×390/1280;textarea/select16px;log0 |
 | MP-06 | Giữ nền/border/sibling/JS/motion |FullCSSexactBASE+oneinsert2decl;oldgroupbytegiữ,0JS/backenddiff |
 | MP-07 | Regression không bị làm yếu |54Node+42Node+13Pyđạt;oldassertion/hash/BASEkhôngđổi |
+| MP-07H | Historicalreader hiểu đúng delta07B1, không nhận nested/sai scope | R1Python85pass1fail;R2exact4tệp,71+151Node/172Py0fail;oldfixture/pin/assertiongiữ;appkhôngđổi |
 | MP-08 | Release và bản thật đúng thay đổi |CI/merge/deploy/runtime/assets/signedLIVEcònmở |
 
 Reviewđộclập:0Critical/0Important;minorLF/CRLFhashđãlàmrõ.
+Reviewcorrection4helper/testR2riêng:0Critical/0Important/0Minor,
+oldfixture/pin/assertionnguyên;khônglặplạiapp/nativeđãkhóa.
 Testerrawnative/hash/stopreceiptgiữtrongartifactcụcbộ,khôngcôngbố
 loginresponse/token/cookie/emaildữliệuthật. KhôngdùngnativeCSSđểnhận
 đãlậpkếtquảvănbản/tạoâmthanh/providerhoặcmọiUIđãđạt.

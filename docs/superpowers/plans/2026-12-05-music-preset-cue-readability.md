@@ -24,6 +24,10 @@ isolated native browser against the real app.
 - No provider/wallet/PayOS/Bot/SubDub/auth/API/ENV or production data changes.
 - Proposal-only Antigravity4ExtraHigh/xhigh; apply exact records.
 - Preserve10oldYAML; one branch/PR; merge/deploy only after all gates.
+- CI47477428831 exposed a historical-reader gap. Spec amendment adds
+  only four existing helper/test files; app CSS/layout test remain locked.
+  R1JS71pass/Python85pass1nested-scope failure; R2 exact proposals now
+  pass71targetedJS/151downstreamJS/172Python; app remains unchanged.
 
 ## Task1 — exact test and CSS integration
 
@@ -85,8 +89,12 @@ this spec/plan and parent checklist; finite report/provenance files.
   `docs/migration/MUSIC_MEDIA_WORKSPACE_CONTRACT.md`.
 - [x] Create the independent Tester scope and evidence map. Include
   Voice06D2 final delivery receipt in tracked report/checklist updates.
-- [ ] Measure metadata/provenance on the actual final source, no guessed
-  counts, then commit/push to github and create one PR.
+- [x] Initial metadata286rows/target1PASS and provenance verified on0afa;
+  source40a971cd, onePR867 created. CI47477428831 failed history gates.
+- [x] Complete exact Music history R2 in four files; retain old tests,
+  pins and fixtures; targeted plus bounded downstream checks zero fail.
+- [ ] Refresh metadata/provenance after correction, update three prepush
+  groups and push the same branch/PR. Keep failed CI history visible.
 - [ ] Verify exact-head CI/current artifacts, merge exact tested tree,
   exclusive standard Web-only deploy and actual runtime/source/services.
 - [ ] Signed VI scopedLIVE on both Music/SFX routes. Leave unexercised

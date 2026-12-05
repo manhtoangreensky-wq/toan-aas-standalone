@@ -21,7 +21,9 @@ hiệu”,“Short-form bắt nhịp”,“Lập music directions” là nhãn l
 không phải yêu cầu để nguyên tiếng Anh trong giao diện VI. Bản hiện
 hành dùng“Điện ảnh thương hiệu”,“Video ngắn bắt nhịp”,“Lập ba hướng
 âm nhạc”;07B1khôngdịchlạihoặcđổiID. Chỉfont/colorcủanhãncầnđọcrõ.
-Sửa07B1cònlocal,chưaCI/merge/deploy;khôngdùngbằngchứngVoiceđểđóng.
+PR867 đã cóCI47477428831FAIL ở bốn phép so CSS lịch sử; phụ lục R2
+chỉ sửa helper/test,394ca liên quan đã đạt, không thêm chức năng.
+CI bản cập nhật/merge/deploy chưa đạt; không dùng bằng chứngVoice để đóng.
 
 ## Đối chiếu ứng viên lời nhắn thao tác — 05/12/2026
 

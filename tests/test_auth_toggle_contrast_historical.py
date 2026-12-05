@@ -5,13 +5,17 @@ import subprocess
 
 import pytest
 
-from tests.helpers.auth_toggle_contrast_historical import auth_toggle_contrast_historical_source as inverse
+from tests.helpers.auth_toggle_contrast_historical import (
+    auth_toggle_contrast_historical_source as inverse,
+    music_preset_cue_historical_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((ROOT / "tests/fixtures/auth-toggle-contrast-history.json").read_text(encoding="utf-8"))
 FILE = "static/portal/portal-theme.css"
 BEFORE = subprocess.check_output(["git", "show", FIXTURE["base_sha"] + ":" + FILE], cwd=ROOT).decode().replace("\r\n", "\n")
-AFTER = (ROOT / FILE).read_text(encoding="utf-8")
+RAW_AFTER = (ROOT / FILE).read_text(encoding="utf-8")
+AFTER = music_preset_cue_historical_source(RAW_AFTER, FILE)
 VOICE_BEFORE = ":root .portal-feature-workspace--voice-task :is(.portal-field-help, .portal-form-note) { color: var(--portal-muted); }"
 VOICE_BLOCK = "\n".join([
     ':root .portal-feature-workspace--voice-task form:is([data-portal-route="/voice/stt"], [data-portal-route="/voice/clone"]) .portal-field-staged {',
@@ -162,3 +166,94 @@ def test_foreign_targets_and_non_owned_inputs_remain_exact_and_invalid_types_fai
     assert inverse(MOBILE_BEFORE + "\r\n", FILE) == MOBILE_BEFORE + "\r\n"
     with pytest.raises(AssertionError, match="Unreviewed auth toggle contrast history"):
         inverse(None, FILE)
+
+
+MUSIC_A = "\n".join([
+    ".portal-page.portal-music-directions :is(.portal-music-directions-preset-cue, .portal-music-directions-guard-list em, .portal-music-directions-meta span, .portal-music-directions-index, .portal-music-directions-list-head em),",
+    ".portal-page.portal-sfx-cue-sheet :is(.portal-sfx-cue-sheet-preset-cue, .portal-sfx-cue-sheet-guard-list em, .portal-sfx-cue-sheet-meta span, .portal-sfx-cue-sheet-index, .portal-sfx-cue-sheet-list-head em) {",
+    "  border-color: color-mix(in srgb, var(--portal-brand) 32%, var(--portal-border));",
+    "  background: color-mix(in srgb, var(--portal-brand) 10%, var(--portal-surface-light));",
+    "  color: var(--portal-action);",
+    "}",
+])
+MUSIC_B = "\n".join([
+    ":root .portal-page.portal-music-directions .portal-music-directions-preset-cue,",
+    ":root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue {",
+    "  color: var(--portal-ink);",
+    "  font-size: 12px;",
+    "}",
+])
+MUSIC_AFTER = MUSIC_A + "\n\n" + MUSIC_B
+
+
+def test_music_preset_cue_physical_f641_identity_and_preserves_unknown_bytes():
+    f641_before = subprocess.check_output(["git", "show", "f641378bb6b143866d5bba6f7e8cfe0b549abc68:" + FILE], cwd=ROOT).decode().replace("\r\n", "\n")
+    assert RAW_AFTER != f641_before
+    assert music_preset_cue_historical_source(RAW_AFTER, FILE) == f641_before
+    assert music_preset_cue_historical_source(f641_before, FILE) == f641_before
+    assert music_preset_cue_historical_source(AFTER, FILE) == AFTER
+    assert music_preset_cue_historical_source(RAW_AFTER, "static/portal/portal.css") == RAW_AFTER
+    assert music_preset_cue_historical_source("", FILE) == ""
+    assert music_preset_cue_historical_source(MUSIC_A, FILE) == MUSIC_A
+    unrelated_music = ".portal-page.portal-music-directions .portal-music-directions-meta span {\r\n  color: var(--portal-ink);\r\n  font-size: 12px;\r\n}\r\n"
+    unrelated_sfx = ":root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-guard-list em {\n  color: var(--portal-ink);\n  font-size: 12px;\n}\n"
+    assert music_preset_cue_historical_source(unrelated_music, FILE) == unrelated_music
+    assert music_preset_cue_historical_source(unrelated_sfx, FILE) == unrelated_sfx
+    prefix = "/* PRE */\n.portal-custom-pre { color: red; }\n\n"
+    interior = "\n\n.portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-note { font-size: 12px; }\n\n"
+    suffix = "\n\n.portal-old-next { color: var(--portal-ink); }\n"
+    assert music_preset_cue_historical_source(prefix + MUSIC_AFTER + suffix, FILE) == prefix + MUSIC_A + suffix
+    assert inverse(prefix + MUSIC_AFTER + interior + VOICE_AFTER + suffix, FILE) == prefix + MUSIC_A + interior + VOICE_BEFORE + suffix
+    prefix_crlf = prefix.replace("\n", "\r\n")
+    interior_crlf = interior.replace("\n", "\r\n")
+    suffix_crlf = suffix.replace("\n", "\r\n")
+    assert music_preset_cue_historical_source(prefix_crlf + MUSIC_AFTER.replace("\n", "\r\n") + suffix_crlf, FILE) == prefix_crlf + MUSIC_A.replace("\n", "\r\n") + suffix_crlf
+    assert inverse(prefix_crlf + MUSIC_AFTER.replace("\n", "\r\n") + interior_crlf + VOICE_AFTER.replace("\n", "\r\n") + suffix_crlf, FILE) == prefix_crlf + MUSIC_A.replace("\n", "\r\n") + interior_crlf + VOICE_BEFORE.replace("\n", "\r\n") + suffix_crlf
+    brace_prefix = '/* unmatched { */\n.other::after { content: "}"; }\n.esc::before { content: "\\"}"; --s: "\\\\"; }\n' + ".sq::before { content: '\\'{\\''; }\n\n"
+    brace_prefix_crlf = brace_prefix.replace("\n", "\r\n")
+    assert music_preset_cue_historical_source(brace_prefix + MUSIC_AFTER + suffix, FILE) == brace_prefix + MUSIC_A + suffix
+    assert inverse(brace_prefix + MUSIC_AFTER + interior + VOICE_AFTER + suffix, FILE) == brace_prefix + MUSIC_A + interior + VOICE_BEFORE + suffix
+    assert music_preset_cue_historical_source(brace_prefix_crlf + MUSIC_AFTER.replace("\n", "\r\n") + suffix_crlf, FILE) == brace_prefix_crlf + MUSIC_A.replace("\n", "\r\n") + suffix_crlf
+    assert inverse(brace_prefix_crlf + MUSIC_AFTER.replace("\n", "\r\n") + interior_crlf + VOICE_AFTER.replace("\n", "\r\n") + suffix_crlf, FILE) == brace_prefix_crlf + MUSIC_A.replace("\n", "\r\n") + interior_crlf + VOICE_BEFORE.replace("\n", "\r\n") + suffix_crlf
+    with pytest.raises(AssertionError, match="Unreviewed auth toggle contrast history"):
+        music_preset_cue_historical_source(None, FILE)
+
+
+@pytest.mark.parametrize("bad", [
+    MUSIC_AFTER.replace("color: var(--portal-ink);", "color: var(--portal-action);"),
+    MUSIC_AFTER.replace("font-size: 12px;", "font-size: 13px;"),
+    MUSIC_AFTER.replace(":root ", ""),
+    MUSIC_AFTER.replace(":root ", "html "),
+    MUSIC_AFTER.replace(":root .portal-page.portal-music-directions", ":root .portal-music-directions"),
+    MUSIC_AFTER.replace(":root .portal-page.portal-music-directions", ":root .portal-page.portal-voice-studio"),
+    "@media (max-width: 700px) {\n" + MUSIC_AFTER + "\n}\n",
+    MUSIC_AFTER.replace(".portal-music-directions-preset-cue,\n", ".portal-music-directions-preset-cue.extra,\n"),
+    MUSIC_AFTER.replace(".portal-page.portal-music-directions .portal-music-directions-preset-cue", ".portal-page.portal-music-directions.extra .portal-music-directions-preset-cue"),
+    MUSIC_A + "\n\n:root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue,\n:root .portal-page.portal-music-directions .portal-music-directions-preset-cue {\n  color: var(--portal-ink);\n  font-size: 12px;\n}",
+    MUSIC_AFTER.replace("  color: var(--portal-ink);\n  font-size: 12px;", "  font-size: 12px;\n  color: var(--portal-ink);"),
+    MUSIC_A + "\n\n:root .portal-page.portal-music-directions .portal-music-directions-preset-cue {\n  color: var(--portal-ink);\n  font-size: 12px;\n}",
+    MUSIC_AFTER.replace("\n  font-size: 12px;", ""),
+    MUSIC_AFTER + "\n\n" + MUSIC_AFTER,
+    MUSIC_AFTER + "\n\n" + MUSIC_B,
+    MUSIC_AFTER + "\n\n" + MUSIC_AFTER.replace("\n", "\r\n"),
+    MUSIC_AFTER + "\n\n" + MUSIC_B.replace("font-size: 12px;", "font-size: 13px;"),
+    MUSIC_AFTER.replace("font-size: 12px;\n}", "font-size: 12px;\r\n}"),
+    MUSIC_AFTER.replace("color: var(--portal-action);\n}", "color: var(--portal-action);\r\n}"),
+    MUSIC_A + "\n\n" + MUSIC_B.replace("\n", "\r\n"),
+    MUSIC_A + "\n" + MUSIC_B,
+    MUSIC_A.replace("\n", "\r\n") + "\n\n" + MUSIC_B.replace("\n", "\r\n"),
+    MUSIC_B,
+    MUSIC_A + "\n\n/* gap */\n\n" + MUSIC_B,
+    "@supports (color: color-mix(in srgb, red, blue)) {\n" + MUSIC_AFTER + "\n}\n",
+    ".portal-shell {\n" + MUSIC_AFTER + "\n}\n",
+    '.other::after { content: "\\"}";\n' + MUSIC_AFTER + '\n}\n',
+    "/* " + MUSIC_AFTER + " */\n",
+])
+def test_music_preset_cue_rejects_unreviewed_variants_fail_closed(bad):
+    with pytest.raises(AssertionError, match="Unreviewed auth toggle contrast history"):
+        music_preset_cue_historical_source(bad, FILE)
+
+
+def test_auth_toggle_hook_propagates_music_preset_cue_errors():
+    with pytest.raises(AssertionError, match="Unreviewed auth toggle contrast history"):
+        inverse(MUSIC_AFTER.replace("font-size: 12px;", "font-size: 14px;"), FILE)

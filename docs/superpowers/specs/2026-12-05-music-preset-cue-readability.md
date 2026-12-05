@@ -5,7 +5,7 @@
 SPEC_ID=MUSIC-PLANNING-CUE-READABILITY-07B1
 BASE_SHA=f641378bb6b143866d5bba6f7e8cfe0b549abc68
 BRANCH=codex/music-preset-readability-20261205
-TRACKER=Issue689/comment7431224773; STATUS=LOCAL_NATIVE_PASS_RELEASE_OPEN
+TRACKER=Issue689/comment7431224773; STATUS=CORRECTIVE_LOCAL_PASS_CI_OPEN
 DEPENDENCY=Voice06D2 đã phát hành PR866/runtimef641, scopedVI4/4
 
 ## Kết quả cần đạt
@@ -78,8 +78,85 @@ HANDOFF_ROUND=1; SAME_DEFECT_FAILED_HANDOFFS=0.
 - [x] Native24tổhợp/120nhãn12px,contrast10,97698/11,68802;120selection,
  24keyboard/nooverflow/logs0. HostSTOPexit0/blocked{}/0compose.
  ReviewđộclậpnoCritical/Important;minorhashLF/CRLFđãghi cảhai.
-- [ ] Review cuối, ba phần trước push, metadata/provenance đạt.
-- [ ] Một PR/CI/ảnh/merge/Webdeploy/scopedLIVE/receipt đọc lại.
+- [x] Review ứng dụng, ba phần trước push, metadata/provenance lần đầu đạt;
+  đã push0afa và mở mộtPR867. Không nhận initialCI47477428831FAIL là đạt.
+- [ ] Amendment4tệp: scopepressureJS/Py và downstreamCSSđạt; cập nhật
+  báo cáo/metadata/provenance rồi push lại đúngPR867.
+- [ ] CIHEADmới/ảnh/merge/Webdeploy/scopedLIVE/receipt đọc lại.
+
+## Phụ lục CI47477428831 — trước sửa lịch sử
+
+CIđúngHEAD0afaterminalFAIL:partitiona3lỗitrongauth-toggle-contrast-
+history.test.mjs(physicalreconstruction/unknownbytesLFvàCRLF),
+partitionb1lỗitrongimage-composer-native-locale.test.mjs(CSSoldhash).
+Đây là phép so nguồn lịch sử đọc CSSmới mà chưa đảo đúng delta07B1,
+khôngphải lỗi hiểnthị/native hoặc quyền/auth ứngdụng. Không đổi CSS,
+testexpectation/hash/BASE/fixture hoặc bỏ gate để làm xanh.
+
+Scopeamendmentđúng4tệp test-only:
+`tests/helpers/auth-toggle-contrast-historical.mjs`,
+`tests/helpers/auth_toggle_contrast_historical.py`,
+`tests/auth-toggle-contrast-history.test.mjs`,
+`tests/test_auth_toggle_contrast_historical.py`.
+Hai helper thêm finiteinverse chỉ đảo block07B1 cùng fullgroupanchor;
+gọi trước logic cũ, giữ signature/typeguard/fixturepin. Hai rawreader
+preprocesschỉdelta07B1 trước assertion cũ, giữ toàn bộ expected cũ;
+thêm pressurecases cho identity/EOL/duplicate/partial/changed/detached.
+Không thêm appcode, importcycle, genericstripper hoặc thay dữ liệu test.
+
+Impactscan `git grep -n -E
+'authToggleContrastHistoricalSource|auth_toggle_contrast_historical_source'
+-- tests`:6files/8occurrences. DefinitionsJS43/Py48;directreadersJS5/
+Py8;document-translation-copy-historical.mjs7/37 vàPython8/37 là
+consumers dùngchung, khôngsửahai consumer ấy. API cũ khôngđổi.
+DownstreamImageComposerđãchohashFAILnênphảichạy lại đúngconsumer
+vànhómCSSoldhistorysautíchhợp;không dùngnativePASSđểbỏ qua.
+
+Workerhai capsuleJS/Pyđộc lập, chỉđềxuất trong artifact;Roottích hợp
+tuần tự. CùngSPEC07B1,đâylà thiếu trace củaRoottrướcpush,khôngCODEfail
+củaworkerapp. HANDOFF_ROUNDhistory=1,SAME_DEFECT_FAILED_HANDOFFS=0.
+CIrunfailedgiữlịch sử,khôngrerun cùngsource;chỉpushsaukhihelper/
+pressure/downstream đạt,provenancerefresh đúngsource mới.
+
+### History R2 — khóa phạm vi CSS, không đổi giao diện
+
+R1 chuyển exact7records vào4tệp. JS71/71đạt5883,5812ms;Python85đạt/
+1fail13,06s:case`@media(max-width:700px){A+B}`khôngnémAssertionError.
+DirectJSprobe cùngcasecũngREDexit1,rejected=false. Rootcause:đếm đúng
+combo/markernhưngchưaxácminhcomboởtoplevel. SameACscopefail1của
+historyhelperhai ngônngữ;khôngphải lỗiCSSứngdụng/native.
+
+R2 chỉ sửa helper mới và pressure mới trong cùng4tệp. Phải từchối
+reviewedcombo bị bọc trong media/supports/selector block; xácminh
+lexicalbracecontext tại combo, bỏ qua comment/string khi xác định
+depth, không đổi byte nguồn trả về. Không parser/framework/dependency
+mới, không sửa oldinverse/fixture/hash/BASE/assertion. Giữ positive
+unknownprefix/suffix/interior/EOL/idempotence và thêm balancedCSS,
+comment/string có ngoặc vào pressure. JS thêm case nested nhưPy;
+Py giữ nguyên case đangRED. Helper≤60/test≤90addednonblank soHEAD0afa.
+
+RootphiếuR1chỉ ghi `f641` cho newauthority nên haiworker dùng shortpin.
+R2 ghi rõ fullpin `f641378bb6b143866d5bba6f7e8cfe0b549abc68` chỉ trong
+hai test mới;old04ff/fixturepinsgiữ nguyên. Đây là thiếu độchínhxác
+phiếuRoot, khôngtính thêmCODEfail. AppCSS/layouttest/nativehashkhóa.
+HANDOFF_ROUNDhistory=2;SAME_DEFECT_FAILED_HANDOFFS=1 mỗi language.
+Chỉ tiếp quản đúnglỗi nếuR2còn saicùngAC,khônggiao vòngba.
+
+R2hai capsuleterminal0;Rootđọc proposal1lần,8recordOLDunique/
+nonoverlap,applyexact và táidựng từHEAD+R1+R2trùng cả4tệp.
+AddednonblankđoJShelper56/test89,Pyhelper57/test89,đềuđúngtrần.
+TargetedJS71pass0fail11917,4694ms;downstreamJS151pass0fail
+62777,9482ms;Python4tệp172pass0fail114,74s,1Pydanticwarningcũ.
+Pythoncompile2tệp/Nodesyntax2tệp/diffcheckexit0. AppCSS/layouttest
+vẫnexactHEAD0afa,cùnghashnativeđãghi;fixture/oldpins/oldassertionsgiữ.
+SAME_DEFECT_FAILED_HANDOFFS=1;R2đạt,khôngCodexselfrepair/vòngba.
+Tổng394ca trong3lệnhkhônggiaonhau,khôngcộngvới96caNode/13Py
+ứngdụngđãđotrướckhiCI. Metadata/provenance/CI/merge/deploy/LIVE
+mới vẫnphảicó bằngchứngriêng.
+Metadatađãđolại286đườngdẫn,6rowchanged(TAI01/02và4helper/test);
+targettest_readiness_json_has_explicit_truth_and_file_metadata
+1pass/0fail0,92s. Finalreviewđộc lậpcorrectionC0/I0/M0; chỉđọc4tệp,
+khôngrerunapp/native/test. Provenancerefreshvàreleasegatescònmở.
 
 Native dùng SQLite/account/asset tạm và secret giả child-only; không
 sửa ENV máy hoặc .env. Chỉ thêm GET hai trang vào host kiểm cô lập,

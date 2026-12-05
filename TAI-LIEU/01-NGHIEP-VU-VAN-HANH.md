@@ -17,6 +17,10 @@ NativeDB/accounttạm24tổhợpVI/EN/ZH×sáng/tối×390/1280:120nhãn,
 contrast10,97698sáng/11,68802tối,khôngtràn;120lầnchọn/24phímbànphím
 đúng. Không tự gửi compose;hostcounterchỉcóauth/localePOST.
 Đây chưa phải bản Musicđã phát hành hoặc chức năng tạo âm thanh.
+PR867 đã mở; CI47477428831 không đạt bốn phép so nguồn CSS cũ.
+Phụ lục chỉ sửa bốn tệp kiểm tra/helper, không đổi giao diện thêm.
+Bản sửa R2 đạt71+151Node/172Python, giữ nguyên dữ liệu so sánh cũ;
+đang chuẩn bị cập nhật cùng PR để kiểm tra lại trước phát hành.
 Chi tiết: `docs/reports/music-preset-readability-readiness-20261205.md`.
 
 ## Ứng viên lời nhắn thao tác hồ sơ giọng — 05/12/2026
