@@ -6,7 +6,7 @@ SPEC_ID=VOICE-STUDIO-LANE-READABILITY-06E1
 BASE_SHA=7307323b5e92f6457ebed209b96af6b6ecd23989
 BRANCH=codex/voice-validation-lane-copy-20261204
 TRACKER=Issue689
-STATUS=LOCAL_ACCEPTED_RELEASE_GATES_OPEN
+STATUS=DEPLOYED_SCOPED_LIVE_VERIFIED_PR862
 DEPENDENCY=Phần câu chữ06E đã áp chính xác; chưa được nghiệm thu giao diện.
 
 ## Lỗi đã tái hiện
@@ -49,7 +49,12 @@ wallet/PayOS/ENV/dữ liệu production. Chỉ Antigravity trả proposal.
 - [x] Không tràn ngang; ba link giữ href/thứ tự, Tab focus nhìn thấy.
 - [x] Rule kicker bổ sung do Antigravity trả và native sáng/tối đạt.
 - [x] Nhóm kiểm liên quan không có lỗi mới; không sửa expected/hash cũ.
-- [ ] Phát hành cùng đợt biểu mẫu chỉ sau khi đủ các cổng.
+- [x] Phát hành cùng đợt biểu mẫu chỉ sau khi đủ các cổng.
+
+PR862 đã giao runtime dbfb7b6f quaCI47265571483/474ảnh vàWebdeploy
+47270448589;VIsignedproduction4trạngthái đạtcontrast12,35/13,90,
+font12/khôngtràn. Báo cáo phát hành ghi đầy đủ phạm vi chưa kiểm:
+`docs/reports/voice-form-copy-release-20261204.md`.
 
 Đây là prerequisite khả năng đọc của06E, không phải đợt thiết kế lại.
 Native12thẻđạt:contrastmin12,3516sáng/13,9028tối,mô tả12px.

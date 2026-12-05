@@ -1,5 +1,16 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Ứng viên lời nhắn thao tác hồ sơ giọng — 05/12/2026
+
+Runtime gần nhất đã phát hành vẫn làPR862/dbfb7b6f bên dưới.
+Ứng viên06D2 đổi44câu cố định/132giá trịVI/EN/ZH trong2tệpJS;
+không đổi điều kiện lưu/quyền/API/giới hạn hoặc nội dung khách nhập.
+Các thao tác tạo hồ sơ và ba lời thoại đã lưu→mở lại trênSQLite tạm,
+lời nhắn đúngVI/EN/ZH;12tổhợpsáng/tối×390/1280khôngtràn,font16/15px.
+Không suy ra tạo âm thanh hoặc mọi thao tác production đã chạy.
+Chi tiết trạng thái và cổng phát hành còn mở:
+`docs/reports/voice-action-feedback-readiness-20261205.md`.
+
 ## Phát hành biểu mẫu và thẻ chọn giọng — 04/12/2026
 
 PR862 đã merge; runtime `dbfb7b6fc921e451488406ce9f7b66e1c67ceb73`.

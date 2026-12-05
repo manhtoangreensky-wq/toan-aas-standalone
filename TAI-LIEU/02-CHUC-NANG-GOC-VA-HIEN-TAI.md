@@ -1,5 +1,16 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu ứng viên lời nhắn thao tác — 05/12/2026
+
+Nguồn gốc vẫn `docs/migration/VOICE_STUDIO_CONTRACT.md`.06D2 chỉ
+dịch44thông báo cố định theo ngôn ngữ giao diện; chức năng hồ sơ/
+lời thoại và giới hạnkhôngđổi.13nhánhghi×4tìnhhuống×3locale soBASE
+giữmethod/path/header/payload/hydration/redirect;khôngthêm engine.
+Nội dung tự nhập không được dịch;browserđã lưu và đọc lại một hồ sơ/
+ba lời thoại giả,giữTikTok/FacebookvàchữtiếngAnhtrongnộidungkhách.
+Từ kỹ thuật của tài liệu gốc không phải yêu cầu phải hiện cho khách.
+Đợt này chưa merge/deploy;mọi kết luận về runtime vẫn theoPR862.
+
 ## Đối chiếu phát hành PR862 — 04/12/2026
 
 Ứng viên biểu mẫu/thẻ đọc rõ bên dưới đã giao bằng PR862/runtime

@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 import re
 
+from tests.helpers.voice_studio_action_feedback_historical import (
+    voice_studio_action_feedback_historical_source,
+)
+
 __all__ = ["voice_studio_form_copy_historical_source"]
 
 _FIXTURE_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "voice-studio-form-copy-history.json"
@@ -305,6 +309,7 @@ def voice_studio_form_copy_historical_source(source: str, file: str) -> str:
         raise TypeError("source and file must be str")
     by_id, added, changed = _load_fixture()
     norm_file = file.replace("\\", "/")
+    source = voice_studio_action_feedback_historical_source(source, norm_file)
     if norm_file == _INTEGRATION_FILE:
         return _revert_integration(source, by_id["validation-integration"])
     if norm_file == _I18N_FILE:

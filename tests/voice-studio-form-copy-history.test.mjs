@@ -9,10 +9,14 @@ import {
   voiceStudioFormCopyHistoricalSource,
   voiceStudioFormCopyHistoricalSnapshot,
 } from './helpers/voice-studio-form-copy-historical.mjs';
+import {
+  voiceStudioActionFeedbackHistoricalSource,
+} from './helpers/voice-studio-action-feedback-historical.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const FIXTURE_PATH = fileURLToPath(new URL('./fixtures/voice-studio-form-copy-history.json', import.meta.url));
 const HELPER_PATH = fileURLToPath(new URL('./helpers/voice-studio-form-copy-historical.mjs', import.meta.url));
+const LEAF_HELPER_PATH = fileURLToPath(new URL('./helpers/voice-studio-action-feedback-historical.mjs', import.meta.url));
 const TEST_PATH = fileURLToPath(import.meta.url);
 const EXPECTED_LF_SHA256 = '6a725828052800e263db15303a11b8712d92ef8bf7ed5f0c353982ba6278c788';
 const BASE_SHA = '7307323b5e92f6457ebed209b96af6b6ecd23989';
@@ -64,7 +68,8 @@ function loadFixtureAndCandidate() {
 const DATA = loadFixtureAndCandidate();
 
 function assertPhysicalMatches(relPath, base, cand) {
-  const raw = readFileSync(path.join(REPO_ROOT, relPath), 'utf8');
+  const rawPhysical = readFileSync(path.join(REPO_ROOT, relPath), 'utf8');
+  const raw = voiceStudioActionFeedbackHistoricalSource(rawPhysical, relPath);
   const isLf = !raw.includes('\r');
   const stripped = raw.replace(/\r\n/g, '');
   assert.ok(isLf || (!stripped.includes('\r') && !stripped.includes('\n')), `${relPath} mixed EOL`);
@@ -204,8 +209,19 @@ test('foreign files, no-signal inputs, invalid types, and zero app/provider/netw
   assert.strictEqual(voiceStudioFormCopyHistoricalSource('console.log(1);', I18N_FILE), 'console.log(1);');
   assert.throws(() => voiceStudioFormCopyHistoricalSource(null, INT_FILE), TypeError);
   assert.throws(() => voiceStudioFormCopyHistoricalSource('x', 42), TypeError);
-  const allowed = new Set(['node:test', 'node:assert/strict', 'node:fs', 'node:path', 'node:child_process', 'node:crypto', 'node:url', './helpers/voice-studio-form-copy-historical.mjs']);
-  for (const filePath of [HELPER_PATH, TEST_PATH]) {
+  const allowed = new Set([
+    'node:test',
+    'node:assert/strict',
+    'node:fs',
+    'node:path',
+    'node:child_process',
+    'node:crypto',
+    'node:url',
+    './helpers/voice-studio-form-copy-historical.mjs',
+    './helpers/voice-studio-action-feedback-historical.mjs',
+    './voice-studio-action-feedback-historical.mjs',
+  ]);
+  for (const filePath of [HELPER_PATH, LEAF_HELPER_PATH, TEST_PATH]) {
     const src = readFileSync(filePath, 'utf8');
     for (const m of src.matchAll(/^\s*import\b[^;]*\bfrom\s+['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)|\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/gm)) {
       const spec = m[1] || m[2] || m[3];
