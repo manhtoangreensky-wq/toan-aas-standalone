@@ -4,10 +4,13 @@
 
 | Contract | Current behavior | Evidence/limit |
 |---|---|---|
-| TTS clips were always scheduled after the previous clip's end | Serial queue remains, but delayed clips may use native pitch-preserving `1.5x` catch-up | 5 focused tests; no live proof |
-| Playback speed must not change voice pitch | `preservesPitch`/vendor property is required; AudioBuffer fallback stays at `1.0x` | 5 focused tests and prior browser tone proof |
-| Stop/mute must not let stale audio play | Generation-aware queue pauses/releases all media and Blob URLs | 22 lifecycle/timing regressions |
-| A green fixture means live meaning/latency is solved | False; real foreign-video acceptance remains open | Offline/provider-free evidence only |
+| TTS clips were always scheduled after the previous clip's end | Candidate serial native media is `1.0x` below `0.75s` backlog, `1.5x` above; unsupported media retains old AudioBuffer | PR868 DRAFT; not deployed or live-accepted |
+| Playback speed must not change voice pitch | `preservesPitch`/vendor property is required; AudioBuffer fallback stays at `1.0x` | Prior browser tone capability proof; real speech quality still open |
+| No sentence is silently lost | Failed native sentence visibly stops the owned session; later clips are cancelled, not counted as delivery | New20focused tests pass; old failed-play oracle corrected |
+| One serial scheduler per session | Unsupported native capability initially pins AudioBuffer1x; native failures cannot fall through per clip | Both mixed-scheduler overlap REDs reproduced, corrected candidate GREEN |
+| Stop/mute must not let stale audio play | Current-generation cleanup releases all owned media/URLs without affecting a successor | Deferred play, partial setup and stale callbacks covered;30unchanged regression cases pass |
+| Timing must represent observed work | Native `playing` is not decode/heard sound; unknown duration=null, known duration=original content ms | Browser event asserted independently of play promise; old fallback collector retained |
+| A green fixture means live meaning/latency is solved | False; real foreign-video acceptance remains open | Offline/provider-free tests never replace live evidence |
 
 No provider, model, route, ENV, wallet, extension or batch-engine change is
 part of this correction.

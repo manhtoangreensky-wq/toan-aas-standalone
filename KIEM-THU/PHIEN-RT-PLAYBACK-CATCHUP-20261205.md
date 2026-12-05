@@ -3,7 +3,7 @@
 ROOT_SPEC_ID=RT-STOP-DIAGNOSTICS; SPEC_ID=RT-AUDIO-CLARITY.
 BASE_SHA=3cbbf38cd745e9f203fdf02c52b4f69fec672f11.
 Branch=`codex/subdub-playback-catchup-20261205`.
-Status=VERIFIED_OFFLINE; not LIVE/ACCEPTED.
+Status=READY_OFFLINE_CHECKED; PR868 DRAFT, not LIVE/ACCEPTED.
 
 ## Scope
 
@@ -23,8 +23,8 @@ node -e "...git show origin/main:static/portal/live-translate-studio.js..."
 5 failed, 0 passed, exit 1
 ```
 
-The failures are the intended missing media queue/catch-up behavior, not a
-fixture import error.
+The historical five failures mixed missing media assertions and downstream
+fixture errors. They are not five independent behavioral REDs.
 
 ```text
 node --test tests/live-translate-playback-catchup.test.mjs
@@ -48,7 +48,40 @@ Focused fixture assertions:
 - Stop/mute/stale generation pauses and revokes every Blob URL.
 - Missing pitch-preserving media falls back to the existing AudioBuffer path
   at rate `1`; no AudioBuffer rate above `1`.
-- Five TTS inputs produce three ordered media items; no fixture duplication.
+- The successful serial scenario has three TTS inputs and three ordered
+  media starts, not five inputs.
+
+## Review reopening
+
+The failed-play test explicitly expected skipping a failed first sentence.
+It must instead assert visible fail-closed and no later playback. Native
+timing was emitted before actual play with NaN duration reported as zero;
+new tests must begin with unknown metadata and trigger actual playing.
+Partial Blob/src cleanup, stale rejected play after restart, and mute
+cleanup also require explicit behavioral coverage. Historical passes above
+do not accept the corrected implementation.
+
+## Corrected candidate — primary terminal evidence
+
+- Immutable repair HEAD3dfa: same20tests4pass/16assertionfail,0cancelled,
+  exit1. Both mixed-scheduler overlap paths are actual RED assertions.
+- Current candidate:20focused+30unchanged regressions=50pass,0fail,
+  0cancelled,408.7486ms,exit0.
+- Capture/admission/cancel43pass,398.2386ms,exit0; executable extension,
+  JS syntax and diff checks exit0.
+- Final independent diff review: no new must-fix; tests not rerun by that
+  reviewer. Primary independently executed all results above.
+- Helper204lines/focused353lines. No dropped successful native sentence,
+  no mixed backends, and failed playback visibly stops/cancels the owned
+  session rather than pretending delivery. Unsupported initial capability
+  retains the original AudioBuffer1x path for that entire session.
+- Native `playback.playing` only records actual onplaying; original content
+  duration or null, never synthetic decode or proof of speaker audibility.
+
+The original owner goals, CI, exact-SHA Web-only rollout, real video
+latency/meaning/controls/holdout/stability/extension/R6/export/receipts are
+not replaced by these offline results. Run the bounded live checklist after
+delivery; do not ask the Owner to repeat prior login/audibility confirmation.
 
 ## Limits
 

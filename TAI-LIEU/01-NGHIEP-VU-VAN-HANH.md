@@ -2,7 +2,7 @@
 
 ## SubDub realtime — Web playback catch-up — 05/12/2026
 
-The Web Studio playback layer now serializes TTS media items and selects a
+Candidate PR #868 (DRAFT; not deployed) serializes TTS media items and selects a
 bounded browser-native catch-up rate only when the queue is at least `0.75s`
 behind. The catch-up rate is `1.5x` with the browser's pitch-preserving media
 property enabled. Ordinary playback remains `1.0x`; unsupported media keeps
@@ -13,10 +13,23 @@ delivered at Bot `4ece3a60`; provider/model/route/auth/ENV/wallet/data and
 all completed product engines are unchanged. The correction does not claim
 that upstream ASR/translation/TTS latency is solved.
 
-Offline evidence: focused playback `5/5`, lifecycle/timing `22/22`, syntax
-and diff checks exit `0`, provider calls `0`, wallet mutations `0`.
-Real foreign-video acceptance, human audibility and production runtime
-delivery remain separate gates.
+The first five-test GREEN is historical, not release acceptance: the
+failed-play fixture expected a silently skipped sentence and native timing
+was recorded before playback with unknown duration replaced by zero.
+Round 2 must fail closed visibly on media/play errors, fence stale callbacks,
+clean partial Blob setup, and observe actual native `playing` separately
+from AudioBuffer decode/scheduling. Unknown duration remains unknown.
+The reviewed offline candidate now implements those requirements and pins
+one playback backend for the session. An initial unsupported primitive
+keeps AudioBuffer1x; native setup/play failure visibly stops the owned
+session instead of switching scheduler or pretending a sentence delivered.
+Primary verification:50playback/timing/lifecycle tests pass,43capture/
+admission/cancel tests pass, extension comparator exits0. Native
+`durationMs` is original content duration, not speed-adjusted play time;
+`playing` is a browser event, not proof of sound at the listener's speaker.
+Real foreign-video latency/meaning and runtime delivery are separate gates;
+the Owner has already confirmed Vietnamese audibility on the prior release.
+No new diagnostic provider call or wallet mutation is needed for these tests.
 
 ## Hiện hành PR866 và ứng viên nhãn âm nhạc — 05/12/2026
 
