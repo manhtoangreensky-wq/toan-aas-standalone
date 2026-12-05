@@ -5,12 +5,22 @@ on:
     paths:
       - static/portal/live-translate-studio.js
       - tests/live-translate-capture-cancel.test.mjs
+      - tests/live-translate-playback-catchup.test.mjs
+      - tests/helpers/live-translate-playback-catchup-fixture.mjs
+      - tests/live-translate-playback-lifecycle.test.mjs
+      - tests/live-translate-latency-trace.test.mjs
+      - tests/live-translate-timing-collector.test.mjs
       - .github/workflows/subdub-capture-cancel.yml
   push:
     branches: [main]
     paths:
       - static/portal/live-translate-studio.js
       - tests/live-translate-capture-cancel.test.mjs
+      - tests/live-translate-playback-catchup.test.mjs
+      - tests/helpers/live-translate-playback-catchup-fixture.mjs
+      - tests/live-translate-playback-lifecycle.test.mjs
+      - tests/live-translate-latency-trace.test.mjs
+      - tests/live-translate-timing-collector.test.mjs
       - .github/workflows/subdub-capture-cancel.yml
   workflow_dispatch:
 
@@ -28,3 +38,5 @@ jobs:
         with:
           node-version: "20"
       - run: node --test tests/live-translate-capture-cancel.test.mjs
+      - name: Realtime playback catch-up regressions
+        run: node --test tests/live-translate-playback-catchup.test.mjs tests/live-translate-playback-lifecycle.test.mjs tests/live-translate-latency-trace.test.mjs tests/live-translate-timing-collector.test.mjs

@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5353,
-      "bytes": 397538,
-      "sha256": "469636015163b7098838274cf4454524c581f8a504086f2eafc0f6e3bb63f929"
+      "lines": 5384,
+      "bytes": 399475,
+      "sha256": "9d108b275bee441208ea96c0430059f82381bbf6d092c045565f46607e61ef44"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4041,
-      "bytes": 350128,
-      "sha256": "ce327085e088d13c0c66dbef919a9348d31b7c17774a453f62f2e3fec8a5d809"
+      "lines": 4056,
+      "bytes": 351821,
+      "sha256": "943dc75f62cc22636546a40c9b33aabefb29c45e2221489e0379f514143fce4b"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",

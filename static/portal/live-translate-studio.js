@@ -16,6 +16,10 @@
     audioCtx: null,
     playbackCtx: null,
     nextPlaybackTime: 0,
+    playbackQueue: [],
+    activePlaybackItem: null,
+    playbackGeneration: 0,
+    playbackBackend: null,
     timing: null,
     seqCounter: 0,
     pipWindow: null,
@@ -323,6 +327,33 @@
         // Best-effort: never throw to caller.
       }
     }
+    function playing(receipt, enqueueToPlayingMs, playbackRate, durationSeconds) {
+      try {
+        const elapsed = checkActiveAndElapsed();
+        if (elapsed === null || !isNonNegativeFinite(enqueueToPlayingMs) ||
+            typeof playbackRate !== 'number' || !Number.isFinite(playbackRate) || playbackRate <= 0) {
+          return;
+        }
+        const sequence = receipt && typeof receipt === 'object' ? receipt.sequence : null;
+        let durationMs = null;
+        // Original content duration, independent of playback rate; unknown metadata stays null.
+        if (typeof durationSeconds === 'number' && Number.isFinite(durationSeconds) && durationSeconds > 0) {
+          const scaled = durationSeconds * 1000;
+          if (Number.isFinite(scaled) && scaled > 0) durationMs = scaled;
+        }
+        events.push({
+          kind: 'playback.playing',
+          sequence: isPositiveInt(sequence, MAX_SEQUENCE) ? sequence : null,
+          playingMs: elapsed,
+          enqueueToPlayingMs,
+          playbackRate,
+          durationMs,
+        });
+        if (events.length >= MAX_EVENT_ROWS) finalize('cap', elapsed);
+      } catch {
+        // Best-effort: never throw to caller.
+      }
+    }
     function finish(reason) {
       try {
         if (terminated) {
@@ -339,6 +370,7 @@
       sent,
       event,
       decoded,
+      playing,
       finish,
     };
   }
@@ -615,10 +647,232 @@
     }
   }
 
-  function playTtsBase64(b64, timingReceipt) {
+  const PITCH_PRESERVE_PROPS = ["preservesPitch", "mozPreservesPitch", "webkitPreservesPitch"];
+  const CATCHUP_BACKLOG_THRESHOLD_SEC = 0.75;
+  const CATCHUP_PLAYBACK_RATE = 1.5;
+  const PLAYBACK_ERROR_STATUS = "Không phát được âm thanh lồng tiếng. Phiên đã dừng; vui lòng thử lại.";
+
+  function getMediaAudioCtor() {
+    if (typeof Audio === "function") return Audio;
+    if (typeof window !== "undefined" && typeof window.Audio === "function") return window.Audio;
+    return null;
+  }
+
+  function findPitchPreserveProp(el, AudioCtor) {
+    for (let i = 0; i < PITCH_PRESERVE_PROPS.length; i += 1) {
+      const prop = PITCH_PRESERVE_PROPS[i];
+      if ((el && prop in el) || (AudioCtor && AudioCtor.prototype && prop in AudioCtor.prototype)) {
+        return prop;
+      }
+    }
+    return null;
+  }
+
+  function canUseMediaBlobUrl() {
+    return (
+      typeof Blob === "function" &&
+      typeof URL !== "undefined" &&
+      typeof URL.createObjectURL === "function" &&
+      typeof URL.revokeObjectURL === "function"
+    );
+  }
+
+  function releaseMediaItem(item) {
+    if (!item || item.released) return;
+    item.released = true;
+    try {
+      item.el.onplaying = null;
+      item.el.onended = null;
+      item.el.onerror = null;
+    } catch (_) {}
+    try {
+      if (typeof item.el.pause === "function") item.el.pause();
+    } catch (_) {}
+    try {
+      item.el.src = "";
+    } catch (_) {}
+    try {
+      if (item.url) URL.revokeObjectURL(item.url);
+    } catch (_) {}
+    item.url = null;
+  }
+
+  function clearPlaybackQueue() {
+    STATE.playbackGeneration += 1;
+    STATE.nextPlaybackTime = 0;
+    const active = STATE.activePlaybackItem;
+    STATE.activePlaybackItem = null;
+    if (active) releaseMediaItem(active);
+    const queued = STATE.playbackQueue;
+    STATE.playbackQueue = [];
+    for (let i = 0; i < queued.length; i += 1) {
+      releaseMediaItem(queued[i]);
+    }
+  }
+
+  function onMediaItemDone(item) {
+    if (!item || item.released) return;
+    releaseMediaItem(item);
+    if (item.generation !== STATE.playbackGeneration) return;
+    if (STATE.activePlaybackItem === item) {
+      STATE.activePlaybackItem = null;
+    }
+    if (!STATE.active || STATE.dubMuted) {
+      clearPlaybackQueue();
+      return;
+    }
+    pumpPlaybackQueue();
+  }
+
+  async function handlePlaybackFailure(studioEl, ownedWs, ownedSessionId) {
+    if (!STATE.active || STATE.ws !== ownedWs || STATE.sessionId !== ownedSessionId) return;
+    const stopping = stopStudioSession(studioEl, { userInitiated: false });
+    const stopGeneration = STATE.playbackGeneration;
+    STATE.lastStatus = PLAYBACK_ERROR_STATUS;
+    updateStage(studioEl);
+    try { await stopping; } catch (_) {}
+    if (STATE.active || STATE.ws !== ownedWs || STATE.sessionId !== ownedSessionId ||
+        STATE.playbackGeneration !== stopGeneration || STATE.startAttempt) return;
+    STATE.lastStatus = PLAYBACK_ERROR_STATUS;
+    updateStage(studioEl);
+  }
+
+  function onMediaItemError(item) {
+    if (!item || item.released) return;
+    releaseMediaItem(item);
+    if (item.generation !== STATE.playbackGeneration) return;
+    const onFailure = item.onFailure;
+    clearPlaybackQueue();
+    if (STATE.active && !STATE.dubMuted && typeof onFailure === "function") onFailure();
+  }
+
+  function onMediaItemPlaying(item) {
+    if (!item || item.released || item.playingRecorded) return;
+    if (item.generation !== STATE.playbackGeneration || STATE.activePlaybackItem !== item) {
+      releaseMediaItem(item);
+      return;
+    }
+    if (!STATE.active || STATE.dubMuted) {
+      clearPlaybackQueue();
+      return;
+    }
+    item.playingRecorded = true;
+    if (item.timing && STATE.timing === item.timing) {
+      item.timing.playing(item.timingReceipt, Math.max(0, captureClock() - item.enqueuedAtMs),
+        item.el.playbackRate, item.el.duration);
+    }
+  }
+
+  function pumpPlaybackQueue() {
+    if (STATE.activePlaybackItem || STATE.playbackQueue.length === 0) return;
+    if (!STATE.active || STATE.dubMuted) {
+      clearPlaybackQueue();
+      return;
+    }
+    const item = STATE.playbackQueue.shift();
+    if (!item || item.released || item.generation !== STATE.playbackGeneration) {
+      if (item) releaseMediaItem(item);
+      pumpPlaybackQueue();
+      return;
+    }
+    const nowSec = captureClock() / 1000;
+    const waitSec = Math.max(0, nowSec - item.enqueuedAt);
+    let queuedDurationSec = 0;
+    for (let i = 0; i < STATE.playbackQueue.length; i += 1) {
+      const queued = STATE.playbackQueue[i];
+      if (queued && queued.el && Number.isFinite(queued.el.duration) && queued.el.duration > 0) {
+        queuedDurationSec += queued.el.duration;
+      }
+    }
+    const backlogSec = waitSec + queuedDurationSec;
+    const rate = backlogSec >= CATCHUP_BACKLOG_THRESHOLD_SEC ? CATCHUP_PLAYBACK_RATE : 1;
+    item.el.onplaying = function () { onMediaItemPlaying(item); };
+    item.el.onended = function () { onMediaItemDone(item); };
+    item.el.onerror = function () { onMediaItemError(item); };
+    STATE.activePlaybackItem = item;
+    let playPromise;
+    try {
+      item.el[item.pitchProp] = true;
+      item.el.playbackRate = rate;
+      playPromise = item.el.play();
+    } catch (_) {
+      onMediaItemError(item);
+      return;
+    }
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(
+        function () {
+          if (item.released) {
+            // A late play fulfillment can resume an element already released by Stop/mute.
+            try { item.el.pause(); } catch (_) {}
+            return;
+          }
+          if (item.generation !== STATE.playbackGeneration) {
+            releaseMediaItem(item);
+            return;
+          }
+          if (!STATE.active || STATE.dubMuted) clearPlaybackQueue();
+        },
+        function () {
+          onMediaItemError(item);
+        }
+      );
+    }
+  }
+
+  function enqueueMediaPlayback(bytes, timingReceipt, timing, onFailure) {
+    if (STATE.playbackBackend === "buffer") return false;
+    const AudioCtor = getMediaAudioCtor();
+    const enqueuedAtMs = captureClock();
+    const item = {
+      el: null, url: null, pitchProp: null,
+      generation: STATE.playbackGeneration,
+      enqueuedAt: enqueuedAtMs / 1000, enqueuedAtMs,
+      timingReceipt, timing, onFailure,
+      playingRecorded: false, released: false,
+    };
+    if (!AudioCtor || !canUseMediaBlobUrl()) {
+      if (STATE.playbackBackend === "media") {
+        onMediaItemError(item);
+        return true;
+      }
+      STATE.playbackBackend = "buffer";
+      return false;
+    }
+    try {
+      item.el = new AudioCtor();
+      item.pitchProp = findPitchPreserveProp(item.el, AudioCtor);
+      if (!item.pitchProp) {
+        if (STATE.playbackBackend === "media") throw new Error("Native pitch preservation unavailable");
+        releaseMediaItem(item);
+        STATE.playbackBackend = "buffer";
+        return false;
+      }
+      STATE.playbackBackend = "media";
+      item.url = URL.createObjectURL(new Blob([bytes]));
+      item.el.src = item.url;
+    } catch (_) {
+      STATE.playbackBackend = "media";
+      onMediaItemError(item);
+      return true;
+    }
+    STATE.playbackQueue.push(item);
+    if (!STATE.activePlaybackItem) pumpPlaybackQueue();
+    return true;
+  }
+
+  function playTtsBase64(b64, timingReceipt, onFailure) {
     if (!b64 || !STATE.active || STATE.dubMuted) return;
     const timing = STATE.timing;
     try {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      if (enqueueMediaPlayback(bytes, timingReceipt, timing, onFailure)) {
+        return;
+      }
       if (!STATE.playbackCtx || STATE.playbackCtx.state === "closed") {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         STATE.playbackCtx = new AudioCtx();
@@ -626,11 +880,6 @@
       }
       if (STATE.playbackCtx.state === "suspended") {
         STATE.playbackCtx.resume().catch(() => {});
-      }
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i += 1) {
-        bytes[i] = bin.charCodeAt(i);
       }
       const playbackCtx = STATE.playbackCtx;
       playbackCtx.decodeAudioData(bytes.buffer.slice(0), function (decoded) {
@@ -760,6 +1009,7 @@
       pipMute.textContent = STATE.dubMuted ? "🔇 Tắt dub" : "🔊 Lồng tiếng";
       pipMute.addEventListener("click", () => {
         STATE.dubMuted = !STATE.dubMuted;
+        if (STATE.dubMuted) clearPlaybackQueue();
         syncMuteUi(studioEl);
       });
       const pipStop = doc.createElement("button");
@@ -882,6 +1132,7 @@
       const healthEl = studioEl.querySelector("[data-lt-capture-health]");
       if (healthEl) healthEl.textContent = "Đã dừng thu âm";
     } catch (_) {}
+    clearPlaybackQueue();
     const playbackCtx = STATE.playbackCtx;
     STATE.playbackCtx = null;
     STATE.nextPlaybackTime = 0;
@@ -1123,6 +1374,8 @@
       updateStage(studioEl);
       return;
     }
+    clearPlaybackQueue();
+    STATE.playbackBackend = null;
     STATE.active = true;
     STATE.seqCounter = 0;
     try {
@@ -1233,7 +1486,10 @@
         } else if (msg.type === "tts.audio") {
           if (!STATE.active || STATE.ws !== ws) return;
           if (msg.audio_b64) {
-            playTtsBase64(msg.audio_b64, timingReceipt);
+            const ownedSessionId = STATE.sessionId;
+            playTtsBase64(msg.audio_b64, timingReceipt, function () {
+              handlePlaybackFailure(studioEl, ws, ownedSessionId);
+            });
           } else if (msg.error) {
             STATE.lastStatus = `⚠ Lỗi tạo giọng đọc: ${msg.error}`;
           }
@@ -1414,6 +1670,7 @@
 
     el.querySelector("[data-lt-mute]").addEventListener("click", function () {
       STATE.dubMuted = !STATE.dubMuted;
+      if (STATE.dubMuted) clearPlaybackQueue();
       syncMuteUi(el);
     });
 
