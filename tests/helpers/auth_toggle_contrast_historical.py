@@ -43,13 +43,75 @@ MOBILE_MARKER_RE = re.compile(
     r"|(?:\.portal-page[^\s\r\n{};]*\s*)?(?:\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])|:(?:is|where)\([^\r\n{}]*\.portal-voice-studio(?:-detail)?(?![A-Za-z0-9_-])[^\r\n{}]*\))[^\r\n{}]*:is\([^\r\n{}]*(?:\.portal-(?:input|select|textarea)(?![A-Za-z0-9_-])|\b(?:input|select|textarea)\b)[^\r\n{}]*\)(?!::placeholder)[^{};]*\{[^}]*font-size\s*:\s*16px\b"
     r")"
 )
+MUSIC_BEFORE = "\n".join([
+    ".portal-page.portal-music-directions :is(.portal-music-directions-preset-cue, .portal-music-directions-guard-list em, .portal-music-directions-meta span, .portal-music-directions-index, .portal-music-directions-list-head em),",
+    ".portal-page.portal-sfx-cue-sheet :is(.portal-sfx-cue-sheet-preset-cue, .portal-sfx-cue-sheet-guard-list em, .portal-sfx-cue-sheet-meta span, .portal-sfx-cue-sheet-index, .portal-sfx-cue-sheet-list-head em) {",
+    "  border-color: color-mix(in srgb, var(--portal-brand) 32%, var(--portal-border));",
+    "  background: color-mix(in srgb, var(--portal-brand) 10%, var(--portal-surface-light));",
+    "  color: var(--portal-action);",
+    "}",
+])
+MUSIC_BLOCK = "\n".join([
+    ":root .portal-page.portal-music-directions .portal-music-directions-preset-cue,",
+    ":root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue {",
+    "  color: var(--portal-ink);",
+    "  font-size: 12px;",
+    "}",
+])
+MUSIC_AFTER = MUSIC_BEFORE + "\n\n" + MUSIC_BLOCK
+MUSIC_CUE = r"\.portal-(?:music-directions|sfx-cue-sheet)-preset-cue(?![A-Za-z0-9_-])"
+MUSIC_MARKER_RE = re.compile(
+    r"(?:"
+    + r"(?:^|[{}])(?:[^()\n{}]|\([^()\n{}]*\))*" + MUSIC_CUE
+    + r"|:(?:is|where)\([^(),\n{}]*" + MUSIC_CUE + r"[^(),\n{}]*\)"
+    + r"|:(?:is|where)\([^()\n{}]*\.portal-(?:music-directions|sfx-cue-sheet)(?![A-Za-z0-9_-])[^()\n{}]*" + MUSIC_CUE
+    + r")",
+    re.MULTILINE,
+)
+
+
+MUSIC_LEX_RE = re.compile(
+    r'''(?s)/\*.*?\*/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|'''
+    r'''\\[^\r\n]|[{}]|/\*|["'\\]'''
+)
+
+
+def _music_top_level(source: str, limit: int) -> bool:
+    depth = 0
+    for match in MUSIC_LEX_RE.finditer(source[:limit]):
+        token = match.group(0)
+        if token == "{":
+            depth += 1
+        elif token == "}":
+            if depth == 0:
+                return False
+            depth -= 1
+        elif token in ("/*", "'", '"', "\\"):
+            return False
+    return depth == 0
+
+
+def music_preset_cue_historical_source(source: str, file: str) -> str:
+    assert isinstance(source, str), FAIL
+    if file != "static/portal/portal-theme.css":
+        return source
+    if not MUSIC_MARKER_RE.search(source):
+        return source
+    versions = [MUSIC_AFTER, MUSIC_AFTER.replace("\n", "\r\n")]
+    assert sum(source.count(version) for version in versions) == 1, FAIL + " music preset cue"
+    matched = next(version for version in versions if version in source)
+    assert _music_top_level(source, source.index(matched)), FAIL + " music preset cue scope"
+    ending = "\r\n" if "\r\n" in matched else "\n"
+    result = source.replace(matched, MUSIC_BEFORE.replace("\n", ending), 1)
+    assert not MUSIC_MARKER_RE.search(result), FAIL + " music preset cue residual"
+    return result
 
 
 def auth_toggle_contrast_historical_source(source: str, file: str) -> str:
     assert isinstance(source, str), FAIL
     if file != FIXTURE["file"]:
         return source
-    result = source
+    result = music_preset_cue_historical_source(source, file)
     mobile_ending = None
     mobile_markers = MOBILE_MARKER_RE.findall(result)
     if mobile_markers:

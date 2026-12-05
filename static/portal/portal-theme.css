@@ -2566,6 +2566,12 @@ html[data-portal-theme="dark"] .portal-auth-page--access .portal-password-toggle
   color: var(--portal-action);
 }
 
+:root .portal-page.portal-music-directions .portal-music-directions-preset-cue,
+:root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue {
+  color: var(--portal-ink);
+  font-size: 12px;
+}
+
 .portal-page.portal-music-directions .portal-music-directions-radio,
 .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-radio {
   accent-color: var(--portal-action);

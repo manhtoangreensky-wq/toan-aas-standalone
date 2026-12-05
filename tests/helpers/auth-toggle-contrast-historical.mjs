@@ -40,10 +40,65 @@ const mobileMarker = new RegExp(
   "g"
 );
 const countMatches = (text, re) => (text.match(re) || []).length;
+const musicBefore = [
+  ".portal-page.portal-music-directions :is(.portal-music-directions-preset-cue, .portal-music-directions-guard-list em, .portal-music-directions-meta span, .portal-music-directions-index, .portal-music-directions-list-head em),",
+  ".portal-page.portal-sfx-cue-sheet :is(.portal-sfx-cue-sheet-preset-cue, .portal-sfx-cue-sheet-guard-list em, .portal-sfx-cue-sheet-meta span, .portal-sfx-cue-sheet-index, .portal-sfx-cue-sheet-list-head em) {",
+  "  border-color: color-mix(in srgb, var(--portal-brand) 32%, var(--portal-border));",
+  "  background: color-mix(in srgb, var(--portal-brand) 10%, var(--portal-surface-light));",
+  "  color: var(--portal-action);",
+  "}"
+].join("\n");
+const musicBlock = [
+  ":root .portal-page.portal-music-directions .portal-music-directions-preset-cue,",
+  ":root .portal-page.portal-sfx-cue-sheet .portal-sfx-cue-sheet-preset-cue {",
+  "  color: var(--portal-ink);",
+  "  font-size: 12px;",
+  "}"
+].join("\n");
+const musicAfter = musicBefore + "\n\n" + musicBlock;
+const musicMarker = /(?:(?<!:is\()\.portal-(?:music-directions|sfx-cue-sheet)-preset-cue(?![A-Za-z0-9_-])|:is\(\.portal-(?:music-directions|sfx-cue-sheet)-preset-cue(?![A-Za-z0-9_-])(?!\s*,\s*\.portal-(?:music-directions|sfx-cue-sheet)-guard-list(?![A-Za-z0-9_-])))/g;
+function hasZeroCssBraceDepth(source, limit) {
+  let depth = 0;
+  let quote = "";
+  for (let i = 0; i < limit; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) quote = "";
+    } else if (ch === "\\") {
+      if (i + 1 >= limit) return false;
+      i++;
+    } else if (ch === "/" && source[i + 1] === "*") {
+      const end = source.indexOf("*/", i + 2);
+      if (end === -1 || end + 1 >= limit) return false;
+      i = end + 1;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === "{") {
+      depth++;
+    } else if (ch === "}") {
+      if (depth === 0) return false;
+      depth--;
+    }
+  }
+  return depth === 0 && !quote;
+}
+export function musicPresetCueHistoricalSource(source, file) {
+  assert.equal(typeof source, "string", fail);
+  if (file !== fixture.file) return source;
+  if (countMatches(source, musicMarker) === 0) return source;
+  const musicVersions = [musicAfter, musicAfter.replace(/\n/g, "\r\n")];
+  assert.equal(musicVersions.reduce((count, version) => count + source.split(version).length - 1, 0), 1, fail + " music");
+  const matchedMusic = musicVersions.find(version => source.includes(version));
+  assert.equal(hasZeroCssBraceDepth(source, source.indexOf(matchedMusic)), true, fail + " music scope");
+  const result = source.replace(matchedMusic, () => matchedMusic.includes("\r\n") ? musicBefore.replace(/\n/g, "\r\n") : musicBefore);
+  assert.equal(countMatches(result, musicMarker), 0, fail + " music residual");
+  return result;
+}
 export function authToggleContrastHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail);
   if (file !== fixture.file) return source;
-  let result = source;
+  let result = musicPresetCueHistoricalSource(source, file);
   let mobileEnding = null;
   if (countMatches(result, mobileMarker) > 0) {
     assert.equal(countMatches(result, mobileMarker), 1, fail + " mobile marker");

@@ -1,5 +1,28 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hiện hành PR866 và ứng viên nhãn âm nhạc — 05/12/2026
+
+Runtime đã xác minh hiện hành:
+`f641378bb6b143866d5bba6f7e8cfe0b549abc68`, PR866, deploy47472052713.
+CI47467945883đủ4job,18trang/456bản ghi/474ảnh giải mã đạt;10hash
+nguồn và8+8asset/17cache-resource khớp. Web/Bot/nginxactive/running;
+chỉ Webrestart. VIlist/form390/1280×sáng/tối đạt, không submit dữ liệu
+production. EN/ZHsignedLIVE/detail/allwritefeedback còn mở, không dùng
+local thay thế. Các mục runtimePR862 bên dưới là lịch sử.
+Receipt: `docs/reports/voice-action-feedback-readiness-20261205.md`.
+
+Ứng viên Music07B1 chỉ làm rõ nhãn năm mẫu của Hướng âm nhạc và
+Gợi ý hiệu ứng âm thanh: một rule kế thừa màu chữ theme và12px.
+NativeDB/accounttạm24tổhợpVI/EN/ZH×sáng/tối×390/1280:120nhãn,
+contrast10,97698sáng/11,68802tối,khôngtràn;120lầnchọn/24phímbànphím
+đúng. Không tự gửi compose;hostcounterchỉcóauth/localePOST.
+Đây chưa phải bản Musicđã phát hành hoặc chức năng tạo âm thanh.
+PR867 đã mở; CI47477428831 không đạt bốn phép so nguồn CSS cũ.
+Phụ lục chỉ sửa bốn tệp kiểm tra/helper, không đổi giao diện thêm.
+Bản sửa R2 đạt71+151Node/172Python, giữ nguyên dữ liệu so sánh cũ;
+đang chuẩn bị cập nhật cùng PR để kiểm tra lại trước phát hành.
+Chi tiết: `docs/reports/music-preset-readability-readiness-20261205.md`.
+
 ## Ứng viên lời nhắn thao tác hồ sơ giọng — 05/12/2026
 
 Runtime gần nhất đã phát hành vẫn làPR862/dbfb7b6f bên dưới.

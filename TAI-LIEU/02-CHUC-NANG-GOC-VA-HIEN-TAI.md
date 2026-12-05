@@ -1,5 +1,30 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Music07B1 và mốc phát hành Voice06D2 — 05/12/2026
+
+Voice06D2bên dưới đã phát hànhPR866/runtimef641378b,CI47467945883/
+deploy47472052713;không còn là ứng viênPR862. Vẫn không thêm engine.
+Receipt và giới hạnLIVE: `docs/reports/voice-action-feedback-readiness-20261205.md`.
+
+Nguồn gốc Music: `docs/migration/MUSIC_DIRECTION_PRESET_CONTRACT.md`
+và `docs/migration/MUSIC_MEDIA_WORKSPACE_CONTRACT.md`.
+
+| Chức năng gốc nguyên văn | Hiện trạng kiểm ở phạm vi đợt |
+|---|---|
+| “The page offers five reviewed, opaque Web preset IDs” | Còn đủ5ID/thứtự trênMusic; SFX5ID riêng;120lầnchọnnativeđúng |
+| “Selection changes only the local form state” | Chọnchuột/phímđúng;host0compose,khôngđiềuhướngtựđộng |
+| “It may present three text directions for manual review” | Giữcontract/backend;đợtnàykhôngsubmit/khôngnhậnđãkiểmkếtquảtạovăn bản |
+| “It does not save to Memory, create an audio file or player” | KhôngđổiJS/API/backend;provider/wallet/productionwrite0 |
+
+Chỗ tài liệu gốc không còn đúng về chữ hiển thị: “Cinematic thương
+hiệu”,“Short-form bắt nhịp”,“Lập music directions” là nhãn lịch sử,
+không phải yêu cầu để nguyên tiếng Anh trong giao diện VI. Bản hiện
+hành dùng“Điện ảnh thương hiệu”,“Video ngắn bắt nhịp”,“Lập ba hướng
+âm nhạc”;07B1khôngdịchlạihoặcđổiID. Chỉfont/colorcủanhãncầnđọcrõ.
+PR867 đã cóCI47477428831FAIL ở bốn phép so CSS lịch sử; phụ lục R2
+chỉ sửa helper/test,394ca liên quan đã đạt, không thêm chức năng.
+CI bản cập nhật/merge/deploy chưa đạt; không dùng bằng chứngVoice để đóng.
+
 ## Đối chiếu ứng viên lời nhắn thao tác — 05/12/2026
 
 Nguồn gốc vẫn `docs/migration/VOICE_STUDIO_CONTRACT.md`.06D2 chỉ
