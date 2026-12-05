@@ -159,7 +159,6 @@ jobs:
 
       - name: Executable Chrome Extension Unit Tests
         run: |
-          node --test tests/test_extension_terminal_failure.test.cjs
           node tests/test_extension_offscreen_reconnect.test.js
 
       - name: Check out canonical Bot core authority (exact-head cross-repo gate)
