@@ -27,6 +27,32 @@ validation và save/readbackgiả được kiểm môi trường tạm trước 
 không đồng nghĩa mọi nhánh production hay tạo âm thanh đã chạy.
 Các đoạn “ứng viên/chưa phát hành biểu mẫu” bên dưới là lịch sử.
 
+## SubDub05/12 — lỗi kết nối không đồng nghĩa đã đăng xuất
+
+Ứng viên trên `codex/subdub-auth-read-status-20261205`, BASE
+`e5d29572d47f328ac820634005bc07910cff8266`, chưa merge/deploy.
+VPS đối chiếu20:12:04UTC04/12 vẫn chạy BASE; Bot/worker không đổi,
+ba dịch vụ active/running và NRestarts0. Không tải lại tab/chia sẻ đang chờ.
+
+Hiện trạng trước sửa: HTTP503 hoặc mất mạng lúc mở Studio có thể bị
+chuyển nhầm về login. Đây là lỗi UI đã tái hiện, không phải bằng chứng
+cookie thực sự hết hạn hoặc nguyên nhân lần thoát trước của Owner.
+Ứng viên giữ trạng thái “chưa kiểm tra được” khi auth gặp lỗi kết nối,
+JSON lỗi/rỗng; không mở capture/phiên và cho thử lại bằng Start.
+401/403 hoặc bootstrap xác nhận đã đăng xuất vẫn chuyển login;
+không bỏ auth/CSRF/expiry, không giữ quyền hay số dư giả.
+Lỗi riêng khi đọc ví vẫn báo chưa đọc được số dư, không thành lỗi login.
+
+Mã chạy chỉ thêm18dòng trong một client; không đổi backend, route,
+engine/provider, quy tắc ví, ENV hoặc workflow. Test mới14ca dùng IIFE
+thật với HTTP/capture giả; lệnh CI cũ nhận test qua một import.
+Nhánh thật trước sửa15PASS11assertionFAIL; sau sửa nhóm4file69PASS0FAIL
+375.1021ms, test riêng14PASS0FAIL256.9506ms. Đây không phải audio/LIVE.
+Dữ liệu/bảng/khách/giá không được đọc hoặc đếm lại trong đợt UI này.
+Nguồn case: `KIEM-THU/PHIEN-RT-AUTH-READ-STATUS-20261205.md`;
+báo cáo: `docs/reports/SUBDUB_AUTH_READ_STATUS_20261205.md`.
+Chỉ phát hành sau CI và gate bảo toàn phiên hiện tại; toàn goal còn mở.
+
 ## Mốc hiện hành04/12 — biểu mẫu giọng nói và thẻ chọn giọng
 
 PR859 đã phát hành tại `7307323b5e92f6457ebed209b96af6b6ecd23989`,
@@ -5256,3 +5282,49 @@ không lỗi/tràn/yêu cầu ngoài, Stop đúng. Đây không phải test prov
 Phiên Tester: `KIEM-THU/PHIEN-RT-CAPTURE-SIGNAL-20261204.md`.
 CI/merge/deploy và xác minh nguồn thu thật là các cổng tiếp theo; goal
 chất lượng, độ trễ, âm lượng, phụ đề, giọng và độ bền vẫn chưa hoàn tất.
+
+## SubDub extension — ứng viên hủy tiếng đúng vòng đời,04/12/2026
+
+BASE Webdbfb7b6f, Bot runtime647daeee tại checkpoint đã xác minh. Ứng viên
+chưa deploy chỉ đổi offscreen playback: mute/Stop hủy nguồn âm đã xếp lịch
+và bỏ decode trễ; callback/socket cũ không phát trong phiên mới. Decode giữ
+thứ tự đến; decode lỗi không giữ âm nguồn ở mức duck0.25. Raw PCM/capture,
+reconnect/ACK, Stop server, giá/ví, provider/model/voice và engine không đổi.
+Stop thất bại vẫn báo thất bại/giữ quyền retry, dù âm cục bộ đã tắt.
+
+Kiểm mã thật: RED9assertionfail/1preservationpass; sau review thêm hai ca RED;
+cuối12pass, độc lập12pass. DSP thật của trình duyệt: baseline fail2mute cases,
+candidate3pass; mẫu render sau mute bằng0. Đây không phải nghe loa hoặc LIVE.
+ZIP cục bộ23423bytes/9entries/CRC PASS, tất cả entry khớp source. Bản cài sẵn
+không tự cập nhật; manifest vẫn1.0.0, phải đối chiếu hash/reload side-load.
+
+Tài liệu gốc coi bật/tắt TTS là đủ; thực tế phải hủy cả nguồn đang xếp lịch
+và decode chưa xong. Chi tiết và cổng CI/release/extension LIVE:
+`docs/reports/SUBDUB_EXTENSION_PLAYBACK_20261204.md`,
+`KIEM-THU/PHIEN-RT-EXTENSION-PLAYBACK-20261204.md`.
+Resource/backlog64decode quan sát offline vẫn mở; không nhận đã ổn định10phút.
+
+## SubDub — chẩn đoán độ trễ có giới hạn, 05/12/2026
+
+Web đang chạy PR864 tại `8a4fb3ee9850638b80521aca44a43ea1f9e54fa5`.
+Lượt NASA đã phát hết 111,319 giây; Owner nghe được giọng Việt nhưng báo
+trễ cao. Export thật có 17 cue. Capture 186,148508 giây vượt trần test
+180 giây; không nhận LIVE PASS hoặc chất lượng nghĩa đạt 95%.
+
+Ứng viên chỉ bật bộ đo khi URL có `lt_timing=1`; mặc định không tạo bộ đo
+hay log. Giới hạn 512 mốc gửi, 128 event, 180.000ms; xuất một JSON console
+khi Stop hoặc đạt giới hạn hoạt động. Không mạng/storage mới, âm thanh,
+nội dung, URL, tài khoản, session/segment ID hoặc token trong kết quả đo.
+Trần thời gian được kiểm khi có hoạt động, không phải timer tự dừng phiên.
+
+Số đo tách mẫu thu/đồng hồ AudioContext, PCM gửi/bufferedAmount, event nhận,
+thời gian chờ decode và thời điểm phát theo lịch. Send→receive không phải
+độ trễ toàn tuyến; scheduled start không chứng minh loa đã phát. Trần event
+có thể bỏ các quan sát sau đó, không dùng thiếu row để suy không có playback.
+Không thay scheduling, Stop/mute, packet, provider, engine, ví hay auth.
+
+Kiểm hồi quy client baseline 86 pass; RED riêng 2 pass/3 assertion fail;
+candidate 99 pass; reviewer độc lập 13 pass/0 fail. Đây là bằng chứng local,
+chưa là CI/deploy hay giảm trễ thật. Giữ mục tiêu caption median≤2s/p95≤4s,
+voice median≤4s/p95≤7s. Phiên Tester và các gate còn mở:
+`KIEM-THU/PHIEN-RT-LATENCY-TRACE-20261205.md`.

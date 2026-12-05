@@ -2591,3 +2591,46 @@ Nguồn case và evidence: [phiên kiểm thử riêng](PHIEN-RT-EXPORT-MULTIWOR
 | RTSIG-UI | vừa | Oscillator qua WebAudio thật ở 390/1280 | 0→nonzero, Stop, không tràn/lỗi/request ngoài | [Phiên kiểm tra](PHIEN-RT-CAPTURE-SIGNAL-20261204.md) |
 | RTSIG-DELIVERY | nặng | Exact-head CI/merge/tree/Web-only deploy/runtime | Chỉ phạm vi client đã duyệt | PENDING |
 | RTSIG-LIVE | nặng | Kiểm nguồn audio thật trước retry provider | Chứng minh mẫu nguồn/context/track; không tự nhận full LIVE | PENDING |
+
+## RT-EXTENSION-PLAYBACK-20261204 — Issue675
+
+Phiên nguồn: [RT-EXTENSION-PLAYBACK](PHIEN-RT-EXTENSION-PLAYBACK-20261204.md).
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTPLAY-MUTE | nặng | Mute khi decode pending/đang phát/đã xếp lịch | Không audio cũ phát sau mute/unmute | Focused4behavioral cases, realDSP2mute cases |
+| RTPLAY-STOP | nặng | Stop force/failure, successor, stale ended | Không tiếng cũ; failedStop vẫn failure | FocusedStop/context cases |
+| RTPLAY-SOCKET | nặng | Oldsocket TTS/ACK rồi currentACK | Không tác động phiên kế; currentACK giữ | ReviewRED rồi regression |
+| RTPLAY-ORDER | nặng | Decode2xongtrước1; decoder throw | Phát theo arrival; lỗi không duck giả | Focusedorder/error cases |
+| RTPLAY-PROTECTED | chặn-bán-hàng | PCM/replay/ACK/Stop authority/ZIP | Bảy helper exact,9archiveentries exact | Scope comparator/legacy executable suite |
+| RTPLAY-DELIVERY | nặng | CI→merge/tree→Webonly→archive hash | Bằng chứng từng gate | PENDING |
+| RTPLAY-LIVE | nặng | Extension đã cài, audio thật và controls | Output/nghe/latency/receipts riêng | NOT_RUN |
+
+## RT-AUDIO-CLARITY — auth-read status05/12, Issue675
+
+Phiên nguồn: [RT-AUTH-READ-STATUS](PHIEN-RT-AUTH-READ-STATUS-20261205.md).
+Sửa case tại bảng nguồn này trước; không tạo checklist sản phẩm cạnh tranh.
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTAR-TRANSIENT | nặng | 503cold/warm,networkcold/warm,429,JSONparseerror | Báo chưa kiểm tra được,không login/capture/session;Start dùng lại | 6ca actualIIFE |
+| RTAR-REJECTION | chặn-bán-hàng | 401/403 và signedoutbootstrap sau lỗi | Giữ login/thẩm quyền;bootstrap không gọi lạiauth | 3ca actualIIFE |
+| RTAR-WALLET | nặng | Auth200 rồi riêngwalletnetworkfail | Báo số dư chưa biết,không nhầm login | 1ca actualIIFE |
+| RTAR-RETRY | nặng | Sau503/network,Start tiếp theo với auth hợp lệ | CùngVM,khôngreload;đến fakecapture1lần/session0 | 2ca actualIIFE |
+| RTAR-SHAPE | nặng | Auth200 JSONnull/thiếuaccount | Giữ unknown,không login/capture/session | 2ca actualIIFE |
+| RTAR-DELIVERY | nặng | Exact-headCI rồi gate runtime riêng | Không ngắt phiên đang chờ;không nhận unit là LIVE | PENDING |
+
+## RT-AUDIO-CLARITY — latency trace05/12, Issue675
+
+Phiên nguồn: [RT-LATENCY-TRACE](PHIEN-RT-LATENCY-TRACE-20261205.md).
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTLAT-DEFAULT | nặng | Không query hoặc query khác1 | Không collector/log, packet/playback giữ | actual-IIFE/default gate |
+| RTLAT-CLOCK | nặng | Clock literal, send/receive/decode/schedule | Phân biệt từng mốc, không giả E2E/audible | helper+IIFE13cases |
+| RTLAT-BOUNDS | nặng | Vượt512stamp/128row/180s, nonfinite/overflow | Bộ nhớ hữu hạn, publish1lần, lỗi đo không ảnh hưởng | helper numeric/boundary cases |
+| RTLAT-PRIVACY | chặn-bán-hàng | Event có ID/text/audio/token/URL fixture | JSON chỉ allowlist numeric/kind/reason | helper+IIFE leakage assertions |
+| RTLAT-OLD | nặng | Stop rồi oldsocket/decode và Start mới | Không nhiễm collector phiên kế | actual-IIFE isolation case |
+| RTLAT-PROTECTED | chặn-bán-hàng | Strip đúng hook/helper, hồi quy client | SourceBASE exact, routes/engine/auth/ví không đổi | comparator+99clientpass |
+| RTLAT-DELIVERY | nặng | CI→merge/tree→Web-only→runtime | Exact-source, capture-idle, không Bot/worker delta | PENDING |
+| RTLAT-LIVE | nặng | Một lượt video visible, timing bật, Stop đúng trần | Trace thật; chọn khâu chậm, không nhận hết trễ | PENDING |

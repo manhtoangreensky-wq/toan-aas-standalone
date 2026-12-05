@@ -16,11 +16,13 @@
     audioCtx: null,
     playbackCtx: null,
     nextPlaybackTime: 0,
+    timing: null,
     seqCounter: 0,
     pipWindow: null,
     active: false,
     dubMuted: false,
     accountLoaded: false,
+    authCheckUnavailable: false,
     accountPromise: null,
     startPromise: null,
     startAttempt: null,
@@ -34,6 +36,313 @@
     lastTrans: "Chọn Tab video (nhớ tích 'Chia sẻ âm thanh thẻ') để dịch & lồng tiếng trực tiếp.",
     spentXu: 0,
   };
+
+  // RT_TIMING_COLLECTOR_BEGIN — optional numeric-only observation, no audio authority.
+  const MAX_EVENT_ROWS = 128;
+  const MAX_ELAPSED_MS = 180000;
+  const MAX_SEQ_STAMPS = 512;
+  const MAX_SEQUENCE = 10000000;
+  const MAX_PCM_SAMPLES = 32000;
+  const PCM_SAMPLE_RATE = 16000;
+  const MIN_SAMPLE_RATE = 8000;
+  const MAX_SAMPLE_RATE = 192000;
+  const MAX_BUFFERED_BYTES = 2147483647;
+  const ALLOWED_EVENT_KINDS = new Set([
+    'stt.final',
+    'translation.final',
+    'tts.audio',
+    'ack',
+  ]);
+  function isPositiveInt(value, max) {
+    return (
+      typeof value === 'number' &&
+      Number.isInteger(value) &&
+      value >= 1 &&
+      value <= max
+    );
+  }
+  function isNonNegativeFinite(value) {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+  }
+  function normalizeReason(reason) {
+    if (reason === 'stop' || reason === 'cap') {
+      return reason;
+    }
+    return 'unknown';
+  }
+  function readClockSafe(clock) {
+    try {
+      if (typeof clock !== 'function') {
+        return null;
+      }
+      const value = clock();
+      return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    } catch {
+      return null;
+    }
+  }
+  function createBoundedRealtimeTiming(enabled, clock, publish) {
+    if (enabled !== true) {
+      return null;
+    }
+    let startMs = readClockSafe(clock);
+    let lastElapsedMs = 0;
+    let terminated = false;
+    const seqStamps = new Map();
+    let events = [];
+    let rawSampleCount = 0;
+    let captureCallbackCount = 0;
+    let captureAudioMs = 0;
+    let firstAudioCurrentTime = null;
+    let lastAudioCurrentTime = null;
+    let prevCaptureMs = null;
+    let maxCallbackGapMs = 0;
+    let sentFrames = 0;
+    let sentPcmMs = 0;
+    let maxBufferedBytes = 0;
+    function readElapsed() {
+      const now = readClockSafe(clock);
+      if (now === null) {
+        return null;
+      }
+      if (startMs === null) {
+        startMs = now;
+      }
+      const raw = now - startMs;
+      if (!Number.isFinite(raw)) {
+        return null;
+      }
+      const elapsed = raw > 0 ? raw : 0;
+      lastElapsedMs = elapsed;
+      return elapsed;
+    }
+    function finalize(reason, elapsedMs) {
+      if (terminated) {
+        return;
+      }
+      terminated = true;
+      seqStamps.clear();
+      const finalEvents = events;
+      events = [];
+      const safeElapsed = isNonNegativeFinite(elapsedMs)
+        ? elapsedMs
+        : lastElapsedMs;
+      const summary = {
+        schemaVersion: 1,
+        elapsedMs: safeElapsed,
+        reason,
+        capture: {
+          rawSampleCount,
+          captureCallbackCount,
+          captureAudioMs,
+          firstAudioCurrentTime,
+          lastAudioCurrentTime,
+          maxCallbackGapMs,
+        },
+        send: {
+          sentFrames,
+          sentPcmMs,
+          maxBufferedBytes,
+        },
+        events: finalEvents,
+      };
+      try {
+        if (typeof publish === 'function') {
+          publish(summary);
+        }
+      } catch {
+        // Best-effort sink: never throw to caller.
+      }
+    }
+    function checkActiveAndElapsed() {
+      if (terminated) {
+        return null;
+      }
+      const elapsed = readElapsed();
+      if (elapsed === null) {
+        return null;
+      }
+      if (elapsed >= MAX_ELAPSED_MS) {
+        finalize('cap', elapsed);
+        return null;
+      }
+      return elapsed;
+    }
+    function capture(sampleCount, sampleRate, audioCurrentTime) {
+      try {
+        const elapsed = checkActiveAndElapsed();
+        if (elapsed === null) {
+          return;
+        }
+        if (
+          !isPositiveInt(sampleCount, Number.MAX_SAFE_INTEGER) ||
+          typeof sampleRate !== 'number' ||
+          !Number.isInteger(sampleRate) ||
+          sampleRate < MIN_SAMPLE_RATE ||
+          sampleRate > MAX_SAMPLE_RATE
+        ) {
+          return;
+        }
+        rawSampleCount += sampleCount;
+        captureCallbackCount += 1;
+        captureAudioMs += (sampleCount / sampleRate) * 1000;
+        if (isNonNegativeFinite(audioCurrentTime)) {
+          if (firstAudioCurrentTime === null) {
+            firstAudioCurrentTime = audioCurrentTime;
+          }
+          lastAudioCurrentTime = audioCurrentTime;
+        }
+        if (prevCaptureMs !== null) {
+          const gap = elapsed - prevCaptureMs;
+          if (gap > maxCallbackGapMs) {
+            maxCallbackGapMs = gap;
+          }
+        }
+        prevCaptureMs = elapsed;
+      } catch {
+        // Best-effort: never throw to caller.
+      }
+    }
+    function sent(sequence, pcmSamples, bufferedAmount) {
+      try {
+        const elapsed = checkActiveAndElapsed();
+        if (elapsed === null) {
+          return;
+        }
+        if (
+          !isPositiveInt(sequence, MAX_SEQUENCE) ||
+          !isPositiveInt(pcmSamples, MAX_PCM_SAMPLES)
+        ) {
+          return;
+        }
+        sentFrames += 1;
+        sentPcmMs += (pcmSamples / PCM_SAMPLE_RATE) * 1000;
+        if (
+          typeof bufferedAmount === 'number' &&
+          Number.isInteger(bufferedAmount) &&
+          bufferedAmount >= 0
+        ) {
+          const capped =
+            bufferedAmount > MAX_BUFFERED_BYTES
+              ? MAX_BUFFERED_BYTES
+              : bufferedAmount;
+          if (capped > maxBufferedBytes) {
+            maxBufferedBytes = capped;
+          }
+        }
+        if (seqStamps.has(sequence)) {
+          seqStamps.delete(sequence);
+        }
+        seqStamps.set(sequence, elapsed);
+        while (seqStamps.size > MAX_SEQ_STAMPS) {
+          const oldestKey = seqStamps.keys().next().value;
+          seqStamps.delete(oldestKey);
+        }
+      } catch {
+        // Best-effort: never throw to caller.
+      }
+    }
+    function event(kind, sequence) {
+      try {
+        const elapsed = checkActiveAndElapsed();
+        if (elapsed === null) {
+          return null;
+        }
+        if (typeof kind !== 'string' || !ALLOWED_EVENT_KINDS.has(kind)) {
+          return null;
+        }
+        const validSeq = isPositiveInt(sequence, MAX_SEQUENCE) ? sequence : null;
+        let sinceFrameSentMs = null;
+        if (validSeq !== null && seqStamps.has(validSeq)) {
+          const diff = elapsed - seqStamps.get(validSeq);
+          sinceFrameSentMs = diff > 0 ? diff : 0;
+        }
+        events.push({
+          kind,
+          sequence: validSeq,
+          receivedMs: elapsed,
+          sinceFrameSentMs,
+        });
+        const receipt =
+          kind === 'tts.audio'
+            ? { receivedMs: elapsed, sequence: validSeq }
+            : null;
+        if (events.length >= MAX_EVENT_ROWS) {
+          finalize('cap', elapsed);
+        }
+        return receipt;
+      } catch {
+        return null;
+      }
+    }
+    function decoded(receipt, contextNow, scheduledStart, durationSeconds) {
+      try {
+        const elapsed = checkActiveAndElapsed();
+        if (elapsed === null) {
+          return;
+        }
+        if (receipt === null || typeof receipt !== 'object') {
+          return;
+        }
+        const receiptReceivedMs = receipt.receivedMs;
+        const receiptSequence = receipt.sequence;
+        if (!isNonNegativeFinite(receiptReceivedMs)) {
+          return;
+        }
+        if (
+          !isNonNegativeFinite(contextNow) ||
+          typeof scheduledStart !== 'number' ||
+          !Number.isFinite(scheduledStart) ||
+          scheduledStart < contextNow ||
+          !isNonNegativeFinite(durationSeconds)
+        ) {
+          return;
+        }
+        const validSeq = isPositiveInt(receiptSequence, MAX_SEQUENCE)
+          ? receiptSequence
+          : null;
+        const rawDecode = elapsed - receiptReceivedMs;
+        const decodeMs = rawDecode > 0 ? rawDecode : 0;
+        const queueWaitMs = (scheduledStart - contextNow) * 1000;
+        const durationMs = durationSeconds * 1000;
+        if (!Number.isFinite(queueWaitMs) || !Number.isFinite(durationMs)) {
+          return;
+        }
+        events.push({
+          kind: 'playback.scheduled',
+          sequence: validSeq,
+          decodedMs: elapsed,
+          decodeMs,
+          queueWaitMs,
+          durationMs,
+        });
+        if (events.length >= MAX_EVENT_ROWS) {
+          finalize('cap', elapsed);
+        }
+      } catch {
+        // Best-effort: never throw to caller.
+      }
+    }
+    function finish(reason) {
+      try {
+        if (terminated) {
+          return;
+        }
+        const elapsed = readElapsed();
+        finalize(normalizeReason(reason), elapsed !== null ? elapsed : lastElapsedMs);
+      } catch {
+        // Best-effort: never throw to caller.
+      }
+    }
+    return {
+      capture,
+      sent,
+      event,
+      decoded,
+      finish,
+    };
+  }
+  // RT_TIMING_COLLECTOR_END
 
   window.addEventListener("beforeinstallprompt", function (event) {
     event.preventDefault();
@@ -115,6 +424,13 @@
     const noticeEl = studioEl.querySelector("[data-lt-auth-notice]");
     const voiceSelect = studioEl.querySelector("[data-lt-voice]");
 
+    if (STATE.authCheckUnavailable) {
+      if (acctBadge) { acctBadge.textContent = "Chưa kiểm tra được tài khoản"; acctBadge.classList.toggle("portal-lt-pill--ok", false); }
+      if (balBadge) { balBadge.textContent = "Số dư: Chưa kiểm tra được"; balBadge.classList.toggle("portal-lt-pill--ok", false); }
+      if (noticeEl) { noticeEl.hidden = false; noticeEl.textContent = "Chưa thể kiểm tra phiên đăng nhập. Vui lòng thử lại kết nối."; }
+      if (startBtn) startBtn.disabled = false;
+      return;
+    }
     if (!STATE.account) {
       if (acctBadge) acctBadge.textContent = "Chưa đăng nhập";
       if (balBadge) balBadge.textContent = "Số dư: — Xu";
@@ -172,11 +488,13 @@
   }
 
   async function loadAccountAndWalletOnce() {
+    STATE.authCheckUnavailable = true;
     STATE.balanceXu = null;
     STATE.voiceProfiles = [];
     try {
       const portalCtx = window.__TOAN_AAS_PORTAL__;
       if (portalCtx && portalCtx.session && portalCtx.session.authenticated === false) {
+        STATE.authCheckUnavailable = false;
         STATE.account = null;
         STATE.csrfToken = "";
         STATE.balanceXu = null;
@@ -186,6 +504,7 @@
 
       const authRes = await fetch("/api/v1/auth/me", { credentials: "include" });
       if (!authRes.ok) {
+        STATE.authCheckUnavailable = authRes.status !== 401 && authRes.status !== 403;
         STATE.account = null;
         STATE.csrfToken = "";
         STATE.balanceXu = null;
@@ -196,6 +515,8 @@
       const authJson = await authRes.json();
       const data = authJson.data || {};
       const acct = data.account || {};
+      if (typeof acct !== "object" || Array.isArray(acct) || Object.keys(acct).length === 0) return;
+      STATE.authCheckUnavailable = false;
       STATE.account = acct;
       STATE.csrfToken = data.csrf_token || "";
       STATE.isAdmin = String(acct.role || acct.role_cache || "").trim().toLowerCase() === "admin";
@@ -294,8 +615,9 @@
     }
   }
 
-  function playTtsBase64(b64) {
+  function playTtsBase64(b64, timingReceipt) {
     if (!b64 || !STATE.active || STATE.dubMuted) return;
+    const timing = STATE.timing;
     try {
       if (!STATE.playbackCtx || STATE.playbackCtx.state === "closed") {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -321,6 +643,7 @@
         const startAt = Math.max(now + 0.02, STATE.nextPlaybackTime || now);
         src.start(startAt);
         STATE.nextPlaybackTime = startAt + decoded.duration;
+        if (timing) timing.decoded(timingReceipt, now, startAt, decoded.duration);
       });
     } catch (_) {}
   }
@@ -547,6 +870,9 @@
     const startBtn = studioEl.querySelector("[data-lt-start]");
     const stopBtn = studioEl.querySelector("[data-lt-stop]");
     STATE.active = false;
+    const timing = STATE.timing;
+    STATE.timing = null;
+    if (timing) timing.finish("stop");
     if (STATE.captureTimer !== null && typeof clearInterval === "function") {
       clearInterval(STATE.captureTimer);
     }
@@ -664,6 +990,11 @@
     const voiceProfileId = voiceRaw.startsWith("vault:") ? voiceRaw.slice(6) : null;
     const genderPreference = voiceRaw.startsWith("vault:") ? "male" : voiceRaw;
 
+    if (STATE.authCheckUnavailable) {
+      STATE.lastStatus = "Chưa thể kiểm tra phiên đăng nhập. Vui lòng thử lại kết nối.";
+      updateStage(studioEl);
+      return;
+    }
     if (!STATE.account) {
       const nextPath = encodeURIComponent(isFocusLiveMode() ? "/subdub?focus=live" : "/subdub");
       window.location.href = `/login?next=${nextPath}`;
@@ -794,6 +1125,11 @@
     }
     STATE.active = true;
     STATE.seqCounter = 0;
+    try {
+      STATE.timing = createBoundedRealtimeTiming(
+        new URLSearchParams(window.location.search).get("lt_timing") === "1",
+        captureClock, (summary) => console.info("[TOAN_AAS_RT_TIMING]", JSON.stringify(summary)));
+    } catch (_) { STATE.timing = null; }
     let ackCount = 0;
     if (startBtn) startBtn.hidden = true;
     if (stopBtn) { stopBtn.hidden = false; stopBtn.textContent = "■ Dừng phiên dịch"; }
@@ -838,6 +1174,9 @@
       processor.onaudioprocess = function (ev) {
         if (!STATE.active || !STATE.ws || STATE.ws.readyState !== WebSocket.OPEN) return;
         const input = ev.inputBuffer.getChannelData(0);
+        if (STATE.audioCtx === ctx && STATE.ws === ws && STATE.timing) {
+          STATE.timing.capture(input.length, ctx.sampleRate, ctx.currentTime);
+        }
         const pcm16 = downsampleFloatTo16k(input, ctx.sampleRate);
         pcmStash.push(pcm16);
         stashSamples += pcm16.length;
@@ -863,6 +1202,9 @@
           new Uint8Array(pkt, 4).set(new Uint8Array(slice.buffer, slice.byteOffset, slice.byteLength));
           try {
             STATE.ws.send(pkt);
+            if (STATE.audioCtx === ctx && STATE.ws === ws && STATE.timing) {
+              STATE.timing.sent(STATE.seqCounter, slice.length, ws.bufferedAmount);
+            }
           } catch (_) {}
         }
       };
@@ -875,6 +1217,8 @@
     ws.onmessage = function (ev) {
       try {
         const msg = JSON.parse(ev.data);
+        const timingReceipt = STATE.active && STATE.ws === ws && STATE.timing
+          ? STATE.timing.event(msg.type, msg.sequence ?? msg.seq) : null;
         if (msg.type === "stt.final") {
           const txt = msg.source_text || msg.text || "";
           if (txt) {
@@ -889,7 +1233,7 @@
         } else if (msg.type === "tts.audio") {
           if (!STATE.active || STATE.ws !== ws) return;
           if (msg.audio_b64) {
-            playTtsBase64(msg.audio_b64);
+            playTtsBase64(msg.audio_b64, timingReceipt);
           } else if (msg.error) {
             STATE.lastStatus = `⚠ Lỗi tạo giọng đọc: ${msg.error}`;
           }

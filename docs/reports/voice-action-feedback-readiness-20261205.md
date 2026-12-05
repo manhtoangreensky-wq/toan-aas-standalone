@@ -105,6 +105,21 @@ Review cuối, metadata đo lại, provenance, commit/push/PR, CI bốn job,
 ảnh hiện hành, merge, Web-only deploy, runtime và LIVE còn là các
 cổng riêng. Không dùng kết quả local để đánh dấu đã phát hành.
 
+## Hòa giải với main trước phát hành
+
+PR866 HEAD đầu `011d552b` có run47463984600 đang kiểm chính HEAD đó.
+Main đã thêm PR863/864/865 tại519f7778, nên PR hiện xung đột ở hai
+tài liệu và ba tệp metadata/provenance. Đã giữ đủ hai phần tài liệu;
+so main, hai tệp chỉ thêm27/22dòng, không xóa nội dung.
+17đườngdẫn upstream ngoài metadata/tài liệu được đối chiếu nguyên
+byteLF với main; không sửa source SubDub của chat riêng.
+
+Ứng dụng06D2vàbộtest riêng giữ nguyên khi gộp;18test mới đạt lại sau
+hòa giải3582,4957ms.286metadata rows được đo lại;chỉ3hàng khác vì
+nguồn case và hai tài liệu cập nhật. Provenance phải refresh trên commit
+gộp sạch. CIHEADcũkhôngđại diện bản gộp; merge/deploy phải chờ CI đúng
+HEADcuốivàtoànbộcổngảnh/runtime/LIVE. Không tạoPRthứhai.
+
 PROVIDER_CALLS=0
 WALLET_MUTATIONS=0
 PRODUCTION_DATA_MUTATIONS=0

@@ -22,6 +22,24 @@ desktop/mobileđọc rõ,khôngtràn,formmở/focusđúng. EN/ZHsignedLIVE,
 detail/race và các mục còn lại không được đóng bằng kết quả này.
 Chi tiết: `docs/reports/voice-form-copy-release-20261204.md`.
 
+## SubDub05/12 — đối chiếu lỗi kiểm tra phiên
+
+Nguồn gốc đã đọc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục
+“Bản sửa đã chuẩn bị” và “Điều kiện hoàn tất bài thử live”.
+Giữ nguyên các mục gốc khác; không kiểm kê hoặc dọn sản phẩm ngoài scope.
+
+| Chức năng gốc | Hiện trạng / ứng viên | Bằng chứng và giới hạn |
+|---|---|---|
+| “Bấm bắt đầu sẽ kiểm tra lại tài khoản/ví, để có thể phục hồi sau khi kết nối được sửa mà không cần tải lại trang.” | BASE có thể nhầm auth503/network thành login; ứng viên báo unknown và thử lại trên cùng UI | Actual branchRED11assertions;14ca mớiGREEN; không tự retry/provider |
+| “Không thay token, khóa, quyền tài khoản, số dư, quy tắc tính giá, provider” | Giữ401/403/bootstrap signedout, backend/CSRF/expiry/ví/engine/route không đổi | Protected diff0;401/403 và wallet-only controls đạt |
+| “Mục tiêu dịch và phụ đề realtime vẫn mở cho đến khi có đầy đủ đầu ra và số đo live.” | Giữ toàn bộ nghĩa/latency/âm thanh/controls/export/stability/extension/R6 gate | 69unit không thay bằng chứng video/giọng thật; chưa deploy ứng viên |
+
+Điểm tài liệu gốc chưa chứng minh hết: phục hồi ví đã có test, nhưng chưa
+bao phủ auth503, mạng lỗi, JSONnull và thiếu account. Không dùng thông báo
+login cũ làm bằng chứng phiên server đã bị thu hồi. Đợt này chỉ sửa phân
+loại trạng thái UI, không gia hạn cookie hoặc thay thẩm quyền xác thực.
+Phiên Tester: `KIEM-THU/PHIEN-RT-AUTH-READ-STATUS-20261205.md`.
+
 ## Mốc04/12 — đối chiếu biểu mẫu và khả năng đọc
 
 Nguồn gốc vẫn là `docs/migration/VOICE_STUDIO_CONTRACT.md`, không lập
@@ -3966,3 +3984,33 @@ và `docs/reports/SUBDUB-LIVE-20261130.md`; không giảm tiêu chí nghiệm th
 Không đổi route, phiên/request body, transport, provider/model/giọng, ví hoặc
 cách tính phí. Tài liệu dùng ACK như bằng chứng đầu ra là không đủ; phải kiểm
 cue, bản dịch, âm thanh nghe được và đồng hồ nguồn độc lập.
+
+## SubDub extension — đối chiếu điều khiển tiếng,04/12/2026
+
+Nguồn gốc: recovery handoff30/11, mụcRT-06/RT-07/RT-08. Không đổi tiêu chí.
+
+| Yêu cầu gốc | Bằng chứng hiện tại | Ứng viên/giới hạn |
+|---|---|---|
+| Bật/tắt lồng tiếng, Stop kết thúc playback | Shipped code kiểm mute trước awaitdecode, không hủy queued source; RED9/10 | Generation/context/cancel,12test đạt; chưa extension LIVE |
+| Start lại không phát dữ liệu cũ | Oldsocket/decode/ended có thể chạm context mới | Hai findingP1 tái hiện rồi đóng bằng test, currentACK giữ |
+| Không mất/đảo câu âm thầm | Decode2 có thể xong trước decode1 | Giữ thứ tự scheduling; không hứa ASR/nghĩa đúng |
+| CI/phát hành/production smoke | LocalDSP3pass, ZIP9entries; chưa CI/release bản này | Giữ cổng riêng trênIssue675 |
+| Nghĩa95%, độ trễ, ổn định10phút, Studio/extension | Chưa đủ bằng chứng;64pendingdecode vẫn quan sát được | Không dùng local playback PASS thayRT-07/RT-08 |
+
+Chỉ đặt cờ mute không còn đủ mô tả hành vi đúng: phải hủy cả âm đang phát,
+đã xếp lịch và tác vụ giải mã. Server Stop/receipt vẫn phải xác nhận riêng.
+
+## SubDub — đối chiếu đo độ trễ, 05/12/2026
+
+Nguồn yêu cầu gốc: recovery handoff30/11, RT-07/RT-08 và Issue675.
+
+| Yêu cầu gốc | Bằng chứng hiện tại | Ứng viên và giới hạn |
+|---|---|---|
+| Dịch/lồng tiếng trực tiếp, không mất nghĩa | NASA111,319s/17cue; Owner nghe Việt, báo trễ cao; nghĩa còn sai | Bộ đo opt-in chỉ phân biệt capture/send/receive/decode/queue, không sửa nghĩa |
+| Caption median≤2s/p95≤4s; voice median≤4s/p95≤7s | Chưa đo đồng bộ toàn tuyến; server median3,0411s không thay E2E | Giữ nguyên mục tiêu; không nhận telemetry là giảm trễ |
+| Stop/restart an toàn | Local oldsocket/pendingdecode/session successor được test | Collector detach/finish một lần, default không bật |
+| Không lộ dữ liệu hoặc đổi engine/ví | Comparator bỏ đúng hook trả source về BASE byte-for-byte | Numeric-only512mốc/128event/180s; không network/storage mới |
+| CI/deploy/live có bằng chứng riêng | Local99pass, independent13pass | CI, Web-only deploy và một lượt đo có giới hạn vẫn PENDING |
+
+Có audio/cue không còn đủ để gọi realtime đạt nghiệm thu. Không dùng SRT
+session-relative hoặc lịch phát WebAudio làm thời điểm âm nghe được thật.

@@ -358,6 +358,7 @@ async function runSuite() {
 
     offscreen.setOriginalGainNode(mockGainNode);
     offscreen.setAudioContext(mockAudioContext);
+    offscreen.setIsCapturing(true);
 
     // Canonical Bot event: {"type":"tts.audio","audio_b64":"..."}
     const dummyAudioB64 = Buffer.from("WAV_OR_PCM_DATA").toString("base64");
@@ -403,6 +404,7 @@ async function runSuite() {
     };
     offscreen.setOriginalGainNode(mockGainNode);
     offscreen.setAudioContext(mockAudioContext);
+    offscreen.setIsCapturing(true);
 
     await offscreen.handleDownstreamEvent(JSON.stringify({
       type: "tts.audio",

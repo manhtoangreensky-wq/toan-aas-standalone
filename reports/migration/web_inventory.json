@@ -18941,7 +18941,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 187,
+      "line": 505,
       "path": "/api/v1/auth/me"
     },
     {
@@ -18991,7 +18991,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 214,
+      "line": 535,
       "path": "/api/v1/core/status"
     },
     {
@@ -19116,7 +19116,7 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 735,
+      "line": 1066,
       "path": "/api/v1/live-translate/sessions"
     },
     {
@@ -19146,12 +19146,12 @@
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 246,
+      "line": 567,
       "path": "/api/v1/voice/profiles"
     },
     {
       "file": "static/portal/live-translate-studio.js",
-      "line": 223,
+      "line": 544,
       "path": "/api/v1/wallet"
     },
     {
