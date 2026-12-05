@@ -1,5 +1,30 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## P0 tiện ích dừng dịch — 06/12/2026 — ứng viên, chưa phát hành
+
+Mốc Web thực tế: `fa859260cdad63b82a5c26aa6ccd707d486de3ff`, PR868
+đã merge/deploy; mô tả “PR868 DRAFT” bên dưới là lịch sử trước phát hành.
+Bot runtime riêng: `4ece3a60b62e26587eebee615ac66304c019320c`.
+
+Ứng viên sửa hai file extension, không sửa Web/Bot backend hay engine:
+khi nhận `session.error` fatal hoặc close4410, dừng capture cục bộ và
+hiện lỗi thay vì reconnect phiên đã thất bại; callback đóng từ socket cũ
+không được tác động phiên kế tiếp. Background giữ tab nhận lỗi trước
+teardown. Nonfatal và mất mạng1006 vẫn giữ hành vi trước.
+
+6 test terminal mới và12 test audio cũ đạt độc lập; bộ reconnect/Stop cũ
+exit0. Đây chưa phải bằng chứng tiện ích cài thật đã được reload hoặc
+dịch/lồng tiếng ổn định. Normal authoritative Stop, PCM/ACK/buffer/playback
+giữ nguyên. Forced local teardown không phải xác nhận Stop từ máy chủ;
+không dùng thông báo cục bộ để suy rằng tính cước đã kết thúc.
+
+Log hữu hạn03:45–04:07 ngày06/12 +07 có lỗi sau `translation.final`,
+gần các timeout tạo giọng. Có3 stream accepted: chưa khớp đúng phiên Owner.
+Sửa riêng ngân sách fallback Bot nằm ở PR/repo Bot, không nằm trong bản
+vá extension này. Không được bỏ audio lỗi rồi báo thành công để che lỗi.
+Provider/model/auth/ENV/ví/dữ liệu/route không thay đổi.
+Nguồn kiểm thử: `KIEM-THU/PHIEN-RT-EARLY-STOP-20261206.md`; Issue675.
+
 ## SubDub realtime — Web playback catch-up — 05/12/2026
 
 Candidate PR #868 (DRAFT; not deployed) serializes TTS media items and selects a

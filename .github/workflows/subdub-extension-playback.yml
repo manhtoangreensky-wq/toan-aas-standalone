@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - extensions/chrome-live-translate/offscreen.js
+      - extensions/chrome-live-translate/background.js
       - tests/test_extension_tts_lifecycle.test.cjs
+      - tests/test_extension_terminal_failure.test.cjs
       - tests/test_extension_offscreen_reconnect.test.js
       - .github/workflows/subdub-extension-playback.yml
   push:
@@ -12,7 +14,9 @@ on:
       - main
     paths:
       - extensions/chrome-live-translate/offscreen.js
+      - extensions/chrome-live-translate/background.js
       - tests/test_extension_tts_lifecycle.test.cjs
+      - tests/test_extension_terminal_failure.test.cjs
       - tests/test_extension_offscreen_reconnect.test.js
       - .github/workflows/subdub-extension-playback.yml
   workflow_dispatch:
@@ -33,5 +37,6 @@ jobs:
       - name: Run playback lifecycle checks
         run: |
           node --check extensions/chrome-live-translate/offscreen.js
-          node --test tests/test_extension_tts_lifecycle.test.cjs
+          node --check extensions/chrome-live-translate/background.js
+          node --test tests/test_extension_tts_lifecycle.test.cjs tests/test_extension_terminal_failure.test.cjs
           node tests/test_extension_offscreen_reconnect.test.js

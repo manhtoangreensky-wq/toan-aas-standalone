@@ -35,7 +35,7 @@ const MAX_UNACKED_FRAMES = 500;
 const unackedFrames = new Map();
 
 // Terminal closure codes that must fail-closed immediately without reconnect (AUTH_TERMINAL_CLOSE_NO_RETRY)
-const TERMINAL_CLOSE_CODES = new Set([4401, 4403, 4404, 4001, 4003, 4004, 1008]);
+const TERMINAL_CLOSE_CODES = new Set([4401, 4403, 4404, 4410, 4001, 4003, 4004, 1008]);
 
 if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -195,6 +195,7 @@ function attachWebSocketHandlers(ws) {
   };
 
   ws.onclose = (event) => {
+    if (ws !== webSocket) return;
     console.warn(`[TOAN_AAS_OFFSCREEN] WebSocket closed (code ${event.code}): ${event.reason}`);
 
     // CRITICAL (RT-FIX12): WS closure must NOT be counted as stop success if session.state=ended was not received.
@@ -341,6 +342,11 @@ async function handleDownstreamEvent(rawData) {
 
   try {
     const event = JSON.parse(rawData);
+
+    if (event.type === "session.error" && event.fatal === true) {
+      notifyFailure(event.message || "Phiên dịch đã dừng do lỗi xử lý trên máy chủ.");
+      return;
+    }
 
     // RT-FIX11: Reconnect budget resets strictly after authoritative server handshake.
     // When reconnecting prior progress, session.ready is emitted before session.reconnect is processed;

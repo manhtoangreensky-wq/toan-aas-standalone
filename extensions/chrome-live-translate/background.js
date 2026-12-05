@@ -68,9 +68,10 @@ if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
 
     if (message.type === "OFFSCREEN_ERROR") {
       // Fail closed: stop capture and notify tab
+      const targetTabId = activeSession?.tabId;
       handleStopCapture({ force: true }).then(() => {
-        if (activeSession?.tabId && chrome.tabs?.sendMessage) {
-          chrome.tabs.sendMessage(activeSession.tabId, {
+        if (targetTabId && chrome.tabs?.sendMessage) {
+          chrome.tabs.sendMessage(targetTabId, {
             type: "SESSION_FAILED",
             error: message.error || "Lỗi luồng âm thanh/WebSocket",
           }).catch(() => {});

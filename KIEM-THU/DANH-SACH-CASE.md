@@ -1,5 +1,16 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RT early-stop extension — cùng Issue675/RT-AUDIO-CLARITY
+
+Phiên `PHIEN-RT-EARLY-STOP-20261206.md`, ID `RTEARLY-20261206`.
+ES1 fatal event dừng capture, giữ retry data; ES2 close4410 không reconnect;
+ES3 old close không tác động successor; ES4 nonfatal/current1006 giữ hành vi;
+ES5 background gửi một SESSION_FAILED đúng tab; ES6 Stop/PCM/ACK/playback
+comparator và test cũ; ES7 exact downloaded package/source; ES8 installed
+Chrome capture→dịch/VIvoice→Stop/export thật. ES1–ES6 offline đã có bằng
+chứng; ES7/ES8 vẫn mở. Không chạy provider trong test synthetic.
+Sửa case tại nguồn này trước, không mở tracker/checklist cạnh tranh.
+
 ## RT pending-Start Cancel — cùng Issue675/RT-AUDIO-CLARITY
 
 Phiên `PHIEN-RT-CAPTURE-CANCEL-20261204.md`. CC1 Cancel khi readiness/native
