@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import {
+  voiceStudioActionFeedbackHistoricalSource,
+  voiceStudioActionFeedbackHistoricalSnapshot,
+} from './voice-studio-action-feedback-historical.mjs';
 
 const FIXTURE_URL = new URL('../fixtures/voice-studio-form-copy-history.json', import.meta.url);
 const SPEC_ID = 'VOICE-STUDIO-FORM-COPY-20261204';
@@ -249,6 +253,7 @@ export function voiceStudioFormCopyHistoricalSource(source, file) {
   if (typeof source !== 'string') throw new TypeError('source must be a string');
   if (typeof file !== 'string') throw new TypeError('file must be a string');
   const norm = file.replace(/\\/g, '/');
+  source = voiceStudioActionFeedbackHistoricalSource(source, norm);
   if (norm === INTEGRATION_FILE) return reverseIntegration(source);
   return norm === I18N_FILE ? reverseI18n(source) : source;
 }
@@ -256,6 +261,7 @@ export function voiceStudioFormCopyHistoricalSnapshot(entries, locale) {
   if (!Array.isArray(entries)) throw new TypeError('entries must be an array');
   if (typeof locale !== 'string') throw new TypeError('locale must be a string');
   if (!LOCALES.includes(locale)) throw new RangeError(`Unsupported locale: ${locale}`);
+  entries = voiceStudioActionFeedbackHistoricalSnapshot(entries, locale);
   const seenAdded = new Set(), seenChanged = new Map();
   let laneAfterCount = 0;
   for (let i = 0; i < entries.length; i++) {

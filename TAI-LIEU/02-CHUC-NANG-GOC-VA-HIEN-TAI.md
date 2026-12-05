@@ -1,5 +1,27 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu ứng viên lời nhắn thao tác — 05/12/2026
+
+Nguồn gốc vẫn `docs/migration/VOICE_STUDIO_CONTRACT.md`.06D2 chỉ
+dịch44thông báo cố định theo ngôn ngữ giao diện; chức năng hồ sơ/
+lời thoại và giới hạnkhôngđổi.13nhánhghi×4tìnhhuống×3locale soBASE
+giữmethod/path/header/payload/hydration/redirect;khôngthêm engine.
+Nội dung tự nhập không được dịch;browserđã lưu và đọc lại một hồ sơ/
+ba lời thoại giả,giữTikTok/FacebookvàchữtiếngAnhtrongnộidungkhách.
+Từ kỹ thuật của tài liệu gốc không phải yêu cầu phải hiện cho khách.
+Đợt này chưa merge/deploy;mọi kết luận về runtime vẫn theoPR862.
+
+## Đối chiếu phát hành PR862 — 04/12/2026
+
+Ứng viên biểu mẫu/thẻ đọc rõ bên dưới đã giao bằng PR862/runtime
+dbfb7b6f,CI47265571483đủ4job/474PNG,deployWeb47270448589.
+Vẫn giữ ý nghĩa hợp đồng gốc VoiceStudio: quản lý hồ sơ/lời thoại,
+không thêm khả năng tạo âm thanh hoặc nới quyền. Nguồn đã triển khai,
+ba dịch vụ và publicassetsđãđốichiếu;VIproduction4trạngthái sáng/tối
+desktop/mobileđọc rõ,khôngtràn,formmở/focusđúng. EN/ZHsignedLIVE,
+detail/race và các mục còn lại không được đóng bằng kết quả này.
+Chi tiết: `docs/reports/voice-form-copy-release-20261204.md`.
+
 ## SubDub05/12 — đối chiếu lỗi kiểm tra phiên
 
 Nguồn gốc đã đọc: `docs/reports/SUBDUB-LIVE-20261130.md`, mục

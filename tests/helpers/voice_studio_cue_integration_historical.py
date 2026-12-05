@@ -99,7 +99,10 @@ def voice_studio_cue_integration_historical_source(source: str, file: str) -> st
     assert isinstance(source, str), _ERROR
     if file != _TARGET_FILE:
         return source
-    source = voice_studio_form_copy_historical_source(source, file)
+    try:
+        source = voice_studio_form_copy_historical_source(source, file)
+    except ValueError as exc:
+        raise AssertionError(_ERROR) from exc
     normalized = source.replace("\r\n", "\n")
     if not _has_owned_signal(normalized):
         return source

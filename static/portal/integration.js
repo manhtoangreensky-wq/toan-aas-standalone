@@ -7725,6 +7725,82 @@
     }
     return fallback;
   }
+  const VOICE_STUDIO_FEEDBACK_ACTIONS = new Set([
+    "voice-studio-filter",
+    "voice-studio-filter-clear",
+    "voice-studio-page",
+    "voice-studio-refresh",
+    "voice-vault-create",
+    "voice-vault-update",
+    "voice-vault-archive",
+    "voice-vault-restore",
+    "voice-vault-duplicate",
+    "voice-vault-restore-version",
+    "voice-vault-compose",
+    "voice-script-create",
+    "voice-script-update",
+    "voice-script-archive",
+    "voice-script-restore",
+    "voice-script-duplicate",
+    "voice-script-restore-version",
+    "voice-script-cue-sheet"
+  ]);
+
+  const VOICE_STUDIO_ACTION_FEEDBACK = Object.freeze({
+    "Đã tạo Voice Vault Web-native.": ["profileCreated", "Đã tạo hồ sơ giọng."],
+    "Đã lưu revision Voice Vault mới.": ["profileVersionSaved", "Đã lưu cập nhật hồ sơ giọng."],
+    "Đã cập nhật trạng thái Voice Vault.": ["profileStatusUpdated", "Đã cập nhật trạng thái hồ sơ giọng."],
+    "Đã nhân bản Voice Vault riêng tư.": ["profileDuplicated", "Đã tạo bản sao hồ sơ giọng."],
+    "Đã tạo 3 khung script cục bộ để biên tập.": ["dialogueTemplatesCreated", "Đã tạo 3 mẫu lời thoại để chỉnh sửa."],
+    "Đã thêm script riêng tư vào Voice Vault.": ["dialogueAdded", "Đã tạo lời thoại."],
+    "Đã lưu revision script mới.": ["dialogueVersionSaved", "Đã lưu lời thoại."],
+    "Đã cập nhật trạng thái script.": ["dialogueStatusUpdated", "Đã cập nhật trạng thái lời thoại."],
+    "Đã nhân bản script riêng tư.": ["dialogueDuplicated", "Đã tạo bản sao lời thoại."],
+    "Đã cập nhật Voice Vault.": ["profileUpdated", "Đã cập nhật hồ sơ giọng."],
+    "Đã cập nhật script riêng tư.": ["dialogueUpdated", "Đã cập nhật lời thoại."],
+    "Cần signed Web session để xem Voice Vault riêng tư.": ["sessionRequiredForProfiles", "Vui lòng đăng nhập để xem hồ sơ giọng của bạn."],
+    "Máy chủ chưa trả receipt Voice Vault Web-native hợp lệ.": ["profileCreateConfirmInvalid", "Chưa xác nhận được hồ sơ giọng đã tạo. Hãy tải lại trang để kiểm tra."],
+    "Mã hoặc revision Voice Vault không hợp lệ.": ["profileIdOrVersionInvalid", "Chưa xác định được hồ sơ giọng cần xử lý. Hãy tải lại trang để kiểm tra."],
+    "Máy chủ chưa xác nhận revision Voice Vault an toàn.": ["profileVersionSafeStateUnconfirmed", "Chưa xác nhận được thay đổi hồ sơ giọng đã lưu. Hãy tải lại trang để kiểm tra."],
+    "Phiên bản Voice Vault cần khôi phục không hợp lệ.": ["profileRestoreVersionInvalid", "Chưa xác định được phiên bản hồ sơ giọng cần khôi phục. Hãy chọn lại từ danh sách."],
+    "Máy chủ chưa xác nhận trạng thái Voice Vault an toàn.": ["profileStatusSafeStateUnconfirmed", "Chưa xác nhận được trạng thái hồ sơ giọng đã đổi. Hãy tải lại trang để kiểm tra."],
+    "Máy chủ chưa trả bản sao Voice Vault hợp lệ.": ["profileDuplicateInvalid", "Chưa xác nhận được bản sao hồ sơ giọng đã tạo. Hãy tải lại trang để kiểm tra."],
+    "Máy chủ chưa trả 3 khung script cục bộ hợp lệ.": ["dialogueTemplatesInvalid", "Chưa xác nhận được 3 mẫu lời thoại đã tạo. Hãy tải lại trang để kiểm tra."],
+    "Máy chủ chưa trả receipt script Voice Studio hợp lệ.": ["dialogueCreateConfirmInvalid", "Chưa xác nhận được lời thoại đã tạo. Hãy tải lại trang để kiểm tra."],
+    "Mã hoặc revision script Voice Studio không hợp lệ.": ["dialogueIdOrVersionInvalid", "Chưa xác định được lời thoại cần xử lý. Hãy tải lại trang để kiểm tra."],
+    "Máy chủ chưa xác nhận revision script an toàn.": ["dialogueVersionSafeStateUnconfirmed", "Chưa xác nhận được lời thoại đã lưu. Hãy tải lại trang để kiểm tra."],
+    "Phiên bản script cần khôi phục không hợp lệ.": ["dialogueRestoreVersionInvalid", "Chưa xác định được phiên bản lời thoại cần khôi phục. Hãy chọn lại từ danh sách."],
+    "Máy chủ chưa xác nhận trạng thái script an toàn.": ["dialogueStatusSafeStateUnconfirmed", "Chưa xác nhận được trạng thái lời thoại đã đổi. Hãy tải lại trang để kiểm tra."],
+    "Máy chủ chưa trả bản sao script hợp lệ.": ["dialogueDuplicateInvalid", "Chưa xác nhận được bản sao lời thoại đã tạo. Hãy tải lại trang để kiểm tra."],
+    "Thao tác Voice Studio đang chờ máy chủ xác nhận.": ["actionPendingConfirmation", "Thao tác trước chưa kết thúc. Vui lòng chờ."],
+    "Không tìm thấy Voice Vault thuộc Web account hiện tại.": ["profileNotFound", "Không tìm thấy hồ sơ giọng trong tài khoản này. Hãy làm mới danh sách."],
+    "Không tìm thấy script thuộc Voice Vault hiện tại.": ["dialogueNotFound", "Không tìm thấy lời thoại trong hồ sơ giọng này. Hãy tải lại trang để kiểm tra."],
+    "Voice Vault đã archive và không thể chỉnh sửa trước khi khôi phục.": ["profileArchivedReadOnly", "Hồ sơ giọng đã được lưu trữ. Hãy khôi phục hồ sơ trước khi chỉnh sửa."],
+    "Script đã archive và không thể chỉnh sửa trước khi khôi phục.": ["dialogueArchivedReadOnly", "Lời thoại đã được lưu trữ. Hãy khôi phục lời thoại trước khi chỉnh sửa."],
+    "Voice Vault đã đạt giới hạn bản ghi đang hoạt động.": ["profileActiveLimitReached", "Đã đủ số hồ sơ giọng đang dùng. Chưa thể thêm hoặc khôi phục hồ sơ."],
+    "Voice Studio đã đạt giới hạn lưu trữ authoring riêng tư.": ["studioPrivateStorageLimitReached", "Chỗ lưu hồ sơ giọng và lời thoại đã đầy. Chưa thể lưu thêm nội dung."],
+    "Không thể đổi direction mặc định vì lịch sử của direction hiện tại đã đạt giới hạn an toàn.": ["defaultDirectionVersionLimitReached", "Chưa thể đổi hồ sơ ưu tiên vì hồ sơ hiện tại đã đủ số phiên bản lưu."],
+    "Voice Vault đã đạt giới hạn lịch sử phiên bản.": ["profileVersionLimitReached", "Hồ sơ giọng đã đủ số phiên bản lưu. Chưa thể lưu thêm thay đổi."],
+    "Voice Vault đang hoạt động.": ["profileAlreadyActive", "Hồ sơ giọng này đang dùng, không cần khôi phục."],
+    "Không tìm thấy phiên bản Voice Vault cần khôi phục.": ["profileRestoreVersionNotFound", "Không tìm thấy phiên bản hồ sơ giọng cần khôi phục. Hãy tải lại danh sách phiên bản."],
+    "Phiên bản Voice Vault không hợp lệ.": ["profileVersionInvalid", "Phiên bản hồ sơ giọng không hợp lệ. Hãy chọn lại từ danh sách."],
+    "Không đủ chỗ để thêm 3 khung script cục bộ.": ["dialogueTemplatesQuotaInsufficient", "Không đủ chỗ để thêm cả 3 mẫu lời thoại vào hồ sơ này."],
+    "Voice Studio đã đạt giới hạn script riêng tư.": ["dialoguePrivateLimitReached", "Đã đủ số lời thoại có thể lưu. Chưa thể thêm lời thoại mới."],
+    "Script đã đạt giới hạn lịch sử phiên bản.": ["dialogueVersionLimitReached", "Lời thoại đã đủ số phiên bản lưu. Chưa thể lưu thêm thay đổi."],
+    "Script đang hoạt động.": ["dialogueAlreadyActive", "Lời thoại này đang dùng, không cần khôi phục."],
+    "Voice Vault đã đạt giới hạn script đang hoạt động.": ["profileActiveDialogueLimitReached", "Hồ sơ giọng đã đủ số lời thoại đang dùng. Chưa thể thêm hoặc khôi phục lời thoại."],
+    "Không tìm thấy phiên bản script cần khôi phục.": ["dialogueRestoreVersionNotFound", "Không tìm thấy phiên bản lời thoại cần khôi phục. Hãy tải lại danh sách phiên bản."],
+    "Phiên bản script không hợp lệ.": ["dialogueVersionInvalid", "Phiên bản lời thoại không hợp lệ. Hãy chọn lại từ danh sách."]
+  });
+
+  function voiceStudioActionFeedbackText(action, message) {
+    if (!VOICE_STUDIO_FEEDBACK_ACTIONS.has(action) || typeof message !== "string" || !Object.hasOwn(VOICE_STUDIO_ACTION_FEEDBACK, message)) {
+      return message;
+    }
+    const [key, viFallback] = VOICE_STUDIO_ACTION_FEEDBACK[message];
+    return voiceStudioFeedbackText("action." + key, viFallback);
+  }
+
   function validVoiceStudioVaultId(value) { return validProjectId(value); }
   function validVoiceStudioScriptId(value) { return validProjectId(value); }
   function validVoiceStudioRevision(value) { return validMemoryRevision(value); }
@@ -27997,7 +28073,7 @@
     // acknowledged response, and no client-side success reconstruction.
     const submission = acquireSubmission(scope, JSON.stringify(payload));
     if (!submission) {
-      toast("Thao tác Voice Studio đang chờ máy chủ xác nhận.", "error");
+      toast(voiceStudioActionFeedbackText(action, "Thao tác Voice Studio đang chờ máy chủ xác nhận."), "error");
       return null;
     }
     let acknowledged = false;
@@ -35196,7 +35272,7 @@
               throw new Error("Máy chủ chưa trả receipt Voice Vault Web-native hợp lệ.");
             }
             await hydrateVoiceStudio();
-            toast(result.message || "Đã tạo Voice Vault Web-native.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã tạo Voice Vault Web-native."));
             window.location.assign(`/voice-studio/${encodeURIComponent(vaultId)}`);
           }
         });
@@ -35214,7 +35290,7 @@
             if (!result.data || result.data.provider_called !== false || result.data.audio_created !== false) throw new Error("Máy chủ chưa xác nhận revision Voice Vault an toàn.");
             await hydrateVoiceStudio();
             await hydrateVoiceVault(vaultId);
-            toast(result.message || "Đã lưu revision Voice Vault mới.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã lưu revision Voice Vault mới."));
           }
         });
         return;
@@ -35242,12 +35318,12 @@
             if (action === "voice-vault-duplicate" && !createdId) throw new Error("Máy chủ chưa trả bản sao Voice Vault hợp lệ.");
             await hydrateVoiceStudio();
             if (createdId) {
-              toast(result.message || "Đã nhân bản Voice Vault riêng tư.");
+              toast(voiceStudioActionFeedbackText(action, result.message || "Đã nhân bản Voice Vault riêng tư."));
               window.location.assign(`/voice-studio/${encodeURIComponent(createdId)}`);
               return;
             }
             await hydrateVoiceVault(vaultId);
-            toast(result.message || "Đã cập nhật Voice Vault.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã cập nhật Voice Vault."));
           }
         });
         return;
@@ -35267,7 +35343,7 @@
             }
             await hydrateVoiceStudio();
             await hydrateVoiceVault(vaultId);
-            toast(result.message || "Đã tạo 3 khung script cục bộ để biên tập.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã tạo 3 khung script cục bộ để biên tập."));
           }
         });
         return;
@@ -35289,7 +35365,7 @@
             }
             await hydrateVoiceStudio();
             await hydrateVoiceVault(vaultId);
-            toast(result.message || "Đã thêm script riêng tư vào Voice Vault.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã thêm script riêng tư vào Voice Vault."));
           }
         });
         return;
@@ -35306,7 +35382,7 @@
           onSuccess: async (result) => {
             if (!result.data || result.data.provider_called !== false || result.data.audio_created !== false) throw new Error("Máy chủ chưa xác nhận revision script an toàn.");
             await hydrateVoiceVault(vaultId);
-            toast(result.message || "Đã lưu revision script mới.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã lưu revision script mới."));
           }
         });
         return;
@@ -35335,7 +35411,7 @@
               throw new Error("Máy chủ chưa trả bản sao script hợp lệ.");
             }
             await hydrateVoiceVault(vaultId);
-            toast(result.message || "Đã cập nhật script riêng tư.");
+            toast(voiceStudioActionFeedbackText(action, result.message || "Đã cập nhật script riêng tư."));
           }
         });
         return;
@@ -39980,7 +40056,7 @@
       }
       const editorialError = (action === "music-direction-preset-compose" || action === "sfx-cue-sheet-compose") ? musicSfxEditorialErrorText(action, error) : null;
       const errorMessage = editorialError || (["media-workspace-filter","media-workspace-filter-clear","media-audio-filter","media-audio-filter-clear","media-collection-create","media-collection-update","media-collection-archive","media-collection-restore","media-collection-duplicate","media-collection-restore-version","media-collection-compose","media-item-attach","media-item-update","media-item-detach","media-audio-operation-handoff"].includes(action) ? mediaWorkspaceErrorText(error) : null) || (error && error.payload && error.payload.message) || (error && error.message) || "Yêu cầu chưa được xác nhận.";
-      toast(action === "audio-hub-review-pack-compose" ? audioHubReviewFeedbackText(errorMessage, "review.error", "Chưa thể rà soát bộ sưu tập. Hãy thử lại.") : action === "publish-review-pack-compose" ? publishReviewPackFeedbackText(errorMessage, "feedback.error") : (["campaign-calendar-filter", "campaign-calendar-month", "campaign-calendar-refresh"].includes(action) ? campaignCalendarFeedbackText(errorMessage) : errorMessage), "error");
+      toast(action === "audio-hub-review-pack-compose" ? audioHubReviewFeedbackText(errorMessage, "review.error", "Chưa thể rà soát bộ sưu tập. Hãy thử lại.") : action === "publish-review-pack-compose" ? publishReviewPackFeedbackText(errorMessage, "feedback.error") : (["campaign-calendar-filter", "campaign-calendar-month", "campaign-calendar-refresh"].includes(action) ? campaignCalendarFeedbackText(errorMessage) : (["voice-studio-filter", "voice-studio-filter-clear", "voice-studio-page", "voice-studio-refresh", "voice-vault-create", "voice-vault-update", "voice-vault-archive", "voice-vault-restore", "voice-vault-duplicate", "voice-vault-restore-version", "voice-vault-compose", "voice-script-create", "voice-script-update", "voice-script-archive", "voice-script-restore", "voice-script-duplicate", "voice-script-restore-version", "voice-script-cue-sheet"].includes(action) ? voiceStudioActionFeedbackText(action, errorMessage) : errorMessage)), "error");
     } finally {
       if (featureSubmission) {
         releaseSubmission(featureSubmission);

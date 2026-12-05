@@ -1,5 +1,32 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Ứng viên lời nhắn thao tác hồ sơ giọng — 05/12/2026
+
+Runtime gần nhất đã phát hành vẫn làPR862/dbfb7b6f bên dưới.
+Ứng viên06D2 đổi44câu cố định/132giá trịVI/EN/ZH trong2tệpJS;
+không đổi điều kiện lưu/quyền/API/giới hạn hoặc nội dung khách nhập.
+Các thao tác tạo hồ sơ và ba lời thoại đã lưu→mở lại trênSQLite tạm,
+lời nhắn đúngVI/EN/ZH;12tổhợpsáng/tối×390/1280khôngtràn,font16/15px.
+Không suy ra tạo âm thanh hoặc mọi thao tác production đã chạy.
+Chi tiết trạng thái và cổng phát hành còn mở:
+`docs/reports/voice-action-feedback-readiness-20261205.md`.
+
+## Phát hành biểu mẫu và thẻ chọn giọng — 04/12/2026
+
+PR862 đã merge; runtime `dbfb7b6fc921e451488406ce9f7b66e1c67ceb73`.
+CI47265571483 đủ4job/18trang/456bản ghi và474ảnh hiện hành hợp lệ;
+deployWeb47270448589SUCCESS. VPS trackedclean,10sourcehashkhớp,
+Web/Bot/nginxactive/running;Bot/nginxkhôngrestart. Public8direct+
+8versioned+17cache-resourcesđạt. Báo cáo đầy đủ:
+`docs/reports/voice-form-copy-release-20261204.md`.
+
+VIproductionlist/form:4tổhợp390/1280×sáng/tối không tràn;ba thẻ
+contrast12,35/13,90,mô tả/hành động12px;input16pxmobile/15desktop,
+focusđúng/outline solid. Không submit hồ sơ production. VI/EN/ZH
+validation và save/readbackgiả được kiểm môi trường tạm trước đó,
+không đồng nghĩa mọi nhánh production hay tạo âm thanh đã chạy.
+Các đoạn “ứng viên/chưa phát hành biểu mẫu” bên dưới là lịch sử.
+
 ## SubDub05/12 — lỗi kết nối không đồng nghĩa đã đăng xuất
 
 Ứng viên trên `codex/subdub-auth-read-status-20261205`, BASE

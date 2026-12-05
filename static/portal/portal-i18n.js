@@ -17968,6 +17968,57 @@
     VOICE_STUDIO_UI_COPY_ROWS.forEach((row) => { MESSAGES[locale][`customerVoiceStudio.${row[0]}`] = row[index + 1]; });
   });
 
+  const VOICE_STUDIO_ACTION_FEEDBACK_COPY_ROWS = [
+    ["profileCreated", "Đã tạo hồ sơ giọng.", "Voice profile created.", "已创建语音档案。"],
+    ["profileVersionSaved", "Đã lưu cập nhật hồ sơ giọng.", "Voice profile changes saved.", "已保存语音档案修改。"],
+    ["profileStatusUpdated", "Đã cập nhật trạng thái hồ sơ giọng.", "Voice profile status updated.", "已更新语音档案状态。"],
+    ["profileDuplicated", "Đã tạo bản sao hồ sơ giọng.", "Voice profile copied.", "已复制语音档案。"],
+    ["dialogueTemplatesCreated", "Đã tạo 3 mẫu lời thoại để chỉnh sửa.", "Created 3 script templates for editing.", "已创建 3 份台词模板，可继续编辑。"],
+    ["dialogueAdded", "Đã tạo lời thoại.", "Script created.", "已创建台词。"],
+    ["dialogueVersionSaved", "Đã lưu lời thoại.", "Script saved.", "已保存台词。"],
+    ["dialogueStatusUpdated", "Đã cập nhật trạng thái lời thoại.", "Script status updated.", "已更新台词状态。"],
+    ["dialogueDuplicated", "Đã tạo bản sao lời thoại.", "Script copied.", "已复制台词。"],
+    ["profileUpdated", "Đã cập nhật hồ sơ giọng.", "Voice profile updated.", "已更新语音档案。"],
+    ["dialogueUpdated", "Đã cập nhật lời thoại.", "Script updated.", "已更新台词。"],
+    ["sessionRequiredForProfiles", "Vui lòng đăng nhập để xem hồ sơ giọng của bạn.", "Please sign in to view your voice profiles.", "请先登录以查看您的语音档案。"],
+    ["profileCreateConfirmInvalid", "Chưa xác nhận được hồ sơ giọng đã tạo. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the voice profile was created. Reload the page to check.", "暂无法确认语音档案是否已创建。请刷新页面查看。"],
+    ["profileIdOrVersionInvalid", "Chưa xác định được hồ sơ giọng cần xử lý. Hãy tải lại trang để kiểm tra.", "Could not identify the voice profile for this action. Reload the page to check.", "暂无法确定要处理的语音档案。请刷新页面查看。"],
+    ["profileVersionSafeStateUnconfirmed", "Chưa xác nhận được thay đổi hồ sơ giọng đã lưu. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the voice profile changes were saved. Reload the page to check.", "暂无法确认语音档案修改是否已保存。请刷新页面查看。"],
+    ["profileRestoreVersionInvalid", "Chưa xác định được phiên bản hồ sơ giọng cần khôi phục. Hãy chọn lại từ danh sách.", "Could not identify the voice profile version to restore. Select a version from the list.", "暂无法确定要恢复的语音档案版本。请从列表中重新选择。"],
+    ["profileStatusSafeStateUnconfirmed", "Chưa xác nhận được trạng thái hồ sơ giọng đã đổi. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the voice profile status changed. Reload the page to check.", "暂无法确认语音档案状态是否已更改。请刷新页面查看。"],
+    ["profileDuplicateInvalid", "Chưa xác nhận được bản sao hồ sơ giọng đã tạo. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the voice profile copy was created. Reload the page to check.", "暂无法确认语音档案副本是否已创建。请刷新页面查看。"],
+    ["dialogueTemplatesInvalid", "Chưa xác nhận được 3 mẫu lời thoại đã tạo. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the 3 script templates were created. Reload the page to check.", "暂无法确认 3 份台词模板是否已创建。请刷新页面查看。"],
+    ["dialogueCreateConfirmInvalid", "Chưa xác nhận được lời thoại đã tạo. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the script was created. Reload the page to check.", "暂无法确认台词是否已创建。请刷新页面查看。"],
+    ["dialogueIdOrVersionInvalid", "Chưa xác định được lời thoại cần xử lý. Hãy tải lại trang để kiểm tra.", "Could not identify the script for this action. Reload the page to check.", "暂无法确定要处理的台词。请刷新页面查看。"],
+    ["dialogueVersionSafeStateUnconfirmed", "Chưa xác nhận được lời thoại đã lưu. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the script changes were saved. Reload the page to check.", "暂无法确认台词修改是否已保存。请刷新页面查看。"],
+    ["dialogueRestoreVersionInvalid", "Chưa xác định được phiên bản lời thoại cần khôi phục. Hãy chọn lại từ danh sách.", "Could not identify the script version to restore. Select a version from the list.", "暂无法确定要恢复的台词版本。请从列表中重新选择。"],
+    ["dialogueStatusSafeStateUnconfirmed", "Chưa xác nhận được trạng thái lời thoại đã đổi. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the script status changed. Reload the page to check.", "暂无法确认台词状态是否已更改。请刷新页面查看。"],
+    ["dialogueDuplicateInvalid", "Chưa xác nhận được bản sao lời thoại đã tạo. Hãy tải lại trang để kiểm tra.", "Could not confirm whether the script copy was created. Reload the page to check.", "暂无法确认台词副本是否已创建。请刷新页面查看。"],
+    ["actionPendingConfirmation", "Thao tác trước chưa kết thúc. Vui lòng chờ.", "The previous action has not finished. Please wait.", "上一项操作尚未结束，请稍候。"],
+    ["profileNotFound", "Không tìm thấy hồ sơ giọng trong tài khoản này. Hãy làm mới danh sách.", "Voice profile not found in this account. Refresh the list.", "在此账号中未找到该语音档案。请刷新列表。"],
+    ["dialogueNotFound", "Không tìm thấy lời thoại trong hồ sơ giọng này. Hãy tải lại trang để kiểm tra.", "Script not found in this voice profile. Reload the page to check.", "在此语音档案中未找到该台词。请刷新页面查看。"],
+    ["profileArchivedReadOnly", "Hồ sơ giọng đã được lưu trữ. Hãy khôi phục hồ sơ trước khi chỉnh sửa.", "This voice profile is archived. Restore it before editing.", "该语音档案已归档，请先恢复再编辑。"],
+    ["dialogueArchivedReadOnly", "Lời thoại đã được lưu trữ. Hãy khôi phục lời thoại trước khi chỉnh sửa.", "This script is archived. Restore it before editing.", "该台词已归档，请先恢复再编辑。"],
+    ["profileActiveLimitReached", "Đã đủ số hồ sơ giọng đang dùng. Chưa thể thêm hoặc khôi phục hồ sơ.", "The active voice profile limit has been reached. Cannot add or restore a profile.", "已达到启用语音档案数量上限，暂无法添加或恢复档案。"],
+    ["studioPrivateStorageLimitReached", "Chỗ lưu hồ sơ giọng và lời thoại đã đầy. Chưa thể lưu thêm nội dung.", "Voice profile and script storage is full. Cannot save more content.", "语音档案与台词存储空间已满，暂无法保存更多内容。"],
+    ["defaultDirectionVersionLimitReached", "Chưa thể đổi hồ sơ ưu tiên vì hồ sơ hiện tại đã đủ số phiên bản lưu.", "Cannot change the preferred profile because the current profile has reached its saved-version limit.", "当前档案已达到保存版本数量上限，暂无法更改优先档案。"],
+    ["profileVersionLimitReached", "Hồ sơ giọng đã đủ số phiên bản lưu. Chưa thể lưu thêm thay đổi.", "This voice profile has reached its saved-version limit. Cannot save more changes.", "该语音档案已达到保存版本数量上限，暂无法保存更多修改。"],
+    ["profileAlreadyActive", "Hồ sơ giọng này đang dùng, không cần khôi phục.", "This voice profile is already active and does not need restoring.", "该语音档案已启用，无需恢复。"],
+    ["profileRestoreVersionNotFound", "Không tìm thấy phiên bản hồ sơ giọng cần khôi phục. Hãy tải lại danh sách phiên bản.", "Voice profile version not found. Reload the version list.", "未找到要恢复的语音档案版本。请刷新版本列表。"],
+    ["profileVersionInvalid", "Phiên bản hồ sơ giọng không hợp lệ. Hãy chọn lại từ danh sách.", "This voice profile version is invalid. Select a version from the list.", "语音档案版本无效，请从列表中重新选择。"],
+    ["dialogueTemplatesQuotaInsufficient", "Không đủ chỗ để thêm cả 3 mẫu lời thoại vào hồ sơ này.", "There is not enough room to add all 3 script templates to this profile.", "此档案剩余空间不足，无法添加全部 3 份台词模板。"],
+    ["dialoguePrivateLimitReached", "Đã đủ số lời thoại có thể lưu. Chưa thể thêm lời thoại mới.", "The saved-script limit has been reached. Cannot add another script.", "已达到台词保存数量上限，暂无法新增台词。"],
+    ["dialogueVersionLimitReached", "Lời thoại đã đủ số phiên bản lưu. Chưa thể lưu thêm thay đổi.", "This script has reached its saved-version limit. Cannot save more changes.", "该台词已达到保存版本数量上限，暂无法保存更多修改。"],
+    ["dialogueAlreadyActive", "Lời thoại này đang dùng, không cần khôi phục.", "This script is already active and does not need restoring.", "该台词已启用，无需恢复。"],
+    ["profileActiveDialogueLimitReached", "Hồ sơ giọng đã đủ số lời thoại đang dùng. Chưa thể thêm hoặc khôi phục lời thoại.", "This voice profile has reached its active-script limit. Cannot add or restore a script.", "该语音档案已达到启用台词数量上限，暂无法添加或恢复台词。"],
+    ["dialogueRestoreVersionNotFound", "Không tìm thấy phiên bản lời thoại cần khôi phục. Hãy tải lại danh sách phiên bản.", "Script version not found. Reload the version list.", "未找到要恢复的台词版本。请刷新版本列表。"],
+    ["dialogueVersionInvalid", "Phiên bản lời thoại không hợp lệ. Hãy chọn lại từ danh sách.", "This script version is invalid. Select a version from the list.", "台词版本无效，请从列表中重新选择。"]
+  ];
+
+  ["vi", "en", "zh"].forEach((locale, index) => {
+    VOICE_STUDIO_ACTION_FEEDBACK_COPY_ROWS.forEach((row) => { MESSAGES[locale][`customerVoiceStudio.feedback.action.${row[0]}`] = row[index + 1]; });
+  });
+
   const VOICE_UI_COPY_ROWS = [
     ["section","GIỌNG NÓI","VOICE","语音"],
     ["hub.title","Giọng nói AI","AI voice","AI 语音"],

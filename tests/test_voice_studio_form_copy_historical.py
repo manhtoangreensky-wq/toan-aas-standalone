@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tests.helpers.voice_studio_action_feedback_historical import (  # noqa: E402
+    voice_studio_action_feedback_historical_source,
+)
 from tests.helpers.voice_studio_form_copy_historical import (  # noqa: E402
     voice_studio_form_copy_historical_source,
 )
@@ -101,6 +104,9 @@ def test_fixture_contract_and_real_physical_source(bundle: dict) -> None:
         (I18N_FILE, "base_i18n_bytes", "cand_i18n"),
     ):
         physical_bytes = (ROOT / rel).read_bytes()
+        physical_bytes = voice_studio_action_feedback_historical_source(
+            physical_bytes.decode("utf-8"), rel
+        ).encode("utf-8")
         base_bytes = bundle[base_key]
         cand_bytes = bundle[cand_key].encode("utf-8")
         assert physical_bytes in (base_bytes, cand_bytes)

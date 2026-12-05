@@ -2462,8 +2462,8 @@
     {
       "path": ".github/workflows/webapp-quality.yml",
       "lines": 345,
-      "bytes": 16418,
-      "sha256": "641d599bcee053dde15147f8baa3148e9fee4fced9d9538edc15e46a23d88da8"
+      "bytes": 16568,
+      "sha256": "537fb3ae9df40e39f4fb5242c6c284c5c9efd8d429611a1f073c205a92bf779f"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5303,
-      "bytes": 394382,
-      "sha256": "476535cfabde73ac3687689fb9b044e7d5ee99ce1d4dbd5036ba4379693b33d3"
+      "lines": 5330,
+      "bytes": 396021,
+      "sha256": "15958c3f11dd40800a722e36e459156b76e7e02b8443258224accd115bb57cf6"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3994,
-      "bytes": 346887,
-      "sha256": "506f2d7376ebf7a6162167a325b8980948cb4758b02be01bee0a9319f27137de"
+      "lines": 4016,
+      "bytes": 348318,
+      "sha256": "47aee8481cf4878b5e90c2a3a9ba9c39a358b5f0700e8e6207396d1b739a80c6"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3289,9 +3289,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40246,
-      "bytes": 2529472,
-      "sha256": "56f3e787bb4c7fc64809cdf1e4520132e7c1ad52dc7f9c86b38757e8269ddc31"
+      "lines": 40322,
+      "bytes": 2539089,
+      "sha256": "7a83409cf3dc763bdd8c23b760af1273f4b0e06794bb22304d7ff119cfffb228"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -3301,9 +3301,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26508,
-      "bytes": 2827153,
-      "sha256": "3e289891e448968650e2b7b985864acfddf04e801ea01a557defc2d52891c3bd"
+      "lines": 26559,
+      "bytes": 2837957,
+      "sha256": "295740f8be4e88e759c6ddbdaefb40e78fb00fbdfc554797b77f8b83cad2d325"
     },
     {
       "path": "static/portal/portal-theme.css",

@@ -6,7 +6,7 @@ SPEC_ID=VOICE-STUDIO-FORM-COPY-20261204
 BASE_SHA=7307323b5e92f6457ebed209b96af6b6ecd23989
 BRANCH=codex/voice-validation-lane-copy-20261204
 TRACKER=Issue689 hiện hữu; PR859 đã phát hành, không sửa nhánh cũ.
-STATUS=LOCAL_ACCEPTED_RELEASE_GATES_OPEN
+STATUS=DEPLOYED_SCOPED_LIVE_VERIFIED_PR862
 
 ## Kết quả cho người dùng và thứ tự
 
@@ -92,8 +92,14 @@ phảifail. Không sửa hash/BASE/assertions/fixture cũ để hợp ứng viê
 - [x] Native tạmVI/EN/ZH/mobile/desktop nhập sai đúnglời;khôngnetwork/
   provider;unknownlabel/dữliệukhách giữ;formquyền/option/link giữ.
 - [x] Tài liệu vận hành/đối chiếu gốc/Tester/provenance vàreview trướcpush.
-- [ ] CI4jobs/18page/456record/474currentPNGđạt trênexactHEAD.
-- [ ] Merge/Webdeploy/runtime/assets vàscopedLIVE theođúngbản.
+- [x] CI4jobs/18page/456record/474currentPNGđạt trênexactHEAD.
+- [x] Merge/Webdeploy/runtime/assets vàscopedLIVE theođúngbản.
+
+Bằng chứng phát hành:CI47265571483,PR862,exacttestedHEAD e5f447a1,
+merge/runtime dbfb7b6f,Webdeploy47270448589. Báo cáo
+`docs/reports/voice-form-copy-release-20261204.md` ghi giới hạn:
+VIproductionlist/new4trạngthái đã kiểm; không nhận mọi nhánh lỗi,
+EN/ZHsignedLIVE,detail,race hoặc toàngoal từ kết quả hẹp này.
 
 Root giữvai trò điều phối/nghiệmthu,Antigravity4ExtraHigh/xhigh trảcode.
 Phần“khôngnetwork”trênchỉchặnprovider/mạngngoài: nativeappcógọilocalGET
