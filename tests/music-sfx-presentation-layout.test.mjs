@@ -175,3 +175,26 @@ test('D2 scoped CSS declarations occur before Final Chat marker', () => {
     assert.ok(before.includes(selector), selector);
   }
 });
+
+test('07B1 Music and SFX preset cues have one readable scoped override', () => {
+  const normalized = css.replace(/\r\n/g, '\n');
+  const groupedBlock = [
+    '.portal-page.portal-music-directions :is(.portal-music-directions-preset-cue, .portal-music-directions-guard-list em, .portal-music-directions-meta span, .portal-music-directions-index, .portal-music-directions-list-head em),',
+    '.portal-page.portal-sfx-cue-sheet :is(.portal-sfx-cue-sheet-preset-cue, .portal-sfx-cue-sheet-guard-list em, .portal-sfx-cue-sheet-meta span, .portal-sfx-cue-sheet-index, .portal-sfx-cue-sheet-list-head em) {',
+    '  border-color: color-mix(in srgb, var(--portal-brand) 32%, var(--portal-border));',
+    '  background: color-mix(in srgb, var(--portal-brand) 10%, var(--portal-surface-light));',
+    '  color: var(--portal-action);',
+    '}',
+  ].join('\n');
+  const groupedIdx = normalized.indexOf(groupedBlock);
+  assert.notEqual(groupedIdx, -1, 'Expected unchanged grouped Music/SFX preset cue block');
+  const overrideRe =
+    /(?<=^|[};])\s*(?:\/\*[\s\S]*?\*\/\s*)*(:root\s+\.portal-page\.portal-music-directions\s+\.portal-music-directions-preset-cue\s*,\s*:root\s+\.portal-page\.portal-sfx-cue-sheet\s+\.portal-sfx-cue-sheet-preset-cue\s*\{([^}]*)\})|\/\*[\s\S]*?\*\//g;
+  const matches = [...normalized.matchAll(overrideRe)].filter((m) => m[1]);
+  assert.equal(matches.length, 1, `Expected exactly 1 scoped 07B1 preset cue override block, found ${matches.length}`);
+  const match = matches[0];
+  const overrideIdx = match.index + match[0].length - match[1].length;
+  assert.ok(overrideIdx >= groupedIdx + groupedBlock.length, 'Expected 07B1 preset cue override after grouped cue block');
+  const decls = match[2].split(';').map((d) => d.trim().replace(/\s*:\s*/, ': ')).filter(Boolean);
+  assert.deepEqual(decls, ['color: var(--portal-ink)', 'font-size: 12px']);
+});

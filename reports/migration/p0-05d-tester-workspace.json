@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5330,
-      "bytes": 396021,
-      "sha256": "15958c3f11dd40800a722e36e459156b76e7e02b8443258224accd115bb57cf6"
+      "lines": 5349,
+      "bytes": 397204,
+      "sha256": "081b6b157f265d1a21ef8a8b0995699702e4255a573f902a6b13a80ba215a0ee"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4016,
-      "bytes": 348318,
-      "sha256": "47aee8481cf4878b5e90c2a3a9ba9c39a358b5f0700e8e6207396d1b739a80c6"
+      "lines": 4039,
+      "bytes": 349950,
+      "sha256": "faf864afa239e3058990184959df1ac3d8c36c68c6df86fb4774c5fbdb365ea6"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3307,9 +3307,9 @@
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24241,
-      "bytes": 868341,
-      "sha256": "660ef687f83b5c346509364690663cc2f305652199df04de955b91e4e9e9ffb3"
+      "lines": 24247,
+      "bytes": 868546,
+      "sha256": "3d9242ed76b0b3b12cf35d7cd327aa3d064e050423b9fda6d79aa55da6dd0ee5"
     },
     {
       "path": "static/portal/portal.js",

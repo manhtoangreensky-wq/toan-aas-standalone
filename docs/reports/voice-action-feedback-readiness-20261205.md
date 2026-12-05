@@ -8,6 +8,34 @@ BRANCH=codex/voice-action-feedback-20261204
 TRACKER=Issue689/comment7402395372
 STATUS=LOCAL_BEHAVIOR_VERIFIED_RELEASE_GATES_OPEN
 
+## Receipt phát hành cuối — 05/12/2026
+
+Các mục local/cổng mở phía dưới giữ làm lịch sử. Đợt đã giao bằngPR866,
+testedHEAD3c618abaec9723cf9048d85091a04096c0e6cc00,merge/runtime
+f641378bb6b143866d5bba6f7e8cfe0b549abc68. Mergedtree
+de5335f9fdbbea3d697cbd7da91a035b39938aa3khớpchínhxáctestedtree.
+CI47467945883SUCCESS4jobs;18pages/456recordđạt,456PNGhashkhớp,
+Pillowverify+loadđủ474ảnhcurrent/0lỗi;khôngdùng96legacy.
+Artifacts15911872920/15912415432. Webdeploy47472052713SUCCESS1m5s,
+completed03:14:54UTC. Runtime/source10hash/clean/healthđạt,
+Web/Bot/nginxactive/running;Bot/nginxPIDkhôngđổi,chỉWebrestart.
+Public8direct+8versioned+17cache-resourcekhớpsource,0lỗi.
+
+SignedVI4/4(light/dark×390/1280):listempty/create-panelmởđược,
+13textfields16pxmobile/15desktop,nooverflow;Tabtên→loạihồsơ,
+outline2,4pxsolid,console0. Khôngsubmitproduction. Tabđóng/viewportreset.
+EN/ZHsignedLIVEvàdetail/allwritefeedbackLIVEgiữmởvìprofileVI/noactual
+profiles;khôngđổiprofileproductionhoặctạorecordđểépđóng.
+LocalnativeVI/EN/ZH/SQLitevàhandler13brancheslàbằngchứngriêng.
+Profilelocaleưu tiênquerylangtrongphầnđãđăngnhậplàcontracthiệnhành,
+khôngphảilỗimớichỉvì?lang=enhiệnVItrêntàikhoảnVI.
+
+ReceiptIssue689/comment7402395372readbackEXACT16144chars,
+PR866/comment7431074154EXACT4677chars. PROVIDER_CALLS=0;
+WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0.
+STATUS_CURRENT=DEPLOYED_SCOPED_VI_LIVE_PASS;
+EN_ZH_AND_DETAIL_LIVE_OPEN;WHOLE_GOAL_COMPLETE=false.
+
 ## Thay đổi người dùng nhìn thấy
 
 44 thông báo cố định về hồ sơ giọng và lời thoại được viết tự nhiên
