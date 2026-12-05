@@ -2619,3 +2619,18 @@ Sửa case tại bảng nguồn này trước; không tạo checklist sản ph�
 | RTAR-RETRY | nặng | Sau503/network,Start tiếp theo với auth hợp lệ | CùngVM,khôngreload;đến fakecapture1lần/session0 | 2ca actualIIFE |
 | RTAR-SHAPE | nặng | Auth200 JSONnull/thiếuaccount | Giữ unknown,không login/capture/session | 2ca actualIIFE |
 | RTAR-DELIVERY | nặng | Exact-headCI rồi gate runtime riêng | Không ngắt phiên đang chờ;không nhận unit là LIVE | PENDING |
+
+## RT-AUDIO-CLARITY — latency trace05/12, Issue675
+
+Phiên nguồn: [RT-LATENCY-TRACE](PHIEN-RT-LATENCY-TRACE-20261205.md).
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng |
+|---|---|---|---|---|
+| RTLAT-DEFAULT | nặng | Không query hoặc query khác1 | Không collector/log, packet/playback giữ | actual-IIFE/default gate |
+| RTLAT-CLOCK | nặng | Clock literal, send/receive/decode/schedule | Phân biệt từng mốc, không giả E2E/audible | helper+IIFE13cases |
+| RTLAT-BOUNDS | nặng | Vượt512stamp/128row/180s, nonfinite/overflow | Bộ nhớ hữu hạn, publish1lần, lỗi đo không ảnh hưởng | helper numeric/boundary cases |
+| RTLAT-PRIVACY | chặn-bán-hàng | Event có ID/text/audio/token/URL fixture | JSON chỉ allowlist numeric/kind/reason | helper+IIFE leakage assertions |
+| RTLAT-OLD | nặng | Stop rồi oldsocket/decode và Start mới | Không nhiễm collector phiên kế | actual-IIFE isolation case |
+| RTLAT-PROTECTED | chặn-bán-hàng | Strip đúng hook/helper, hồi quy client | SourceBASE exact, routes/engine/auth/ví không đổi | comparator+99clientpass |
+| RTLAT-DELIVERY | nặng | CI→merge/tree→Web-only→runtime | Exact-source, capture-idle, không Bot/worker delta | PENDING |
+| RTLAT-LIVE | nặng | Một lượt video visible, timing bật, Stop đúng trần | Trace thật; chọn khâu chậm, không nhận hết trễ | PENDING |

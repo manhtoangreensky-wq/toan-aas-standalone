@@ -181,3 +181,5 @@ test('existing positive unreconciled admin balances stay available in both clien
 });
 
 import './live-translate-auth-read-status.test.mjs';
+import './live-translate-latency-trace.test.mjs';
+import './live-translate-timing-collector.test.mjs';

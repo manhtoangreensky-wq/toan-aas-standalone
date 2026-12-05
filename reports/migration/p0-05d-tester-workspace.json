@@ -2467,9 +2467,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2621,
-      "bytes": 266403,
-      "sha256": "88f1d4960a5b9c4e484194ac3ef9fe3d254c025454826d96f987e0cf08e07cca"
+      "lines": 2636,
+      "bytes": 267840,
+      "sha256": "1e3101d6ea20e8f7e8f10e011de824ad28ac2af369d92cacb6fbe9bb035c1af8"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5278,
-      "bytes": 392703,
-      "sha256": "535e23bdf56a580b78768523b730fc05e385beaba638bd04fc7edce338c8d8c9"
+      "lines": 5303,
+      "bytes": 394382,
+      "sha256": "476535cfabde73ac3687689fb9b044e7d5ee99ce1d4dbd5036ba4379693b33d3"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 3979,
-      "bytes": 345548,
-      "sha256": "d7739093f32a1a957305bcd14f80d0cd0e40815607ee4fe72d7c620199b0a9a9"
+      "lines": 3994,
+      "bytes": 346887,
+      "sha256": "506f2d7376ebf7a6162167a325b8980948cb4758b02be01bee0a9319f27137de"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",

@@ -3977,3 +3977,18 @@ Nguồn gốc: recovery handoff30/11, mụcRT-06/RT-07/RT-08. Không đổi tiê
 
 Chỉ đặt cờ mute không còn đủ mô tả hành vi đúng: phải hủy cả âm đang phát,
 đã xếp lịch và tác vụ giải mã. Server Stop/receipt vẫn phải xác nhận riêng.
+
+## SubDub — đối chiếu đo độ trễ, 05/12/2026
+
+Nguồn yêu cầu gốc: recovery handoff30/11, RT-07/RT-08 và Issue675.
+
+| Yêu cầu gốc | Bằng chứng hiện tại | Ứng viên và giới hạn |
+|---|---|---|
+| Dịch/lồng tiếng trực tiếp, không mất nghĩa | NASA111,319s/17cue; Owner nghe Việt, báo trễ cao; nghĩa còn sai | Bộ đo opt-in chỉ phân biệt capture/send/receive/decode/queue, không sửa nghĩa |
+| Caption median≤2s/p95≤4s; voice median≤4s/p95≤7s | Chưa đo đồng bộ toàn tuyến; server median3,0411s không thay E2E | Giữ nguyên mục tiêu; không nhận telemetry là giảm trễ |
+| Stop/restart an toàn | Local oldsocket/pendingdecode/session successor được test | Collector detach/finish một lần, default không bật |
+| Không lộ dữ liệu hoặc đổi engine/ví | Comparator bỏ đúng hook trả source về BASE byte-for-byte | Numeric-only512mốc/128event/180s; không network/storage mới |
+| CI/deploy/live có bằng chứng riêng | Local99pass, independent13pass | CI, Web-only deploy và một lượt đo có giới hạn vẫn PENDING |
+
+Có audio/cue không còn đủ để gọi realtime đạt nghiệm thu. Không dùng SRT
+session-relative hoặc lịch phát WebAudio làm thời điểm âm nghe được thật.

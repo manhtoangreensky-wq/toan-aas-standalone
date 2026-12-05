@@ -5276,3 +5276,28 @@ và decode chưa xong. Chi tiết và cổng CI/release/extension LIVE:
 `docs/reports/SUBDUB_EXTENSION_PLAYBACK_20261204.md`,
 `KIEM-THU/PHIEN-RT-EXTENSION-PLAYBACK-20261204.md`.
 Resource/backlog64decode quan sát offline vẫn mở; không nhận đã ổn định10phút.
+
+## SubDub — chẩn đoán độ trễ có giới hạn, 05/12/2026
+
+Web đang chạy PR864 tại `8a4fb3ee9850638b80521aca44a43ea1f9e54fa5`.
+Lượt NASA đã phát hết 111,319 giây; Owner nghe được giọng Việt nhưng báo
+trễ cao. Export thật có 17 cue. Capture 186,148508 giây vượt trần test
+180 giây; không nhận LIVE PASS hoặc chất lượng nghĩa đạt 95%.
+
+Ứng viên chỉ bật bộ đo khi URL có `lt_timing=1`; mặc định không tạo bộ đo
+hay log. Giới hạn 512 mốc gửi, 128 event, 180.000ms; xuất một JSON console
+khi Stop hoặc đạt giới hạn hoạt động. Không mạng/storage mới, âm thanh,
+nội dung, URL, tài khoản, session/segment ID hoặc token trong kết quả đo.
+Trần thời gian được kiểm khi có hoạt động, không phải timer tự dừng phiên.
+
+Số đo tách mẫu thu/đồng hồ AudioContext, PCM gửi/bufferedAmount, event nhận,
+thời gian chờ decode và thời điểm phát theo lịch. Send→receive không phải
+độ trễ toàn tuyến; scheduled start không chứng minh loa đã phát. Trần event
+có thể bỏ các quan sát sau đó, không dùng thiếu row để suy không có playback.
+Không thay scheduling, Stop/mute, packet, provider, engine, ví hay auth.
+
+Kiểm hồi quy client baseline 86 pass; RED riêng 2 pass/3 assertion fail;
+candidate 99 pass; reviewer độc lập 13 pass/0 fail. Đây là bằng chứng local,
+chưa là CI/deploy hay giảm trễ thật. Giữ mục tiêu caption median≤2s/p95≤4s,
+voice median≤4s/p95≤7s. Phiên Tester và các gate còn mở:
+`KIEM-THU/PHIEN-RT-LATENCY-TRACE-20261205.md`.
