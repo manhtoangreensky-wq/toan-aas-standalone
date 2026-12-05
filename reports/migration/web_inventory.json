@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 833,
-  "source_files_scanned": 833,
-  "source_fingerprint_sha256": "a93ba72bab6b3a484abee4369bab968997e58e3987a08122ecb5c975446c97bf",
+  "source_files_discovered": 835,
+  "source_files_scanned": 835,
+  "source_fingerprint_sha256": "fa2c485189cdeb956c73e23eaeb823d931cffb168f5dae0ce48e67779a8242e6",
   "source_root": "repository-root",
   "ui_path_references": [
     {
