@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## P0 terminal lifecycle extension — 06/12/2026
+
+Nguồn gốc: `extensions/chrome-live-translate/README.md` và các contract
+RT-FIX10/11/12 trong extension. Phần dưới vẫn là lịch sử theo từng đợt.
+
+| Chức năng/hợp đồng gốc | Ứng viên hiện tại | Bằng chứng/giới hạn |
+|---|---|---|
+| “WebSocket lifecycle with unacked frame buffer and session reconnect/replay” | Chỉ reconnect lỗi tạm; close4410 là phiên lỗi terminal | Test terminal4410 và current1006 |
+| “Fails closed with UI_STATE=FAILED if session creation or capture fails” | Fatal event dừng capture; lỗi tới đúng tab sau teardown | RED mất capture/error state →6 test GREEN |
+| “Authoritative Stop verification” | Không sửa; local forced teardown không đồng nghĩa server Stop | Bốn thân hàm Stop nguyên vẹn và bộ reconnect/Stop cũ |
+| “Real-time ... on any website” | Là mô tả mục tiêu, không phải ma trận website/app/thiết bị đã kiểm chứng | Installed/live/site matrix vẫn mở, không nhận hỗ trợ mọi app |
+
+Sửa mô tả gốc còn sai: icon extension không tự được ghim sau Load unpacked;
+gói tải trên Web không tự cập nhật thư mục unpacked đang dùng. Cần xác minh
+đúng extension/source và reload sau khi phiên cũ đã kết thúc. Không thay
+đổi cài đặt bảo mật, hồ sơ Chrome hay credential để “làm cho chạy”.
+
 ## Realtime playback correction — 05/12/2026
 
 | Contract | Current behavior | Evidence/limit |
