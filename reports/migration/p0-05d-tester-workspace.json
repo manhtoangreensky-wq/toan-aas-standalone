@@ -3314,8 +3314,8 @@
     {
       "path": "static/portal/portal.js",
       "lines": 43773,
-      "bytes": 4573574,
-      "sha256": "38c736cd5eef33a789815fc071c91b3583a5c43dabcd4eca2d2679c389a76156"
+      "bytes": 4573512,
+      "sha256": "61647382748344374014e0c79adf8d4fe9b5dafe2f0fa045be0bcce452a61d87"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
