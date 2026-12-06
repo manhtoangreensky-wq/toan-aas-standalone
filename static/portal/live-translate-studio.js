@@ -499,7 +499,7 @@
       } else if (balanceXu <= 0 && !STATE.isAdmin) {
         noticeEl.hidden = false;
         noticeEl.innerHTML =
-          'Tài khoản cần nạp Xu (&gt; 0 Xu) để bật Dịch trực tiếp (giá bằng <strong>2x SubDub thông thường</strong>). <a href="/wallet/topup">Nạp Xu ngay</a>';
+          'Tài khoản cần nạp Xu (&gt; 0 Xu) để bật Dịch trực tiếp. <a href="/wallet/topup">Nạp Xu ngay</a>';
       } else {
         noticeEl.hidden = true;
       }
@@ -998,7 +998,7 @@
       hdrRow.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;";
       const hdr = doc.createElement("div");
       hdr.style.cssText = "font-size:12px;font-weight:700;color:#51d5bc;";
-      hdr.textContent = "TOAN AAS · Phụ đề & Lồng tiếng (2x SubDub)";
+      hdr.textContent = "TOAN AAS · Phụ đề & Lồng tiếng";
       const pipControls = doc.createElement("div");
       pipControls.style.cssText = "display:flex;gap:6px;";
       const pipMute = doc.createElement("button");
@@ -1539,7 +1539,6 @@
         <div class="portal-lt-studio-meta">
           <span class="portal-lt-pill" data-lt-account-pill>Đang kiểm tra tài khoản...</span>
           <span class="portal-lt-pill" data-lt-balance-pill>Số dư: — Xu</span>
-          <span class="portal-lt-pill">Cước: 2x SubDub</span>
         </div>
         <div class="portal-lt-actions">
           ${
