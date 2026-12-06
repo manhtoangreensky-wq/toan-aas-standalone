@@ -42,9 +42,9 @@ const PORTAL_NEXT = '        checkboxLabelKey: field.type === "checkbox" ? "voic
 const I18N_INS = '    ["form.staged","Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.","Files selected: {count}. You do not need to select them again to continue.","已选择 {count} 个文件。继续时无需重新选择。"],\n';
 const I18N_NEXT = '    ["form.textCount","{words} từ · {characters} ký tự","{words} words · {characters} characters","{words} 个词段 · {characters} 个字符"],\n';
 
-test("1. current app files and independent git BASE hashes match reviewed 05 insertions", () => {
+test("1. current app files and independent git BASE hashes match reviewed 06 insertions", () => {
   assert.equal(sha(basePortalLF), "3505df3b9e2cf991f97a2380364ceebab7f624795f2305fe085d62a6769a4b44");
-  assert.equal(sha(currPortalLF), "32ef99acb965fe48a52e1a2bdc1667c507c1946bb83e0c024b48391b2a74a657");
+  assert.equal(sha(currPortalLF), "94a8d5c8fee91dffe238eb15e192926ca2a808280eddb9c33e63ca0d360f5e64");
   assert.equal(sha(baseI18nLF), "9cc0380c5b82ca003255951eb0c1312fe936abcef04489b17bdbd2701f52f72a");
   assert.equal(sha(currI18nLF), "06c57f7ed40931c4ad6dabb0d282d2961a18a17df0c412434396e073f7c70fc4");
   assert.equal(currPortalLF.split(PORTAL_PREV + PORTAL_INS + PORTAL_NEXT).length - 1, 1);
