@@ -16,6 +16,7 @@
   let isDubbingEnabled = true;
   let backgroundOpacity = 0.82;
   let isCaptionOnly = false;
+  let sessionGeneration = 0;
 
   // Create Widget Root Container
   const container = document.createElement("div");
@@ -140,9 +141,11 @@
 
   btnClose.addEventListener("click", async () => {
     if (btnClose.disabled) return;
+    const closingGeneration = sessionGeneration;
     btnClose.disabled = true;
     try {
       const result = await chrome.runtime.sendMessage({ type: "STOP_CAPTURE" });
+      if (closingGeneration !== sessionGeneration) return;
       if (result && result.ok === true) {
         container.style.display = "none";
       } else {
@@ -153,13 +156,16 @@
         transText.textContent = "Chưa xác nhận dừng phiên. Hãy thử lại.";
       }
     } catch (_) {
+      if (closingGeneration !== sessionGeneration) return;
       isExpanded = true;
       container.style.display = "block";
       win.style.display = "flex";
       pill.style.display = "none";
       transText.textContent = "Chưa xác nhận dừng phiên. Hãy thử lại.";
     } finally {
-      btnClose.disabled = false;
+      if (closingGeneration === sessionGeneration) {
+        btnClose.disabled = false;
+      }
     }
   });
 
@@ -296,6 +302,8 @@
   // Message Listener from Background
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === "SESSION_STARTED") {
+      sessionGeneration += 1;
+      btnClose.disabled = false;
       isExpanded = true;
       isCaptionOnly = message.config?.mode === "CAPTION_ONLY";
       container.style.display = "block";

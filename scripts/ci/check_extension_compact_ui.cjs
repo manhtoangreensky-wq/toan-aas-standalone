@@ -27,7 +27,9 @@ async function mount(browser, width, input, stopMode = "ok") {
       sendMessage(message) {
         window.events.push(message);
         if (message.type === "STOP_CAPTURE") {
-          if (mode === "pending") return new Promise(resolve => { window.resolveStop = resolve; });
+          if (mode === "pending") return new Promise((resolve, reject) => {
+            window.resolveStop = resolve; window.rejectStop = reject;
+          });
           if (mode === "reject") return Promise.reject(new Error("CONTROLLED_REJECTION"));
           return Promise.resolve({ ok: mode === "ok" });
         }
@@ -143,6 +145,33 @@ async function contrast(page, id) {
       assert.deepEqual(f.errors, []); assert.equal(f.outbound(), 0);
       result.cases.push({ stop: mode, pass: true }); await f.context.close();
     }
+    for (const oldResult of ["ok", "false", "reject"]) {
+      const f = await mount(browser, 768, current, "pending");
+      await f.page.locator("#toan-aas-btn-close").click();
+      await f.send({ type: "SESSION_STARTED", config: { mode: "LIVE_DUB_BILINGUAL" } });
+      await f.send({ type: "SERVER_EVENT", data: { type: "translation.final", translated_text: "Successor caption" } });
+      await f.page.evaluate(value => value === "reject" ? window.rejectStop(new Error("OLD_FAILURE"))
+        : window.resolveStop({ ok: value === "ok" }), oldResult);
+      assert.equal(await f.page.locator("#toan-aas-window").isVisible(), true);
+      assert.equal(await f.page.locator("#toan-aas-trans-text").innerText(), "Successor caption");
+      assert.equal(await f.page.locator("#toan-aas-btn-close").isDisabled(), false);
+      assert.deepEqual(f.errors, []); assert.equal(f.outbound(), 0);
+      result.cases.push({ staleStop: oldResult, pass: true }); await f.context.close();
+    }
+    const successor = await mount(browser, 768, current, "pending");
+    await successor.page.locator("#toan-aas-btn-close").click();
+    await successor.page.evaluate(() => { window.resolveOldStop = window.resolveStop; });
+    await successor.send({ type: "SESSION_STARTED", config: { mode: "LIVE_DUB_BILINGUAL" } });
+    assert.equal(await successor.page.locator("#toan-aas-btn-close").isDisabled(), false);
+    await successor.page.locator("#toan-aas-btn-close").click();
+    await successor.page.evaluate(() => window.resolveOldStop({ ok: true }));
+    assert.equal(await successor.page.locator("#toan-aas-btn-close").isDisabled(), true);
+    assert.equal(await successor.page.locator("#toan-aas-window").isVisible(), true);
+    await successor.page.evaluate(() => window.resolveStop({ ok: true }));
+    await successor.page.locator("#toan-aas-live-widget-root").waitFor({ state: "hidden" });
+    assert.deepEqual(successor.errors, []);
+    result.cases.push({ staleStopFinally: "does not unlock successor pending Stop", pass: true });
+    await successor.context.close();
     console.log(JSON.stringify(result));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

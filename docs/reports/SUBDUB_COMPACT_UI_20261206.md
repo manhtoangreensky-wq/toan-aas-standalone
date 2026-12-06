@@ -35,9 +35,9 @@ possible cause of the Owner's original stopped-session report.
 | Separate read-only audio reviewer |23pass0fail,9exactfunctions+3authorized-normalizationcomparators |
 | Existing reconnect/Stop executable |exit0,all originalassertions retained |
 | Root realDOM/CSS UI QA |40assertions,11cases,0fail; no network/profile/capture/provider |
-| Portable actualDOM runner |10casespass,exit0;1440/768/360,3modes,4Stopresults |
+| Portable actualDOM runner |14casespass,exit0;viewports/modes/Stopresults/staleresponsefences |
 | Download/pricing/Chrome-directPython |10pass,3existingdeprecationwarnings,exit0 |
-| Final packager |14entries,29441bytes,CRCpass,everyentry byteequals source |
+| Final packager |14entries,29504bytes,CRCpass,everyentry byteequals source |
 | Protectedwholefiles |8byte-equivalent afterLFnormalization,manifest onlyversion/icons |
 | Syntax anddiffwhitespace |exit0 |
 | InstalledChrome/fullLIVE |NOT_VERIFIED |
@@ -60,6 +60,18 @@ Historical expandedUIRED:9boundaryassertions (contrast/keyboard/longtext)
 then2mode/errorassertions. Antigravity handoffs1/2/3 retained; third added
 newAC after earlierAC alreadypassed, not resetting twice-failedcriteria.
 Root did not weaken tests or change productioncode behind builder.
+
+Final independentreview then found a separate P2 beforepush: StopA's late
+response could hide/overwrite successorB. ExactBASE VM retained B; initial
+candidate hidB. Root actualrender runner reproducedRED line155. Handoff4
+adds only local sessiongeneration checks atClose response/catch/finally
+and resetsClose onSESSION_STARTED. New14case runner proves oldok/false/
+reject cannot hide/overwriteB and oldfinally cannot unlock BpendingStop.
+All original40UIchecks and24Node tests remainGREEN. Independentreviewer's
+3VMscenarios/21assertions pass,exit0, no remainingmustfix in thisdelta.
+ServerStopauthority,sessionprotocol/backend and prices remain untouched.
+No failurecounter was reset; every correction addressed newly observedAC,
+not a third retry of the same twice-failedacceptance.
 
 ```text
 node --test tests/test_extension_volume_controls.test.cjs tests/test_extension_tts_lifecycle.test.cjs tests/test_extension_terminal_failure.test.cjs tests/test_extension_compact_ui.test.cjs
@@ -95,7 +107,7 @@ outside sandbox10pass in4.41s. No baseline/PASS fabricated from timeout.
    No extraProject/tokenrefresh or duplicate paidStart.
 
 SourceSHA256,canonicalLF:
-- content.js `507316c9683bd53036f20350d47f420e17089319d4297d6b72a8e60554c7b887`
+- content.js `e017a3fc20241f854793497a2f13880e59eb46ad7ce2531c4578982464ca35e4`
 - content.css `a13fcfa8fd6c62284117e4b306d831edd7d228a6a8ec732f2d5a3fdb9dc5cdb0`
 - offscreen.js `18f2d00afbcbd03c44db13497343a30a7b61f94ed100206f544aef97d0bdb4a2`
 - manifest.json `34e4416beda1ffa49800e922d75b450c3be861228d42a5376c3d4fb0ce23a007`

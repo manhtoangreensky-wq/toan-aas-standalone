@@ -6,7 +6,8 @@ Phiên `PHIEN-RT-COMPACT-UI-20261206.md`, IDRTCOMPACT-20261206.
 CU1actualcapturegraph original/dubgain,PCMgiữ nguyên;CU2mute/change/unmute
 vàduck/restore;CU3shortcaption1440/768/360area,opacity/sourcecontrols;
 CU4longVI28px/400pxviewportscroll;CU5keyboardpill,contrast>=4.5;
-CU6Stopfalse/reject/pending/success;CU7CAPTION_ONLYvàTTSwarningvisible;
+CU6Stopfalse/reject/pending/successvàstaleStopkhôngẩnhaymởkhóaphiênkế;
+CU7CAPTION_ONLYvàTTSwarningvisible;
 CU8popupIDs/options/authfixture;CU9icons/ZIPexact/CI/runtime;CU10installed
 Chromeidentity/reload/pin/realcapture→caption/VIvoice→Stop/export.
 CU1–CU8 là offline/providerfree;CU9/10 là cổng riêng, không tick từHTTP200.

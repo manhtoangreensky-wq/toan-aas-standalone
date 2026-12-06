@@ -15,6 +15,8 @@ Status=OFFLINE_VERIFIED_RELEASE_AND_LIVE_OPEN, not overall ACCEPTED.
 - [x] CU4 longVI28px fits400pxviewport with scroll/fullDOMtext.
 - [x] CU5 nativepill focus/Enter and contrast5.4763/4.6478 at35%alpha.
 - [x] CU6 false/reject/pending/success keeps authoritativeStop boundary.
+- [x] CU6b oldStopok/false/reject cannot hide/overwrite successor; oldfinally
+  cannot unlock successor's pendingStop, realrender RED→GREEN.
 - [x] CU7 source-only mode and visibleTTSwarning new2RED→GREEN.
 - [x] CU8 realpopup.js/controlledauth,IDs/options unchanged,network0.
 - [ ] CU9 finalartifact/hash/CI/release/runtime.
@@ -30,7 +32,7 @@ git diff --check
 Expected24pass0fail;others exit0. Root controlled browser uses actualJS/CSS,
 aborts all network,syntheticmessages/temporaryheadlessprofile,not userChrome.
 36rendered assertions initiallyGREEN;mode expansion40assertions has2RED
-before repair, now40pass0fail. Portable rendered runner also10casespass:
+before repair, now40pass0fail. Portable rendered runner now14casespass:
 `node scripts/ci/check_extension_compact_ui.cjs`. It requires an existing
 Playwright module (`PLAYWRIGHT_MODULE` may name its absolute modulepath)
 and a matching installed headlessChromium. No package changes required
