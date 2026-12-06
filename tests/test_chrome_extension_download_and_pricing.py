@@ -63,6 +63,7 @@ def test_customer_surfaces_keep_pricing_in_catalog_not_live_controls():
     popup_html = (ext_dir / "popup.html").read_text(encoding="utf-8")
     popup_js = (ext_dir / "popup.js").read_text(encoding="utf-8")
     studio_js = (Path(__file__).resolve().parent.parent / "static" / "portal" / "live-translate-studio.js").read_text(encoding="utf-8")
+    portal_js = (Path(__file__).resolve().parent.parent / "static" / "portal" / "portal.js").read_text(encoding="utf-8")
 
     assert "pricing-note" not in popup_html
     assert "Giá 2x SubDub" not in popup_html
@@ -70,6 +71,7 @@ def test_customer_surfaces_keep_pricing_in_catalog_not_live_controls():
     assert "giá bằng <strong>2x SubDub thông thường</strong>" not in studio_js
     assert "Cước: 2x SubDub" not in studio_js
     assert "Phụ đề & Lồng tiếng (2x SubDub)" not in studio_js
+    assert "Cước dịch trực tiếp bằng hai lần" not in portal_js
 
 
 def test_realtime_pricing_constants():
