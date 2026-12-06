@@ -119,12 +119,3 @@ DownloadedoldZIP does not update installedLoadunpacked automatically.
 C1/C2/longrun/physicalaudibility/realStop/export remain open.
 PUSH_GATE=READY after metadata/provenance;CI/merge/deploy/runtime are next.
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;DEPLOY=NO;LIVE_PASS=NOT_TESTED.
-
-## Follow-up UI copy correction — 06/12/2026
-
-Customer-facing live controls no longer show the internal multiplier label
-“2x SubDub”. The popup now keeps only the Xu balance; its insufficient-balance
-message remains actionable without exposing the pricing formula. The Web
-SubDub header, low-balance notice and PiP title use the product name only.
-Canonical pricing constants and settlement logic remain unchanged and stay
-covered by `test_realtime_pricing_constants`.
