@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TOAN AAS SubDub">
+  <rect width="128" height="128" rx="30" fill="#052e16"/>
+  <path d="M26 32h76a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10H62l-20 17 4-17H26a10 10 0 0 1-10-10V42a10 10 0 0 1 10-10Z" fill="#16a34a"/>
+  <path d="M35 58h8v12h-8zm14-12h8v24h-8zm14 7h8v17h-8zm14-15h8v32h-8z" fill="#dcfce7"/>
+  <circle cx="96" cy="27" r="12" fill="#86efac"/>
+  <path d="M91 27h10M96 22v10" stroke="#052e16" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -45,6 +45,8 @@ def test_extension_download_endpoints(client):
         assert "offscreen.js" in namelist
         assert "content.js" in namelist
         assert "content.css" in namelist
+        for icon_size in ("16", "32", "48", "128"):
+            assert f"icons/icon{icon_size}.png" in namelist
 
 
 def test_popup_js_target_domain():
