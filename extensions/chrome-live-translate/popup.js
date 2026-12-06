@@ -310,7 +310,7 @@ if (typeof document !== "undefined") {
             }
             // Check balance before starting
             if (_isAuthenticated && !_isAdminUser && _currentUserBalanceXu <= 0) {
-              updateUiFailedElements(elements, "Tài khoản cần có số dư Xu để sử dụng dịch trực tiếp (Cước phí: 2x SubDub). Vui lòng nạp Xu tại app.toanaas.vn/wallet/topup.");
+              updateUiFailedElements(elements, "Tài khoản cần có số dư Xu để sử dụng dịch trực tiếp. Vui lòng nạp Xu tại app.toanaas.vn/wallet/topup.");
               return;
             }
 
