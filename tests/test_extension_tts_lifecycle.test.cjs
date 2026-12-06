@@ -27,6 +27,7 @@ function fixture() {
   const api = sandbox.module.exports;
   const makeContext = (decodes = []) => {
     const sources = [], gains = [];
+    let gainCalls = 0, ttsGain = null;
     const context = {
       state: "running", currentTime: 10, destination: { kind: "destination" },
       async decodeAudioData(bytes) {
@@ -37,7 +38,7 @@ function fixture() {
       createBufferSource() {
         const source = {
           buffer: null, started: [], stopped: 0, disconnected: 0,
-          connect(target) { assert.equal(target, context.destination); },
+          connect(target) { assert.equal(target, ttsGain || context.destination); },
           start(at) { this.started.push(at); },
           stop() { this.stopped++; },
           disconnect() { this.disconnected++; },
@@ -48,17 +49,23 @@ function fixture() {
       },
       close() { this.state = "closed"; return Promise.resolve(); },
       sampleRate: 48000,
-      createGain() { return gain; },
+      createGain() {
+        gainCalls += 1;
+        if (gainCalls === 1) return gain;
+        if (gainCalls === 2) return (ttsGain = makeGain());
+        return makeGain();
+      },
       createMediaStreamSource() { return { connect() {} }; },
       createScriptProcessor() { return { connect() {}, disconnect() {} }; },
     };
-    const gain = { gain: {
+    const makeGain = (values) => ({ gain: {
       cancelScheduledValues(at) { assert.equal(at, context.currentTime); },
       setValueAtTime(value, at) {
         assert.equal(at, context.currentTime);
-        gains.push(value);
+        if (values) values.push(value);
       },
-    }, connect(target) { assert.equal(target, context.destination); }, disconnect() {} };
+    }, connect(target) { assert.equal(target, context.destination); }, disconnect() {} });
+    const gain = makeGain(gains);
     return { context, gain, sources, gains };
   };
   const use = graph => {

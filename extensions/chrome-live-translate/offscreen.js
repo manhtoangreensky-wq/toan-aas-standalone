@@ -21,11 +21,14 @@ let reconnectTimer = null;
 let isReplaying = false;
 let isReconnecting = false;
 let isDubMuted = false;
+let originalVolume = 1;
+let dubVolume = 1;
 let stopConfirmationResolver = null;
 let nextTtsPlayTime = 0;
 let ttsPlaybackGeneration = 0;
 let ttsDecodeTail = Promise.resolve();
 const activeTtsSources = new Set();
+let ttsGainNode = null;
 
 const MAX_RECONNECT_ATTEMPTS = 5;
 const INITIAL_RECONNECT_DELAY_MS = 500;
@@ -60,9 +63,31 @@ if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
     } else if (message.type === "SET_DUB_MUTED") {
       isDubMuted = Boolean(message.muted);
       if (isDubMuted) cancelTtsPlayback();
+      if (ttsGainNode && audioContext && audioContext.state !== "closed") {
+        ttsGainNode.gain.setValueAtTime(isDubMuted ? 0 : dubVolume, audioContext.currentTime);
+      }
       if (typeof sendResponse === "function") sendResponse({ ok: true, muted: isDubMuted });
+    } else if (message.type === "SET_ORIGINAL_VOLUME") {
+      originalVolume = clampVolume(message.volume);
+      if (originalGainNode && audioContext && audioContext.state !== "closed") {
+        const ducked = activeTtsSources.size > 0 ? originalVolume * 0.25 : originalVolume;
+        originalGainNode.gain.cancelScheduledValues(audioContext.currentTime);
+        originalGainNode.gain.setValueAtTime(ducked, audioContext.currentTime);
+      }
+      if (typeof sendResponse === "function") sendResponse({ ok: true, volume: originalVolume });
+    } else if (message.type === "SET_DUB_VOLUME") {
+      dubVolume = clampVolume(message.volume);
+      if (ttsGainNode && audioContext && audioContext.state !== "closed") {
+        ttsGainNode.gain.setValueAtTime(isDubMuted ? 0 : dubVolume, audioContext.currentTime);
+      }
+      if (typeof sendResponse === "function") sendResponse({ ok: true, volume: dubVolume });
     }
   });
+}
+
+function clampVolume(value) {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? Math.max(0, Math.min(1, parsed)) : 1;
 }
 
 function notifyFailure(errorMessage) {
@@ -115,9 +140,12 @@ async function startCapture(streamId, config) {
 
     // 2. Loopback to destination with Audio Ducking GainNode (NO TAB MUTING)
     originalGainNode = audioContext.createGain();
-    originalGainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
+    originalGainNode.gain.setValueAtTime(originalVolume, audioContext.currentTime);
     source.connect(originalGainNode);
     originalGainNode.connect(audioContext.destination);
+    ttsGainNode = audioContext.createGain();
+    ttsGainNode.gain.setValueAtTime(isDubMuted ? 0 : dubVolume, audioContext.currentTime);
+    ttsGainNode.connect(audioContext.destination);
 
     // 3. Downsample to 16kHz mono PCM and stream with monotonic sequence
     const inputSampleRate = audioContext.sampleRate;
@@ -333,7 +361,7 @@ function cancelTtsPlayback() {
   activeTtsSources.clear();
   if (originalGainNode && audioContext && audioContext.state !== "closed") {
     originalGainNode.gain.cancelScheduledValues(audioContext.currentTime);
-    originalGainNode.gain.setValueAtTime(1.0, audioContext.currentTime);
+    originalGainNode.gain.setValueAtTime(originalVolume, audioContext.currentTime);
   }
 }
 
@@ -412,7 +440,7 @@ async function handleDownstreamEvent(rawData) {
             audioContext !== ctx || ctx.state === "closed") return;
         const ttsSource = ctx.createBufferSource();
         ttsSource.buffer = audioBuffer;
-        ttsSource.connect(ctx.destination);
+        ttsSource.connect(ttsGainNode || ctx.destination);
         const now = Number(ctx.currentTime) || 0;
         const startAt = Math.max(now, nextTtsPlayTime || now);
         ttsSource.onended = () => {
@@ -421,14 +449,14 @@ async function handleDownstreamEvent(rawData) {
           try { ttsSource.disconnect(); } catch (_) {}
           if (activeTtsSources.size === 0) {
             gain.gain.cancelScheduledValues(ctx.currentTime);
-            gain.gain.setValueAtTime(1.0, ctx.currentTime);
+            gain.gain.setValueAtTime(originalVolume, ctx.currentTime);
           }
         };
         activeTtsSources.add(ttsSource);
         try {
           ttsSource.start(startAt);
           gain.gain.cancelScheduledValues(ctx.currentTime);
-          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.setValueAtTime(originalVolume * 0.25, ctx.currentTime);
           nextTtsPlayTime = startAt + (Number(audioBuffer?.duration) || 0);
         } catch (error) {
           ttsSource.onended();
@@ -551,6 +579,10 @@ async function stopCapture(options = {}) {
       try { originalGainNode.disconnect(); } catch (e) {}
       originalGainNode = null;
     }
+    if (ttsGainNode) {
+      try { ttsGainNode.disconnect(); } catch (e) {}
+      ttsGainNode = null;
+    }
     if (mediaStream) {
       try { mediaStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
       mediaStream = null;
@@ -595,6 +627,10 @@ async function stopCapture(options = {}) {
   if (originalGainNode) {
     try { originalGainNode.disconnect(); } catch (e) {}
     originalGainNode = null;
+  }
+  if (ttsGainNode) {
+    try { ttsGainNode.disconnect(); } catch (e) {}
+    ttsGainNode = null;
   }
   if (mediaStream) {
     try { mediaStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
@@ -669,6 +705,9 @@ if (typeof module !== "undefined" && module.exports) {
       mediaStream = null;
       nextTtsPlayTime = 0;
       isDubMuted = false;
+      originalVolume = 1;
+      dubVolume = 1;
+      ttsGainNode = null;
     },
   };
 }

@@ -1,5 +1,29 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## SubDub extension — hiện hành và batch giao diện 1.1.0, 06/12/2026
+
+Mốc đã phát hành: Web PR869 `1eacfaf79796031723ddf88a2ecfdf0764936025`,
+Bot PR1485 `94fb72d9ac4f6aa802cfe028803167238a7d27d9`. Các đoạn “ứng viên
+P0” và PR868 DRAFT dưới đây là lịch sử, không phải trạng thái phát hành.
+Lỗi terminal client và warm-TTS recovery đã có test/CI/deploy riêng; chưa
+chứng minh khắc phục đúng phiên Owner hoặc ổn định ở tiện ích đang cài.
+
+Batch UI1.1.0 đang kiểm độc lập, chưa push/deploy tại mốc tài liệu này.
+Biểu tượng xanh16/32/48/128; bảng ngắn1440px có360×124.390625px,
+diện tích44780.625 so với128380px² bản cũ (34.8813%). Chữ dịch ưu tiên,
+chữ gốc tùy chọn; nền35–100%, chữ không đổi opacity. Hai mức âm0–100%
+độc lập,100%=unity, không khuếch đại. Duck còn0.25 lần mức gốc đã chọn.
+Không thay PCM gửi nhận dạng, provider/engine/model/route/ENV/ví.
+
+Stop đóng bảng chỉ khi trảok=true; lỗi hoặc pending giữ quyền thao tác.
+Popup giữ nguyênID/options/auth/balance; đổi màu không đổi quyền.
+Chữ dài28px có scroll trong viewport400px; tương phản trên nền trắng ở
+35%alpha đo5.4763:1 chữ chính và4.6478:1 chữ gốc. Đây là DOM tổng hợp,
+không phải test dịch, nghe loa, độ trễ hay cài thật. Hướng dẫn hiện hành:
+`extensions/chrome-live-translate/README.md`. Tracker duy nhấtIssue675;
+phiên Tester bổ sung `KIEM-THU/PHIEN-RT-COMPACT-UI-20261206.md`.
+Không nhận hỗ trợ mọiwebsite/native/mobile hoặc đã đăngChromeWebStore.
+
 ## P0 tiện ích dừng dịch — 06/12/2026 — ứng viên, chưa phát hành
 
 Mốc Web thực tế: `fa859260cdad63b82a5c26aa6ccd707d486de3ff`, PR868

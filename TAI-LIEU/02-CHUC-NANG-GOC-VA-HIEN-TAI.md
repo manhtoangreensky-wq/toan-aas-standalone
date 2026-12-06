@@ -1,5 +1,24 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Extension compact1.1.0 — đối chiếu 06/12/2026
+
+Nguồn gốc: README extension tại Web1eacfaf7 và RT-FIX10/11/12, không
+phải danh mục sản phẩm tự bịa. Batch UI chưa phát hành tại mốc này.
+
+| Chức năng gốc | Batch UI hiện tại / giới hạn |
+|---|---|
+| “Phụ đề gốc và phụ đề dịch tự động hiển thị” | Ưu tiên dịch; chữ gốc tùy chọn, mode CAPTION_ONLY vẫn cần chữ gốc ở vùng chính |
+| “tự động tăng lại100%” sau duck | Trở về mức gốc người dùng chọn, không cưỡng ép100% |
+| “Bật/Tắt lồng tiếng” | Giữ mute/cancellation; thêm gain0–100%, không đổi TTS engine |
+| “kéo thả widget” | Giữ drag; thêm bàn phím cho nút mở bảng thu nhỏ, không nhận native overlay |
+| “Tải toàn bộ phụ đề” | Export local chỉ các câu dịch trong RAM tab; không nhận session restore/source-only export |
+| “Authoritative Stop” | Bảng chỉ đóng khiStopok=true; retry khifalse/reject, backend không đổi |
+| “trên mọi trang web” | Mục tiêu, không phải ma trận thực tế; Chrome tab trước, Edge/native/mobile riêng |
+
+GóiZIP mới không tự cập nhật Loadunpacked cũ; không đổi cookie/profile
+hoặc đăng nhập GitHub để cài tiện ích. Google LiveCaption không phải
+TOAN AAS; biểu tượng xanh không đồng nghĩa đã duyệtChromeWebStore.
+
 ## P0 terminal lifecycle extension — 06/12/2026
 
 Nguồn gốc: `extensions/chrome-live-translate/README.md` và các contract
