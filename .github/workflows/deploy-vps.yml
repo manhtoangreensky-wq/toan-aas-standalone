@@ -116,6 +116,12 @@ jobs:
             mkdir -p \"\$BACKUP_DIR\"
 
             echo '=== Creating Tracked Source Backup ==='
+            echo '=== Rotating Old Deploy Backups ==='
+            for old_backup in \$(ls -1dt \"\$WEBAPP_DIR/delete\"/deploy-* 2>/dev/null | tail -n +6 || true); do
+              if [ -n \"\$old_backup\" ] && [ \"\$old_backup\" != \"\$BACKUP_DIR\" ]; then
+                rm -rf -- \"\$old_backup\"
+              fi
+            done
             git ls-files > \"\$BACKUP_DIR/tracked-files.txt\"
             git ls-files -z | tar -c --null -T - | tar -x -C \"\$BACKUP_DIR\"
 
