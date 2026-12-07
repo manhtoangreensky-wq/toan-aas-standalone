@@ -3302,8 +3302,8 @@
     {
       "path": "static/portal/portal-i18n.js",
       "lines": 26559,
-      "bytes": 2837815,
-      "sha256": "1bc29ebdb76975e66c98e1068ea06b8b68b090d5835100f8a562455f912443c0"
+      "bytes": 2837957,
+      "sha256": "295740f8be4e88e759c6ddbdaefb40e78fb00fbdfc554797b77f8b83cad2d325"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3313,9 +3313,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 43773,
-      "bytes": 4573512,
-      "sha256": "61647382748344374014e0c79adf8d4fe9b5dafe2f0fa045be0bcce452a61d87"
+      "lines": 43778,
+      "bytes": 4573785,
+      "sha256": "8be7a31da169f204ad8909281e4f5d231eb31f944fe654eb06aef79ef865d8e0"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
