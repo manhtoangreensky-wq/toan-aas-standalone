@@ -22,6 +22,16 @@ BASE_SHA = "28f3f346046bcf038932d024758581d7c5c43c0d"
 NS = "customerVoiceStudio.feedback.action."
 INTEGRATION_FILE = "static/portal/integration.js"
 I18N_FILE = "static/portal/portal-i18n.js"
+SUBDUB_COPY_OLD = (
+    "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường.",
+    "An account topped up with Xu is required. Live translation costs twice the standard Subtitles & Dubbing rate.",
+    "需要已充值 Xu 的账户。实时翻译费用为常规字幕与配音费用的两倍。",
+)
+SUBDUB_COPY_NEW = (
+    "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp.",
+    "An account topped up with Xu is required to use live translation.",
+    "需要已充值 Xu 的账户才能使用实时翻译。",
+)
 MUTATION_END_RE = re.compile(r"\r?\n  \}(?=[ \t]*(?://[^\r\n]*)?(?:\r?\n|$))")
 ANCHORS = {
     "integration-00": ("  function voiceStudioFeedbackText(", "  function validVoiceStudioScriptId(", False),
@@ -97,6 +107,8 @@ def _load_state() -> tuple[dict, str, str, str, str]:
     base_i18n = _git_show_base(I18N_FILE)
     cand_int = _apply_forward(base_int, data["records"][:11])
     cand_i18n = _apply_forward(base_i18n, data["records"][11:])
+    for old, new in zip(SUBDUB_COPY_OLD, SUBDUB_COPY_NEW):
+        cand_i18n = cand_i18n.replace(old, new)
     return data, base_int, base_i18n, cand_int, cand_i18n
 
 
