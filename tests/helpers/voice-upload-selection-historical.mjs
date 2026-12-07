@@ -19,6 +19,10 @@ const PORTAL_INSERT_LINE = '        stagedHelpKey: field.type === "file" ? "voic
 const PORTAL_NEXT_LINE = '        checkboxLabelKey: field.type === "checkbox" ? "voiceUi.field.consent.confirm" : undefined,';
 const PORTAL_PRICING_OLD = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường."))}</span></div>';
 const PORTAL_PRICING_NEW = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span></div>';
+const SUBDUB_FALLBACK_MARKER = "    const extensionBalanceFallback = {";
+const SUBDUB_BANNER_MARKER = "    const extensionBannerHtml = `";
+const SUBDUB_BALANCE_NEW = '<span>${safeText(extensionBalanceFallback)}</span>';
+const SUBDUB_BALANCE_OLD = '<span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span>';
 const PORTAL_INSERT_NO_COMMA = PORTAL_INSERT_LINE.trim().slice(0, -1);
 
 const I18N_OWNER_OPEN = "  const VOICE_UI_COPY_ROWS = [";
@@ -94,6 +98,16 @@ function hasOutsidePortalSignal(text) {
 }
 
 function peelPortal(source) {
+  const fallbackHits = source.split(SUBDUB_FALLBACK_MARKER).length - 1;
+  if (fallbackHits > 1) assert.fail(`${FAIL}: duplicate SubDub customer fallback`);
+  if (fallbackHits === 1) {
+    const start = source.indexOf(SUBDUB_FALLBACK_MARKER);
+    const banner = source.indexOf(SUBDUB_BANNER_MARKER, start);
+    assert.ok(banner > start, `${FAIL}: malformed SubDub customer fallback`);
+    const suffix = source.slice(banner).replace(SUBDUB_BALANCE_NEW, SUBDUB_BALANCE_OLD);
+    assert.notEqual(suffix, source.slice(banner), `${FAIL}: malformed SubDub customer fallback`);
+    source = source.slice(0, start) + suffix;
+  }
   const pricingHits = source.split(PORTAL_PRICING_NEW).length - 1;
   if (pricingHits > 1) assert.fail(`${FAIL}: duplicate customer pricing copy`);
   const pricingPeeled = pricingHits === 1 ? source.replace(PORTAL_PRICING_NEW, PORTAL_PRICING_OLD) : source;

@@ -19,8 +19,25 @@ const added=new Set(fixture.missingKeys.flatMap(key=>[prefix+key+".title",prefix
 const expectedKeys=new Set(fixture.keys.flatMap(key=>[prefix+key+".title",prefix+key+".description"]));
 assert.equal(added.size,78);assert.equal(expectedKeys.size,270);
 const failure="Unreviewed full-bundle135 historical";
+const SUBDUB_FALLBACK_MARKER = "    const extensionBalanceFallback = {";
+const SUBDUB_BANNER_MARKER = "    const extensionBannerHtml = `";
+const SUBDUB_BALANCE_NEW = '<span>${safeText(extensionBalanceFallback)}</span>';
+const SUBDUB_BALANCE_OLD = '<span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span>';
+
+function peelSubdubCustomerFallback(source, target) {
+  if (target !== "static/portal/portal.js" || !source.includes(SUBDUB_FALLBACK_MARKER)) return source;
+  assert.equal(source.split(SUBDUB_FALLBACK_MARKER).length - 1, 1, failure);
+  const start = source.indexOf(SUBDUB_FALLBACK_MARKER);
+  const banner = source.indexOf(SUBDUB_BANNER_MARKER, start);
+  assert(banner > start, failure);
+  const prefix = source.slice(0, start);
+  const suffix = source.slice(banner).replace(SUBDUB_BALANCE_NEW, SUBDUB_BALANCE_OLD);
+  assert.notEqual(suffix, source.slice(banner), failure);
+  return prefix + suffix;
+}
 
 export function featureCatalogFullBundle135HistoricalSource(source,target){
+  source = peelSubdubCustomerFallback(source, target);
   // Preserve the prior leaf's classification for its shared owner boundaries.
   if(target===file&&[...source.matchAll(/^[ \t]*"(featureCatalog\.entry\.[a-z0-9_]+\.(?:title|description))":/gm)].some(row=>added.has(row[1]))){
     assert.equal(source.split("  const FEATURE_CATALOG_MESSAGES = {").length-1,1,failure);

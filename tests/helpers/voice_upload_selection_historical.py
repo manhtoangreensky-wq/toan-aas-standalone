@@ -33,6 +33,10 @@ _PORTAL_AFTER_LF = (
 _PORTAL_POSTIMAGE_EXPR = 'stagedHelpKey: field.type === "file" ? "voiceUi.form.staged"'
 _PORTAL_PRICING_OLD = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường."))}</span></div>'
 _PORTAL_PRICING_NEW = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span></div>'
+_SUBDUB_FALLBACK_MARKER = "    const extensionBalanceFallback = {"
+_SUBDUB_BANNER_MARKER = "    const extensionBannerHtml = `"
+_SUBDUB_BALANCE_NEW = '<span>${safeText(extensionBalanceFallback)}</span>'
+_SUBDUB_BALANCE_OLD = '<span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span>'
 _PORTAL_OWNER_WITNESS_RE = re.compile(r"\bstaged\b|stagedHelp|voiceUi\.form\.staged|form\.staged")
 
 _I18N_OWNER_START = "  const VOICE_UI_COPY_ROWS = ["
@@ -89,6 +93,14 @@ def _find_all(text: str, needle: str) -> list[int]:
 
 
 def _peel_portal(source: str) -> str:
+    fallback_hits = source.count(_SUBDUB_FALLBACK_MARKER)
+    assert fallback_hits <= 1, ERROR_MSG
+    if fallback_hits == 1:
+        start = source.index(_SUBDUB_FALLBACK_MARKER)
+        banner = source.index(_SUBDUB_BANNER_MARKER, start)
+        suffix = source[banner:].replace(_SUBDUB_BALANCE_NEW, _SUBDUB_BALANCE_OLD, 1)
+        assert suffix != source[banner:], ERROR_MSG
+        source = source[:start] + suffix
     pricing_hits = source.count(_PORTAL_PRICING_NEW)
     assert pricing_hits <= 1, ERROR_MSG
     pricing_peeled = source.replace(_PORTAL_PRICING_NEW, _PORTAL_PRICING_OLD, 1) if pricing_hits == 1 else source
