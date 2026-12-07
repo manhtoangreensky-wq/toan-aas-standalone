@@ -14,6 +14,16 @@ _BASE_SHA = "28f3f346046bcf038932d024758581d7c5c43c0d"
 _NS = "customerVoiceStudio.feedback.action."
 _INTEGRATION_FILE = "static/portal/integration.js"
 _I18N_FILE = "static/portal/portal-i18n.js"
+_SUBDUB_COPY_OLD = (
+    "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường.",
+    "An account topped up with Xu is required. Live translation costs twice the standard Subtitles & Dubbing rate.",
+    "需要已充值 Xu 的账户。实时翻译费用为常规字幕与配音费用的两倍。",
+)
+_SUBDUB_COPY_NEW = (
+    "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp.",
+    "An account topped up with Xu is required to use live translation.",
+    "需要已充值 Xu 的账户才能使用实时翻译。",
+)
 _INTEGRATION_SIGNALS = (
     "VOICE_STUDIO_FEEDBACK_ACTIONS",
     "VOICE_STUDIO_ACTION_FEEDBACK",
@@ -227,6 +237,13 @@ def _owner_bounds(source: str, norm_source: str, rec_id: str) -> tuple[int, int]
     return owner_start, owner_end
 
 
+def _peel_independent_subdub_copy(source: str) -> str:
+    out = source
+    for old, new in zip(_SUBDUB_COPY_OLD, _SUBDUB_COPY_NEW):
+        out = out.replace(new, old)
+    return out
+
+
 def voice_studio_action_feedback_historical_source(source: str, file: str) -> str:
     """Reverse finite 06D2 voice studio action feedback changes back to BASE 28f."""
     if not isinstance(source, str) or not isinstance(file, str):
@@ -237,6 +254,7 @@ def voice_studio_action_feedback_historical_source(source: str, file: str) -> st
     fx = _load_fixture()
     if not _has_owned_signal(source, norm_file, fx):
         return source
+    source = _peel_independent_subdub_copy(source) if norm_file == _I18N_FILE else source
     norm_source = source.replace("\r\n", "\n")
     planned: list[tuple[int, int, str]] = []
     prev_end = 0

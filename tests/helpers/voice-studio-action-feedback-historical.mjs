@@ -13,6 +13,16 @@ const I18N_FILE = "static/portal/portal-i18n.js";
 const LOCALES = new Set(["vi", "en", "zh"]);
 const INTEGRATION_SIGNALS = ["VOICE_STUDIO_FEEDBACK_ACTIONS", "VOICE_STUDIO_ACTION_FEEDBACK", "voiceStudioActionFeedbackText"];
 const I18N_ARRAY_SIGNAL = "VOICE_STUDIO_ACTION_FEEDBACK_COPY_ROWS";
+const SUBDUB_COPY_OLD = [
+  "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường.",
+  "An account topped up with Xu is required. Live translation costs twice the standard Subtitles & Dubbing rate.",
+  "需要已充值 Xu 的账户。实时翻译费用为常规字幕与配音费用的两倍。",
+];
+const SUBDUB_COPY_NEW = [
+  "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp.",
+  "An account topped up with Xu is required to use live translation.",
+  "需要已充值 Xu 的账户才能使用实时翻译。",
+];
 const INTEGRATION_OWNERS = [
   "helper", "mutation", "vaultCreate", "vaultUpdate", "vaultOperations",
   "vaultOperations", "vaultCompose", "scriptCreate", "scriptUpdate", "scriptOperations", "catch",
@@ -212,11 +222,22 @@ function reverseGroup(source, records, checkSignal, auth) {
   return out;
 }
 
+function peelIndependentSubdubCopy(source) {
+  let out = source;
+  for (let index = 0; index < SUBDUB_COPY_NEW.length; index += 1) {
+    out = out.replace(SUBDUB_COPY_NEW[index], SUBDUB_COPY_OLD[index]);
+  }
+  return out;
+}
+
 export function voiceStudioActionFeedbackHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") throw new TypeError("source and file must be strings");
   const normFile = file.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
   if (normFile === INTEGRATION_FILE) return reverseGroup(source, AUTHORITY.integrationRecords, hasIntegrationSignal, AUTHORITY);
-  if (normFile === I18N_FILE) return reverseGroup(source, AUTHORITY.i18nRecords, hasI18nSignal, AUTHORITY);
+  if (normFile === I18N_FILE) {
+    const historicalSource = hasI18nSignal(source, AUTHORITY) ? peelIndependentSubdubCopy(source) : source;
+    return reverseGroup(historicalSource, AUTHORITY.i18nRecords, hasI18nSignal, AUTHORITY);
+  }
   return source;
 }
 
