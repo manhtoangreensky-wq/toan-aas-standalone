@@ -38,7 +38,7 @@
       "checkout_sha": "db39bab4aefc8223dad821f5ec60eaef831ba41e",
       "requested_relation": "exact",
       "requested_sha": "db39bab4aefc8223dad821f5ec60eaef831ba41e",
-      "source_fingerprint_sha256": "b602866ea94faea8cf474c2b72d379701942475a36982b090aa18c7b60e71932",
+      "source_fingerprint_sha256": "668186d43a01d60533038bdec45eeea5b86d8e1f15f9d2688b3a68de2e67c4f1",
       "working_tree_state": "clean"
     },
     "root": "repository-root"
