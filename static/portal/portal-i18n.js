@@ -18491,9 +18491,9 @@
     ],
     [
       "balanceBody",
-      "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường.",
-      "An account topped up with Xu is required. Live translation costs twice the standard Subtitles & Dubbing rate.",
-      "需要已充值 Xu 的账户。实时翻译费用为常规字幕与配音费用的两倍。"
+      "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp.",
+      "An account topped up with Xu is required to use live translation.",
+      "需要已充值 Xu 的账户才能使用实时翻译。"
     ]
   ];
   ["vi", "en", "zh"].forEach((locale, index) => {
