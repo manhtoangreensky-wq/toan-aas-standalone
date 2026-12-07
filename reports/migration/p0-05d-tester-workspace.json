@@ -3313,9 +3313,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 43773,
-      "bytes": 4573512,
-      "sha256": "61647382748344374014e0c79adf8d4fe9b5dafe2f0fa045be0bcce452a61d87"
+      "lines": 43778,
+      "bytes": 4573785,
+      "sha256": "8be7a31da169f204ad8909281e4f5d231eb31f944fe654eb06aef79ef865d8e0"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3769,9 +3769,9 @@
     },
     {
       "path": "tests/helpers/voice-upload-selection-historical.mjs",
-      "lines": 191,
-      "bytes": 10596,
-      "sha256": "f9df77288b3496757e3f24ba10b9ad11803d6bac26b440aee20ec7d9ad8c5fbc"
+      "lines": 205,
+      "bytes": 11609,
+      "sha256": "aa58c6dc0c2385e91516525aea052c01f6fe45430e01a55d76bf071388cf161e"
     },
     {
       "path": "tests/helpers/voice_flow_natural_guidance_historical.py",
@@ -3805,9 +3805,9 @@
     },
     {
       "path": "tests/helpers/voice_upload_selection_historical.py",
-      "lines": 202,
-      "bytes": 9828,
-      "sha256": "60d37207d7d0c0d9f99352b91c7f2d9122c3648be4a0e7593a0cf2e3e571d121"
+      "lines": 214,
+      "bytes": 10615,
+      "sha256": "6be02039abaacf3a2d40402580053063b9ba157adb62f0455b11a5ccff09f7d4"
     },
     {
       "path": "tests/helpers/workspace-current401-historical.mjs",
@@ -4015,9 +4015,9 @@
     },
     {
       "path": "tests/test_voice_upload_selection_historical.py",
-      "lines": 202,
-      "bytes": 14363,
-      "sha256": "94868405f16dec66a548e7ff946a7d6f2e92ea0f0d829b849d35c52e929cc7c8"
+      "lines": 218,
+      "bytes": 15198,
+      "sha256": "522e683143be8abae535a70fcc878e6daff1f32bfc0d6e89cbf7dfe4ede5baf1"
     },
     {
       "path": "tests/test_workspace_current401_historical.py",
@@ -4123,9 +4123,9 @@
     },
     {
       "path": "tests/voice-upload-selection-history.test.mjs",
-      "lines": 192,
-      "bytes": 13244,
-      "sha256": "7ff793bd9ac9cb6120db36d093614b23d7ffa00490cdf576fd98bd0b80dd0a19"
+      "lines": 205,
+      "bytes": 14088,
+      "sha256": "4df2273676178fa9509dfb1b26aa1d87bfb130f5ed34604bcc2f713d696dbe43"
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",

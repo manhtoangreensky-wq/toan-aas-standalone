@@ -20,6 +20,10 @@ PORTAL_NEXT = '        checkboxLabelKey: field.type === "checkbox" ? "voiceUi.fi
 I18N_OWNER_OPEN, I18N_OWNER_CLOSE = "  const VOICE_UI_COPY_ROWS = [", "\n  ];"
 I18N_ROW = '    ["form.staged","Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.","Files selected: {count}. You do not need to select them again to continue.","已选择 {count} 个文件。继续时无需重新选择。"],\n'
 I18N_NEXT = '    ["form.textCount","{words} từ · {characters} ký tự","{words} words · {characters} characters","{words} 个词段 · {characters} 个字符"],\n'
+SUBDUB_FALLBACK_MARKER = "    const extensionBalanceFallback = {"
+SUBDUB_BANNER_MARKER = "    const extensionBannerHtml = `"
+SUBDUB_BALANCE_NEW = '<span>${safeText(extensionBalanceFallback)}</span>'
+SUBDUB_BALANCE_OLD = '<span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span>'
 
 
 def _sha256(text: str) -> str:
@@ -30,9 +34,21 @@ def _assert_hashed_eq(actual: str, expected: str) -> None:
     assert _sha256(actual) == _sha256(expected) and actual == expected
 
 
+def _strip_subdub_fallback(source: str) -> str:
+    if SUBDUB_FALLBACK_MARKER not in source:
+        return source
+    start = source.index(SUBDUB_FALLBACK_MARKER)
+    banner = source.index(SUBDUB_BANNER_MARKER, start)
+    suffix = source[banner:].replace(SUBDUB_BALANCE_NEW, SUBDUB_BALANCE_OLD, 1)
+    assert suffix != source[banner:]
+    return source[:start] + suffix
+
+
 def _raw_current(rel: str) -> str:
     with (ROOT / rel).open(encoding="utf-8", newline="") as handle:
-        return voice_music_ui_historical_source(voice_studio_detail_label_historical_source(voice_studio_detail_clarity_historical_source(handle.read(), rel), rel), rel)
+        source = handle.read()
+    source = _strip_subdub_fallback(source) if rel == PORTAL_FILE else source
+    return voice_music_ui_historical_source(voice_studio_detail_label_historical_source(voice_studio_detail_clarity_historical_source(source, rel), rel), rel)
 
 
 @lru_cache(maxsize=2)

@@ -28720,6 +28720,11 @@ function renderAutoPostHub(page, context) {
       </div>
     </section>`;
 
+    const extensionBalanceFallback = {
+      vi: "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp.",
+      en: "An account topped up with Xu is required to use live translation.",
+      zh: "需要已充值 Xu 的账户才能使用实时翻译.",
+    }[locale] || "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp.";
     const extensionBannerHtml = `<section class="portal-card portal-card-pad portal-subdub-extension-card">
       <div class="portal-card-header">
         <div class="portal-subdub-extension-copy">
@@ -28732,7 +28737,7 @@ function renderAutoPostHub(page, context) {
       <div class="portal-subdub-extension-steps">
         <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.installTitle", "1. Cài tiện ích"))}</strong><span>${safeText(uiText("subdubExtensionUi.installBody", "Tải gói tiện ích, giải nén rồi thêm vào Chrome."))}</span><details class="portal-subdub-extension-guide"><summary>${safeText(uiText("subdubExtensionUi.installGuide", "Hướng dẫn cài đặt"))}</summary><p>${safeText(uiText("subdubExtensionUi.installSteps", "Mở chrome://extensions, bật Chế độ dành cho nhà phát triển rồi chọn Tải tiện ích đã giải nén và mở thư mục vừa giải nén."))}</p></details></div>
         <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.accountTitle", "2. Đăng nhập tài khoản"))}</strong><span>${safeText(uiText("subdubExtensionUi.accountBody", "Mở tiện ích và đăng nhập bằng tài khoản app.toanaas.vn của bạn."))}</span></div>
-        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span></div>
+        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(extensionBalanceFallback)}</span></div>
       </div>
     </section>`;
 
