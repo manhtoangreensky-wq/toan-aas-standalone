@@ -16,7 +16,20 @@ const PORTAL_FILE = "static/portal/portal.js";
 const I18N_FILE = "static/portal/portal-i18n.js";
 const FAIL_RE = /Unreviewed voice upload selection history/;
 const sha = value => createHash("sha256").update(value, "utf8").digest("hex");
-const readRaw = file => voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(voiceStudioDetailClarityHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file), file), file);
+const SUBDUB_FALLBACK_MARKER = "    const extensionBalanceFallback = {";
+const SUBDUB_BANNER_MARKER = "    const extensionBannerHtml = `";
+const SUBDUB_BALANCE_NEW = '<span>${safeText(extensionBalanceFallback)}</span>';
+const SUBDUB_BALANCE_OLD = '<span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span>';
+const stripSubdubFallback = source => {
+  if (!source.includes(SUBDUB_FALLBACK_MARKER)) return source;
+  const start = source.indexOf(SUBDUB_FALLBACK_MARKER);
+  const banner = source.indexOf(SUBDUB_BANNER_MARKER, start);
+  assert.ok(banner > start);
+  const suffix = source.slice(banner).replace(SUBDUB_BALANCE_NEW, SUBDUB_BALANCE_OLD);
+  assert.notEqual(suffix, source.slice(banner));
+  return source.slice(0, start) + suffix;
+};
+const readRaw = file => stripSubdubFallback(voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(voiceStudioDetailClarityHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file), file), file));
 const readBaseLF = file => execFileSync("git", ["show", `${BASE_SHA}:${file}`], {
   cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024,
 }).replace(/\r\n/g, "\n");
