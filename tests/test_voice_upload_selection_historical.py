@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = "ebd5a96712529995b062655d31f922529fc7e8a2"
 PORTAL_FILE, I18N_FILE = "static/portal/portal.js", "static/portal/portal-i18n.js"
 ERROR_MATCH = "Unreviewed Voice upload selection history"
-CURRENT_LF_SHA256 = {PORTAL_FILE: "32ef99acb965fe48a52e1a2bdc1667c507c1946bb83e0c024b48391b2a74a657", I18N_FILE: "06c57f7ed40931c4ad6dabb0d282d2961a18a17df0c412434396e073f7c70fc4"}
+CURRENT_LF_SHA256 = {PORTAL_FILE: "94a8d5c8fee91dffe238eb15e192926ca2a808280eddb9c33e63ca0d360f5e64", I18N_FILE: "06c57f7ed40931c4ad6dabb0d282d2961a18a17df0c412434396e073f7c70fc4"}
 BASE_LF_SHA256 = {PORTAL_FILE: "3505df3b9e2cf991f97a2380364ceebab7f624795f2305fe085d62a6769a4b44", I18N_FILE: "9cc0380c5b82ca003255951eb0c1312fe936abcef04489b17bdbd2701f52f72a"}
 PORTAL_OWNER_OPEN = ('    if (voiceTask) {\n' '      const localSttSettingsEnabled = route === "/voice/stt" && context.session\n' '        && context.session.authenticated === true && context.session.csrfReady === true;\n' '      const fields = page.fields.map((field) => ({\n' '        ...field,\n' '        labelKey: `voiceUi.field.${field.name}.label`,')
 PORTAL_OWNER_CLOSE = "\n      }));"

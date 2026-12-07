@@ -17,6 +17,8 @@ const PORTAL_MAP_CLOSE = "      }));";
 const PORTAL_PREV_LINE = "        helpKey: field.help ? `voiceUi.field.${field.name}.help` : undefined,";
 const PORTAL_INSERT_LINE = '        stagedHelpKey: field.type === "file" ? "voiceUi.form.staged" : undefined,';
 const PORTAL_NEXT_LINE = '        checkboxLabelKey: field.type === "checkbox" ? "voiceUi.field.consent.confirm" : undefined,';
+const PORTAL_PRICING_OLD = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường."))}</span></div>';
+const PORTAL_PRICING_NEW = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span></div>';
 const PORTAL_INSERT_NO_COMMA = PORTAL_INSERT_LINE.trim().slice(0, -1);
 
 const I18N_OWNER_OPEN = "  const VOICE_UI_COPY_ROWS = [";
@@ -92,23 +94,26 @@ function hasOutsidePortalSignal(text) {
 }
 
 function peelPortal(source) {
+  const pricingHits = source.split(PORTAL_PRICING_NEW).length - 1;
+  if (pricingHits > 1) assert.fail(`${FAIL}: duplicate customer pricing copy`);
+  const pricingPeeled = pricingHits === 1 ? source.replace(PORTAL_PRICING_NEW, PORTAL_PRICING_OLD) : source;
   const fnStarts = findLineStarts(source, PORTAL_FN_OPEN);
   if (fnStarts.length !== 1) {
     assert.ok(!hasOutsidePortalSignal(source), `${FAIL}: missing or duplicate renderFormCard owner with owned signal`);
-    return source;
+    return pricingPeeled;
   }
   const fnBlock = findClosedBlock(source, fnStarts[0], PORTAL_FN_CLOSE);
   const voiceStarts = findLineStarts(source, PORTAL_VOICE_OPEN, fnBlock.start, fnBlock.end);
   if (!fnBlock.closed || voiceStarts.length !== 1) {
     assert.ok(!hasOutsidePortalSignal(source), `${FAIL}: missing, duplicate, or truncated voiceTask owner`);
-    return source;
+    return pricingPeeled;
   }
   const voiceBlock = findClosedBlock(source, voiceStarts[0], PORTAL_VOICE_CLOSE, fnBlock.end);
   const outside = source.slice(0, voiceBlock.start) + "\n" + source.slice(voiceBlock.end);
   const blockText = source.slice(voiceBlock.start, voiceBlock.end);
   if (!voiceBlock.closed) {
     assert.ok(!hasOutsidePortalSignal(outside) && !hasInsidePortalWitness(blockText), `${FAIL}: truncated voiceTask owner`);
-    return source;
+    return pricingPeeled;
   }
   if (!hasInsidePortalWitness(blockText)) {
     assert.ok(!hasOutsidePortalSignal(outside), `${FAIL}: misplaced portal postimage or signal outside owner`);
@@ -126,7 +131,7 @@ function peelPortal(source) {
   assert.equal(mapBody.split(target).length - 1, 1, `${FAIL}: missing, altered, or duplicate portal postimage`);
   const peeledBlock = blockText.replace(target, () => restoredSeq);
   assert.ok(!hasInsidePortalWitness(peeledBlock), `${FAIL}: extra owned portal witness inside owner`);
-  return source.slice(0, voiceBlock.start) + peeledBlock + source.slice(voiceBlock.end);
+    return pricingPeeled.slice(0, voiceBlock.start) + peeledBlock + pricingPeeled.slice(voiceBlock.end);
 }
 
 function hasInsideI18nWitness(block) {

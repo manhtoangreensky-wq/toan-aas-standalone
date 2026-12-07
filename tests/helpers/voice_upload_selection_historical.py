@@ -31,6 +31,8 @@ _PORTAL_AFTER_LF = (
     '        checkboxLabelKey: field.type === "checkbox" ? "voiceUi.field.consent.confirm" : undefined,\n'
 )
 _PORTAL_POSTIMAGE_EXPR = 'stagedHelpKey: field.type === "file" ? "voiceUi.form.staged"'
+_PORTAL_PRICING_OLD = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu. Cước dịch trực tiếp bằng hai lần cước Phụ đề & Lồng tiếng thông thường."))}</span></div>'
+_PORTAL_PRICING_NEW = '        <div class="portal-subdub-extension-step"><strong>${safeText(uiText("subdubExtensionUi.balanceTitle", "3. Kiểm tra số dư"))}</strong><span>${safeText(uiText("subdubExtensionUi.balanceBody", "Cần tài khoản đã nạp Xu để sử dụng dịch trực tiếp."))}</span></div>'
 _PORTAL_OWNER_WITNESS_RE = re.compile(r"\bstaged\b|stagedHelp|voiceUi\.form\.staged|form\.staged")
 
 _I18N_OWNER_START = "  const VOICE_UI_COPY_ROWS = ["
@@ -87,6 +89,9 @@ def _find_all(text: str, needle: str) -> list[int]:
 
 
 def _peel_portal(source: str) -> str:
+    pricing_hits = source.count(_PORTAL_PRICING_NEW)
+    assert pricing_hits <= 1, ERROR_MSG
+    pricing_peeled = source.replace(_PORTAL_PRICING_NEW, _PORTAL_PRICING_OLD, 1) if pricing_hits == 1 else source
     label_positions = _find_all(source, _PORTAL_LABEL_LINE)
     if len(label_positions) != 1:
         has_sig = _portal_outside_has_signal(source)
@@ -96,7 +101,7 @@ def _peel_portal(source: str) -> str:
             if _PORTAL_OWNER_WITNESS_RE.search(span):
                 has_sig = True
         assert not has_sig, ERROR_MSG
-        return source
+        return pricing_peeled
     lp = label_positions[0]
     head_end = lp + len(_PORTAL_LABEL_LINE)
     if source.endswith(_PORTAL_OWNER_HEAD_CRLF, 0, head_end):
@@ -107,22 +112,22 @@ def _peel_portal(source: str) -> str:
         end_pos = source.find(_PORTAL_OWNER_CLOSE, lp)
         span = source[lp : end_pos if end_pos != -1 else len(source)]
         assert not (_portal_outside_has_signal(source) or _PORTAL_OWNER_WITNESS_RE.search(span)), ERROR_MSG
-        return source
+        return pricing_peeled
     if owner_start > 0 and source[owner_start - 1] != "\n":
         end_pos = source.find(_PORTAL_OWNER_CLOSE, head_end)
         span = source[owner_start : end_pos + len(_PORTAL_OWNER_CLOSE) if end_pos != -1 else len(source)]
         assert not (_portal_outside_has_signal(source) or _PORTAL_OWNER_WITNESS_RE.search(span)), ERROR_MSG
-        return source
+        return pricing_peeled
     close_pos = source.find(_PORTAL_OWNER_CLOSE, head_end)
     if close_pos == -1:
         assert not (_portal_outside_has_signal(source) or _PORTAL_OWNER_WITNESS_RE.search(source[owner_start:])), ERROR_MSG
-        return source
+        return pricing_peeled
     owner_end = close_pos + len(_PORTAL_OWNER_CLOSE)
     owner_block = source[owner_start:owner_end]
     outside = source[:owner_start] + source[owner_end:]
     assert not _portal_outside_has_signal(outside), ERROR_MSG
     if not _PORTAL_OWNER_WITNESS_RE.search(owner_block):
-        return source
+        return pricing_peeled
     assert source.count(_PORTAL_STT_GUARD) == 1, ERROR_MSG
     _check_owner_eol(owner_block, eol)
     target = ("\n" + _PORTAL_AFTER_LF).replace("\n", eol)
@@ -130,7 +135,7 @@ def _peel_portal(source: str) -> str:
     assert owner_block.count(target) == 1, ERROR_MSG
     peeled_owner = owner_block.replace(target, replacement, 1)
     assert not _PORTAL_OWNER_WITNESS_RE.search(peeled_owner), ERROR_MSG
-    return source[:owner_start] + peeled_owner + source[owner_end:]
+    return pricing_peeled[:owner_start] + peeled_owner + pricing_peeled[owner_end:]
 
 
 def _i18n_has_witness(text: str) -> bool:
