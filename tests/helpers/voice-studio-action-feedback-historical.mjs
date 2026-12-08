@@ -2,6 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import {
+  musicPlanningCopyHistoricalSource,
+  musicPlanningCopyHistoricalSnapshot,
+} from "./music-planning-copy-historical.mjs";
 
 const FIXTURE_SHA256 = "d4b95cc0cd06ad3dc096cd66ae6a610310ab61444158a73339e77bf6c1400015";
 const FIXTURE_BYTES = 39052;
@@ -216,7 +220,7 @@ export function voiceStudioActionFeedbackHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") throw new TypeError("source and file must be strings");
   const normFile = file.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
   if (normFile === INTEGRATION_FILE) return reverseGroup(source, AUTHORITY.integrationRecords, hasIntegrationSignal, AUTHORITY);
-  if (normFile === I18N_FILE) return reverseGroup(source, AUTHORITY.i18nRecords, hasI18nSignal, AUTHORITY);
+  if (normFile === I18N_FILE) return reverseGroup(musicPlanningCopyHistoricalSource(source, normFile), AUTHORITY.i18nRecords, hasI18nSignal, AUTHORITY);
   return source;
 }
 
@@ -224,10 +228,11 @@ export function voiceStudioActionFeedbackHistoricalSnapshot(entries, locale) {
   if (!Array.isArray(entries)) throw new TypeError("entries must be an array");
   if (typeof locale !== "string") throw new TypeError("locale must be a string");
   if (!LOCALES.has(locale)) throw new RangeError(`Unsupported locale: ${locale}`);
+  const musicEntries = musicPlanningCopyHistoricalSnapshot(entries, locale);
   const kept = [];
   const seen = new Set();
   let hasOwned = false;
-  for (const entry of entries) {
+  for (const entry of musicEntries) {
     if (Array.isArray(entry) && typeof entry[0] === "string" && entry[0].startsWith(NS_PREFIX)) {
       hasOwned = true;
       if (entry.length !== 2 || typeof entry[1] !== "string") throw new Error(`Invalid snapshot row shape for ${entry[0]}`);
@@ -244,7 +249,7 @@ export function voiceStudioActionFeedbackHistoricalSnapshot(entries, locale) {
     }
     kept.push(entry);
   }
-  if (!hasOwned) return entries;
+  if (!hasOwned) return musicEntries;
   if (seen.size !== AUTHORITY.rowMap.size) throw new Error(`Expected ${AUTHORITY.rowMap.size} owned rows, got ${seen.size}`);
   return kept;
 }

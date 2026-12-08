@@ -220,6 +220,7 @@ test('foreign files, no-signal inputs, invalid types, and zero app/provider/netw
     './helpers/voice-studio-form-copy-historical.mjs',
     './helpers/voice-studio-action-feedback-historical.mjs',
     './voice-studio-action-feedback-historical.mjs',
+    './music-planning-copy-historical.mjs',
   ]);
   for (const filePath of [HELPER_PATH, LEAF_HELPER_PATH, TEST_PATH]) {
     const src = readFileSync(filePath, 'utf8');

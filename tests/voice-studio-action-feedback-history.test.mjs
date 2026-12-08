@@ -9,6 +9,7 @@ import {
   voiceStudioActionFeedbackHistoricalSource,
   voiceStudioActionFeedbackHistoricalSnapshot,
 } from "./helpers/voice-studio-action-feedback-historical.mjs";
+import { musicPlanningCopyHistoricalSource } from "./helpers/music-planning-copy-historical.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_REL = "tests/fixtures/voice-studio-action-feedback-history.json";
@@ -64,7 +65,10 @@ const baseI18n = gitShowBase(I18N_FILE);
 const candidateIntegration = applyForward(baseIntegration, intRecords);
 const candidateI18n = applyForward(baseI18n, i18nRecords);
 const physicalIntegration = fs.readFileSync(path.join(REPO_ROOT, INT_FILE), "utf8");
-const physicalI18n = fs.readFileSync(path.join(REPO_ROOT, I18N_FILE), "utf8");
+const physicalI18n = musicPlanningCopyHistoricalSource(
+  fs.readFileSync(path.join(REPO_ROOT, I18N_FILE), "utf8"),
+  I18N_FILE,
+);
 
 function swapAfterBlocks(source, recA, recB) {
   const idxA = source.indexOf(recA.after);

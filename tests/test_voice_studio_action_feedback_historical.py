@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tests.helpers.music_planning_copy_historical import (  # noqa: E402
+    music_planning_copy_historical_source as music_hist,
+)
 from tests.helpers.voice_studio_action_feedback_historical import (  # noqa: E402
     voice_studio_action_feedback_historical_source as fn,
 )
@@ -125,7 +128,10 @@ def _verify_physical_source(phys: str, cand: str, base: str, rel_path: str) -> N
 def test_physical_source_matches_candidate_and_inverses_to_base() -> None:
     _, base_int, base_i18n, cand_int, cand_i18n = _load_state()
     phys_int = (ROOT / INTEGRATION_FILE).read_bytes().decode("utf-8")
-    phys_i18n = (ROOT / I18N_FILE).read_bytes().decode("utf-8")
+    phys_i18n = music_hist(
+        (ROOT / I18N_FILE).read_bytes().decode("utf-8"),
+        I18N_FILE,
+    )
     _verify_physical_source(phys_int, cand_int, base_int, INTEGRATION_FILE)
     _verify_physical_source(phys_i18n, cand_i18n, base_i18n, I18N_FILE)
     assert fn(cand_int, INTEGRATION_FILE) == base_int

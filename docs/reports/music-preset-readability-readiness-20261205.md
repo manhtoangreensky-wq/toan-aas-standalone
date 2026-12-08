@@ -6,7 +6,13 @@ TASK=MUSIC-PLANNING-CUE-READABILITY-07B1
 BASE_SHA=f641378bb6b143866d5bba6f7e8cfe0b549abc68
 BRANCH=codex/music-preset-readability-20261205
 TRACKER=Issue689/comment7431224773
-STATUS=CORRECTIVE_LOCAL_PASS_CI_OPEN
+STATUS=ACCEPTED_SCOPED_VI_LIVE
+
+Bản đã phát hành và phạm vi nghiệm thu hiện hành:
+`docs/reports/music-preset-readability-release-20261205.md`.
+PR867/runtime3cbb/CI47504682424/deploy47508562821, scopedVI8/8đạt.
+Những đoạn“còn mở/NOT_RUN”dưới đây là nhật ký trước phát hành được giữ
+nguyên, không thay cho receipt hiện hành.
 
 ## Kết quả cho người sử dụng
 

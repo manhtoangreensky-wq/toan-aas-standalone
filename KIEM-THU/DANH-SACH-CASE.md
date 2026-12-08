@@ -1,5 +1,10 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## Music07B2 — cùng Issue689/comment7437024783
+
+Phiên `PHIEN-MUSIC-PLANNING-NATURAL-COPY-20261209.md`, ID `MUSIC-PLANNING-NATURAL-COPY-07B2`.
+MNC-01: 14 hàng `portal-i18n.js` VI/EN/ZH tự nhiên, giữ `{choice}`; MNC-02..03: 24 tổ hợp form + 6 lượt compose POST thật đạt trên Chrome cô lập (`0 overflow`, `0 lỗi`); MNC-04..06: giữ 5 preset/phím/backend/no-provider; MNC-07H: helper lịch sử JS/Py + allowlist downstream đạt (`145+112+74` Node, `50+97+9` Py); MNC-08 (CI/deploy/live) mở tới khi phát hành. Chuỗi backend `copyfast_music_media.py` tách sang `2b3`.
+
 ## RT compact extension — cùng Issue675/RT-AUDIO-CLARITY
 
 Phiên `PHIEN-RT-COMPACT-UI-20261206.md`, IDRTCOMPACT-20261206.
