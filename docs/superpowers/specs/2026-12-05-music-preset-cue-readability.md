@@ -5,8 +5,14 @@
 SPEC_ID=MUSIC-PLANNING-CUE-READABILITY-07B1
 BASE_SHA=f641378bb6b143866d5bba6f7e8cfe0b549abc68
 BRANCH=codex/music-preset-readability-20261205
-TRACKER=Issue689/comment7431224773; STATUS=CORRECTIVE_LOCAL_PASS_CI_OPEN
+TRACKER=Issue689/comment7431224773; STATUS=ACCEPTED_SCOPED_VI_LIVE
 DEPENDENCY=Voice06D2 đã phát hành PR866/runtimef641, scopedVI4/4
+
+Đã phát hành PR867, CI47504682424/474PNG đạt; Webdeploy47508562821,
+runtime3cbbf38c đúngtestedtree; scopedVI8/8/40cue/40selection/
+8keyboard đạt. Receipt:
+`docs/reports/music-preset-readability-release-20261205.md`.
+Các phụ lục CI bên dưới giữ lịch sử, không phải trạng thái chờ hiện tại.
 
 ## Kết quả cần đạt
 
@@ -80,9 +86,9 @@ HANDOFF_ROUND=1; SAME_DEFECT_FAILED_HANDOFFS=0.
  ReviewđộclậpnoCritical/Important;minorhashLF/CRLFđãghi cảhai.
 - [x] Review ứng dụng, ba phần trước push, metadata/provenance lần đầu đạt;
   đã push0afa và mở mộtPR867. Không nhận initialCI47477428831FAIL là đạt.
-- [ ] Amendment4tệp: scopepressureJS/Py và downstreamCSSđạt; cập nhật
+- [x] Amendment4tệp: scopepressureJS/Py và downstreamCSSđạt; cập nhật
   báo cáo/metadata/provenance rồi push lại đúngPR867.
-- [ ] CIHEADmới/ảnh/merge/Webdeploy/scopedLIVE/receipt đọc lại.
+- [x] CIHEADmới/ảnh/merge/Webdeploy/scopedLIVE/receipt đọc lại.
 
 ## Phụ lục CI47477428831 — trước sửa lịch sử
 

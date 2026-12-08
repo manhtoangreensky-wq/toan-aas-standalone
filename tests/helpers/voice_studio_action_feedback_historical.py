@@ -8,6 +8,10 @@ import posixpath
 import re
 from typing import Optional
 
+from tests.helpers.music_planning_copy_historical import (
+    music_planning_copy_historical_source,
+)
+
 _FIXTURE_SHA256 = "d4b95cc0cd06ad3dc096cd66ae6a610310ab61444158a73339e77bf6c1400015"
 _FIXTURE_BYTES = 39052
 _BASE_SHA = "28f3f346046bcf038932d024758581d7c5c43c0d"
@@ -235,6 +239,8 @@ def voice_studio_action_feedback_historical_source(source: str, file: str) -> st
     if norm_file not in (_INTEGRATION_FILE, _I18N_FILE):
         return source
     fx = _load_fixture()
+    if norm_file == _I18N_FILE:
+        source = music_planning_copy_historical_source(source, norm_file)
     if not _has_owned_signal(source, norm_file, fx):
         return source
     norm_source = source.replace("\r\n", "\n")

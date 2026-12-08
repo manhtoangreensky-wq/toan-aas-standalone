@@ -1,5 +1,20 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Ứng viên Music07B2 — 09/12/2026 (chưa phát hành tại mốc trước PR)
+
+Nhánh `codex/music-planning-copy-20261205` đã đồng bộ trên `github/main`
+(`532f838b5f1d6671a6c97437ddf4e75d0f0bf136`) và tích hợp gói `07B2`
+(`MUSIC-PLANNING-NATURAL-COPY-07B2`): cập nhật đúng 14 hàng câu chữ UI
+VI/EN/ZH trong `static/portal/portal-i18n.js` (giữ nguyên backend
+`copyfast_music_media.py`, CSS, route, preset ID và `{choice}`).
+
+Kiểm tra cục bộ trước PR đạt: 145 + 112 + 74 test Node, 50 + 97 + 9 test
+Python, và 24 tổ hợp + 6 compose POST thật trên trình duyệt Chrome cô lập
+(`blocked: {}`, 0 overflow, 0 lỗi console/HTTP). Các chuỗi cố định do
+backend `copyfast_music_media.py` trả về trong kết quả đã được ghi nhận
+từ native response để tách sang spec kế tiếp `2b3`. Chưa merge/deploy/live.
+Chi tiết: `docs/reports/music-planning-natural-copy-readiness-20261209.md`.
+
 ## SubDub extension — hiện hành và batch giao diện 1.1.0, 06/12/2026
 
 Mốc đã phát hành: Web PR869 `1eacfaf79796031723ddf88a2ecfdf0764936025`,
@@ -79,6 +94,17 @@ admission/cancel tests pass, extension comparator exits0. Native
 Real foreign-video latency/meaning and runtime delivery are separate gates;
 the Owner has already confirmed Vietnamese audibility on the prior release.
 No new diagnostic provider call or wallet mutation is needed for these tests.
+
+## Hiện hành PR867 —05/12/2026
+
+Runtime3cbbf38cd745e9f203fdf02c52b4f69fec672f11 đã được xác minh
+sauWebdeploy47508562821. CI47504682424/474ảnh đạt; scopedVI hai
+trang âm nhạc8/8,40nhãn12px/tươngphản10,977sáng11,688tối,
+40selection/8keyboard đạt. Web/Bot/nginxactive/running; chỉWebPID đổi.
+Không tạo âm thanh hoặc dữ liệu production khi kiểm.
+Receipt: `docs/reports/music-preset-readability-release-20261205.md`.
+Các phần“ứng viên”bên dưới là nhật ký trước phát hành;07B2câu chữ
+đang làm ở nhánh riêng, chưa nằm trongruntime này.
 
 ## Hiện hành PR866 và ứng viên nhãn âm nhạc — 05/12/2026
 

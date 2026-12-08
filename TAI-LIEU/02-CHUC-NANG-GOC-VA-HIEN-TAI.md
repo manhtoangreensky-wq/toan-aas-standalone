@@ -1,5 +1,16 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Music07B2 — đối chiếu trước PR, 09/12/2026
+
+Nguồn: `docs/migration/MUSIC_DIRECTION_PRESET_CONTRACT.md` và `docs/superpowers/specs/2026-12-05-music-planning-natural-copy.md`.
+
+| Hạng mục | Trước `07B2` (`3cbbf38c`/`532f838b`) | Ứng viên `07B2` (chưa deploy) |
+|---|---|---|
+| Legend & help chọn mẫu Music/SFX | `Web preset`, `Web SFX preset`, câu mô tả kỹ thuật hành vi form | `Music preset` / `Sound effect preset`, hướng dẫn bắt đầu và đổi trước khi lập (`VI/EN/ZH`) |
+| Hướng dẫn ngôn ngữ & tiêu đề kết quả | `Biên nhận hướng · chỉ trong phiên`, `Hướng {choice} được máy chủ chọn theo mẫu`, `3 vị trí biên tập · không có mốc thời gian phương tiện` | `Ba hướng âm nhạc`, `Hướng {choice} theo mẫu đã chọn` (giữ `{choice}`), `Gợi ý hiệu ứng âm thanh`, `Ba vị trí gợi ý; chưa gắn mốc thời gian` |
+| Nhãn phụ SFX & CTA | `Điểm nhấn mở lộ`, `Mở lộ`, `Chú thích / CTA` | `Nhấn khi hé lộ`, `Hé lộ`, `Chú thích / lời kêu gọi` (`VI/EN/ZH`) |
+| Chuỗi cố định backend kết quả | `Gói gợi ý prompt nhạc`, `SFX cue sheet biên tập`, `workflow riêng`, `receipt này không có timestamp...` | Giữ nguyên chưa sửa; đã thu thập 6 kết quả thật cho spec kế tiếp `2b3` (`copyfast_music_media.py`) |
+
 ## Extension compact1.1.0 — đối chiếu 06/12/2026
 
 Nguồn gốc: README extension tại Web1eacfaf7 và RT-FIX10/11/12, không
@@ -50,6 +61,14 @@ gói tải trên Web không tự cập nhật thư mục unpacked đang dùng. C
 
 No provider, model, route, ENV, wallet, extension or batch-engine change is
 part of this correction.
+
+## Mốc phát hành Music07B1
+
+PR867/runtime3cbb đã phát hành, CI47504682424/deploy47508562821 đạt.
+Chỉ làm rõ10nhãn chọn mẫu12px/màutheotheme; không đổi5ID/thứtự/
+contract lập3hướngvănbản hoặc thêm tạoâmthanh. ScopedVI8/8 đã kiểm
+chọn mẫu/phím/hiển thị; các ghi chúCIchưađạt bên dưới là lịch sử.
+Receipt: `docs/reports/music-preset-readability-release-20261205.md`.
 
 ## Music07B1 và mốc phát hành Voice06D2 — 05/12/2026
 

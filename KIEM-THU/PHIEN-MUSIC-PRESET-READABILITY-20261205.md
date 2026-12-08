@@ -6,7 +6,7 @@ ID=MUSIC-PLANNING-CUE-READABILITY-07B1
 BASE_SHA=f641378bb6b143866d5bba6f7e8cfe0b549abc68
 BRANCH=codex/music-preset-readability-20261205
 TRACKER=Issue689/comment7431224773
-STATUS=LOCAL_TESTER_PASS_RELEASE_OPEN
+STATUS=ACCEPTED_SCOPED_VI_LIVE
 SPEC=docs/superpowers/specs/2026-12-05-music-preset-cue-readability.md
 
 | Case | Kết quả bắt buộc | Bằng chứng hiện hành |
@@ -19,7 +19,7 @@ SPEC=docs/superpowers/specs/2026-12-05-music-preset-cue-readability.md
 | MP-06 | Giữ nền/border/sibling/JS/motion |FullCSSexactBASE+oneinsert2decl;oldgroupbytegiữ,0JS/backenddiff |
 | MP-07 | Regression không bị làm yếu |54Node+42Node+13Pyđạt;oldassertion/hash/BASEkhôngđổi |
 | MP-07H | Historicalreader hiểu đúng delta07B1, không nhận nested/sai scope | R1Python85pass1fail;R2exact4tệp,71+151Node/172Py0fail;oldfixture/pin/assertiongiữ;appkhôngđổi |
-| MP-08 | Release và bản thật đúng thay đổi |CI/merge/deploy/runtime/assets/signedLIVEcònmở |
+| MP-08 | Release và bản thật đúng thay đổi |PR867/CI47504682424/474PNG;runtime3cbb/deploy47508562821;10sourcehash/8+8assets/17cache;VI8/8/40cue/40selection/8keyboardđạt |
 
 Reviewđộclập:0Critical/0Important;minorLF/CRLFhashđãlàmrõ.
 Reviewcorrection4helper/testR2riêng:0Critical/0Important/0Minor,

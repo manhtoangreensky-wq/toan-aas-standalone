@@ -66,8 +66,9 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 | 1f1 / `VOICE-STUDIO-LANE-READABILITY-06E1` | Native sáng1280: ba thẻ nền trắng nhưng chữ sáng, mô tả10px |3ruleCSScụcbộ;PR862CI4job/474PNGđạt/runtime dbfb;VIproduction4tổhợpcontrast12,35/13,90;12px;input16mobile;focusoutline | DEPLOYED; SCOPED_LIVE |
 | 2a / Music product | Bốn khóa `action.waiting`, `report.reason`, `form.guardedNote`, `field.tier.help` đã phát hànhPR857 | Giữ lý do/lựa chọn/quyền/báogiá/xácnhận;3locale renderer+VI nativeđạt,khôngdùnglocalEN/ZHthayLIVE | DEPLOYED; SCOPED_LIVE |
 | 2b / Music planning/SFX | Kicker/legend/selected cần tự nhiên hơn;bodySuffixVÀresult.noteđangẩn | Capsule04/12đãtrả4finding;khôngunhide/thêmgiớihạn/khôngtrừXuđểgiảvisiblefix;đọcform/herođúngluồngtrướcBUILD | PREPARATION_REVIEWED; NOT_INTEGRATED |
-| 2b1 / `MUSIC-PLANNING-CUE-READABILITY-07B1` | Nhãn5mẫuMusic8px/SFX11px,contrast3,275trêntối | OneCSSrule/oneappendtest;native24tổhợp/120nhãn12px,contrast10,977/11,688;PR867CI47477428831FAILoldCSSreaders;amendment4tệpR2exact71+151Node/172Pyđạt;app/hash/oldassertiongiữ;Issue689/comment7431224773 | CORRECTIVE_LOCAL_PASS; CI_RELEASE_OPEN |
-| 2b2 / `MUSIC-PLANNING-NATURAL-COPY-07B2` | 14hànglegend/help/result/SFXcònchữkỹthuật/CTA/mởlộ | AG4ExtraHighR1Aterminal0;10unique/nonoverlaprecords/14rows,key/placeholder/syntaxđạt;chưaappintegration;historytrace/renderer/native/releasephảiđủsau07B1 | PREPARATION_REVIEWED; DEPENDENCY_867_OPEN |
+| 2b1 / `MUSIC-PLANNING-CUE-READABILITY-07B1` | Nhãn chọn mẫu nhỏ/nhạt đã sửa và phát hành |PR867/CI47504682424/474PNG;runtime3cbb/deploy47508562821;local24tổhợp/120cue,VIproduction8/8/40cue12px/40selection/8keyboardđạt;source/assets/PIDkhớp;Issue689/comment7431224773readback15346chars | DEPLOYED; ACCEPTED_SCOPED_VI_LIVE |
+| 2b2 / `MUSIC-PLANNING-NATURAL-COPY-07B2` | 14hànglegend/help/result/SFX;CTA/Mởlộ đã thấy lại trênwebVI390 |RED86/82pass4fail→86/86;historyJS145/112/74+Py50/97/9đạt;native24tổhợp+6composeđạt(`0`lỗi/`blocked:{}`);4ảnhkiểm;CI/deploy/livechưachạy | VERIFIED_LOCAL; READY_FOR_PR |
+| 2b3 / Music/SFX fixed result copy | SourceWebresultVI vẫn cócue sheet/receipt/timeline/preview/asset |Native6lượt07B2đãchụpnguyênvăn`Gói gợi ý prompt nhạc`/`SFX cue sheet biên tập`/`receipt`/`timestamp`/`timeline`/`workflow riêng`/`sample`/`signature sound`/`điểm nhấn mở lộ`;chờcontractriêngsauPR07B2 | SOURCE_CONFIRMED; NATIVE_CAPTURED_20261209 |
 | 2c / Music upload/Copilot | `/music/upload` có đường fallback; câu trả lời Copilot có chữ cố định và khẳng định giá/provider chưa có bằng chứng | Tái hiện nhánh thật; sửa lời UI theo dữ kiện đã có; không đổi giá, engine hoặc thao tác tạo việc | SOURCE_CONDITIONAL |
 | 3a / Generic flow + payload | Lời bao quanh flow/draft/estimate còn kỹ thuật | Dịch chữ cố định ở nhánh thật; giữ nguyên `flow.message`, reason và source tùy ý của khách/server | SOURCE_CONFIRMED |
 | 3b / Generic suggestions | Nhãn chọn và hành động của suggestion chưa tự nhiên | Giữ tên/prompt/mood/tempo từ dữ liệu; không tự chọn thay khách | SOURCE_CONFIRMED |
@@ -86,6 +87,12 @@ Các nghi vấn Music phải giữ riêng: `state.song` có thể được thay 
 khi mount; membership của `shellNav.sfxCueSheet` chưa được chứng minh;
 không sửa chỉ vì tìm thấy literal. `failed_no_charge`/`failedNoCharge`
 là nghi vấn riêng, chưa có lỗi runtime xác nhận.
+
+ẢnhLIVE07B1 có dấu hiệu hai vùng cuộn dọc cạnh phải; giữ ở5a để đo
+scrollcontainers trước khi kết luận, không coi là lỗi mới do rulecue.
+Một phép đo quá sớm sau đổi theme có mismatch chưa rõ nguyên nhân;
+không tắt hiệu ứng để nhậnPASS. Phép đo trạng thái sẵn sàng đạt, còn
+navigation/motion trong7a/7b phải được kiểm riêng đúng thứ tự cuối.
 
 Receiptpháthành857: `docs/reports/voice-music-clarity-release-20261203.md`;
 Issue689/comment7384548309 vàPR857/comment7384549029 đãđọclạikhớp2962ký tự.
