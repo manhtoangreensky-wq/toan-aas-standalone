@@ -1,5 +1,6 @@
 // Finite historical compatibility adapter for VOICE-UPLOAD-SELECTION-COPY-05. Never loaded by the app.
 import assert from "node:assert/strict";
+import { musicUploadCopilotHistoricalSource } from "./music-upload-copilot-historical.mjs";
 import { voiceMusicUiHistoricalSource } from "./voice-music-ui-historical.mjs";
 import { voiceStudioDetailClarityHistoricalSource } from "./voice-studio-detail-clarity-historical.mjs";
 import { voiceStudioDetailLabelHistoricalSource } from "./voice-studio-detail-label-historical.mjs";
@@ -198,6 +199,9 @@ function peelI18n(source) {
 
 export function voiceUploadSelectionHistoricalSource(source, file) {
   assert.equal(typeof source, "string", `${FAIL}: source must be a string`);
+  if (file === PORTAL_FILE || file === I18N_FILE) {
+    source = musicUploadCopilotHistoricalSource(source, file);
+  }
   const base = typeof file === "string" ? voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(voiceStudioDetailClarityHistoricalSource(source, file), file), file) : source;
   if (file === PORTAL_FILE) return peelPortal(base);
   if (file === I18N_FILE) return peelI18n(base);

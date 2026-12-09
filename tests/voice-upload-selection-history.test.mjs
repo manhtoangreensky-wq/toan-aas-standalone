@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { voiceUploadSelectionHistoricalSource as inverse } from "./helpers/voice-upload-selection-historical.mjs";
+import { musicUploadCopilotHistoricalSource } from "./helpers/music-upload-copilot-historical.mjs";
 import { voiceMusicUiHistoricalSource } from "./helpers/voice-music-ui-historical.mjs";
 import { voiceStudioDetailClarityHistoricalSource } from "./helpers/voice-studio-detail-clarity-historical.mjs";
 import { voiceStudioDetailLabelHistoricalSource } from "./helpers/voice-studio-detail-label-historical.mjs";
@@ -29,7 +30,7 @@ const stripSubdubFallback = source => {
   assert.notEqual(suffix, source.slice(banner));
   return source.slice(0, start) + suffix;
 };
-const readRaw = file => stripSubdubFallback(voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(voiceStudioDetailClarityHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file), file), file));
+const readRaw = file => stripSubdubFallback(voiceMusicUiHistoricalSource(voiceStudioDetailLabelHistoricalSource(voiceStudioDetailClarityHistoricalSource(musicUploadCopilotHistoricalSource(fs.readFileSync(path.join(ROOT, file), "utf8"), file), file), file), file));
 const readBaseLF = file => execFileSync("git", ["show", `${BASE_SHA}:${file}`], {
   cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024,
 }).replace(/\r\n/g, "\n");

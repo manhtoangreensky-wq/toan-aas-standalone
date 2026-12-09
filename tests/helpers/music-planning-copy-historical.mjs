@@ -1,3 +1,8 @@
+import {
+  musicUploadCopilotHistoricalSnapshot,
+  musicUploadCopilotHistoricalSource,
+} from "./music-upload-copilot-historical.mjs";
+
 const TARGET_FILE = "static/portal/portal-i18n.js";
 const ERROR_PREFIX = "Unreviewed music planning copy history";
 const LOCALES = new Set(["vi", "en", "zh"]);
@@ -169,6 +174,7 @@ export function musicPlanningCopyHistoricalSource(source, file) {
   }
   const normFile = file.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
   if (normFile !== TARGET_FILE) return source;
+  source = musicUploadCopilotHistoricalSource(source, normFile);
   const lines = splitLinesWithEol(source);
   const allEdits = [];
   for (const spec of OWNERS) {
@@ -184,6 +190,7 @@ export function musicPlanningCopyHistoricalSnapshot(entries, locale) {
   if (!Array.isArray(entries)) throw new TypeError("entries must be an array");
   if (typeof locale !== "string") throw new TypeError("locale must be a string");
   if (!LOCALES.has(locale)) throw new RangeError(`Unsupported locale: ${locale}`);
+  entries = musicUploadCopilotHistoricalSnapshot(entries, locale);
   const groupState = new Map(
     SNAPSHOT_GROUPS.map((g) => [g.namespace, { size: g.size, seen: new Set(), newWitness: false, oldWitness: false }])
   );

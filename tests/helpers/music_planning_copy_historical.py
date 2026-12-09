@@ -3,6 +3,10 @@ from __future__ import annotations
 import posixpath
 import re
 
+from tests.helpers.music_upload_copilot_historical import (
+    music_upload_copilot_historical_source,
+)
+
 _I18N_FILE = "static/portal/portal-i18n.js"
 _ERROR_PREFIX = "Unreviewed music planning copy history"
 _STR_LIT = r'(?:"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\${])*`)'
@@ -174,6 +178,7 @@ def music_planning_copy_historical_source(source: str, file: str) -> str:
     norm_file = posixpath.normpath(file.replace("\\", "/"))
     if norm_file != _I18N_FILE:
         return source
+    source = music_upload_copilot_historical_source(source, norm_file)
     lines = _split_lines_keep_eol(source)
     replacements: list[tuple[int, int, str]] = []
     for owner, records in _ROWS_BY_OWNER.items():
