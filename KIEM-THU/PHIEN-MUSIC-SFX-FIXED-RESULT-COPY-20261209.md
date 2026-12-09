@@ -17,6 +17,7 @@ SPEC=docs/superpowers/specs/2026-12-09-music-sfx-fixed-result-copy.md
 | MFR-04 | Bản EN sạch (`Editorial sound-effect suggestions`, `Opening`, `Transition / proof`, `Call to action / closing`), không còn `CTA`, bảo toàn `test_copyfast_sfx_cue_sheet.py` | `89 passed / 0 failed` across 9 Music/SFX Python suites + compose POST EN/ZH đạt |
 | MFR-05 | Bảo toàn schema, `sfxCueSheetContentsAreSafe`, giới hạn độ dài, ranh giới `*_created=False` và parity lưu Memory note | `test_copyfast_music_prompt_composer.py` PASS + `badResponses = 0` trong Browser QA |
 | MFR-06 | Cô lập mạng và an toàn nghiệp vụ: không đụng `portal-i18n.js`, JS, CSS, Bot, SubDub, ví Xu, PayOS | `100 passed / 0 failed` Node presentation + `blocked: {}` trên isolated QA host |
-| MFR-07 | CI 4 job, squash merge, deploy VPS `tg.toanaas.vn` và kiểm xác minh bản chạy thật | Chờ mở PR ở bước phát hành |
+| MFR-06H | Helper đảo lịch sử `music-sfx-fixed-result-copy-historical.mjs` giữ nguyên 151 pin nguồn và partition CI | `32/32` partition/detail/history PASS + `218/218` across 14 source-pin suites PASS + `177/177` Python historical static PASS |
+| MFR-07 | CI 4 job, squash merge, deploy VPS `tg.toanaas.vn` và kiểm xác minh bản chạy thật | Chờ CI PR #876 chạy lại |
 
 Chi tiết trước phát hành: `docs/reports/music-sfx-fixed-result-copy-readiness-20261209.md`.

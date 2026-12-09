@@ -3,7 +3,7 @@
 ## Music `2b3` — cùng Issue689
 
 Phiên `PHIEN-MUSIC-SFX-FIXED-RESULT-COPY-20261209.md`, ID `MUSIC-SFX-FIXED-RESULT-COPY-2B3`.
-MFR-01: `SFX_CUE_SHEET_PRESET_MAP` VI đồng bộ `07B2` (`Nhấn khi hé lộ`, `Nhấn chú thích / lời kêu gọi`); MFR-02: kết quả Music/Composer VI dùng thuật ngữ thuần Việt (`Gợi ý hướng âm nhạc`, `nhịp/phút`, `không lời hát`, `bản quyền`, `tác vụ xử lý`); MFR-03: kết quả SFX VI tự nhiên (`Bảng gợi ý hiệu ứng âm thanh`, `Mở đầu`, `Chuyển đoạn / bằng chứng`, `Kết thúc / lời kêu gọi`, `chưa có mốc thời gian hay tệp âm thanh thực`); MFR-04: EN sạch `CTA`, giữ `Opening` (`89` Py + `100` Node + `24` tổ hợp/`8` compose POST Chrome cô lập PASS); MFR-05..06: giữ nguyên schema, `sfxCueSheetContentsAreSafe`, Memory parity, `blocked: {}`; MFR-07 (CI/deploy/live) chờ mở PR.
+MFR-01: `SFX_CUE_SHEET_PRESET_MAP` VI đồng bộ `07B2` (`Nhấn khi hé lộ`, `Nhấn chú thích / lời kêu gọi`); MFR-02: kết quả Music/Composer VI dùng thuật ngữ thuần Việt (`Gợi ý hướng âm nhạc`, `nhịp/phút`, `không lời hát`, `bản quyền`, `tác vụ xử lý`); MFR-03: kết quả SFX VI tự nhiên (`Bảng gợi ý hiệu ứng âm thanh`, `Mở đầu`, `Chuyển đoạn / bằng chứng`, `Kết thúc / lời kêu gọi`, `chưa có mốc thời gian hay tệp âm thanh thực`); MFR-04: EN sạch `CTA`, giữ `Opening` (`89` Py + `100` Node + `24` tổ hợp/`8` compose POST Chrome cô lập PASS); MFR-05..06H: giữ nguyên schema, `sfxCueSheetContentsAreSafe`, Memory parity, `blocked: {}`, leaf helper `music-sfx-fixed-result-copy-historical.mjs` đạt `32/32` + `218/218` pin + `177/177` Py static; MFR-07 (CI/deploy/live) theo dõi trên PR #876.
 
 ## Music07B2 — cùng Issue689/comment7437024783
 

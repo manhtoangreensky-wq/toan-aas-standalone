@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-09T13:22:25.915Z",
+  "local_files_refreshed_at": "2026-12-09T14:15:55.779Z",
   "local_files_refresh_scope": "VOICE-UPLOAD-SELECTION-COPY-05:286 measured paths; all277prior path identities and root/archive/upstream facts retained.2appinsertions,18oldinputhookfiles/42records; rawRED6/12 to51PASS; JSpressure8/Pypressure10/oldJS70/oldPy68 disjointPASS; adjacentNode447/Py53/snapshot7 separately recorded, unnecessaryNode recount disclosed. NativeCONTROLLED_RENDER_STATE_ONLY actual36cases12PNG,not actualupload/provider/E2E/authproof. PriorFLOW04session/release archived exact; PR848SubDub retained. CI/merge/Webdeploy/signedProductionUI/wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
@@ -2468,8 +2468,8 @@
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
       "lines": 2670,
-      "bytes": 270917,
-      "sha256": "0c483e2716ff30538179dc5b0bdbc712e753f31a65e0fbff76ad51e6ed95b225"
+      "bytes": 271039,
+      "sha256": "62c76872cedb7e14d244364cbcc22e5642aff761391e106a396e0d4a64ece513"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
