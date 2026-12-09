@@ -10479,7 +10479,7 @@
         "control_status.py",
         "copyfast_admin_automation.py"
       ],
-      "occurrences": 1294,
+      "occurrences": 1291,
       "provider": "PayOS"
     },
     {
@@ -10531,7 +10531,7 @@
         "scripts/build_r9_matrix.py",
         "static/portal/portal.js"
       ],
-      "occurrences": 29,
+      "occurrences": 26,
       "provider": "MiniMax"
     },
     {
@@ -10655,7 +10655,7 @@
         "studio/manifest.json",
         "studio/script.js"
       ],
-      "occurrences": 44,
+      "occurrences": 38,
       "provider": "Suno"
     },
     {
@@ -10668,7 +10668,7 @@
         "studio/index.html",
         "studio/script.js"
       ],
-      "occurrences": 21,
+      "occurrences": 17,
       "provider": "Kling"
     },
     {
@@ -10732,7 +10732,7 @@
         "copyfast_image_generation_job_bridge.py",
         "copyfast_image_operations.py"
       ],
-      "occurrences": 2468,
+      "occurrences": 2480,
       "provider": "Telegram"
     }
   ],
@@ -18884,39 +18884,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 848,
-  "source_files_scanned": 848,
-  "source_fingerprint_sha256": "f5bcfd975ec0efb18d4b79bea5afb5aec257a5cfbad6935419c6e80795b494a4",
+  "source_files_discovered": 851,
+  "source_files_scanned": 851,
+  "source_fingerprint_sha256": "d7e612b8da9321feaf818ccd6bca0392cce2315b7f5f5dc5c10e2d799ecc78ba",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36457,
+      "line": 36530,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36773,
+      "line": 36846,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36121,
+      "line": 36194,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36370,
+      "line": 36443,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35742,
+      "line": 35815,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36034,
+      "line": 36107,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19156,7 +19156,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37893,
+      "line": 37966,
       "path": "/features"
     },
     {
