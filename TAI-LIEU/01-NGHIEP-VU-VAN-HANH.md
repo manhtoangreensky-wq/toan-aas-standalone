@@ -1,10 +1,14 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Ứng viên Music `2b3` — 09/12/2026 (đã kiểm cục bộ, chuẩn bị mở PR)
+## Ứng viên Music upload & Copilot `2c` — 09/12/2026 (đã kiểm cục bộ, chuẩn bị mở PR)
 
-Nhánh `codex/music-fixed-result-copy-2b3` tách từ `main` (`4fe305fcea7eb7068615a018df1a370484b532a5`) để làm tự nhiên toàn bộ chuỗi kết quả cố định trong `copyfast_music_media.py` (`SFX_CUE_SHEET_PRESET_MAP`, `_music_prompt_composer_catalog`, `_music_prompt_composer_suggestions`, `_music_prompt_composer_usage_notes`, `_compose_music_prompt`, `_sfx_cue_sheet_rows`, `_compose_sfx_cue_sheet` và thông điệp phản hồi 3 endpoint `/tools/music-prompt-composer`, `/tools/music-directions/compose`, `/tools/sfx-cue-sheet/compose`). Đồng bộ `"Nhấn khi hé lộ"` và `"Nhấn chú thích / lời kêu gọi"` với UI `07B2`, loại bỏ từ pha Anh kỹ thuật ở bản VI (`cue sheet`, `receipt`, `timestamp`, `timeline`, `preview`, `asset`, `delivery`, `workflow`, `sample`, `signature sound`, `voice-over`, `prompt nhạc`, `review`, `SFX`, `CTA`, `caption`), giữ nguyên JSON schema, cờ `*_created=False`, `sfxCueSheetContentsAreSafe` và parity Memory note.
+Nhánh `codex/music-upload-copilot-2c` tách từ `main` (`282d00e4cb0b9552b4e09872b857354360ef66d9`) để hoàn thiện câu chữ `VI/EN/ZH`, đường dẫn thật và ranh giới dữ kiện trên `/music/upload` và Trợ lý Copilot (`#portal-copilot-drawer`): thêm `154` khóa trong `static/portal/portal-i18n.js` (`63` `musicUploadUi.*` + `91` `assistantReply.*`), nối đầy đủ vào `static/portal/portal.js` (`+249/-246` dòng), thay route chết `/music/direction` bằng `/music`, `/media-workspace/music-directions`, `/music/sfx`, thay `balanceXu.toLocaleString()` bằng `localizedNumber(balanceXu)`, loại bỏ khẳng định sai về giá cố định/2x SubDub/provider/đồng bộ tự động và bỏ tự chuyển trang khi bấm chip. Giữ nguyên `copyfast_web_engine.py` (`ENGINE_MODE_BOT_COMPANION`), `MUSIC_PRODUCT_ROUTES` và SubDub extension.
 
-Kiểm thử cục bộ sau chỉnh sửa đạt: `python -m py_compile` exit `0`, 9 suite pytest âm nhạc/SFX `89 passed / 0 failed`, 6 suite Node `100 passed / 0 failed`, Chrome cô lập `24/24` tổ hợp + `8/8` compose POST thật (`blocked: {}`, `0` overflow, `0` lỗi console/HTTP). Chưa merge/deploy. Chi tiết: `docs/reports/music-sfx-fixed-result-copy-readiness-20261209.md`.
+Kiểm thử cục bộ sau chỉnh sửa đạt: `python -m compileall` & `7` `node --check` exit `0`; `57/57` Node `2c`; `177/177` lệnh sweep song song (`presentation-a/b`, `partition`, header voice & `2c`); `32/32` Python historical/contrast; `35/35` shared contracts; Chromium cô lập `12/12` tổ hợp `/music/upload` + POST `/api/v1/workspace/drafts` `200` + `3` locale Copilot (`8` welcome + `11` chip + fallback) + `21/21` route `200` (`blocked: {}`, `0` lỗi). Chưa merge/deploy. Chi tiết: `docs/reports/music-upload-copilot-readiness-20261209.md`.
+
+## Music `2b3` — đã phát hành và xác minh runtime, 09/12/2026
+
+PR #876 (`MUSIC-SFX-FIXED-RESULT-COPY-2B3`) đã squash-merge vào `main` tại `282d00e4cb0b9552b4e09872b857354360ef66d9`: làm tự nhiên toàn bộ chuỗi kết quả cố định trong `copyfast_music_media.py`. PR CI `48322105578` & Main CI `48331039398` PASS `4/4` (`570/570` PNG hợp lệ); VPS deploy `48340015755` `SUCCESS` (`toanaas-bot`, `toanaas-web`, `nginx` active), live `https://app.toanaas.vn` và `/opt/toanaas/webapp/copyfast_music_media.py` SHA-256 `2172956f3d28d861aaf1c99db96148db4e978b544e900a4e9d37433ef85dba30` khớp tuyệt đối. Chi tiết: `docs/reports/music-sfx-fixed-result-copy-release-20261209.md`.
 
 ## Music `07B2` — đã phát hành và xác minh runtime, 09/12/2026
 

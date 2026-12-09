@@ -1,0 +1,1120 @@
+{
+  "spec_id": "MUSIC-UPLOAD-COPILOT-2C",
+  "base_sha": "282d00e4cb0b9552b4e09872b857354360ef66d9",
+  "portal_base_lf_sha256": "8be7a31da169f204ad8909281e4f5d231eb31f944fe654eb06aef79ef865d8e0",
+  "portal_curr_lf_sha256": "f33241449143d7e635ebc44c276c4de8e1014cc6c845688634b1381c54d01ed2",
+  "i18n_base_lf_sha256": "275af8a751fc436cac9cbdc88b40c35f7afbab2abdbbcdc1f78e67ced0338dd5",
+  "i18n_curr_lf_sha256": "6641bc465c2b4abc0a1df462c86f88c3e5a0a1c6ec350eaabf757be89eb8b1a3",
+  "records": [
+    {
+      "id": "portal-00",
+      "file": "static/portal/portal.js",
+      "before": "    ],\n    musicUpload: [\n      { name: \"audio\", label: \"Tệp âm thanh của bạn\", type: \"file\", accept: \"audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/ogg\", requiredUpload: true, help: \"Tệp chỉ vào bot-owned staging sau kiểm tra MIME/chữ ký/kích thước; chưa ghép hoặc render video.\" },\n      { name: \"duration_seconds\", label: \"Thời lượng tham chiếu (giây)\", type: \"number\", placeholder: \"Ví dụ: 30\", help: \"Tuỳ chọn planning; Bot dùng mặc định canonical khi để trống.\", min: 1, max: 600, step: 1, inputMode: \"numeric\" },\n      { name: \"notes\", label: \"Ghi chú dùng nhạc\", control: \"textarea\", placeholder: \"Ví dụ: chỉ dùng làm nhạc nền, cần loop…\" }\n    ],\n    subtitleCreate: [\n",
+      "after": "    ],\n    musicUpload: [\n      { name: \"audio\", label: \"Tệp nhạc của bạn\", type: \"file\", accept: \"audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/ogg\", requiredUpload: true, help: \"Chọn tệp MP3, WAV, M4A hoặc OGG. Chỉ lưu để chuẩn bị tài nguyên; chưa ghép hay xuất video.\" },\n      { name: \"duration_seconds\", label: \"Thời lượng tham chiếu (giây)\", type: \"number\", placeholder: \"Ví dụ: 30\", help: \"Tùy chọn ghi chú độ dài mong muốn (1–600 giây); bỏ trống nếu chưa cần cố định.\", min: 1, max: 600, step: 1, inputMode: \"numeric\" },\n      { name: \"notes\", label: \"Ghi chú sử dụng\", control: \"textarea\", placeholder: \"Ví dụ: dùng làm nhạc nền nhẹ, phát lặp lại…\" }\n    ],\n    subtitleCreate: [\n",
+      "before_sha256": "f79caa702a0dc059de70b67a67fbe98c626d3fed126ce6d7d086293c984a544c",
+      "after_sha256": "07ed4db6ba0e67c59e20aac288b9447a861fc90fcf1bdaa332612f240d067c40"
+    },
+    {
+      "id": "portal-01",
+      "file": "static/portal/portal.js",
+      "before": "  featurePage(\"/music/create\", \"Tạo nhạc AI\", \"Tạo bản nháp nhạc AI và đợi engine/ước tính từ Core Bridge.\", ICONS.music, FIELD_SETS.music, [\"/music/ai\"]);\n  featurePage(\"/music/song\", \"AI Song\", \"Chuẩn bị yêu cầu bài hát, cấu trúc và mood; job chỉ được tạo sau confirm.\", ICONS.music, FIELD_SETS.musicSong);\n  featurePage(\"/music/upload\", \"Nhạc của tôi\", \"Upload nhạc chỉ được bật qua URL ký tạm thời và kiểm tra MIME server-side.\", ICONS.music, FIELD_SETS.musicUpload);\n  customerPage(\"/audio/assets\", \"Audio Asset Operations\", \"Kiểm định, chuyển định dạng hoặc chuẩn hóa audio private đã có trong Asset Vault; chỉ phát file sau khi server xác minh output.\", ICONS.music, {\n    layout: \"audio-asset-operations\", type: \"audio-asset-operations\", fields: [], action: \"none\", status: \"processing\",\n",
+      "after": "  featurePage(\"/music/create\", \"Tạo nhạc AI\", \"Tạo bản nháp nhạc AI và đợi engine/ước tính từ Core Bridge.\", ICONS.music, FIELD_SETS.music, [\"/music/ai\"]);\n  featurePage(\"/music/song\", \"AI Song\", \"Chuẩn bị yêu cầu bài hát, cấu trúc và mood; job chỉ được tạo sau confirm.\", ICONS.music, FIELD_SETS.musicSong);\n  featurePage(\"/music/upload\", \"Nhạc của tôi\", \"Tải tệp nhạc riêng tư lên tài khoản; định dạng tệp được kiểm tra trước khi lưu.\", ICONS.music, FIELD_SETS.musicUpload);\n  customerPage(\"/audio/assets\", \"Audio Asset Operations\", \"Kiểm định, chuyển định dạng hoặc chuẩn hóa audio private đã có trong Asset Vault; chỉ phát file sau khi server xác minh output.\", ICONS.music, {\n    layout: \"audio-asset-operations\", type: \"audio-asset-operations\", fields: [], action: \"none\", status: \"processing\",\n",
+      "before_sha256": "6d0346ea8e27e4b8329d4c074ceff5150114175577e192078ba964cf4334433e",
+      "after_sha256": "442cb3d77ac646c5f10aa66f6ea654d6a71fc3793c966ca83130cb1fa6156c14"
+    },
+    {
+      "id": "portal-02",
+      "file": "static/portal/portal.js",
+      "before": "    ]);\n\n    if (\n      RUNTIME_GENERATOR_FEATURES.has(feature)\n",
+      "after": "    ]);\n\n    if (feature === \"music_upload\" || route === \"/music/upload\") {\n      return \"other\";\n    }\n\n    if (\n      RUNTIME_GENERATOR_FEATURES.has(feature)\n",
+      "before_sha256": "cd52ebc9236a88fa9372cee9bd77d51b112fcf09021f668a7251674bfa8f5b81",
+      "after_sha256": "f75f00462f6ce5d10288455b38c27dfa04075032375182500bd96513af5e1cd1"
+    },
+    {
+      "id": "portal-03",
+      "file": "static/portal/portal.js",
+      "before": "    if (path === \"/music/create\") return musicProductText(\"background.title\", fallback);\n    if (path === \"/music/song\") return musicProductText(\"song.title\", fallback);\n    if ([\"/image\", \"/tools/image\"].includes(path)) return uiText(\"imageHub.page.title\", fallback);\n    if (path === \"/tools/video\") return uiText(\"mediaHub.video.page.title\", fallback);\n",
+      "after": "    if (path === \"/music/create\") return musicProductText(\"background.title\", fallback);\n    if (path === \"/music/song\") return musicProductText(\"song.title\", fallback);\n    if (path === \"/music/upload\") return uiText(\"featureCatalog.entry.music_upload.title\", fallback);\n    if ([\"/image\", \"/tools/image\"].includes(path)) return uiText(\"imageHub.page.title\", fallback);\n    if (path === \"/tools/video\") return uiText(\"mediaHub.video.page.title\", fallback);\n",
+      "before_sha256": "9cc23b2316cafc711d5ae97da6337fff5a14e33e81ea8eb140869d639e1ae217",
+      "after_sha256": "03ff04a7b399ddd91dd33baa2836cd4224dbc7887aef349e32252f80bbdcbe4e"
+    },
+    {
+      "id": "portal-04",
+      "file": "static/portal/portal.js",
+      "before": "    if (path === \"/music/create\") return musicProductText(\"background.description\", fallback);\n    if (path === \"/music/song\") return musicProductText(\"song.description\", fallback);\n    if ([\"/image\", \"/tools/image\"].includes(path)) return uiText(\"imageHub.page.description\", fallback);\n    if (path === \"/tools/video\") return uiText(\"mediaHub.video.page.description\", fallback);\n",
+      "after": "    if (path === \"/music/create\") return musicProductText(\"background.description\", fallback);\n    if (path === \"/music/song\") return musicProductText(\"song.description\", fallback);\n    if (path === \"/music/upload\") return uiText(\"featureCatalog.entry.music_upload.description\", fallback);\n    if ([\"/image\", \"/tools/image\"].includes(path)) return uiText(\"imageHub.page.description\", fallback);\n    if (path === \"/tools/video\") return uiText(\"mediaHub.video.page.description\", fallback);\n",
+      "before_sha256": "be9a630f83f0e16c79d9ec6a53c14d5e79b379b0d8444c670d7d73e398cb4d4b",
+      "after_sha256": "fa74669be191d0bda036f6462445df5517634f74ab080295f250041274d54469"
+    },
+    {
+      "id": "portal-05",
+      "file": "static/portal/portal.js",
+      "before": "      };\n    }\n    const webSupportDesk = [\"support-desk\", \"support-cases\", \"support-case-detail\", \"support-admin\", \"support-admin-case-detail\"].includes(page.layout);\n    if (webSupportDesk && status !== \"guarded\" && status !== \"error\" && status !== \"failed\") {\n",
+      "after": "      };\n    }\n    if (page && (page.routePath || page.path) && normalizePath(page.routePath || page.path) === \"/music/upload\") {\n      const musicUploadStates = {\n        ready: [\"✓\", \"Sẵn sàng tải nhạc\", \"Chọn tệp nhạc và kiểm tra ghi chú trước khi tiếp tục.\"],\n        empty: [\"○\", \"Chưa có dữ liệu\", \"Thông tin tải nhạc của bạn sẽ xuất hiện tại đây.\"],\n        error: [\"!\", \"Chưa thể tải trạng thái\", \"Hãy tải lại trang và thử lại.\"],\n        failed: [\"!\", \"Chưa thể hoàn tất yêu cầu\", \"Mở Công việc để xem chi tiết và thử lại khi phù hợp.\"],\n        queued: [\"◌\", \"Yêu cầu đang chờ xử lý\", \"Bạn có thể theo dõi tiến độ trong danh sách công việc.\"],\n        processing: [\"◌\", \"Đang kiểm tra tệp nhạc\", \"Trạng thái lưu tệp sẽ cập nhật khi quá trình kiểm tra hoàn tất.\"],\n        draft: [\"◇\", \"Đã có bản nháp\", \"Kiểm tra thông tin và chi phí dự kiến trước khi xác nhận.\"],\n        awaiting_confirm: [\"◇\", \"Chờ bạn xác nhận\", \"Kiểm tra lại thông tin trước khi tiếp tục.\"],\n        completed: [\"✓\", \"Đã lưu tệp nhạc\", \"Mở Công việc hoặc Công cụ tệp âm thanh để xem kết quả.\"],\n        failed_no_charge: [\"!\", \"Yêu cầu chưa hoàn tất · chưa trừ Xu\", \"Kiểm tra chi tiết công việc trước khi thử lại.\"],\n        cancelled: [\"—\", \"Yêu cầu đã hủy\", \"Mở Công việc để xem thông tin chi tiết.\"],\n        refunded: [\"↺\", \"Đã ghi nhận hoàn Xu\", \"Mở Công việc để xem thông tin hoàn Xu.\"],\n        read_only: [\"i\", \"Chỉ xem thông tin\", \"Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây.\"],\n        disabled: [\"—\", \"Chức năng đang tạm dừng\", \"Hãy thử lại sau.\"]\n      };\n      if (Object.prototype.hasOwnProperty.call(musicUploadStates, status)) {\n        const [icon, titleFallback, textFallback] = musicUploadStates[status];\n        return {\n          icon,\n          title: uiText(`musicUploadUi.state.${status}.title`, titleFallback),\n          text: uiText(`musicUploadUi.state.${status}.body`, textFallback)\n        };\n      }\n      const feature = page.type === \"feature\" ? featureKeyForPage(page, context) : \"\";\n      const draftReady = Boolean(\n        feature && page.action !== \"none\" && context && context.session && context.session.authenticated === true\n        && context.session.csrfReady === true && context.capabilities\n        && context.capabilities[\"workspace-draft-save\"] === true\n        && Array.isArray(context.workspaceDraftFeatures) && context.workspaceDraftFeatures.includes(feature)\n      );\n      if (draftReady) {\n        return {\n          icon: \"◇\",\n          title: uiText(\"musicUploadUi.state.planning.title\", \"Có thể lưu ghi chú; tải tệp chưa bật\"),\n          text: uiText(\"musicUploadUi.state.planning.body\", \"Bạn có thể soạn và lưu ghi chú sử dụng ngay. Việc tải tệp âm thanh lên sẽ mở khi tính năng được bật.\")\n        };\n      }\n      return {\n        icon: \"⌁\",\n        title: uiText(\"musicUploadUi.state.guarded.title\", \"Chức năng tải nhạc chưa sẵn sàng\"),\n        text: uiText(\"musicUploadUi.state.guarded.body\", \"Hiện chưa thể tải tệp âm thanh lên tại trang này. Bạn có thể mở Công cụ tệp âm thanh cho các tệp đã lưu.\")\n      };\n    }\n    const webSupportDesk = [\"support-desk\", \"support-cases\", \"support-case-detail\", \"support-admin\", \"support-admin-case-detail\"].includes(page.layout);\n    if (webSupportDesk && status !== \"guarded\" && status !== \"error\" && status !== \"failed\") {\n",
+      "before_sha256": "647268d7d4048532d7fc1667933b49417e1ee532fee3adcd27b355dc5a323dbb",
+      "after_sha256": "d5f1ba8234a400083a09784408bdc75c90a8368533bcbbc08d9d834d6ac59e24"
+    },
+    {
+      "id": "portal-06",
+      "file": "static/portal/portal.js",
+      "before": "    const docTranslateTask = route === \"/documents/translate\";\n    const docTranslateText = (key, fallback, params) => uiText(`docTranslate.${key}`, fallback, params);\n    // When an external engine is not enabled, the primary form action is a\n    // real, owner-scoped Web draft—not a disabled Bot action. This also makes\n",
+      "after": "    const docTranslateTask = route === \"/documents/translate\";\n    const docTranslateText = (key, fallback, params) => uiText(`docTranslate.${key}`, fallback, params);\n    const musicUploadTask = route === \"/music/upload\";\n    const musicUploadText = (key, fallback, params) => uiText(`musicUploadUi.${key}`, fallback, params);\n    // When an external engine is not enabled, the primary form action is a\n    // real, owner-scoped Web draft—not a disabled Bot action. This also makes\n",
+      "before_sha256": "377d5eafe8e25d0e749285e4e2781ad5d2f551bf68ab629c6a16e25537b9bbd9",
+      "after_sha256": "b88109b7294f98e47c6d3c1b5a12f5d833a256dd094c49320e98d1747b26887e"
+    },
+    {
+      "id": "portal-07",
+      "file": "static/portal/portal.js",
+      "before": "      : musicTask ? musicProductText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : docTranslateTask ? docTranslateText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : (workspaceDraftId ? \"Cập nhật bản nháp Web\" : \"Lưu bản nháp Web\");\n    const formAction = localAuthoringOnly ? localDraftAction : page.action;\n    const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly\n      ? (workspaceDraftId\n        ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-update\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-workspace-draft-id=\"${safeText(workspaceDraftId)}\">${voiceTask ? safeText(voiceUiText(\"draft.update\", \"\")) : imageTask ? safeText(imageUiText(\"draft.update\", \"\")) : musicTask ? safeText(musicProductText(\"draft.update\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.update\", \"Cập nhật bản nháp\")) : \"Cập nhật bản nháp Web\"}</button><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.saveNew\", \"\")) : imageTask ? safeText(imageUiText(\"draft.saveNew\", \"\")) : musicTask ? safeText(musicProductText(\"draft.saveNew\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.saveNew\", \"Lưu thành bản mới\")) : \"Lưu thành bản mới\"}</button>`\n        : `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.save\", \"\")) : imageTask ? safeText(imageUiText(\"draft.save\", \"\")) : musicTask ? safeText(musicProductText(\"draft.save\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.save\", \"Lưu bản nháp\")) : \"Lưu bản nháp Web\"}</button>`)\n      : \"\";\n    const estimateControl = canEstimate && page.action !== \"feature-estimate\"\n      ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"feature-estimate\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"action.estimate\", \"Ước tính Xu\")) : imageTask ? safeText(imageUiText(\"action.estimate\", \"\")) : musicTask ? safeText(musicProductText(\"action.estimate\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.estimate\", \"Xem chi phí dự kiến\")) : \"Ước tính Xu\"}</button>`\n      : \"\";\n    const executionReady = featureConfirmExecutionReady(page, context);\n",
+      "after": "      : musicTask ? musicProductText(workspaceDraftId ? \"draft.update\" : \"draft.save\", \"Lưu bản nháp\")\n      : docTranslateTask ? docTranslateText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : musicUploadTask ? musicUploadText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : (workspaceDraftId ? \"Cập nhật bản nháp Web\" : \"Lưu bản nháp Web\");\n    const formAction = localAuthoringOnly ? localDraftAction : page.action;\n    const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly\n      ? (workspaceDraftId\n        ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-update\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-workspace-draft-id=\"${safeText(workspaceDraftId)}\">${voiceTask ? safeText(voiceUiText(\"draft.update\", \"\")) : imageTask ? safeText(imageUiText(\"draft.update\", \"\")) : musicTask ? safeText(musicProductText(\"draft.update\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.update\", \"Cập nhật bản nháp\")) : musicUploadTask ? safeText(musicUploadText(\"draft.update\", \"Cập nhật bản nháp\")) : \"Cập nhật bản nháp Web\"}</button><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.saveNew\", \"\")) : imageTask ? safeText(imageUiText(\"draft.saveNew\", \"\")) : musicTask ? safeText(musicProductText(\"draft.saveNew\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.saveNew\", \"Lưu thành bản mới\")) : musicUploadTask ? safeText(musicUploadText(\"draft.saveNew\", \"Lưu thành bản mới\")) : \"Lưu thành bản mới\"}</button>`\n        : `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.save\", \"\")) : imageTask ? safeText(imageUiText(\"draft.save\", \"\")) : musicTask ? safeText(musicProductText(\"draft.save\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.save\", \"Lưu bản nháp\")) : musicUploadTask ? safeText(musicUploadText(\"draft.save\", \"Lưu bản nháp\")) : \"Lưu bản nháp Web\"}</button>`)\n      : \"\";\n    const estimateControl = canEstimate && page.action !== \"feature-estimate\"\n      ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"feature-estimate\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"action.estimate\", \"Ước tính Xu\")) : imageTask ? safeText(imageUiText(\"action.estimate\", \"\")) : musicTask ? safeText(musicProductText(\"action.estimate\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.estimate\", \"Xem chi phí dự kiến\")) : musicUploadTask ? safeText(musicUploadText(\"action.estimate\", \"Xem chi phí dự kiến\")) : \"Ước tính Xu\"}</button>`\n      : \"\";\n    const executionReady = featureConfirmExecutionReady(page, context);\n",
+      "before_sha256": "909e8398eeae9165494fb4f4f068c61753f249203291d92f3a1b3eb60ac1ff52",
+      "after_sha256": "9003090b740cf571ccd2ec2077195f5550fe6ffd4bc32a8ca9caa07dbec87a8e"
+    },
+    {
+      "id": "portal-08",
+      "file": "static/portal/portal.js",
+      "before": "    const confirmControl = hasFreshEstimate\n      ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible\n        ? `<button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"feature-confirm\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-portal-confirm=\"${voiceTask ? safeText(voiceFormText(\"action.confirmPrompt\", \"\")) : imageTask ? safeText(imageUiText(\"action.confirmPrompt\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirmPrompt\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?\")) : \"Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định.\"}\">${voiceTask ? safeText(voiceFormText(\"action.confirm\", \"Xác nhận chạy\")) : imageTask ? safeText(imageUiText(\"action.confirm\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirm\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirm\", \"Xác nhận dịch\")) : \"Xác nhận chạy\"}</button>`\n        : `<span class=\"portal-flow-note\" role=\"status\">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"Chưa thể xác nhận khi báo giá chưa rõ.\")) : docTranslateTask ? safeText(docTranslateText(\"action.waiting\", \"Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.\")) : \"Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu.\"}</span>`)\n      : \"\";\n    const flowControls = estimateControl || confirmControl ? `<div class=\"portal-flow-actions\">${estimateControl}${confirmControl}</div>` : \"\";\n    const fieldValues = { ...(flow && flow.input && typeof flow.input === \"object\" ? flow.input : {}), ...transientFormValues(route) };\n    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText(\"action.continue\", \"Tiếp tục\") : voiceTask ? voiceUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : imageTask ? imageUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : musicTask ? musicProductText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : docTranslateTask ? docTranslateText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : (page.actionLabel || \"Tiếp tục\"));\n    const primaryDisabled = localAuthoringOnly || enabled ? \"\" : ` disabled title=\"${safeText(voiceTask ? voiceFormText(\"form.guarded\", reason) : imageTask ? imageUiText(\"form.guarded\", reason) : reason)}\"`;\n    const boundary = classifyPageBoundary(page, context);\n",
+      "after": "    const confirmControl = hasFreshEstimate\n      ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible\n        ? `<button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"feature-confirm\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-portal-confirm=\"${voiceTask ? safeText(voiceFormText(\"action.confirmPrompt\", \"\")) : imageTask ? safeText(imageUiText(\"action.confirmPrompt\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirmPrompt\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?\")) : musicUploadTask ? safeText(musicUploadText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu tải nhạc theo thông tin đã kiểm tra?\")) : \"Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định.\"}\">${voiceTask ? safeText(voiceFormText(\"action.confirm\", \"Xác nhận chạy\")) : imageTask ? safeText(imageUiText(\"action.confirm\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirm\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirm\", \"Xác nhận dịch\")) : musicUploadTask ? safeText(musicUploadText(\"action.confirm\", \"Xác nhận tải nhạc\")) : \"Xác nhận chạy\"}</button>`\n        : `<span class=\"portal-flow-note\" role=\"status\">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"Chưa thể xác nhận khi báo giá chưa rõ.\")) : docTranslateTask ? safeText(docTranslateText(\"action.waiting\", \"Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.\")) : musicUploadTask ? safeText(musicUploadText(\"action.waiting\", \"Đã có ước tính nhưng hiện chưa thể tải tệp nhạc lên. Hãy thử lại sau.\")) : \"Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu.\"}</span>`)\n      : \"\";\n    const flowControls = estimateControl || confirmControl ? `<div class=\"portal-flow-actions\">${estimateControl}${confirmControl}</div>` : \"\";\n    const fieldValues = { ...(flow && flow.input && typeof flow.input === \"object\" ? flow.input : {}), ...transientFormValues(route) };\n    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText(\"action.continue\", \"Tiếp tục\") : voiceTask ? voiceUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : imageTask ? imageUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : musicTask ? musicProductText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : docTranslateTask ? docTranslateText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : musicUploadTask ? musicUploadText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : (page.actionLabel || \"Tiếp tục\"));\n    const primaryDisabled = localAuthoringOnly || enabled ? \"\" : ` disabled title=\"${safeText(voiceTask ? voiceFormText(\"form.guarded\", reason) : imageTask ? imageUiText(\"form.guarded\", reason) : reason)}\"`;\n    const boundary = classifyPageBoundary(page, context);\n",
+      "before_sha256": "fcf561d46fb32d100b09594de5bfca6a102a2cb7b40e8bb4e0a79a8ae75d3b01",
+      "after_sha256": "1d64bcd64f9da201fee9a5efac17691ddee9e149474cb4a75690c809184f0052"
+    },
+    {
+      "id": "portal-09",
+      "file": "static/portal/portal.js",
+      "before": "      boundaryNotice = `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"web_planning\"><strong>Không gian Kế hoạch Web:</strong> Đây là công cụ lập kế hoạch, kịch bản và lưu trữ bản nháp trên Web. Không trừ Xu khi soạn thảo.</div>`;\n    } else if (boundary === \"runtime_generator\") {\n      boundaryNotice = musicTask\n        ? \"\"\n        : executionReady\n",
+      "after": "      boundaryNotice = `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"web_planning\"><strong>Không gian Kế hoạch Web:</strong> Đây là công cụ lập kế hoạch, kịch bản và lưu trữ bản nháp trên Web. Không trừ Xu khi soạn thảo.</div>`;\n    } else if (boundary === \"runtime_generator\") {\n      boundaryNotice = (musicTask || musicUploadTask)\n        ? \"\"\n        : executionReady\n",
+      "before_sha256": "b0c941df65f745817b73c7c0f5069836da0cc37495c660f037f8c22c6ea96159",
+      "after_sha256": "b59013739cfcc35cb002d683c3b67515793397506a6c3d162d915219282bc556"
+    },
+    {
+      "id": "portal-10",
+      "file": "static/portal/portal.js",
+      "before": "          };\n        })\n        : page.fields;\n    const musicMode = musicTask ? musicProductRouteMode(route) : \"\";\n    const musicStatus = musicTask ? `<p class=\"portal-form-note portal-music-product-state\" data-music-product-state role=\"status\" aria-live=\"polite\">${safeText(musicProductText(musicMode === \"song\" ? \"state.song\" : \"state.background\", \"Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ.\"))}</p>` : \"\";\n",
+      "after": "          };\n        })\n        : musicUploadTask\n          ? (Array.isArray(page.fields) ? page.fields : []).map((field) => {\n            const name = String(field.name || \"\");\n            return {\n              ...field,\n              labelKey: `musicUploadUi.field.${name}.label`,\n              placeholderKey: field.placeholder ? `musicUploadUi.field.${name}.placeholder` : undefined,\n              helpKey: field.help ? `musicUploadUi.field.${name}.help` : undefined,\n              stagedHelpKey: field.type === \"file\" ? \"musicUploadUi.form.staged\" : undefined,\n              disabled: field.disabled === true || (field.type === \"file\" && !enabled)\n            };\n          })\n          : page.fields;\n    const musicMode = musicTask ? musicProductRouteMode(route) : \"\";\n    const musicStatus = musicTask ? `<p class=\"portal-form-note portal-music-product-state\" data-music-product-state role=\"status\" aria-live=\"polite\">${safeText(musicProductText(musicMode === \"song\" ? \"state.song\" : \"state.background\", \"Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ.\"))}</p>` : \"\";\n",
+      "before_sha256": "d5946583f559d1bf7d4765831e0d812d71caacc85b431c9c1a022b757ba4446b",
+      "after_sha256": "876facac9e46b2b471d150bb46be03f5df750b87faeb456070022a970f92892d"
+    },
+    {
+      "id": "portal-11",
+      "file": "static/portal/portal.js",
+      "before": "      return `<section class=\"portal-music-request-review\" data-music-request-review aria-labelledby=\"music-request-review-title\"><h3 id=\"music-request-review-title\">${safeText(musicCopy(\"review.title\", \"Kiểm tra yêu cầu\"))}</h3><p>${safeText(musicCopy(\"review.note\", \"Các lựa chọn đã gửi để nhận báo giá này.\"))}</p><dl>${rows.join(\"\")}</dl><div class=\"portal-music-review-brief\"><strong>${safeText(musicCopy(\"field.brief.label\", \"Mô tả âm nhạc\"))}</strong><p class=\"portal-music-review-text\" data-music-review-brief>${safeText(input.brief)}</p></div>${lyricsMarkup}</section>`;\n    })();\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${page.layout === \"auth\" ? \"Thông tin xác thực\" : musicTask ? safeText(musicCopy(musicMode === \"song\" ? \"form.songTitle\" : \"form.backgroundTitle\", \"Chuẩn bị yêu cầu âm nhạc\")) : docTranslateTask ? safeText(docTranslateText(\"form.title\", \"Yêu cầu dịch tài liệu\")) : \"Chuẩn bị yêu cầu\"}</h2><p class=\"portal-card-subtitle\">${musicTask ? safeText(enabled ? musicCopy(\"form.integrationReady\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draft\", \"\") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.ready\", \"Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draft\", \"Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.\") : reason)) : (enabled ? \"Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI.\" : (workspaceDraftEnabled ? \"Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng.\" : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>\n      ${boundaryNotice}\n      <form class=\"portal-form\" id=\"${safeText(formId)}\" data-portal-form data-portal-action=\"${safeText(formAction)}\" data-portal-route=\"${safeText(route)}\"${musicTask ? ` data-music-product-form=\"${safeText(musicMode)}\" data-music-product-enabled=\"${formFieldsEnabled ? \"true\" : \"false\"}\"` : \"\"}${workspaceDraftId ? ` data-workspace-draft-id=\"${safeText(workspaceDraftId)}\"` : \"\"} novalidate>${renderFields(genericFields, formFieldsEnabled, context, fieldValues)}${musicStatus}\n        <div class=\"portal-form-footer\"><span class=\"portal-form-note\">${musicTask ? safeText(enabled ? musicCopy(\"form.processingNote\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draftNote\", \"\") : musicCopy(\"form.guardedNote\", \"\"))) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.readyNote\", \"Kiểm tra thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draftNote\", \"Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.\") : docTranslateText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng này sẵn sàng.\"))) : (enabled ? \"Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency.\" : (workspaceDraftEnabled ? \"Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider.\" : \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\"))}</span>${musicTask ? `<span class=\"portal-form-note portal-music-quote-freshness\" data-music-quote-freshness hidden role=\"status\" aria-live=\"polite\"></span>` : \"\"}\n          ${workspaceDraftControl}<button class=\"portal-button portal-button--primary\" type=\"submit\"${primaryDisabled}>${safeText(primaryActionLabel)}</button>\n        </div>\n",
+      "after": "      return `<section class=\"portal-music-request-review\" data-music-request-review aria-labelledby=\"music-request-review-title\"><h3 id=\"music-request-review-title\">${safeText(musicCopy(\"review.title\", \"Kiểm tra yêu cầu\"))}</h3><p>${safeText(musicCopy(\"review.note\", \"Các lựa chọn đã gửi để nhận báo giá này.\"))}</p><dl>${rows.join(\"\")}</dl><div class=\"portal-music-review-brief\"><strong>${safeText(musicCopy(\"field.brief.label\", \"Mô tả âm nhạc\"))}</strong><p class=\"portal-music-review-text\" data-music-review-brief>${safeText(input.brief)}</p></div>${lyricsMarkup}</section>`;\n    })();\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${page.layout === \"auth\" ? \"Thông tin xác thực\" : musicTask ? safeText(musicCopy(musicMode === \"song\" ? \"form.songTitle\" : \"form.backgroundTitle\", \"Chuẩn bị yêu cầu âm nhạc\")) : docTranslateTask ? safeText(docTranslateText(\"form.title\", \"Yêu cầu dịch tài liệu\")) : musicUploadTask ? safeText(musicUploadText(\"form.title\", \"Tải nhạc riêng tư\")) : \"Chuẩn bị yêu cầu\"}</h2><p class=\"portal-card-subtitle\">${musicTask ? safeText(enabled ? musicCopy(\"form.integrationReady\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draft\", \"\") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.ready\", \"Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draft\", \"Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.\") : reason)) : musicUploadTask ? safeText(enabled ? musicUploadText(\"form.ready\", \"Chọn tệp âm thanh và ghi chú trước khi tiếp tục.\") : (workspaceDraftEnabled ? musicUploadText(\"form.draft\", \"Bạn có thể lưu ghi chú cho tệp nhạc; chức năng tải tệp hiện chưa sẵn sàng.\") : reason)) : (enabled ? \"Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI.\" : (workspaceDraftEnabled ? \"Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng.\" : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>\n      ${boundaryNotice}\n      <form class=\"portal-form\" id=\"${safeText(formId)}\" data-portal-form data-portal-action=\"${safeText(formAction)}\" data-portal-route=\"${safeText(route)}\"${musicTask ? ` data-music-product-form=\"${safeText(musicMode)}\" data-music-product-enabled=\"${formFieldsEnabled ? \"true\" : \"false\"}\"` : \"\"}${workspaceDraftId ? ` data-workspace-draft-id=\"${safeText(workspaceDraftId)}\"` : \"\"} novalidate>${renderFields(genericFields, formFieldsEnabled, context, fieldValues)}${musicStatus}\n        <div class=\"portal-form-footer\"><span class=\"portal-form-note\">${musicTask ? safeText(enabled ? musicCopy(\"form.processingNote\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draftNote\", \"\") : musicCopy(\"form.guardedNote\", \"\"))) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.readyNote\", \"Kiểm tra thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draftNote\", \"Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.\") : docTranslateText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng này sẵn sàng.\"))) : musicUploadTask ? safeText(enabled ? musicUploadText(\"form.readyNote\", \"Kiểm tra tệp âm thanh và thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? musicUploadText(\"form.draftNote\", \"Bản nháp chỉ lưu thông tin bạn nhập, không giữ tệp đã chọn và chưa tải tệp lên.\") : musicUploadText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng tải nhạc sẵn sàng.\"))) : (enabled ? \"Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency.\" : (workspaceDraftEnabled ? \"Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider.\" : \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\"))}</span>${musicTask ? `<span class=\"portal-form-note portal-music-quote-freshness\" data-music-quote-freshness hidden role=\"status\" aria-live=\"polite\"></span>` : \"\"}\n          ${workspaceDraftControl}<button class=\"portal-button portal-button--primary\" type=\"submit\"${primaryDisabled}>${safeText(primaryActionLabel)}</button>\n        </div>\n",
+      "before_sha256": "ffbdd597ea3641f3c0fd733748baaf6c59f910a283cdea88fe85914c56eb49a1",
+      "after_sha256": "2a5e1b9699cd528d6f68359e7d8a95412a606e45a54b46b456bece2c2433375b"
+    },
+    {
+      "id": "portal-12",
+      "file": "static/portal/portal.js",
+      "before": "    if ([\"/image/upscale\", \"/image/transform\"].includes(route)) return mediaOperationText(\"section.image\", \"\");\n    if (route === \"/music/sfx\") return mediaOperationText(\"section.audio\", \"\");\n    if (route === \"/music/create\" || route === \"/music/song\") return musicProductText(\"kicker\", \"KHÔNG GIAN TẠO ÂM NHẠC\");\n    if (route.startsWith(\"/voice/\")) return voiceUiText(\"section\", \"GIỌNG NÓI\");\n    if (route === \"/voice-studio\" || route === \"/voice-studio/new\" || route.startsWith(\"/voice-studio/\")) return voiceStudioText(\"intro.kicker\", \"\");\n",
+      "after": "    if ([\"/image/upscale\", \"/image/transform\"].includes(route)) return mediaOperationText(\"section.image\", \"\");\n    if (route === \"/music/sfx\") return mediaOperationText(\"section.audio\", \"\");\n    if (route === \"/music/create\" || route === \"/music/song\" || route === \"/music/upload\") return musicProductText(\"kicker\", \"KHÔNG GIAN TẠO ÂM NHẠC\");\n    if (route.startsWith(\"/voice/\")) return voiceUiText(\"section\", \"GIỌNG NÓI\");\n    if (route === \"/voice-studio\" || route === \"/voice-studio/new\" || route.startsWith(\"/voice-studio/\")) return voiceStudioText(\"intro.kicker\", \"\");\n",
+      "before_sha256": "32097d66ea997ad429fc6e12633f1251ae1e737e9bac130b879eefd0943bb04a",
+      "after_sha256": "1c67cc18bf0bb30f8d1d65b60cd3c5b6dba71182ec86b4bde9eca213ee28f18b"
+    },
+    {
+      "id": "portal-13",
+      "file": "static/portal/portal.js",
+      "before": "      return `<section class=\"portal-card portal-card-pad\" data-feature-bot-handoff><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(uiText(\"docTranslate.handoff.navigation\", \"Tiếp tục công việc\"))}</h2></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--primary\" href=\"/projects\">${safeText(uiText(\"docTranslate.handoff.projects\", \"Mở Dự án\"))}</a></div>${docTranslateCompanion}</section>`;\n    }\n    const title = flowGuarded ? handoffText(\"guardedTitle\", \"Integration đang được bảo vệ\") : handoffText(\"engineTitle\", \"Engine Web chưa bật\");\n    const explanation = flowGuarded\n",
+      "after": "      return `<section class=\"portal-card portal-card-pad\" data-feature-bot-handoff><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(uiText(\"docTranslate.handoff.navigation\", \"Tiếp tục công việc\"))}</h2></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--primary\" href=\"/projects\">${safeText(uiText(\"docTranslate.handoff.projects\", \"Mở Dự án\"))}</a></div>${docTranslateCompanion}</section>`;\n    }\n    if (normalizePath(page.routePath || page.path) === \"/music/upload\") {\n      const musicUploadCompanion = botUrl\n        ? `<div class=\"portal-form-footer\"><span class=\"portal-form-note\">${safeText(uiText(\"musicUploadUi.handoff.telegramNote\", \"Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tệp âm thanh hay ghi chú đang nhập.\"))}</span><a class=\"portal-button portal-button--quiet\" href=\"${safeText(botUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">${safeText(uiText(\"musicUploadUi.handoff.telegram\", \"Mở Telegram\"))}</a><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"copy-bot-companion-command\" data-copy-text=\"${safeText(handoffCommand)}\">${safeText(uiText(\"musicUploadUi.handoff.command\", \"Sao chép lệnh âm nhạc\"))}</button></div>`\n        : \"\";\n      return `<section class=\"portal-card portal-card-pad\" data-feature-bot-handoff><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(uiText(\"musicUploadUi.handoff.navigation\", \"Tiếp tục công việc\"))}</h2></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--primary\" href=\"/audio/assets\">${safeText(uiText(\"musicUploadUi.handoff.audioAssets\", \"Mở công cụ tệp âm thanh\"))}</a><a class=\"portal-button portal-button--quiet\" href=\"/projects\">${safeText(uiText(\"musicUploadUi.handoff.projects\", \"Mở Dự án\"))}</a></div>${musicUploadCompanion}</section>`;\n    }\n    const title = flowGuarded ? handoffText(\"guardedTitle\", \"Integration đang được bảo vệ\") : handoffText(\"engineTitle\", \"Engine Web chưa bật\");\n    const explanation = flowGuarded\n",
+      "before_sha256": "5badf5e497bcf81732fd2920c05df910028c36b626421ae38b72d179b37d0152",
+      "after_sha256": "fdcbaba2aa79298242809ce7f7fa91e575de618468c2fc561f4acf0902be7821"
+    },
+    {
+      "id": "portal-14",
+      "file": "static/portal/portal.js",
+      "before": "    const musicTask = [\"/music/create\", \"/music/song\"].includes(String(route || \"\").split(\"?\")[0].replace(/\\/$/, \"\") || \"/\");\n    const docTranslateTask = Boolean(route && normalizePath(route) === \"/documents/translate\");\n    const subtitleStudioCompanion = renderSubtitleStudioCompanionLink(page);\n    const flow = context.featureFlows && context.featureFlows[route];\n    const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : (route === \"/documents/translate\" || (route && normalizePath(route) === \"/documents/translate\")) && flow ? renderDocumentTranslateFlow(flow, route) : flow\n      ? `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(flow.message || \"Core Bridge đã cập nhật trạng thái.\")}</h3><p>Trạng thái canonical: ${safeText(STATE_LABELS[flow.status] || flow.status || \"guarded\")}. ${flow.status === \"completed\" ? \"Output chỉ được cấp qua asset đã xác minh.\" : \"Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ.\"}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`\n      : renderEmpty(videoTask ? uiText(\"videoUi.output.empty\", \"Chưa có kết quả video\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.empty\" : \"output.empty\", \"Chưa có kết quả\") : musicTask ? musicProductText(\"output.empty\", \"Chưa có kết quả\") : docTranslateTask ? uiText(\"docTranslate.output.empty\", \"Chưa có kết quả dịch\") : \"Chờ Engine Web hoặc integration tùy chọn\", videoTask ? uiText(\"videoUi.output.waiting\", \"\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.waiting\" : \"output.waiting\", \"\") : musicTask ? musicProductText(\"output.waiting\", \"\") : docTranslateTask ? uiText(\"docTranslate.output.waiting\", \"Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.\") : \"Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.\", \"○\");\n    const voiceVault = page.path === \"/voice/saved\" ? renderVoiceVault(context) : \"\";\n    const interactiveWorkbench = videoTask || musicTask ? \"\" : renderInteractiveFeatureWorkbench(page, context);\n",
+      "after": "    const musicTask = [\"/music/create\", \"/music/song\"].includes(String(route || \"\").split(\"?\")[0].replace(/\\/$/, \"\") || \"/\");\n    const docTranslateTask = Boolean(route && normalizePath(route) === \"/documents/translate\");\n    const musicUploadTask = Boolean(route && normalizePath(route) === \"/music/upload\");\n    const subtitleStudioCompanion = renderSubtitleStudioCompanionLink(page);\n    const flow = context.featureFlows && context.featureFlows[route];\n    const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : (route === \"/documents/translate\" || (route && normalizePath(route) === \"/documents/translate\")) && flow ? renderDocumentTranslateFlow(flow, route) : flow\n      ? `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(flow.message || \"Core Bridge đã cập nhật trạng thái.\")}</h3><p>Trạng thái canonical: ${safeText(STATE_LABELS[flow.status] || flow.status || \"guarded\")}. ${flow.status === \"completed\" ? \"Output chỉ được cấp qua asset đã xác minh.\" : \"Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ.\"}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`\n      : renderEmpty(videoTask ? uiText(\"videoUi.output.empty\", \"Chưa có kết quả video\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.empty\" : \"output.empty\", \"Chưa có kết quả\") : musicTask ? musicProductText(\"output.empty\", \"Chưa có kết quả\") : docTranslateTask ? uiText(\"docTranslate.output.empty\", \"Chưa có kết quả dịch\") : musicUploadTask ? uiText(\"musicUploadUi.output.empty\", \"Chưa có tệp nhạc được gửi\") : \"Chờ Engine Web hoặc integration tùy chọn\", videoTask ? uiText(\"videoUi.output.waiting\", \"\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.waiting\" : \"output.waiting\", \"\") : musicTask ? musicProductText(\"output.waiting\", \"\") : docTranslateTask ? uiText(\"docTranslate.output.waiting\", \"Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.\") : musicUploadTask ? uiText(\"musicUploadUi.output.waiting\", \"Tệp âm thanh sau khi kiểm tra hợp lệ sẽ xuất hiện tại đây. Để kiểm tra hoặc chuyển đổi tệp âm thanh đã lưu, hãy mở Công cụ tệp âm thanh.\") : \"Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.\", \"○\");\n    const voiceVault = page.path === \"/voice/saved\" ? renderVoiceVault(context) : \"\";\n    const interactiveWorkbench = videoTask || musicTask ? \"\" : renderInteractiveFeatureWorkbench(page, context);\n",
+      "before_sha256": "eec01be3f591e25dc1dc52cbee27728b9d2655624b54f6d0b42d5ab6193d932c",
+      "after_sha256": "5236d1454b21e18cf72f838e1d716d751df0b0d057c312f42b8515f8ea8bf967"
+    },
+    {
+      "id": "portal-15",
+      "file": "static/portal/portal.js",
+      "before": "    const previousFormCollapsed = Boolean(voiceTask && flow && flow.phase === \"confirm\" && FEATURE_TRACKING_JOB_STATES.has(flow.status));\n    const visibleForm = previousFormCollapsed ? `<details class=\"portal-voice-task-form\" data-voice-task-form><summary>${safeText(voiceUiText(\"flow.form\", \"Biểu mẫu giọng đọc\"))}</summary>${formContent}</details>` : formContent;\n    const outputTitle = videoTask ? safeText(uiText(\"videoUi.output.title\", \"\")) : voiceTask ? safeText(voiceUiText(\"output.title\", \"\")) : musicTask ? safeText(musicProductText(\"output.title\", \"Kết quả và trạng thái\")) : docTranslateTask ? safeText(uiText(\"docTranslate.output.title\", \"Kết quả dịch\")) : \"Output & trạng thái\";\n    const outputSubtitle = videoTask || voiceTask || docTranslateTask ? \"\" : musicTask ? safeText(musicProductText(\"output.subtitle\", \"Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.\")) : \"Không tạo text, media, transcript hoặc file giả để thay thế engine thật.\";\n    const outputSection = musicTask && !(flow && typeof flow === \"object\" && !Array.isArray(flow) && Object.keys(flow).length > 0) ? \"\" : `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${outputTitle}</h2>${outputSubtitle ? `<p class=\"portal-card-subtitle\">${outputSubtitle}</p>` : \"\"}</div>${voiceTask ? \"\" : badge((flow && flow.status) || stateFor(page, context))}</div>${flowOutput}</section>`;\n    return `<article class=\"portal-page${videoTask ? \" portal-feature-workspace--video-task\" : voiceTask ? \" portal-feature-workspace--voice-task\" : musicTask ? \" portal-feature-workspace--music-task\" : docTranslateTask ? \" portal-document-translate\" : \"\"}\">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? \"\" : `<div class=\"portal-status-grid\">${renderStatusCard(page, context)}${docTranslateTask ? \"\" : renderSummary(page, context)}</div>`}\n      ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : \"\"}\n      <div class=\"portal-work-grid\"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask ? \"\" : `<aside class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">Tích hợp an toàn</h2><p class=\"portal-card-subtitle\">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>\n      ${voiceVault}${videoTask || voiceTask || musicTask ? \"\" : renderFeatureBotHandoff(page, context, flow)}${flowFirst ? \"\" : outputSection}</article>`;\n  }\n",
+      "after": "    const previousFormCollapsed = Boolean(voiceTask && flow && flow.phase === \"confirm\" && FEATURE_TRACKING_JOB_STATES.has(flow.status));\n    const visibleForm = previousFormCollapsed ? `<details class=\"portal-voice-task-form\" data-voice-task-form><summary>${safeText(voiceUiText(\"flow.form\", \"Biểu mẫu giọng đọc\"))}</summary>${formContent}</details>` : formContent;\n    const outputTitle = videoTask ? safeText(uiText(\"videoUi.output.title\", \"\")) : voiceTask ? safeText(voiceUiText(\"output.title\", \"\")) : musicTask ? safeText(musicProductText(\"output.title\", \"Kết quả và trạng thái\")) : docTranslateTask ? safeText(uiText(\"docTranslate.output.title\", \"Kết quả dịch\")) : musicUploadTask ? safeText(uiText(\"musicUploadUi.output.title\", \"Trạng thái tải nhạc\")) : \"Output & trạng thái\";\n    const outputSubtitle = videoTask || voiceTask || docTranslateTask || musicUploadTask ? \"\" : musicTask ? safeText(musicProductText(\"output.subtitle\", \"Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.\")) : \"Không tạo text, media, transcript hoặc file giả để thay thế engine thật.\";\n    const outputSection = musicTask && !(flow && typeof flow === \"object\" && !Array.isArray(flow) && Object.keys(flow).length > 0) ? \"\" : `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${outputTitle}</h2>${outputSubtitle ? `<p class=\"portal-card-subtitle\">${outputSubtitle}</p>` : \"\"}</div>${voiceTask ? \"\" : badge((flow && flow.status) || stateFor(page, context))}</div>${flowOutput}</section>`;\n    return `<article class=\"portal-page${videoTask ? \" portal-feature-workspace--video-task\" : voiceTask ? \" portal-feature-workspace--voice-task\" : musicTask ? \" portal-feature-workspace--music-task\" : docTranslateTask ? \" portal-document-translate\" : musicUploadTask ? \" portal-music-upload\" : \"\"}\">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? \"\" : `<div class=\"portal-status-grid\">${renderStatusCard(page, context)}${docTranslateTask || musicUploadTask ? \"\" : renderSummary(page, context)}</div>`}\n      ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : \"\"}\n      <div class=\"portal-work-grid\"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask || musicUploadTask ? \"\" : `<aside class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">Tích hợp an toàn</h2><p class=\"portal-card-subtitle\">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>\n      ${voiceVault}${videoTask || voiceTask || musicTask ? \"\" : renderFeatureBotHandoff(page, context, flow)}${flowFirst ? \"\" : outputSection}</article>`;\n  }\n",
+      "before_sha256": "f1dc4de639ec2e03d91ad0cb8e27fa27093ca06fc58db1f7e70e5883d928eb9b",
+      "after_sha256": "037d6f74252e8e56045ea8abb713b39fe274f2dd3659690aae77956e22a58d77"
+    },
+    {
+      "id": "portal-16",
+      "file": "static/portal/portal.js",
+      "before": "          { labelKey: \"assistant.action.voice\", label: \"Giọng đọc\", route: \"/voice/tts\" },\n          { labelKey: \"assistant.action.subdub\", label: \"SubDub\", route: \"/subtitle\" },\n          { labelKey: \"assistant.action.music\", label: \"Âm nhạc\", route: \"/music/direction\" },\n          { labelKey: \"assistant.action.plans\", label: \"Gói dịch vụ\", route: \"/pricing\" },\n          { labelKey: \"assistant.action.pricing\", label: \"Bảng giá\", route: \"/pricing\" }\n",
+      "after": "          { labelKey: \"assistant.action.voice\", label: \"Giọng đọc\", route: \"/voice/tts\" },\n          { labelKey: \"assistant.action.subdub\", label: \"SubDub\", route: \"/subtitle\" },\n          { labelKey: \"assistant.action.music\", label: \"Âm nhạc\", route: \"/music\" },\n          { labelKey: \"assistant.action.plans\", label: \"Gói dịch vụ\", route: \"/pricing\" },\n          { labelKey: \"assistant.action.pricing\", label: \"Bảng giá\", route: \"/pricing\" }\n",
+      "before_sha256": "d15c76a87039ce064391bf5abbe9f7001dd2e91e8ae7ea361a159b2c57f2c210",
+      "after_sha256": "34faaba95084eb07c2c84e3c8fe59050fee8880eb1a5addbf759160fd1b47ebe"
+    },
+    {
+      "id": "portal-17",
+      "file": "static/portal/portal.js",
+      "before": "  let copilotSessionToken = \"\";\n  let copilotDraftInput = \"\";\n\n  function executeCopilotQuery(query, context) {\n",
+      "after": "  let copilotSessionToken = \"\";\n  let copilotDraftInput = \"\";\n\n  function copilotReplyText(key, fallback, params) {\n    return uiText(`assistantReply.${key}`, fallback, params);\n  }\n\n  function executeCopilotQuery(query, context) {\n",
+      "before_sha256": "0c3b33ba817f721c08237445ecc0833bd7a22f5d414ba475bc124a3cdfb14451",
+      "after_sha256": "e6d8f1ba684735e6808d4c433f2f22cfd43787aa2013a8ad09f18adb21ad2fb1"
+    },
+    {
+      "id": "portal-18",
+      "file": "static/portal/portal.js",
+      "before": "    const hasBalance = wallet && typeof wallet.balance_xu === \"number\";\n    const balanceXu = hasBalance ? wallet.balance_xu : null;\n\n    let replyText = \"\";\n    let replyActions = [];\n    let autoNavigateRoute = null;\n\n    // 1. Prompt Generation Requests\n    if (q.startsWith(\"tạo prompt\") || q.startsWith(\"tao prompt\") || q.startsWith(\"viết prompt\") || q.startsWith(\"viet prompt\") || q.includes(\"prompt cho\") || q.includes(\"prompt video\") || q.includes(\"prompt ảnh\") || q.includes(\"prompt anh\")) {\n      const topic = rawQuery.replace(/^(tạo prompt|tao prompt|viết prompt|viet prompt|prompt cho|prompt video|prompt ảnh|prompt anh)\\s*/i, \"\").trim() || \"sản phẩm thương mại\";\n      const isVideo = q.includes(\"video\") || q.includes(\"clip\") || q.includes(\"reels\") || q.includes(\"tiktok\");\n      \n      if (isVideo) {\n        const viPrompt = `Video quảng cáo ngắn cho ${topic}, phong cách điện ảnh cao cấp, ánh sáng studio sang trọng, góc máy slow motion 4K, nhịp dựng hiện đại hấp dẫn người xem, kết thúc với lời kêu gọi hành động (CTA) ấn tượng.`;\n        const enPrompt = `Cinematic 4K commercial video for ${topic}, hyper-realistic studio lighting, dramatic slow motion camera pan, professional color grading, trending product showcase, 9:16 aspect ratio, ultra-detailed.`;\n        \n        replyText = `🎬 <strong>Prompt Video AI Đã Tạo Sẵn:</strong><br/><br/><strong>Tiếng Việt:</strong><br/><code>${safeText(viPrompt)}</code><br/><br/><strong>English (cho AI Engine):</strong><br/><code>${safeText(enPrompt)}</code><br/><br/>👉 <em>Bấm nút bên dưới để tự động dán prompt vào Studio Tạo Video!</em>`;\n        replyActions = [\n          { label: \"📋 Dán vào ô Prompt trên trang\", insertPrompt: enPrompt },\n          { label: \"🎬 Mở Studio Video\", route: \"/video/product\" }\n        ];\n      } else {\n        const viPrompt = `Ảnh chụp thương mại sản phẩm ${topic}, ánh sáng mềm tự nhiên, nền tối giản sạch sẽ, độ phân giải 4K sắc nét từng chi tiết, phong cách chụp tạp chí chuyên nghiệp.`;\n        const enPrompt = `High-end commercial photography of ${topic}, soft diffused studio lighting, minimalist clean background, 8k resolution, photorealistic, sharp focus, award-winning product photo.`;\n        \n        replyText = `🖼 <strong>Prompt Ảnh AI Đã Tạo Sẵn:</strong><br/><br/><strong>Tiếng Việt:</strong><br/><code>${safeText(viPrompt)}</code><br/><br/><strong>English (cho Flux/SDXL):</strong><br/><code>${safeText(enPrompt)}</code><br/><br/>👉 <em>Bấm nút bên dưới để tự động dán prompt vào Studio Tạo Ảnh!</em>`;\n        replyActions = [\n          { label: \"📋 Dán vào ô Prompt trên trang\", insertPrompt: enPrompt },\n          { label: \"🖼 Mở Studio Tạo Ảnh\", route: \"/image/create\" }\n        ];\n      }\n    }\n    // 2. Nạp Xu / PayOS / VietQR / Thanh toán\n    else if (q.includes(\"nạp\") || q.includes(\"mua xu\") || q.includes(\"payos\") || q.includes(\"vietqr\") || q.includes(\"tiền\") || q.includes(\"ngân hàng\") || q.includes(\"acb\") || q.includes(\"thanh toán\")) {\n      replyText = `💳 <strong>Cổng Nạp Xu Tự Động PayOS & VietQR 5s:</strong><br/>\n• Tỷ lệ quy đổi chuẩn: <strong>100 VNĐ = 1 Xu</strong>.<br/>\n• Thông tin thanh toán chỉ xuất hiện trong checkout hoặc phản hồi canonical; Web không công bố tài khoản hay QR tĩnh.<br/>\n• <strong>Các gói nạp & Khuyến mãi:</strong><br/>\n  - Gói <strong>10.000 đ</strong>: 100 Xu<br/>\n  - Gói <strong>50.000 đ</strong>: 500 Xu<br/>\n  - Gói <strong>100.000 đ</strong>: 1.050 Xu (+5% Xu tặng thêm)<br/>\n  - Gói <strong>200.000 đ</strong>: 2.200 Xu (+10% Xu tặng thêm)<br/>\n  - Gói <strong>500.000 đ</strong>: 6.000 Xu (+20% Xu VIP tặng thêm)<br/>\n• Quét VietQR tự động cộng Xu vào tài khoản trong 5 giây!<br/><br/>\n👉 <em>Tôi đang mở trang Nạp Xu cho bạn...</em>`;\n      replyActions = [\n        { label: \"⚡ Mở Trang Nạp Tiền\", route: \"/wallet/topup\" },\n        { label: \"📜 Lịch Sử Giao Dịch\", route: \"/wallet/history\" },\n        { label: \"💳 Bảng Giá\", route: \"/pricing\" }\n      ];\n      autoNavigateRoute = \"/wallet/topup\";\n    }\n    // 3. Video AI / Clip / Reels / TikTok / Veo / Kling\n    else if (q.includes(\"video\") || q.includes(\"clip\") || q.includes(\"reels\") || q.includes(\"tiktok\") || q.includes(\"veo\") || q.includes(\"kling\") || q.includes(\"hailuo\") || q.includes(\"minimax\") || q.includes(\"quảng cáo\") || q.includes(\"phim\")) {\n      replyText = `🎬 <strong>Studio Tạo Video AI TOAN AAS:</strong><br/>\n• <strong>Đặc điểm nổi bật:</strong> Tạo video quảng cáo sản phẩm 3-5 cảnh hoàn chỉnh, lồng nhạc nền, chuyển cảnh mượt mà và phụ đề bắt mắt.<br/>\n• <strong>Mô hình AI đỉnh cao:</strong> Veo 3.1, Kling 2.1, MiniMax Hailuo, Wan 2.1, Luma Ray 2.<br/>\n• <strong>Chi phí:</strong> từ <strong>80 - 150 Xu</strong> (~8.000 - 15.000 đ/video).<br/>\n• <strong>Các định dạng:</strong> 9:16 (TikTok/Reels/Shorts), 16:9 (YouTube), 1:1 (Feed/Square).<br/><br/>\n👉 <em>Tôi đang mở Studio Tạo Video cho bạn...</em>`;\n      replyActions = [\n        { label: \"🎬 Tạo Video Sản Phẩm\", route: \"/video/product\" },\n        { label: \"⚡ Tạo Video Nhanh (Single)\", route: \"/video/single\" },\n        { label: \"✍️ Viết Kịch Bản Video\", route: \"/scripts/planner\" }\n      ];\n      autoNavigateRoute = \"/video/product\";\n    }\n    // 4. Ghép ảnh thành video / Img2Vid\n    else if (q.includes(\"ghép ảnh\") || q.includes(\"ghep anh\") || q.includes(\"ảnh thành video\") || q.includes(\"slideshow\") || q.includes(\"video từ ảnh\")) {\n      replyText = `🎞 <strong>Ghép Ảnh Thành Video / Img2Vid:</strong><br/>\n• Hỗ trợ dùng từ 3 đến 5 ảnh có sẵn hoặc ảnh AI đã tạo để dựng thành video trình chiếu chuyên nghiệp.<br/>\n• <strong>Chính sách ưu đãi:</strong> Miễn phí tối đa 3 ảnh và tổng thời lượng không quá 6 giây; phần mở rộng tính theo Xu tiêu chuẩn.<br/>\n• Tự động khớp nhạc nền và hiệu ứng zoom/chuyển động mượt mà.<br/><br/>\n👉 <em>Tôi đang mở Studio Video...</em>`;\n      replyActions = [\n        { label: \"Mở Ghép Video\", route: \"/video/product\" },\n        { label: \"Tạo Ảnh Tư Liệu Trước\", route: \"/image/create\" }\n      ];\n      autoNavigateRoute = \"/video/product\";\n    }\n    // 5. Tạo Ảnh AI / Flux / SDXL / Tách nền\n    else if (q.includes(\"ảnh\") || q.includes(\"hình\") || q.includes(\"image\") || q.includes(\"flux\") || q.includes(\"sdxl\") || q.includes(\"tách nền\") || q.includes(\"xóa phông\") || q.includes(\"vẽ\")) {\n      replyText = `🖼 <strong>Studio Tạo & Xử Lý Ảnh AI Pro:</strong><br/>\n• <strong>Tạo Ảnh AI:</strong> Sinh ảnh concept sản phẩm, người mẫu thời trang, phong cảnh, poster 3D bằng mô hình <strong>SDXL & Flux Ultra 4K</strong>.<br/>\n• <strong>Tách Nền & Phóng To:</strong> Xóa nền sản phẩm sạch 100%, phóng to ảnh 4K không vỡ nét.<br/>\n• <strong>Chi phí:</strong> từ <strong>15 Xu</strong> (~1.500 đ/ảnh).<br/><br/>\n👉 <em>Tôi đang mở Studio Tạo Ảnh...</em>`;\n      replyActions = [\n        { label: \"🖼 Tạo Ảnh AI Mới\", route: \"/image/create\" },\n        { label: \"✂️ Tách & Làm Sạch Nền\", route: \"/image/background-cleanup\" }\n      ];\n      autoNavigateRoute = \"/image/create\";\n    }\n    // 6. Voiceover TTS / Giọng đọc\n    else if (q.includes(\"giọng\") || q.includes(\"giong\") || q.includes(\"lồng tiếng\") || q.includes(\"long tieng\") || q.includes(\"tts\") || q.includes(\"đọc\") || q.includes(\"doc\") || q.includes(\"voice\")) {\n      replyText = `🎙️ <strong>Studio Lồng Tiếng Voice AI TTS:</strong><br/>\n• Chuyển đổi văn bản thành giọng đọc truyền cảm tự nhiên chuẩn MC đài truyền hình.<br/>\n• Đầy đủ giọng đọc 3 miền: <strong>Miền Bắc, Miền Trung, Miền Nam</strong> (Nam/Nữ).<br/>\n• Tùy chỉnh tốc độ đọc (0.75x - 1.5x), cảm xúc vui vẻ, trầm ấm, truyền cảm.<br/>\n• <strong>Chi phí:</strong> <strong>20 Xu</strong> / 1.000 từ (~2.000 đ).<br/><br/>\n👉 <em>Tôi đang mở Studio Lồng Tiếng AI...</em>`;\n      replyActions = [\n        { label: \"🎙️ Mở Studio Voice TTS\", route: \"/voice/tts\" }\n      ];\n      autoNavigateRoute = \"/voice/tts\";\n    }\n    // 7. Phụ đề / Subtitle / Dịch thuật / Karaoke\n    else if (q.includes(\"phụ đề\") || q.includes(\"phu de\") || q.includes(\"subtitle\") || q.includes(\"dịch\") || q.includes(\"dich\") || q.includes(\"karaoke\") || q.includes(\"srt\") || q.includes(\"asr\")) {\n      replyText = `🗣️ <strong>Trung Tâm Phụ Đề & Lồng Tiếng SubDub:</strong><br/>\n• Nhận dạng giọng nói tự động (ASR) bằng mô hình Whisper AI chuẩn xác.<br/>\n• Xuất file phụ đề chuẩn <strong>.SRT / .VTT</strong>.<br/>\n• Tạo hiệu ứng chữ <strong>Karaoke đổi màu</strong> chạy theo từng từ cho TikTok, Reels.<br/>\n• Dịch thuật phụ đề đa ngôn ngữ sang hơn 100 thứ tiếng (Anh, Trung, Hàn, Nhật, Pháp...).<br/>\n• <strong>Chi phí:</strong> <strong>15 Xu</strong> / phút.<br/><br/>\n👉 <em>Tôi đang mở Trung Tâm SubDub...</em>`;\n      replyActions = [\n        { label: \"🗣️ Mở Trung Tâm SubDub\", route: \"/subdub?mode=subtitle_only\" }\n      ];\n      autoNavigateRoute = \"/subdub?mode=subtitle_only\";\n    }\n    // 8. Âm nhạc Suno & SFX\n    else if (q.includes(\"nhạc\") || q.includes(\"nhac\") || q.includes(\"music\") || q.includes(\"suno\") || q.includes(\"bài hát\") || q.includes(\"bai hat\") || q.includes(\"sfx\") || q.includes(\"âm thanh\")) {\n      replyText = `🎵 <strong>Studio Âm Nhạc Suno AI & SFX:</strong><br/>\n• <strong>Tạo Bài Hát Suno AI v4:</strong> Viết lời, phối khí và sinh bài hát hoàn chỉnh có ca sĩ hát đầy đủ thể loại (Pop, Ballad, Rap, EDM, Acoustic).<br/>\n• <strong>SFX Cue Sheet:</strong> Bảng hiệu ứng âm thanh chuyên nghiệp dành cho dựng phim video thương mại.<br/>\n• <strong>Chi phí:</strong> <strong>100 Xu</strong> / bài hát hoàn chỉnh.<br/><br/>\n👉 <em>Tôi đang mở Studio Âm Nhạc...</em>`;\n      replyActions = [\n        { label: \"🎵 Tạo Nhạc Suno\", route: \"/music/direction\" },\n        { label: \"🔊 Bảng Âm Thanh SFX\", route: \"/sfx\" }\n      ];\n      autoNavigateRoute = \"/music/direction\";\n    }\n    // 9. Kịch bản & Marketing Planner\n    else if (q.includes(\"kịch bản\") || q.includes(\"kich ban\") || q.includes(\"script\") || q.includes(\"concept\") || q.includes(\"marketing\") || q.includes(\"seo\") || q.includes(\"brief\")) {\n      replyText = `✍️ <strong>Kịch Bản & Marketing Planner:</strong><br/>\n• <strong>Script-to-Screen Planner:</strong> Lập dàn ý kịch bản video bán hàng đa cảnh từ mô tả sản phẩm.<br/>\n• <strong>Cinematic Concept:</strong> Xây dựng ý tưởng phim ngắn, concept thương hiệu ấn tượng.<br/>\n• <strong>Content Prompt Packs:</strong> Kho mẫu prompt tạo nội dung chuyển đổi cao miễn phí.<br/><br/>\n👉 <em>Tôi đang mở Kịch Bản Planner...</em>`;\n      replyActions = [\n        { label: \"✍️ Lập Kịch Bản Video\", route: \"/scripts/planner\" },\n        { label: \"🎨 Cinematic Concept\", route: \"/creative/concept\" }\n      ];\n      autoNavigateRoute = \"/scripts/planner\";\n    }\n    // 10. Gói Thành Viên & VIP\n    else if (q.includes(\"thành viên\") || q.includes(\"thanh vien\") || q.includes(\"gói\") || q.includes(\"goi\") || q.includes(\"hạng\") || q.includes(\"hang\") || q.includes(\"vip\") || q.includes(\"quyền lợi\") || q.includes(\"member\")) {\n      replyText = `👑 <strong>6 Cấp Bậc Hội Viên Chuẩn TOAN AAS:</strong><br/>\n1. <strong>🌱 Newbie</strong> (0 đ): Trải nghiệm tính năng AI Studio, tạo ảnh SDXL & Voice TTS cơ bản.<br/>\n2. <strong>🥈 Silver</strong> (Tổng nạp từ <strong>100.000 đ</strong> ~ 1.000 Xu): Mở Voice TTS 3 miền, ảnh đa phong cách, hỗ trợ Bot & cộng đồng.<br/>\n3. <strong>🥇 Gold</strong> (Tổng nạp từ <strong>1.000.000 đ</strong> ~ 10.000 Xu): Mở Studio Video AI (Veo, Kling, MiniMax) & Nhạc Suno v4.<br/>\n4. <strong>💠 Platinum</strong> (Tổng nạp từ <strong>10.000.000 đ</strong> ~ 100.000 Xu): Video & ảnh chất lượng cao không watermark, kịch bản bán hàng nâng cao.<br/>\n5. <strong>💎 Diamond</strong> (Tổng nạp từ <strong>50.000.000 đ</strong> ~ 500.000 Xu): Trải nghiệm sớm model AI mới, mở rộng Asset Vault, ưu tiên xử lý.<br/>\n6. <strong>👑 VIP</strong> (Tổng nạp từ <strong>100.000.000 đ</strong> hoặc Admin phê duyệt): Hạng mức cao cấp nhất, hỗ trợ kỹ thuật trực tiếp từ Admin.<br/><br/>\n👉 <em>Tôi đang mở Bảng Quyền Lợi & Bảng Giá Dịch Vụ...</em>`;\n      replyActions = [\n        { label: \"💳 Xem Bảng Giá & Quyền Lợi\", route: \"/pricing\" },\n        { label: \"⚡ Nạp Xu Nâng Hạng\", route: \"/wallet/topup\" }\n      ];\n      autoNavigateRoute = \"/pricing\";\n    }\n    // 11. Bảng Giá Chi Tiết\n    else if (q.includes(\"giá\") || q.includes(\"gia\") || q.includes(\"bảng giá\") || q.includes(\"bang gia\") || q.includes(\"báo giá\") || q.includes(\"chi phí\") || q.includes(\"pricing\")) {\n      replyText = `💳 <strong>Bảng Giá Dịch Vụ Hệ Sinh Thái TOAN AAS:</strong><br/>\n• <strong>Tạo ảnh tiêu chuẩn:</strong> <strong>15 Xu</strong> (~1.500 đ)<br/>\n• <strong>Tạo video AI sản phẩm:</strong> <strong>80 - 150 Xu</strong> (~8.000 - 15.000 đ)<br/>\n• <strong>Giọng đọc Voice AI:</strong> <strong>20 Xu</strong> / 1.000 từ<br/>\n• <strong>Nhạc nền Suno AI:</strong> <strong>100 Xu</strong> / bài<br/>\n• <strong>Làm phụ đề video:</strong> <strong>15 Xu</strong> / phút<br/>\n• <strong>Tách nền ảnh:</strong> <strong>10 Xu</strong> / ảnh<br/>\n• <strong>Công cụ miễn phí:</strong> Đếm từ, ký tự, tạo mã VietQR: <strong>0 Xu (Miễn phí)</strong>.<br/><br/>\n👉 <em>Tôi đang mở Bảng Giá Toàn Diện...</em>`;\n      replyActions = [\n        { label: \"💳 Xem Bảng Giá Đầy Đủ\", route: \"/pricing\" },\n        { label: \"⚡ Nạp Xu Ngay\", route: \"/wallet/topup\" }\n      ];\n      autoNavigateRoute = \"/pricing\";\n    }\n    // 12. Kiểm Tra Số Dư Hiện Tại\n    else if (q.includes(\"số dư\") || q.includes(\"so du\") || q.includes(\"ví\") || q.includes(\"vi\") || q.includes(\"xu\") || q.includes(\"balance\") || q.includes(\"kiểm tra\")) {\n      const balanceLine = hasBalance\n        ? `• Số dư Xu khả dụng: <strong style=\"color:#00f2fe; font-size:16px;\">${balanceXu.toLocaleString('vi-VN')} Xu</strong> (~${(balanceXu * 100).toLocaleString('vi-VN')} VNĐ).<br/>`\n        : (context.wallet && context.wallet.status_name === \"unlinked\")\n          ? `• Số dư Xu: <strong style=\"color:#f59e0b; font-size:16px;\">Chưa liên kết Telegram</strong> (Vui lòng liên kết tài khoản để kích hoạt ví).<br/>`\n          : `• Số dư Xu: <strong style=\"color:#8fa3b7; font-size:16px;\">Đang xác minh hoặc chưa có dữ liệu</strong>.<br/>`;\n      replyText = `💼 <strong>Thông Tin Số Dư Tài Khoản:</strong><br/>\n${balanceLine}• Trạng thái tài khoản: <strong>🟢 Đang hoạt động bình thường</strong>.<br/>\n• Bạn có thể nạp thêm Xu bất cứ lúc nào qua cổng PayOS VietQR tự động 5 giây!`;\n      replyActions = [\n        { label: \"⚡ Nạp Thêm Xu\", route: \"/wallet/topup\" },\n        { label: \"📜 Xem Lịch Sử Giao Dịch\", route: \"/wallet/history\" }\n      ];\n    }\n    // 13. Đổi Giao Diện Sáng / Tối (Theme)\n    else if (q.includes(\"theme\") || q.includes(\"giao diện\") || q.includes(\"giao dien\") || q.includes(\"sáng\") || q.includes(\"sang\") || q.includes(\"tối\") || q.includes(\"toi\") || q.includes(\"dark\") || q.includes(\"light\")) {\n      const theme = window.TOANAASPortalTheme;\n      if (theme && typeof theme.toggle === \"function\") {\n        theme.toggle();\n      }\n      replyText = \"🎨 <strong>Đã chuyển đổi giao diện Sáng / Tối thành công!</strong><br/>Toàn bộ bố cục và màu sắc hệ thống đã được đồng bộ.\";\n      replyActions = [];\n    }\n    // 14. Đổi Avatar / Cài Đặt Hồ Sơ\n    else if (q.includes(\"avatar\") || q.includes(\"ảnh đại diện\") || q.includes(\"anh dai dien\") || q.includes(\"đổi tên\") || q.includes(\"doi ten\") || q.includes(\"hồ sơ\") || q.includes(\"ho so\") || q.includes(\"account\")) {\n      replyText = `👤 <strong>Cài Đặt Hồ Sơ & Studio Ảnh Đại Diện:</strong><br/>\nBạn có thể chọn nhanh từ bộ sưu tập 6 Avatar AI Cyber/Creator phong cách cao cấp hoặc nhập đường dẫn ảnh tùy chỉnh.<br/><br/>\n👉 <em>Tôi đang mở trang Cài Đặt Hồ Sơ...</em>`;\n      replyActions = [\n        { label: \"👤 Mở Cài Đặt Hồ Sơ\", route: \"/account\" },\n        { label: \"🔒 Bảo Mật & Mật Khẩu\", route: \"/account/security\" }\n      ];\n      autoNavigateRoute = \"/account\";\n    }\n    // 15. Asset Vault / Kho Tài Sản\n    else if (q.includes(\"kho\") || q.includes(\"tài sản\") || q.includes(\"tai san\") || q.includes(\"vault\") || q.includes(\"file\") || q.includes(\"tải về\") || q.includes(\"tai ve\") || q.includes(\"lịch sử\")) {\n      replyText = `📁 <strong>Asset Vault - Kho Lưu Trữ Tài Sản Riêng Tư:</strong><br/>\nToàn bộ video, ảnh, audio, bài hát và file phụ đề đã tạo đều được lưu trữ bảo mật trong Asset Vault với quyền tải về không giới hạn.<br/><br/>\n👉 <em>Tôi đang mở Asset Vault...</em>`;\n      replyActions = [\n        { label: \"📁 Mở Asset Vault\", route: \"/asset-vault\" }\n      ];\n      autoNavigateRoute = \"/asset-vault\";\n    }\n    // 16. Công Cụ Miễn Phí (Free Tools)\n    else if (q.includes(\"miễn phí\") || q.includes(\"mien phi\") || q.includes(\"free\") || q.includes(\"tool free\")) {\n      replyText = `🛠 <strong>Công Cụ Miễn Phí (Free Tools Hub):</strong><br/>\n• Đếm từ và phân tích mật độ từ khóa cho nội dung bán hàng.<br/>\n• Tạo mã thanh toán VietQR xem trước nhanh.<br/>\n• Gợi ý prompt mẫu không tốn Xu.<br/><br/>\n👉 <em>Tôi đang mở Công Cụ Miễn Phí...</em>`;\n      replyActions = [\n        { label: \"🛠 Mở Free Tools\", route: \"/free-tools\" }\n      ];\n      autoNavigateRoute = \"/free-tools\";\n    }\n    // 17. Hỗ Trợ CSKH / Lỗi / Khiếu Nại\n    else if (q.includes(\"lỗi\") || q.includes(\"loi\") || q.includes(\"kẹt\") || q.includes(\"ket\") || q.includes(\"chưa cộng\") || q.includes(\"chua cong\") || q.includes(\"admin\") || q.includes(\"hỗ trợ\") || q.includes(\"ho tro\") || q.includes(\"cskh\")) {\n      replyText = `🛡️ <strong>Kênh Hỗ Trợ Khách Hàng TOAN AAS:</strong><br/>\n• <strong>Nạp tiền chưa cộng:</strong> Vui lòng kiểm tra mã giao dịch trong mục <a href=\"/wallet/history\" style=\"color:#00f2fe;\">Lịch Sử Giao Dịch</a>.<br/>\n• <strong>Tác vụ kẹt file:</strong> Kiểm tra trạng thái xuất bản trong <a href=\"/asset-vault\" style=\"color:#00f2fe;\">Asset Vault</a>.<br/>\n• <strong>Liên hệ Admin trực tiếp:</strong> Nhắn tin Telegram tại <strong>@toanaas_support</strong> để được nhân sự kỹ thuật hỗ trợ đối soát.`;\n      replyActions = [\n        { label: \"📜 Kiểm Tra Lịch Sử Ví\", route: \"/wallet/history\" },\n        { label: \"📁 Kiểm Tra Asset Vault\", route: \"/asset-vault\" }\n      ];\n    }\n    // 18. Default Fallback\n    else {\n      replyText = `🤖 <strong>Trợ Lý AI AAS BOT đã nhận yêu cầu:</strong><br/>\n\"<em>${safeText(rawQuery)}</em>\"<br/><br/>\nHệ thống TOAN AAS hỗ trợ sáng tạo toàn diện: <strong>Tạo Video AI, Tạo Ảnh 4K, Lồng Tiếng AI, Phụ Đề SubDub, Viết Kịch Bản SEO, Tạo Nhạc Suno</strong>.<br/>\nBạn muốn tôi mở công cụ nào ngay bây giờ?`;\n      replyActions = [\n        { label: \"🎬 Tạo Video AI\", route: \"/video/product\" },\n        { label: \"🖼 Tạo Ảnh AI\", route: \"/image/create\" },\n        { label: \"🎙️ Lồng Tiếng TTS\", route: \"/voice/tts\" },\n        { label: \"🗣️ Phụ Đề SubDub\", route: \"/subdub\" },\n        { label: \"⚡ Nạp Xu PayOS\", route: \"/wallet/topup\" },\n        { label: \"💳 Bảng Giá & Gói\", route: \"/pricing\" }\n      ];\n    }\n",
+      "after": "    const hasBalance = wallet && typeof wallet.balance_xu === \"number\";\n    const balanceXu = hasBalance ? wallet.balance_xu : null;\n    const t = copilotReplyText;\n    const hasTerm = (term) => {\n      const escaped = term.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n      return new RegExp(`(?:^|[^\\\\p{L}\\\\p{N}_])${escaped}(?:$|[^\\\\p{L}\\\\p{N}_])`, \"u\").test(q);\n    };\n    const matchesAny = (terms) => terms.some((term) => (/[^\\x00-\\x7F]/.test(term) && /[\\u4e00-\\u9fff]/.test(term) ? q.includes(term) : hasTerm(term)));\n\n    let replyText = \"\";\n    let replyActions = [];\n\n    // 1. Sample brief/prompt suggestions (must precede generic media keywords)\n    if (/^(?:tạo prompt|tao prompt|viết prompt|viet prompt|prompt cho|prompt video|prompt ảnh|prompt anh|write prompt|sample prompt)\\b/i.test(q) || q.includes(\"生成提示词\") || q.includes(\"写提示词\")) {\n      const topic = rawQuery.replace(/^(tạo prompt|tao prompt|viết prompt|viet prompt|prompt cho|prompt video|prompt ảnh|prompt anh|write prompt|sample prompt)\\s*/i, \"\").trim() || t(\"prompt.defaultTopic\", \"sản phẩm thương mại\");\n      const isVideo = matchesAny([\"video\", \"clip\", \"reels\", \"tiktok\", \"视频\"]);\n      const sampleText = isVideo\n        ? t(\"prompt.videoSample\", `Video giới thiệu ${topic}, bố cục rõ ràng, chuyển cảnh gọn gàng, nhấn mạnh điểm nổi bật sản phẩm và lời kêu gọi ở cuối.`, { topic })\n        : t(\"prompt.imageSample\", `Ảnh chụp thương mại cho ${topic}, ánh sáng dịu, nền gọn sạch, tập trung chi tiết sản phẩm.`, { topic });\n      const title = isVideo\n        ? t(\"prompt.videoTitle\", \"Gợi ý mô tả video mẫu:\")\n        : t(\"prompt.imageTitle\", \"Gợi ý mô tả ảnh mẫu:\");\n      replyText = `<strong>${safeText(title)}</strong><br/><br/><strong>${safeText(t(\"prompt.draftLabel\", \"Nội dung gợi ý:\"))}</strong><br/><code>${safeText(sampleText)}</code><br/><br/><em>${safeText(t(\"prompt.hint\", \"Kiểm tra lại nội dung và dán vào công cụ phù hợp trước khi tạo báo giá.\"))}</em>`;\n      replyActions = isVideo\n        ? [\n            { label: t(\"prompt.pasteAction\", \"Dán vào ô mô tả\"), insertPrompt: sampleText },\n            { label: t(\"prompt.openVideo\", \"Mở Video AI\"), route: \"/video/product\" }\n          ]\n        : [\n            { label: t(\"prompt.pasteAction\", \"Dán vào ô mô tả\"), insertPrompt: sampleText },\n            { label: t(\"prompt.openImage\", \"Mở Ảnh AI\"), route: \"/image/create\" }\n          ];\n    }\n    // 2. Theme toggle (before pricing so \"giao diện\" never hits \"gia\")\n    else if (q === \"đổi giao diện sáng tối\" || matchesAny([\"giao diện\", \"giao dien\", \"sáng tối\", \"sang toi\", \"theme\", \"dark\", \"light\", \"外观\", \"主题\", \"深色\", \"浅色\"])) {\n      const theme = window.TOANAASPortalTheme;\n      if (theme && typeof theme.toggle === \"function\") {\n        theme.toggle();\n      }\n      replyText = `<strong>${safeText(t(\"theme.body\", \"Đã chuyển đổi giao diện Sáng / Tối cho phiên làm việc hiện tại.\"))}</strong>`;\n      replyActions = [];\n    }\n    // 3. Xu Balance check\n    else if (q === \"kiểm tra số dư xu hiện tại\" || matchesAny([\"số dư\", \"so du\", \"kiểm tra xu\", \"ví xu\", \"vi xu\", \"balance\", \"xu balance\", \"余额\"])) {\n      const formattedBalanceXu = localizedNumber(balanceXu);\n      const balanceLine = hasBalance\n        ? t(\"balance.known\", `• Số dư Xu khả dụng: ${formattedBalanceXu} Xu.`, { xu: formattedBalanceXu })\n        : (context.wallet && context.wallet.status_name === \"unlinked\")\n          ? t(\"balance.unlinked\", \"• Số dư Xu: Tài khoản chưa liên kết Telegram. Hãy hoàn tất liên kết trong mục Tài khoản nếu cần đồng bộ ví.\")\n          : t(\"balance.unknown\", \"• Số dư Xu: Chưa tải được hoặc đang xác minh từ máy chủ.\");\n      replyText = `<strong>${safeText(t(\"balance.title\", \"Thông tin số dư Xu\"))}</strong><br/>${safeText(balanceLine)}<br/><br/>${safeText(t(\"balance.footer\", \"Mở trang Nạp Xu hoặc Lịch sử ví để kiểm tra dữ liệu mới nhất từ máy chủ.\"))}`;\n      replyActions = [\n        { label: t(\"balance.actionTopup\", \"Mở Nạp Xu\"), route: \"/wallet/topup\" },\n        { label: t(\"balance.actionHistory\", \"Lịch sử ví Xu\"), route: \"/wallet/history\" }\n      ];\n    }\n    // 4. Scripts & creative planning (before Video so \"Viết kịch bản video\" hits Scripts)\n    else if (q === \"viết kịch bản video\" || matchesAny([\"kịch bản\", \"kich ban\", \"script\", \"concept\", \"storyboard\", \"scripts\", \"脚本\", \"剧本\", \"分镜\"])) {\n      replyText = `<strong>${safeText(t(\"scripts.title\", \"Kịch bản & Ý tưởng sáng tạo\"))}</strong><br/>${safeText(t(\"scripts.body\", \"Lập dàn ý kịch bản theo từng cảnh hoặc xây dựng ý tưởng sáng tạo bằng công cụ lập kế hoạch trên Web trước khi chuyển sang bước sản xuất.\"))}`;\n      replyActions = [\n        { label: t(\"scripts.actionPlanner\", \"Kịch bản sang phân cảnh\"), route: \"/video-studio/script-to-screen-planner\" },\n        { label: t(\"scripts.actionConcept\", \"Ý tưởng quảng cáo\"), route: \"/video-studio/cinematic-concept\" },\n        { label: t(\"scripts.actionPack\", \"Kho khung nội dung\"), route: \"/content/prompt-pack\" }\n      ];\n    }\n    // 5. SubDub / Subtitles / Dubbing (before Video so \"Bóc tách phụ đề video\" hits SubDub; no bare \"dịch\" matching \"dịch vụ\")\n    else if (q === \"bóc tách phụ đề video\" || matchesAny([\"phụ đề\", \"phu de\", \"subtitle\", \"subtitles\", \"subdub\", \"srt\", \"vtt\", \"dịch phụ đề\", \"dich phu de\", \"dịch thuật\", \"translate\", \"dubbing\", \"bóc tách phụ đề\", \"lồng tiếng video\", \"làm phụ đề\", \"dịch ngôn ngữ\", \"字幕\", \"配音\"])) {\n      replyText = `<strong>${safeText(t(\"subdub.title\", \"Trung tâm Phụ đề & Lồng tiếng\"))}</strong><br/>${safeText(t(\"subdub.body\", \"Chuẩn bị tách phụ đề, dịch phụ đề, lồng tiếng hoặc chuyển đổi định dạng văn bản phụ đề theo các chế độ trên hệ thống.\"))}`;\n      replyActions = [\n        { label: t(\"subdub.actionOpen\", \"Mở Phụ đề & Lồng tiếng\"), route: \"/subdub\" },\n        { label: t(\"subdub.actionFormats\", \"Chuyển định dạng SRT/VTT\"), route: \"/subtitle/formats\" }\n      ];\n    }\n    // 6. Music & SFX\n    else if (q === \"tạo nhạc suno ai\" || matchesAny([\"nhạc\", \"nhac\", \"music\", \"bài hát\", \"bai hat\", \"sfx\", \"âm thanh\", \"am thanh\", \"suno\", \"音乐\", \"歌曲\", \"音效\"])) {\n      replyText = `<strong>${safeText(t(\"music.title\", \"Âm nhạc & Hiệu ứng âm thanh\"))}</strong><br/>${safeText(t(\"music.body\", \"Lập hướng âm nhạc, chuẩn bị gợi ý hiệu ứng âm thanh, tạo nhạc nền, bài hát hoặc quản lý tệp âm thanh riêng tư trong tài khoản.\"))}`;\n      replyActions = [\n        { label: t(\"music.actionHub\", \"Mở Âm nhạc\"), route: \"/music\" },\n        { label: t(\"music.actionDirections\", \"Lập hướng âm nhạc\"), route: \"/media-workspace/music-directions\" },\n        { label: t(\"music.actionSfx\", \"Hiệu ứng âm thanh\"), route: \"/music/sfx\" }\n      ];\n    }\n    // 7. Pricing (after SubDub/Theme; explicit phrase matching so \"dịch vụ\" never misroutes)\n    else if (q === \"bảng giá các dịch vụ\" || matchesAny([\"bảng giá\", \"bang gia\", \"báo giá\", \"bao gia\", \"chi phí\", \"chi phi\", \"pricing\", \"price\", \"rates\", \"价格\", \"收费\", \"费用\"])) {\n      const catalogItems = context && context.pricingCatalog && context.pricingCatalog.public_sale_catalog && context.pricingCatalog.public_sale_catalog.available === true && Array.isArray(context.pricingCatalog.public_sale_catalog.items)\n        ? context.pricingCatalog.public_sale_catalog.items.filter((item) => item && item.label && typeof item.sale_price_xu === \"number\").slice(0, 5)\n        : [];\n      const catalogLines = catalogItems.length\n        ? `<br/><br/>${safeText(t(\"pricing.catalogIntro\", \"Danh mục giá đang công bố trên phiên làm việc hiện tại:\"))}<br/>${catalogItems.map((item) => `• ${safeText(String(item.label))}: <strong>${safeText(String(item.sale_price_xu))} Xu</strong>`).join(\"<br/>\")}`\n        : \"\";\n      replyText = `<strong>${safeText(t(\"pricing.title\", \"Bảng giá dịch vụ\"))}</strong><br/>${safeText(t(\"pricing.body\", \"Xem danh mục bảng giá và gói dịch vụ hiện hành do máy chủ công bố tại trang Bảng giá. Chi phí từng tác vụ luôn được xác nhận rõ trước khi gửi xử lý.\"))}${catalogLines}`;\n      replyActions = [\n        { label: t(\"pricing.actionOpen\", \"Mở Bảng giá\"), route: \"/pricing\" },\n        { label: t(\"pricing.actionTopup\", \"Mở Nạp Xu\"), route: \"/wallet/topup\" }\n      ];\n    }\n    // 8. Membership & Plans\n    else if (q === \"xem gói và quyền lợi thành viên\" || matchesAny([\"thành viên\", \"thanh vien\", \"hội viên\", \"hoi vien\", \"gói\", \"goi\", \"hạng\", \"hang\", \"vip\", \"quyền lợi\", \"quyen loi\", \"membership\", \"member\", \"plan\", \"plans\", \"套餐\", \"会员\"])) {\n      const planName = wallet && wallet.plan && wallet.plan.plan_name ? String(wallet.plan.plan_name) : \"\";\n      const vipLine = wallet && wallet.is_vip === true ? `<br/>${safeText(t(\"membership.vipTag\", \"• Trạng thái hội viên: Đã ghi nhận quyền lợi hội viên trên tài khoản.\"))}` : \"\";\n      const planLine = planName ? `<br/>${safeText(t(\"membership.planLine\", `• Gói hiện tại: ${planName}.`, { plan: planName }))}` : \"\";\n      replyText = `<strong>${safeText(t(\"membership.title\", \"Gói thành viên & Quyền lợi\"))}</strong>${vipLine}${planLine}<br/>${safeText(t(\"membership.body\", \"Xem hạng thành viên hiện tại, quyền lợi và danh mục gói chính thức trên trang Gói thành viên. Mọi thay đổi và đối soát đều do máy chủ xác nhận.\"))}`;\n      replyActions = [\n        { label: t(\"membership.actionOpen\", \"Mở Gói thành viên\"), route: \"/membership\" },\n        { label: t(\"membership.actionPricing\", \"Xem Bảng giá\"), route: \"/pricing\" },\n        { label: t(\"membership.actionTopup\", \"Mở Nạp Xu\"), route: \"/wallet/topup\" }\n      ];\n    }\n    // 9. Topup / Wallet / PayOS\n    else if (q === \"nạp tiền vào tài khoản\" || matchesAny([\"nạp\", \"nap xu\", \"mua xu\", \"nạp tiền\", \"payos\", \"vietqr\", \"thanh toán\", \"ngân hàng\", \"topup\", \"top up\", \"deposit\", \"recharge\", \"充值\"])) {\n      replyText = `<strong>${safeText(t(\"topup.title\", \"Nạp Xu & ví tài khoản\"))}</strong><br/>${safeText(t(\"topup.body\", \"Xem các gói nạp khả dụng và phương thức thanh toán trực tiếp tại trang Nạp Xu. Tỷ lệ quy đổi, hạn mức và trạng thái giao dịch luôn do máy chủ xác nhận.\"))}`;\n      replyActions = [\n        { label: t(\"topup.actionOpen\", \"Mở trang Nạp Xu\"), route: \"/wallet/topup\" },\n        { label: t(\"topup.actionHistory\", \"Lịch sử ví Xu\"), route: \"/wallet/history\" },\n        { label: t(\"topup.actionPricing\", \"Bảng giá\"), route: \"/pricing\" }\n      ];\n    }\n    // 10. Image to Video (before Video & Image)\n    else if (matchesAny([\"ghép ảnh\", \"ghep anh\", \"ảnh thành video\", \"anh thanh video\", \"slideshow\", \"video từ ảnh\", \"image to video\", \"img2vid\", \"图片转视频\"])) {\n      replyText = `<strong>${safeText(t(\"img2vid.title\", \"Video từ hình ảnh\"))}</strong><br/>${safeText(t(\"img2vid.body\", \"Chuẩn bị yêu cầu tạo video từ hình ảnh nguồn hoặc tạo ảnh tư liệu trước khi gửi xử lý. Điều kiện tệp và báo giá hiển thị trực tiếp tại biểu mẫu.\"))}`;\n      replyActions = [\n        { label: t(\"img2vid.actionVideo\", \"Mở công cụ Video\"), route: \"/video/product\" },\n        { label: t(\"img2vid.actionImage\", \"Mở công cụ Ảnh\"), route: \"/image/create\" }\n      ];\n    }\n    // 11. Voice / TTS\n    else if (q === \"lồng tiếng đọc văn bản\" || matchesAny([\"giọng\", \"giong\", \"giọng đọc\", \"lồng tiếng\", \"long tieng\", \"tts\", \"voice\", \"speech\", \"语音\"])) {\n      replyText = `<strong>${safeText(t(\"voice.title\", \"Công cụ Giọng đọc\"))}</strong><br/>${safeText(t(\"voice.body\", \"Soạn nội dung, chọn giọng đọc hoặc quản lý hồ sơ giọng trong tài khoản. Tùy chọn khả dụng và báo giá hiển thị theo cấu hình hiện hành của máy chủ.\"))}`;\n      replyActions = [\n        { label: t(\"voice.actionTts\", \"Mở Giọng đọc AI\"), route: \"/voice/tts\" }\n      ];\n    }\n    // 12. Image AI\n    else if (q === \"tạo ảnh sản phẩm\" || matchesAny([\"ảnh\", \"anh\", \"hình\", \"hinh\", \"image\", \"picture\", \"photo\", \"tách nền\", \"xóa phông\", \"vẽ\", \"图片\", \"图像\", \"照片\"])) {\n      replyText = `<strong>${safeText(t(\"image.title\", \"Công cụ Ảnh AI\"))}</strong><br/>${safeText(t(\"image.body\", \"Tạo ảnh từ mô tả hoặc làm sạch nền trên ảnh đã lưu trong tài khoản. Công cụ xử lý nền chỉ áp dụng cho nền đồng màu sát với ảnh gốc.\"))}`;\n      replyActions = [\n        { label: t(\"image.actionCreate\", \"Tạo ảnh AI\"), route: \"/image/create\" },\n        { label: t(\"image.actionCleanup\", \"Làm sạch nền ảnh\"), route: \"/image/background-cleanup\" }\n      ];\n    }\n    // 13. Video AI\n    else if (q === \"tạo video quảng cáo\" || matchesAny([\"video\", \"clip\", \"reels\", \"tiktok\", \"quảng cáo\", \"phim\", \"视频\", \"短片\"])) {\n      replyText = `<strong>${safeText(t(\"video.title\", \"Công cụ Video AI\"))}</strong><br/>${safeText(t(\"video.body\", \"Chuẩn bị mô tả, bối cảnh và định hướng cho video trên các công cụ chính thức của TOAN AAS. Chi phí và trạng thái xử lý được hiển thị theo báo giá máy chủ khi bạn xác nhận.\"))}`;\n      replyActions = [\n        { label: t(\"video.actionProduct\", \"Video sản phẩm\"), route: \"/video/product\" },\n        { label: t(\"video.actionQuick\", \"Video nhanh\"), route: \"/video/create\" },\n        { label: t(\"video.actionScript\", \"Lập kịch bản\"), route: \"/video-studio/script-to-screen-planner\" }\n      ];\n    }\n    // 14. Profile / Account / Security\n    else if (matchesAny([\"avatar\", \"ảnh đại diện\", \"đổi tên\", \"hồ sơ\", \"ho so\", \"tài khoản\", \"tai khoan\", \"account\", \"profile\", \"security\", \"账户\", \"资料\"])) {\n      replyText = `<strong>${safeText(t(\"account.title\", \"Tài khoản & Bảo mật\"))}</strong><br/>${safeText(t(\"account.body\", \"Quản lý tên hiển thị, ảnh đại diện, ngôn ngữ giao diện và cài đặt bảo mật tại mục Tài khoản.\"))}`;\n      replyActions = [\n        { label: t(\"account.actionProfile\", \"Mở Tài khoản\"), route: \"/account\" },\n        { label: t(\"account.actionSecurity\", \"Bảo mật tài khoản\"), route: \"/account/security\" }\n      ];\n    }\n    // 15. Asset Vault / Files / Jobs\n    else if (matchesAny([\"kho\", \"kho tệp\", \"tài sản\", \"tai san\", \"vault\", \"file\", \"files\", \"tải về\", \"tai ve\", \"lịch sử\", \"lich su\", \"文件库\", \"资产\"])) {\n      replyText = `<strong>${safeText(t(\"vault.title\", \"Kho tệp & Công việc\"))}</strong><br/>${safeText(t(\"vault.body\", \"Xem lại các tệp đã lưu và trạng thái các công việc thuộc tài khoản hiện tại.\"))}`;\n      replyActions = [\n        { label: t(\"vault.actionVault\", \"Mở Kho tệp\"), route: \"/asset-vault\" },\n        { label: t(\"vault.actionJobs\", \"Mở Công việc\"), route: \"/jobs\" }\n      ];\n    }\n    // 16. Free Tools\n    else if (matchesAny([\"miễn phí\", \"mien phi\", \"free\", \"0 xu\", \"免费\"])) {\n      replyText = `<strong>${safeText(t(\"freeTools.title\", \"Công cụ miễn phí (0 Xu)\"))}</strong><br/>${safeText(t(\"freeTools.body\", \"Truy cập các tiện ích 0 Xu đang mở sẵn trong mục Công cụ miễn phí.\"))}`;\n      replyActions = [\n        { label: t(\"freeTools.actionOpen\", \"Mở Công cụ miễn phí\"), route: \"/free-tools\" }\n      ];\n    }\n    // 17. Support Desk\n    else if (matchesAny([\"lỗi\", \"loi\", \"kẹt\", \"ket\", \"chưa cộng\", \"admin\", \"hỗ trợ\", \"ho tro\", \"cskh\", \"ticket\", \"support\", \"help\", \"支持\", \"工单\", \"帮助\"])) {\n      replyText = `<strong>${safeText(t(\"support.title\", \"Trung tâm hỗ trợ\"))}</strong><br/>${safeText(t(\"support.body\", \"Gửi yêu cầu hỗ trợ trực tiếp cho quản trị viên tại mục Hỗ trợ hoặc kiểm tra lịch sử ví và kho tệp để đối soát.\"))}`;\n      replyActions = [\n        { label: t(\"support.actionCreate\", \"Gửi yêu cầu hỗ trợ\"), route: \"/support\" },\n        { label: t(\"support.actionTickets\", \"Yêu cầu đã gửi\"), route: \"/tickets\" },\n        { label: t(\"support.actionWallet\", \"Lịch sử ví Xu\"), route: \"/wallet/history\" }\n      ];\n    }\n    // 18. Localized Fallback\n    else {\n      replyText = safeText(t(\"fallback.body\", `Tôi đã nhận câu hỏi: \"${rawQuery}\". Bạn có thể chọn nhanh một khu vực công cụ bên dưới hoặc hỏi cụ thể tên tính năng bạn cần tìm.`, { query: rawQuery }));\n      replyActions = [\n        { label: t(\"fallback.actionVideo\", \"Video AI\"), route: \"/video/product\" },\n        { label: t(\"fallback.actionImage\", \"Ảnh AI\"), route: \"/image/create\" },\n        { label: t(\"fallback.actionVoice\", \"Giọng đọc\"), route: \"/voice/tts\" },\n        { label: t(\"fallback.actionSubdub\", \"Phụ đề & Lồng tiếng\"), route: \"/subdub\" },\n        { label: t(\"fallback.actionMusic\", \"Âm nhạc\"), route: \"/music\" },\n        { label: t(\"fallback.actionPricing\", \"Bảng giá\"), route: \"/pricing\" },\n        { label: t(\"fallback.actionTools\", \"Tất cả công cụ\"), route: \"/tools\" }\n      ];\n    }\n",
+      "before_sha256": "5eac755c681dc3c971abfbb76fb74b9cddff66acb787603e2ac8ac5a5f551e7d",
+      "after_sha256": "bf8b17b9ba934784e32b0115e045c2562f3ecf44fbd09a36cf970d4108571c5e"
+    },
+    {
+      "id": "portal-19",
+      "file": "static/portal/portal.js",
+      "before": "    const container = document.getElementById(\"portal-copilot-root\");\n    renderCopilotHtml(container, context);\n\n    if (autoNavigateRoute && window.location.pathname !== autoNavigateRoute) {\n      window.setTimeout(() => {\n        window.location.href = autoNavigateRoute;\n      }, 1200);\n    }\n  }\n\n",
+      "after": "    const container = document.getElementById(\"portal-copilot-root\");\n    renderCopilotHtml(container, context);\n  }\n\n",
+      "before_sha256": "889bdba4f276026a48709c38be16fe9aec8857cfe41075b2ef268b2b3bafab02",
+      "after_sha256": "d35aa8873322bf090312a0cc0fc8007a5320dbd508d958839c606509ce393cf6"
+    },
+    {
+      "id": "portal-20",
+      "file": "static/portal/portal.js",
+      "before": "            target.scrollIntoView({ behavior: \"smooth\", block: \"center\" });\n            target.focus();\n            showToast(\"✨ Đã tự động dán prompt vào Studio!\");\n          } else {\n            if (navigator.clipboard) {\n              navigator.clipboard.writeText(promptText);\n              showToast(\"📋 Đã copy prompt vào bộ nhớ tạm!\");\n            }\n          }\n",
+      "after": "            target.scrollIntoView({ behavior: \"smooth\", block: \"center\" });\n            target.focus();\n            showToast(uiText(\"assistantReply.toast.pastedPrompt\", \"Đã dán gợi ý vào ô mô tả.\"));\n          } else {\n            if (navigator.clipboard) {\n              navigator.clipboard.writeText(promptText);\n              showToast(uiText(\"assistantReply.toast.copiedPrompt\", \"Đã sao chép gợi ý vào bộ nhớ tạm.\"));\n            }\n          }\n",
+      "before_sha256": "8fb44dccf1c3923e4724509064478131d9b4a98bc6a5ef4c4ccbb5f91f7091dd",
+      "after_sha256": "0166ab9553cbf8e698feb76f0df94ead19539da5520c5026d290edcdaf00337f"
+    },
+    {
+      "id": "portal-i18n-00",
+      "file": "static/portal/portal-i18n.js",
+      "before": "  });\n\n  const MUSIC_LIBRARY_COPY_ROWS = [\n    [\"feedback.route\", \"Hãy mở thư viện cần thao tác trước.\", \"Open the library you want to use first.\", \"请先打开要操作的资料库。\"],\n",
+      "after": "  });\n\n  const MUSIC_UPLOAD_COPY_ROWS = [\n    [\"field.audio.label\", \"Tệp nhạc của bạn\", \"Your music file\", \"你的音乐文件\"],\n    [\"field.audio.help\", \"Chọn tệp MP3, WAV, M4A hoặc OGG. Chỉ lưu để chuẩn bị tài nguyên; chưa ghép hay xuất video.\", \"Choose an MP3, WAV, M4A, or OGG file. Stored only as audio material; does not mix or export video.\", \"请选择 MP3、WAV、M4A 或 OGG 文件。仅用于准备音频素材；不会自动合成或导出视频。\"],\n    [\"field.duration_seconds.label\", \"Thời lượng tham chiếu (giây)\", \"Reference duration (seconds)\", \"参考时长（秒）\"],\n    [\"field.duration_seconds.placeholder\", \"Ví dụ: 30\", \"Example: 30\", \"例如：30\"],\n    [\"field.duration_seconds.help\", \"Tùy chọn ghi chú độ dài mong muốn (1–600 giây); bỏ trống nếu chưa cần cố định.\", \"Optional desired duration (1–600 seconds); leave blank if not fixed yet.\", \"可选的参考时长（1–600 秒）；暂不确定可留空。\"],\n    [\"field.notes.label\", \"Ghi chú sử dụng\", \"Usage notes\", \"使用说明\"],\n    [\"field.notes.placeholder\", \"Ví dụ: dùng làm nhạc nền nhẹ, phát lặp lại…\", \"Example: soft background track, loopable…\", \"例如：用作轻柔背景音乐，适合循环播放…\"],\n    [\"form.title\", \"Tải nhạc riêng tư\", \"Upload private music\", \"上传私人音乐\"],\n    [\"form.ready\", \"Chọn tệp âm thanh và ghi chú trước khi tiếp tục.\", \"Choose your audio file and notes before continuing.\", \"请先选择音频文件并填写说明后再继续。\"],\n    [\"form.draft\", \"Bạn có thể lưu ghi chú cho tệp nhạc; chức năng tải tệp hiện chưa sẵn sàng.\", \"You can save notes for your track; direct audio upload is not available yet.\", \"你可以先保存使用说明；直接上传音乐文件功能暂未开放。\"],\n    [\"form.readyNote\", \"Kiểm tra tệp âm thanh và thông tin trước khi gửi yêu cầu.\", \"Check your audio file and details before submitting.\", \"提交前请确认音频文件和填写内容。\"],\n    [\"form.draftNote\", \"Bản nháp chỉ lưu thông tin bạn nhập, không giữ tệp đã chọn và chưa tải tệp lên.\", \"Drafts save only the details you typed; selected files are not stored or uploaded yet.\", \"草稿仅保存你填写的内容，不会保留所选文件或触发上传。\"],\n    [\"form.guardedNote\", \"Hãy thử lại sau khi chức năng tải nhạc sẵn sàng.\", \"Please try again when music upload is available.\", \"请在音乐上传功能可用后再试。\"],\n    [\"form.staged\", \"Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.\", \"Selected {count} file(s). You do not need to pick them again to continue.\", \"已选择 {count} 个文件，继续时无需重新选择。\"],\n    [\"draft.save\", \"Lưu bản nháp\", \"Save draft\", \"保存草稿\"],\n    [\"draft.update\", \"Cập nhật bản nháp\", \"Update draft\", \"更新草稿\"],\n    [\"draft.saveNew\", \"Lưu thành bản mới\", \"Save as new draft\", \"另存为新草稿\"],\n    [\"action.continue\", \"Tiếp tục\", \"Continue\", \"继续\"],\n    [\"action.estimate\", \"Xem chi phí dự kiến\", \"View estimate\", \"查看预估费用\"],\n    [\"action.confirm\", \"Xác nhận tải nhạc\", \"Confirm upload\", \"确认上传\"],\n    [\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu tải nhạc theo thông tin đã kiểm tra?\", \"Submit this music upload request with the reviewed details?\", \"确认按已核对的信息提交音乐上传请求吗？\"],\n    [\"action.waiting\", \"Đã có ước tính nhưng hiện chưa thể tải tệp nhạc lên. Hãy thử lại sau.\", \"An estimate is ready, but music upload cannot start right now. Please try again later.\", \"预估已生成，但当前无法开始上传音乐，请稍后再试。\"],\n    [\"output.title\", \"Trạng thái tải nhạc\", \"Music upload status\", \"音乐上传状态\"],\n    [\"output.empty\", \"Chưa có tệp nhạc được gửi\", \"No music file submitted yet\", \"尚未提交音乐文件\"],\n    [\"output.waiting\", \"Tệp âm thanh sau khi kiểm tra hợp lệ sẽ xuất hiện tại đây. Để kiểm tra hoặc chuyển đổi tệp âm thanh đã lưu, hãy mở Công cụ tệp âm thanh.\", \"Validated audio files will appear here. To inspect or convert saved audio files, open Audio Asset Tools.\", \"通过校验的音频文件会显示在此处。如需检查或转换已保存的音频文件，请打开音频文件工具。\"],\n    [\"state.ready.title\", \"Sẵn sàng tải nhạc\", \"Ready to upload\", \"准备就绪\"],\n    [\"state.ready.body\", \"Chọn tệp nhạc và kiểm tra ghi chú trước khi tiếp tục.\", \"Select a music file and review your notes before continuing.\", \"请先选择音乐文件并核对使用说明后再继续。\"],\n    [\"state.empty.title\", \"Chưa có dữ liệu\", \"No data yet\", \"暂无数据\"],\n    [\"state.empty.body\", \"Thông tin tải nhạc của bạn sẽ xuất hiện tại đây.\", \"Your upload details and status will appear here.\", \"你的上传信息与状态将显示在此处。\"],\n    [\"state.error.title\", \"Chưa thể tải trạng thái\", \"Unable to load status\", \"无法加载状态\"],\n    [\"state.error.body\", \"Hãy tải lại trang và thử lại.\", \"Please reload the page and try again.\", \"请刷新页面后重试。\"],\n    [\"state.failed.title\", \"Chưa thể hoàn tất yêu cầu\", \"Request could not be completed\", \"未能完成请求\"],\n    [\"state.failed.body\", \"Mở Công việc để xem chi tiết và thử lại khi phù hợp.\", \"Open Jobs for details and try again later.\", \"请在任务中心查看详情并稍后重试。\"],\n    [\"state.queued.title\", \"Yêu cầu đang chờ xử lý\", \"Request queued\", \"请求排队中\"],\n    [\"state.queued.body\", \"Bạn có thể theo dõi tiến độ trong danh sách công việc.\", \"You can track progress in your job list.\", \"你可以在任务列表中查看进度。\"],\n    [\"state.processing.title\", \"Đang kiểm tra tệp nhạc\", \"Checking music file\", \"正在检查音乐文件\"],\n    [\"state.processing.body\", \"Trạng thái lưu tệp sẽ cập nhật khi quá trình kiểm tra hoàn tất.\", \"Storage status will update once validation finishes.\", \"校验完成后将更新保存状态。\"],\n    [\"state.draft.title\", \"Đã có bản nháp\", \"Draft saved\", \"草稿已保存\"],\n    [\"state.draft.body\", \"Kiểm tra thông tin và chi phí dự kiến trước khi xác nhận.\", \"Review your details and estimate before confirming.\", \"确认前请核对说明与预估费用。\"],\n    [\"state.awaiting_confirm.title\", \"Chờ bạn xác nhận\", \"Waiting for your confirmation\", \"等待你的确认\"],\n    [\"state.awaiting_confirm.body\", \"Kiểm tra lại thông tin trước khi tiếp tục.\", \"Review your details before continuing.\", \"继续前请再次核对信息。\"],\n    [\"state.completed.title\", \"Đã lưu tệp nhạc\", \"Music saved\", \"音乐已保存\"],\n    [\"state.completed.body\", \"Mở Công việc hoặc Công cụ tệp âm thanh để xem kết quả.\", \"Open Jobs or Audio Asset Tools to view the saved file.\", \"请打开任务中心或音频文件工具查看结果。\"],\n    [\"state.failed_no_charge.title\", \"Yêu cầu chưa hoàn tất · chưa trừ Xu\", \"Not completed · no Xu charged\", \"未完成 · 未扣除 Xu\"],\n    [\"state.failed_no_charge.body\", \"Kiểm tra chi tiết công việc trước khi thử lại.\", \"Check job details before trying again.\", \"重试前请先查看任务详情。\"],\n    [\"state.cancelled.title\", \"Yêu cầu đã hủy\", \"Request cancelled\", \"请求已取消\"],\n    [\"state.cancelled.body\", \"Mở Công việc để xem thông tin chi tiết.\", \"Open Jobs to view details.\", \"请打开任务中心查看详情。\"],\n    [\"state.refunded.title\", \"Đã ghi nhận hoàn Xu\", \"Xu refund recorded\", \"已记录退回 Xu\"],\n    [\"state.refunded.body\", \"Mở Công việc để xem thông tin hoàn Xu.\", \"Open Jobs to view refund details.\", \"请打开任务中心查看退款详情。\"],\n    [\"state.read_only.title\", \"Chỉ xem thông tin\", \"View only\", \"仅查看信息\"],\n    [\"state.read_only.body\", \"Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây.\", \"You can view the existing request, though edits are unavailable here.\", \"你可以查看当前请求，但暂无法在此修改。\"],\n    [\"state.disabled.title\", \"Chức năng đang tạm dừng\", \"Feature temporarily paused\", \"功能暂已暂停\"],\n    [\"state.disabled.body\", \"Hãy thử lại sau.\", \"Please try again later.\", \"请稍后再试。\"],\n    [\"state.planning.title\", \"Có thể lưu ghi chú; tải tệp chưa bật\", \"Notes ready to save; file upload unavailable\", \"可保存使用说明；文件上传暂未开放\"],\n    [\"state.planning.body\", \"Bạn có thể soạn và lưu ghi chú sử dụng ngay. Việc tải tệp âm thanh lên sẽ mở khi tính năng được bật.\", \"You can type and save usage notes now. Audio file upload opens once this capability is enabled.\", \"你可以先填写并保存使用说明；启用该功能后即可上传音频文件。\"],\n    [\"state.guarded.title\", \"Chức năng tải nhạc chưa sẵn sàng\", \"Music upload is not available yet\", \"音乐上传功能暂未开放\"],\n    [\"state.guarded.body\", \"Hiện chưa thể tải tệp âm thanh lên tại trang này. Bạn có thể mở Công cụ tệp âm thanh cho các tệp đã lưu.\", \"Audio file uploads are not active on this page yet. You can open Audio Asset Tools for saved audio files.\", \"当前页面暂不支持上传音频文件。如需处理已保存的音频，请打开音频文件工具。\"],\n    [\"handoff.navigation\", \"Tiếp tục công việc\", \"Continue your work\", \"继续当前工作\"],\n    [\"handoff.audioAssets\", \"Mở công cụ tệp âm thanh\", \"Open audio asset tools\", \"打开音频文件工具\"],\n    [\"handoff.projects\", \"Mở Dự án\", \"Open projects\", \"打开项目\"],\n    [\"handoff.telegramNote\", \"Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tệp âm thanh hay ghi chú đang nhập.\", \"You can also continue on Telegram. This does not send your audio file or draft notes.\", \"你也可以在 Telegram 上继续操作。此操作不会发送音频文件或当前草稿说明。\"],\n    [\"handoff.telegram\", \"Mở Telegram\", \"Open Telegram\", \"打开 Telegram\"],\n    [\"handoff.command\", \"Sao chép lệnh âm nhạc\", \"Copy music command\", \"复制音乐命令\"]\n  ];\n  [\"vi\", \"en\", \"zh\"].forEach((locale, index) => {\n    MUSIC_UPLOAD_COPY_ROWS.forEach((row) => { MESSAGES[locale][`musicUploadUi.${row[0]}`] = row[index + 1]; });\n  });\n\n  const MUSIC_LIBRARY_COPY_ROWS = [\n    [\"feedback.route\", \"Hãy mở thư viện cần thao tác trước.\", \"Open the library you want to use first.\", \"请先打开要操作的资料库。\"],\n",
+      "before_sha256": "68102fa3f219ce69288ae94738e69115ff2e581ffc1dda1206433b052bf33c7f",
+      "after_sha256": "40ed22260d84466afc269daa4717330c40e3d378a64419f5547b17b925f3fafb"
+    },
+    {
+      "id": "portal-i18n-01",
+      "file": "static/portal/portal-i18n.js",
+      "before": "  [\"vi\", \"en\", \"zh\"].forEach((locale, index) => {\n    ASSISTANT_FIXED_COPY_ROWS.forEach((row) => { MESSAGES[locale][`assistant.${row[0]}`] = row[index + 1]; });\n  });\n\n",
+      "after": "  [\"vi\", \"en\", \"zh\"].forEach((locale, index) => {\n    ASSISTANT_FIXED_COPY_ROWS.forEach((row) => { MESSAGES[locale][`assistant.${row[0]}`] = row[index + 1]; });\n  });\n\n  const ASSISTANT_REPLY_COPY_ROWS = [\n    [\"prompt.videoTitle\", \"Gợi ý mô tả video mẫu:\", \"Sample video brief draft:\", \"参考视频说明草稿：\"],\n    [\"prompt.videoSample\", \"Video giới thiệu {topic}, bố cục rõ ràng, chuyển cảnh gọn gàng, nhấn mạnh điểm nổi bật sản phẩm và lời kêu gọi ở cuối.\", \"Product showcase video for {topic}, clean framing, smooth transitions, highlighting key benefits and a clear closing call to action.\", \"{topic} 产品展示短视频，构图清晰、转场自然，突出核心卖点并在结尾给出明确引导。\"],\n    [\"prompt.imageTitle\", \"Gợi ý mô tả ảnh mẫu:\", \"Sample image brief draft:\", \"参考图片说明草稿：\"],\n    [\"prompt.imageSample\", \"Ảnh chụp thương mại cho {topic}, ánh sáng dịu, nền gọn sạch, tập trung chi tiết sản phẩm.\", \"Commercial product image of {topic}, soft balanced lighting, clean backdrop, sharp focus on product details.\", \"{topic} 商业产品图，柔和均衡光线、简洁干净背景，突出产品细节。\"],\n    [\"prompt.defaultTopic\", \"sản phẩm thương mại\", \"featured product\", \"主力产品\"],\n    [\"prompt.draftLabel\", \"Nội dung gợi ý:\", \"Suggested draft:\", \"建议草稿：\"],\n    [\"prompt.hint\", \"Kiểm tra lại nội dung và dán vào công cụ phù hợp trước khi tạo báo giá.\", \"Review the text and paste it into the target tool before requesting an estimate.\", \"请先核对内容，再粘贴到对应工具中发起预估。\"],\n    [\"prompt.pasteAction\", \"Dán vào ô mô tả\", \"Paste into description field\", \"填入描述输入框\"],\n    [\"prompt.openVideo\", \"Mở Video AI\", \"Open AI video\", \"打开 AI 视频\"],\n    [\"prompt.openImage\", \"Mở Ảnh AI\", \"Open AI image\", \"打开 AI 图片\"],\n    [\"topup.title\", \"Nạp Xu & ví tài khoản\", \"Top up Xu & wallet\", \"充值 Xu 与钱包\"],\n    [\"topup.body\", \"Xem các gói nạp khả dụng và phương thức thanh toán trực tiếp tại trang Nạp Xu. Tỷ lệ quy đổi, hạn mức và trạng thái giao dịch luôn do máy chủ xác nhận.\", \"View available top-up options and payment methods on the Top up Xu page. Exchange rates, limits, and payment status are always confirmed by the server.\", \"请在“充值 Xu”页面查看可用套餐与支付方式。兑换比例、限额及支付状态均以服务器确认为准。\"],\n    [\"topup.actionOpen\", \"Mở trang Nạp Xu\", \"Open Top up Xu\", \"打开充值页面\"],\n    [\"topup.actionHistory\", \"Lịch sử ví Xu\", \"Xu wallet history\", \"Xu 钱包记录\"],\n    [\"topup.actionPricing\", \"Bảng giá\", \"Pricing\", \"价格\"],\n    [\"video.title\", \"Công cụ Video AI\", \"AI video tools\", \"AI 视频工具\"],\n    [\"video.body\", \"Chuẩn bị mô tả, bối cảnh và định hướng cho video trên các công cụ chính thức của TOAN AAS. Chi phí và trạng thái xử lý được hiển thị theo báo giá máy chủ khi bạn xác nhận.\", \"Prepare your brief, scenes, and creative direction in the official TOAN AAS video tools. Pricing and processing status follow server-verified quotes when you submit.\", \"在 TOAN AAS 官方视频工具中准备脚本说明、分镜和创作方向。提交后费用与处理进度均以服务器报价为准。\"],\n    [\"video.actionProduct\", \"Video sản phẩm\", \"Product video\", \"产品视频\"],\n    [\"video.actionQuick\", \"Video nhanh\", \"Quick video\", \"快速视频\"],\n    [\"video.actionScript\", \"Lập kịch bản\", \"Script planner\", \"脚本规划\"],\n    [\"img2vid.title\", \"Video từ hình ảnh\", \"Image-to-video tools\", \"图生视频工具\"],\n    [\"img2vid.body\", \"Chuẩn bị yêu cầu tạo video từ hình ảnh nguồn hoặc tạo ảnh tư liệu trước khi gửi xử lý. Điều kiện tệp và báo giá hiển thị trực tiếp tại biểu mẫu.\", \"Prepare a video request from source images or create visual material first. File rules and pricing are shown directly inside the form.\", \"可先准备参考图片或使用源图发起视频创作需求。文件要求与预估费用会在表单中直接显示。\"],\n    [\"img2vid.actionVideo\", \"Mở công cụ Video\", \"Open video tools\", \"打开视频工具\"],\n    [\"img2vid.actionImage\", \"Mở công cụ Ảnh\", \"Open image tools\", \"打开图片工具\"],\n    [\"image.title\", \"Công cụ Ảnh AI\", \"AI image tools\", \"AI 图片工具\"],\n    [\"image.body\", \"Tạo ảnh từ mô tả hoặc làm sạch nền trên ảnh đã lưu trong tài khoản. Công cụ xử lý nền chỉ áp dụng cho nền đồng màu sát với ảnh gốc.\", \"Create images from a description or clean backgrounds on your saved account files. Background cleanup handles solid backdrop colors deterministically.\", \"根据描述生成图片，或对账户中已保存的图片进行背景清理。背景清理仅对纯色背景生效。\"],\n    [\"image.actionCreate\", \"Tạo ảnh AI\", \"Create AI image\", \"创建 AI 图片\"],\n    [\"image.actionCleanup\", \"Làm sạch nền ảnh\", \"Background cleanup\", \"背景清理\"],\n    [\"voice.title\", \"Công cụ Giọng đọc\", \"Voice tools\", \"语音工具\"],\n    [\"voice.body\", \"Soạn nội dung, chọn giọng đọc hoặc quản lý hồ sơ giọng trong tài khoản. Tùy chọn khả dụng và báo giá hiển thị theo cấu hình hiện hành của máy chủ.\", \"Enter your script, select a voice, or manage saved voice profiles in your account. Available options and quotes come directly from server configuration.\", \"在账户中输入文本、选择语音或管理已保存的声音档案。可用选项与报价以服务器当前配置为准。\"],\n    [\"voice.actionTts\", \"Mở Giọng đọc AI\", \"Open AI voice\", \"打开 AI 语音\"],\n    [\"subdub.title\", \"Trung tâm Phụ đề & Lồng tiếng\", \"SubDub workspace\", \"SubDub 工作区\"],\n    [\"subdub.body\", \"Chuẩn bị tách phụ đề, dịch phụ đề, lồng tiếng hoặc chuyển đổi định dạng văn bản phụ đề theo các chế độ trên hệ thống.\", \"Prepare subtitle extraction, translation, dubbing, or SRT/VTT format conversion across the supported modes.\", \"可在工作区中准备字幕提取、字幕翻译、配音或 SRT/VTT 格式转换任务。\"],\n    [\"subdub.actionOpen\", \"Mở Phụ đề & Lồng tiếng\", \"Open SubDub\", \"打开 SubDub\"],\n    [\"subdub.actionFormats\", \"Chuyển định dạng SRT/VTT\", \"SRT/VTT format tools\", \"SRT/VTT 格式工具\"],\n    [\"music.title\", \"Âm nhạc & Hiệu ứng âm thanh\", \"Music & sound effects\", \"音乐与音效\"],\n    [\"music.body\", \"Lập hướng âm nhạc, chuẩn bị gợi ý hiệu ứng âm thanh, tạo nhạc nền, bài hát hoặc quản lý tệp âm thanh riêng tư trong tài khoản.\", \"Plan music directions, prepare sound effect suggestions, draft background music or songs, and manage your private audio files.\", \"规划音乐方向、整理音效建议、创建背景音乐或歌曲草稿，并管理私人音频素材。\"],\n    [\"music.actionHub\", \"Mở Âm nhạc\", \"Open music hub\", \"打开音乐中心\"],\n    [\"music.actionDirections\", \"Lập hướng âm nhạc\", \"Music directions\", \"音乐方向\"],\n    [\"music.actionSfx\", \"Hiệu ứng âm thanh\", \"Sound effects\", \"音效工具\"],\n    [\"scripts.title\", \"Kịch bản & Ý tưởng sáng tạo\", \"Scripts & creative planning\", \"脚本与创意规划\"],\n    [\"scripts.body\", \"Lập dàn ý kịch bản theo từng cảnh hoặc xây dựng ý tưởng sáng tạo bằng công cụ lập kế hoạch trên Web trước khi chuyển sang bước sản xuất.\", \"Outline scene-by-scene scripts or develop creative concepts with Web planning tools before starting production.\", \"在网页规划工具中梳理分镜脚本或构建创意概念，再衔接后续制作。\"],\n    [\"scripts.actionPlanner\", \"Kịch bản sang phân cảnh\", \"Script-to-screen planner\", \"脚本分镜规划\"],\n    [\"scripts.actionConcept\", \"Ý tưởng quảng cáo\", \"Cinematic concept\", \"创意概念\"],\n    [\"scripts.actionPack\", \"Kho khung nội dung\", \"Content prompt packs\", \"内容模板库\"],\n    [\"membership.title\", \"Gói thành viên & Quyền lợi\", \"Membership & benefits\", \"会员套餐与权益\"],\n    [\"membership.vipTag\", \"• Trạng thái hội viên: Đã ghi nhận quyền lợi hội viên trên tài khoản.\", \"• Membership status: Active member benefits recorded on your account.\", \"• 会员状态：账户已记录生效的会员权益。\"],\n    [\"membership.planLine\", \"• Gói hiện tại: {plan}.\", \"• Current plan: {plan}.\", \"• 当前套餐：{plan}。\"],\n    [\"membership.body\", \"Xem hạng thành viên hiện tại, quyền lợi và danh mục gói chính thức trên trang Gói thành viên. Mọi thay đổi và đối soát đều do máy chủ xác nhận.\", \"View your current membership tier, benefits, and official package catalogue on the Membership page. All grants and checks are verified by the server.\", \"请在“会员套餐”页面查看当前等级、权益与官方套餐目录。所有变更与核验均以服务器确认为准。\"],\n    [\"membership.actionOpen\", \"Mở Gói thành viên\", \"Open Membership\", \"打开会员套餐\"],\n    [\"membership.actionPricing\", \"Xem Bảng giá\", \"View Pricing\", \"查看价格\"],\n    [\"membership.actionTopup\", \"Mở Nạp Xu\", \"Open Top up Xu\", \"打开充值页面\"],\n    [\"pricing.title\", \"Bảng giá dịch vụ\", \"Service pricing\", \"服务价格\"],\n    [\"pricing.catalogIntro\", \"Danh mục giá đang công bố trên phiên làm việc hiện tại:\", \"Published pricing items in your current session:\", \"当前会话已发布的公开价格项：\"],\n    [\"pricing.body\", \"Xem danh mục bảng giá và gói dịch vụ hiện hành do máy chủ công bố tại trang Bảng giá. Chi phí từng tác vụ luôn được xác nhận rõ trước khi gửi xử lý.\", \"Check current pricing and service packages published by the server on the Pricing page. Task costs are always shown before you confirm.\", \"请在“价格”页面查看服务器发布的最新价目与服务套餐。提交任务前系统会明确展示费用。\"],\n    [\"pricing.actionOpen\", \"Mở Bảng giá\", \"Open Pricing\", \"打开价格页\"],\n    [\"pricing.actionTopup\", \"Mở Nạp Xu\", \"Open Top up Xu\", \"打开充值页面\"],\n    [\"balance.title\", \"Thông tin số dư Xu\", \"Xu balance information\", \"Xu 余额信息\"],\n    [\"balance.known\", \"• Số dư Xu khả dụng: {xu} Xu.\", \"• Available Xu balance: {xu} Xu.\", \"• 可用 Xu 余额：{xu} Xu。\"],\n    [\"balance.unlinked\", \"• Số dư Xu: Tài khoản chưa liên kết Telegram. Hãy hoàn tất liên kết trong mục Tài khoản nếu cần đồng bộ ví.\", \"• Xu balance: Telegram is not linked yet. Complete linking in Account if you want to sync wallet state.\", \"• Xu 余额：当前尚未关联 Telegram。如需同步钱包状态，请先在账户页完成关联。\"],\n    [\"balance.unknown\", \"• Số dư Xu: Chưa tải được hoặc đang xác minh từ máy chủ.\", \"• Xu balance: Not loaded yet or awaiting server verification.\", \"• Xu 余额：暂未加载或正在等待服务器校验。\"],\n    [\"balance.footer\", \"Mở trang Nạp Xu hoặc Lịch sử ví để kiểm tra dữ liệu mới nhất từ máy chủ.\", \"Open Top up Xu or Wallet History to inspect the latest server-verified details.\", \"请打开充值页面或钱包记录查看服务器最新校验数据。\"],\n    [\"balance.actionTopup\", \"Mở Nạp Xu\", \"Open Top up Xu\", \"打开充值页面\"],\n    [\"balance.actionHistory\", \"Lịch sử ví Xu\", \"Xu wallet history\", \"Xu 钱包记录\"],\n    [\"theme.body\", \"Đã chuyển đổi giao diện Sáng / Tối cho phiên làm việc hiện tại.\", \"Switched the Light / Dark theme for your current session.\", \"已切换当前会话的浅色 / 深色主题。\"],\n    [\"account.title\", \"Tài khoản & Bảo mật\", \"Account & security\", \"账户与安全\"],\n    [\"account.body\", \"Quản lý tên hiển thị, ảnh đại diện, ngôn ngữ giao diện và cài đặt bảo mật tại mục Tài khoản.\", \"Manage your display name, profile avatar, interface language, and security settings in Account.\", \"请在“账户”页面管理显示名称、头像、界面语言和安全设置。\"],\n    [\"account.actionProfile\", \"Mở Tài khoản\", \"Open Account\", \"打开账户设置\"],\n    [\"account.actionSecurity\", \"Bảo mật tài khoản\", \"Account security\", \"账户安全\"],\n    [\"vault.title\", \"Kho tệp & Công việc\", \"Files & jobs\", \"文件与任务\"],\n    [\"vault.body\", \"Xem lại các tệp đã lưu và trạng thái các công việc thuộc tài khoản hiện tại.\", \"Review your saved files and task statuses under your current account.\", \"查看当前账户下已保存的文件及任务状态。\"],\n    [\"vault.actionVault\", \"Mở Kho tệp\", \"Open File library\", \"打开文件库\"],\n    [\"vault.actionJobs\", \"Mở Công việc\", \"Open Jobs\", \"打开任务中心\"],\n    [\"freeTools.title\", \"Công cụ miễn phí (0 Xu)\", \"Free tools (0 Xu)\", \"免费工具（0 积分）\"],\n    [\"freeTools.body\", \"Truy cập các tiện ích 0 Xu đang mở sẵn trong mục Công cụ miễn phí.\", \"Access the 0 Xu utilities currently available inside Free Tools.\", \"可在“免费工具”页面使用当前开放的 0 积分实用工具。\"],\n    [\"freeTools.actionOpen\", \"Mở Công cụ miễn phí\", \"Open Free tools\", \"打开免费工具\"],\n    [\"support.title\", \"Trung tâm hỗ trợ\", \"Support center\", \"支持中心\"],\n    [\"support.body\", \"Gửi yêu cầu hỗ trợ trực tiếp cho quản trị viên tại mục Hỗ trợ hoặc kiểm tra lịch sử ví và kho tệp để đối soát.\", \"Submit a support request directly in Support, or check your wallet history and files for verification.\", \"可在“支持”页面直接提交支持请求，或核对钱包记录与文件库。\"],\n    [\"support.actionCreate\", \"Gửi yêu cầu hỗ trợ\", \"Send support request\", \"提交支持请求\"],\n    [\"support.actionTickets\", \"Yêu cầu đã gửi\", \"Submitted requests\", \"已提交的请求\"],\n    [\"support.actionWallet\", \"Lịch sử ví Xu\", \"Xu wallet history\", \"Xu 钱包记录\"],\n    [\"fallback.body\", \"Tôi đã nhận câu hỏi: \\\"{query}\\\". Bạn có thể chọn nhanh một khu vực công cụ bên dưới hoặc hỏi cụ thể tên tính năng bạn cần tìm.\", \"I received your question: \\\"{query}\\\". Pick one of the tool areas below or ask for a specific feature name.\", \"已收到你的问题：“{query}”。你可以直接点击下方的功能入口，或输入具体功能名称继续查询。\"],\n    [\"fallback.actionVideo\", \"Video AI\", \"AI video\", \"AI 视频\"],\n    [\"fallback.actionImage\", \"Ảnh AI\", \"AI image\", \"AI 图片\"],\n    [\"fallback.actionVoice\", \"Giọng đọc\", \"Voice\", \"语音\"],\n    [\"fallback.actionSubdub\", \"Phụ đề & Lồng tiếng\", \"SubDub\", \"SubDub\"],\n    [\"fallback.actionMusic\", \"Âm nhạc\", \"Music\", \"音乐\"],\n    [\"fallback.actionPricing\", \"Bảng giá\", \"Pricing\", \"价格\"],\n    [\"fallback.actionTools\", \"Tất cả công cụ\", \"All tools\", \"全部工具\"],\n    [\"toast.pastedPrompt\", \"Đã dán gợi ý vào ô mô tả.\", \"Pasted the suggestion into the description field.\", \"已将建议填入描述输入框。\"],\n    [\"toast.copiedPrompt\", \"Đã sao chép gợi ý vào bộ nhớ tạm.\", \"Copied the suggestion to your clipboard.\", \"已将建议复制到剪贴板。\"]\n  ];\n  [\"vi\", \"en\", \"zh\"].forEach((locale, index) => {\n    ASSISTANT_REPLY_COPY_ROWS.forEach((row) => { MESSAGES[locale][`assistantReply.${row[0]}`] = row[index + 1]; });\n  });\n\n",
+      "before_sha256": "710e24a7f06bfb666fadc7c92aa2c5695699bcd89629c22bffa00347fdd31cb0",
+      "after_sha256": "2f47559aba7651f91aeea525ab436037676bab1a9aa15eaddb5de9577ff3db4d"
+    }
+  ],
+  "added_rows": [
+    {
+      "key": "musicUploadUi.field.audio.label",
+      "vi": "Tệp nhạc của bạn",
+      "en": "Your music file",
+      "zh": "你的音乐文件"
+    },
+    {
+      "key": "musicUploadUi.field.audio.help",
+      "vi": "Chọn tệp MP3, WAV, M4A hoặc OGG. Chỉ lưu để chuẩn bị tài nguyên; chưa ghép hay xuất video.",
+      "en": "Choose an MP3, WAV, M4A, or OGG file. Stored only as audio material; does not mix or export video.",
+      "zh": "请选择 MP3、WAV、M4A 或 OGG 文件。仅用于准备音频素材；不会自动合成或导出视频。"
+    },
+    {
+      "key": "musicUploadUi.field.duration_seconds.label",
+      "vi": "Thời lượng tham chiếu (giây)",
+      "en": "Reference duration (seconds)",
+      "zh": "参考时长（秒）"
+    },
+    {
+      "key": "musicUploadUi.field.duration_seconds.placeholder",
+      "vi": "Ví dụ: 30",
+      "en": "Example: 30",
+      "zh": "例如：30"
+    },
+    {
+      "key": "musicUploadUi.field.duration_seconds.help",
+      "vi": "Tùy chọn ghi chú độ dài mong muốn (1–600 giây); bỏ trống nếu chưa cần cố định.",
+      "en": "Optional desired duration (1–600 seconds); leave blank if not fixed yet.",
+      "zh": "可选的参考时长（1–600 秒）；暂不确定可留空。"
+    },
+    {
+      "key": "musicUploadUi.field.notes.label",
+      "vi": "Ghi chú sử dụng",
+      "en": "Usage notes",
+      "zh": "使用说明"
+    },
+    {
+      "key": "musicUploadUi.field.notes.placeholder",
+      "vi": "Ví dụ: dùng làm nhạc nền nhẹ, phát lặp lại…",
+      "en": "Example: soft background track, loopable…",
+      "zh": "例如：用作轻柔背景音乐，适合循环播放…"
+    },
+    {
+      "key": "musicUploadUi.form.title",
+      "vi": "Tải nhạc riêng tư",
+      "en": "Upload private music",
+      "zh": "上传私人音乐"
+    },
+    {
+      "key": "musicUploadUi.form.ready",
+      "vi": "Chọn tệp âm thanh và ghi chú trước khi tiếp tục.",
+      "en": "Choose your audio file and notes before continuing.",
+      "zh": "请先选择音频文件并填写说明后再继续。"
+    },
+    {
+      "key": "musicUploadUi.form.draft",
+      "vi": "Bạn có thể lưu ghi chú cho tệp nhạc; chức năng tải tệp hiện chưa sẵn sàng.",
+      "en": "You can save notes for your track; direct audio upload is not available yet.",
+      "zh": "你可以先保存使用说明；直接上传音乐文件功能暂未开放。"
+    },
+    {
+      "key": "musicUploadUi.form.readyNote",
+      "vi": "Kiểm tra tệp âm thanh và thông tin trước khi gửi yêu cầu.",
+      "en": "Check your audio file and details before submitting.",
+      "zh": "提交前请确认音频文件和填写内容。"
+    },
+    {
+      "key": "musicUploadUi.form.draftNote",
+      "vi": "Bản nháp chỉ lưu thông tin bạn nhập, không giữ tệp đã chọn và chưa tải tệp lên.",
+      "en": "Drafts save only the details you typed; selected files are not stored or uploaded yet.",
+      "zh": "草稿仅保存你填写的内容，不会保留所选文件或触发上传。"
+    },
+    {
+      "key": "musicUploadUi.form.guardedNote",
+      "vi": "Hãy thử lại sau khi chức năng tải nhạc sẵn sàng.",
+      "en": "Please try again when music upload is available.",
+      "zh": "请在音乐上传功能可用后再试。"
+    },
+    {
+      "key": "musicUploadUi.form.staged",
+      "vi": "Đã chọn {count} tệp. Bạn không cần chọn lại khi tiếp tục.",
+      "en": "Selected {count} file(s). You do not need to pick them again to continue.",
+      "zh": "已选择 {count} 个文件，继续时无需重新选择。"
+    },
+    {
+      "key": "musicUploadUi.draft.save",
+      "vi": "Lưu bản nháp",
+      "en": "Save draft",
+      "zh": "保存草稿"
+    },
+    {
+      "key": "musicUploadUi.draft.update",
+      "vi": "Cập nhật bản nháp",
+      "en": "Update draft",
+      "zh": "更新草稿"
+    },
+    {
+      "key": "musicUploadUi.draft.saveNew",
+      "vi": "Lưu thành bản mới",
+      "en": "Save as new draft",
+      "zh": "另存为新草稿"
+    },
+    {
+      "key": "musicUploadUi.action.continue",
+      "vi": "Tiếp tục",
+      "en": "Continue",
+      "zh": "继续"
+    },
+    {
+      "key": "musicUploadUi.action.estimate",
+      "vi": "Xem chi phí dự kiến",
+      "en": "View estimate",
+      "zh": "查看预估费用"
+    },
+    {
+      "key": "musicUploadUi.action.confirm",
+      "vi": "Xác nhận tải nhạc",
+      "en": "Confirm upload",
+      "zh": "确认上传"
+    },
+    {
+      "key": "musicUploadUi.action.confirmPrompt",
+      "vi": "Bạn muốn gửi yêu cầu tải nhạc theo thông tin đã kiểm tra?",
+      "en": "Submit this music upload request with the reviewed details?",
+      "zh": "确认按已核对的信息提交音乐上传请求吗？"
+    },
+    {
+      "key": "musicUploadUi.action.waiting",
+      "vi": "Đã có ước tính nhưng hiện chưa thể tải tệp nhạc lên. Hãy thử lại sau.",
+      "en": "An estimate is ready, but music upload cannot start right now. Please try again later.",
+      "zh": "预估已生成，但当前无法开始上传音乐，请稍后再试。"
+    },
+    {
+      "key": "musicUploadUi.output.title",
+      "vi": "Trạng thái tải nhạc",
+      "en": "Music upload status",
+      "zh": "音乐上传状态"
+    },
+    {
+      "key": "musicUploadUi.output.empty",
+      "vi": "Chưa có tệp nhạc được gửi",
+      "en": "No music file submitted yet",
+      "zh": "尚未提交音乐文件"
+    },
+    {
+      "key": "musicUploadUi.output.waiting",
+      "vi": "Tệp âm thanh sau khi kiểm tra hợp lệ sẽ xuất hiện tại đây. Để kiểm tra hoặc chuyển đổi tệp âm thanh đã lưu, hãy mở Công cụ tệp âm thanh.",
+      "en": "Validated audio files will appear here. To inspect or convert saved audio files, open Audio Asset Tools.",
+      "zh": "通过校验的音频文件会显示在此处。如需检查或转换已保存的音频文件，请打开音频文件工具。"
+    },
+    {
+      "key": "musicUploadUi.state.ready.title",
+      "vi": "Sẵn sàng tải nhạc",
+      "en": "Ready to upload",
+      "zh": "准备就绪"
+    },
+    {
+      "key": "musicUploadUi.state.ready.body",
+      "vi": "Chọn tệp nhạc và kiểm tra ghi chú trước khi tiếp tục.",
+      "en": "Select a music file and review your notes before continuing.",
+      "zh": "请先选择音乐文件并核对使用说明后再继续。"
+    },
+    {
+      "key": "musicUploadUi.state.empty.title",
+      "vi": "Chưa có dữ liệu",
+      "en": "No data yet",
+      "zh": "暂无数据"
+    },
+    {
+      "key": "musicUploadUi.state.empty.body",
+      "vi": "Thông tin tải nhạc của bạn sẽ xuất hiện tại đây.",
+      "en": "Your upload details and status will appear here.",
+      "zh": "你的上传信息与状态将显示在此处。"
+    },
+    {
+      "key": "musicUploadUi.state.error.title",
+      "vi": "Chưa thể tải trạng thái",
+      "en": "Unable to load status",
+      "zh": "无法加载状态"
+    },
+    {
+      "key": "musicUploadUi.state.error.body",
+      "vi": "Hãy tải lại trang và thử lại.",
+      "en": "Please reload the page and try again.",
+      "zh": "请刷新页面后重试。"
+    },
+    {
+      "key": "musicUploadUi.state.failed.title",
+      "vi": "Chưa thể hoàn tất yêu cầu",
+      "en": "Request could not be completed",
+      "zh": "未能完成请求"
+    },
+    {
+      "key": "musicUploadUi.state.failed.body",
+      "vi": "Mở Công việc để xem chi tiết và thử lại khi phù hợp.",
+      "en": "Open Jobs for details and try again later.",
+      "zh": "请在任务中心查看详情并稍后重试。"
+    },
+    {
+      "key": "musicUploadUi.state.queued.title",
+      "vi": "Yêu cầu đang chờ xử lý",
+      "en": "Request queued",
+      "zh": "请求排队中"
+    },
+    {
+      "key": "musicUploadUi.state.queued.body",
+      "vi": "Bạn có thể theo dõi tiến độ trong danh sách công việc.",
+      "en": "You can track progress in your job list.",
+      "zh": "你可以在任务列表中查看进度。"
+    },
+    {
+      "key": "musicUploadUi.state.processing.title",
+      "vi": "Đang kiểm tra tệp nhạc",
+      "en": "Checking music file",
+      "zh": "正在检查音乐文件"
+    },
+    {
+      "key": "musicUploadUi.state.processing.body",
+      "vi": "Trạng thái lưu tệp sẽ cập nhật khi quá trình kiểm tra hoàn tất.",
+      "en": "Storage status will update once validation finishes.",
+      "zh": "校验完成后将更新保存状态。"
+    },
+    {
+      "key": "musicUploadUi.state.draft.title",
+      "vi": "Đã có bản nháp",
+      "en": "Draft saved",
+      "zh": "草稿已保存"
+    },
+    {
+      "key": "musicUploadUi.state.draft.body",
+      "vi": "Kiểm tra thông tin và chi phí dự kiến trước khi xác nhận.",
+      "en": "Review your details and estimate before confirming.",
+      "zh": "确认前请核对说明与预估费用。"
+    },
+    {
+      "key": "musicUploadUi.state.awaiting_confirm.title",
+      "vi": "Chờ bạn xác nhận",
+      "en": "Waiting for your confirmation",
+      "zh": "等待你的确认"
+    },
+    {
+      "key": "musicUploadUi.state.awaiting_confirm.body",
+      "vi": "Kiểm tra lại thông tin trước khi tiếp tục.",
+      "en": "Review your details before continuing.",
+      "zh": "继续前请再次核对信息。"
+    },
+    {
+      "key": "musicUploadUi.state.completed.title",
+      "vi": "Đã lưu tệp nhạc",
+      "en": "Music saved",
+      "zh": "音乐已保存"
+    },
+    {
+      "key": "musicUploadUi.state.completed.body",
+      "vi": "Mở Công việc hoặc Công cụ tệp âm thanh để xem kết quả.",
+      "en": "Open Jobs or Audio Asset Tools to view the saved file.",
+      "zh": "请打开任务中心或音频文件工具查看结果。"
+    },
+    {
+      "key": "musicUploadUi.state.failed_no_charge.title",
+      "vi": "Yêu cầu chưa hoàn tất · chưa trừ Xu",
+      "en": "Not completed · no Xu charged",
+      "zh": "未完成 · 未扣除 Xu"
+    },
+    {
+      "key": "musicUploadUi.state.failed_no_charge.body",
+      "vi": "Kiểm tra chi tiết công việc trước khi thử lại.",
+      "en": "Check job details before trying again.",
+      "zh": "重试前请先查看任务详情。"
+    },
+    {
+      "key": "musicUploadUi.state.cancelled.title",
+      "vi": "Yêu cầu đã hủy",
+      "en": "Request cancelled",
+      "zh": "请求已取消"
+    },
+    {
+      "key": "musicUploadUi.state.cancelled.body",
+      "vi": "Mở Công việc để xem thông tin chi tiết.",
+      "en": "Open Jobs to view details.",
+      "zh": "请打开任务中心查看详情。"
+    },
+    {
+      "key": "musicUploadUi.state.refunded.title",
+      "vi": "Đã ghi nhận hoàn Xu",
+      "en": "Xu refund recorded",
+      "zh": "已记录退回 Xu"
+    },
+    {
+      "key": "musicUploadUi.state.refunded.body",
+      "vi": "Mở Công việc để xem thông tin hoàn Xu.",
+      "en": "Open Jobs to view refund details.",
+      "zh": "请打开任务中心查看退款详情。"
+    },
+    {
+      "key": "musicUploadUi.state.read_only.title",
+      "vi": "Chỉ xem thông tin",
+      "en": "View only",
+      "zh": "仅查看信息"
+    },
+    {
+      "key": "musicUploadUi.state.read_only.body",
+      "vi": "Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây.",
+      "en": "You can view the existing request, though edits are unavailable here.",
+      "zh": "你可以查看当前请求，但暂无法在此修改。"
+    },
+    {
+      "key": "musicUploadUi.state.disabled.title",
+      "vi": "Chức năng đang tạm dừng",
+      "en": "Feature temporarily paused",
+      "zh": "功能暂已暂停"
+    },
+    {
+      "key": "musicUploadUi.state.disabled.body",
+      "vi": "Hãy thử lại sau.",
+      "en": "Please try again later.",
+      "zh": "请稍后再试。"
+    },
+    {
+      "key": "musicUploadUi.state.planning.title",
+      "vi": "Có thể lưu ghi chú; tải tệp chưa bật",
+      "en": "Notes ready to save; file upload unavailable",
+      "zh": "可保存使用说明；文件上传暂未开放"
+    },
+    {
+      "key": "musicUploadUi.state.planning.body",
+      "vi": "Bạn có thể soạn và lưu ghi chú sử dụng ngay. Việc tải tệp âm thanh lên sẽ mở khi tính năng được bật.",
+      "en": "You can type and save usage notes now. Audio file upload opens once this capability is enabled.",
+      "zh": "你可以先填写并保存使用说明；启用该功能后即可上传音频文件。"
+    },
+    {
+      "key": "musicUploadUi.state.guarded.title",
+      "vi": "Chức năng tải nhạc chưa sẵn sàng",
+      "en": "Music upload is not available yet",
+      "zh": "音乐上传功能暂未开放"
+    },
+    {
+      "key": "musicUploadUi.state.guarded.body",
+      "vi": "Hiện chưa thể tải tệp âm thanh lên tại trang này. Bạn có thể mở Công cụ tệp âm thanh cho các tệp đã lưu.",
+      "en": "Audio file uploads are not active on this page yet. You can open Audio Asset Tools for saved audio files.",
+      "zh": "当前页面暂不支持上传音频文件。如需处理已保存的音频，请打开音频文件工具。"
+    },
+    {
+      "key": "musicUploadUi.handoff.navigation",
+      "vi": "Tiếp tục công việc",
+      "en": "Continue your work",
+      "zh": "继续当前工作"
+    },
+    {
+      "key": "musicUploadUi.handoff.audioAssets",
+      "vi": "Mở công cụ tệp âm thanh",
+      "en": "Open audio asset tools",
+      "zh": "打开音频文件工具"
+    },
+    {
+      "key": "musicUploadUi.handoff.projects",
+      "vi": "Mở Dự án",
+      "en": "Open projects",
+      "zh": "打开项目"
+    },
+    {
+      "key": "musicUploadUi.handoff.telegramNote",
+      "vi": "Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tệp âm thanh hay ghi chú đang nhập.",
+      "en": "You can also continue on Telegram. This does not send your audio file or draft notes.",
+      "zh": "你也可以在 Telegram 上继续操作。此操作不会发送音频文件或当前草稿说明。"
+    },
+    {
+      "key": "musicUploadUi.handoff.telegram",
+      "vi": "Mở Telegram",
+      "en": "Open Telegram",
+      "zh": "打开 Telegram"
+    },
+    {
+      "key": "musicUploadUi.handoff.command",
+      "vi": "Sao chép lệnh âm nhạc",
+      "en": "Copy music command",
+      "zh": "复制音乐命令"
+    },
+    {
+      "key": "assistantReply.prompt.videoTitle",
+      "vi": "Gợi ý mô tả video mẫu:",
+      "en": "Sample video brief draft:",
+      "zh": "参考视频说明草稿："
+    },
+    {
+      "key": "assistantReply.prompt.videoSample",
+      "vi": "Video giới thiệu {topic}, bố cục rõ ràng, chuyển cảnh gọn gàng, nhấn mạnh điểm nổi bật sản phẩm và lời kêu gọi ở cuối.",
+      "en": "Product showcase video for {topic}, clean framing, smooth transitions, highlighting key benefits and a clear closing call to action.",
+      "zh": "{topic} 产品展示短视频，构图清晰、转场自然，突出核心卖点并在结尾给出明确引导。"
+    },
+    {
+      "key": "assistantReply.prompt.imageTitle",
+      "vi": "Gợi ý mô tả ảnh mẫu:",
+      "en": "Sample image brief draft:",
+      "zh": "参考图片说明草稿："
+    },
+    {
+      "key": "assistantReply.prompt.imageSample",
+      "vi": "Ảnh chụp thương mại cho {topic}, ánh sáng dịu, nền gọn sạch, tập trung chi tiết sản phẩm.",
+      "en": "Commercial product image of {topic}, soft balanced lighting, clean backdrop, sharp focus on product details.",
+      "zh": "{topic} 商业产品图，柔和均衡光线、简洁干净背景，突出产品细节。"
+    },
+    {
+      "key": "assistantReply.prompt.defaultTopic",
+      "vi": "sản phẩm thương mại",
+      "en": "featured product",
+      "zh": "主力产品"
+    },
+    {
+      "key": "assistantReply.prompt.draftLabel",
+      "vi": "Nội dung gợi ý:",
+      "en": "Suggested draft:",
+      "zh": "建议草稿："
+    },
+    {
+      "key": "assistantReply.prompt.hint",
+      "vi": "Kiểm tra lại nội dung và dán vào công cụ phù hợp trước khi tạo báo giá.",
+      "en": "Review the text and paste it into the target tool before requesting an estimate.",
+      "zh": "请先核对内容，再粘贴到对应工具中发起预估。"
+    },
+    {
+      "key": "assistantReply.prompt.pasteAction",
+      "vi": "Dán vào ô mô tả",
+      "en": "Paste into description field",
+      "zh": "填入描述输入框"
+    },
+    {
+      "key": "assistantReply.prompt.openVideo",
+      "vi": "Mở Video AI",
+      "en": "Open AI video",
+      "zh": "打开 AI 视频"
+    },
+    {
+      "key": "assistantReply.prompt.openImage",
+      "vi": "Mở Ảnh AI",
+      "en": "Open AI image",
+      "zh": "打开 AI 图片"
+    },
+    {
+      "key": "assistantReply.topup.title",
+      "vi": "Nạp Xu & ví tài khoản",
+      "en": "Top up Xu & wallet",
+      "zh": "充值 Xu 与钱包"
+    },
+    {
+      "key": "assistantReply.topup.body",
+      "vi": "Xem các gói nạp khả dụng và phương thức thanh toán trực tiếp tại trang Nạp Xu. Tỷ lệ quy đổi, hạn mức và trạng thái giao dịch luôn do máy chủ xác nhận.",
+      "en": "View available top-up options and payment methods on the Top up Xu page. Exchange rates, limits, and payment status are always confirmed by the server.",
+      "zh": "请在“充值 Xu”页面查看可用套餐与支付方式。兑换比例、限额及支付状态均以服务器确认为准。"
+    },
+    {
+      "key": "assistantReply.topup.actionOpen",
+      "vi": "Mở trang Nạp Xu",
+      "en": "Open Top up Xu",
+      "zh": "打开充值页面"
+    },
+    {
+      "key": "assistantReply.topup.actionHistory",
+      "vi": "Lịch sử ví Xu",
+      "en": "Xu wallet history",
+      "zh": "Xu 钱包记录"
+    },
+    {
+      "key": "assistantReply.topup.actionPricing",
+      "vi": "Bảng giá",
+      "en": "Pricing",
+      "zh": "价格"
+    },
+    {
+      "key": "assistantReply.video.title",
+      "vi": "Công cụ Video AI",
+      "en": "AI video tools",
+      "zh": "AI 视频工具"
+    },
+    {
+      "key": "assistantReply.video.body",
+      "vi": "Chuẩn bị mô tả, bối cảnh và định hướng cho video trên các công cụ chính thức của TOAN AAS. Chi phí và trạng thái xử lý được hiển thị theo báo giá máy chủ khi bạn xác nhận.",
+      "en": "Prepare your brief, scenes, and creative direction in the official TOAN AAS video tools. Pricing and processing status follow server-verified quotes when you submit.",
+      "zh": "在 TOAN AAS 官方视频工具中准备脚本说明、分镜和创作方向。提交后费用与处理进度均以服务器报价为准。"
+    },
+    {
+      "key": "assistantReply.video.actionProduct",
+      "vi": "Video sản phẩm",
+      "en": "Product video",
+      "zh": "产品视频"
+    },
+    {
+      "key": "assistantReply.video.actionQuick",
+      "vi": "Video nhanh",
+      "en": "Quick video",
+      "zh": "快速视频"
+    },
+    {
+      "key": "assistantReply.video.actionScript",
+      "vi": "Lập kịch bản",
+      "en": "Script planner",
+      "zh": "脚本规划"
+    },
+    {
+      "key": "assistantReply.img2vid.title",
+      "vi": "Video từ hình ảnh",
+      "en": "Image-to-video tools",
+      "zh": "图生视频工具"
+    },
+    {
+      "key": "assistantReply.img2vid.body",
+      "vi": "Chuẩn bị yêu cầu tạo video từ hình ảnh nguồn hoặc tạo ảnh tư liệu trước khi gửi xử lý. Điều kiện tệp và báo giá hiển thị trực tiếp tại biểu mẫu.",
+      "en": "Prepare a video request from source images or create visual material first. File rules and pricing are shown directly inside the form.",
+      "zh": "可先准备参考图片或使用源图发起视频创作需求。文件要求与预估费用会在表单中直接显示。"
+    },
+    {
+      "key": "assistantReply.img2vid.actionVideo",
+      "vi": "Mở công cụ Video",
+      "en": "Open video tools",
+      "zh": "打开视频工具"
+    },
+    {
+      "key": "assistantReply.img2vid.actionImage",
+      "vi": "Mở công cụ Ảnh",
+      "en": "Open image tools",
+      "zh": "打开图片工具"
+    },
+    {
+      "key": "assistantReply.image.title",
+      "vi": "Công cụ Ảnh AI",
+      "en": "AI image tools",
+      "zh": "AI 图片工具"
+    },
+    {
+      "key": "assistantReply.image.body",
+      "vi": "Tạo ảnh từ mô tả hoặc làm sạch nền trên ảnh đã lưu trong tài khoản. Công cụ xử lý nền chỉ áp dụng cho nền đồng màu sát với ảnh gốc.",
+      "en": "Create images from a description or clean backgrounds on your saved account files. Background cleanup handles solid backdrop colors deterministically.",
+      "zh": "根据描述生成图片，或对账户中已保存的图片进行背景清理。背景清理仅对纯色背景生效。"
+    },
+    {
+      "key": "assistantReply.image.actionCreate",
+      "vi": "Tạo ảnh AI",
+      "en": "Create AI image",
+      "zh": "创建 AI 图片"
+    },
+    {
+      "key": "assistantReply.image.actionCleanup",
+      "vi": "Làm sạch nền ảnh",
+      "en": "Background cleanup",
+      "zh": "背景清理"
+    },
+    {
+      "key": "assistantReply.voice.title",
+      "vi": "Công cụ Giọng đọc",
+      "en": "Voice tools",
+      "zh": "语音工具"
+    },
+    {
+      "key": "assistantReply.voice.body",
+      "vi": "Soạn nội dung, chọn giọng đọc hoặc quản lý hồ sơ giọng trong tài khoản. Tùy chọn khả dụng và báo giá hiển thị theo cấu hình hiện hành của máy chủ.",
+      "en": "Enter your script, select a voice, or manage saved voice profiles in your account. Available options and quotes come directly from server configuration.",
+      "zh": "在账户中输入文本、选择语音或管理已保存的声音档案。可用选项与报价以服务器当前配置为准。"
+    },
+    {
+      "key": "assistantReply.voice.actionTts",
+      "vi": "Mở Giọng đọc AI",
+      "en": "Open AI voice",
+      "zh": "打开 AI 语音"
+    },
+    {
+      "key": "assistantReply.subdub.title",
+      "vi": "Trung tâm Phụ đề & Lồng tiếng",
+      "en": "SubDub workspace",
+      "zh": "SubDub 工作区"
+    },
+    {
+      "key": "assistantReply.subdub.body",
+      "vi": "Chuẩn bị tách phụ đề, dịch phụ đề, lồng tiếng hoặc chuyển đổi định dạng văn bản phụ đề theo các chế độ trên hệ thống.",
+      "en": "Prepare subtitle extraction, translation, dubbing, or SRT/VTT format conversion across the supported modes.",
+      "zh": "可在工作区中准备字幕提取、字幕翻译、配音或 SRT/VTT 格式转换任务。"
+    },
+    {
+      "key": "assistantReply.subdub.actionOpen",
+      "vi": "Mở Phụ đề & Lồng tiếng",
+      "en": "Open SubDub",
+      "zh": "打开 SubDub"
+    },
+    {
+      "key": "assistantReply.subdub.actionFormats",
+      "vi": "Chuyển định dạng SRT/VTT",
+      "en": "SRT/VTT format tools",
+      "zh": "SRT/VTT 格式工具"
+    },
+    {
+      "key": "assistantReply.music.title",
+      "vi": "Âm nhạc & Hiệu ứng âm thanh",
+      "en": "Music & sound effects",
+      "zh": "音乐与音效"
+    },
+    {
+      "key": "assistantReply.music.body",
+      "vi": "Lập hướng âm nhạc, chuẩn bị gợi ý hiệu ứng âm thanh, tạo nhạc nền, bài hát hoặc quản lý tệp âm thanh riêng tư trong tài khoản.",
+      "en": "Plan music directions, prepare sound effect suggestions, draft background music or songs, and manage your private audio files.",
+      "zh": "规划音乐方向、整理音效建议、创建背景音乐或歌曲草稿，并管理私人音频素材。"
+    },
+    {
+      "key": "assistantReply.music.actionHub",
+      "vi": "Mở Âm nhạc",
+      "en": "Open music hub",
+      "zh": "打开音乐中心"
+    },
+    {
+      "key": "assistantReply.music.actionDirections",
+      "vi": "Lập hướng âm nhạc",
+      "en": "Music directions",
+      "zh": "音乐方向"
+    },
+    {
+      "key": "assistantReply.music.actionSfx",
+      "vi": "Hiệu ứng âm thanh",
+      "en": "Sound effects",
+      "zh": "音效工具"
+    },
+    {
+      "key": "assistantReply.scripts.title",
+      "vi": "Kịch bản & Ý tưởng sáng tạo",
+      "en": "Scripts & creative planning",
+      "zh": "脚本与创意规划"
+    },
+    {
+      "key": "assistantReply.scripts.body",
+      "vi": "Lập dàn ý kịch bản theo từng cảnh hoặc xây dựng ý tưởng sáng tạo bằng công cụ lập kế hoạch trên Web trước khi chuyển sang bước sản xuất.",
+      "en": "Outline scene-by-scene scripts or develop creative concepts with Web planning tools before starting production.",
+      "zh": "在网页规划工具中梳理分镜脚本或构建创意概念，再衔接后续制作。"
+    },
+    {
+      "key": "assistantReply.scripts.actionPlanner",
+      "vi": "Kịch bản sang phân cảnh",
+      "en": "Script-to-screen planner",
+      "zh": "脚本分镜规划"
+    },
+    {
+      "key": "assistantReply.scripts.actionConcept",
+      "vi": "Ý tưởng quảng cáo",
+      "en": "Cinematic concept",
+      "zh": "创意概念"
+    },
+    {
+      "key": "assistantReply.scripts.actionPack",
+      "vi": "Kho khung nội dung",
+      "en": "Content prompt packs",
+      "zh": "内容模板库"
+    },
+    {
+      "key": "assistantReply.membership.title",
+      "vi": "Gói thành viên & Quyền lợi",
+      "en": "Membership & benefits",
+      "zh": "会员套餐与权益"
+    },
+    {
+      "key": "assistantReply.membership.vipTag",
+      "vi": "• Trạng thái hội viên: Đã ghi nhận quyền lợi hội viên trên tài khoản.",
+      "en": "• Membership status: Active member benefits recorded on your account.",
+      "zh": "• 会员状态：账户已记录生效的会员权益。"
+    },
+    {
+      "key": "assistantReply.membership.planLine",
+      "vi": "• Gói hiện tại: {plan}.",
+      "en": "• Current plan: {plan}.",
+      "zh": "• 当前套餐：{plan}。"
+    },
+    {
+      "key": "assistantReply.membership.body",
+      "vi": "Xem hạng thành viên hiện tại, quyền lợi và danh mục gói chính thức trên trang Gói thành viên. Mọi thay đổi và đối soát đều do máy chủ xác nhận.",
+      "en": "View your current membership tier, benefits, and official package catalogue on the Membership page. All grants and checks are verified by the server.",
+      "zh": "请在“会员套餐”页面查看当前等级、权益与官方套餐目录。所有变更与核验均以服务器确认为准。"
+    },
+    {
+      "key": "assistantReply.membership.actionOpen",
+      "vi": "Mở Gói thành viên",
+      "en": "Open Membership",
+      "zh": "打开会员套餐"
+    },
+    {
+      "key": "assistantReply.membership.actionPricing",
+      "vi": "Xem Bảng giá",
+      "en": "View Pricing",
+      "zh": "查看价格"
+    },
+    {
+      "key": "assistantReply.membership.actionTopup",
+      "vi": "Mở Nạp Xu",
+      "en": "Open Top up Xu",
+      "zh": "打开充值页面"
+    },
+    {
+      "key": "assistantReply.pricing.title",
+      "vi": "Bảng giá dịch vụ",
+      "en": "Service pricing",
+      "zh": "服务价格"
+    },
+    {
+      "key": "assistantReply.pricing.catalogIntro",
+      "vi": "Danh mục giá đang công bố trên phiên làm việc hiện tại:",
+      "en": "Published pricing items in your current session:",
+      "zh": "当前会话已发布的公开价格项："
+    },
+    {
+      "key": "assistantReply.pricing.body",
+      "vi": "Xem danh mục bảng giá và gói dịch vụ hiện hành do máy chủ công bố tại trang Bảng giá. Chi phí từng tác vụ luôn được xác nhận rõ trước khi gửi xử lý.",
+      "en": "Check current pricing and service packages published by the server on the Pricing page. Task costs are always shown before you confirm.",
+      "zh": "请在“价格”页面查看服务器发布的最新价目与服务套餐。提交任务前系统会明确展示费用。"
+    },
+    {
+      "key": "assistantReply.pricing.actionOpen",
+      "vi": "Mở Bảng giá",
+      "en": "Open Pricing",
+      "zh": "打开价格页"
+    },
+    {
+      "key": "assistantReply.pricing.actionTopup",
+      "vi": "Mở Nạp Xu",
+      "en": "Open Top up Xu",
+      "zh": "打开充值页面"
+    },
+    {
+      "key": "assistantReply.balance.title",
+      "vi": "Thông tin số dư Xu",
+      "en": "Xu balance information",
+      "zh": "Xu 余额信息"
+    },
+    {
+      "key": "assistantReply.balance.known",
+      "vi": "• Số dư Xu khả dụng: {xu} Xu.",
+      "en": "• Available Xu balance: {xu} Xu.",
+      "zh": "• 可用 Xu 余额：{xu} Xu。"
+    },
+    {
+      "key": "assistantReply.balance.unlinked",
+      "vi": "• Số dư Xu: Tài khoản chưa liên kết Telegram. Hãy hoàn tất liên kết trong mục Tài khoản nếu cần đồng bộ ví.",
+      "en": "• Xu balance: Telegram is not linked yet. Complete linking in Account if you want to sync wallet state.",
+      "zh": "• Xu 余额：当前尚未关联 Telegram。如需同步钱包状态，请先在账户页完成关联。"
+    },
+    {
+      "key": "assistantReply.balance.unknown",
+      "vi": "• Số dư Xu: Chưa tải được hoặc đang xác minh từ máy chủ.",
+      "en": "• Xu balance: Not loaded yet or awaiting server verification.",
+      "zh": "• Xu 余额：暂未加载或正在等待服务器校验。"
+    },
+    {
+      "key": "assistantReply.balance.footer",
+      "vi": "Mở trang Nạp Xu hoặc Lịch sử ví để kiểm tra dữ liệu mới nhất từ máy chủ.",
+      "en": "Open Top up Xu or Wallet History to inspect the latest server-verified details.",
+      "zh": "请打开充值页面或钱包记录查看服务器最新校验数据。"
+    },
+    {
+      "key": "assistantReply.balance.actionTopup",
+      "vi": "Mở Nạp Xu",
+      "en": "Open Top up Xu",
+      "zh": "打开充值页面"
+    },
+    {
+      "key": "assistantReply.balance.actionHistory",
+      "vi": "Lịch sử ví Xu",
+      "en": "Xu wallet history",
+      "zh": "Xu 钱包记录"
+    },
+    {
+      "key": "assistantReply.theme.body",
+      "vi": "Đã chuyển đổi giao diện Sáng / Tối cho phiên làm việc hiện tại.",
+      "en": "Switched the Light / Dark theme for your current session.",
+      "zh": "已切换当前会话的浅色 / 深色主题。"
+    },
+    {
+      "key": "assistantReply.account.title",
+      "vi": "Tài khoản & Bảo mật",
+      "en": "Account & security",
+      "zh": "账户与安全"
+    },
+    {
+      "key": "assistantReply.account.body",
+      "vi": "Quản lý tên hiển thị, ảnh đại diện, ngôn ngữ giao diện và cài đặt bảo mật tại mục Tài khoản.",
+      "en": "Manage your display name, profile avatar, interface language, and security settings in Account.",
+      "zh": "请在“账户”页面管理显示名称、头像、界面语言和安全设置。"
+    },
+    {
+      "key": "assistantReply.account.actionProfile",
+      "vi": "Mở Tài khoản",
+      "en": "Open Account",
+      "zh": "打开账户设置"
+    },
+    {
+      "key": "assistantReply.account.actionSecurity",
+      "vi": "Bảo mật tài khoản",
+      "en": "Account security",
+      "zh": "账户安全"
+    },
+    {
+      "key": "assistantReply.vault.title",
+      "vi": "Kho tệp & Công việc",
+      "en": "Files & jobs",
+      "zh": "文件与任务"
+    },
+    {
+      "key": "assistantReply.vault.body",
+      "vi": "Xem lại các tệp đã lưu và trạng thái các công việc thuộc tài khoản hiện tại.",
+      "en": "Review your saved files and task statuses under your current account.",
+      "zh": "查看当前账户下已保存的文件及任务状态。"
+    },
+    {
+      "key": "assistantReply.vault.actionVault",
+      "vi": "Mở Kho tệp",
+      "en": "Open File library",
+      "zh": "打开文件库"
+    },
+    {
+      "key": "assistantReply.vault.actionJobs",
+      "vi": "Mở Công việc",
+      "en": "Open Jobs",
+      "zh": "打开任务中心"
+    },
+    {
+      "key": "assistantReply.freeTools.title",
+      "vi": "Công cụ miễn phí (0 Xu)",
+      "en": "Free tools (0 Xu)",
+      "zh": "免费工具（0 积分）"
+    },
+    {
+      "key": "assistantReply.freeTools.body",
+      "vi": "Truy cập các tiện ích 0 Xu đang mở sẵn trong mục Công cụ miễn phí.",
+      "en": "Access the 0 Xu utilities currently available inside Free Tools.",
+      "zh": "可在“免费工具”页面使用当前开放的 0 积分实用工具。"
+    },
+    {
+      "key": "assistantReply.freeTools.actionOpen",
+      "vi": "Mở Công cụ miễn phí",
+      "en": "Open Free tools",
+      "zh": "打开免费工具"
+    },
+    {
+      "key": "assistantReply.support.title",
+      "vi": "Trung tâm hỗ trợ",
+      "en": "Support center",
+      "zh": "支持中心"
+    },
+    {
+      "key": "assistantReply.support.body",
+      "vi": "Gửi yêu cầu hỗ trợ trực tiếp cho quản trị viên tại mục Hỗ trợ hoặc kiểm tra lịch sử ví và kho tệp để đối soát.",
+      "en": "Submit a support request directly in Support, or check your wallet history and files for verification.",
+      "zh": "可在“支持”页面直接提交支持请求，或核对钱包记录与文件库。"
+    },
+    {
+      "key": "assistantReply.support.actionCreate",
+      "vi": "Gửi yêu cầu hỗ trợ",
+      "en": "Send support request",
+      "zh": "提交支持请求"
+    },
+    {
+      "key": "assistantReply.support.actionTickets",
+      "vi": "Yêu cầu đã gửi",
+      "en": "Submitted requests",
+      "zh": "已提交的请求"
+    },
+    {
+      "key": "assistantReply.support.actionWallet",
+      "vi": "Lịch sử ví Xu",
+      "en": "Xu wallet history",
+      "zh": "Xu 钱包记录"
+    },
+    {
+      "key": "assistantReply.fallback.body",
+      "vi": "Tôi đã nhận câu hỏi: \"{query}\". Bạn có thể chọn nhanh một khu vực công cụ bên dưới hoặc hỏi cụ thể tên tính năng bạn cần tìm.",
+      "en": "I received your question: \"{query}\". Pick one of the tool areas below or ask for a specific feature name.",
+      "zh": "已收到你的问题：“{query}”。你可以直接点击下方的功能入口，或输入具体功能名称继续查询。"
+    },
+    {
+      "key": "assistantReply.fallback.actionVideo",
+      "vi": "Video AI",
+      "en": "AI video",
+      "zh": "AI 视频"
+    },
+    {
+      "key": "assistantReply.fallback.actionImage",
+      "vi": "Ảnh AI",
+      "en": "AI image",
+      "zh": "AI 图片"
+    },
+    {
+      "key": "assistantReply.fallback.actionVoice",
+      "vi": "Giọng đọc",
+      "en": "Voice",
+      "zh": "语音"
+    },
+    {
+      "key": "assistantReply.fallback.actionSubdub",
+      "vi": "Phụ đề & Lồng tiếng",
+      "en": "SubDub",
+      "zh": "SubDub"
+    },
+    {
+      "key": "assistantReply.fallback.actionMusic",
+      "vi": "Âm nhạc",
+      "en": "Music",
+      "zh": "音乐"
+    },
+    {
+      "key": "assistantReply.fallback.actionPricing",
+      "vi": "Bảng giá",
+      "en": "Pricing",
+      "zh": "价格"
+    },
+    {
+      "key": "assistantReply.fallback.actionTools",
+      "vi": "Tất cả công cụ",
+      "en": "All tools",
+      "zh": "全部工具"
+    },
+    {
+      "key": "assistantReply.toast.pastedPrompt",
+      "vi": "Đã dán gợi ý vào ô mô tả.",
+      "en": "Pasted the suggestion into the description field.",
+      "zh": "已将建议填入描述输入框。"
+    },
+    {
+      "key": "assistantReply.toast.copiedPrompt",
+      "vi": "Đã sao chép gợi ý vào bộ nhớ tạm.",
+      "en": "Copied the suggestion to your clipboard.",
+      "zh": "已将建议复制到剪贴板。"
+    }
+  ]
+}

@@ -898,9 +898,9 @@
       { name: "duration_seconds", label: "Thời lượng video tham chiếu (giây)", type: "number", placeholder: "Ví dụ: 30", help: "Tuỳ chọn planning; Bot dùng mặc định canonical khi để trống.", min: 1, max: 600, step: 1, inputMode: "numeric" }
     ],
     musicUpload: [
-      { name: "audio", label: "Tệp âm thanh của bạn", type: "file", accept: "audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/ogg", requiredUpload: true, help: "Tệp chỉ vào bot-owned staging sau kiểm tra MIME/chữ ký/kích thước; chưa ghép hoặc render video." },
-      { name: "duration_seconds", label: "Thời lượng tham chiếu (giây)", type: "number", placeholder: "Ví dụ: 30", help: "Tuỳ chọn planning; Bot dùng mặc định canonical khi để trống.", min: 1, max: 600, step: 1, inputMode: "numeric" },
-      { name: "notes", label: "Ghi chú dùng nhạc", control: "textarea", placeholder: "Ví dụ: chỉ dùng làm nhạc nền, cần loop…" }
+      { name: "audio", label: "Tệp nhạc của bạn", type: "file", accept: "audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/ogg", requiredUpload: true, help: "Chọn tệp MP3, WAV, M4A hoặc OGG. Chỉ lưu để chuẩn bị tài nguyên; chưa ghép hay xuất video." },
+      { name: "duration_seconds", label: "Thời lượng tham chiếu (giây)", type: "number", placeholder: "Ví dụ: 30", help: "Tùy chọn ghi chú độ dài mong muốn (1–600 giây); bỏ trống nếu chưa cần cố định.", min: 1, max: 600, step: 1, inputMode: "numeric" },
+      { name: "notes", label: "Ghi chú sử dụng", control: "textarea", placeholder: "Ví dụ: dùng làm nhạc nền nhẹ, phát lặp lại…" }
     ],
     subtitleCreate: [
       { name: "source", label: "Tệp audio / video nguồn", type: "file", accept: "audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/ogg,video/mp4,video/quicktime,video/webm", requiredUpload: true, help: "Core Bridge kiểm tra ownership, MIME và kích thước trước khi nhận tệp; không tự sinh transcript." }
@@ -2035,7 +2035,7 @@
   });
   featurePage("/music/create", "Tạo nhạc AI", "Tạo bản nháp nhạc AI và đợi engine/ước tính từ Core Bridge.", ICONS.music, FIELD_SETS.music, ["/music/ai"]);
   featurePage("/music/song", "AI Song", "Chuẩn bị yêu cầu bài hát, cấu trúc và mood; job chỉ được tạo sau confirm.", ICONS.music, FIELD_SETS.musicSong);
-  featurePage("/music/upload", "Nhạc của tôi", "Upload nhạc chỉ được bật qua URL ký tạm thời và kiểm tra MIME server-side.", ICONS.music, FIELD_SETS.musicUpload);
+  featurePage("/music/upload", "Nhạc của tôi", "Tải tệp nhạc riêng tư lên tài khoản; định dạng tệp được kiểm tra trước khi lưu.", ICONS.music, FIELD_SETS.musicUpload);
   customerPage("/audio/assets", "Audio Asset Operations", "Kiểm định, chuyển định dạng hoặc chuẩn hóa audio private đã có trong Asset Vault; chỉ phát file sau khi server xác minh output.", ICONS.music, {
     layout: "audio-asset-operations", type: "audio-asset-operations", fields: [], action: "none", status: "processing",
     notes: [
@@ -9866,6 +9866,10 @@
       "/music/ai", "/music/create", "/music/song"
     ]);
 
+    if (feature === "music_upload" || route === "/music/upload") {
+      return "other";
+    }
+
     if (
       RUNTIME_GENERATOR_FEATURES.has(feature)
       || RUNTIME_GENERATOR_PATHS.has(route)
@@ -10159,6 +10163,7 @@
     if (path === "/music/sfx") return mediaOperationText("sfx.page.title", fallback);
     if (path === "/music/create") return musicProductText("background.title", fallback);
     if (path === "/music/song") return musicProductText("song.title", fallback);
+    if (path === "/music/upload") return uiText("featureCatalog.entry.music_upload.title", fallback);
     if (["/image", "/tools/image"].includes(path)) return uiText("imageHub.page.title", fallback);
     if (path === "/tools/video") return uiText("mediaHub.video.page.title", fallback);
     if (path === "/music") return uiText("musicHub.page.title", fallback);
@@ -10312,6 +10317,7 @@
     if (path === "/music/sfx") return mediaOperationText("sfx.page.description", fallback);
     if (path === "/music/create") return musicProductText("background.description", fallback);
     if (path === "/music/song") return musicProductText("song.description", fallback);
+    if (path === "/music/upload") return uiText("featureCatalog.entry.music_upload.description", fallback);
     if (["/image", "/tools/image"].includes(path)) return uiText("imageHub.page.description", fallback);
     if (path === "/tools/video") return uiText("mediaHub.video.page.description", fallback);
     if (path === "/music") return uiText("musicHub.page.description", fallback);
@@ -11603,6 +11609,51 @@
         text: uiText("docTranslate.state.guarded.body", "Hãy thử lại sau. Các lựa chọn đang nhập chưa được gửi để dịch.")
       };
     }
+    if (page && (page.routePath || page.path) && normalizePath(page.routePath || page.path) === "/music/upload") {
+      const musicUploadStates = {
+        ready: ["✓", "Sẵn sàng tải nhạc", "Chọn tệp nhạc và kiểm tra ghi chú trước khi tiếp tục."],
+        empty: ["○", "Chưa có dữ liệu", "Thông tin tải nhạc của bạn sẽ xuất hiện tại đây."],
+        error: ["!", "Chưa thể tải trạng thái", "Hãy tải lại trang và thử lại."],
+        failed: ["!", "Chưa thể hoàn tất yêu cầu", "Mở Công việc để xem chi tiết và thử lại khi phù hợp."],
+        queued: ["◌", "Yêu cầu đang chờ xử lý", "Bạn có thể theo dõi tiến độ trong danh sách công việc."],
+        processing: ["◌", "Đang kiểm tra tệp nhạc", "Trạng thái lưu tệp sẽ cập nhật khi quá trình kiểm tra hoàn tất."],
+        draft: ["◇", "Đã có bản nháp", "Kiểm tra thông tin và chi phí dự kiến trước khi xác nhận."],
+        awaiting_confirm: ["◇", "Chờ bạn xác nhận", "Kiểm tra lại thông tin trước khi tiếp tục."],
+        completed: ["✓", "Đã lưu tệp nhạc", "Mở Công việc hoặc Công cụ tệp âm thanh để xem kết quả."],
+        failed_no_charge: ["!", "Yêu cầu chưa hoàn tất · chưa trừ Xu", "Kiểm tra chi tiết công việc trước khi thử lại."],
+        cancelled: ["—", "Yêu cầu đã hủy", "Mở Công việc để xem thông tin chi tiết."],
+        refunded: ["↺", "Đã ghi nhận hoàn Xu", "Mở Công việc để xem thông tin hoàn Xu."],
+        read_only: ["i", "Chỉ xem thông tin", "Bạn có thể xem yêu cầu hiện có nhưng chưa thể thay đổi tại đây."],
+        disabled: ["—", "Chức năng đang tạm dừng", "Hãy thử lại sau."]
+      };
+      if (Object.prototype.hasOwnProperty.call(musicUploadStates, status)) {
+        const [icon, titleFallback, textFallback] = musicUploadStates[status];
+        return {
+          icon,
+          title: uiText(`musicUploadUi.state.${status}.title`, titleFallback),
+          text: uiText(`musicUploadUi.state.${status}.body`, textFallback)
+        };
+      }
+      const feature = page.type === "feature" ? featureKeyForPage(page, context) : "";
+      const draftReady = Boolean(
+        feature && page.action !== "none" && context && context.session && context.session.authenticated === true
+        && context.session.csrfReady === true && context.capabilities
+        && context.capabilities["workspace-draft-save"] === true
+        && Array.isArray(context.workspaceDraftFeatures) && context.workspaceDraftFeatures.includes(feature)
+      );
+      if (draftReady) {
+        return {
+          icon: "◇",
+          title: uiText("musicUploadUi.state.planning.title", "Có thể lưu ghi chú; tải tệp chưa bật"),
+          text: uiText("musicUploadUi.state.planning.body", "Bạn có thể soạn và lưu ghi chú sử dụng ngay. Việc tải tệp âm thanh lên sẽ mở khi tính năng được bật.")
+        };
+      }
+      return {
+        icon: "⌁",
+        title: uiText("musicUploadUi.state.guarded.title", "Chức năng tải nhạc chưa sẵn sàng"),
+        text: uiText("musicUploadUi.state.guarded.body", "Hiện chưa thể tải tệp âm thanh lên tại trang này. Bạn có thể mở Công cụ tệp âm thanh cho các tệp đã lưu.")
+      };
+    }
     const webSupportDesk = ["support-desk", "support-cases", "support-case-detail", "support-admin", "support-admin-case-detail"].includes(page.layout);
     if (webSupportDesk && status !== "guarded" && status !== "error" && status !== "failed") {
       return { icon: "✓", title: "Web Support Desk độc lập", text: "Case, timeline và quyền truy cập do Web App kiểm tra; không tạo ticket Bot, delivery Telegram/email, payment hoặc provider call." };
@@ -11944,6 +11995,8 @@
     const videoText = (key, fallback) => uiText(`videoUi.${key}`, fallback);
     const docTranslateTask = route === "/documents/translate";
     const docTranslateText = (key, fallback, params) => uiText(`docTranslate.${key}`, fallback, params);
+    const musicUploadTask = route === "/music/upload";
+    const musicUploadText = (key, fallback, params) => uiText(`musicUploadUi.${key}`, fallback, params);
     // When an external engine is not enabled, the primary form action is a
     // real, owner-scoped Web draft—not a disabled Bot action. This also makes
     // Enter submit the same safe action as the visible primary button.
@@ -11955,15 +12008,16 @@
       : imageTask ? imageUiText(workspaceDraftId ? "draft.update" : "draft.save", "Lưu bản nháp")
       : musicTask ? musicProductText(workspaceDraftId ? "draft.update" : "draft.save", "Lưu bản nháp")
       : docTranslateTask ? docTranslateText(workspaceDraftId ? "draft.update" : "draft.save", workspaceDraftId ? "Cập nhật bản nháp" : "Lưu bản nháp")
+      : musicUploadTask ? musicUploadText(workspaceDraftId ? "draft.update" : "draft.save", workspaceDraftId ? "Cập nhật bản nháp" : "Lưu bản nháp")
       : (workspaceDraftId ? "Cập nhật bản nháp Web" : "Lưu bản nháp Web");
     const formAction = localAuthoringOnly ? localDraftAction : page.action;
     const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly
       ? (workspaceDraftId
-        ? `<button class="portal-button portal-button--quiet" type="button" data-portal-action="workspace-draft-update" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}" data-workspace-draft-id="${safeText(workspaceDraftId)}">${voiceTask ? safeText(voiceUiText("draft.update", "")) : imageTask ? safeText(imageUiText("draft.update", "")) : musicTask ? safeText(musicProductText("draft.update", "")) : docTranslateTask ? safeText(docTranslateText("draft.update", "Cập nhật bản nháp")) : "Cập nhật bản nháp Web"}</button><button class="portal-button portal-button--quiet" type="button" data-portal-action="workspace-draft-save" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}">${voiceTask ? safeText(voiceUiText("draft.saveNew", "")) : imageTask ? safeText(imageUiText("draft.saveNew", "")) : musicTask ? safeText(musicProductText("draft.saveNew", "")) : docTranslateTask ? safeText(docTranslateText("draft.saveNew", "Lưu thành bản mới")) : "Lưu thành bản mới"}</button>`
-        : `<button class="portal-button portal-button--quiet" type="button" data-portal-action="workspace-draft-save" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}">${voiceTask ? safeText(voiceUiText("draft.save", "")) : imageTask ? safeText(imageUiText("draft.save", "")) : musicTask ? safeText(musicProductText("draft.save", "")) : docTranslateTask ? safeText(docTranslateText("draft.save", "Lưu bản nháp")) : "Lưu bản nháp Web"}</button>`)
+        ? `<button class="portal-button portal-button--quiet" type="button" data-portal-action="workspace-draft-update" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}" data-workspace-draft-id="${safeText(workspaceDraftId)}">${voiceTask ? safeText(voiceUiText("draft.update", "")) : imageTask ? safeText(imageUiText("draft.update", "")) : musicTask ? safeText(musicProductText("draft.update", "")) : docTranslateTask ? safeText(docTranslateText("draft.update", "Cập nhật bản nháp")) : musicUploadTask ? safeText(musicUploadText("draft.update", "Cập nhật bản nháp")) : "Cập nhật bản nháp Web"}</button><button class="portal-button portal-button--quiet" type="button" data-portal-action="workspace-draft-save" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}">${voiceTask ? safeText(voiceUiText("draft.saveNew", "")) : imageTask ? safeText(imageUiText("draft.saveNew", "")) : musicTask ? safeText(musicProductText("draft.saveNew", "")) : docTranslateTask ? safeText(docTranslateText("draft.saveNew", "Lưu thành bản mới")) : musicUploadTask ? safeText(musicUploadText("draft.saveNew", "Lưu thành bản mới")) : "Lưu thành bản mới"}</button>`
+        : `<button class="portal-button portal-button--quiet" type="button" data-portal-action="workspace-draft-save" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}">${voiceTask ? safeText(voiceUiText("draft.save", "")) : imageTask ? safeText(imageUiText("draft.save", "")) : musicTask ? safeText(musicProductText("draft.save", "")) : docTranslateTask ? safeText(docTranslateText("draft.save", "Lưu bản nháp")) : musicUploadTask ? safeText(musicUploadText("draft.save", "Lưu bản nháp")) : "Lưu bản nháp Web"}</button>`)
       : "";
     const estimateControl = canEstimate && page.action !== "feature-estimate"
-      ? `<button class="portal-button portal-button--quiet" type="button" data-portal-action="feature-estimate" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}">${voiceTask ? safeText(voiceUiText("action.estimate", "Ước tính Xu")) : imageTask ? safeText(imageUiText("action.estimate", "")) : musicTask ? safeText(musicProductText("action.estimate", "")) : docTranslateTask ? safeText(docTranslateText("action.estimate", "Xem chi phí dự kiến")) : "Ước tính Xu"}</button>`
+      ? `<button class="portal-button portal-button--quiet" type="button" data-portal-action="feature-estimate" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}">${voiceTask ? safeText(voiceUiText("action.estimate", "Ước tính Xu")) : imageTask ? safeText(imageUiText("action.estimate", "")) : musicTask ? safeText(musicProductText("action.estimate", "")) : docTranslateTask ? safeText(docTranslateText("action.estimate", "Xem chi phí dự kiến")) : musicUploadTask ? safeText(musicUploadText("action.estimate", "Xem chi phí dự kiến")) : "Ước tính Xu"}</button>`
       : "";
     const executionReady = featureConfirmExecutionReady(page, context);
     const voiceQuoteVisible = !voiceTask || !hasFreshEstimate || voiceQuoteAmount(flow) !== null;
@@ -11971,12 +12025,12 @@
     const musicQuoteVisible = !musicTask || !hasFreshEstimate || Boolean(musicQuote && musicQuote.confirmAllowed);
     const confirmControl = hasFreshEstimate
       ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible
-        ? `<button class="portal-button portal-button--primary" type="button" data-portal-action="feature-confirm" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}" data-portal-confirm="${voiceTask ? safeText(voiceFormText("action.confirmPrompt", "")) : imageTask ? safeText(imageUiText("action.confirmPrompt", "")) : musicTask ? safeText(musicProductText("action.confirmPrompt", "")) : docTranslateTask ? safeText(docTranslateText("action.confirmPrompt", "Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?")) : "Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định."}">${voiceTask ? safeText(voiceFormText("action.confirm", "Xác nhận chạy")) : imageTask ? safeText(imageUiText("action.confirm", "")) : musicTask ? safeText(musicProductText("action.confirm", "")) : docTranslateTask ? safeText(docTranslateText("action.confirm", "Xác nhận dịch")) : "Xác nhận chạy"}</button>`
-        : `<span class="portal-flow-note" role="status">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? "action.waiting" : "flow.priceUnknown", "")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? "action.waiting" : "flow.priceUnknown", "")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? "action.waiting" : "flow.priceUnknown", "Chưa thể xác nhận khi báo giá chưa rõ.")) : docTranslateTask ? safeText(docTranslateText("action.waiting", "Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.")) : "Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu."}</span>`)
+        ? `<button class="portal-button portal-button--primary" type="button" data-portal-action="feature-confirm" data-portal-route="${safeText(route)}" data-portal-form-id="${safeText(formId)}" data-portal-confirm="${voiceTask ? safeText(voiceFormText("action.confirmPrompt", "")) : imageTask ? safeText(imageUiText("action.confirmPrompt", "")) : musicTask ? safeText(musicProductText("action.confirmPrompt", "")) : docTranslateTask ? safeText(docTranslateText("action.confirmPrompt", "Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?")) : musicUploadTask ? safeText(musicUploadText("action.confirmPrompt", "Bạn muốn gửi yêu cầu tải nhạc theo thông tin đã kiểm tra?")) : "Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định."}">${voiceTask ? safeText(voiceFormText("action.confirm", "Xác nhận chạy")) : imageTask ? safeText(imageUiText("action.confirm", "")) : musicTask ? safeText(musicProductText("action.confirm", "")) : docTranslateTask ? safeText(docTranslateText("action.confirm", "Xác nhận dịch")) : musicUploadTask ? safeText(musicUploadText("action.confirm", "Xác nhận tải nhạc")) : "Xác nhận chạy"}</button>`
+        : `<span class="portal-flow-note" role="status">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? "action.waiting" : "flow.priceUnknown", "")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? "action.waiting" : "flow.priceUnknown", "")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? "action.waiting" : "flow.priceUnknown", "Chưa thể xác nhận khi báo giá chưa rõ.")) : docTranslateTask ? safeText(docTranslateText("action.waiting", "Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.")) : musicUploadTask ? safeText(musicUploadText("action.waiting", "Đã có ước tính nhưng hiện chưa thể tải tệp nhạc lên. Hãy thử lại sau.")) : "Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu."}</span>`)
       : "";
     const flowControls = estimateControl || confirmControl ? `<div class="portal-flow-actions">${estimateControl}${confirmControl}</div>` : "";
     const fieldValues = { ...(flow && flow.input && typeof flow.input === "object" ? flow.input : {}), ...transientFormValues(route) };
-    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText("action.continue", "Tiếp tục") : voiceTask ? voiceUiText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", "Tiếp tục") : imageTask ? imageUiText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", "Tiếp tục") : musicTask ? musicProductText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", "Tiếp tục") : docTranslateTask ? docTranslateText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", page.action === "feature-estimate" ? "Xem chi phí dự kiến" : "Tiếp tục") : (page.actionLabel || "Tiếp tục"));
+    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText("action.continue", "Tiếp tục") : voiceTask ? voiceUiText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", "Tiếp tục") : imageTask ? imageUiText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", "Tiếp tục") : musicTask ? musicProductText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", "Tiếp tục") : docTranslateTask ? docTranslateText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", page.action === "feature-estimate" ? "Xem chi phí dự kiến" : "Tiếp tục") : musicUploadTask ? musicUploadText(page.action === "feature-estimate" ? "action.estimate" : "action.continue", page.action === "feature-estimate" ? "Xem chi phí dự kiến" : "Tiếp tục") : (page.actionLabel || "Tiếp tục"));
     const primaryDisabled = localAuthoringOnly || enabled ? "" : ` disabled title="${safeText(voiceTask ? voiceFormText("form.guarded", reason) : imageTask ? imageUiText("form.guarded", reason) : reason)}"`;
     const boundary = classifyPageBoundary(page, context);
     let boundaryNotice = "";
@@ -11985,7 +12039,7 @@
     } else if (boundary === "web_planning") {
       boundaryNotice = `<div class="portal-notice portal-notice--boundary" data-ux-boundary="web_planning"><strong>Không gian Kế hoạch Web:</strong> Đây là công cụ lập kế hoạch, kịch bản và lưu trữ bản nháp trên Web. Không trừ Xu khi soạn thảo.</div>`;
     } else if (boundary === "runtime_generator") {
-      boundaryNotice = musicTask
+      boundaryNotice = (musicTask || musicUploadTask)
         ? ""
         : executionReady
           ? `<div class="portal-notice portal-notice--boundary" data-ux-boundary="runtime_generator"><strong>Bộ tạo AI:</strong> Bộ tạo này đã sẵn sàng kết nối thực thi runtime.</div>`
@@ -12104,7 +12158,19 @@
               : field.options
           };
         })
-        : page.fields;
+        : musicUploadTask
+          ? (Array.isArray(page.fields) ? page.fields : []).map((field) => {
+            const name = String(field.name || "");
+            return {
+              ...field,
+              labelKey: `musicUploadUi.field.${name}.label`,
+              placeholderKey: field.placeholder ? `musicUploadUi.field.${name}.placeholder` : undefined,
+              helpKey: field.help ? `musicUploadUi.field.${name}.help` : undefined,
+              stagedHelpKey: field.type === "file" ? "musicUploadUi.form.staged" : undefined,
+              disabled: field.disabled === true || (field.type === "file" && !enabled)
+            };
+          })
+          : page.fields;
     const musicMode = musicTask ? musicProductRouteMode(route) : "";
     const musicStatus = musicTask ? `<p class="portal-form-note portal-music-product-state" data-music-product-state role="status" aria-live="polite">${safeText(musicProductText(musicMode === "song" ? "state.song" : "state.background", "Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ."))}</p>` : "";
     const musicCopy = (key, fallback) => musicProductText(key, fallback);
@@ -12172,10 +12238,10 @@
 
       return `<section class="portal-music-request-review" data-music-request-review aria-labelledby="music-request-review-title"><h3 id="music-request-review-title">${safeText(musicCopy("review.title", "Kiểm tra yêu cầu"))}</h3><p>${safeText(musicCopy("review.note", "Các lựa chọn đã gửi để nhận báo giá này."))}</p><dl>${rows.join("")}</dl><div class="portal-music-review-brief"><strong>${safeText(musicCopy("field.brief.label", "Mô tả âm nhạc"))}</strong><p class="portal-music-review-text" data-music-review-brief>${safeText(input.brief)}</p></div>${lyricsMarkup}</section>`;
     })();
-    return `<section class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">${page.layout === "auth" ? "Thông tin xác thực" : musicTask ? safeText(musicCopy(musicMode === "song" ? "form.songTitle" : "form.backgroundTitle", "Chuẩn bị yêu cầu âm nhạc")) : docTranslateTask ? safeText(docTranslateText("form.title", "Yêu cầu dịch tài liệu")) : "Chuẩn bị yêu cầu"}</h2><p class="portal-card-subtitle">${musicTask ? safeText(enabled ? musicCopy("form.integrationReady", "") : (workspaceDraftEnabled ? musicCopy("form.draft", "") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText("form.ready", "Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.") : (workspaceDraftEnabled ? docTranslateText("form.draft", "Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.") : reason)) : (enabled ? "Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI." : (workspaceDraftEnabled ? "Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng." : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>
+    return `<section class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">${page.layout === "auth" ? "Thông tin xác thực" : musicTask ? safeText(musicCopy(musicMode === "song" ? "form.songTitle" : "form.backgroundTitle", "Chuẩn bị yêu cầu âm nhạc")) : docTranslateTask ? safeText(docTranslateText("form.title", "Yêu cầu dịch tài liệu")) : musicUploadTask ? safeText(musicUploadText("form.title", "Tải nhạc riêng tư")) : "Chuẩn bị yêu cầu"}</h2><p class="portal-card-subtitle">${musicTask ? safeText(enabled ? musicCopy("form.integrationReady", "") : (workspaceDraftEnabled ? musicCopy("form.draft", "") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText("form.ready", "Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.") : (workspaceDraftEnabled ? docTranslateText("form.draft", "Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.") : reason)) : musicUploadTask ? safeText(enabled ? musicUploadText("form.ready", "Chọn tệp âm thanh và ghi chú trước khi tiếp tục.") : (workspaceDraftEnabled ? musicUploadText("form.draft", "Bạn có thể lưu ghi chú cho tệp nhạc; chức năng tải tệp hiện chưa sẵn sàng.") : reason)) : (enabled ? "Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI." : (workspaceDraftEnabled ? "Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng." : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>
       ${boundaryNotice}
       <form class="portal-form" id="${safeText(formId)}" data-portal-form data-portal-action="${safeText(formAction)}" data-portal-route="${safeText(route)}"${musicTask ? ` data-music-product-form="${safeText(musicMode)}" data-music-product-enabled="${formFieldsEnabled ? "true" : "false"}"` : ""}${workspaceDraftId ? ` data-workspace-draft-id="${safeText(workspaceDraftId)}"` : ""} novalidate>${renderFields(genericFields, formFieldsEnabled, context, fieldValues)}${musicStatus}
-        <div class="portal-form-footer"><span class="portal-form-note">${musicTask ? safeText(enabled ? musicCopy("form.processingNote", "") : (workspaceDraftEnabled ? musicCopy("form.draftNote", "") : musicCopy("form.guardedNote", ""))) : docTranslateTask ? safeText(enabled ? docTranslateText("form.readyNote", "Kiểm tra thông tin trước khi gửi yêu cầu.") : (workspaceDraftEnabled ? docTranslateText("form.draftNote", "Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.") : docTranslateText("form.guardedNote", "Hãy thử lại sau khi chức năng này sẵn sàng."))) : (enabled ? "Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency." : (workspaceDraftEnabled ? "Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider." : "Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết."))}</span>${musicTask ? `<span class="portal-form-note portal-music-quote-freshness" data-music-quote-freshness hidden role="status" aria-live="polite"></span>` : ""}
+        <div class="portal-form-footer"><span class="portal-form-note">${musicTask ? safeText(enabled ? musicCopy("form.processingNote", "") : (workspaceDraftEnabled ? musicCopy("form.draftNote", "") : musicCopy("form.guardedNote", ""))) : docTranslateTask ? safeText(enabled ? docTranslateText("form.readyNote", "Kiểm tra thông tin trước khi gửi yêu cầu.") : (workspaceDraftEnabled ? docTranslateText("form.draftNote", "Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.") : docTranslateText("form.guardedNote", "Hãy thử lại sau khi chức năng này sẵn sàng."))) : musicUploadTask ? safeText(enabled ? musicUploadText("form.readyNote", "Kiểm tra tệp âm thanh và thông tin trước khi gửi yêu cầu.") : (workspaceDraftEnabled ? musicUploadText("form.draftNote", "Bản nháp chỉ lưu thông tin bạn nhập, không giữ tệp đã chọn và chưa tải tệp lên.") : musicUploadText("form.guardedNote", "Hãy thử lại sau khi chức năng tải nhạc sẵn sàng."))) : (enabled ? "Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency." : (workspaceDraftEnabled ? "Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider." : "Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết."))}</span>${musicTask ? `<span class="portal-form-note portal-music-quote-freshness" data-music-quote-freshness hidden role="status" aria-live="polite"></span>` : ""}
           ${workspaceDraftControl}<button class="portal-button portal-button--primary" type="submit"${primaryDisabled}>${safeText(primaryActionLabel)}</button>
         </div>
       </form>${musicRequestReview}${flowControls}</section>`;
@@ -12369,7 +12435,7 @@
     if (["/image", "/tools/image", "/image/create", "/image/new"].includes(route)) return imageUiText("section", "HÌNH ẢNH");
     if (["/image/upscale", "/image/transform"].includes(route)) return mediaOperationText("section.image", "");
     if (route === "/music/sfx") return mediaOperationText("section.audio", "");
-    if (route === "/music/create" || route === "/music/song") return musicProductText("kicker", "KHÔNG GIAN TẠO ÂM NHẠC");
+    if (route === "/music/create" || route === "/music/song" || route === "/music/upload") return musicProductText("kicker", "KHÔNG GIAN TẠO ÂM NHẠC");
     if (route.startsWith("/voice/")) return voiceUiText("section", "GIỌNG NÓI");
     if (route === "/voice-studio" || route === "/voice-studio/new" || route.startsWith("/voice-studio/")) return voiceStudioText("intro.kicker", "");
     const source = page && typeof page.section === "string" ? page.section : "TOAN AAS";
@@ -34092,6 +34158,12 @@ function renderAutoPostHub(page, context) {
         : "";
       return `<section class="portal-card portal-card-pad" data-feature-bot-handoff><div class="portal-card-header"><div><h2 class="portal-card-title">${safeText(uiText("docTranslate.handoff.navigation", "Tiếp tục công việc"))}</h2></div></div><div class="portal-form-footer"><a class="portal-button portal-button--primary" href="/projects">${safeText(uiText("docTranslate.handoff.projects", "Mở Dự án"))}</a></div>${docTranslateCompanion}</section>`;
     }
+    if (normalizePath(page.routePath || page.path) === "/music/upload") {
+      const musicUploadCompanion = botUrl
+        ? `<div class="portal-form-footer"><span class="portal-form-note">${safeText(uiText("musicUploadUi.handoff.telegramNote", "Bạn cũng có thể tiếp tục trên Telegram. Thao tác này không gửi tệp âm thanh hay ghi chú đang nhập."))}</span><a class="portal-button portal-button--quiet" href="${safeText(botUrl)}" target="_blank" rel="noopener noreferrer">${safeText(uiText("musicUploadUi.handoff.telegram", "Mở Telegram"))}</a><button class="portal-button portal-button--quiet" type="button" data-portal-action="copy-bot-companion-command" data-copy-text="${safeText(handoffCommand)}">${safeText(uiText("musicUploadUi.handoff.command", "Sao chép lệnh âm nhạc"))}</button></div>`
+        : "";
+      return `<section class="portal-card portal-card-pad" data-feature-bot-handoff><div class="portal-card-header"><div><h2 class="portal-card-title">${safeText(uiText("musicUploadUi.handoff.navigation", "Tiếp tục công việc"))}</h2></div></div><div class="portal-form-footer"><a class="portal-button portal-button--primary" href="/audio/assets">${safeText(uiText("musicUploadUi.handoff.audioAssets", "Mở công cụ tệp âm thanh"))}</a><a class="portal-button portal-button--quiet" href="/projects">${safeText(uiText("musicUploadUi.handoff.projects", "Mở Dự án"))}</a></div>${musicUploadCompanion}</section>`;
+    }
     const title = flowGuarded ? handoffText("guardedTitle", "Integration đang được bảo vệ") : handoffText("engineTitle", "Engine Web chưa bật");
     const explanation = flowGuarded
       ? handoffText("guardedBody", "Yêu cầu này không được chuyển sang engine. Bạn vẫn có thể tiếp tục soạn và lưu brief trong Web Workspace.")
@@ -34132,11 +34204,12 @@ function renderAutoPostHub(page, context) {
     const voiceTask = ["/voice/tts", "/voice/stt", "/voice/saved", "/voice/clone", "/voice/outputs"].includes(route);
     const musicTask = ["/music/create", "/music/song"].includes(String(route || "").split("?")[0].replace(/\/$/, "") || "/");
     const docTranslateTask = Boolean(route && normalizePath(route) === "/documents/translate");
+    const musicUploadTask = Boolean(route && normalizePath(route) === "/music/upload");
     const subtitleStudioCompanion = renderSubtitleStudioCompanionLink(page);
     const flow = context.featureFlows && context.featureFlows[route];
     const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : (route === "/documents/translate" || (route && normalizePath(route) === "/documents/translate")) && flow ? renderDocumentTranslateFlow(flow, route) : flow
       ? `<div class="portal-state" data-state="${safeText(flow.status || "guarded")}"><span class="portal-state-icon" aria-hidden="true">○</span><div><h3>${safeText(flow.message || "Core Bridge đã cập nhật trạng thái.")}</h3><p>Trạng thái canonical: ${safeText(STATE_LABELS[flow.status] || flow.status || "guarded")}. ${flow.status === "completed" ? "Output chỉ được cấp qua asset đã xác minh." : "Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ."}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`
-      : renderEmpty(videoTask ? uiText("videoUi.output.empty", "Chưa có kết quả video") : voiceTask ? voiceUiText(route === "/voice/stt" ? "stt.output.empty" : "output.empty", "Chưa có kết quả") : musicTask ? musicProductText("output.empty", "Chưa có kết quả") : docTranslateTask ? uiText("docTranslate.output.empty", "Chưa có kết quả dịch") : "Chờ Engine Web hoặc integration tùy chọn", videoTask ? uiText("videoUi.output.waiting", "") : voiceTask ? voiceUiText(route === "/voice/stt" ? "stt.output.waiting" : "output.waiting", "") : musicTask ? musicProductText("output.waiting", "") : docTranslateTask ? uiText("docTranslate.output.waiting", "Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.") : "Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.", "○");
+      : renderEmpty(videoTask ? uiText("videoUi.output.empty", "Chưa có kết quả video") : voiceTask ? voiceUiText(route === "/voice/stt" ? "stt.output.empty" : "output.empty", "Chưa có kết quả") : musicTask ? musicProductText("output.empty", "Chưa có kết quả") : docTranslateTask ? uiText("docTranslate.output.empty", "Chưa có kết quả dịch") : musicUploadTask ? uiText("musicUploadUi.output.empty", "Chưa có tệp nhạc được gửi") : "Chờ Engine Web hoặc integration tùy chọn", videoTask ? uiText("videoUi.output.waiting", "") : voiceTask ? voiceUiText(route === "/voice/stt" ? "stt.output.waiting" : "output.waiting", "") : musicTask ? musicProductText("output.waiting", "") : docTranslateTask ? uiText("docTranslate.output.waiting", "Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.") : musicUploadTask ? uiText("musicUploadUi.output.waiting", "Tệp âm thanh sau khi kiểm tra hợp lệ sẽ xuất hiện tại đây. Để kiểm tra hoặc chuyển đổi tệp âm thanh đã lưu, hãy mở Công cụ tệp âm thanh.") : "Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.", "○");
     const voiceVault = page.path === "/voice/saved" ? renderVoiceVault(context) : "";
     const interactiveWorkbench = videoTask || musicTask ? "" : renderInteractiveFeatureWorkbench(page, context);
     const musicGuidance = musicTask ? renderMusicProductGuidance(page, context) : "";
@@ -34148,12 +34221,12 @@ function renderAutoPostHub(page, context) {
     const flowFirst = Boolean((voiceTask || musicTask) && flow && flow.phase !== "draft");
     const previousFormCollapsed = Boolean(voiceTask && flow && flow.phase === "confirm" && FEATURE_TRACKING_JOB_STATES.has(flow.status));
     const visibleForm = previousFormCollapsed ? `<details class="portal-voice-task-form" data-voice-task-form><summary>${safeText(voiceUiText("flow.form", "Biểu mẫu giọng đọc"))}</summary>${formContent}</details>` : formContent;
-    const outputTitle = videoTask ? safeText(uiText("videoUi.output.title", "")) : voiceTask ? safeText(voiceUiText("output.title", "")) : musicTask ? safeText(musicProductText("output.title", "Kết quả và trạng thái")) : docTranslateTask ? safeText(uiText("docTranslate.output.title", "Kết quả dịch")) : "Output & trạng thái";
-    const outputSubtitle = videoTask || voiceTask || docTranslateTask ? "" : musicTask ? safeText(musicProductText("output.subtitle", "Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.")) : "Không tạo text, media, transcript hoặc file giả để thay thế engine thật.";
+    const outputTitle = videoTask ? safeText(uiText("videoUi.output.title", "")) : voiceTask ? safeText(voiceUiText("output.title", "")) : musicTask ? safeText(musicProductText("output.title", "Kết quả và trạng thái")) : docTranslateTask ? safeText(uiText("docTranslate.output.title", "Kết quả dịch")) : musicUploadTask ? safeText(uiText("musicUploadUi.output.title", "Trạng thái tải nhạc")) : "Output & trạng thái";
+    const outputSubtitle = videoTask || voiceTask || docTranslateTask || musicUploadTask ? "" : musicTask ? safeText(musicProductText("output.subtitle", "Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.")) : "Không tạo text, media, transcript hoặc file giả để thay thế engine thật.";
     const outputSection = musicTask && !(flow && typeof flow === "object" && !Array.isArray(flow) && Object.keys(flow).length > 0) ? "" : `<section class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">${outputTitle}</h2>${outputSubtitle ? `<p class="portal-card-subtitle">${outputSubtitle}</p>` : ""}</div>${voiceTask ? "" : badge((flow && flow.status) || stateFor(page, context))}</div>${flowOutput}</section>`;
-    return `<article class="portal-page${videoTask ? " portal-feature-workspace--video-task" : voiceTask ? " portal-feature-workspace--voice-task" : musicTask ? " portal-feature-workspace--music-task" : docTranslateTask ? " portal-document-translate" : ""}">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? "" : `<div class="portal-status-grid">${renderStatusCard(page, context)}${docTranslateTask ? "" : renderSummary(page, context)}</div>`}
+    return `<article class="portal-page${videoTask ? " portal-feature-workspace--video-task" : voiceTask ? " portal-feature-workspace--voice-task" : musicTask ? " portal-feature-workspace--music-task" : docTranslateTask ? " portal-document-translate" : musicUploadTask ? " portal-music-upload" : ""}">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? "" : `<div class="portal-status-grid">${renderStatusCard(page, context)}${docTranslateTask || musicUploadTask ? "" : renderSummary(page, context)}</div>`}
       ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : ""}
-      <div class="portal-work-grid"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask ? "" : `<aside class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">Tích hợp an toàn</h2><p class="portal-card-subtitle">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>
+      <div class="portal-work-grid"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask || musicUploadTask ? "" : `<aside class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">Tích hợp an toàn</h2><p class="portal-card-subtitle">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>
       ${voiceVault}${videoTask || voiceTask || musicTask ? "" : renderFeatureBotHandoff(page, context, flow)}${flowFirst ? "" : outputSection}</article>`;
   }
 
@@ -43048,7 +43121,7 @@ function renderAutoPostHub(page, context) {
           { labelKey: "assistant.action.image", label: "Ảnh AI", route: "/image/create" },
           { labelKey: "assistant.action.voice", label: "Giọng đọc", route: "/voice/tts" },
           { labelKey: "assistant.action.subdub", label: "SubDub", route: "/subtitle" },
-          { labelKey: "assistant.action.music", label: "Âm nhạc", route: "/music/direction" },
+          { labelKey: "assistant.action.music", label: "Âm nhạc", route: "/music" },
           { labelKey: "assistant.action.plans", label: "Gói dịch vụ", route: "/pricing" },
           { labelKey: "assistant.action.pricing", label: "Bảng giá", route: "/pricing" }
         ]
@@ -43058,6 +43131,10 @@ function renderAutoPostHub(page, context) {
   const copilotInitialMessages = copilotState.messages.slice();
   let copilotSessionToken = "";
   let copilotDraftInput = "";
+
+  function copilotReplyText(key, fallback, params) {
+    return uiText(`assistantReply.${key}`, fallback, params);
+  }
 
   function executeCopilotQuery(query, context) {
     const rawQuery = String(query || "").trim();
@@ -43069,264 +43146,196 @@ function renderAutoPostHub(page, context) {
     const wallet = canonicalWalletProjection(context.wallet);
     const hasBalance = wallet && typeof wallet.balance_xu === "number";
     const balanceXu = hasBalance ? wallet.balance_xu : null;
+    const t = copilotReplyText;
+    const hasTerm = (term) => {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(?:^|[^\\p{L}\\p{N}_])${escaped}(?:$|[^\\p{L}\\p{N}_])`, "u").test(q);
+    };
+    const matchesAny = (terms) => terms.some((term) => (/[^\x00-\x7F]/.test(term) && /[\u4e00-\u9fff]/.test(term) ? q.includes(term) : hasTerm(term)));
 
     let replyText = "";
     let replyActions = [];
-    let autoNavigateRoute = null;
 
-    // 1. Prompt Generation Requests
-    if (q.startsWith("tạo prompt") || q.startsWith("tao prompt") || q.startsWith("viết prompt") || q.startsWith("viet prompt") || q.includes("prompt cho") || q.includes("prompt video") || q.includes("prompt ảnh") || q.includes("prompt anh")) {
-      const topic = rawQuery.replace(/^(tạo prompt|tao prompt|viết prompt|viet prompt|prompt cho|prompt video|prompt ảnh|prompt anh)\s*/i, "").trim() || "sản phẩm thương mại";
-      const isVideo = q.includes("video") || q.includes("clip") || q.includes("reels") || q.includes("tiktok");
-      
-      if (isVideo) {
-        const viPrompt = `Video quảng cáo ngắn cho ${topic}, phong cách điện ảnh cao cấp, ánh sáng studio sang trọng, góc máy slow motion 4K, nhịp dựng hiện đại hấp dẫn người xem, kết thúc với lời kêu gọi hành động (CTA) ấn tượng.`;
-        const enPrompt = `Cinematic 4K commercial video for ${topic}, hyper-realistic studio lighting, dramatic slow motion camera pan, professional color grading, trending product showcase, 9:16 aspect ratio, ultra-detailed.`;
-        
-        replyText = `🎬 <strong>Prompt Video AI Đã Tạo Sẵn:</strong><br/><br/><strong>Tiếng Việt:</strong><br/><code>${safeText(viPrompt)}</code><br/><br/><strong>English (cho AI Engine):</strong><br/><code>${safeText(enPrompt)}</code><br/><br/>👉 <em>Bấm nút bên dưới để tự động dán prompt vào Studio Tạo Video!</em>`;
-        replyActions = [
-          { label: "📋 Dán vào ô Prompt trên trang", insertPrompt: enPrompt },
-          { label: "🎬 Mở Studio Video", route: "/video/product" }
-        ];
-      } else {
-        const viPrompt = `Ảnh chụp thương mại sản phẩm ${topic}, ánh sáng mềm tự nhiên, nền tối giản sạch sẽ, độ phân giải 4K sắc nét từng chi tiết, phong cách chụp tạp chí chuyên nghiệp.`;
-        const enPrompt = `High-end commercial photography of ${topic}, soft diffused studio lighting, minimalist clean background, 8k resolution, photorealistic, sharp focus, award-winning product photo.`;
-        
-        replyText = `🖼 <strong>Prompt Ảnh AI Đã Tạo Sẵn:</strong><br/><br/><strong>Tiếng Việt:</strong><br/><code>${safeText(viPrompt)}</code><br/><br/><strong>English (cho Flux/SDXL):</strong><br/><code>${safeText(enPrompt)}</code><br/><br/>👉 <em>Bấm nút bên dưới để tự động dán prompt vào Studio Tạo Ảnh!</em>`;
-        replyActions = [
-          { label: "📋 Dán vào ô Prompt trên trang", insertPrompt: enPrompt },
-          { label: "🖼 Mở Studio Tạo Ảnh", route: "/image/create" }
-        ];
-      }
+    // 1. Sample brief/prompt suggestions (must precede generic media keywords)
+    if (/^(?:tạo prompt|tao prompt|viết prompt|viet prompt|prompt cho|prompt video|prompt ảnh|prompt anh|write prompt|sample prompt)\b/i.test(q) || q.includes("生成提示词") || q.includes("写提示词")) {
+      const topic = rawQuery.replace(/^(tạo prompt|tao prompt|viết prompt|viet prompt|prompt cho|prompt video|prompt ảnh|prompt anh|write prompt|sample prompt)\s*/i, "").trim() || t("prompt.defaultTopic", "sản phẩm thương mại");
+      const isVideo = matchesAny(["video", "clip", "reels", "tiktok", "视频"]);
+      const sampleText = isVideo
+        ? t("prompt.videoSample", `Video giới thiệu ${topic}, bố cục rõ ràng, chuyển cảnh gọn gàng, nhấn mạnh điểm nổi bật sản phẩm và lời kêu gọi ở cuối.`, { topic })
+        : t("prompt.imageSample", `Ảnh chụp thương mại cho ${topic}, ánh sáng dịu, nền gọn sạch, tập trung chi tiết sản phẩm.`, { topic });
+      const title = isVideo
+        ? t("prompt.videoTitle", "Gợi ý mô tả video mẫu:")
+        : t("prompt.imageTitle", "Gợi ý mô tả ảnh mẫu:");
+      replyText = `<strong>${safeText(title)}</strong><br/><br/><strong>${safeText(t("prompt.draftLabel", "Nội dung gợi ý:"))}</strong><br/><code>${safeText(sampleText)}</code><br/><br/><em>${safeText(t("prompt.hint", "Kiểm tra lại nội dung và dán vào công cụ phù hợp trước khi tạo báo giá."))}</em>`;
+      replyActions = isVideo
+        ? [
+            { label: t("prompt.pasteAction", "Dán vào ô mô tả"), insertPrompt: sampleText },
+            { label: t("prompt.openVideo", "Mở Video AI"), route: "/video/product" }
+          ]
+        : [
+            { label: t("prompt.pasteAction", "Dán vào ô mô tả"), insertPrompt: sampleText },
+            { label: t("prompt.openImage", "Mở Ảnh AI"), route: "/image/create" }
+          ];
     }
-    // 2. Nạp Xu / PayOS / VietQR / Thanh toán
-    else if (q.includes("nạp") || q.includes("mua xu") || q.includes("payos") || q.includes("vietqr") || q.includes("tiền") || q.includes("ngân hàng") || q.includes("acb") || q.includes("thanh toán")) {
-      replyText = `💳 <strong>Cổng Nạp Xu Tự Động PayOS & VietQR 5s:</strong><br/>
-• Tỷ lệ quy đổi chuẩn: <strong>100 VNĐ = 1 Xu</strong>.<br/>
-• Thông tin thanh toán chỉ xuất hiện trong checkout hoặc phản hồi canonical; Web không công bố tài khoản hay QR tĩnh.<br/>
-• <strong>Các gói nạp & Khuyến mãi:</strong><br/>
-  - Gói <strong>10.000 đ</strong>: 100 Xu<br/>
-  - Gói <strong>50.000 đ</strong>: 500 Xu<br/>
-  - Gói <strong>100.000 đ</strong>: 1.050 Xu (+5% Xu tặng thêm)<br/>
-  - Gói <strong>200.000 đ</strong>: 2.200 Xu (+10% Xu tặng thêm)<br/>
-  - Gói <strong>500.000 đ</strong>: 6.000 Xu (+20% Xu VIP tặng thêm)<br/>
-• Quét VietQR tự động cộng Xu vào tài khoản trong 5 giây!<br/><br/>
-👉 <em>Tôi đang mở trang Nạp Xu cho bạn...</em>`;
-      replyActions = [
-        { label: "⚡ Mở Trang Nạp Tiền", route: "/wallet/topup" },
-        { label: "📜 Lịch Sử Giao Dịch", route: "/wallet/history" },
-        { label: "💳 Bảng Giá", route: "/pricing" }
-      ];
-      autoNavigateRoute = "/wallet/topup";
-    }
-    // 3. Video AI / Clip / Reels / TikTok / Veo / Kling
-    else if (q.includes("video") || q.includes("clip") || q.includes("reels") || q.includes("tiktok") || q.includes("veo") || q.includes("kling") || q.includes("hailuo") || q.includes("minimax") || q.includes("quảng cáo") || q.includes("phim")) {
-      replyText = `🎬 <strong>Studio Tạo Video AI TOAN AAS:</strong><br/>
-• <strong>Đặc điểm nổi bật:</strong> Tạo video quảng cáo sản phẩm 3-5 cảnh hoàn chỉnh, lồng nhạc nền, chuyển cảnh mượt mà và phụ đề bắt mắt.<br/>
-• <strong>Mô hình AI đỉnh cao:</strong> Veo 3.1, Kling 2.1, MiniMax Hailuo, Wan 2.1, Luma Ray 2.<br/>
-• <strong>Chi phí:</strong> từ <strong>80 - 150 Xu</strong> (~8.000 - 15.000 đ/video).<br/>
-• <strong>Các định dạng:</strong> 9:16 (TikTok/Reels/Shorts), 16:9 (YouTube), 1:1 (Feed/Square).<br/><br/>
-👉 <em>Tôi đang mở Studio Tạo Video cho bạn...</em>`;
-      replyActions = [
-        { label: "🎬 Tạo Video Sản Phẩm", route: "/video/product" },
-        { label: "⚡ Tạo Video Nhanh (Single)", route: "/video/single" },
-        { label: "✍️ Viết Kịch Bản Video", route: "/scripts/planner" }
-      ];
-      autoNavigateRoute = "/video/product";
-    }
-    // 4. Ghép ảnh thành video / Img2Vid
-    else if (q.includes("ghép ảnh") || q.includes("ghep anh") || q.includes("ảnh thành video") || q.includes("slideshow") || q.includes("video từ ảnh")) {
-      replyText = `🎞 <strong>Ghép Ảnh Thành Video / Img2Vid:</strong><br/>
-• Hỗ trợ dùng từ 3 đến 5 ảnh có sẵn hoặc ảnh AI đã tạo để dựng thành video trình chiếu chuyên nghiệp.<br/>
-• <strong>Chính sách ưu đãi:</strong> Miễn phí tối đa 3 ảnh và tổng thời lượng không quá 6 giây; phần mở rộng tính theo Xu tiêu chuẩn.<br/>
-• Tự động khớp nhạc nền và hiệu ứng zoom/chuyển động mượt mà.<br/><br/>
-👉 <em>Tôi đang mở Studio Video...</em>`;
-      replyActions = [
-        { label: "Mở Ghép Video", route: "/video/product" },
-        { label: "Tạo Ảnh Tư Liệu Trước", route: "/image/create" }
-      ];
-      autoNavigateRoute = "/video/product";
-    }
-    // 5. Tạo Ảnh AI / Flux / SDXL / Tách nền
-    else if (q.includes("ảnh") || q.includes("hình") || q.includes("image") || q.includes("flux") || q.includes("sdxl") || q.includes("tách nền") || q.includes("xóa phông") || q.includes("vẽ")) {
-      replyText = `🖼 <strong>Studio Tạo & Xử Lý Ảnh AI Pro:</strong><br/>
-• <strong>Tạo Ảnh AI:</strong> Sinh ảnh concept sản phẩm, người mẫu thời trang, phong cảnh, poster 3D bằng mô hình <strong>SDXL & Flux Ultra 4K</strong>.<br/>
-• <strong>Tách Nền & Phóng To:</strong> Xóa nền sản phẩm sạch 100%, phóng to ảnh 4K không vỡ nét.<br/>
-• <strong>Chi phí:</strong> từ <strong>15 Xu</strong> (~1.500 đ/ảnh).<br/><br/>
-👉 <em>Tôi đang mở Studio Tạo Ảnh...</em>`;
-      replyActions = [
-        { label: "🖼 Tạo Ảnh AI Mới", route: "/image/create" },
-        { label: "✂️ Tách & Làm Sạch Nền", route: "/image/background-cleanup" }
-      ];
-      autoNavigateRoute = "/image/create";
-    }
-    // 6. Voiceover TTS / Giọng đọc
-    else if (q.includes("giọng") || q.includes("giong") || q.includes("lồng tiếng") || q.includes("long tieng") || q.includes("tts") || q.includes("đọc") || q.includes("doc") || q.includes("voice")) {
-      replyText = `🎙️ <strong>Studio Lồng Tiếng Voice AI TTS:</strong><br/>
-• Chuyển đổi văn bản thành giọng đọc truyền cảm tự nhiên chuẩn MC đài truyền hình.<br/>
-• Đầy đủ giọng đọc 3 miền: <strong>Miền Bắc, Miền Trung, Miền Nam</strong> (Nam/Nữ).<br/>
-• Tùy chỉnh tốc độ đọc (0.75x - 1.5x), cảm xúc vui vẻ, trầm ấm, truyền cảm.<br/>
-• <strong>Chi phí:</strong> <strong>20 Xu</strong> / 1.000 từ (~2.000 đ).<br/><br/>
-👉 <em>Tôi đang mở Studio Lồng Tiếng AI...</em>`;
-      replyActions = [
-        { label: "🎙️ Mở Studio Voice TTS", route: "/voice/tts" }
-      ];
-      autoNavigateRoute = "/voice/tts";
-    }
-    // 7. Phụ đề / Subtitle / Dịch thuật / Karaoke
-    else if (q.includes("phụ đề") || q.includes("phu de") || q.includes("subtitle") || q.includes("dịch") || q.includes("dich") || q.includes("karaoke") || q.includes("srt") || q.includes("asr")) {
-      replyText = `🗣️ <strong>Trung Tâm Phụ Đề & Lồng Tiếng SubDub:</strong><br/>
-• Nhận dạng giọng nói tự động (ASR) bằng mô hình Whisper AI chuẩn xác.<br/>
-• Xuất file phụ đề chuẩn <strong>.SRT / .VTT</strong>.<br/>
-• Tạo hiệu ứng chữ <strong>Karaoke đổi màu</strong> chạy theo từng từ cho TikTok, Reels.<br/>
-• Dịch thuật phụ đề đa ngôn ngữ sang hơn 100 thứ tiếng (Anh, Trung, Hàn, Nhật, Pháp...).<br/>
-• <strong>Chi phí:</strong> <strong>15 Xu</strong> / phút.<br/><br/>
-👉 <em>Tôi đang mở Trung Tâm SubDub...</em>`;
-      replyActions = [
-        { label: "🗣️ Mở Trung Tâm SubDub", route: "/subdub?mode=subtitle_only" }
-      ];
-      autoNavigateRoute = "/subdub?mode=subtitle_only";
-    }
-    // 8. Âm nhạc Suno & SFX
-    else if (q.includes("nhạc") || q.includes("nhac") || q.includes("music") || q.includes("suno") || q.includes("bài hát") || q.includes("bai hat") || q.includes("sfx") || q.includes("âm thanh")) {
-      replyText = `🎵 <strong>Studio Âm Nhạc Suno AI & SFX:</strong><br/>
-• <strong>Tạo Bài Hát Suno AI v4:</strong> Viết lời, phối khí và sinh bài hát hoàn chỉnh có ca sĩ hát đầy đủ thể loại (Pop, Ballad, Rap, EDM, Acoustic).<br/>
-• <strong>SFX Cue Sheet:</strong> Bảng hiệu ứng âm thanh chuyên nghiệp dành cho dựng phim video thương mại.<br/>
-• <strong>Chi phí:</strong> <strong>100 Xu</strong> / bài hát hoàn chỉnh.<br/><br/>
-👉 <em>Tôi đang mở Studio Âm Nhạc...</em>`;
-      replyActions = [
-        { label: "🎵 Tạo Nhạc Suno", route: "/music/direction" },
-        { label: "🔊 Bảng Âm Thanh SFX", route: "/sfx" }
-      ];
-      autoNavigateRoute = "/music/direction";
-    }
-    // 9. Kịch bản & Marketing Planner
-    else if (q.includes("kịch bản") || q.includes("kich ban") || q.includes("script") || q.includes("concept") || q.includes("marketing") || q.includes("seo") || q.includes("brief")) {
-      replyText = `✍️ <strong>Kịch Bản & Marketing Planner:</strong><br/>
-• <strong>Script-to-Screen Planner:</strong> Lập dàn ý kịch bản video bán hàng đa cảnh từ mô tả sản phẩm.<br/>
-• <strong>Cinematic Concept:</strong> Xây dựng ý tưởng phim ngắn, concept thương hiệu ấn tượng.<br/>
-• <strong>Content Prompt Packs:</strong> Kho mẫu prompt tạo nội dung chuyển đổi cao miễn phí.<br/><br/>
-👉 <em>Tôi đang mở Kịch Bản Planner...</em>`;
-      replyActions = [
-        { label: "✍️ Lập Kịch Bản Video", route: "/scripts/planner" },
-        { label: "🎨 Cinematic Concept", route: "/creative/concept" }
-      ];
-      autoNavigateRoute = "/scripts/planner";
-    }
-    // 10. Gói Thành Viên & VIP
-    else if (q.includes("thành viên") || q.includes("thanh vien") || q.includes("gói") || q.includes("goi") || q.includes("hạng") || q.includes("hang") || q.includes("vip") || q.includes("quyền lợi") || q.includes("member")) {
-      replyText = `👑 <strong>6 Cấp Bậc Hội Viên Chuẩn TOAN AAS:</strong><br/>
-1. <strong>🌱 Newbie</strong> (0 đ): Trải nghiệm tính năng AI Studio, tạo ảnh SDXL & Voice TTS cơ bản.<br/>
-2. <strong>🥈 Silver</strong> (Tổng nạp từ <strong>100.000 đ</strong> ~ 1.000 Xu): Mở Voice TTS 3 miền, ảnh đa phong cách, hỗ trợ Bot & cộng đồng.<br/>
-3. <strong>🥇 Gold</strong> (Tổng nạp từ <strong>1.000.000 đ</strong> ~ 10.000 Xu): Mở Studio Video AI (Veo, Kling, MiniMax) & Nhạc Suno v4.<br/>
-4. <strong>💠 Platinum</strong> (Tổng nạp từ <strong>10.000.000 đ</strong> ~ 100.000 Xu): Video & ảnh chất lượng cao không watermark, kịch bản bán hàng nâng cao.<br/>
-5. <strong>💎 Diamond</strong> (Tổng nạp từ <strong>50.000.000 đ</strong> ~ 500.000 Xu): Trải nghiệm sớm model AI mới, mở rộng Asset Vault, ưu tiên xử lý.<br/>
-6. <strong>👑 VIP</strong> (Tổng nạp từ <strong>100.000.000 đ</strong> hoặc Admin phê duyệt): Hạng mức cao cấp nhất, hỗ trợ kỹ thuật trực tiếp từ Admin.<br/><br/>
-👉 <em>Tôi đang mở Bảng Quyền Lợi & Bảng Giá Dịch Vụ...</em>`;
-      replyActions = [
-        { label: "💳 Xem Bảng Giá & Quyền Lợi", route: "/pricing" },
-        { label: "⚡ Nạp Xu Nâng Hạng", route: "/wallet/topup" }
-      ];
-      autoNavigateRoute = "/pricing";
-    }
-    // 11. Bảng Giá Chi Tiết
-    else if (q.includes("giá") || q.includes("gia") || q.includes("bảng giá") || q.includes("bang gia") || q.includes("báo giá") || q.includes("chi phí") || q.includes("pricing")) {
-      replyText = `💳 <strong>Bảng Giá Dịch Vụ Hệ Sinh Thái TOAN AAS:</strong><br/>
-• <strong>Tạo ảnh tiêu chuẩn:</strong> <strong>15 Xu</strong> (~1.500 đ)<br/>
-• <strong>Tạo video AI sản phẩm:</strong> <strong>80 - 150 Xu</strong> (~8.000 - 15.000 đ)<br/>
-• <strong>Giọng đọc Voice AI:</strong> <strong>20 Xu</strong> / 1.000 từ<br/>
-• <strong>Nhạc nền Suno AI:</strong> <strong>100 Xu</strong> / bài<br/>
-• <strong>Làm phụ đề video:</strong> <strong>15 Xu</strong> / phút<br/>
-• <strong>Tách nền ảnh:</strong> <strong>10 Xu</strong> / ảnh<br/>
-• <strong>Công cụ miễn phí:</strong> Đếm từ, ký tự, tạo mã VietQR: <strong>0 Xu (Miễn phí)</strong>.<br/><br/>
-👉 <em>Tôi đang mở Bảng Giá Toàn Diện...</em>`;
-      replyActions = [
-        { label: "💳 Xem Bảng Giá Đầy Đủ", route: "/pricing" },
-        { label: "⚡ Nạp Xu Ngay", route: "/wallet/topup" }
-      ];
-      autoNavigateRoute = "/pricing";
-    }
-    // 12. Kiểm Tra Số Dư Hiện Tại
-    else if (q.includes("số dư") || q.includes("so du") || q.includes("ví") || q.includes("vi") || q.includes("xu") || q.includes("balance") || q.includes("kiểm tra")) {
-      const balanceLine = hasBalance
-        ? `• Số dư Xu khả dụng: <strong style="color:#00f2fe; font-size:16px;">${balanceXu.toLocaleString('vi-VN')} Xu</strong> (~${(balanceXu * 100).toLocaleString('vi-VN')} VNĐ).<br/>`
-        : (context.wallet && context.wallet.status_name === "unlinked")
-          ? `• Số dư Xu: <strong style="color:#f59e0b; font-size:16px;">Chưa liên kết Telegram</strong> (Vui lòng liên kết tài khoản để kích hoạt ví).<br/>`
-          : `• Số dư Xu: <strong style="color:#8fa3b7; font-size:16px;">Đang xác minh hoặc chưa có dữ liệu</strong>.<br/>`;
-      replyText = `💼 <strong>Thông Tin Số Dư Tài Khoản:</strong><br/>
-${balanceLine}• Trạng thái tài khoản: <strong>🟢 Đang hoạt động bình thường</strong>.<br/>
-• Bạn có thể nạp thêm Xu bất cứ lúc nào qua cổng PayOS VietQR tự động 5 giây!`;
-      replyActions = [
-        { label: "⚡ Nạp Thêm Xu", route: "/wallet/topup" },
-        { label: "📜 Xem Lịch Sử Giao Dịch", route: "/wallet/history" }
-      ];
-    }
-    // 13. Đổi Giao Diện Sáng / Tối (Theme)
-    else if (q.includes("theme") || q.includes("giao diện") || q.includes("giao dien") || q.includes("sáng") || q.includes("sang") || q.includes("tối") || q.includes("toi") || q.includes("dark") || q.includes("light")) {
+    // 2. Theme toggle (before pricing so "giao diện" never hits "gia")
+    else if (q === "đổi giao diện sáng tối" || matchesAny(["giao diện", "giao dien", "sáng tối", "sang toi", "theme", "dark", "light", "外观", "主题", "深色", "浅色"])) {
       const theme = window.TOANAASPortalTheme;
       if (theme && typeof theme.toggle === "function") {
         theme.toggle();
       }
-      replyText = "🎨 <strong>Đã chuyển đổi giao diện Sáng / Tối thành công!</strong><br/>Toàn bộ bố cục và màu sắc hệ thống đã được đồng bộ.";
+      replyText = `<strong>${safeText(t("theme.body", "Đã chuyển đổi giao diện Sáng / Tối cho phiên làm việc hiện tại."))}</strong>`;
       replyActions = [];
     }
-    // 14. Đổi Avatar / Cài Đặt Hồ Sơ
-    else if (q.includes("avatar") || q.includes("ảnh đại diện") || q.includes("anh dai dien") || q.includes("đổi tên") || q.includes("doi ten") || q.includes("hồ sơ") || q.includes("ho so") || q.includes("account")) {
-      replyText = `👤 <strong>Cài Đặt Hồ Sơ & Studio Ảnh Đại Diện:</strong><br/>
-Bạn có thể chọn nhanh từ bộ sưu tập 6 Avatar AI Cyber/Creator phong cách cao cấp hoặc nhập đường dẫn ảnh tùy chỉnh.<br/><br/>
-👉 <em>Tôi đang mở trang Cài Đặt Hồ Sơ...</em>`;
+    // 3. Xu Balance check
+    else if (q === "kiểm tra số dư xu hiện tại" || matchesAny(["số dư", "so du", "kiểm tra xu", "ví xu", "vi xu", "balance", "xu balance", "余额"])) {
+      const formattedBalanceXu = localizedNumber(balanceXu);
+      const balanceLine = hasBalance
+        ? t("balance.known", `• Số dư Xu khả dụng: ${formattedBalanceXu} Xu.`, { xu: formattedBalanceXu })
+        : (context.wallet && context.wallet.status_name === "unlinked")
+          ? t("balance.unlinked", "• Số dư Xu: Tài khoản chưa liên kết Telegram. Hãy hoàn tất liên kết trong mục Tài khoản nếu cần đồng bộ ví.")
+          : t("balance.unknown", "• Số dư Xu: Chưa tải được hoặc đang xác minh từ máy chủ.");
+      replyText = `<strong>${safeText(t("balance.title", "Thông tin số dư Xu"))}</strong><br/>${safeText(balanceLine)}<br/><br/>${safeText(t("balance.footer", "Mở trang Nạp Xu hoặc Lịch sử ví để kiểm tra dữ liệu mới nhất từ máy chủ."))}`;
       replyActions = [
-        { label: "👤 Mở Cài Đặt Hồ Sơ", route: "/account" },
-        { label: "🔒 Bảo Mật & Mật Khẩu", route: "/account/security" }
-      ];
-      autoNavigateRoute = "/account";
-    }
-    // 15. Asset Vault / Kho Tài Sản
-    else if (q.includes("kho") || q.includes("tài sản") || q.includes("tai san") || q.includes("vault") || q.includes("file") || q.includes("tải về") || q.includes("tai ve") || q.includes("lịch sử")) {
-      replyText = `📁 <strong>Asset Vault - Kho Lưu Trữ Tài Sản Riêng Tư:</strong><br/>
-Toàn bộ video, ảnh, audio, bài hát và file phụ đề đã tạo đều được lưu trữ bảo mật trong Asset Vault với quyền tải về không giới hạn.<br/><br/>
-👉 <em>Tôi đang mở Asset Vault...</em>`;
-      replyActions = [
-        { label: "📁 Mở Asset Vault", route: "/asset-vault" }
-      ];
-      autoNavigateRoute = "/asset-vault";
-    }
-    // 16. Công Cụ Miễn Phí (Free Tools)
-    else if (q.includes("miễn phí") || q.includes("mien phi") || q.includes("free") || q.includes("tool free")) {
-      replyText = `🛠 <strong>Công Cụ Miễn Phí (Free Tools Hub):</strong><br/>
-• Đếm từ và phân tích mật độ từ khóa cho nội dung bán hàng.<br/>
-• Tạo mã thanh toán VietQR xem trước nhanh.<br/>
-• Gợi ý prompt mẫu không tốn Xu.<br/><br/>
-👉 <em>Tôi đang mở Công Cụ Miễn Phí...</em>`;
-      replyActions = [
-        { label: "🛠 Mở Free Tools", route: "/free-tools" }
-      ];
-      autoNavigateRoute = "/free-tools";
-    }
-    // 17. Hỗ Trợ CSKH / Lỗi / Khiếu Nại
-    else if (q.includes("lỗi") || q.includes("loi") || q.includes("kẹt") || q.includes("ket") || q.includes("chưa cộng") || q.includes("chua cong") || q.includes("admin") || q.includes("hỗ trợ") || q.includes("ho tro") || q.includes("cskh")) {
-      replyText = `🛡️ <strong>Kênh Hỗ Trợ Khách Hàng TOAN AAS:</strong><br/>
-• <strong>Nạp tiền chưa cộng:</strong> Vui lòng kiểm tra mã giao dịch trong mục <a href="/wallet/history" style="color:#00f2fe;">Lịch Sử Giao Dịch</a>.<br/>
-• <strong>Tác vụ kẹt file:</strong> Kiểm tra trạng thái xuất bản trong <a href="/asset-vault" style="color:#00f2fe;">Asset Vault</a>.<br/>
-• <strong>Liên hệ Admin trực tiếp:</strong> Nhắn tin Telegram tại <strong>@toanaas_support</strong> để được nhân sự kỹ thuật hỗ trợ đối soát.`;
-      replyActions = [
-        { label: "📜 Kiểm Tra Lịch Sử Ví", route: "/wallet/history" },
-        { label: "📁 Kiểm Tra Asset Vault", route: "/asset-vault" }
+        { label: t("balance.actionTopup", "Mở Nạp Xu"), route: "/wallet/topup" },
+        { label: t("balance.actionHistory", "Lịch sử ví Xu"), route: "/wallet/history" }
       ];
     }
-    // 18. Default Fallback
+    // 4. Scripts & creative planning (before Video so "Viết kịch bản video" hits Scripts)
+    else if (q === "viết kịch bản video" || matchesAny(["kịch bản", "kich ban", "script", "concept", "storyboard", "scripts", "脚本", "剧本", "分镜"])) {
+      replyText = `<strong>${safeText(t("scripts.title", "Kịch bản & Ý tưởng sáng tạo"))}</strong><br/>${safeText(t("scripts.body", "Lập dàn ý kịch bản theo từng cảnh hoặc xây dựng ý tưởng sáng tạo bằng công cụ lập kế hoạch trên Web trước khi chuyển sang bước sản xuất."))}`;
+      replyActions = [
+        { label: t("scripts.actionPlanner", "Kịch bản sang phân cảnh"), route: "/video-studio/script-to-screen-planner" },
+        { label: t("scripts.actionConcept", "Ý tưởng quảng cáo"), route: "/video-studio/cinematic-concept" },
+        { label: t("scripts.actionPack", "Kho khung nội dung"), route: "/content/prompt-pack" }
+      ];
+    }
+    // 5. SubDub / Subtitles / Dubbing (before Video so "Bóc tách phụ đề video" hits SubDub; no bare "dịch" matching "dịch vụ")
+    else if (q === "bóc tách phụ đề video" || matchesAny(["phụ đề", "phu de", "subtitle", "subtitles", "subdub", "srt", "vtt", "dịch phụ đề", "dich phu de", "dịch thuật", "translate", "dubbing", "bóc tách phụ đề", "lồng tiếng video", "làm phụ đề", "dịch ngôn ngữ", "字幕", "配音"])) {
+      replyText = `<strong>${safeText(t("subdub.title", "Trung tâm Phụ đề & Lồng tiếng"))}</strong><br/>${safeText(t("subdub.body", "Chuẩn bị tách phụ đề, dịch phụ đề, lồng tiếng hoặc chuyển đổi định dạng văn bản phụ đề theo các chế độ trên hệ thống."))}`;
+      replyActions = [
+        { label: t("subdub.actionOpen", "Mở Phụ đề & Lồng tiếng"), route: "/subdub" },
+        { label: t("subdub.actionFormats", "Chuyển định dạng SRT/VTT"), route: "/subtitle/formats" }
+      ];
+    }
+    // 6. Music & SFX
+    else if (q === "tạo nhạc suno ai" || matchesAny(["nhạc", "nhac", "music", "bài hát", "bai hat", "sfx", "âm thanh", "am thanh", "suno", "音乐", "歌曲", "音效"])) {
+      replyText = `<strong>${safeText(t("music.title", "Âm nhạc & Hiệu ứng âm thanh"))}</strong><br/>${safeText(t("music.body", "Lập hướng âm nhạc, chuẩn bị gợi ý hiệu ứng âm thanh, tạo nhạc nền, bài hát hoặc quản lý tệp âm thanh riêng tư trong tài khoản."))}`;
+      replyActions = [
+        { label: t("music.actionHub", "Mở Âm nhạc"), route: "/music" },
+        { label: t("music.actionDirections", "Lập hướng âm nhạc"), route: "/media-workspace/music-directions" },
+        { label: t("music.actionSfx", "Hiệu ứng âm thanh"), route: "/music/sfx" }
+      ];
+    }
+    // 7. Pricing (after SubDub/Theme; explicit phrase matching so "dịch vụ" never misroutes)
+    else if (q === "bảng giá các dịch vụ" || matchesAny(["bảng giá", "bang gia", "báo giá", "bao gia", "chi phí", "chi phi", "pricing", "price", "rates", "价格", "收费", "费用"])) {
+      const catalogItems = context && context.pricingCatalog && context.pricingCatalog.public_sale_catalog && context.pricingCatalog.public_sale_catalog.available === true && Array.isArray(context.pricingCatalog.public_sale_catalog.items)
+        ? context.pricingCatalog.public_sale_catalog.items.filter((item) => item && item.label && typeof item.sale_price_xu === "number").slice(0, 5)
+        : [];
+      const catalogLines = catalogItems.length
+        ? `<br/><br/>${safeText(t("pricing.catalogIntro", "Danh mục giá đang công bố trên phiên làm việc hiện tại:"))}<br/>${catalogItems.map((item) => `• ${safeText(String(item.label))}: <strong>${safeText(String(item.sale_price_xu))} Xu</strong>`).join("<br/>")}`
+        : "";
+      replyText = `<strong>${safeText(t("pricing.title", "Bảng giá dịch vụ"))}</strong><br/>${safeText(t("pricing.body", "Xem danh mục bảng giá và gói dịch vụ hiện hành do máy chủ công bố tại trang Bảng giá. Chi phí từng tác vụ luôn được xác nhận rõ trước khi gửi xử lý."))}${catalogLines}`;
+      replyActions = [
+        { label: t("pricing.actionOpen", "Mở Bảng giá"), route: "/pricing" },
+        { label: t("pricing.actionTopup", "Mở Nạp Xu"), route: "/wallet/topup" }
+      ];
+    }
+    // 8. Membership & Plans
+    else if (q === "xem gói và quyền lợi thành viên" || matchesAny(["thành viên", "thanh vien", "hội viên", "hoi vien", "gói", "goi", "hạng", "hang", "vip", "quyền lợi", "quyen loi", "membership", "member", "plan", "plans", "套餐", "会员"])) {
+      const planName = wallet && wallet.plan && wallet.plan.plan_name ? String(wallet.plan.plan_name) : "";
+      const vipLine = wallet && wallet.is_vip === true ? `<br/>${safeText(t("membership.vipTag", "• Trạng thái hội viên: Đã ghi nhận quyền lợi hội viên trên tài khoản."))}` : "";
+      const planLine = planName ? `<br/>${safeText(t("membership.planLine", `• Gói hiện tại: ${planName}.`, { plan: planName }))}` : "";
+      replyText = `<strong>${safeText(t("membership.title", "Gói thành viên & Quyền lợi"))}</strong>${vipLine}${planLine}<br/>${safeText(t("membership.body", "Xem hạng thành viên hiện tại, quyền lợi và danh mục gói chính thức trên trang Gói thành viên. Mọi thay đổi và đối soát đều do máy chủ xác nhận."))}`;
+      replyActions = [
+        { label: t("membership.actionOpen", "Mở Gói thành viên"), route: "/membership" },
+        { label: t("membership.actionPricing", "Xem Bảng giá"), route: "/pricing" },
+        { label: t("membership.actionTopup", "Mở Nạp Xu"), route: "/wallet/topup" }
+      ];
+    }
+    // 9. Topup / Wallet / PayOS
+    else if (q === "nạp tiền vào tài khoản" || matchesAny(["nạp", "nap xu", "mua xu", "nạp tiền", "payos", "vietqr", "thanh toán", "ngân hàng", "topup", "top up", "deposit", "recharge", "充值"])) {
+      replyText = `<strong>${safeText(t("topup.title", "Nạp Xu & ví tài khoản"))}</strong><br/>${safeText(t("topup.body", "Xem các gói nạp khả dụng và phương thức thanh toán trực tiếp tại trang Nạp Xu. Tỷ lệ quy đổi, hạn mức và trạng thái giao dịch luôn do máy chủ xác nhận."))}`;
+      replyActions = [
+        { label: t("topup.actionOpen", "Mở trang Nạp Xu"), route: "/wallet/topup" },
+        { label: t("topup.actionHistory", "Lịch sử ví Xu"), route: "/wallet/history" },
+        { label: t("topup.actionPricing", "Bảng giá"), route: "/pricing" }
+      ];
+    }
+    // 10. Image to Video (before Video & Image)
+    else if (matchesAny(["ghép ảnh", "ghep anh", "ảnh thành video", "anh thanh video", "slideshow", "video từ ảnh", "image to video", "img2vid", "图片转视频"])) {
+      replyText = `<strong>${safeText(t("img2vid.title", "Video từ hình ảnh"))}</strong><br/>${safeText(t("img2vid.body", "Chuẩn bị yêu cầu tạo video từ hình ảnh nguồn hoặc tạo ảnh tư liệu trước khi gửi xử lý. Điều kiện tệp và báo giá hiển thị trực tiếp tại biểu mẫu."))}`;
+      replyActions = [
+        { label: t("img2vid.actionVideo", "Mở công cụ Video"), route: "/video/product" },
+        { label: t("img2vid.actionImage", "Mở công cụ Ảnh"), route: "/image/create" }
+      ];
+    }
+    // 11. Voice / TTS
+    else if (q === "lồng tiếng đọc văn bản" || matchesAny(["giọng", "giong", "giọng đọc", "lồng tiếng", "long tieng", "tts", "voice", "speech", "语音"])) {
+      replyText = `<strong>${safeText(t("voice.title", "Công cụ Giọng đọc"))}</strong><br/>${safeText(t("voice.body", "Soạn nội dung, chọn giọng đọc hoặc quản lý hồ sơ giọng trong tài khoản. Tùy chọn khả dụng và báo giá hiển thị theo cấu hình hiện hành của máy chủ."))}`;
+      replyActions = [
+        { label: t("voice.actionTts", "Mở Giọng đọc AI"), route: "/voice/tts" }
+      ];
+    }
+    // 12. Image AI
+    else if (q === "tạo ảnh sản phẩm" || matchesAny(["ảnh", "anh", "hình", "hinh", "image", "picture", "photo", "tách nền", "xóa phông", "vẽ", "图片", "图像", "照片"])) {
+      replyText = `<strong>${safeText(t("image.title", "Công cụ Ảnh AI"))}</strong><br/>${safeText(t("image.body", "Tạo ảnh từ mô tả hoặc làm sạch nền trên ảnh đã lưu trong tài khoản. Công cụ xử lý nền chỉ áp dụng cho nền đồng màu sát với ảnh gốc."))}`;
+      replyActions = [
+        { label: t("image.actionCreate", "Tạo ảnh AI"), route: "/image/create" },
+        { label: t("image.actionCleanup", "Làm sạch nền ảnh"), route: "/image/background-cleanup" }
+      ];
+    }
+    // 13. Video AI
+    else if (q === "tạo video quảng cáo" || matchesAny(["video", "clip", "reels", "tiktok", "quảng cáo", "phim", "视频", "短片"])) {
+      replyText = `<strong>${safeText(t("video.title", "Công cụ Video AI"))}</strong><br/>${safeText(t("video.body", "Chuẩn bị mô tả, bối cảnh và định hướng cho video trên các công cụ chính thức của TOAN AAS. Chi phí và trạng thái xử lý được hiển thị theo báo giá máy chủ khi bạn xác nhận."))}`;
+      replyActions = [
+        { label: t("video.actionProduct", "Video sản phẩm"), route: "/video/product" },
+        { label: t("video.actionQuick", "Video nhanh"), route: "/video/create" },
+        { label: t("video.actionScript", "Lập kịch bản"), route: "/video-studio/script-to-screen-planner" }
+      ];
+    }
+    // 14. Profile / Account / Security
+    else if (matchesAny(["avatar", "ảnh đại diện", "đổi tên", "hồ sơ", "ho so", "tài khoản", "tai khoan", "account", "profile", "security", "账户", "资料"])) {
+      replyText = `<strong>${safeText(t("account.title", "Tài khoản & Bảo mật"))}</strong><br/>${safeText(t("account.body", "Quản lý tên hiển thị, ảnh đại diện, ngôn ngữ giao diện và cài đặt bảo mật tại mục Tài khoản."))}`;
+      replyActions = [
+        { label: t("account.actionProfile", "Mở Tài khoản"), route: "/account" },
+        { label: t("account.actionSecurity", "Bảo mật tài khoản"), route: "/account/security" }
+      ];
+    }
+    // 15. Asset Vault / Files / Jobs
+    else if (matchesAny(["kho", "kho tệp", "tài sản", "tai san", "vault", "file", "files", "tải về", "tai ve", "lịch sử", "lich su", "文件库", "资产"])) {
+      replyText = `<strong>${safeText(t("vault.title", "Kho tệp & Công việc"))}</strong><br/>${safeText(t("vault.body", "Xem lại các tệp đã lưu và trạng thái các công việc thuộc tài khoản hiện tại."))}`;
+      replyActions = [
+        { label: t("vault.actionVault", "Mở Kho tệp"), route: "/asset-vault" },
+        { label: t("vault.actionJobs", "Mở Công việc"), route: "/jobs" }
+      ];
+    }
+    // 16. Free Tools
+    else if (matchesAny(["miễn phí", "mien phi", "free", "0 xu", "免费"])) {
+      replyText = `<strong>${safeText(t("freeTools.title", "Công cụ miễn phí (0 Xu)"))}</strong><br/>${safeText(t("freeTools.body", "Truy cập các tiện ích 0 Xu đang mở sẵn trong mục Công cụ miễn phí."))}`;
+      replyActions = [
+        { label: t("freeTools.actionOpen", "Mở Công cụ miễn phí"), route: "/free-tools" }
+      ];
+    }
+    // 17. Support Desk
+    else if (matchesAny(["lỗi", "loi", "kẹt", "ket", "chưa cộng", "admin", "hỗ trợ", "ho tro", "cskh", "ticket", "support", "help", "支持", "工单", "帮助"])) {
+      replyText = `<strong>${safeText(t("support.title", "Trung tâm hỗ trợ"))}</strong><br/>${safeText(t("support.body", "Gửi yêu cầu hỗ trợ trực tiếp cho quản trị viên tại mục Hỗ trợ hoặc kiểm tra lịch sử ví và kho tệp để đối soát."))}`;
+      replyActions = [
+        { label: t("support.actionCreate", "Gửi yêu cầu hỗ trợ"), route: "/support" },
+        { label: t("support.actionTickets", "Yêu cầu đã gửi"), route: "/tickets" },
+        { label: t("support.actionWallet", "Lịch sử ví Xu"), route: "/wallet/history" }
+      ];
+    }
+    // 18. Localized Fallback
     else {
-      replyText = `🤖 <strong>Trợ Lý AI AAS BOT đã nhận yêu cầu:</strong><br/>
-"<em>${safeText(rawQuery)}</em>"<br/><br/>
-Hệ thống TOAN AAS hỗ trợ sáng tạo toàn diện: <strong>Tạo Video AI, Tạo Ảnh 4K, Lồng Tiếng AI, Phụ Đề SubDub, Viết Kịch Bản SEO, Tạo Nhạc Suno</strong>.<br/>
-Bạn muốn tôi mở công cụ nào ngay bây giờ?`;
+      replyText = safeText(t("fallback.body", `Tôi đã nhận câu hỏi: "${rawQuery}". Bạn có thể chọn nhanh một khu vực công cụ bên dưới hoặc hỏi cụ thể tên tính năng bạn cần tìm.`, { query: rawQuery }));
       replyActions = [
-        { label: "🎬 Tạo Video AI", route: "/video/product" },
-        { label: "🖼 Tạo Ảnh AI", route: "/image/create" },
-        { label: "🎙️ Lồng Tiếng TTS", route: "/voice/tts" },
-        { label: "🗣️ Phụ Đề SubDub", route: "/subdub" },
-        { label: "⚡ Nạp Xu PayOS", route: "/wallet/topup" },
-        { label: "💳 Bảng Giá & Gói", route: "/pricing" }
+        { label: t("fallback.actionVideo", "Video AI"), route: "/video/product" },
+        { label: t("fallback.actionImage", "Ảnh AI"), route: "/image/create" },
+        { label: t("fallback.actionVoice", "Giọng đọc"), route: "/voice/tts" },
+        { label: t("fallback.actionSubdub", "Phụ đề & Lồng tiếng"), route: "/subdub" },
+        { label: t("fallback.actionMusic", "Âm nhạc"), route: "/music" },
+        { label: t("fallback.actionPricing", "Bảng giá"), route: "/pricing" },
+        { label: t("fallback.actionTools", "Tất cả công cụ"), route: "/tools" }
       ];
     }
 
@@ -43338,12 +43347,6 @@ Bạn muốn tôi mở công cụ nào ngay bây giờ?`;
 
     const container = document.getElementById("portal-copilot-root");
     renderCopilotHtml(container, context);
-
-    if (autoNavigateRoute && window.location.pathname !== autoNavigateRoute) {
-      window.setTimeout(() => {
-        window.location.href = autoNavigateRoute;
-      }, 1200);
-    }
   }
 
   function bindCopilotListeners(container, context) {
@@ -43426,11 +43429,11 @@ Bạn muốn tôi mở công cụ nào ngay bây giờ?`;
             target.dispatchEvent(new Event("input", { bubbles: true }));
             target.scrollIntoView({ behavior: "smooth", block: "center" });
             target.focus();
-            showToast("✨ Đã tự động dán prompt vào Studio!");
+            showToast(uiText("assistantReply.toast.pastedPrompt", "Đã dán gợi ý vào ô mô tả."));
           } else {
             if (navigator.clipboard) {
               navigator.clipboard.writeText(promptText);
-              showToast("📋 Đã copy prompt vào bộ nhớ tạm!");
+              showToast(uiText("assistantReply.toast.copiedPrompt", "Đã sao chép gợi ý vào bộ nhớ tạm."));
             }
           }
         }

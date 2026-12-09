@@ -33,7 +33,7 @@ for(const locale of ['vi','en','zh']){
  });
  test(`Assistant display translation keeps ${locale} legacy query values and all eight initial destinations`,()=>{
   const html=runtime(locale).render();assert.deepEqual(Array.from(html.matchAll(/data-copilot-query="([^"]+)"/g),m=>m[1]),queryValues);
-  assert.deepEqual(Array.from(html.matchAll(/data-copilot-navigate="([^"]+)"/g),m=>m[1]),['/wallet/topup','/video/product','/image/create','/voice/tts','/subtitle','/music/direction','/pricing','/pricing']);
+  assert.deepEqual(Array.from(html.matchAll(/data-copilot-navigate="([^"]+)"/g),m=>m[1]),['/wallet/topup','/video/product','/image/create','/voice/tts','/subtitle','/music','/pricing','/pricing']);
  });
 }
 test('Changing interface locale projects the greeting again, without changing user text or existing replies',()=>{

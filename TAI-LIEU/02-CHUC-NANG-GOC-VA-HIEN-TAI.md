@@ -1,10 +1,20 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Music `2b3` — đối chiếu trước PR, 09/12/2026
+## Music upload & Copilot `2c` — đối chiếu trước PR, 09/12/2026
+
+Nguồn: `docs/superpowers/specs/2026-12-09-music-upload-copilot.md` và đối chiếu trực tiếp `static/portal/portal.js` & `static/portal/portal-i18n.js`.
+
+| Hạng mục | Trên `main` `282d00e4` (`2b3`) | Ứng viên `2c` (chưa deploy) |
+|---|---|---|
+| `/music/upload` trạng thái & ghi chú | Còn chuỗi hardcoded VI trong `portal.js` khi fallback/guarded/draft/upload disabled | Dùng `63` khóa `musicUploadUi.*` `VI/EN/ZH`, giữ khóa input tệp khi upload chưa bật và cho lưu nháp scalar qua `/api/v1/workspace/drafts` |
+| Copilot route chào & chip nhạc | Chứa route chết `/music/direction` ở chip nhạc | Trỏ tới route thật `/music`, `/media-workspace/music-directions`, `/music/sfx` (mọi đích HTTP `200`) |
+| Copilot số dư, claims & hành vi bấm chip | Dùng `balanceXu.toLocaleString()` phụ thuộc OS locale; khẳng định giá/2x SubDub/provider và một số nhánh còn thô | Dùng `localizedNumber(balanceXu)`, `91` khóa `assistantReply.*` `VI/EN/ZH` dựa đúng dữ kiện server, không tự chuyển trang khi bấm chip |
+
+## Music `2b3` — đối chiếu phát hành, 09/12/2026
 
 Nguồn: `docs/superpowers/specs/2026-12-09-music-sfx-fixed-result-copy.md` và kết quả kiểm chứng trực tiếp `copyfast_music_media.py`.
 
-| Hạng mục | Trên `main` `4fe305fc` (`07B2`) | Ứng viên `2b3` (chưa deploy) |
+| Hạng mục | Trên `main` `4fe305fc` (`07B2`) | Đã phát hành ở PR #876 (`282d00e4`) |
 |---|---|---|
 | Nhãn mẫu SFX VI | `"Điểm nhấn mở lộ"`, `"reveal"`, `"Nhấn caption"`, `"caption hoặc CTA"` | `"Nhấn khi hé lộ"`, `"hé lộ"`, `"Nhấn chú thích / lời kêu gọi"`, `"chú thích hoặc lời kêu gọi"` (khớp 100% UI `07B2`) |
 | Kết quả Music Directions / Composer VI | `"Gói gợi ý prompt nhạc"`, `BPM`, `no vocal`, `"lời CTA"`, `"caution/review/workflow/audio/output/job"` | `"Gợi ý hướng âm nhạc"`, `nhịp/phút`, `giây`, `không lời hát`, `"lời kêu gọi"`, `"bản quyền"`, `"bản nghe thử"`, `"tác vụ xử lý"` |

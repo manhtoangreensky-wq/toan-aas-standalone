@@ -1,6 +1,7 @@
 """Exact finite source inverse for VOICE-UPLOAD-SELECTION-COPY-05 historical checks."""
 import re
 
+from tests.helpers.music_upload_copilot_historical import music_upload_copilot_historical_source
 from tests.helpers.voice_music_ui_historical import voice_music_ui_historical_source
 from tests.helpers.voice_studio_detail_clarity_historical import voice_studio_detail_clarity_historical_source
 from tests.helpers.voice_studio_detail_label_historical import voice_studio_detail_label_historical_source
@@ -204,6 +205,8 @@ def voice_upload_selection_historical_source(source: str, file: str) -> str:
         raise TypeError("source must be str")
     if not isinstance(file, str):
         raise TypeError("file must be str")
+    if file in (PORTAL_FILE, I18N_FILE):
+        source = music_upload_copilot_historical_source(source, file)
     source = voice_studio_detail_clarity_historical_source(source, file)
     source = voice_studio_detail_label_historical_source(source, file)
     source = voice_music_ui_historical_source(source, file)

@@ -2,6 +2,7 @@
 from functools import lru_cache; import hashlib; from pathlib import Path; import subprocess
 
 import pytest; import tests.helpers.voice_upload_selection_historical as helper_mod; from tests.helpers.voice_upload_selection_historical import voice_upload_selection_historical_source
+from tests.helpers.music_upload_copilot_historical import music_upload_copilot_historical_source
 from tests.helpers.voice_music_ui_historical import voice_music_ui_historical_source
 from tests.helpers.voice_studio_detail_clarity_historical import voice_studio_detail_clarity_historical_source
 from tests.helpers.voice_studio_detail_label_historical import voice_studio_detail_label_historical_source
@@ -46,7 +47,7 @@ def _strip_subdub_fallback(source: str) -> str:
 
 def _raw_current(rel: str) -> str:
     with (ROOT / rel).open(encoding="utf-8", newline="") as handle:
-        source = handle.read()
+        source = music_upload_copilot_historical_source(handle.read(), rel)
     source = _strip_subdub_fallback(source) if rel == PORTAL_FILE else source
     return voice_music_ui_historical_source(voice_studio_detail_label_historical_source(voice_studio_detail_clarity_historical_source(source, rel), rel), rel)
 

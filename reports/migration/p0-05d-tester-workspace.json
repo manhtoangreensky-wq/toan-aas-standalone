@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-09T14:15:55.779Z",
+  "local_files_refreshed_at": "2026-12-09T17:09:43.011Z",
   "local_files_refresh_scope": "VOICE-UPLOAD-SELECTION-COPY-05:286 measured paths; all277prior path identities and root/archive/upstream facts retained.2appinsertions,18oldinputhookfiles/42records; rawRED6/12 to51PASS; JSpressure8/Pypressure10/oldJS70/oldPy68 disjointPASS; adjacentNode447/Py53/snapshot7 separately recorded, unnecessaryNode recount disclosed. NativeCONTROLLED_RENDER_STATE_ONLY actual36cases12PNG,not actualupload/provider/E2E/authproof. PriorFLOW04session/release archived exact; PR848SubDub retained. CI/merge/Webdeploy/signedProductionUI/wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
@@ -2467,9 +2467,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2670,
-      "bytes": 271039,
-      "sha256": "62c76872cedb7e14d244364cbcc22e5642aff761391e106a396e0d4a64ece513"
+      "lines": 2675,
+      "bytes": 272133,
+      "sha256": "6ec521eb8f5ecc4bebf062245c745ea50685ddfa4a8233af3104a8f38997b259"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5454,
-      "bytes": 405685,
-      "sha256": "414304fdcf4cf91e7691d52db79118ae0c03578360ccda93aa38107d4ed4ef46"
+      "lines": 5458,
+      "bytes": 406463,
+      "sha256": "c64e2d8e531792901cb29cbd9dddc0e9727f9d1fd3799443e70341c5aea2fa70"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4122,
-      "bytes": 358173,
-      "sha256": "fd94ebbe4d3ee4eefd323076eca63df0dd3d60e6b3d1896fead0657177c08b39"
+      "lines": 4132,
+      "bytes": 359354,
+      "sha256": "53a1b4d81c38b799ee50bebf59914bfb377f8e912ecb42f62683b37b22b537bb"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3301,9 +3301,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26559,
-      "bytes": 2837655,
-      "sha256": "275af8a751fc436cac9cbdc88b40c35f7afbab2abdbbcdc1f78e67ced0338dd5"
+      "lines": 26725,
+      "bytes": 2863983,
+      "sha256": "6641bc465c2b4abc0a1df462c86f88c3e5a0a1c6ec350eaabf757be89eb8b1a3"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3313,9 +3313,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 43778,
-      "bytes": 4573785,
-      "sha256": "8be7a31da169f204ad8909281e4f5d231eb31f944fe654eb06aef79ef865d8e0"
+      "lines": 43781,
+      "bytes": 4579559,
+      "sha256": "f33241449143d7e635ebc44c276c4de8e1014cc6c845688634b1381c54d01ed2"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3769,9 +3769,9 @@
     },
     {
       "path": "tests/helpers/voice-upload-selection-historical.mjs",
-      "lines": 205,
-      "bytes": 11609,
-      "sha256": "aa58c6dc0c2385e91516525aea052c01f6fe45430e01a55d76bf071388cf161e"
+      "lines": 209,
+      "bytes": 11820,
+      "sha256": "2f967f7687415b320497f834f03019c9c79c9e070ab90afe91c86664a930e713"
     },
     {
       "path": "tests/helpers/voice_flow_natural_guidance_historical.py",
@@ -3805,9 +3805,9 @@
     },
     {
       "path": "tests/helpers/voice_upload_selection_historical.py",
-      "lines": 214,
-      "bytes": 10615,
-      "sha256": "6be02039abaacf3a2d40402580053063b9ba157adb62f0455b11a5ccff09f7d4"
+      "lines": 217,
+      "bytes": 10823,
+      "sha256": "3f9ac2511e033387bf6502ac972c9d22844d42bb7a7f2bed4b7341e800eff14a"
     },
     {
       "path": "tests/helpers/workspace-current401-historical.mjs",
@@ -4015,9 +4015,9 @@
     },
     {
       "path": "tests/test_voice_upload_selection_historical.py",
-      "lines": 218,
-      "bytes": 15198,
-      "sha256": "522e683143be8abae535a70fcc878e6daff1f32bfc0d6e89cbf7dfe4ede5baf1"
+      "lines": 219,
+      "bytes": 15340,
+      "sha256": "391a1d24a296f15f4e9d5a28ce836802b032784c96d831828ac0f5a07cdf5db3"
     },
     {
       "path": "tests/test_workspace_current401_historical.py",
@@ -4123,9 +4123,9 @@
     },
     {
       "path": "tests/voice-upload-selection-history.test.mjs",
-      "lines": 205,
-      "bytes": 14088,
-      "sha256": "4df2273676178fa9509dfb1b26aa1d87bfb130f5ed34604bcc2f713d696dbe43"
+      "lines": 206,
+      "bytes": 14230,
+      "sha256": "ef23f3c6dde86ff462f330dcc0f0da9c9ba1195a42a7b23d0a22d5e9920ab375"
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",

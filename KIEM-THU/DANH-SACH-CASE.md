@@ -1,9 +1,14 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## Music `2c` — cùng Issue689
+
+Phiên `PHIEN-MUSIC-UPLOAD-COPILOT-20261209.md`, ID `MUSIC-UPLOAD-COPILOT-2C`.
+MUC-01..02: `portal-i18n.js` thêm `154` khóa `VI/EN/ZH` (`63` `musicUploadUi.*` + `91` `assistantReply.*`) và dùng `localizedNumber(balanceXu)`; `/music/upload` sạch chữ kỹ thuật, khóa chọn tệp khi upload tắt, lưu bản nháp `POST /api/v1/workspace/drafts` `200` trên Chrome cô lập (`12/12` tổ hợp); MUC-03..04: Copilot bỏ route chết `/music/direction` (thay bằng `/music`, `/media-workspace/music-directions`, `/music/sfx`), `3` locale × (`8` welcome + `11` chip + free-text fallback) `0` rò VI/khẳng định sai/tự chuyển trang, `21/21` route `200`, `blocked: {}`; MUC-05..06H: giữ engine/route, adapter `music-upload-copilot-historical` đạt `177/177` sweep (`presentation-a/b`, `partition`, voice, `2c`), `57/57` Node `2c`, `32/32` Python historical/contrast; MUC-07 (CI/deploy/live) theo dõi trên PR kế tiếp.
+
 ## Music `2b3` — cùng Issue689
 
 Phiên `PHIEN-MUSIC-SFX-FIXED-RESULT-COPY-20261209.md`, ID `MUSIC-SFX-FIXED-RESULT-COPY-2B3`.
-MFR-01: `SFX_CUE_SHEET_PRESET_MAP` VI đồng bộ `07B2` (`Nhấn khi hé lộ`, `Nhấn chú thích / lời kêu gọi`); MFR-02: kết quả Music/Composer VI dùng thuật ngữ thuần Việt (`Gợi ý hướng âm nhạc`, `nhịp/phút`, `không lời hát`, `bản quyền`, `tác vụ xử lý`); MFR-03: kết quả SFX VI tự nhiên (`Bảng gợi ý hiệu ứng âm thanh`, `Mở đầu`, `Chuyển đoạn / bằng chứng`, `Kết thúc / lời kêu gọi`, `chưa có mốc thời gian hay tệp âm thanh thực`); MFR-04: EN sạch `CTA`, giữ `Opening` (`89` Py + `100` Node + `24` tổ hợp/`8` compose POST Chrome cô lập PASS); MFR-05..06H: giữ nguyên schema, `sfxCueSheetContentsAreSafe`, Memory parity, `blocked: {}`, leaf helper `music-sfx-fixed-result-copy-historical.mjs` đạt `32/32` + `218/218` pin + `177/177` Py static; MFR-07 (CI/deploy/live) theo dõi trên PR #876.
+MFR-01: `SFX_CUE_SHEET_PRESET_MAP` VI đồng bộ `07B2` (`Nhấn khi hé lộ`, `Nhấn chú thích / lời kêu gọi`); MFR-02: kết quả Music/Composer VI dùng thuật ngữ thuần Việt (`Gợi ý hướng âm nhạc`, `nhịp/phút`, `không lời hát`, `bản quyền`, `tác vụ xử lý`); MFR-03: kết quả SFX VI tự nhiên (`Bảng gợi ý hiệu ứng âm thanh`, `Mở đầu`, `Chuyển đoạn / bằng chứng`, `Kết thúc / lời kêu gọi`, `chưa có mốc thời gian hay tệp âm thanh thực`); MFR-04: EN sạch `CTA`, giữ `Opening` (`89` Py + `100` Node + `24` tổ hợp/`8` compose POST Chrome cô lập PASS); MFR-05..06H: giữ nguyên schema, `sfxCueSheetContentsAreSafe`, Memory parity, `blocked: {}`, leaf helper `music-sfx-fixed-result-copy-historical.mjs` đạt `32/32` + `218/218` pin + `177/177` Py static; MFR-07: ĐÃ PHÁT HÀNH PR #876 (`282d00e4`, CI `48322105578`/`48331039398` PASS, VPS `48340015755` active, SHA `copyfast_music_media.py` `2172956f...` khớp).
 
 ## Music07B2 — cùng Issue689/comment7437024783
 
