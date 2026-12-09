@@ -5621,7 +5621,7 @@
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 3079,
+      "line": 3080,
       "operation": "UPDATE",
       "table": "web_media_collections"
     },
@@ -5645,19 +5645,19 @@
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 3118,
+      "line": 3119,
       "operation": "INSERT INTO",
       "table": "web_media_items"
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 3165,
+      "line": 3166,
       "operation": "UPDATE",
       "table": "web_media_items"
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 3204,
+      "line": 3205,
       "operation": "DELETE FROM",
       "table": "web_media_items"
     },
@@ -5687,7 +5687,7 @@
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 2387,
+      "line": 2388,
       "operation": "INSERT INTO",
       "table": "web_memory_events"
     },
@@ -5735,7 +5735,7 @@
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 2381,
+      "line": 2382,
       "operation": "INSERT INTO",
       "table": "web_memory_note_versions"
     },
@@ -5795,7 +5795,7 @@
     },
     {
       "file": "copyfast_music_media.py",
-      "line": 2375,
+      "line": 2376,
       "operation": "INSERT INTO",
       "table": "web_memory_notes"
     },
@@ -10458,6 +10458,7 @@
         "KIEM-THU/PHIEN-MEDIA-COLLECTION-LOCALE-20261120.md",
         "KIEM-THU/PHIEN-MEDIA-DETAIL-CUSTOMER-COPY-20261121.md",
         "KIEM-THU/PHIEN-MEDIA-FIXED-FEEDBACK-20261121.md",
+        "KIEM-THU/PHIEN-MUSIC-SFX-FIXED-RESULT-COPY-20261209.md",
         "KIEM-THU/PHIEN-PDF-COMPRESS-META-20261118.md",
         "KIEM-THU/PHIEN-PDF-SPLIT-META-20261117.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
@@ -10476,10 +10477,9 @@
         "bot_to_web_parity_matrix.json",
         "config.py",
         "control_status.py",
-        "copyfast_admin_automation.py",
-        "copyfast_admin_document_archive.py"
+        "copyfast_admin_automation.py"
       ],
-      "occurrences": 1293,
+      "occurrences": 1294,
       "provider": "PayOS"
     },
     {
@@ -10732,7 +10732,7 @@
         "copyfast_image_generation_job_bridge.py",
         "copyfast_image_operations.py"
       ],
-      "occurrences": 2470,
+      "occurrences": 2468,
       "provider": "Telegram"
     }
   ],
@@ -11919,7 +11919,7 @@
     {
       "endpoint": "list_audio_assets",
       "file": "copyfast_music_media.py",
-      "line": 2454,
+      "line": 2455,
       "methods": [
         "GET"
       ],
@@ -12423,7 +12423,7 @@
     {
       "endpoint": "list_collections",
       "file": "copyfast_music_media.py",
-      "line": 2662,
+      "line": 2663,
       "methods": [
         "GET"
       ],
@@ -12432,7 +12432,7 @@
     {
       "endpoint": "create_collection",
       "file": "copyfast_music_media.py",
-      "line": 2722,
+      "line": 2723,
       "methods": [
         "POST"
       ],
@@ -12441,7 +12441,7 @@
     {
       "endpoint": "get_collection",
       "file": "copyfast_music_media.py",
-      "line": 2763,
+      "line": 2764,
       "methods": [
         "GET"
       ],
@@ -12450,7 +12450,7 @@
     {
       "endpoint": "update_collection",
       "file": "copyfast_music_media.py",
-      "line": 2774,
+      "line": 2775,
       "methods": [
         "PATCH"
       ],
@@ -12459,7 +12459,7 @@
     {
       "endpoint": "archive_collection",
       "file": "copyfast_music_media.py",
-      "line": 2864,
+      "line": 2865,
       "methods": [
         "POST"
       ],
@@ -12468,7 +12468,7 @@
     {
       "endpoint": "compose_collection_brief",
       "file": "copyfast_music_media.py",
-      "line": 2974,
+      "line": 2975,
       "methods": [
         "POST"
       ],
@@ -12477,7 +12477,7 @@
     {
       "endpoint": "duplicate_collection",
       "file": "copyfast_music_media.py",
-      "line": 2876,
+      "line": 2877,
       "methods": [
         "POST"
       ],
@@ -12486,7 +12486,7 @@
     {
       "endpoint": "attach_media_item",
       "file": "copyfast_music_media.py",
-      "line": 3088,
+      "line": 3089,
       "methods": [
         "POST"
       ],
@@ -12495,7 +12495,7 @@
     {
       "endpoint": "update_media_item",
       "file": "copyfast_music_media.py",
-      "line": 3144,
+      "line": 3145,
       "methods": [
         "PATCH"
       ],
@@ -12504,7 +12504,7 @@
     {
       "endpoint": "detach_media_item",
       "file": "copyfast_music_media.py",
-      "line": 3189,
+      "line": 3190,
       "methods": [
         "POST"
       ],
@@ -12513,7 +12513,7 @@
     {
       "endpoint": "preview_media_item",
       "file": "copyfast_music_media.py",
-      "line": 2599,
+      "line": 2600,
       "methods": [
         "GET"
       ],
@@ -12522,7 +12522,7 @@
     {
       "endpoint": "restore_collection",
       "file": "copyfast_music_media.py",
-      "line": 2870,
+      "line": 2871,
       "methods": [
         "POST"
       ],
@@ -12531,7 +12531,7 @@
     {
       "endpoint": "restore_collection_version",
       "file": "copyfast_music_media.py",
-      "line": 2917,
+      "line": 2918,
       "methods": [
         "POST"
       ],
@@ -12540,7 +12540,7 @@
     {
       "endpoint": "review_collection_pack",
       "file": "copyfast_music_media.py",
-      "line": 3008,
+      "line": 3009,
       "methods": [
         "POST"
       ],
@@ -13152,7 +13152,7 @@
     {
       "endpoint": "media_workspace_events",
       "file": "copyfast_music_media.py",
-      "line": 3223,
+      "line": 3224,
       "methods": [
         "GET"
       ],
@@ -14799,7 +14799,7 @@
     {
       "endpoint": "list_library_items",
       "file": "copyfast_music_media.py",
-      "line": 2508,
+      "line": 2509,
       "methods": [
         "GET"
       ],
@@ -15708,7 +15708,7 @@
     {
       "endpoint": "media_workspace_policy",
       "file": "copyfast_music_media.py",
-      "line": 2435,
+      "line": 2436,
       "methods": [
         "GET"
       ],
@@ -17040,7 +17040,7 @@
     {
       "endpoint": "media_workspace_summary",
       "file": "copyfast_music_media.py",
-      "line": 2427,
+      "line": 2428,
       "methods": [
         "GET"
       ],
@@ -17589,7 +17589,7 @@
     {
       "endpoint": "compose_music_direction_presets",
       "file": "copyfast_music_media.py",
-      "line": 2246,
+      "line": 2247,
       "methods": [
         "POST"
       ],
@@ -17598,7 +17598,7 @@
     {
       "endpoint": "compose_music_prompt",
       "file": "copyfast_music_media.py",
-      "line": 2225,
+      "line": 2226,
       "methods": [
         "POST"
       ],
@@ -17607,7 +17607,7 @@
     {
       "endpoint": "save_music_prompt_composer_to_memory",
       "file": "copyfast_music_media.py",
-      "line": 2300,
+      "line": 2301,
       "methods": [
         "POST"
       ],
@@ -17760,7 +17760,7 @@
     {
       "endpoint": "compose_sfx_cue_sheet",
       "file": "copyfast_music_media.py",
-      "line": 2273,
+      "line": 2274,
       "methods": [
         "POST"
       ],
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 845,
-  "source_files_scanned": 845,
-  "source_fingerprint_sha256": "57c192a6d9872b5915a4db23196931c88a115bf74b17a45a42d10f66b12c8796",
+  "source_files_discovered": 848,
+  "source_files_scanned": 848,
+  "source_fingerprint_sha256": "f5bcfd975ec0efb18d4b79bea5afb5aec257a5cfbad6935419c6e80795b494a4",
   "source_root": "repository-root",
   "ui_path_references": [
     {

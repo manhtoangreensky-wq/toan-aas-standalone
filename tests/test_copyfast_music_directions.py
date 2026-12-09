@@ -292,3 +292,57 @@ def test_music_directions_respects_media_workspace_maintenance_gate(tmp_path, mo
         response = client.post(PATH, headers={"X-CSRF-Token": csrf}, json=direction_payload())
         assert response.status_code == 503
         assert "WEBAPP_MUSIC_MEDIA_WORKSPACE_ENABLED" in response.text
+
+
+def test_music_directions_vi_result_copy_is_natural_without_mixed_technical_jargon(tmp_path, monkeypatch):
+    """Fixed server result strings on VI must read naturally while keeping boundaries intact."""
+
+    forbidden_vi_terms = (
+        "gói gợi ý prompt nhạc",
+        "mood ",
+        "tempo ",
+        "vocal",
+        "review",
+        "workflow riêng",
+        "reference",
+        "sample",
+        "license",
+        "lyrics",
+        "preview",
+        "output",
+        "job",
+        "delivery",
+        "không tạo audio",
+        "cta rõ",
+        "reveal sản phẩm",
+    )
+    with make_client(tmp_path, monkeypatch) as client:
+        csrf = login(client, "music-directions-natural-vi@example.com")
+        for preset_id in PRESET_COMPOSER_CHOICES:
+            response = client.post(
+                PATH,
+                headers={"X-CSRF-Token": csrf},
+                json=direction_payload(web_preset_id=preset_id),
+            )
+            assert response.status_code == 200
+            body = response.json()
+            composer = body["data"]["composer"]
+            # Check server-owned fixed fields (excluding echoed customer description).
+            fixed_texts = [
+                body["message"],
+                composer["title"],
+                *composer["usage_notes"].values(),
+                *composer["cautions"],
+                *composer["review_before_use"],
+            ]
+            for item in composer["suggestions"]:
+                fixed_texts.extend([
+                    item["name"], item["mood"], item["tempo"], item["duration"],
+                    item["vocal"], item["lyric_direction"], item["use_case"],
+                    item["prompt"].replace(composer["description"], ""),
+                ])
+            joined = "\n".join(fixed_texts).casefold()
+            for term in forbidden_vi_terms:
+                assert term not in joined, f"Technical jargon leaked for {preset_id}: {term}"
+            assert "không tạo" in body["message"].casefold()
+            assert "bản quyền" in "\n".join(composer["review_before_use"]).casefold()

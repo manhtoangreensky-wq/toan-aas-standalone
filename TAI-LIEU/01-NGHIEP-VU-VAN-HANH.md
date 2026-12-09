@@ -1,19 +1,14 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Ứng viên Music07B2 — 09/12/2026 (chưa phát hành tại mốc trước PR)
+## Ứng viên Music `2b3` — 09/12/2026 (đã kiểm cục bộ, chuẩn bị mở PR)
 
-Nhánh `codex/music-planning-copy-20261205` đã đồng bộ trên `github/main`
-(`532f838b5f1d6671a6c97437ddf4e75d0f0bf136`) và tích hợp gói `07B2`
-(`MUSIC-PLANNING-NATURAL-COPY-07B2`): cập nhật đúng 14 hàng câu chữ UI
-VI/EN/ZH trong `static/portal/portal-i18n.js` (giữ nguyên backend
-`copyfast_music_media.py`, CSS, route, preset ID và `{choice}`).
+Nhánh `codex/music-fixed-result-copy-2b3` tách từ `main` (`4fe305fcea7eb7068615a018df1a370484b532a5`) để làm tự nhiên toàn bộ chuỗi kết quả cố định trong `copyfast_music_media.py` (`SFX_CUE_SHEET_PRESET_MAP`, `_music_prompt_composer_catalog`, `_music_prompt_composer_suggestions`, `_music_prompt_composer_usage_notes`, `_compose_music_prompt`, `_sfx_cue_sheet_rows`, `_compose_sfx_cue_sheet` và thông điệp phản hồi 3 endpoint `/tools/music-prompt-composer`, `/tools/music-directions/compose`, `/tools/sfx-cue-sheet/compose`). Đồng bộ `"Nhấn khi hé lộ"` và `"Nhấn chú thích / lời kêu gọi"` với UI `07B2`, loại bỏ từ pha Anh kỹ thuật ở bản VI (`cue sheet`, `receipt`, `timestamp`, `timeline`, `preview`, `asset`, `delivery`, `workflow`, `sample`, `signature sound`, `voice-over`, `prompt nhạc`, `review`, `SFX`, `CTA`, `caption`), giữ nguyên JSON schema, cờ `*_created=False`, `sfxCueSheetContentsAreSafe` và parity Memory note.
 
-Kiểm tra cục bộ trước PR đạt: 145 + 112 + 74 test Node, 50 + 97 + 9 test
-Python, và 24 tổ hợp + 6 compose POST thật trên trình duyệt Chrome cô lập
-(`blocked: {}`, 0 overflow, 0 lỗi console/HTTP). Các chuỗi cố định do
-backend `copyfast_music_media.py` trả về trong kết quả đã được ghi nhận
-từ native response để tách sang spec kế tiếp `2b3`. Chưa merge/deploy/live.
-Chi tiết: `docs/reports/music-planning-natural-copy-readiness-20261209.md`.
+Kiểm thử cục bộ sau chỉnh sửa đạt: `python -m py_compile` exit `0`, 9 suite pytest âm nhạc/SFX `89 passed / 0 failed`, 6 suite Node `100 passed / 0 failed`, Chrome cô lập `24/24` tổ hợp + `8/8` compose POST thật (`blocked: {}`, `0` overflow, `0` lỗi console/HTTP). Chưa merge/deploy. Chi tiết: `docs/reports/music-sfx-fixed-result-copy-readiness-20261209.md`.
+
+## Music `07B2` — đã phát hành và xác minh runtime, 09/12/2026
+
+PR #875 (`MUSIC-PLANNING-NATURAL-COPY-07B2`) đã squash-merge vào `main` tại `4fe305fcea7eb7068615a018df1a370484b532a5`: cập nhật đúng 14 hàng câu chữ UI VI/EN/ZH trong `static/portal/portal-i18n.js` (giữ nguyên CSS, route, preset ID và `{choice}`). PR CI `48144290288` & Main CI `48178754671` PASS 4/4 jobs (`570/570` PNGs hợp lệ); VPS deploy `48205651709` SUCCESS (`toanaas-bot`, `toanaas-web`, `nginx` active), live `https://app.toanaas.vn/static/portal/portal-i18n.js` SHA-256 `275af8a751fc436cac9cbdc88b40c35f7afbab2abdbbcdc1f78e67ced0338dd5` khớp byte-for-byte với `main`. Chi tiết: `docs/reports/music-planning-natural-copy-release-20261209.md`.
 
 ## SubDub extension — hiện hành và batch giao diện 1.1.0, 06/12/2026
 

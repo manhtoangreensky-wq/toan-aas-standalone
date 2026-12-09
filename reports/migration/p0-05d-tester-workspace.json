@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-02T08:45:49.998Z",
+  "local_files_refreshed_at": "2026-12-09T14:15:55.779Z",
   "local_files_refresh_scope": "VOICE-UPLOAD-SELECTION-COPY-05:286 measured paths; all277prior path identities and root/archive/upstream facts retained.2appinsertions,18oldinputhookfiles/42records; rawRED6/12 to51PASS; JSpressure8/Pypressure10/oldJS70/oldPy68 disjointPASS; adjacentNode447/Py53/snapshot7 separately recorded, unnecessaryNode recount disclosed. NativeCONTROLLED_RENDER_STATE_ONLY actual36cases12PNG,not actualupload/provider/E2E/authproof. PriorFLOW04session/release archived exact; PR848SubDub retained. CI/merge/Webdeploy/signedProductionUI/wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
@@ -2467,9 +2467,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2665,
-      "bytes": 269914,
-      "sha256": "0b5f757cfa77d33289f541c4f63bbe921aec85effc2358d196603ebc642ee842"
+      "lines": 2670,
+      "bytes": 271039,
+      "sha256": "62c76872cedb7e14d244364cbcc22e5642aff761391e106a396e0d4a64ece513"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5459,
-      "bytes": 404406,
-      "sha256": "0e5ec638daf36d3b990e190b6e0f5b655e25aaeb6ff02d34c6f84d9803f182e8"
+      "lines": 5454,
+      "bytes": 405685,
+      "sha256": "414304fdcf4cf91e7691d52db79118ae0c03578360ccda93aa38107d4ed4ef46"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4111,
-      "bytes": 356594,
-      "sha256": "2eb119d422199711fd05768cec3c80e998f425dd3168e175fddc75cbab9e23f5"
+      "lines": 4122,
+      "bytes": 358173,
+      "sha256": "fd94ebbe4d3ee4eefd323076eca63df0dd3d60e6b3d1896fead0657177c08b39"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
