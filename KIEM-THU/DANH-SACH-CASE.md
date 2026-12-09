@@ -1,9 +1,14 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## Music `2b3` — cùng Issue689
+
+Phiên `PHIEN-MUSIC-SFX-FIXED-RESULT-COPY-20261209.md`, ID `MUSIC-SFX-FIXED-RESULT-COPY-2B3`.
+MFR-01: `SFX_CUE_SHEET_PRESET_MAP` VI đồng bộ `07B2` (`Nhấn khi hé lộ`, `Nhấn chú thích / lời kêu gọi`); MFR-02: kết quả Music/Composer VI dùng thuật ngữ thuần Việt (`Gợi ý hướng âm nhạc`, `nhịp/phút`, `không lời hát`, `bản quyền`, `tác vụ xử lý`); MFR-03: kết quả SFX VI tự nhiên (`Bảng gợi ý hiệu ứng âm thanh`, `Mở đầu`, `Chuyển đoạn / bằng chứng`, `Kết thúc / lời kêu gọi`, `chưa có mốc thời gian hay tệp âm thanh thực`); MFR-04: EN sạch `CTA`, giữ `Opening` (`89` Py + `100` Node + `24` tổ hợp/`8` compose POST Chrome cô lập PASS); MFR-05..06: giữ nguyên schema, `sfxCueSheetContentsAreSafe`, Memory parity, `blocked: {}`; MFR-07 (CI/deploy/live) chờ mở PR.
+
 ## Music07B2 — cùng Issue689/comment7437024783
 
 Phiên `PHIEN-MUSIC-PLANNING-NATURAL-COPY-20261209.md`, ID `MUSIC-PLANNING-NATURAL-COPY-07B2`.
-MNC-01: 14 hàng `portal-i18n.js` VI/EN/ZH tự nhiên, giữ `{choice}`; MNC-02..03: 24 tổ hợp form + 6 lượt compose POST thật đạt trên Chrome cô lập (`0 overflow`, `0 lỗi`); MNC-04..06: giữ 5 preset/phím/backend/no-provider; MNC-07H: helper lịch sử JS/Py + allowlist downstream đạt (`145+112+74` Node, `50+97+9` Py); MNC-08 (CI/deploy/live) mở tới khi phát hành. Chuỗi backend `copyfast_music_media.py` tách sang `2b3`.
+MNC-01: 14 hàng `portal-i18n.js` VI/EN/ZH tự nhiên, giữ `{choice}`; MNC-02..03: 24 tổ hợp form + 6 lượt compose POST thật đạt trên Chrome cô lập (`0 overflow`, `0 lỗi`); MNC-04..06: giữ 5 preset/phím/backend/no-provider; MNC-07H: helper lịch sử JS/Py + allowlist downstream đạt (`145+112+74` Node, `50+97+9` Py); MNC-08: ĐÃ PHÁT HÀNH PR #875 (`4fe305fc`, CI `48144290288`/`48178754671` PASS, VPS `48205651709` active, live bundle SHA khớp). Chuỗi backend `copyfast_music_media.py` xử lý ở `2b3`.
 
 ## RT compact extension — cùng Issue675/RT-AUDIO-CLARITY
 

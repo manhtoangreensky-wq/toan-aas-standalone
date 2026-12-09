@@ -312,3 +312,81 @@ def test_sfx_cue_sheet_keeps_a_punctuated_brief_clean_in_each_editorial_directio
         directions = response.json()["data"]["cue_sheet"]["cues"]
         assert len(directions) == 3
         assert all(".." not in cue["direction"] for cue in directions)
+
+
+def test_sfx_cue_sheet_vi_result_copy_is_natural_and_aligned_with_07b2_presets(tmp_path, monkeypatch):
+    """Fixed server result copy and VI preset labels must use plain Vietnamese while keeping boundaries."""
+
+    forbidden_vi_terms = (
+        "sfx cue sheet",
+        "cue sheet",
+        "receipt",
+        "timestamp",
+        "timeline",
+        "preview",
+        "output",
+        "job",
+        "asset",
+        "delivery",
+        "signature sound",
+        "sample",
+        "voice-over",
+        "subtitle",
+        "attribution",
+        "license",
+        "workflow riêng",
+        "semantic",
+        "editor",
+        "pacing",
+        "legal copy",
+        "mở lộ",
+        "moment reveal",
+        "nhấn caption",
+        "bằng từ brief",
+        "từ brief",
+    )
+    with make_client(tmp_path, monkeypatch) as client:
+        csrf = login(client, "sfx-cue-natural-vi@example.com")
+        brief = "Giới thiệu ứng dụng mới và kêu gọi người xem dùng thử ngay."
+        for preset_id in PRESET_FAMILIES:
+            response = client.post(
+                PATH,
+                headers={"X-CSRF-Token": csrf},
+                json=cue_sheet_payload(web_sfx_preset_id=preset_id, description=brief),
+            )
+            assert response.status_code == 200
+            body = response.json()
+            sheet = body["data"]["cue_sheet"]
+            fixed_texts = [
+                body["message"],
+                sheet["title"],
+                sheet["placement_notice"],
+                *sheet["cautions"],
+                *sheet["review_before_use"],
+            ]
+            for cue in sheet["cues"]:
+                fixed_texts.extend([
+                    cue["placement"],
+                    cue["cue_role"],
+                    cue["direction"].replace(brief, ""),
+                    cue["mix_note"],
+                    cue["avoid_note"],
+                    cue["editorial_note"],
+                ])
+            joined = "\n".join(fixed_texts).casefold()
+            for term in forbidden_vi_terms:
+                assert term not in joined, f"Technical jargon leaked for {preset_id}: {term}"
+            assert "chưa có mốc thời gian" in sheet["placement_notice"].casefold()
+            assert "bản quyền" in "\n".join(sheet["review_before_use"]).casefold()
+        reveal_resp = client.post(
+            PATH,
+            headers={"X-CSRF-Token": csrf},
+            json=cue_sheet_payload(web_sfx_preset_id="reveal_impact", description=brief),
+        )
+        assert "nhấn khi hé lộ" in reveal_resp.json()["data"]["cue_sheet"]["cues"][0]["direction"].casefold()
+        cap_resp = client.post(
+            PATH,
+            headers={"X-CSRF-Token": csrf},
+            json=cue_sheet_payload(web_sfx_preset_id="caption_emphasis", description=brief),
+        )
+        assert "nhấn chú thích / lời kêu gọi" in cap_resp.json()["data"]["cue_sheet"]["cues"][0]["direction"].casefold()

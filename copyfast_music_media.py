@@ -142,9 +142,9 @@ SFX_CUE_SHEET_PRESET_MAP: dict[str, dict[str, str]] = {
     },
     "reveal_impact": {
         "cue_family": "impact",
-        "label_vi": "Điểm nhấn mở lộ",
+        "label_vi": "Nhấn khi hé lộ",
         "label_en": "Reveal impact",
-        "direction_vi": "điểm nhấn có lực vừa phải cho khoảnh khắc reveal",
+        "direction_vi": "điểm nhấn vừa phải cho khoảnh khắc hé lộ",
         "direction_en": "a controlled impact accent for a reveal moment",
     },
     "status_signal": {
@@ -156,10 +156,10 @@ SFX_CUE_SHEET_PRESET_MAP: dict[str, dict[str, str]] = {
     },
     "caption_emphasis": {
         "cue_family": "emphasis",
-        "label_vi": "Nhấn caption",
-        "label_en": "Caption emphasis",
-        "direction_vi": "nhịp nhấn ngắn để hỗ trợ caption hoặc CTA",
-        "direction_en": "a short emphasis that supports captions or a CTA",
+        "label_vi": "Nhấn chú thích / lời kêu gọi",
+        "label_en": "Caption / call-to-action emphasis",
+        "direction_vi": "nhịp nhấn ngắn để hỗ trợ chú thích hoặc lời kêu gọi",
+        "direction_en": "a short emphasis that supports captions or a call to action",
     },
 }
 SFX_CUE_SHEET_PRESET_IDS = frozenset(SFX_CUE_SHEET_PRESET_MAP)
@@ -1436,12 +1436,12 @@ def _music_prompt_composer_catalog(mode: str, language: str) -> list[dict[str, s
     catalog_mode = "lyrics" if mode in {"lyrics", "script"} else "melody" if mode == "melody" else "background"
     if catalog_mode == "lyrics":
         vi_rows = [
-            ("Pop hook bán hàng", "tươi, dễ nhớ, có năng lượng mua hàng", "105-125 BPM", "pop drums, clean bass, synth hook, clap nhẹ", "30-45s", "vocal rõ hook, không mô phỏng nghệ sĩ", "Hook một câu, verse nêu vấn đề, chorus nhắc lợi ích, CTA nhẹ.", "TikTok/Reels quảng cáo sản phẩm, affiliate, launch offer"),
-            ("Storytelling acoustic", "ấm, chân thật, kể chuyện", "75-95 BPM", "acoustic guitar, piano pad, soft percussion", "45-60s", "vocal tự nhiên, cảm xúc nhẹ", "Mở bằng tình huống đời thường, chuyển sang giải pháp, kết bằng câu nhớ thương hiệu.", "Brand story, UGC cảm xúc, before/after"),
-            ("Jingle thương hiệu ngắn", "sáng, gọn, dễ thuộc", "115-130 BPM", "pluck, bell, light beat, simple bass", "18-25s", "vocal hook ngắn, giai điệu nguyên bản", "Tên sản phẩm, lợi ích chính và nhịp slogan ngắn; không bịa claim.", "Intro/outro quảng cáo, brand recall, shop nhỏ"),
-            ("Luxury vocal nhẹ", "sang, tiết chế, cảm xúc nhẹ", "70-88 BPM", "felt piano, cinematic pad, soft strings", "30-50s", "vocal premium nhẹ, ít lời", "Ít lời, nhiều khoảng nghỉ, nhấn cảm xúc và hình ảnh thương hiệu.", "Nước hoa, mỹ phẩm, thời trang, cinematic ad"),
-            ("Viral chant ngắn", "bắt tai, nhanh, nhớ ngay", "125-145 BPM", "short drums, punchy bass, original vocal texture", "10-20s", "chant ngắn, phrase nguyên bản", "Một câu hook lặp lại có kiểm soát, câu sau là lợi ích đã review hoặc CTA mềm.", "Shorts/Reels, video bán hàng nhanh"),
-            ("Corporate anthem mini", "tin cậy, tích cực, chuyên nghiệp", "90-110 BPM", "piano, light drums, warm pad, clean guitar", "45-60s", "vocal truyền cảm hứng, nguyên bản", "Tầm nhìn, niềm tin và lời mời hợp tác; không hứa hẹn tuyệt đối.", "SaaS, doanh nghiệp, video giới thiệu dịch vụ"),
+            ("Giai điệu pop bán hàng", "tươi sáng, dễ nhớ, thúc đẩy mua hàng", "105-125 nhịp/phút", "trống pop, trầm gọn, synth nhấn, vỗ tay nhẹ", "30-45 giây", "giọng hát rõ câu nhấn, không mô phỏng nghệ sĩ", "Mở một câu thu hút, đoạn kể vấn đề, điệp khúc nêu lợi ích, lời kêu gọi nhẹ.", "Quảng cáo sản phẩm ngắn, tiếp thị liên kết, ra mắt ưu đãi"),
+            ("Kể chuyện guitar mộc", "ấm áp, chân thật, giàu tính kể chuyện", "75-95 nhịp/phút", "guitar mộc, piano nhẹ, bộ gõ êm", "45-60 giây", "giọng hát tự nhiên, cảm xúc vừa phải", "Mở bằng tình huống đời thường, chuyển sang giải pháp, kết bằng câu đọng lại thương hiệu.", "Câu chuyện thương hiệu, đánh giá trải nghiệm, so sánh trước và sau"),
+            ("Nhạc hiệu thương hiệu ngắn", "sáng sủa, gọn gàng, dễ thuộc", "115-130 nhịp/phút", "gảy dây, chuông nhẹ, nhịp gọn, trầm đơn giản", "18-25 giây", "câu hát ngắn dễ nhớ, giai điệu nguyên bản", "Tên sản phẩm, lợi ích chính và nhịp khẩu hiệu ngắn; không tự bịa cam kết.", "Mở và kết quảng cáo, nhận diện thương hiệu, cửa hàng nhỏ"),
+            ("Giọng hát sang trọng nhẹ", "sang trọng, tiết chế, cảm xúc nhẹ nhàng", "70-88 nhịp/phút", "piano trầm ấm, nền êm, dàn dây nhẹ", "30-50 giây", "giọng hát tinh tế, ít lời", "Ít lời, nhiều khoảng nghỉ, nhấn cảm xúc và hình ảnh thương hiệu.", "Nước hoa, mỹ phẩm, thời trang, phim quảng cáo"),
+            ("Điệp khúc ngắn bắt tai", "bắt tai, nhanh gọn, dễ nhớ ngay", "125-145 nhịp/phút", "trống gọn, trầm rõ nhịp, lớp giọng hát nguyên bản", "10-20 giây", "câu hát lặp ngắn, giai điệu nguyên bản", "Một câu nhấn lặp có kiểm soát, câu sau nêu lợi ích đã duyệt hoặc lời kêu gọi mềm.", "Video ngắn, giới thiệu bán hàng nhanh"),
+            ("Nhạc doanh nghiệp tích cực", "tin cậy, tích cực, chuyên nghiệp", "90-110 nhịp/phút", "piano, trống nhẹ, nền ấm, guitar sạch", "45-60 giây", "giọng hát truyền cảm hứng, nguyên bản", "Tầm nhìn, niềm tin và lời mời đồng hành; không hứa hẹn tuyệt đối.", "Phần mềm dịch vụ, doanh nghiệp, video giới thiệu dịch vụ"),
         ]
         en_rows = [
             ("Sales pop hook", "bright, memorable, purchase-oriented", "105-125 BPM", "pop drums, clean bass, synth hook, light claps", "30-45s", "clear hook vocal, no artist imitation", "One-line hook, problem verse, benefit chorus, gentle CTA.", "TikTok/Reels product ads, affiliate, launch offer"),
@@ -1453,12 +1453,12 @@ def _music_prompt_composer_catalog(mode: str, language: str) -> list[dict[str, s
         ]
     elif catalog_mode == "melody":
         vi_rows = [
-            ("Motif 3 nốt dễ nhớ", "sáng, gọn, có nhận diện", "100-118 BPM", "piano pluck, bell, soft synth", "10-20s", "không vocal hoặc hum placeholder nhẹ", "Không lời; giữ motif nguyên bản ba nốt, không dựa vào giai điệu có sẵn.", "Logo sound, intro ngắn, brand cue"),
-            ("Cinematic rise", "tăng dần, cảm xúc, mở rộng", "75-90 BPM", "strings, piano, airy pad, low hit", "20-40s", "không vocal", "Không lời; phát triển motif nguyên bản từ chi tiết nhỏ sang reveal.", "Reveal sản phẩm, before/after, ad premium"),
-            ("Clean tech pulse", "hiện đại, sạch, tự động hóa", "105-124 BPM", "digital pulse, minimal synth, soft kick", "18-30s", "không vocal", "Không lời; nhịp motif sạch, chừa khoảng cho voice-over.", "AI tool, app, dashboard, tutorial"),
-            ("Warm acoustic motif", "ấm, gần gũi, tin cậy", "78-96 BPM", "acoustic guitar, piano, brushed percussion", "20-45s", "không vocal", "Không lời; motif mộc nguyên bản, ưu tiên mạch kể chuyện nhẹ.", "Review, storytelling, gia đình/cảm xúc"),
-            ("Viral loop", "ngắn, bắt nhịp, dễ loop", "128-140 BPM", "snappy drums, bass stab, synth lead", "8-18s", "không vocal", "Không lời; loop nguyên bản gọn, không tái tạo hook nhận diện.", "Hook đầu video, UGC, reels ngắn"),
-            ("Luxury minimal", "tĩnh, cao cấp, ít nốt", "62-82 BPM", "felt piano, deep pad, subtle texture", "20-35s", "không vocal", "Không lời; tối giản khoảng nghỉ và texture nguyên bản.", "Nước hoa, mỹ phẩm, fashion, hero shot"),
+            ("Giai điệu 3 nốt dễ nhớ", "sáng, gọn, dễ nhận diện", "100-118 nhịp/phút", "piano gảy, chuông nhẹ, synth êm", "10-20 giây", "không lời hát hoặc ngân nhẹ tạm", "Không lời; giữ giai điệu nguyên bản ba nốt, không dựa vào bản nhạc có sẵn.", "Nhạc hiệu logo, mở đầu ngắn, nhận diện thương hiệu"),
+            ("Nhạc điện ảnh tăng dần", "tăng dần, cảm xúc, mở rộng", "75-90 nhịp/phút", "dàn dây, piano, nền thoáng, nhịp trầm sâu", "20-40 giây", "không lời hát", "Không lời; phát triển giai điệu nguyên bản từ chi tiết nhỏ tới đoạn hé lộ.", "Giới thiệu sản phẩm, so sánh trước và sau, quảng cáo cao cấp"),
+            ("Nhịp công nghệ gọn sạch", "hiện đại, sạch, mạch lạc", "105-124 nhịp/phút", "nhịp điện tử gọn, synth tối giản, trống nhẹ", "18-30 giây", "không lời hát", "Không lời; nhịp giai điệu sạch sẽ, chừa khoảng cho lời đọc.", "Công cụ AI, ứng dụng, bảng điều khiển, hướng dẫn"),
+            ("Giai điệu mộc ấm áp", "ấm áp, gần gũi, đáng tin cậy", "78-96 nhịp/phút", "guitar mộc, piano, bộ gõ chổi nhẹ", "20-45 giây", "không lời hát", "Không lời; giai điệu mộc nguyên bản, ưu tiên mạch kể chuyện nhẹ nhàng.", "Đánh giá sản phẩm, kể chuyện, nội dung gia đình"),
+            ("Vòng nhạc ngắn bắt nhịp", "ngắn gọn, bắt nhịp, dễ lặp lại", "128-140 nhịp/phút", "trống gọn, trầm nhấn, giai điệu dẫn synth", "8-18 giây", "không lời hát", "Không lời; vòng nhạc nguyên bản gọn gàng, không lặp lại giai điệu thương hiệu khác.", "Đoạn mở đầu video, video trải nghiệm, video ngắn"),
+            ("Tối giản sang trọng", "tĩnh lặng, cao cấp, tiết chế", "62-82 nhịp/phút", "piano trầm ấm, nền sâu, điểm nhấn nhẹ", "20-35 giây", "không lời hát", "Không lời; tối giản khoảng nghỉ và sắc thái âm thanh nguyên bản.", "Nước hoa, mỹ phẩm, thời trang, cảnh chủ đạo"),
         ]
         en_rows = [
             ("Memorable three-note motif", "bright, concise, identifiable", "100-118 BPM", "piano pluck, bell, soft synth", "10-20s", "no vocal or a light placeholder hum", "Instrumental only; keep an original three-note motif with no borrowed melody.", "Logo sound, short intro, brand cue"),
@@ -1470,12 +1470,12 @@ def _music_prompt_composer_catalog(mode: str, language: str) -> list[dict[str, s
         ]
     else:
         vi_rows = [
-            ("Vui tươi / bán hàng", "sáng, tích cực, tạo cảm giác dễ mua", "110-125 BPM", "light drums, soft synth, pluck, clap nhẹ", "18-30s", "không vocal", "Không lời; ưu tiên nhạc nền gọn để voice và CTA rõ.", "TikTok/Reels/Shorts, review sản phẩm, CTA rõ"),
-            ("Cinematic / cao cấp", "sang, cảm xúc vừa phải, thương hiệu", "80-95 BPM", "piano, soft strings, ambient pad, sub bass nhẹ", "30-60s", "không vocal", "Không lời; giữ không gian cảm xúc và không lấn lời đọc.", "Quảng cáo premium, key visual, reveal sản phẩm"),
-            ("Nhẹ nhàng / cảm xúc", "ấm, tin cậy, kể chuyện", "70-90 BPM", "acoustic guitar, piano nhẹ, pad mềm", "30-45s", "không vocal", "Không lời; giữ câu nhạc đơn giản để kể chuyện tự nhiên.", "Voice-over, review chân thật, before/after"),
-            ("Công nghệ / tương lai", "sạch, hiện đại, tự động hóa", "100-118 BPM", "minimal synth, digital pulse, clean percussion", "18-30s", "không vocal", "Không lời; nhịp sạch, không che thao tác hoặc voice-over.", "AI tool, SaaS, dashboard, automation"),
-            ("Viral short / bắt tai", "nhanh, bắt nhịp, trẻ trung", "125-140 BPM", "snappy drums, bass ngắn, hook synth nguyên bản", "10-20s", "không vocal", "Không lời; hook nhạc nguyên bản ngắn, tránh motif nhận diện.", "Hook đầu video, trend, UGC ngắn"),
-            ("Luxury tối giản", "tĩnh, cao cấp, ít chi tiết", "65-85 BPM", "felt piano, deep pad, soft ticks", "20-40s", "không vocal", "Không lời; khoảng nghỉ tối giản, ưu tiên hình ảnh và sản phẩm.", "Nước hoa, mỹ phẩm, thời trang, brand ad"),
+            ("Vui tươi / bán hàng", "tươi sáng, tích cực, tạo thiện cảm mua hàng", "110-125 nhịp/phút", "trống nhẹ, synth mềm, gảy dây, vỗ tay nhẹ", "18-30 giây", "không lời hát", "Không lời; ưu tiên nhạc nền gọn để lời đọc và lời kêu gọi luôn rõ.", "Video ngắn, đánh giá sản phẩm, lời kêu gọi rõ ràng"),
+            ("Điện ảnh / cao cấp", "sang trọng, cảm xúc vừa phải, tôn thương hiệu", "80-95 nhịp/phút", "piano, dàn dây nhẹ, nền êm, âm trầm nhẹ", "30-60 giây", "không lời hát", "Không lời; giữ không gian cảm xúc và không lấn át lời đọc.", "Quảng cáo cao cấp, hình ảnh chủ đạo, giới thiệu sản phẩm"),
+            ("Nhẹ nhàng / cảm xúc", "ấm áp, tin cậy, phù hợp kể chuyện", "70-90 nhịp/phút", "guitar mộc, piano nhẹ, nền êm dịu", "30-45 giây", "không lời hát", "Không lời; giữ câu nhạc đơn giản để kể chuyện tự nhiên.", "Video có lời đọc, đánh giá chân thật, so sánh trước và sau"),
+            ("Công nghệ / tương lai", "gọn sạch, hiện đại, mạch lạc", "100-118 nhịp/phút", "synth tối giản, nhịp điện tử gọn, bộ gõ sạch", "18-30 giây", "không lời hát", "Không lời; nhịp sạch sẽ, không che thao tác hoặc lời đọc.", "Công cụ AI, phần mềm dịch vụ, màn hình hướng dẫn"),
+            ("Nhịp ngắn / bắt tai", "nhanh gọn, bắt nhịp, trẻ trung", "125-140 nhịp/phút", "trống gọn, trầm ngắn, đoạn synth nguyên bản", "10-20 giây", "không lời hát", "Không lời; đoạn nhạc nguyên bản ngắn gọn, tránh mô phỏng giai điệu quen thuộc.", "Mở đầu video, bắt nhịp xu hướng, video trải nghiệm ngắn"),
+            ("Tối giản sang trọng", "tĩnh lặng, cao cấp, ít chi tiết", "65-85 nhịp/phút", "piano trầm ấm, nền sâu, nhịp chạm nhẹ", "20-40 giây", "không lời hát", "Không lời; khoảng nghỉ tối giản, ưu tiên hình ảnh và sản phẩm.", "Nước hoa, mỹ phẩm, thời trang, video thương hiệu"),
         ]
         en_rows = [
             ("Bright sales", "bright, positive, purchase-friendly", "110-125 BPM", "light drums, soft synth, pluck, light claps", "18-30s", "no vocal", "Instrumental only; keep the bed concise so voice and CTA remain clear.", "TikTok/Reels/Shorts, product review, clear CTA"),
@@ -1867,10 +1867,10 @@ def _music_prompt_composer_suggestions(payload: MusicPromptComposerRequest) -> l
     for choice, item in enumerate(selected, start=1):
         if payload.language == "vi":
             prompt = (
-                f"Hướng nhạc nguyên bản để biên tập, không tạo audio: {item['name']} cho {description}; "
-                f"mood {item['mood']}; tempo {item['tempo']}; nhạc cụ {item['instruments']}; "
-                f"thời lượng {item['duration']}; vocal {item['vocal']}; hướng lời {item['lyric_direction']}; "
-                "không mô phỏng nghệ sĩ, bài hát, giai điệu, beat hoặc giọng cụ thể."
+                f"Hướng âm nhạc nguyên bản để biên tập (không tạo tệp nhạc): {item['name']} cho {description}; "
+                f"sắc thái: {item['mood']}; nhịp độ: {item['tempo']}; nhạc cụ: {item['instruments']}; "
+                f"thời lượng gợi ý: {item['duration']}; giọng hát: {item['vocal']}; định hướng lời: {item['lyric_direction']}; "
+                "không mô phỏng nghệ sĩ, ca sĩ, bài hát, giai điệu hay giọng hát cụ thể."
             )
         else:
             prompt = (
@@ -1885,11 +1885,12 @@ def _music_prompt_composer_suggestions(payload: MusicPromptComposerRequest) -> l
 
 def _music_prompt_composer_usage_notes(*, language: str, mode: str) -> dict[str, str]:
     if language == "vi":
+        mode_vi = {"background": "nhạc nền", "lyrics": "lời bài hát", "melody": "giai điệu"}.get(mode, "âm nhạc")
         return {
-            "voice_mix_notes": "Giữ nhạc thấp hơn lời đọc và chừa khoảng nghỉ; đây chỉ là note biên tập, không xử lý hoặc mix audio.",
-            "edit_notes": f"Dùng hướng {mode} để review nhịp, hook, tempo và điểm chuyển cảnh trước khi chuyển sang workflow riêng.",
-            "rights_notes": "Tự xác nhận license, attribution, quyền thương mại, thương hiệu và mọi reference; tool này không xác minh quyền.",
-            "delivery_notes": "Prompt chỉ để copy hoặc biên tập. Không có audio, preview, output, job hoặc delivery nào được tạo từ receipt này.",
+            "voice_mix_notes": "Giữ nhạc nền nhỏ hơn lời đọc và chừa khoảng nghỉ hợp lý; đây chỉ là ghi chú biên tập, hệ thống không trực tiếp hòa âm.",
+            "edit_notes": f"Dùng định hướng {mode_vi} để kiểm tra nhịp điệu, điểm nhấn, tốc độ và chuyển cảnh trước khi dựng ở công cụ khác.",
+            "rights_notes": "Vui lòng tự xác nhận bản quyền, ghi công tác giả, quyền thương mại, nhãn hiệu và tài liệu tham chiếu; công cụ này không xác minh quyền thay bạn.",
+            "delivery_notes": "Nội dung chỉ dùng để sao chép và biên tập. Hệ thống không tạo bản nhạc, bản nghe thử, tác vụ xử lý hay bàn giao tệp từ kết quả này.",
         }
     return {
         "voice_mix_notes": "Keep music below narration and leave breathing room; this is editorial guidance only and does not mix or process audio.",
@@ -1904,16 +1905,16 @@ def _compose_music_prompt(payload: MusicPromptComposerRequest) -> dict[str, Any]
 
     suggestions = _music_prompt_composer_suggestions(payload)
     if payload.language == "vi":
-        title = "Gói gợi ý prompt nhạc"
+        title = "Gợi ý hướng âm nhạc"
         cautions = [
-            "Đây là hướng prompt dạng văn bản; không tạo nhạc, lyrics, audio, preview, output hoặc job.",
-            "Không dùng hướng này để mô phỏng nghệ sĩ, ca sĩ, bài hát, beat, giai điệu hoặc giọng cụ thể.",
-            "Mọi claim, tên riêng, thương hiệu, lời bài hát, license và điều khoản phát hành cần được review riêng.",
+            "Đây là hướng dẫn dạng văn bản; không tạo nhạc, lời bài hát, âm thanh, bản nghe thử hay tác vụ xử lý.",
+            "Không dùng hướng dẫn này để mô phỏng nghệ sĩ, ca sĩ, bài hát, giai điệu, nhịp điệu hoặc giọng hát cụ thể.",
+            "Mọi thông tin quảng cáo, tên riêng, thương hiệu, lời bài hát, bản quyền và điều khoản phát hành cần được kiểm tra riêng.",
         ]
         review = [
-            "Rà soát tính nguyên bản và tính chính xác của description trước khi dùng ở nơi khác.",
-            "Xác nhận quyền với lời, thương hiệu, người, reference, sample và quyền thương mại trước khi tạo audio ở workflow riêng.",
-            "Kiểm tra nhạc không che voice, CTA hoặc thông tin quan trọng trước khi biên tập bản phát hành.",
+            "Rà soát tính nguyên bản và độ chính xác của mô tả trước khi dùng ở nơi khác.",
+            "Xác nhận bản quyền đối với lời bài hát, thương hiệu, nhân vật, nội dung tham chiếu và mẫu âm thanh trước khi sản xuất nhạc.",
+            "Kiểm tra nhạc nền không che lời đọc, lời kêu gọi hoặc thông tin quan trọng trước khi dựng bản phát hành.",
         ]
     else:
         title = "Music prompt direction pack"
@@ -1991,28 +1992,28 @@ def _sfx_cue_sheet_rows(payload: SfxCueSheetRequest) -> list[dict[str, str | int
                 "opening",
                 "Mở đầu",
                 "Neo nhịp nhận diện",
-                f"Dùng hướng {label.lower()}: {direction}. Bám vào câu mở hoặc hình ảnh đầu từ brief: {excerpt_sentence}",
-                "Giữ cue ngắn và nhường ưu tiên cho lời mở, thông tin chính hoặc âm thanh hiện trường.",
-                "Tránh signature sound của thương hiệu khác, sample chưa rõ quyền hoặc cue che mất hook.",
-                "Editor tự chọn điểm đặt chính xác sau khi có media và nhịp dựng thật.",
+                f"Dùng hướng {label.lower()}: {direction}. Bám vào câu mở hoặc hình ảnh đầu trong yêu cầu: {excerpt_sentence}",
+                "Giữ hiệu ứng ngắn gọn và nhường ưu tiên cho lời mở đầu, thông tin chính hoặc âm thanh hiện trường.",
+                "Tránh âm thanh nhận diện của thương hiệu khác, mẫu âm thanh chưa rõ bản quyền hoặc hiệu ứng làm mờ đoạn mở đầu.",
+                "Người dựng tự chọn thời điểm đặt chính xác sau khi có video và nhịp dựng thật.",
             ),
             (
                 "transition",
                 "Chuyển đoạn / bằng chứng",
                 "Làm rõ thay đổi cảnh",
-                f"Dùng hướng {label.lower()}: {direction}. Chỉ nhấn khi brief chuyển ý, đổi cảnh hoặc đưa bằng chứng: {excerpt_sentence}",
-                "Giảm mức cue nếu đang có voice-over, phụ đề dày hoặc âm thanh gốc quan trọng.",
-                "Không lặp cue theo mỗi cut; tránh cảm giác thông báo liên tục hoặc gây mệt tai.",
-                "Editor đối chiếu pacing, nhịp hình và nội dung đã duyệt trước khi đặt cue.",
+                f"Dùng hướng {label.lower()}: {direction}. Chỉ nhấn khi yêu cầu chuyển ý, đổi cảnh hoặc đưa dẫn chứng: {excerpt_sentence}",
+                "Giảm âm lượng hiệu ứng nếu đang có lời đọc, phụ đề dày hoặc âm thanh gốc quan trọng.",
+                "Không lặp hiệu ứng ở mọi lần chuyển cảnh; tránh cảm giác thông báo liên tục hoặc gây mệt tai.",
+                "Người dựng đối chiếu nhịp điệu, nhịp hình và nội dung đã duyệt trước khi đặt hiệu ứng.",
             ),
             (
                 "closing",
-                "CTA / kết",
+                "Kết thúc / lời kêu gọi",
                 "Khép nhịp và chừa chỗ cho hành động",
-                f"Dùng hướng {label.lower()}: {direction}. Hỗ trợ CTA hoặc câu kết từ brief: {excerpt_sentence}",
-                "Để cue lùi sau CTA, logo, legal copy và phần đọc quan trọng thay vì cạnh tranh với chúng.",
+                f"Dùng hướng {label.lower()}: {direction}. Hỗ trợ lời kêu gọi hoặc câu kết trong yêu cầu: {excerpt_sentence}",
+                "Để hiệu ứng lùi sau lời kêu gọi, logo, thông tin pháp lý và lời đọc quan trọng thay vì cạnh tranh với chúng.",
                 "Tránh đóng bằng âm thanh nhận diện của bên thứ ba hoặc hiệu ứng quá mạnh làm sai sắc thái thương hiệu.",
-                "Editor xác nhận CTA, logo, lời đọc và thông tin pháp lý vẫn rõ ràng trên bản dựng cuối.",
+                "Người dựng xác nhận lời kêu gọi, logo, lời đọc và thông tin pháp lý vẫn rõ ràng trên bản dựng cuối.",
             ),
         )
     else:
@@ -2039,12 +2040,12 @@ def _sfx_cue_sheet_rows(payload: SfxCueSheetRequest) -> list[dict[str, str | int
             ),
             (
                 "closing",
-                "CTA / closing",
+                "Call to action / closing",
                 "Close the rhythm and leave room for action",
-                f"Use the {label.lower()} direction: {direction}. Support the CTA or final line in the brief: {excerpt_sentence}",
-                "Place the cue behind the CTA, logo, legal copy, and critical narration rather than competing with them.",
+                f"Use the {label.lower()} direction: {direction}. Support the call to action or final line in the brief: {excerpt_sentence}",
+                "Place the cue behind the call to action, logo, legal copy, and critical narration rather than competing with them.",
                 "Avoid ending with a third-party signature sound or an impact that changes the brand tone.",
-                "The editor confirms the CTA, logo, narration, and legal information remain clear in the final edit.",
+                "The editor confirms the call to action, logo, narration, and legal information remain clear in the final edit.",
             ),
         )
     return [
@@ -2070,36 +2071,36 @@ def _compose_sfx_cue_sheet(payload: SfxCueSheetRequest) -> dict[str, Any]:
 
     preset = SFX_CUE_SHEET_PRESET_MAP[payload.web_sfx_preset_id]
     if payload.language == "vi":
-        title = "SFX cue sheet biên tập"
+        title = "Bảng gợi ý hiệu ứng âm thanh"
         placement_notice = (
-            "Ba vị trí là nhãn biên tập: mở đầu, chuyển đoạn và CTA/kết. Hệ thống không nhận, đọc hoặc phân tích video/audio nguồn, "
-            "nên receipt này không có timestamp, timeline hay cue âm thanh thực."
+            "Ba vị trí là nhãn định hướng biên tập: mở đầu, chuyển đoạn và kết thúc / lời kêu gọi. Hệ thống không nhận, đọc hoặc phân tích video, âm thanh nguồn, "
+            "nên gợi ý này chưa có mốc thời gian hay tệp âm thanh thực."
         )
         cautions = [
-            "Đây là cue sheet dạng văn bản; không tìm thư viện, tạo SFX, preview, audio, output, job, asset hoặc delivery.",
-            "Không dùng cue sheet để sao chép signature sound, sample, nhận diện thương hiệu hoặc âm thanh của bên thứ ba.",
-            "Tự kiểm tra license, attribution, quyền thương mại, thương hiệu, voice-over, subtitle và yêu cầu phát hành ở workflow riêng.",
+            "Đây chỉ là bảng gợi ý dạng văn bản; không tìm kho âm thanh, không tạo hiệu ứng, bản nghe thử, tệp âm thanh hay tác vụ sản xuất.",
+            "Không dùng gợi ý này để sao chép âm thanh nhận diện, mẫu âm thanh hay dấu ấn thương hiệu của bên thứ ba.",
+            "Vui lòng tự kiểm tra bản quyền, ghi công tác giả, quyền thương mại, nhãn hiệu, lời đọc, phụ đề và yêu cầu phát hành ở bước riêng.",
         ]
         review = [
-            "Đối chiếu từng vị trí semantic với timeline media thật trước khi chọn hoặc đặt bất kỳ âm thanh nào.",
-            "Kiểm tra cue không che lời đọc, CTA, phụ đề, âm thanh hiện trường, cảnh báo hoặc thông tin pháp lý.",
-            "Xác nhận asset cuối cùng có quyền dùng phù hợp và phù hợp tone thương hiệu trước khi xuất bản.",
+            "Đối chiếu từng vị trí gợi ý với tiến trình video thật trước khi chọn hoặc chèn bất kỳ âm thanh nào.",
+            "Kiểm tra hiệu ứng không che lời đọc, lời kêu gọi hành động, phụ đề, âm thanh hiện trường, cảnh báo hoặc thông tin pháp lý.",
+            "Xác nhận tệp âm thanh cuối cùng có bản quyền phù hợp và đúng sắc thái thương hiệu trước khi xuất bản.",
         ]
     else:
-        title = "Editorial SFX cue sheet"
+        title = "Editorial sound-effect suggestions"
         placement_notice = (
-            "The three positions are editorial labels only: opening, transition, and CTA/closing. The service does not receive, read, or analyze "
-            "source video/audio, so this receipt contains no timestamp, timeline, or actual sound cue."
+            "The three positions are editorial labels only: opening, transition, and call to action / closing. The service does not receive, read, or analyze "
+            "source video or audio, so these suggestions contain no timestamp, timeline, or actual sound file."
         )
         cautions = [
-            "This is a text-only cue sheet; it searches no library and creates no SFX, preview, audio, output, job, asset, or delivery.",
-            "Do not use the cue sheet to copy a third party's signature sound, sample, sonic identity, or brand identifier.",
-            "Independently check license, attribution, commercial rights, brands, voice-over, subtitles, and release requirements in a separate workflow.",
+            "These are text-only suggestions; the service searches no library and creates no sound effect, preview, audio file, output, job, or asset.",
+            "Do not use these suggestions to copy a third party's signature sound, sample, sonic identity, or brand identifier.",
+            "Independently check license, attribution, commercial rights, brands, narration, subtitles, and release requirements in a separate step.",
         ]
         review = [
-            "Match each semantic position to the real media timeline before selecting or placing any sound.",
-            "Check that a cue does not mask narration, CTA, subtitles, location sound, warnings, or legal information.",
-            "Confirm that the final asset is appropriately licensed and fits the brand tone before release.",
+            "Match each suggested position to the real media timeline before selecting or placing any sound.",
+            "Check that an effect does not mask narration, call to action, subtitles, location sound, warnings, or legal information.",
+            "Confirm that the final audio file is appropriately licensed and fits the brand tone before release.",
         ]
     result = {
         "title": title,
@@ -2236,7 +2237,7 @@ async def compose_music_prompt(
     composer = _compose_music_prompt(payload)
     return envelope(
         True,
-        "Đã tạo ba hướng prompt nhạc dạng văn bản để review. Không có nhạc, lyrics, audio, preview, output, job, thanh toán hoặc Telegram action nào được tạo.",
+        "Đã lập ba hướng âm nhạc bằng văn bản để bạn xem xét. Hệ thống không tạo tệp nhạc, lời bài hát, bản nghe thử, tác vụ hay thao tác thanh toán nào.",
         data={"composer": composer, **_music_prompt_composer_boundary()},
         status_name="draft",
     )
@@ -2263,7 +2264,7 @@ async def compose_music_direction_presets(
     composer = _compose_music_prompt(_music_direction_preset_composer_payload(payload))
     return envelope(
         True,
-        "Đã lập ba hướng nhạc dạng văn bản để review từ preset Web đã chọn. Không có nhạc, lyrics, audio, preview, output, job, thanh toán hoặc Telegram action nào được tạo.",
+        "Đã lập ba hướng âm nhạc bằng văn bản từ mẫu bạn chọn. Hệ thống không tạo tệp nhạc, lời bài hát, bản nghe thử, tác vụ hay thao tác thanh toán nào.",
         data={"composer": composer, **_music_direction_preset_boundary()},
         status_name="draft",
     )
@@ -2290,7 +2291,7 @@ async def compose_sfx_cue_sheet(
     cue_sheet = _compose_sfx_cue_sheet(payload)
     return envelope(
         True,
-        "Đã lập ba vị trí SFX dạng văn bản để editor review. Không có timeline nguồn, thư viện, preview, audio, output, job, tài sản, thanh toán hoặc Telegram action nào được tạo.",
+        "Đã lập ba vị trí gợi ý hiệu ứng âm thanh bằng văn bản để rà soát. Hệ thống không đọc video nguồn và không tìm kho âm thanh, tạo hiệu ứng, bản nghe thử, tác vụ hay thao tác thanh toán nào.",
         data={"cue_sheet": cue_sheet, **_sfx_cue_sheet_boundary()},
         status_name="draft",
     )

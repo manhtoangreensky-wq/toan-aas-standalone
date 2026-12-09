@@ -1,15 +1,26 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Music07B2 — đối chiếu trước PR, 09/12/2026
+## Music `2b3` — đối chiếu trước PR, 09/12/2026
+
+Nguồn: `docs/superpowers/specs/2026-12-09-music-sfx-fixed-result-copy.md` và kết quả kiểm chứng trực tiếp `copyfast_music_media.py`.
+
+| Hạng mục | Trên `main` `4fe305fc` (`07B2`) | Ứng viên `2b3` (chưa deploy) |
+|---|---|---|
+| Nhãn mẫu SFX VI | `"Điểm nhấn mở lộ"`, `"reveal"`, `"Nhấn caption"`, `"caption hoặc CTA"` | `"Nhấn khi hé lộ"`, `"hé lộ"`, `"Nhấn chú thích / lời kêu gọi"`, `"chú thích hoặc lời kêu gọi"` (khớp 100% UI `07B2`) |
+| Kết quả Music Directions / Composer VI | `"Gói gợi ý prompt nhạc"`, `BPM`, `no vocal`, `"lời CTA"`, `"caution/review/workflow/audio/output/job"` | `"Gợi ý hướng âm nhạc"`, `nhịp/phút`, `giây`, `không lời hát`, `"lời kêu gọi"`, `"bản quyền"`, `"bản nghe thử"`, `"tác vụ xử lý"` |
+| Kết quả SFX Cue Sheet VI/EN | `"SFX cue sheet biên tập"`, `"CTA/kết"`, `"receipt này không có timestamp, timeline hay cue âm thanh thực"`, `"Opening/Ending"` vs `"CTA"` | VI: `"Bảng gợi ý hiệu ứng âm thanh"`, `"Mở đầu"`, `"Chuyển đoạn / bằng chứng"`, `"Kết thúc / lời kêu gọi"`, `"chưa có mốc thời gian hay tệp âm thanh thực"`; EN: `"Editorial sound-effect suggestions"`, `"Opening"`, `"Call to action / closing"` |
+| Thông điệp trả về & schema | Lặp `"prompt nhạc"`, `"preset Web"`, `"SFX"`, `"timeline"`, `"preview"`, `"audio"`, `"Telegram action"` | Thuần Việt dễ hiểu, giữ nguyên toàn bộ schema Pydantic, `*_created=False`, `sfxCueSheetContentsAreSafe` và parity Memory note |
+
+## Music `07B2` — đối chiếu phát hành, 09/12/2026
 
 Nguồn: `docs/migration/MUSIC_DIRECTION_PRESET_CONTRACT.md` và `docs/superpowers/specs/2026-12-05-music-planning-natural-copy.md`.
 
-| Hạng mục | Trước `07B2` (`3cbbf38c`/`532f838b`) | Ứng viên `07B2` (chưa deploy) |
+| Hạng mục | Trước `07B2` (`3cbbf38c`/`532f838b`) | Đã phát hành ở PR #875 (`4fe305fc`) |
 |---|---|---|
 | Legend & help chọn mẫu Music/SFX | `Web preset`, `Web SFX preset`, câu mô tả kỹ thuật hành vi form | `Music preset` / `Sound effect preset`, hướng dẫn bắt đầu và đổi trước khi lập (`VI/EN/ZH`) |
 | Hướng dẫn ngôn ngữ & tiêu đề kết quả | `Biên nhận hướng · chỉ trong phiên`, `Hướng {choice} được máy chủ chọn theo mẫu`, `3 vị trí biên tập · không có mốc thời gian phương tiện` | `Ba hướng âm nhạc`, `Hướng {choice} theo mẫu đã chọn` (giữ `{choice}`), `Gợi ý hiệu ứng âm thanh`, `Ba vị trí gợi ý; chưa gắn mốc thời gian` |
 | Nhãn phụ SFX & CTA | `Điểm nhấn mở lộ`, `Mở lộ`, `Chú thích / CTA` | `Nhấn khi hé lộ`, `Hé lộ`, `Chú thích / lời kêu gọi` (`VI/EN/ZH`) |
-| Chuỗi cố định backend kết quả | `Gói gợi ý prompt nhạc`, `SFX cue sheet biên tập`, `workflow riêng`, `receipt này không có timestamp...` | Giữ nguyên chưa sửa; đã thu thập 6 kết quả thật cho spec kế tiếp `2b3` (`copyfast_music_media.py`) |
+| Chuỗi cố định backend kết quả | Còn từ kỹ thuật pha Anh trong `copyfast_music_media.py` | Tách sang batch kế tiếp `2b3` trên `codex/music-fixed-result-copy-2b3` |
 
 ## Extension compact1.1.0 — đối chiếu 06/12/2026
 
