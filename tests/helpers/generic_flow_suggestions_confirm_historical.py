@@ -5,6 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.auth_lifecycle_4abc_historical import (
+    auth_lifecycle_4abc_historical_source,
+)
+
 FAIL = "Unreviewed Generic flow, suggestions & confirm history"
 PORTAL_FILE = "static/portal/portal.js"
 I18N_FILE = "static/portal/portal-i18n.js"
@@ -68,6 +72,7 @@ def generic_flow_suggestions_confirm_historical_source(source: str, file: str) -
         raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str):
         raise TypeError(f"{FAIL}: file must be str")
+    source = auth_lifecycle_4abc_historical_source(source, file)
     if file not in _RECORDS_BY_FILE or not source:
         return source
     if not _has_active_signal(source, file):

@@ -1,0 +1,20 @@
+# Phiên kiểm thử Auth continuation, provider surface & lifecycle (`4a` / `4b` / `4c`)
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+ID=AUTH-LIFECYCLE-4ABC
+BASE_SHA=70f6fe1293c958c48142959b5ba65cac3254c198
+BRANCH=codex/auth-lifecycle-4abc
+TRACKER=Issue689
+STATUS=VERIFIED_LOCAL_PRE_PR
+SPEC=docs/superpowers/specs/2026-12-10-auth-lifecycle-4abc.md
+
+| Case | Kết quả bắt buộc | Bằng chứng hiện hành |
+|---|---|---|
+| ALC-01 | `4a` Auth continuation: `app.py` giữ `_safe_oauth_return_path(next)` khi user đã đăng nhập mở `/login` / `/register`; `copyfast_auth._safe_oauth_return_path` chặn ASCII control char, `.`/`..` segments và chuẩn hóa trailing slash ở `/api`, `/internal`, `/login`, `/register`, `/password-recovery`, `/onboarding`, `/admin/login` | `tests/test_auth_lifecycle_4abc.py` (`3/3` PASS) + Chrome E2E cô lập (`/video/product?lang=en` -> `/login` -> `/register` -> `/login?registered=1` -> `/video/product?lang=en`; `/login?next=/voice/tts?lang=zh` -> `/voice/tts?lang=zh`; `/login?next=/api/v1/auth/me` -> `/dashboard`) |
+| ALC-02 | `4a` Client Auth Bundle (`portal-auth.js`, `portal.js`, `integration.js`): giữ nguyên `next` hợp lệ trên OAuth anchor (`oauthHref`), `.portal-auth-switch` (`/login` <-> `/register`) và sau `auth-register`, trong khi vẫn giữ literal `?next=/dashboard` và `/login?registered=1&lang=...` ở nhánh rỗng; chặn sạch external/protocol-relative/`/api`/`/internal`/`%`/auth-loop | `tests/auth-lifecycle-4abc.test.mjs` (`4a-1`, `4a-2`, `4a-3` PASS) + `307/307` direct auth suite (`public-auth-natural-copy`, `auth-return-html-targets`, `logout-locale-return`, ...) PASS |
+| ALC-03 | `4b` Auth provider surface: `/login` và `/register` ẩn OAuth chưa cấu hình (`=== true` strict check), hỗ trợ `github` và `telegram` OIDC khi bật từ server với nhãn thuần `VI/EN/ZH`, phân biệt nút `Telegram Login` (OIDC anchor) với nút `Đăng nhập với Telegram Bot`, và chỉ khóa nút Telegram Bot (`disabled aria-disabled="true"`) khi server trả `ready === false` sau khi load xong | `tests/auth-lifecycle-4abc.test.mjs` (`4b-1` PASS) + Chrome E2E CDP mock (`4b-disabled-bot-vi-light-390.png` và `4b-all-providers-vi-dark-1280.png` / `4b-all-providers-vi-light-1280.png`: `0` overflow, `0` console error) |
+| ALC-04 | `4c` Cross-session transient draft purge & stale/failed read: `portal.js` bổ sung `customerTransientDraftSession`, `clearAllTransientFormDrafts()`, `synchronizeCustomerTransientDraftSession(context)`; `integration.js` gọi `clearAllTransientFormDrafts()` trong `clearSessionScopedTransientDrafts()`; chuyển từ Account A -> Account B hoặc đăng xuất xóa sạch mọi `transientFormDrafts` (`/video/product`, `/image/resize`, `/voice/tts`, ...) và đọc lỗi/stale không bao giờ ghi đè hoặc báo "Đã lưu" giả | `tests/auth-lifecycle-4abc.test.mjs` (`4c-1`, `4c-2` PASS) + Chrome E2E (`4c-account-b-clean-1280.png` `brief === ""`, `4c-failed-projects-390.png` `HTTP 500` hiện `data-state="guarded"` không có "Đã lưu") |
+| ALC-05 | Giữ nguyên boundary (`PROVIDER_CALLS=0`, `WALLET_MUTATIONS=0`, `PRODUCTION_DATA_WRITES=0`), không sửa ví Xu/PayOS, ENV/secrets, Bot, SubDub hoặc CI script | `50/50` shared contracts (`q0-l0`, `v0-video` với `BOT_ROOT`, `a0-admin`, `p5-p6`, `f0-q0`) + `7/7` nhóm `Verify Web App` (`111` realtime-node, `22` realtime-py-matrix, `176` realtime-py, `148` route-engine & R37-R40, `10` composer, `415` critical-webapp-contracts) PASS |
+| ALC-06H | Adapter lịch sử `auth-lifecycle-4abc-historical.{mjs,py}` (`22` records, `5` tệp: `portal-auth.js`, `portal.js`, `integration.js`, `app.py`, `copyfast_auth.py`) nối qua `auth-native-validation-historical` và `generic-flow-suggestions-confirm-historical` | `2/2` JS + `6/6` Py `4abc` history + `181/181` parallel CI sweep (`presentation-a.sh`, `presentation-b.sh`, `partition`, `voice-*`, `4abc`, `extension-offscreen`, `compileall`, `node --check`) PASS (`0` lỗi) |
+| ALC-07 | Cổng PR CI, main CI, deploy VPS (`tg.toanaas.vn`) và kiểm tra live `https://app.toanaas.vn` | Theo dõi sau khi mở PR trên `manhtoangreensky-wq/toan-aas-standalone` |

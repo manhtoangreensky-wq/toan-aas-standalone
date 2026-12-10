@@ -2844,7 +2844,10 @@ async def page(page_path: str, request: Request):
                 return RedirectResponse("/dashboard", status_code=307)
         except HTTPException:
             return render_portal(page_path, interface_locale=_public_access_interface_locale(request))
-        return RedirectResponse("/dashboard", status_code=307)
+        return RedirectResponse(
+            copyfast_auth._safe_oauth_return_path(request.query_params.get("next")),
+            status_code=307,
+        )
 
     if normalized in {"/", "/app"}:
         try:

@@ -6,13 +6,14 @@ import subprocess
 import pytest
 
 from tests.helpers.auth_native_validation_historical import auth_native_validation_historical_source as inverse
+from tests.helpers.auth_lifecycle_4abc_historical import auth_lifecycle_4abc_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = "static/portal/portal-auth.js"
 BASE = "b232a63284cb85b89123f836e0177cf4d2d2db7e"
 FIXTURE = json.loads((ROOT / "tests/fixtures/auth-native-validation-history.json").read_text(encoding="utf-8"))
 BEFORE = subprocess.check_output(["git", "show", BASE + ":" + FILE], cwd=ROOT).decode().replace("\r\n", "\n")
-AFTER = (ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n")
+AFTER = auth_lifecycle_4abc_historical_source((ROOT / FILE).read_text(encoding="utf-8").replace("\r\n", "\n"), FILE)
 
 
 @pytest.mark.parametrize("ending", ["\n", "\r\n"])

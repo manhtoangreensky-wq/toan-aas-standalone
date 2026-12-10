@@ -1,0 +1,224 @@
+{
+  "spec_id": "AUTH-LIFECYCLE-4ABC",
+  "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
+  "portal_auth_base_lf_sha256": "cb30cee33b79d77032a9e296e49835deae77e6bea0bd02e1d49408de542ab993",
+  "portal_auth_curr_lf_sha256": "4691616acfc75da4d416f01f780882203090bee9482069cb1108cd27e38069e1",
+  "portal_base_lf_sha256": "f20ea358e90bb9666bf3e104a2d305117dafb3557f36d00df6568201876fa551",
+  "portal_curr_lf_sha256": "1a542099d67bd281b52854820a94e2bf43d4919c4c7b3ef3bfef5d702908bb62",
+  "integration_base_lf_sha256": "edcde4cb0dad88fbfe16b9a1bee01ddd46e23678d5c1fa6ccce3f416615786a0",
+  "integration_curr_lf_sha256": "e25b740954b2811b36d9b634b6fd80070b35b5e42d0ac991df23a48c556e80e3",
+  "app_base_lf_sha256": "a0d148a6bf1a96be9274763d954ecb7905e785e80988c5bacf3bfdf572f4f4a0",
+  "app_curr_lf_sha256": "76bbab99028ff420a17283a17be19571a4e7953854c4334feb06ea9a36e4970f",
+  "copyfast_auth_base_lf_sha256": "daeb3dd96b77ad76622ed4c0ebc6d0264a0dd524cbcd5dd6e316502b81bf6606",
+  "copyfast_auth_curr_lf_sha256": "190ede15962db96813f745f615faaeb99a88bd7c3dc4459c093a1379d7d4d2f5",
+  "witnesses": {
+    "static/portal/portal-auth.js": [
+      "githubTitle",
+      "telegramOidcTitle",
+      "connectionLoaded",
+      "oauthHref",
+      "botDisabled",
+      "nextSuffix",
+      "typeof nextRoute === \"function\" ? nextRoute() : \"\""
+    ],
+    "static/portal/portal.js": [
+      "customerTransientDraftSession",
+      "clearAllTransientFormDrafts",
+      "synchronizeCustomerTransientDraftSession",
+      "safeAuthContinuationRoute",
+      "oauthNextHref",
+      "authNextQuery",
+      "directBotDisabled"
+    ],
+    "static/portal/integration.js": [
+      "clearAllTransientFormDrafts",
+      "const nextTarget = requestedPortalRoute();"
+    ],
+    "app.py": [
+      "copyfast_auth._safe_oauth_return_path(request.query_params.get(\"next\"))"
+    ],
+    "copyfast_auth.py": [
+      "or any(ord(ch) < 32 or ord(ch) == 127 for ch in candidate)",
+      "and auth/onboarding loops blocked.",
+      "or any(segment in {\".\", \"..\"} for segment in normalized.split(\"/\"))"
+    ]
+  },
+  "records": [
+    {
+      "id": "portal_auth-0",
+      "file": "static/portal/portal-auth.js",
+      "before": "      validationRequired: \"Vui lòng điền thông tin này.\",\n      validationShort: \"Vui lòng nhập ít nhất {min} ký tự.\"\n    },\n",
+      "after": "      validationRequired: \"Vui lòng điền thông tin này.\",\n      validationShort: \"Vui lòng nhập ít nhất {min} ký tự.\",\n      githubTitle: \"Đăng nhập bằng GitHub\", githubLabel: \"GitHub\",\n      telegramOidcTitle: \"Đăng nhập trực tiếp bằng tài khoản Telegram (OIDC)\", telegramOidcLabel: \"Telegram Login\"\n    },\n",
+      "before_sha256": "f8f2e5d3bf3ab3e044183e6a7de03da2f3054650cabd5b38778184741440e78f",
+      "after_sha256": "385526ab31c736ce3d32c239273ab74c7b6179d1df406230aaccc1d1972ecdcb"
+    },
+    {
+      "id": "portal_auth-1",
+      "file": "static/portal/portal-auth.js",
+      "before": "      validationRequired: \"Please fill out this field.\",\n      validationShort: \"Please enter at least {min} characters.\"\n    },\n",
+      "after": "      validationRequired: \"Please fill out this field.\",\n      validationShort: \"Please enter at least {min} characters.\",\n      githubTitle: \"Sign in with GitHub\", githubLabel: \"GitHub\",\n      telegramOidcTitle: \"Sign in directly with Telegram (OIDC)\", telegramOidcLabel: \"Telegram Login\"\n    },\n",
+      "before_sha256": "81a5e829216b1fa6f8130180f50431b5f7dfd08c0ea019c31e5821cb89be3626",
+      "after_sha256": "816975d82b19a3482e4415d6c59f1c6303804022fa5d1dfa7a1acad29c4d4512"
+    },
+    {
+      "id": "portal_auth-2",
+      "file": "static/portal/portal-auth.js",
+      "before": "      validationRequired: \"请填写此项。\",\n      validationShort: \"请至少输入 {min} 个字符。\"\n    }\n  }[locale];\n  const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };\n  let pwaInstallPrompt = null;\n",
+      "after": "      validationRequired: \"请填写此项。\",\n      validationShort: \"请至少输入 {min} 个字符。\",\n      githubTitle: \"使用 GitHub 登录\", githubLabel: \"GitHub\",\n      telegramOidcTitle: \"使用 Telegram 账号直连登录 (OIDC)\", telegramOidcLabel: \"Telegram Login\"\n    }\n  }[locale];\n  const state = { providers: {}, connection: {}, connectionLoaded: false, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };\n  let pwaInstallPrompt = null;\n",
+      "before_sha256": "5cecb510075b63d81cd880f3c6af5eaabcc243371997ede9fcf3cc8e77804459",
+      "after_sha256": "1f9d80f106d8deaad52957a12ad9a78e14bdc1d034fa3824453369c0197b0c11"
+    },
+    {
+      "id": "portal_auth-3",
+      "file": "static/portal/portal-auth.js",
+      "before": "  function socialLogin() {\n    const googleEnabled = state.providers.google && state.providers.google.enabled === true;\n    const appleEnabled = state.providers.apple && state.providers.apple.enabled === true;\n    const google = googleEnabled ? `\n          <a class=\"portal-btn-direct-social google\" href=\"/api/v1/auth/oauth/google/start?next=/dashboard\" title=\"${safe(text.googleTitle)}\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"><path fill=\"#4285F4\" d=\"M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z\"/><path fill=\"#34A853\" d=\"M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z\"/><path fill=\"#FBBC05\" d=\"M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z\"/><path fill=\"#EA4335\" d=\"M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z\"/></svg>\n",
+      "after": "  function socialLogin() {\n    const nextTarget = nextRoute();\n    const oauthHref = (provider) => {\n      const target = nextTarget || \"/dashboard\";\n      return `/api/v1/auth/oauth/${provider}/start?next=${target === \"/dashboard\" ? \"/dashboard\" : encodeURIComponent(target)}`;\n    };\n    const botDisabled = state.connectionLoaded && !(state.connection && state.connection.ready === true) ? ' disabled aria-disabled=\"true\"' : \"\";\n    const telegramOidcEnabled = state.providers.telegram && state.providers.telegram.enabled === true;\n    const googleEnabled = state.providers.google && state.providers.google.enabled === true;\n    const appleEnabled = state.providers.apple && state.providers.apple.enabled === true;\n    const githubEnabled = state.providers.github && state.providers.github.enabled === true;\n    const google = googleEnabled ? `\n          <a class=\"portal-btn-direct-social google\" href=\"${safe(oauthHref(\"google\"))}\" title=\"${safe(text.googleTitle)}\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"><path fill=\"#4285F4\" d=\"M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z\"/><path fill=\"#34A853\" d=\"M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z\"/><path fill=\"#FBBC05\" d=\"M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z\"/><path fill=\"#EA4335\" d=\"M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z\"/></svg>\n",
+      "before_sha256": "078f16befad2e7fc80458bfb311320a9e8541f0803494c5f8eb3c87c8747d9c5",
+      "after_sha256": "8ffd8d0d57b4482180442fb36679cc730cecd1b5e777dce6be3a4afcddb73e1b"
+    },
+    {
+      "id": "portal_auth-4",
+      "file": "static/portal/portal-auth.js",
+      "before": "    const apple = appleEnabled ? `\n          <a class=\"portal-btn-direct-social apple\" href=\"/api/v1/auth/oauth/apple/start?next=/dashboard\" title=\"${safe(text.appleTitle)}\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.88-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.76 1 .08 2.03-.49 2.65-1.23\"/></svg>\n            <span>Apple</span>\n          </a>` : \"\";\n    const pair = google || apple ? `\n        <div class=\"portal-social-pair\">${google}${apple}\n        </div>` : \"\";\n    return `\n      <div class=\"portal-direct-social-auth\">\n        <button type=\"button\" class=\"portal-btn-direct-social telegram\" data-portal-action=\"start-telegram-login\" data-portal-route=\"/login\" title=\"${safe(text.telegramButtonTitle)}\">\n          <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z\"/></svg>\n",
+      "after": "    const apple = appleEnabled ? `\n          <a class=\"portal-btn-direct-social apple\" href=\"${safe(oauthHref(\"apple\"))}\" title=\"${safe(text.appleTitle)}\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.88-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.76 1 .08 2.03-.49 2.65-1.23\"/></svg>\n            <span>Apple</span>\n          </a>` : \"\";\n    const github = githubEnabled ? `\n          <a class=\"portal-btn-direct-social apple github\" href=\"${safe(oauthHref(\"github\"))}\" title=\"${safe(text.githubTitle)}\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z\"/></svg>\n            <span>${safe(text.githubLabel)}</span>\n          </a>` : \"\";\n    const telegramOidc = telegramOidcEnabled ? `\n          <a class=\"portal-btn-direct-social google telegram-oidc\" href=\"${safe(oauthHref(\"telegram\"))}\" title=\"${safe(text.telegramOidcTitle)}\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z\"/></svg>\n            <span>${safe(text.telegramOidcLabel)}</span>\n          </a>` : \"\";\n    const pair = google || apple || github || telegramOidc ? `\n        <div class=\"portal-social-pair\">${telegramOidc}${google}${apple}${github}\n        </div>` : \"\";\n    return `\n      <div class=\"portal-direct-social-auth\">\n        <button type=\"button\" class=\"portal-btn-direct-social telegram\" data-portal-action=\"start-telegram-login\" data-portal-route=\"/login\" title=\"${safe(text.telegramButtonTitle)}\"${botDisabled}>\n          <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z\"/></svg>\n",
+      "before_sha256": "b0dfad1a536fd3168d12343730113fe6e962a4889273ef32453a4ce522c6c9e5",
+      "after_sha256": "473cdccc720eb788cf10e683885eb56c69a67382e92322423327bb7140585ec5"
+    },
+    {
+      "id": "portal_auth-5",
+      "file": "static/portal/portal-auth.js",
+      "before": "    </aside>`;\n    const authSwitch = `<nav class=\"portal-auth-switch\" aria-label=\"${safe(text.switchLabel)}\"><a href=\"/login?lang=${locale}\"${isLogin ? ' aria-current=\"page\"' : \"\"}>${safe(text.login)}</a><a href=\"/register?lang=${locale}\"${!isLogin ? ' aria-current=\"page\"' : \"\"}>${safe(text.register)}</a></nav>`;\n    main.innerHTML = `<article class=\"portal-auth-page portal-auth-page--access\"><header class=\"portal-auth-header\"><div class=\"portal-auth-brand\"><span class=\"portal-brand-mark\" aria-hidden=\"true\">${brandMark()}</span><span><strong>TOAN AAS</strong><small>${safe(text.brand)}</small></span></div><nav class=\"portal-auth-locale-nav\" aria-label=\"${safe(text.language)}\">${localeMarkup}</nav><div class=\"portal-auth-header-actions\">${themeToggle()}<a class=\"portal-auth-back\" href=\"/welcome?lang=${locale}\" aria-label=\"${safe(text.back)}\"><span class=\"portal-auth-back-label\">${safe(text.back)}</span><span aria-hidden=\"true\">${icon('<path d=\"M5 12h14M13 6l6 6-6 6\"/>')}</span></a></div></header><div class=\"portal-auth-shell\"><section class=\"portal-auth-intro\"><h1 class=\"portal-title\">${safe(isLogin ? text.loginHeading : text.registerHeading)}</h1><p class=\"portal-description\">${safe(isLogin ? text.loginIntro : text.registerIntro)}</p>${contextMarkup}</section><section class=\"portal-card portal-card-pad portal-auth-card\"><div class=\"portal-auth-card-top\">${authSwitch}</div>${queryNotice()}<div class=\"portal-auth-primary\">${primaryForm()}</div>${state.mfa ? \"\" : socialLogin()}</section></div><footer class=\"portal-auth-footer\" hidden><div class=\"portal-auth-footer-grid\"></div></footer></article>`;\n",
+      "after": "    </aside>`;\n    const nextTarget = nextRoute();\n    const nextSuffix = nextTarget ? `&next=${encodeURIComponent(nextTarget)}` : \"\";\n    const authSwitch = `<nav class=\"portal-auth-switch\" aria-label=\"${safe(text.switchLabel)}\"><a href=\"/login?lang=${locale}${nextSuffix}\"${isLogin ? ' aria-current=\"page\"' : \"\"}>${safe(text.login)}</a><a href=\"/register?lang=${locale}${nextSuffix}\"${!isLogin ? ' aria-current=\"page\"' : \"\"}>${safe(text.register)}</a></nav>`;\n    main.innerHTML = `<article class=\"portal-auth-page portal-auth-page--access\"><header class=\"portal-auth-header\"><div class=\"portal-auth-brand\"><span class=\"portal-brand-mark\" aria-hidden=\"true\">${brandMark()}</span><span><strong>TOAN AAS</strong><small>${safe(text.brand)}</small></span></div><nav class=\"portal-auth-locale-nav\" aria-label=\"${safe(text.language)}\">${localeMarkup}</nav><div class=\"portal-auth-header-actions\">${themeToggle()}<a class=\"portal-auth-back\" href=\"/welcome?lang=${locale}\" aria-label=\"${safe(text.back)}\"><span class=\"portal-auth-back-label\">${safe(text.back)}</span><span aria-hidden=\"true\">${icon('<path d=\"M5 12h14M13 6l6 6-6 6\"/>')}</span></a></div></header><div class=\"portal-auth-shell\"><section class=\"portal-auth-intro\"><h1 class=\"portal-title\">${safe(isLogin ? text.loginHeading : text.registerHeading)}</h1><p class=\"portal-description\">${safe(isLogin ? text.loginIntro : text.registerIntro)}</p>${contextMarkup}</section><section class=\"portal-card portal-card-pad portal-auth-card\"><div class=\"portal-auth-card-top\">${authSwitch}</div>${queryNotice()}<div class=\"portal-auth-primary\">${primaryForm()}</div>${state.mfa ? \"\" : socialLogin()}</section></div><footer class=\"portal-auth-footer\" hidden><div class=\"portal-auth-footer-grid\"></div></footer></article>`;\n",
+      "before_sha256": "5f435653fc65f55baf1cd2bb53330f89edbb54a9b9d89f4a49d9bc97e2d87f82",
+      "after_sha256": "8b0903e0e102ac86d6fccbb236460e9d729ee29d831b0ca80b2636ee7533c7a2"
+    },
+    {
+      "id": "portal_auth-6",
+      "file": "static/portal/portal-auth.js",
+      "before": "        toast(text.registeredBody);\n        window.location.assign(`/login?registered=1&lang=${locale}`);\n      } else if (form.dataset.portalAction === \"auth-mfa-login\") {\n",
+      "after": "        toast(text.registeredBody);\n        const nextTarget = typeof nextRoute === \"function\" ? nextRoute() : \"\";\n        window.location.assign(nextTarget ? `/login?registered=1&lang=${locale}&next=${encodeURIComponent(nextTarget)}` : `/login?registered=1&lang=${locale}`);\n      } else if (form.dataset.portalAction === \"auth-mfa-login\") {\n",
+      "before_sha256": "6a41b2ba749dea398c21fdecdef3fe245873456f78552372e02d71db48be6d9b",
+      "after_sha256": "59ff95bd2ce83f31ae41c2ad177eed1ebd4a5628d6de2d5bc0f9c00aaf59aecc"
+    },
+    {
+      "id": "portal_auth-7",
+      "file": "static/portal/portal-auth.js",
+      "before": "    state.connection = connection;\n    render();\n",
+      "after": "    state.connection = connection;\n    state.connectionLoaded = true;\n    render();\n",
+      "before_sha256": "791763372c8f8943fa94b1ee5da4f7b827e14a7d982630ce2d1255e661aeeda5",
+      "after_sha256": "a286c4a4997fd4db33925fe0ceaa95c0fe8d7d7cebed3a8082bbde85bfe9b9b6"
+    },
+    {
+      "id": "portal-0",
+      "file": "static/portal/portal.js",
+      "before": "  let musicWorkspaceDraftSession = \"\";\n  const musicSuggestionSnapshots = new Map();\n",
+      "after": "  let musicWorkspaceDraftSession = \"\";\n  let customerTransientDraftSession = \"\";\n  const musicSuggestionSnapshots = new Map();\n",
+      "before_sha256": "5bfde573c87fb2e2a22f65d2a4af1b84bea9766e6598d18fe671951927c2a938",
+      "after_sha256": "366ce54245469c80d8d92d9d5f3bf91fdf94a52950e06e37defa2933a1b49d47"
+    },
+    {
+      "id": "portal-1",
+      "file": "static/portal/portal.js",
+      "before": "    transientWorkspaceDraftIds.delete(targetRoute);\n  }\n",
+      "after": "    transientWorkspaceDraftIds.delete(targetRoute);\n  }\n\n  function clearAllTransientFormDrafts() {\n    transientFormDrafts.clear();\n    transientWorkspaceDraftIds.clear();\n  }\n\n  function synchronizeCustomerTransientDraftSession(context) {\n    const session = context && context.session;\n    const token = session && session.authenticated === true && typeof session.csrfToken === \"string\" ? session.csrfToken : \"\";\n    const currentPath = normalizePath((context && context.path) || (typeof window !== \"undefined\" && window.location ? window.location.pathname : \"\"));\n    const publicAccessRoute = [\"/login\", \"/register\", \"/password-recovery\", \"/admin/login\"].includes(currentPath);\n    if ((customerTransientDraftSession && token !== customerTransientDraftSession) || (!token && !publicAccessRoute)) {\n      clearAllTransientFormDrafts();\n    }\n    customerTransientDraftSession = token;\n  }\n",
+      "before_sha256": "41fba01b27e70ea1e2d40b17f63628fff66b46f715fbf5d1f95452c56b1d667b",
+      "after_sha256": "85f8b8287364f0f9606f05b9a62d48215eea015272a6c4edc5b5a3965bd212cc"
+    },
+    {
+      "id": "portal-2",
+      "file": "static/portal/portal.js",
+      "before": "\n  function renderAuth(page, context) {\n",
+      "after": "\n  function safeAuthContinuationRoute(value) {\n    if (typeof value !== \"string\") return \"\";\n    const route = value.trim();\n    if (!route || !route.startsWith(\"/\") || route.startsWith(\"//\") || route.includes(\"\\\\\") || /[\\u0000-\\u001f\\u007f]/.test(route) || route.includes(\"#\")) return \"\";\n    const separator = route.indexOf(\"?\");\n    const pathname = separator >= 0 ? route.slice(0, separator) : route;\n    const query = separator >= 0 ? route.slice(separator + 1) : \"\";\n    const normalized = normalizePath(pathname);\n    if (normalized === \"/api\" || normalized.startsWith(\"/api/\")\n      || normalized === \"/internal\" || normalized.startsWith(\"/internal/\")\n      || normalized.includes(\"%\") || normalized.split(\"/\").some((segment) => segment === \".\" || segment === \"..\")\n      || [\"/login\", \"/register\", \"/password-recovery\", \"/onboarding\", \"/admin/login\"].includes(normalized)) return \"\";\n    if (!query) return normalized;\n    const params = new URLSearchParams(query);\n    const entries = Array.from(params.entries());\n    if (entries.length !== 1 || entries[0][0] !== \"lang\" || ![\"vi\", \"en\", \"zh\"].includes(entries[0][1])) return \"\";\n    return `${normalized}?lang=${encodeURIComponent(entries[0][1])}`;\n  }\n\n  function renderAuth(page, context) {\n",
+      "before_sha256": "a8789e9a3aeb0cd73ffaed21041db96016d3d85c8f2fce4278bba8f2d2210d5b",
+      "after_sha256": "84656b81b7ab1cf510da15f550725b3cadc4bc1e16319a010c289a11118f799e"
+    },
+    {
+      "id": "portal-3",
+      "file": "static/portal/portal.js",
+      "before": "\n    const authSwitch = isAdminLogin\n      ? `<div class=\"portal-auth-admin-gate\"><span aria-hidden=\"true\">${portalIcon(ICONS.shield)}</span><span>${safeText(accessText(\"admin.switchLabel\", \"Cổng quản trị và vận hành\"))}</span></div>`\n      : `<nav class=\"portal-auth-switch\" aria-label=\"${safeText(accessText(\"switch.label\", \"Chọn phương thức truy cập\"))}\"><a href=\"/login?lang=${safeText(requestedLocale)}\"${page.path === \"/login\" ? ' aria-current=\"page\"' : \"\"}>${safeText(accessText(\"switch.signIn\", \"Đăng nhập\"))}</a><a href=\"/register?lang=${safeText(requestedLocale)}\"${isRegister ? ' aria-current=\"page\"' : \"\"}>${safeText(accessText(\"switch.register\", \"Tạo tài khoản\"))}</a></nav>`;\n\n",
+      "after": "\n    const authNextTarget = typeof window !== \"undefined\" && window.location\n      ? safeAuthContinuationRoute(new URLSearchParams(window.location.search || \"\").get(\"next\") || \"\")\n      : \"\";\n    const authNextQuery = authNextTarget ? `&next=${safeText(encodeURIComponent(authNextTarget))}` : \"\";\n    const oauthNextHref = (provider) => `/api/v1/auth/oauth/${provider}/start?next=${authNextTarget ? encodeURIComponent(authNextTarget) : \"/dashboard\"}`;\n    const authSwitch = isAdminLogin\n      ? `<div class=\"portal-auth-admin-gate\"><span aria-hidden=\"true\">${portalIcon(ICONS.shield)}</span><span>${safeText(accessText(\"admin.switchLabel\", \"Cổng quản trị và vận hành\"))}</span></div>`\n      : `<nav class=\"portal-auth-switch\" aria-label=\"${safeText(accessText(\"switch.label\", \"Chọn phương thức truy cập\"))}\"><a href=\"/login?lang=${safeText(requestedLocale)}${authNextQuery}\"${page.path === \"/login\" ? ' aria-current=\"page\"' : \"\"}>${safeText(accessText(\"switch.signIn\", \"Đăng nhập\"))}</a><a href=\"/register?lang=${safeText(requestedLocale)}${authNextQuery}\"${isRegister ? ' aria-current=\"page\"' : \"\"}>${safeText(accessText(\"switch.register\", \"Tạo tài khoản\"))}</a></nav>`;\n\n",
+      "before_sha256": "d2d65ceef3f303ef52ccf47761c0f3f47956f0517244402f139a69cfd661b4a9",
+      "after_sha256": "d3c2c83e21b49826b3939c137fe4ba810244eac751e4bdc3d7822b0353852e1f"
+    },
+    {
+      "id": "portal-4",
+      "file": "static/portal/portal.js",
+      "before": "      const googleAnchor = googleEnabled ? `\n          <a class=\"portal-btn-direct-social google\" href=\"/api/v1/auth/oauth/google/start?next=/dashboard\" title=\"Đăng nhập bằng Google\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"><path fill=\"#4285F4\" d=\"M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z\"/><path fill=\"#34A853\" d=\"M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z\"/><path fill=\"#FBBC05\" d=\"M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z\"/><path fill=\"#EA4335\" d=\"M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z\"/></svg>\n",
+      "after": "      const googleAnchor = googleEnabled ? `\n          <a class=\"portal-btn-direct-social google\" href=\"${safeText(oauthNextHref(\"google\"))}\" title=\"Đăng nhập bằng Google\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"><path fill=\"#4285F4\" d=\"M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z\"/><path fill=\"#34A853\" d=\"M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z\"/><path fill=\"#FBBC05\" d=\"M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z\"/><path fill=\"#EA4335\" d=\"M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z\"/></svg>\n",
+      "before_sha256": "4d1738f4f5946f70d1c133c653430dd69ba0b38d1a4df4e415a6bcc38d6994f1",
+      "after_sha256": "573664352b5f8779ef23737c7d1a41c5e5403676eb52f9a94c3fee85854d9416"
+    },
+    {
+      "id": "portal-5",
+      "file": "static/portal/portal.js",
+      "before": "      const appleAnchor = appleEnabled ? `\n          <a class=\"portal-btn-direct-social apple\" href=\"/api/v1/auth/oauth/apple/start?next=/dashboard\" title=\"Đăng nhập bằng Apple ID\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.88-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.76 1 .08 2.03-.49 2.65-1.23\"/></svg>\n",
+      "after": "      const appleAnchor = appleEnabled ? `\n          <a class=\"portal-btn-direct-social apple\" href=\"${safeText(oauthNextHref(\"apple\"))}\" title=\"Đăng nhập bằng Apple ID\">\n            <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.88-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.76 1 .08 2.03-.49 2.65-1.23\"/></svg>\n",
+      "before_sha256": "60b7c5345189f564adf69a753b17b73052bbac7a75c7355eb3903a6a1b73f73f",
+      "after_sha256": "ab60e14ae6d51471a1bf252200d25237d1ed8d2de1156516cda49af567c69e8a"
+    },
+    {
+      "id": "portal-6",
+      "file": "static/portal/portal.js",
+      "before": "\n    // Direct, Prominent 1-Click Social & Bot Login\n    const directSocialLogin = (mfaLoginPending || isAdminLogin) ? \"\" : `\n      <div class=\"portal-direct-social-auth\">\n        <button type=\"button\" class=\"portal-btn-direct-social telegram\" data-portal-action=\"start-telegram-login\" data-portal-route=\"/login\" title=\"Tạo mã bảo mật và mở Bot Telegram @toanaasbot\">\n          <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z\"/></svg>\n",
+      "after": "\n    const directBotDisabled = context.telegramConnection && typeof context.telegramConnection === \"object\" && Object.keys(context.telegramConnection).length > 0 && !telegramConnectionReady(context)\n      ? ` disabled aria-disabled=\"true\"`\n      : \"\";\n    // Direct, Prominent 1-Click Social & Bot Login\n    const directSocialLogin = (mfaLoginPending || isAdminLogin) ? \"\" : `\n      <div class=\"portal-direct-social-auth\">\n        <button type=\"button\" class=\"portal-btn-direct-social telegram\" data-portal-action=\"start-telegram-login\" data-portal-route=\"/login\" title=\"Tạo mã bảo mật và mở Bot Telegram @toanaasbot\"${directBotDisabled}>\n          <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\"><path d=\"m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z\"/></svg>\n",
+      "before_sha256": "8aea009214e6ddf379edcad226589959166cd30258616ebb1ac57f8976950ef8",
+      "after_sha256": "2a5e8bbf3b1c1d1bc17c3480cc96aacc0d629e569ce2475b0a6d4ffe905bb441"
+    },
+    {
+      "id": "portal-7",
+      "file": "static/portal/portal.js",
+      "before": "    synchronizeImageWorkspaceDraftSession(context);\n    const page = resolvePage(context.path);\n",
+      "after": "    synchronizeImageWorkspaceDraftSession(context);\n    synchronizeCustomerTransientDraftSession(context);\n    const page = resolvePage(context.path);\n",
+      "before_sha256": "af76616cda4f4c2d3c37dfb596a2b19c31f1ddd127ff4a5cef6352ad767d51c2",
+      "after_sha256": "67a5aeb658da93af0f18b87770aa92fada1b06c1a88a9554877b231355378edb"
+    },
+    {
+      "id": "portal-8",
+      "file": "static/portal/portal.js",
+      "before": "    clearTransientFormDraft,\n    restoreImageOperationContinuation,\n",
+      "after": "    clearTransientFormDraft,\n    clearAllTransientFormDrafts,\n    restoreImageOperationContinuation,\n",
+      "before_sha256": "d084df9a5ce1cd429fde8d4e4aff3089c28cdb4764a644e9133ee341a0bac39a",
+      "after_sha256": "af02b18b94716a0048c79d38bbf9c9031cb80de33343fd5c47a33445cb262bb7"
+    },
+    {
+      "id": "integration-0",
+      "file": "static/portal/integration.js",
+      "before": "      window.TOANAASPortal.clearTransientFormDraft(\"/wallet/topup\");\n    }\n",
+      "after": "      window.TOANAASPortal.clearTransientFormDraft(\"/wallet/topup\");\n    }\n    if (window.TOANAASPortal && typeof window.TOANAASPortal.clearAllTransientFormDrafts === \"function\") {\n      window.TOANAASPortal.clearAllTransientFormDrafts();\n    }\n",
+      "before_sha256": "46ef4f7c1a3b5f4a0627abf5c8a3a7c8d6e9fd3e872855710ce02fd835296bc7",
+      "after_sha256": "88c1272471e0b1012d71d3d8a4054272e25903059a2461629ee514c60f9da265"
+    },
+    {
+      "id": "integration-1",
+      "file": "static/portal/integration.js",
+      "before": "        // and CSRF credentials.\n        window.location.assign(`/login?registered=1&lang=${publicAuthInterfaceLocale()}`);\n",
+      "after": "        // and CSRF credentials.\n        const nextTarget = requestedPortalRoute();\n        if (nextTarget) {\n          window.location.assign(`/login?registered=1&lang=${publicAuthInterfaceLocale()}&next=${encodeURIComponent(nextTarget)}`);\n          return;\n        }\n        window.location.assign(`/login?registered=1&lang=${publicAuthInterfaceLocale()}`);\n",
+      "before_sha256": "d5e67f6a6f9c7fb5731d9825d56788bc5fb5d383c1f667838354ff4657572f97",
+      "after_sha256": "4bf5aa5c6c989a47366270c260cd099152fb8edb947570cc43b339f6fbe52626"
+    },
+    {
+      "id": "app-0",
+      "file": "app.py",
+      "before": "            return render_portal(page_path, interface_locale=_public_access_interface_locale(request))\n        return RedirectResponse(\"/dashboard\", status_code=307)\n\n",
+      "after": "            return render_portal(page_path, interface_locale=_public_access_interface_locale(request))\n        return RedirectResponse(\n            copyfast_auth._safe_oauth_return_path(request.query_params.get(\"next\")),\n            status_code=307,\n        )\n\n",
+      "before_sha256": "4241ccb7e7da7009425460c8555be592ab7232998e326a912858d6e49d88ebac",
+      "after_sha256": "5303c898a318e22c847fb8534c29b7abb66deceac435ee8008a249d17e008af6"
+    },
+    {
+      "id": "copyfast_auth-0",
+      "file": "copyfast_auth.py",
+      "before": "    candidate = str(value or \"\").strip()\n    if not candidate or not candidate.startswith(\"/\") or candidate.startswith(\"//\") or \"\\\\\" in candidate:\n        return \"/dashboard\"\n",
+      "after": "    candidate = str(value or \"\").strip()\n    if (\n        not candidate\n        or not candidate.startswith(\"/\")\n        or candidate.startswith(\"//\")\n        or \"\\\\\" in candidate\n        or any(ord(ch) < 32 or ord(ch) == 127 for ch in candidate)\n    ):\n        return \"/dashboard\"\n",
+      "before_sha256": "874f42f57e3110d255dd522f161f407edc255ac6b093ee8322d397b504b196d0",
+      "after_sha256": "cbdc454658e33c622df2b9b10a23d9b62e0071f66b34586e50f3d9ee74d9f33d"
+    },
+    {
+      "id": "copyfast_auth-1",
+      "file": "copyfast_auth.py",
+      "before": "    path = parsed.path or \"/dashboard\"\n    # No signed OAuth return needs an encoded path segment. Reject it rather\n    # than relying on a later router's percent-decoding behavior, and keep\n    # exact API/internal roots aligned with the final HTML-shell fence.\n    if (\n        \"%\" in path\n        or path in {\"/api\", \"/internal\"}\n        or path.startswith(\"/api/\")\n        or path.startswith(\"/internal/\")\n    ):\n",
+      "after": "    path = parsed.path or \"/dashboard\"\n    normalized = path.rstrip(\"/\") or \"/\"\n    # No signed OAuth return needs an encoded path segment. Reject it rather\n    # than relying on a later router's percent-decoding behavior, and keep\n    # exact API/internal roots and auth/onboarding loops blocked.\n    if (\n        \"%\" in path\n        or any(segment in {\".\", \"..\"} for segment in normalized.split(\"/\"))\n        or normalized in {\"/api\", \"/internal\", \"/login\", \"/register\", \"/password-recovery\", \"/onboarding\", \"/admin/login\"}\n        or normalized.startswith(\"/api/\")\n        or normalized.startswith(\"/internal/\")\n    ):\n",
+      "before_sha256": "fbee2941a0c18410d40fa2c1d6df3ef348ba3c1622d206f1f1d6c13ab81e4275",
+      "after_sha256": "0909bd5e871847d2c77b86b24b90ad526b89ade55641a30256750e7dd97bb236"
+    }
+  ]
+}

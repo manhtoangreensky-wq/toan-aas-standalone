@@ -8,6 +8,9 @@ import subprocess
 
 import pytest
 
+from tests.helpers.auth_lifecycle_4abc_historical import (
+    auth_lifecycle_4abc_historical_source,
+)
 from tests.helpers.generic_flow_suggestions_confirm_historical import (
     FAIL,
     I18N_FILE,
@@ -39,7 +42,10 @@ def _git_base(rel: str) -> str:
     ],
 )
 def test_restores_exact_base_lf_crlf_and_is_idempotent(rel: str, base_hash: str, curr_hash: str) -> None:
-    cur = (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur = auth_lifecycle_4abc_historical_source(
+        (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n"),
+        rel,
+    )
     base = _git_base(rel)
     assert _sha(cur) == curr_hash
     assert _sha(base) == base_hash
@@ -57,9 +63,9 @@ def test_restores_exact_base_lf_crlf_and_is_idempotent(rel: str, base_hash: str,
 
 
 def test_identity_typeguards_and_fail_closed_mutations() -> None:
-    cur_p = (ROOT / PORTAL_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur_p = auth_lifecycle_4abc_historical_source((ROOT / PORTAL_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n"), PORTAL_FILE)
     cur_i = (ROOT / I18N_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
-    cur_int = (ROOT / INTEGRATION_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur_int = auth_lifecycle_4abc_historical_source((ROOT / INTEGRATION_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n"), INTEGRATION_FILE)
     for foreign in ("static/portal/portal.css", "./static/portal/portal.js", "other.js", ""):
         assert generic_flow_suggestions_confirm_historical_source(cur_p, foreign) is cur_p
         assert generic_flow_suggestions_confirm_historical_source(cur_i, foreign) is cur_i

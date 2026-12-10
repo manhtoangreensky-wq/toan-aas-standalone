@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {authNativeValidationHistoricalSource as inverse} from "./helpers/auth-native-validation-historical.mjs";
+import {authLifecycle4abcHistoricalSource} from "./helpers/auth-lifecycle-4abc-historical.mjs";
 const file = "static/portal/portal-auth.js", base = "b232a63284cb85b89123f836e0177cf4d2d2db7e";
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/auth-native-validation-history.json", import.meta.url), "utf8"));
 const before = execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"}).replace(/\r\n/g, "\n");
-const after = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const after = authLifecycle4abcHistoricalSource(fs.readFileSync(new URL("../" + file, import.meta.url), "utf8").replace(/\r\n/g, "\n"), file);
 const fail = /Unreviewed auth native validation history/;
 test("five records reconstruct actual committed BASE and preserve idempotence", () => {
   assert.equal(fixture.base_sha, base);assert.equal(fixture.records.length, 5);assert.equal(fixture.markers.length, 5);
