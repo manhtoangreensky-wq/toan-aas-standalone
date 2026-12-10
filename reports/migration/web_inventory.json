@@ -10462,6 +10462,7 @@
         "KIEM-THU/PHIEN-MUSIC-SFX-FIXED-RESULT-COPY-20261209.md",
         "KIEM-THU/PHIEN-PDF-COMPRESS-META-20261118.md",
         "KIEM-THU/PHIEN-PDF-SPLIT-META-20261117.md",
+        "KIEM-THU/PHIEN-RESPONSIVE-A11Y-5A-20261210.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
         "KIEM-THU/PHIEN-VOICE-FORM-COPY-20261204.md",
         "KIEM-THU/PHIEN-VOICE-STEPS-NATURAL-20261201.md",
@@ -10476,10 +10477,9 @@
         "app.py",
         "billing.py",
         "bot_to_web_parity_matrix.json",
-        "config.py",
-        "control_status.py"
+        "config.py"
       ],
-      "occurrences": 1295,
+      "occurrences": 1296,
       "provider": "PayOS"
     },
     {
@@ -10732,7 +10732,7 @@
         "copyfast_guide_center.py",
         "copyfast_image_generation_job_bridge.py"
       ],
-      "occurrences": 2552,
+      "occurrences": 2553,
       "provider": "Telegram"
     }
   ],
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 857,
-  "source_files_scanned": 857,
-  "source_fingerprint_sha256": "380ae4cf4d49fdd11e78730a2c1b9e5702f606f8144f05b3b43f6b6cd13a2034",
+  "source_files_discovered": 860,
+  "source_files_scanned": 860,
+  "source_fingerprint_sha256": "85005fc6388e2814ef3f01dd123f207a9ecaf3e6927d19c735e8089c64bb5e55",
   "source_root": "repository-root",
   "ui_path_references": [
     {
