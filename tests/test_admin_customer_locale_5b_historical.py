@@ -160,7 +160,7 @@ def test_handles_non_physical_record_order_and_rejects_overlap(rel: str, monkeyp
         admin_customer_locale_5b_historical_source(f"{sig} X Y", rel)
 
 
-@pytest.mark.parametrize("rel", [PORTAL_FILE, INTEGRATION_FILE])
+@pytest.mark.parametrize("rel", [MODULE_FILE, PORTAL_FILE, INTEGRATION_FILE])
 def test_old_helper_portal_and_integration_positive_and_negative(rel: str) -> None:
     cur = _read_physical(rel)
     base_5b = _git_show(BASE_SHA, rel)

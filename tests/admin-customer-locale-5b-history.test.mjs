@@ -149,8 +149,8 @@ test("altered, missing, partial, duplicate, and mixed EOL image states fail for 
   }
 });
 
-test("positive and negative compatibility through old helper for portal and integration", () => {
-  for (const file of [PORTAL_FILE, INTEGRATION_FILE]) {
+test("positive and negative compatibility through old helper for all three 5b files", () => {
+  for (const file of TARGET_FILES) {
     const base = BASE_BY_FILE.get(file);
     const cur = CUR_BY_FILE.get(file);
     const recs = byFile.get(file);

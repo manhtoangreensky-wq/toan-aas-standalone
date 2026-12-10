@@ -8,9 +8,35 @@ BRANCH=codex/admin-locale-5b
 HEAD_SHA=UNCOMMITTED_CANDIDATE; final source is bound by the Git commit/PR
 TRACKER=standalone Issue689/comment7594600750
 STATUS=BLOCKED_RELEASE_GATES_OPEN; R2_LOCAL_CHECKS_PASSED
-PUSH_GATE=READY
+PUSH_GATE=READY; exact-HEAD provenance binding remains mandatory before push
 
 ## Current CI finding supersedes initial local readiness
+
+Newest run48628775377/HEAD00de3f72 passes DocumentTranslation156,
+then DocumentConvert33checks/32pass/1fail at its immutable151source
+pins: the admin module bypasses5b inverse in the4abc historical adapter.
+Local target151sourcepins reproduces1failure. The original HISTORY-R1
+packet explicitly put delegation after the oldfileguard and limited
+compatibility to portal/integration: coordinator SPEC_MISSING, not a
+worker code failure. Both test-only JS/Python workers are TERMINAL0;
+their exact proposals are integrated. Expanded own tests ran RED on
+the old helpers: JS1fail and Python1fail/2pass. With the exact helper
+call moves, four Node historical files pass70/70, four Python historical
+files pass81/81, and the exact failed Document Convert group passes33/33.
+The other12 151-pin comparator files are covered: filtered run has14
+real selected checks, plus the omitted-name reminder file was run in full
+and passes2/2. Its empty filtered-file marker was not counted as a check.
+Six older Python static-pressure files pass129/129.
+Mechanical proposal replay/reverse restores all four HEAD input files
+exactly; no application/workflow/fixture delta or old assertion/pin change.
+Metadata refresh measures286paths with zero changed rows;32checks pass
+and the same one Windows POSIX-mode check is deselected (Linux unchanged).
+Current operating behavior and original/current comparison have no
+application delta. Existing Tester session remains the independent scope
+record, not a new Project/Issue. Commit only the four test/helper files
+and four bounded documents, then bind/verify Web-only provenance before
+the samePR push. The following findings remain history, not a complete
+CI or release acceptance.
 
 Latest run48624307441 at HEAD18a9bbe1 passed the new5b step in both
 jobs, but presentation(a) failed the Document Translation group:

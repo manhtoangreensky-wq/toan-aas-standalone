@@ -236,6 +236,52 @@ title, and removing that title still throws. All application files have
 zero delta versus18a9bbe1; native evidence is not redundantly rerun.
 These local results do not close CI/artifact/release/live gates.
 
+## CI correction — third-file historical chain coverage
+
+Run48628775377 at HEAD00de3f72 passes the earlier Document Translation
+group, then presentation(a) fails one of33 Document Convert checks:
+the unchanged151-pin comparator sees the physical customer-module hash
+`2acc41c4...` rather than its original `32d7f7a0...`.
+Targeted local `--test-name-pattern='151source pins'` reproduces1fail.
+The existing5b inverse restores that module correctly, but the4abc
+adapter returns on its older target-file guard before reaching the
+new5b inverse. The newer/older readers call through that adapter.
+
+The initial HISTORY-R1 packet explicitly required insertion after the
+old target guard and only requested old-helper coverage for portal/
+integration. This omitted the third5b file: coordinator SPEC_MISSING,
+not a worker code failure. Preserve the original packet as evidence.
+
+Scope amendment, test-only:
+`tests/helpers/auth-lifecycle-4abc-historical.mjs`,
+`tests/helpers/auth_lifecycle_4abc_historical.py`,
+`tests/admin-customer-locale-5b-history.test.mjs`,
+`tests/test_admin_customer_locale_5b_historical.py`.
+Move the existing5b inverse immediately after existing type guards and
+before the old target/empty guard; retain old type-error precedence and
+all old guards/fixture/pins/logic. Extend only the new5b compatibility
+loop/parameter list to include the customer module. No application,
+old assertion, legacy fixture or expected SHA changes.
+
+Impact scan: JS symbol7files/37occurrences; Python7files/31occurrences.
+Independent proposal-only JS/Python capsules may run together; Root
+integrates serially. Prove the expanded own tests RED before helper
+transfer, then GREEN; run the original33check group, affected151-pin
+comparators and existing4abc/generic/native-validation histories.
+CI/artifact/release/live gates remain open;5c stays locked.
+
+Both R1A workers returned TERMINAL0/PATCH_READY. Root first transferred
+only the expanded own test cases: JS1fail; Python1fail/2pass specifically
+on the thirdmodule. Exact helper call moves then yield70Node historical
+passes,81Python historical passes,33/33in the original failed group.
+Other12source-pin files:14actual selected checks passed; one file had
+no matching filtered test name and was rerun fully,2/2passed, so no
+vacuous file-level PASS counts as a source-pin check. Older six Python
+pressure files pass129/129. Every old151-pin SHA/assertion is unchanged.
+Mechanical replay matches worker proposals; reverse restores exact
+00de3f72 contents for all four files. Application/workflow/fixture delta0.
+Metadata/provenance/newCI/release/live remain separate gates.
+
 ## Earlier local gate evidence — not a CI PASS
 
 All exact worker proposals were integrated serially. The final target

@@ -7,7 +7,18 @@ BASE_SHA=bf23f517bf8010f868a49b5581174c6be7c9ec68
 BRANCH=codex/admin-locale-5b
 TRACKER=Issue689/comment7592672437
 STATUS=READY_LOCAL_R2; CORRECTIVE_CI_RELEASE_LIVE_OPEN
-PUSH_GATE=READY
+PUSH_GATE=READY; exact-HEADprovenancebeforepush
+
+NewestCI48628775377:DocumentTranslation156đạt,sauđóDocumentConvert
+33tests/32pass/1failtại151sourcepinsfileadmincustomer. Old4abctargetguard
+trảvềtrước5binversechofilethứba. ĐâySPEC_MISSINGtừphiếuHISTORY-R1của
+Root,khôngphảicodefailworker. HaiworkerJS/PyR1Aterminal0/applyexact,
+4tệptest-helper/own5btestonly;giữapp/fixture/pin/assertions.
+ExpandedtestsREDJS1/Py1fail2pass→GREENNode70/Py81;nguyên33groupđạt.
+12tệppincomparatorkhác:14selectedchecks+2reminderfullđạt,
+khôngtínhmarkerfilekhôngcótestselected.SáuPythonpressure129/129đạt.
+Mechanicalreplay/reversekhớpHEAD4files;metadata286paths0rowchanged/
+32passed1knownWindowsdeselected;chờexactHEADprovenance/CI/live.
 
 Latest: PR881 HEAD18a9bbe1/run48624307441 new5bstep đạt cảa/b;
 presentation(a) DocumentTranslation156tests/155pass/1fail, localtáihiện
