@@ -64,7 +64,7 @@
     {
       "file": "copyfast_auth.py",
       "kind": "add_task",
-      "line": 3741,
+      "line": 3749,
       "target": "_deliver_password_recovery_challenge"
     },
     {
@@ -1859,7 +1859,7 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4881,
+      "line": 4889,
       "operation": "UPDATE",
       "table": "any"
     },
@@ -2297,7 +2297,7 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4056,
+      "line": 4064,
       "operation": "UPDATE",
       "table": "only"
     },
@@ -2477,37 +2477,37 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4703,
+      "line": 4711,
       "operation": "DELETE FROM",
       "table": "telegram_link_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4705,
+      "line": 4713,
       "operation": "INSERT INTO",
       "table": "telegram_link_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4730,
+      "line": 4738,
       "operation": "DELETE FROM",
       "table": "telegram_link_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4969,
+      "line": 4977,
       "operation": "UPDATE",
       "table": "telegram_link_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 5116,
+      "line": 5124,
       "operation": "UPDATE",
       "table": "telegram_link_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 5242,
+      "line": 5250,
       "operation": "UPDATE",
       "table": "telegram_link_codes"
     },
@@ -2519,55 +2519,55 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4557,
+      "line": 4565,
       "operation": "DELETE FROM",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4559,
+      "line": 4567,
       "operation": "INSERT INTO",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4617,
+      "line": 4625,
       "operation": "DELETE FROM",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4647,
+      "line": 4655,
       "operation": "DELETE FROM",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4667,
+      "line": 4675,
       "operation": "DELETE FROM",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4678,
+      "line": 4686,
       "operation": "DELETE FROM",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4908,
+      "line": 4916,
       "operation": "UPDATE",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4929,
+      "line": 4937,
       "operation": "UPDATE",
       "table": "telegram_login_codes"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4947,
+      "line": 4955,
       "operation": "UPDATE",
       "table": "telegram_login_codes"
     },
@@ -2669,7 +2669,7 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3403,
+      "line": 3411,
       "operation": "INSERT INTO",
       "table": "web_account_email_contacts"
     },
@@ -2681,13 +2681,13 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1148,
+      "line": 1156,
       "operation": "INSERT INTO",
       "table": "web_account_oauth_contacts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4010,
+      "line": 4018,
       "operation": "DELETE FROM",
       "table": "web_account_oauth_contacts"
     },
@@ -2705,31 +2705,31 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1645,
+      "line": 1653,
       "operation": "INSERT INTO",
       "table": "web_account_profiles"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2353,
+      "line": 2361,
       "operation": "INSERT INTO",
       "table": "web_account_profiles"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2538,
+      "line": 2546,
       "operation": "INSERT INTO",
       "table": "web_account_profiles"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4073,
+      "line": 4081,
       "operation": "INSERT INTO",
       "table": "web_account_profiles"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4116,
+      "line": 4124,
       "operation": "INSERT INTO",
       "table": "web_account_profiles"
     },
@@ -2801,49 +2801,49 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1639,
+      "line": 1647,
       "operation": "INSERT INTO",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2347,
+      "line": 2355,
       "operation": "INSERT INTO",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2532,
+      "line": 2540,
       "operation": "INSERT INTO",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2953,
+      "line": 2961,
       "operation": "UPDATE",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3841,
+      "line": 3849,
       "operation": "UPDATE",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4069,
+      "line": 4077,
       "operation": "UPDATE",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4213,
+      "line": 4221,
       "operation": "UPDATE",
       "table": "web_accounts"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 5236,
+      "line": 5244,
       "operation": "UPDATE",
       "table": "web_accounts"
     },
@@ -3347,7 +3347,7 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1214,
+      "line": 1222,
       "operation": "INSERT INTO",
       "table": "web_audit_events"
     },
@@ -3401,13 +3401,13 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4820,
+      "line": 4828,
       "operation": "DELETE FROM",
       "table": "web_bridge_callback_nonces"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4824,
+      "line": 4832,
       "operation": "INSERT INTO",
       "table": "web_bridge_callback_nonces"
     },
@@ -4265,37 +4265,37 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3207,
+      "line": 3215,
       "operation": "UPDATE",
       "table": "web_email_verification_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3214,
+      "line": 3222,
       "operation": "INSERT INTO",
       "table": "web_email_verification_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3284,
+      "line": 3292,
       "operation": "UPDATE",
       "table": "web_email_verification_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3309,
-      "operation": "UPDATE",
-      "table": "web_email_verification_challenges"
-    },
-    {
-      "file": "copyfast_auth.py",
-      "line": 3414,
+      "line": 3317,
       "operation": "UPDATE",
       "table": "web_email_verification_challenges"
     },
     {
       "file": "copyfast_auth.py",
       "line": 3422,
+      "operation": "UPDATE",
+      "table": "web_email_verification_challenges"
+    },
+    {
+      "file": "copyfast_auth.py",
+      "line": 3430,
       "operation": "UPDATE",
       "table": "web_email_verification_challenges"
     },
@@ -4307,31 +4307,31 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2279,
+      "line": 2287,
       "operation": "UPDATE",
       "table": "web_external_identities"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2303,
+      "line": 2311,
       "operation": "INSERT INTO",
       "table": "web_external_identities"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2359,
+      "line": 2367,
       "operation": "INSERT INTO",
       "table": "web_external_identities"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2464,
+      "line": 2472,
       "operation": "INSERT INTO",
       "table": "web_external_identities"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4003,
+      "line": 4011,
       "operation": "DELETE FROM",
       "table": "web_external_identities"
     },
@@ -6149,19 +6149,19 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1752,
+      "line": 1760,
       "operation": "DELETE FROM",
       "table": "web_oauth_states"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1754,
+      "line": 1762,
       "operation": "INSERT INTO",
       "table": "web_oauth_states"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1834,
+      "line": 1842,
       "operation": "UPDATE",
       "table": "web_oauth_states"
     },
@@ -6665,37 +6665,37 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3606,
+      "line": 3614,
       "operation": "UPDATE",
       "table": "web_password_recovery_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3623,
+      "line": 3631,
       "operation": "UPDATE",
       "table": "web_password_recovery_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3703,
+      "line": 3711,
       "operation": "UPDATE",
       "table": "web_password_recovery_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3710,
+      "line": 3718,
       "operation": "INSERT INTO",
       "table": "web_password_recovery_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3834,
+      "line": 3842,
       "operation": "UPDATE",
       "table": "web_password_recovery_challenges"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3849,
+      "line": 3857,
       "operation": "UPDATE",
       "table": "web_password_recovery_challenges"
     },
@@ -7061,55 +7061,55 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1242,
+      "line": 1250,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1330,
+      "line": 1338,
       "operation": "INSERT INTO",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 1367,
+      "line": 1375,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2511,
+      "line": 2519,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2666,
+      "line": 2674,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2775,
+      "line": 2783,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 2840,
+      "line": 2848,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 3845,
+      "line": 3853,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 5248,
+      "line": 5256,
       "operation": "UPDATE",
       "table": "web_sessions"
     },
@@ -8940,7 +8940,7 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 897,
+      "line": 905,
       "name": "BOT_USERNAME"
     },
     {
@@ -9820,22 +9820,22 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 908,
+      "line": 916,
       "name": "WEBAPP_LINK_CALLBACK_HMAC_SECRET"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4800,
+      "line": 4808,
       "name": "WEBAPP_LINK_CALLBACK_HMAC_SECRET"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 907,
+      "line": 915,
       "name": "WEBAPP_LINK_CALLBACK_TOKEN"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 4799,
+      "line": 4807,
       "name": "WEBAPP_LINK_CALLBACK_TOKEN"
     },
     {
@@ -10145,12 +10145,12 @@
     },
     {
       "file": "copyfast_auth.py",
-      "line": 929,
+      "line": 937,
       "name": "WEBAPP_TELEGRAM_AUTO_REGISTER_ENABLED"
     },
     {
       "file": "copyfast_auth.py",
-      "line": 922,
+      "line": 930,
       "name": "WEBAPP_TELEGRAM_BOT_LINK_ENABLED"
     },
     {
@@ -10442,6 +10442,7 @@
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
         "KIEM-THU/PHIEN-AUTH-DRAFT-SUBDUB-20261129.md",
+        "KIEM-THU/PHIEN-AUTH-LIFECYCLE-4ABC-20261210.md",
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-REGISTER-FEEDBACK-LOCALE-20261129.md",
@@ -10476,10 +10477,9 @@
         "billing.py",
         "bot_to_web_parity_matrix.json",
         "config.py",
-        "control_status.py",
-        "copyfast_admin_automation.py"
+        "control_status.py"
       ],
-      "occurrences": 1293,
+      "occurrences": 1295,
       "provider": "PayOS"
     },
     {
@@ -10694,6 +10694,7 @@
         "KIEM-THU/DANH-SACH-CASE.md",
         "KIEM-THU/HUONG-DAN-TESTER.md",
         "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
+        "KIEM-THU/PHIEN-AUTH-LIFECYCLE-4ABC-20261210.md",
         "KIEM-THU/PHIEN-AUTH-LOGIN-ERROR-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-MFA-FEEDBACK-LOCALE-20261129.md",
         "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
@@ -10729,10 +10730,9 @@
         "copyfast_governance.py",
         "copyfast_growth_review.py",
         "copyfast_guide_center.py",
-        "copyfast_image_generation_job_bridge.py",
-        "copyfast_image_operations.py"
+        "copyfast_image_generation_job_bridge.py"
       ],
-      "occurrences": 2519,
+      "occurrences": 2552,
       "provider": "Telegram"
     }
   ],
@@ -13017,7 +13017,7 @@
     {
       "endpoint": "email_verification_confirmation_page",
       "file": "copyfast_auth.py",
-      "line": 3345,
+      "line": 3353,
       "methods": [
         "GET"
       ],
@@ -13026,7 +13026,7 @@
     {
       "endpoint": "confirm_email_verification",
       "file": "copyfast_auth.py",
-      "line": 3359,
+      "line": 3367,
       "methods": [
         "POST"
       ],
@@ -14520,7 +14520,7 @@
     {
       "endpoint": "confirm_telegram_link",
       "file": "copyfast_auth.py",
-      "line": 4832,
+      "line": 4840,
       "methods": [
         "POST"
       ],
@@ -14529,7 +14529,7 @@
     {
       "endpoint": "confirm_telegram_link",
       "file": "copyfast_auth.py",
-      "line": 4832,
+      "line": 4840,
       "methods": [
         "POST"
       ],
@@ -14835,7 +14835,7 @@
     {
       "endpoint": "login",
       "file": "copyfast_auth.py",
-      "line": 2561,
+      "line": 2569,
       "methods": [
         "POST"
       ],
@@ -14862,7 +14862,7 @@
     {
       "endpoint": "logout",
       "file": "copyfast_auth.py",
-      "line": 2663,
+      "line": 2671,
       "methods": [
         "POST"
       ],
@@ -14907,7 +14907,7 @@
     {
       "endpoint": "me",
       "file": "copyfast_auth.py",
-      "line": 2673,
+      "line": 2681,
       "methods": [
         "GET"
       ],
@@ -15186,7 +15186,7 @@
     {
       "endpoint": "apple_oauth_callback",
       "file": "copyfast_auth.py",
-      "line": 4489,
+      "line": 4497,
       "methods": [
         "POST"
       ],
@@ -15195,7 +15195,7 @@
     {
       "endpoint": "oauth_callback",
       "file": "copyfast_auth.py",
-      "line": 4466,
+      "line": 4474,
       "methods": [
         "GET"
       ],
@@ -15204,7 +15204,7 @@
     {
       "endpoint": "start_oauth_link",
       "file": "copyfast_auth.py",
-      "line": 4298,
+      "line": 4306,
       "methods": [
         "POST"
       ],
@@ -15213,7 +15213,7 @@
     {
       "endpoint": "start_oauth",
       "file": "copyfast_auth.py",
-      "line": 4316,
+      "line": 4324,
       "methods": [
         "GET"
       ],
@@ -15321,7 +15321,7 @@
     {
       "endpoint": "password_recovery_confirmation_page",
       "file": "copyfast_auth.py",
-      "line": 3754,
+      "line": 3762,
       "methods": [
         "GET"
       ],
@@ -15330,7 +15330,7 @@
     {
       "endpoint": "confirm_password_recovery",
       "file": "copyfast_auth.py",
-      "line": 3768,
+      "line": 3776,
       "methods": [
         "POST"
       ],
@@ -15339,7 +15339,7 @@
     {
       "endpoint": "start_password_recovery",
       "file": "copyfast_auth.py",
-      "line": 3650,
+      "line": 3658,
       "methods": [
         "POST"
       ],
@@ -15852,7 +15852,7 @@
     {
       "endpoint": "update_profile",
       "file": "copyfast_auth.py",
-      "line": 4055,
+      "line": 4063,
       "methods": [
         "POST"
       ],
@@ -15906,7 +15906,7 @@
     {
       "endpoint": "update_interface_locale",
       "file": "copyfast_auth.py",
-      "line": 4091,
+      "line": 4099,
       "methods": [
         "POST"
       ],
@@ -16221,7 +16221,7 @@
     {
       "endpoint": "oauth_providers",
       "file": "copyfast_auth.py",
-      "line": 4262,
+      "line": 4270,
       "methods": [
         "GET"
       ],
@@ -16437,7 +16437,7 @@
     {
       "endpoint": "register",
       "file": "copyfast_auth.py",
-      "line": 2516,
+      "line": 2524,
       "methods": [
         "POST"
       ],
@@ -16725,7 +16725,7 @@
     {
       "endpoint": "start_email_verification",
       "file": "copyfast_auth.py",
-      "line": 3113,
+      "line": 3121,
       "methods": [
         "POST"
       ],
@@ -16734,7 +16734,7 @@
     {
       "endpoint": "security_login_methods",
       "file": "copyfast_auth.py",
-      "line": 2987,
+      "line": 2995,
       "methods": [
         "GET"
       ],
@@ -16743,7 +16743,7 @@
     {
       "endpoint": "unlink_security_oauth",
       "file": "copyfast_auth.py",
-      "line": 3902,
+      "line": 3910,
       "methods": [
         "POST"
       ],
@@ -16752,7 +16752,7 @@
     {
       "endpoint": "change_password",
       "file": "copyfast_auth.py",
-      "line": 2872,
+      "line": 2880,
       "methods": [
         "POST"
       ],
@@ -16761,7 +16761,7 @@
     {
       "endpoint": "security_sessions",
       "file": "copyfast_auth.py",
-      "line": 2687,
+      "line": 2695,
       "methods": [
         "GET"
       ],
@@ -16770,7 +16770,7 @@
     {
       "endpoint": "revoke_security_session",
       "file": "copyfast_auth.py",
-      "line": 2725,
+      "line": 2733,
       "methods": [
         "POST"
       ],
@@ -16779,7 +16779,7 @@
     {
       "endpoint": "revoke_other_security_sessions",
       "file": "copyfast_auth.py",
-      "line": 2808,
+      "line": 2816,
       "methods": [
         "POST"
       ],
@@ -17148,7 +17148,7 @@
     {
       "endpoint": "upgrade_telegram_account",
       "file": "copyfast_auth.py",
-      "line": 4138,
+      "line": 4146,
       "methods": [
         "POST"
       ],
@@ -17157,7 +17157,7 @@
     {
       "endpoint": "telegram_connection_status",
       "file": "copyfast_auth.py",
-      "line": 4268,
+      "line": 4276,
       "methods": [
         "GET"
       ],
@@ -17166,7 +17166,7 @@
     {
       "endpoint": "complete_telegram_link",
       "file": "copyfast_auth.py",
-      "line": 5138,
+      "line": 5146,
       "methods": [
         "POST"
       ],
@@ -17175,7 +17175,7 @@
     {
       "endpoint": "start_telegram_link",
       "file": "copyfast_auth.py",
-      "line": 4686,
+      "line": 4694,
       "methods": [
         "POST"
       ],
@@ -17184,7 +17184,7 @@
     {
       "endpoint": "telegram_link_status",
       "file": "copyfast_auth.py",
-      "line": 4715,
+      "line": 4723,
       "methods": [
         "GET"
       ],
@@ -17193,7 +17193,7 @@
     {
       "endpoint": "complete_telegram_login",
       "file": "copyfast_auth.py",
-      "line": 4634,
+      "line": 4642,
       "methods": [
         "POST"
       ],
@@ -17202,7 +17202,7 @@
     {
       "endpoint": "start_telegram_login",
       "file": "copyfast_auth.py",
-      "line": 4538,
+      "line": 4546,
       "methods": [
         "POST"
       ],
@@ -17211,7 +17211,7 @@
     {
       "endpoint": "telegram_login_status",
       "file": "copyfast_auth.py",
-      "line": 4605,
+      "line": 4613,
       "methods": [
         "GET"
       ],
@@ -18884,39 +18884,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 854,
-  "source_files_scanned": 854,
-  "source_fingerprint_sha256": "4a4c66ed7f51a2ee5ad1b0a715cb94c44ef302c4c01220a9a2fc75002c451ded",
+  "source_files_discovered": 857,
+  "source_files_scanned": 857,
+  "source_fingerprint_sha256": "380ae4cf4d49fdd11e78730a2c1b9e5702f606f8144f05b3b43f6b6cd13a2034",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36556,
+      "line": 36600,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36872,
+      "line": 36916,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36220,
+      "line": 36264,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36469,
+      "line": 36513,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35841,
+      "line": 35885,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36133,
+      "line": 36177,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19156,7 +19156,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37992,
+      "line": 38036,
       "path": "/features"
     },
     {
