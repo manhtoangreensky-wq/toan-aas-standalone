@@ -5,6 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.generic_flow_suggestions_confirm_historical import (
+    generic_flow_suggestions_confirm_historical_source,
+)
+
 FAIL = "Unreviewed Music upload & Copilot history"
 PORTAL_FILE = "static/portal/portal.js"
 I18N_FILE = "static/portal/portal-i18n.js"
@@ -78,6 +82,7 @@ def music_upload_copilot_historical_source(source: str, file: str) -> str:
         raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str):
         raise TypeError(f"{FAIL}: file must be str")
+    source = generic_flow_suggestions_confirm_historical_source(source, file)
     if file not in (PORTAL_FILE, I18N_FILE) or not source:
         return source
     if not _has_active_signal(source, file):

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
+import {genericFlowSuggestionsConfirmHistoricalSource} from './helpers/generic-flow-suggestions-confirm-historical.mjs';
 
 const source=fs.readFileSync('static/portal/portal.js','utf8');
 const catalogue=fs.readFileSync('static/portal/portal-i18n.js','utf8');
@@ -62,5 +63,6 @@ for(const locale of ['vi','en','zh']){
 }
 test('non-Music generic result preserves baseline escaping and visible values',()=>{
   const flow={feature:'video_product',phase:'draft',status:'draft',data:{draft:{available:true,source:'QA & <source>',content:{prompt:'A & B <script>'}}}};
-  assert.equal(runtime('vi').renderCanonicalFlow(flow,'/video/product'),runtime('vi',baseline).renderCanonicalFlow(flow,'/video/product'));
+  const historicalSource=genericFlowSuggestionsConfirmHistoricalSource(source,'static/portal/portal.js');
+  assert.equal(runtime('vi',historicalSource).renderCanonicalFlow(flow,'/video/product'),runtime('vi',baseline).renderCanonicalFlow(flow,'/video/product'));
 });

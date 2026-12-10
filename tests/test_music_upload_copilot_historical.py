@@ -8,6 +8,9 @@ import subprocess
 
 import pytest
 
+from tests.helpers.generic_flow_suggestions_confirm_historical import (
+    generic_flow_suggestions_confirm_historical_source,
+)
 from tests.helpers.music_upload_copilot_historical import (
     FAIL,
     I18N_FILE,
@@ -37,7 +40,10 @@ def _git_base(rel: str) -> str:
     ],
 )
 def test_restores_exact_base_lf_crlf_and_is_idempotent(rel: str, base_hash: str, curr_hash: str) -> None:
-    cur = (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur = generic_flow_suggestions_confirm_historical_source(
+        (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n"),
+        rel,
+    )
     base = _git_base(rel)
     assert _sha(cur) == curr_hash
     assert _sha(base) == base_hash
@@ -55,8 +61,14 @@ def test_restores_exact_base_lf_crlf_and_is_idempotent(rel: str, base_hash: str,
 
 
 def test_identity_typeguards_and_fail_closed_mutations() -> None:
-    cur_p = (ROOT / PORTAL_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
-    cur_i = (ROOT / I18N_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur_p = generic_flow_suggestions_confirm_historical_source(
+        (ROOT / PORTAL_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n"),
+        PORTAL_FILE,
+    )
+    cur_i = generic_flow_suggestions_confirm_historical_source(
+        (ROOT / I18N_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n"),
+        I18N_FILE,
+    )
     for foreign in ("static/portal/integration.js", "./static/portal/portal.js", "other.js", ""):
         assert music_upload_copilot_historical_source(cur_p, foreign) is cur_p
         assert music_upload_copilot_historical_source(cur_i, foreign) is cur_i

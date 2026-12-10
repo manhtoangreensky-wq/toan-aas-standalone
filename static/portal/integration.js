@@ -29342,7 +29342,10 @@
         setActionBusy(action, route, true);
         try {
           const result = await downloadPromptLibraryExport();
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         } finally {
           setActionBusy(action, route, false);
         }
@@ -33232,7 +33235,10 @@
         setActionBusy(action, route, true);
         try {
           const result = await downloadAnalyticsManualCsvExport(reportId, expectedRevision);
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         } finally {
           setActionBusy(action, route, false);
         }
@@ -38421,7 +38427,10 @@
       if (action === "auth-register") {
         if (fields.password !== fields.confirm_password) throw new Error("Xác nhận mật khẩu chưa khớp.");
         const result = await api("/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: fields.email || "", password: fields.password || "", display_name: fields.name || "" }) });
-        toast(result.message);
+        toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         // Registration deliberately does not start a signed session. Keeping
         // both new and existing email responses identical prevents account
         // enumeration; login is the single password flow that issues cookie
@@ -38440,7 +38449,10 @@
         // identifier in browser state after the generic acknowledgement.
         const recoveryForm = document.querySelector('[data-portal-form][data-portal-action="auth-password-recovery-start"]');
         if (recoveryForm && typeof recoveryForm.reset === "function") recoveryForm.reset();
-        toast(result.message);
+        toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         return;
       }
       if (action === "auth-login") {
@@ -38460,7 +38472,10 @@
         if (isAdminLogin && (!result.data || !result.data.account || result.data.account.role !== "admin")) {
           throw new Error("Tài khoản này không có quyền truy cập Admin");
         }
-        toast(result.message);
+        toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         await hydrate();
         const requested = requestedPortalRoute();
         window.location.assign(isAdminLogin ? "/admin" : (requested || "/dashboard"));
@@ -38565,7 +38580,10 @@
         // obtains a fresh server-owned Portal context and remounts all UI.
         applyConfirmedProfileInterfaceLocale(confirmedProfileInterfaceLocale(result));
         await hydrate();
-        toast(result.message);
+        toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         return;
       }
       if (action === "update-interface-locale") {
@@ -38600,7 +38618,10 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email: fields.email || "", password: fields.password || "" })
           });
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
           await hydrate();
         } finally {
           releaseSubmission(submission);
@@ -38643,7 +38664,10 @@
           stopTelegramLinkPolling();
           const result = await api("/auth/telegram/link/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
           merge({ linkFlow: { status: result.status || "awaiting_confirm", message: result.message, data: result.data || {} }, linkStatus: { linked: false } });
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
           scheduleTelegramLinkPolling();
         } finally {
           releaseSubmission(submission);
@@ -39874,7 +39898,10 @@
           };
           merge({ paymentFlow: nextFlow });
           schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
           checkoutUrl = safePayosCheckout(result.data && result.data.checkout_url);
           if (!checkoutUrl) throw new Error("PayOS trả về liên kết thanh toán không an toàn.");
           if (checkoutWindow) checkoutWindow.location.href = checkoutUrl;
@@ -39898,7 +39925,10 @@
           const nextFlow = { status: (result.data && result.data.status) || result.status || "guarded", message: result.message, data: result.data || {} };
           merge({ paymentFlow: nextFlow });
           schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         } finally {
           setActionBusy(action, route, false);
         }
@@ -39911,7 +39941,10 @@
         const nextFlow = { status: (result.data && result.data.status) || result.status || "guarded", message: result.message, data: result.data || {} };
         merge({ paymentFlow: nextFlow });
         schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);
-        toast(result.message);
+        toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         return;
       }
       if (action === "wallet-refresh") {
@@ -39958,7 +39991,10 @@
         }
         try {
           const result = await api("/support/tickets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subject, detail: detailText, idempotency_key: submission.key }) });
-          toast(result.message);
+          toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
           window.location.assign("/tickets");
         } finally {
           releaseSubmission(submission);
@@ -39984,7 +40020,7 @@
         const initialFingerprint = featureFingerprint({ ...priorFeatureFlow(route).input, ...fields, phase: featurePhase });
         featureSubmission = acquireSubmission(draftScope, initialFingerprint);
         if (!featureSubmission) {
-          toast("Yêu cầu feature đang được gửi. Vui lòng chờ phản hồi canonical.", "error");
+          toast(genericFeatureFeedbackText("Yêu cầu feature đang được gửi. Vui lòng chờ phản hồi canonical."), "error");
           return;
         }
         setActionBusy(action, route, true);
@@ -40006,7 +40042,10 @@
         const estimateAvailable = featurePhase === "estimate" && estimateCanAdvanceToConfirm(result.data && result.data.estimate);
         const webQuoteReceipt = estimateAvailable && validWebQuoteReceipt(result.data && result.data.web_quote_receipt)
           ? String(result.data.web_quote_receipt) : "";
-        toast(result.message);
+        toast(
+          genericFeatureFeedbackText(result.message),
+          ["failed", "failed_no_charge", "error", "guarded"].includes(result.status) ? "error" : undefined
+        );
         merge({
           pageStates: { ...(base().pageStates || {}), [route]: result.status },
           featureFlows: {
@@ -40026,7 +40065,7 @@
         });
         return;
       }
-      toast("Thao tác này đang chờ adapter canonical được xác minh.", "error");
+      toast(genericFeatureFeedbackText("Thao tác này đang chờ adapter canonical được xác minh."), "error");
     } catch (error) {
       if ((action === "payment-create" || action === "payment-lookup") && error && error.payload) {
         const payload = error.payload;
@@ -40056,13 +40095,33 @@
       }
       const editorialError = (action === "music-direction-preset-compose" || action === "sfx-cue-sheet-compose") ? musicSfxEditorialErrorText(action, error) : null;
       const errorMessage = editorialError || (["media-workspace-filter","media-workspace-filter-clear","media-audio-filter","media-audio-filter-clear","media-collection-create","media-collection-update","media-collection-archive","media-collection-restore","media-collection-duplicate","media-collection-restore-version","media-collection-compose","media-item-attach","media-item-update","media-item-detach","media-audio-operation-handoff"].includes(action) ? mediaWorkspaceErrorText(error) : null) || (error && error.payload && error.payload.message) || (error && error.message) || "Yêu cầu chưa được xác nhận.";
-      toast(action === "audio-hub-review-pack-compose" ? audioHubReviewFeedbackText(errorMessage, "review.error", "Chưa thể rà soát bộ sưu tập. Hãy thử lại.") : action === "publish-review-pack-compose" ? publishReviewPackFeedbackText(errorMessage, "feedback.error") : (["campaign-calendar-filter", "campaign-calendar-month", "campaign-calendar-refresh"].includes(action) ? campaignCalendarFeedbackText(errorMessage) : (["voice-studio-filter", "voice-studio-filter-clear", "voice-studio-page", "voice-studio-refresh", "voice-vault-create", "voice-vault-update", "voice-vault-archive", "voice-vault-restore", "voice-vault-duplicate", "voice-vault-restore-version", "voice-vault-compose", "voice-script-create", "voice-script-update", "voice-script-archive", "voice-script-restore", "voice-script-duplicate", "voice-script-restore-version", "voice-script-cue-sheet"].includes(action) ? voiceStudioActionFeedbackText(action, errorMessage) : errorMessage)), "error");
+      toast(action === "audio-hub-review-pack-compose" ? audioHubReviewFeedbackText(errorMessage, "review.error", "Chưa thể rà soát bộ sưu tập. Hãy thử lại.") : action === "publish-review-pack-compose" ? publishReviewPackFeedbackText(errorMessage, "feedback.error") : (["campaign-calendar-filter", "campaign-calendar-month", "campaign-calendar-refresh"].includes(action) ? campaignCalendarFeedbackText(errorMessage) : (["voice-studio-filter", "voice-studio-filter-clear", "voice-studio-page", "voice-studio-refresh", "voice-vault-create", "voice-vault-update", "voice-vault-archive", "voice-vault-restore", "voice-vault-duplicate", "voice-vault-restore-version", "voice-vault-compose", "voice-script-create", "voice-script-update", "voice-script-archive", "voice-script-restore", "voice-script-duplicate", "voice-script-restore-version", "voice-script-cue-sheet"].includes(action) ? voiceStudioActionFeedbackText(action, errorMessage) : (["feature-draft", "feature-estimate", "feature-confirm"].includes(action) ? genericFeatureFeedbackText(errorMessage) : errorMessage))), "error");
     } finally {
       if (featureSubmission) {
         releaseSubmission(featureSubmission);
         setActionBusy(action, route, false);
       }
     }
+  }
+
+  const GENERIC_FEATURE_FEEDBACK_KEYS = Object.freeze({
+    "Tính năng này chưa có mapping bridge an toàn.": "feedback.unmapped",
+    "Workflow này chưa có adapter tạo job canonical được phê duyệt. Web chỉ cho draft và estimate.": "feedback.confirmDisabled",
+    "Tệp nguồn đã thay đổi. Hãy estimate lại trước khi xác nhận để Core Bridge kiểm tra đúng input.": "feedback.filesChanged",
+    "Yêu cầu feature đang được gửi. Vui lòng chờ phản hồi canonical.": "feedback.inFlight",
+    "Thông tin đã thay đổi hoặc chưa có estimate canonical hợp lệ. Hãy ước tính lại trước khi xác nhận.": "feedback.staleEstimate",
+    "Yêu cầu đang được bảo vệ.": "feedback.guardedFallback",
+    "Thao tác này đang chờ adapter canonical được xác minh.": "feedback.actionPending",
+    "Yêu cầu chưa được xác nhận.": "feedback.unconfirmedFallback"
+  });
+  function genericFeatureFeedbackText(value) {
+    const text = String(value || "").trim();
+    if (!Object.prototype.hasOwnProperty.call(GENERIC_FEATURE_FEEDBACK_KEYS, text)) return value;
+    const key = "genericUi." + GENERIC_FEATURE_FEEDBACK_KEYS[text];
+    const i18n = typeof window !== "undefined" ? window.TOANAASI18n : null;
+    if (!i18n || typeof i18n.t !== "function") return text;
+    const translated = i18n.t(key);
+    return typeof translated === "string" && translated && translated !== key ? translated : value;
   }
 
   function synchronizeScriptToScreenEpisodeFields(target) {

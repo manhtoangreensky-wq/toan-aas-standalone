@@ -176,9 +176,9 @@ def music_planning_copy_historical_source(source: str, file: str) -> str:
     if not isinstance(source, str) or not isinstance(file, str):
         raise TypeError("source and file must be strings")
     norm_file = posixpath.normpath(file.replace("\\", "/"))
+    source = music_upload_copilot_historical_source(source, norm_file)
     if norm_file != _I18N_FILE:
         return source
-    source = music_upload_copilot_historical_source(source, norm_file)
     lines = _split_lines_keep_eol(source)
     replacements: list[tuple[int, int, str]] = []
     for owner, records in _ROWS_BY_OWNER.items():

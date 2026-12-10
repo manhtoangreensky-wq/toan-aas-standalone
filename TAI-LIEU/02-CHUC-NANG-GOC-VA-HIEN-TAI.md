@@ -1,10 +1,20 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Music upload & Copilot `2c` — đối chiếu trước PR, 09/12/2026
+## Generic flow, suggestions & confirm `3a/3b/3c` — đối chiếu trước PR, 10/12/2026
 
-Nguồn: `docs/superpowers/specs/2026-12-09-music-upload-copilot.md` và đối chiếu trực tiếp `static/portal/portal.js` & `static/portal/portal-i18n.js`.
+Nguồn: `docs/superpowers/specs/2026-12-10-generic-flow-suggestions-confirm.md` và đối chiếu trực tiếp `static/portal/portal.js`, `static/portal/portal-i18n.js`, `static/portal/integration.js`.
 
-| Hạng mục | Trên `main` `282d00e4` (`2b3`) | Ứng viên `2c` (chưa deploy) |
+| Hạng mục | Trên `main` `9426407e` (`2c`) | Ứng viên `3a/3b/3c` (chưa deploy) |
+|---|---|---|
+| `3a` Flow, payload, form/notes & workspace chung | Nhiều nhãn `statusMessage`, `resultLabel`, `renderCanonicalValue`, `renderCanonicalFlow`, `renderWorkspace`, `renderNotes` còn tiếng Việt cứng pha từ kỹ thuật (`canonical`, `core bridge`, `payload`, `adapter`, `capability`, `backend`) | Dùng `197` khóa `genericUi.*` `VI/EN/ZH`, bảo toàn `flow.message`/reason/source, HTML escaping và giữ nguyên layout/copy của `/documents/*`, `/image/{edit,background-cleanup,brand-overlay,storyboard-grid,resize,history}`, `/features/image` |
+| `3b` Suggestions (`renderCanonicalSuggestions`, apply/copy draft) | Nhãn chọn, badge, nút hành động và toast điền/chép gợi ý còn tiếng Việt thô pha thuật ngữ nội bộ | Bản địa hóa `VI/EN/ZH` giữ nguyên tên/prompt/mood/tempo từ server, không tự chọn thay khách, khớp `test_light_canonical_suggestions_keep_generated_text_readable` |
+| `3c` Confirm, tracking `/jobs/{id}` & phản hồi lỗi | `integration.js` gọi `toast(flowMessage)` luôn mức thành công kể cả khi `status` là `failed` / `failed_no_charge` / `error` / `guarded` và trả thông báo thô | Phân mức `"error"` (`.portal-toast--warning[role="alert"]`), chuẩn hóa qua `genericFeatureFeedbackText`, bảo toàn validation/quote receipt/feature gate và kiểm tra khớp `/jobs/{id}` |
+
+## Music upload & Copilot `2c` — đã phát hành ở PR #877 (`9426407e`), 10/12/2026
+
+Nguồn: `docs/superpowers/specs/2026-12-09-music-upload-copilot.md` và `docs/reports/music-upload-copilot-release-20261210.md`.
+
+| Hạng mục | Trên `main` `282d00e4` (`2b3`) | Đã phát hành ở PR #877 (`9426407e`) |
 |---|---|---|
 | `/music/upload` trạng thái & ghi chú | Còn chuỗi hardcoded VI trong `portal.js` khi fallback/guarded/draft/upload disabled | Dùng `63` khóa `musicUploadUi.*` `VI/EN/ZH`, giữ khóa input tệp khi upload chưa bật và cho lưu nháp scalar qua `/api/v1/workspace/drafts` |
 | Copilot route chào & chip nhạc | Chứa route chết `/music/direction` ở chip nhạc | Trỏ tới route thật `/music`, `/media-workspace/music-directions`, `/music/sfx` (mọi đích HTTP `200`) |

@@ -219,7 +219,7 @@ function reverseGroup(source, records, checkSignal, auth) {
 export function voiceStudioActionFeedbackHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") throw new TypeError("source and file must be strings");
   const normFile = file.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
-  if (normFile === INTEGRATION_FILE) return reverseGroup(source, AUTHORITY.integrationRecords, hasIntegrationSignal, AUTHORITY);
+  if (normFile === INTEGRATION_FILE) return reverseGroup(musicPlanningCopyHistoricalSource(source, normFile), AUTHORITY.integrationRecords, hasIntegrationSignal, AUTHORITY);
   if (normFile === I18N_FILE) return reverseGroup(musicPlanningCopyHistoricalSource(source, normFile), AUTHORITY.i18nRecords, hasI18nSignal, AUTHORITY);
   return source;
 }

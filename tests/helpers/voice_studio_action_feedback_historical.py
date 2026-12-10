@@ -239,7 +239,7 @@ def voice_studio_action_feedback_historical_source(source: str, file: str) -> st
     if norm_file not in (_INTEGRATION_FILE, _I18N_FILE):
         return source
     fx = _load_fixture()
-    if norm_file == _I18N_FILE:
+    if norm_file in (_I18N_FILE, _INTEGRATION_FILE):
         source = music_planning_copy_historical_source(source, norm_file)
     if not _has_owned_signal(source, norm_file, fx):
         return source

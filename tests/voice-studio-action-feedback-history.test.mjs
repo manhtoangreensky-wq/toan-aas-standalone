@@ -64,7 +64,10 @@ const baseIntegration = gitShowBase(INT_FILE);
 const baseI18n = gitShowBase(I18N_FILE);
 const candidateIntegration = applyForward(baseIntegration, intRecords);
 const candidateI18n = applyForward(baseI18n, i18nRecords);
-const physicalIntegration = fs.readFileSync(path.join(REPO_ROOT, INT_FILE), "utf8");
+const physicalIntegration = musicPlanningCopyHistoricalSource(
+  fs.readFileSync(path.join(REPO_ROOT, INT_FILE), "utf8"),
+  INT_FILE,
+);
 const physicalI18n = musicPlanningCopyHistoricalSource(
   fs.readFileSync(path.join(REPO_ROOT, I18N_FILE), "utf8"),
   I18N_FILE,

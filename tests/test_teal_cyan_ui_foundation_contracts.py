@@ -1191,7 +1191,13 @@ def test_light_canonical_suggestions_keep_generated_text_readable() -> None:
     )
 
     assert '<article class="portal-suggestion-card">' in PORTAL_CLIENT
-    assert '<strong>${safeText(String(item.name || `Gợi ý ${index + 1}`))}</strong>' in PORTAL_CLIENT
+    assert (
+        '<strong>${safeText(String(item.name || `Gợi ý ${index + 1}`))}</strong>' in PORTAL_CLIENT
+        or (
+            'uiText("genericUi.suggestion.defaultName", `Gợi ý ${index + 1}`' in PORTAL_CLIENT
+            and '<strong>${safeText(String(itemName))}</strong>' in PORTAL_CLIENT
+        )
+    )
     assert '<div class="portal-result-text">${safeText(prompt)}</div>' in PORTAL_CLIENT
     assert ".portal-suggestion-card-head strong" in PORTAL_CATALOGUE
     assert ".portal-result-text" in PORTAL_CATALOGUE
