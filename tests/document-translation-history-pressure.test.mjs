@@ -5,11 +5,12 @@ import {execFileSync} from "node:child_process";
 import {documentTranslationHistoricalSource as sourceHistory, documentTranslationHistoricalSnapshot as snapshotHistory}
   from "./helpers/document-translation-copy-historical.mjs";
 import {documentTranslationRuntime} from "./helpers/document-translation-runtime.mjs";
+import { adminCustomerLocale5bHistoricalSource } from "./helpers/admin-customer-locale-5b-historical.mjs";
 
 const fixture = JSON.parse(fs.readFileSync("tests/fixtures/document-translation-copy-history.json", "utf8"));
 const base = "70a8fe9fd96005e034e5923588ddc6f63961340a";
 const files = ["static/portal/portal.js", "static/portal/portal-i18n.js", "static/portal/portal-theme.css"];
-const current = Object.fromEntries(files.map(file => [file, fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n")]));
+const current = Object.fromEntries(files.map(file => [file, adminCustomerLocale5bHistoricalSource(fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n"), file)]));
 const previous = Object.fromEntries(files.map(file => [file, execFileSync("git", ["show", base + ":" + file],
   {encoding: "utf8", maxBuffer: 30e6}).replace(/\r\n/g, "\n")]));
 for (const file of files) {

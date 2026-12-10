@@ -9,6 +9,14 @@ TRACKER=Issue689/comment7592672437
 STATUS=READY_LOCAL_R2; CORRECTIVE_CI_RELEASE_LIVE_OPEN
 PUSH_GATE=READY
 
+Latest: PR881 HEAD18a9bbe1/run48624307441 new5bstep đạt cảa/b;
+presentation(a) DocumentTranslation156tests/155pass/1fail, localtáihiện
+đúng. Chỉđầuđọccurrentcủatestpressurecầninverse5btrướckỳvọngtitlecũ.
+Antigravitydocpressure-R1đãtrả/applyexact;156/156GREEN,history8/8GREEN.
+MechanicalreversekhớpHEADtest;missingtitlevẫnbịtừchối;appdelta0.
+Giữassertion/BASE/fixture/pin;metadata/provenancephảirefreshtrướcpush.
+CI/deploy/livecònmở;khôngnhậnlocalGREENlàpháthành.
+
 CI48617498161 new5bstep đạt cảa/b nhưng partitionb lỗi246ca whole-state
 equality ImageComposer. Root tái hiện tệp cũ258/12pass/246fail:3default
 customerownkeys bị thêm ngoài familycustomer. Đây là hồi quy mới;AC4
@@ -31,7 +39,7 @@ CorrectiveCI/merge/deploy/live vẫn mở, không nhận localGREEN là CIđạt
 | AC5B-05 | Dữ liệu directory và hai trạng thái modal tồn tại sau mount | Finalnative12tổ hợp có hàng dữ liệu thật,detail và dialogopenclose/đúngtarget;24PNG hợp lệ |
 | AC5B-06 | Validator/API/quyền/khóa/thu hồi phiên giữ hành vi | 6 Python module contracts và 27 API/360 tests đạt; dữ liệu thử riêng |
 | AC5B-07 | Phép so lịch sử không thay hash/kỳ vọng cũ | Final33Node gồm6history5b+2old4abc;18Python đạt;25record inverse khôi phục BASE cả3appfile; downstream24 đạt sau nativeentry |
-| AC5B-08 | Review, CI/artifact, merge/deploy/runtime/live có bằng chứng | Chưa mở PR; không đánh dấu hoàn tất |
+| AC5B-08 | Review, CI/artifact, merge/deploy/runtime/live có bằng chứng | PR881draft;readerRED155/1→GREEN156/156vàhistory8/8;chờcorrectiveCI/artifact/merge/deploy/live |
 | AC5B-09 | Modal chỉ nhắm khách hiện hành; reset phiên đóng modal và CRM trả muộn không ghi đè | Currentness5đạt; inverseapptrongRAM gây5fail; reviewC0/I0/M0 |
 | AC5B-10 | Fixed role “Vai trò khác” dịch trong EN/ZH, raw role và nhãn tùy ý giữ nguyên | Bổ sung regression trongmodule6Node;inverse mapping làm1testRED;unknownlabelescapegiữ |
 | AC5B-11 | Danh sách Web tải được khi không có kết nối Bot; không tải hai lần khi có kết nối | NativeRED15s→final12actualflowsGREEN;3Nodebranchtestsbridgefalse/true,signed/null,sibling/invalid;không đổi API |

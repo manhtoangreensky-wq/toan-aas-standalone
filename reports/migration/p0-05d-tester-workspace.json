@@ -3478,9 +3478,9 @@
     },
     {
       "path": "tests/document-translation-history-pressure.test.mjs",
-      "lines": 80,
-      "bytes": 4795,
-      "sha256": "5bdb975a56af30c1ed389da322efb802401cba280bd3cc2dbe67a331146a7949"
+      "lines": 81,
+      "bytes": 4947,
+      "sha256": "fd3e438dd8aa8a045e9d0776f575201f97dfad54aa069512c58b3254bfead9e6"
     },
     {
       "path": "tests/fixtures/auth-login-error-history.json",

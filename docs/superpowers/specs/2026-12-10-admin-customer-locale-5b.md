@@ -205,6 +205,37 @@ zero diff. Fixture remains25records, new LF SHA256
 `1822ef6188106c35ca6059f1532846ee35e39f00309f7311b224d67c4b1d6e40`.
 AC4's local gate is restored; CI/release/live are not yet accepted.
 
+## CI correction — raw historical title reader
+
+Run48624307441 on HEAD18a9bbe1 passed the new5b step in both jobs,
+then presentation(a) failed one of156 Document Translation checks.
+Local exact command reproduces155pass/1fail at
+`document-translation-history-pressure.test.mjs:47`: its direct raw
+`current` reader expects the old adjacent title lines before the newer
+customer title override. The historical-source chain already reverses
+5b correctly; this direct precondition bypasses that chain.
+
+Allowlist amendment: only the input reader/import in
+`tests/document-translation-history-pressure.test.mjs` may invoke the
+existing checksum-pinned `adminCustomerLocale5bHistoricalSource`.
+Keep every old assertion, test name, count, BASE, fixture, checksum and
+mutation case byte-for-byte. Do not change application source or weaken
+the missing/altered/duplicate record rejection. Antigravity docpressure-R1
+must return the bounded exact replacements; Root verifies the same156
+checks and the5b historical adapter gates before one corrective push.
+AC6/AC7 stay open; no merge/deploy. This is a new compatibility-reader
+finding, not a second failure of the corrected bootstrap scope criterion.
+
+Docpressure-R1 returned two replacements and Root applied them exactly:
+one helper import and wrapping the `current` reader only. The exact
+two-file group now passes156/156;5b/4abc histories pass8/8.
+Mechanical reversal restores the18a9bbe1 test byte-for-byte, including
+every assertion/BASE/fixture/mutation case. In RAM the raw reader still
+reproduces the failed precondition, the adapted reader exposes the old
+title, and removing that title still throws. All application files have
+zero delta versus18a9bbe1; native evidence is not redundantly rerun.
+These local results do not close CI/artifact/release/live gates.
+
 ## Earlier local gate evidence — not a CI PASS
 
 All exact worker proposals were integrated serially. The final target

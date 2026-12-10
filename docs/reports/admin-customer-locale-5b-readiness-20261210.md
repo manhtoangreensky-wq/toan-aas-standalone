@@ -12,6 +12,35 @@ PUSH_GATE=READY
 
 ## Current CI finding supersedes initial local readiness
 
+Latest run48624307441 at HEAD18a9bbe1 passed the new5b step in both
+jobs, but presentation(a) failed the Document Translation group:
+156tests/155pass/1fail, reproduced by the same local two-file command.
+The direct raw `current` input reader in
+`tests/document-translation-history-pressure.test.mjs` bypasses the new
+5b inverse before checking an older contiguous title postimage.
+The allowlist is amended only for that test's import/input reader.
+Old assertions, BASE, fixture/checksum/mutation cases and all application
+files remain protected. Antigravity docpressure-R1 returned two exact
+replacements, now integrated. The same156checks pass156/156, and the
+5b/4abc history group passes8/8. Mechanical reverse restores the HEAD
+test exactly; the raw-reader precondition still fails, the adapted reader
+passes and the missing-title mutation remains rejected. Application
+delta versus18a9bbe1 is zero. Corrective source push gate is READY after
+metadata/provenance refresh; no native rerun is required solely for
+this test-input correction.
+Earlier scope-R2 evidence below remains valid, not a full CI acceptance.
+
+Corrective reader metadata refresh retains286pathidentities and changes
+exactly one measured row: the allowlisted pressure test,81lines/4947LF
+bytes/SHA256fd3e438dd8aa8a045e9d0776f575201f97dfad54aa069512c58b3254bfead9e6.
+The metadata suite passes32withoneknownWindowsPOSIX-mode deselected.
+Read-only overlap scan across historical fixtures finds only the two
+Document Translation title/description postimages newly interrupted by
+5b, both in the same fixture; no additional affected fixture was found.
+Current operating behavior and original/current feature comparison have
+no new application delta for this amendment. Tester uses the existing
+session and sameIssue689; no new Project/Issue or login is required.
+
 PR881 HEAD `ec3d03b41bb0e494d03feffdb133c00a34b02b21`,
 run48617498161: the new5b step passed in both jobs, but presentationb
 failed246 existing composer state-equality cases. The old results test
