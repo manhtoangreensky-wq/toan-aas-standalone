@@ -1,10 +1,21 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Auth continuation, provider surface & lifecycle `4a/4b/4c` — đối chiếu trước PR, 10/12/2026
+## Responsive & Accessibility `5a` — đối chiếu trước PR, 10/12/2026
 
-Nguồn: `docs/superpowers/specs/2026-12-10-auth-lifecycle-4abc.md` và đối chiếu trực tiếp `app.py`, `copyfast_auth.py`, `static/portal/portal-auth.js`, `static/portal/portal.js`, `static/portal/integration.js`.
+Nguồn: `docs/superpowers/specs/2026-12-10-responsive-a11y-5a.md` và đo thực nghiệm Headless Chrome CDP trên `static/portal/portal-theme.css`.
 
-| Hạng mục | Trên `main` `70f6fe12` (`3abc`) | Ứng viên `4a/4b/4c` (chưa deploy) |
+| Hạng mục | Trên `main` `3cdbb6a8` (`4abc`) | Ứng viên `5a` (chưa deploy) |
+|---|---|---|
+| Dark Landing active locale contrast | `.portal-landing-locale-link[aria-current="true"]` dùng `#14b8a6` trên nền tối (`4.10–4.42:1 < 4.5` WCAG AA) | Dùng `--portal-teal-dark-ink` trên `--portal-teal-dark-soft` cho `:hover/:focus-visible/[aria-current="true"]` (`>= 4.5:1` trên `VI/EN/ZH`) |
+| Mobile Landing brand & Desktop nav | `<= 420px` `.portal-landing-brand` cao `38px < 44px`; `>= 1241px` `.portal-landing-nav-links` rớt 2 dòng ở `1440px` (`vi`) | `min-height: 44px` tại `<= 420px`; `white-space: nowrap` & thu gọn gap/padding tại `>= 1241px` giữ 1 dòng không tràn ngang (`0` wrap) |
+| Scrollcontainers `07B1` & mobile `/dashboard` | Desktop giữ 1 cuộn `.portal-workspace` bên phải, nhưng mobile `/dashboard` `320/390` bị `.portal-sr-only` thoát ra `<html>` tạo 2 thanh cuộn (`1221/700`, `1050/844`) | `position: relative` trên `.portal-workspace` khóa `.portal-sr-only`, `html.scrollHeight === viewportHeight`, giữ 1 cuộn duy nhất |
+| Account dropdown light/dark & `kbd` | `.portal-user-dropdown-logout` cao `40–41px` với `#f87171` trên trắng (`2.69:1`) và hover `#5eead4` (`1.45:1`); `Ctrl K` gãy dòng | `min-height: 44px`, dùng `--portal-danger`/`--portal-ink`/`--portal-control-hover` (`6.47–13.90:1`), outline focus rõ và `kbd` nowrap |
+
+## Auth continuation, provider surface & lifecycle `4a/4b/4c` — đã phát hành ở PR #879 (`3cdbb6a8`), 10/12/2026
+
+Nguồn: `docs/superpowers/specs/2026-12-10-auth-lifecycle-4abc.md` và `docs/reports/auth-lifecycle-4abc-release-20261210.md`.
+
+| Hạng mục | Trên `main` `70f6fe12` (`3abc`) | Đã phát hành ở PR #879 (`3cdbb6a8`) |
 |---|---|---|
 | `4a` Auth continuation & safe-return | Đã đăng nhập mở `/login` luôn bị đẩy cứng về `/dashboard`; `portal-auth.js` và `portal.js` hardcode `?next=/dashboard` trên OAuth anchors, tab `/login`/`/register` và sau `auth-register`; `_safe_oauth_return_path` chưa kiểm tra ASCII control chars / `.` / `..` / trailing-slash auth routes | Giữ `next` hợp lệ xuyên suốt OAuth, tab chuyển, đăng ký -> đăng nhập và redirect khi đã có phiên; khóa an toàn control chars, traversal và auth/onboarding loops |
 | `4b` Server-driven provider surface | `portal-auth.js` chỉ render Google/Apple và nút Telegram Bot (không hiện GitHub/Telegram OIDC dù bật từ server và không phản ánh trạng thái `ready === false` của Bot) | Chỉ hiện OAuth providers khi `enabled === true` (gồm `google`, `apple`, `github`, `telegram` OIDC với nhãn tự nhiên `VI/EN/ZH`); tách biệt rõ Telegram OIDC với Telegram Bot và disable Bot khi server báo chưa sẵn sàng |
