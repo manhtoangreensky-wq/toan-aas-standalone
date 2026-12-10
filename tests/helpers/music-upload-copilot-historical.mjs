@@ -2,6 +2,10 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import {
+  genericFlowSuggestionsConfirmHistoricalSnapshot,
+  genericFlowSuggestionsConfirmHistoricalSource,
+} from "./generic-flow-suggestions-confirm-historical.mjs";
 
 const FAIL = "Unreviewed Music upload & Copilot history";
 const PORTAL_FILE = "static/portal/portal.js";
@@ -92,6 +96,7 @@ function hasActiveSignal(source, file) {
 export function musicUploadCopilotHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
+  source = genericFlowSuggestionsConfirmHistoricalSource(source, file);
   if ((file !== PORTAL_FILE && file !== I18N_FILE) || source.length === 0) return source;
   if (!hasActiveSignal(source, file)) return source;
 
@@ -162,6 +167,7 @@ export function musicUploadCopilotHistoricalSnapshot(entries, locale) {
   if (!Array.isArray(entries)) throw new TypeError(`${FAIL}: entries must be an array`);
   if (typeof locale !== "string") throw new TypeError(`${FAIL}: locale must be a string`);
   if (!LOCALES.includes(locale)) throw new RangeError(`${FAIL}: unsupported locale ${locale}`);
+  entries = genericFlowSuggestionsConfirmHistoricalSnapshot(entries, locale);
 
   for (const entry of entries) {
     const key = Array.isArray(entry)

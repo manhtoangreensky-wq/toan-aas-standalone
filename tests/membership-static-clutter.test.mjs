@@ -139,6 +139,7 @@ function withoutLaterFixedCopy(html) {
   // Origin-aware tests assert the locale; preserve strict historical parity
   // for every byte except these exact approved family labels.
   html=html.replace(/(<span class="portal-billing-catalog-family">)(?:Gói dịch vụ|Service packages|服务套餐)(<\/span>)/g,'$1__MEMBERSHIP_FAMILY__$2');
+  html=html.replace(/<div><h2>(?:Dữ liệu canonical chỉ đọc|Dữ liệu chỉ đọc|Read-only data|只读数据)<\/h2><p>(?:Portal đang hiển thị dữ liệu bot đã được role-check; mọi thay đổi vẫn cần adapter, confirmation, CSRF và audit riêng\.|Bạn đang xem dữ liệu đã được kiểm tra quyền; mọi thay đổi cần thao tác xác nhận riêng\.|You are viewing permission-checked data; edits require separate confirmation steps\.|您正在查看已校验权限的数据；任何修改均需单独提交与确认。)<\/p><\/div>/g,'<div><h2>__READ_ONLY_STATUS_TITLE__</h2><p>__READ_ONLY_STATUS_BODY__</p></div>');
   const start=html.indexOf('<div class="portal-callout portal-callout--info" style="margin-bottom:16px;');
   const end=html.indexOf('<div class="portal-status-grid">',start);
   assert.ok(start>=0&&end>start);

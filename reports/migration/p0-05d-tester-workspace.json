@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-09T17:09:43.011Z",
+  "local_files_refreshed_at": "2026-12-10T00:51:50.209Z",
   "local_files_refresh_scope": "VOICE-UPLOAD-SELECTION-COPY-05:286 measured paths; all277prior path identities and root/archive/upstream facts retained.2appinsertions,18oldinputhookfiles/42records; rawRED6/12 to51PASS; JSpressure8/Pypressure10/oldJS70/oldPy68 disjointPASS; adjacentNode447/Py53/snapshot7 separately recorded, unnecessaryNode recount disclosed. NativeCONTROLLED_RENDER_STATE_ONLY actual36cases12PNG,not actualupload/provider/E2E/authproof. PriorFLOW04session/release archived exact; PR848SubDub retained. CI/merge/Webdeploy/signedProductionUI/wholeGoal remain open.",
   "prior_voice_library_natural_verification_session": {
     "id": "VOICE-NATURAL-LIBRARY-02",
@@ -2467,9 +2467,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2675,
-      "bytes": 272133,
-      "sha256": "6ec521eb8f5ecc4bebf062245c745ea50685ddfa4a8233af3104a8f38997b259"
+      "lines": 2680,
+      "bytes": 273525,
+      "sha256": "eca779d6e8be71aa933963ec691f78d2f8c843e281008feab81cac06c67c7e48"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2653,15 +2653,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5458,
-      "bytes": 406463,
-      "sha256": "c64e2d8e531792901cb29cbd9dddc0e9727f9d1fd3799443e70341c5aea2fa70"
+      "lines": 5462,
+      "bytes": 407721,
+      "sha256": "f96ffa03488bdf70b652ffab3259d6b43948d9311f76ca47141c9a9230d85c4f"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4132,
-      "bytes": 359354,
-      "sha256": "53a1b4d81c38b799ee50bebf59914bfb377f8e912ecb42f62683b37b22b537bb"
+      "lines": 4142,
+      "bytes": 361130,
+      "sha256": "47ecaeaf76f7ed108080d2bf8dad3f209fae2965283bc3932255db6c34e1079f"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3289,9 +3289,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40322,
-      "bytes": 2539089,
-      "sha256": "7a83409cf3dc763bdd8c23b760af1273f4b0e06794bb22304d7ff119cfffb228"
+      "lines": 40381,
+      "bytes": 2542783,
+      "sha256": "edcde4cb0dad88fbfe16b9a1bee01ddd46e23678d5c1fa6ccce3f416615786a0"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -3301,9 +3301,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26725,
-      "bytes": 2863983,
-      "sha256": "6641bc465c2b4abc0a1df462c86f88c3e5a0a1c6ec350eaabf757be89eb8b1a3"
+      "lines": 26928,
+      "bytes": 2893886,
+      "sha256": "9853fe987fcab5ef39c38933e72aab339bf0a49a2984786da0803f19eccc4478"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3313,9 +3313,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 43781,
-      "bytes": 4579559,
-      "sha256": "f33241449143d7e635ebc44c276c4de8e1014cc6c845688634b1381c54d01ed2"
+      "lines": 43807,
+      "bytes": 4586953,
+      "sha256": "f20ea358e90bb9666bf3e104a2d305117dafb3557f36d00df6568201876fa551"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",

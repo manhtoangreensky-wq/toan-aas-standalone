@@ -1,9 +1,14 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## Generic `3a/3b/3c` — cùng Issue689
+
+Phiên `PHIEN-GENERIC-FLOW-SUGGESTIONS-CONFIRM-20261210.md`, ID `GENERIC-FLOW-SUGGESTIONS-CONFIRM-3ABC`.
+GFC-01..02: `portal-i18n.js` thêm `197` khóa `genericUi.*` cân bằng `VI/EN/ZH` trước `verifyEqualKeysets()`, không cắt khối hậu ảnh cuối tệp; `portal.js` (`3a` flow/payload/notes/form/result/workspace) dùng `uiText("genericUi.*", ...)` bảo toàn `flow.message`/reason/source, HTML escaping và giữ byte-identical ở `/documents/*`, `/image/{edit,background-cleanup,brand-overlay,storyboard-grid,resize,history}`, `/features/image`; GFC-03..04: `3b`/`3c` suggestions, confirm, tracking `/jobs/{id}` và `integration.js` tách `severity="error"` (`.portal-toast--warning[role="alert"]`) khi `status` thuộc `failed`/`failed_no_charge`/`error`/`guarded` — Chrome cô lập (`9/9` route, `3/3` luồng `vi/en/zh` trên `/video/product`, `0` console/page/HTTP error); GFC-05..06H: giữ engine/wallet/CI scripts, adapter `generic-flow-suggestions-confirm-historical` (`42` records, `197` rows) đạt `179/179` sweep, `356/356` critical Web App, `158/158` route-engine, `160/160` realtime/auth, `110/110` Node shared/3abc/reconnect; GFC-07 (CI/deploy/live) theo dõi trên PR kế tiếp.
+
 ## Music `2c` — cùng Issue689
 
 Phiên `PHIEN-MUSIC-UPLOAD-COPILOT-20261209.md`, ID `MUSIC-UPLOAD-COPILOT-2C`.
-MUC-01..02: `portal-i18n.js` thêm `154` khóa `VI/EN/ZH` (`63` `musicUploadUi.*` + `91` `assistantReply.*`) và dùng `localizedNumber(balanceXu)`; `/music/upload` sạch chữ kỹ thuật, khóa chọn tệp khi upload tắt, lưu bản nháp `POST /api/v1/workspace/drafts` `200` trên Chrome cô lập (`12/12` tổ hợp); MUC-03..04: Copilot bỏ route chết `/music/direction` (thay bằng `/music`, `/media-workspace/music-directions`, `/music/sfx`), `3` locale × (`8` welcome + `11` chip + free-text fallback) `0` rò VI/khẳng định sai/tự chuyển trang, `21/21` route `200`, `blocked: {}`; MUC-05..06H: giữ engine/route, adapter `music-upload-copilot-historical` đạt `177/177` sweep (`presentation-a/b`, `partition`, voice, `2c`), `57/57` Node `2c`, `32/32` Python historical/contrast; MUC-07 (CI/deploy/live) theo dõi trên PR kế tiếp.
+MUC-01..02: `portal-i18n.js` thêm `154` khóa `VI/EN/ZH` (`63` `musicUploadUi.*` + `91` `assistantReply.*`) và dùng `localizedNumber(balanceXu)`; `/music/upload` sạch chữ kỹ thuật, khóa chọn tệp khi upload tắt, lưu bản nháp `POST /api/v1/workspace/drafts` `200` trên Chrome cô lập (`12/12` tổ hợp); MUC-03..04: Copilot bỏ route chết `/music/direction` (thay bằng `/music`, `/media-workspace/music-directions`, `/music/sfx`), `3` locale × (`8` welcome + `11` chip + free-text fallback) `0` rò VI/khẳng định sai/tự chuyển trang, `21/21` route `200`, `blocked: {}`; MUC-05..06H: giữ engine/route, adapter `music-upload-copilot-historical` đạt `177/177` sweep (`presentation-a/b`, `partition`, voice, `2c`), `57/57` Node `2c`, `32/32` Python historical/contrast; MUC-07: ĐÃ PHÁT HÀNH PR #877 (`9426407e`, PR CI `48358874292` / Main CI `48400477817` `4/4` PASS `570/570` PNG, VPS `48408685815` active, SHA `portal.js` & `portal-i18n.js` khớp).
 
 ## Music `2b3` — cùng Issue689
 

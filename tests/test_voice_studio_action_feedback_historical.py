@@ -127,7 +127,10 @@ def _verify_physical_source(phys: str, cand: str, base: str, rel_path: str) -> N
 
 def test_physical_source_matches_candidate_and_inverses_to_base() -> None:
     _, base_int, base_i18n, cand_int, cand_i18n = _load_state()
-    phys_int = (ROOT / INTEGRATION_FILE).read_bytes().decode("utf-8")
+    phys_int = music_hist(
+        (ROOT / INTEGRATION_FILE).read_bytes().decode("utf-8"),
+        INTEGRATION_FILE,
+    )
     phys_i18n = music_hist(
         (ROOT / I18N_FILE).read_bytes().decode("utf-8"),
         I18N_FILE,

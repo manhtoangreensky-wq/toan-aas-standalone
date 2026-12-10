@@ -1,0 +1,1532 @@
+{
+  "spec_id": "GENERIC-FLOW-SUGGESTIONS-CONFIRM-3ABC",
+  "base_sha": "9426407e23116ff9159b6ffa881d194ef348e348",
+  "portal_base_lf_sha256": "f33241449143d7e635ebc44c276c4de8e1014cc6c845688634b1381c54d01ed2",
+  "portal_curr_lf_sha256": "f20ea358e90bb9666bf3e104a2d305117dafb3557f36d00df6568201876fa551",
+  "i18n_base_lf_sha256": "6641bc465c2b4abc0a1df462c86f88c3e5a0a1c6ec350eaabf757be89eb8b1a3",
+  "i18n_curr_lf_sha256": "9853fe987fcab5ef39c38933e72aab339bf0a49a2984786da0803f19eccc4478",
+  "integration_base_lf_sha256": "7a83409cf3dc763bdd8c23b760af1273f4b0e06794bb22304d7ff119cfffb228",
+  "integration_curr_lf_sha256": "edcde4cb0dad88fbfe16b9a1bee01ddd46e23678d5c1fa6ccce3f416615786a0",
+  "records": [
+    {
+      "id": "portal-00",
+      "file": "static/portal/portal.js",
+      "before": "    }\n    if (status === \"ready\") return { icon: \"✓\", title: uiText(\"chrome.statusReadyTitle\", \"Giao diện đã sẵn sàng\"), text: uiText(\"chrome.statusReadyBody\", \"Chỉ các chức năng đã được máy chủ xác nhận cho phiên hiện tại mới được bật.\") };\n    if (status === \"empty\") return { icon: \"○\", title: \"Chưa có dữ liệu để hiển thị\", text: \"Portal không tự tạo job, số dư, file hay output. Dữ liệu chỉ xuất hiện sau phản hồi từ Engine Web hoặc integration đã được cấp quyền.\" };\n    if (status === \"error\" || status === \"failed\") return { icon: \"!\", title: \"Chưa thể xác thực trạng thái\", text: \"Không có thao tác fallback hay giả lập. Hãy đợi Engine Web hoặc integration trả trạng thái an toàn.\" };\n    if (status === \"queued\" || status === \"processing\") return { icon: \"◌\", title: \"Job đang được điều phối\", text: \"Chỉ engine đã được xác minh mới có thể chuyển job sang completed.\" };\n    if (status === \"draft\" || status === \"awaiting_confirm\") return { icon: \"◇\", title: \"Bản nháp chờ luồng xác nhận\", text: \"Authoring Web đã lưu brief; engine phải estimate trước khi người dùng xác nhận tạo job.\" };\n    if (status === \"completed\") return { icon: \"✓\", title: \"Output đã hoàn tất\", text: \"Output cần được backend xác thực file, ownership và URL ký tạm thời trước khi mở tải xuống.\" };\n    if (status === \"failed_no_charge\") return { icon: \"!\", title: \"Job thất bại · chưa trừ Xu\", text: \"Bot canonical xác nhận không có charge; Admin có thể retry sau khi Bot kiểm tra lại điều kiện.\" };\n    if (status === \"cancelled\") return { icon: \"—\", title: \"Yêu cầu đã hủy\", text: \"Browser chỉ hiển thị trạng thái canonical; không suy đoán charge, refund hoặc delivery.\" };\n    if (status === \"refunded\") return { icon: \"↺\", title: \"Hoàn Xu đã được ghi nhận\", text: \"Ledger canonical của bot quyết định số tiền hoàn và trạng thái cuối cùng.\" };\n    if (status === \"read_only\") return { icon: \"i\", title: \"Dữ liệu canonical chỉ đọc\", text: \"Portal đang hiển thị dữ liệu bot đã được role-check; mọi thay đổi vẫn cần adapter, confirmation, CSRF và audit riêng.\" };\n    if (status === \"disabled\") return { icon: \"—\", title: \"Tính năng đang tạm khóa\", text: \"Trạng thái maintenance/freeze phải được bridge quản lý; browser không thể tự bật lại.\" };\n    const isAdmin = page.access === \"admin\" && !serverAuthorizesAdminRoute(context, page.routePath || page.path);\n    const webWorkspaceReady = [\"dashboard\", \"project-center\", \"project-detail\", \"project-packages\", \"campaign-planner\", \"campaign-detail\", \"workspace-drafts\", \"asset-vault\", \"memory-notes\", \"memory-reminders\", \"prompt-library\", \"prompt-library-detail\", \"free-prompt-gallery\", \"content-studio\", \"content-studio-detail\", \"channel-strategy\", \"channel-strategy-detail\", \"content-handoff\", \"content-handoff-detail\", \"content-handoff-admin\", \"partner-crm\", \"consultation-crm-intake\", \"partner-crm-detail\", \"partner-crm-manager\", \"content-prompt-pack\", \"publish-review-pack\", \"autopost-hub\", \"contextual-ad-prompt\", \"trend-research\", \"quick-image-planner\", \"image-prompt-composer\", \"video-prompt-planner\", \"cinematic-concept\", \"image-motion-planner\", \"reference-format-planner\", \"storyboard-composer\", \"voice-direction-composer\", \"voice-studio\", \"voice-studio-detail\", \"media-workspace\", \"media-workspace-detail\", \"audio-hub\", \"audio-hub-detail\", \"music-prompt-composer\", \"music-direction-presets\", \"chat-workspace\", \"chat-workspace-detail\", \"pdf-split\", \"pdf-merge\", \"pdf-optimize\", \"image-to-pdf\", \"pdf-to-word\", \"image-ocr\", \"pdf-ocr\", \"pdf-ocr-to-word\", \"image-resize\", \"image-enhance\", \"image-brand-overlay\"].includes(page.layout)\n      && context.session && context.session.authenticated === true;\n    if (webWorkspaceReady) return { icon: \"✓\", title: \"Web Workspace độc lập đã sẵn sàng\", text: \"Project, Studio Document, bản nháp và planning Web-owned không cần Telegram hoặc Bot bridge. Các integration bên ngoài vẫn được cấp riêng theo capability.\" };\n    const feature = page.type === \"feature\" ? featureKeyForPage(page, context) : \"\";\n    const planningAvailable = Boolean(\n",
+      "after": "    }\n    if (status === \"ready\") return { icon: \"✓\", title: uiText(\"chrome.statusReadyTitle\", \"Giao diện đã sẵn sàng\"), text: uiText(\"chrome.statusReadyBody\", \"Chỉ các chức năng đã được máy chủ xác nhận cho phiên hiện tại mới được bật.\") };\n    if (status === \"empty\") return { icon: \"○\", title: uiText(\"genericUi.state.empty.title\", \"Chưa có dữ liệu để hiển thị\"), text: uiText(\"genericUi.state.empty.body\", \"Portal không tự tạo job, số dư, file hay output. Dữ liệu chỉ xuất hiện sau phản hồi từ Engine Web hoặc integration đã được cấp quyền.\") };\n    if (status === \"error\" || status === \"failed\") return { icon: \"!\", title: uiText(\"genericUi.state.error.title\", \"Chưa thể xác thực trạng thái\"), text: uiText(\"genericUi.state.error.body\", \"Không có thao tác fallback hay giả lập. Hãy đợi Engine Web hoặc integration trả trạng thái an toàn.\") };\n    if (status === \"queued\" || status === \"processing\") return { icon: \"◌\", title: uiText(\"genericUi.state.queued.title\", \"Job đang được điều phối\"), text: uiText(\"genericUi.state.queued.body\", \"Chỉ engine đã được xác minh mới có thể chuyển job sang completed.\") };\n    if (status === \"draft\" || status === \"awaiting_confirm\") return { icon: \"◇\", title: uiText(\"genericUi.state.draft.title\", \"Bản nháp chờ luồng xác nhận\"), text: uiText(\"genericUi.state.draft.body\", \"Authoring Web đã lưu brief; engine phải estimate trước khi người dùng xác nhận tạo job.\") };\n    if (status === \"completed\") return { icon: \"✓\", title: uiText(\"genericUi.state.completed.title\", \"Output đã hoàn tất\"), text: uiText(\"genericUi.state.completed.body\", \"Output cần được backend xác thực file, ownership và URL ký tạm thời trước khi mở tải xuống.\") };\n    if (status === \"failed_no_charge\") return { icon: \"!\", title: uiText(\"genericUi.state.failed_no_charge.title\", \"Job thất bại · chưa trừ Xu\"), text: uiText(\"genericUi.state.failed_no_charge.body\", \"Bot canonical xác nhận không có charge; Admin có thể retry sau khi Bot kiểm tra lại điều kiện.\") };\n    if (status === \"cancelled\") return { icon: \"—\", title: uiText(\"genericUi.state.cancelled.title\", \"Yêu cầu đã hủy\"), text: uiText(\"genericUi.state.cancelled.body\", \"Browser chỉ hiển thị trạng thái canonical; không suy đoán charge, refund hoặc delivery.\") };\n    if (status === \"refunded\") return { icon: \"↺\", title: uiText(\"genericUi.state.refunded.title\", \"Hoàn Xu đã được ghi nhận\"), text: uiText(\"genericUi.state.refunded.body\", \"Ledger canonical của bot quyết định số tiền hoàn và trạng thái cuối cùng.\") };\n    const preserveLegacyReadOnly = String((page && (page.routePath || page.path)) || \"\").split(\"?\")[0] === \"/features/image\";\n    if (status === \"read_only\") return preserveLegacyReadOnly ? { icon: \"i\", title: \"Dữ liệu canonical chỉ đọc\", text: \"Portal đang hiển thị dữ liệu bot đã được role-check; mọi thay đổi vẫn cần adapter, confirmation, CSRF và audit riêng.\" } : { icon: \"i\", title: uiText(\"genericUi.state.read_only.title\", \"Dữ liệu canonical chỉ đọc\"), text: uiText(\"genericUi.state.read_only.body\", \"Portal đang hiển thị dữ liệu bot đã được role-check; mọi thay đổi vẫn cần adapter, confirmation, CSRF và audit riêng.\") };\n    if (status === \"disabled\") return { icon: \"—\", title: uiText(\"genericUi.state.disabled.title\", \"Tính năng đang tạm khóa\"), text: uiText(\"genericUi.state.disabled.body\", \"Trạng thái maintenance/freeze phải được bridge quản lý; browser không thể tự bật lại.\") };\n    const isAdmin = page.access === \"admin\" && !serverAuthorizesAdminRoute(context, page.routePath || page.path);\n    const webWorkspaceReady = [\"dashboard\", \"project-center\", \"project-detail\", \"project-packages\", \"campaign-planner\", \"campaign-detail\", \"workspace-drafts\", \"asset-vault\", \"memory-notes\", \"memory-reminders\", \"prompt-library\", \"prompt-library-detail\", \"free-prompt-gallery\", \"content-studio\", \"content-studio-detail\", \"channel-strategy\", \"channel-strategy-detail\", \"content-handoff\", \"content-handoff-detail\", \"content-handoff-admin\", \"partner-crm\", \"consultation-crm-intake\", \"partner-crm-detail\", \"partner-crm-manager\", \"content-prompt-pack\", \"publish-review-pack\", \"autopost-hub\", \"contextual-ad-prompt\", \"trend-research\", \"quick-image-planner\", \"image-prompt-composer\", \"video-prompt-planner\", \"cinematic-concept\", \"image-motion-planner\", \"reference-format-planner\", \"storyboard-composer\", \"voice-direction-composer\", \"voice-studio\", \"voice-studio-detail\", \"media-workspace\", \"media-workspace-detail\", \"audio-hub\", \"audio-hub-detail\", \"music-prompt-composer\", \"music-direction-presets\", \"chat-workspace\", \"chat-workspace-detail\", \"pdf-split\", \"pdf-merge\", \"pdf-optimize\", \"image-to-pdf\", \"pdf-to-word\", \"image-ocr\", \"pdf-ocr\", \"pdf-ocr-to-word\", \"image-resize\", \"image-enhance\", \"image-brand-overlay\"].includes(page.layout)\n      && context.session && context.session.authenticated === true;\n    if (webWorkspaceReady) return { icon: \"✓\", title: uiText(\"genericUi.state.webWorkspaceReady.title\", \"Web Workspace độc lập đã sẵn sàng\"), text: uiText(\"genericUi.state.webWorkspaceReady.body\", \"Project, Studio Document, bản nháp và planning Web-owned không cần Telegram hoặc Bot bridge. Các integration bên ngoài vẫn được cấp riêng theo capability.\") };\n    const feature = page.type === \"feature\" ? featureKeyForPage(page, context) : \"\";\n    const planningAvailable = Boolean(\n",
+      "before_sha256": "6e59ea981d3e7e4959e54363fee626d0990988fa07833418656a74848ef09f72",
+      "after_sha256": "a0e46822280204c056ab836c93d3bf127914dd7f6568c61d4745bb399a075a73"
+    },
+    {
+      "id": "portal-01",
+      "file": "static/portal/portal.js",
+      "before": "      && Array.isArray(context.workspaceDraftFeatures) && context.workspaceDraftFeatures.includes(feature)\n    );\n    if (planningAvailable) return { icon: \"◇\", title: \"Web Studio đã sẵn sàng; engine vẫn được bảo vệ\", text: \"Bạn có thể soạn và lưu brief Web ngay. Estimate, charge, job và output chỉ bật sau khi Engine Web hoặc integration đã được cấp capability riêng.\" };\n    return { icon: \"⌁\", title: isAdmin ? \"Khu vực quản trị cần quyền máy chủ\" : \"Engine Web chưa được bật\", text: isAdmin ? \"Server cần xác nhận signed admin session trước khi hiển thị dữ liệu hoặc thao tác ERP.\" : \"Shell chỉ cho phép authoring đã được cấp quyền. Provider, wallet, PayOS và job không được gọi trực tiếp tại đây.\" };\n  }\n\n",
+      "after": "      && Array.isArray(context.workspaceDraftFeatures) && context.workspaceDraftFeatures.includes(feature)\n    );\n    if (planningAvailable) return { icon: \"◇\", title: uiText(\"genericUi.state.planningAvailable.title\", \"Web Studio đã sẵn sàng; engine vẫn được bảo vệ\"), text: uiText(\"genericUi.state.planningAvailable.body\", \"Bạn có thể soạn và lưu brief Web ngay. Estimate, charge, job và output chỉ bật sau khi Engine Web hoặc integration đã được cấp capability riêng.\") };\n    return { icon: \"⌁\", title: isAdmin ? uiText(\"genericUi.state.adminLocked.title\", \"Khu vực quản trị cần quyền máy chủ\") : uiText(\"genericUi.state.engineUnavailable.title\", \"Engine Web chưa được bật\"), text: isAdmin ? uiText(\"genericUi.state.adminLocked.body\", \"Server cần xác nhận signed admin session trước khi hiển thị dữ liệu hoặc thao tác ERP.\") : uiText(\"genericUi.state.engineUnavailable.body\", \"Shell chỉ cho phép authoring đã được cấp quyền. Provider, wallet, PayOS và job không được gọi trực tiếp tại đây.\") };\n  }\n\n",
+      "before_sha256": "639200e1c8dfb86d694cdb88eb37526e38fae3b953f30a70b73ddd9a3bdef724",
+      "after_sha256": "78c2e446b313f21a7f87240129abf892a676b3c1e24f1cc9d64eea6179c9f677"
+    },
+    {
+      "id": "portal-02",
+      "file": "static/portal/portal.js",
+      "before": "          ? [campaignText(\"detail.routeBody\", \"Chi tiết và trạng thái chỉ thuộc kế hoạch của tài khoản hiện tại.\"), campaignText(\"detail.safetyBody\", \"Mọi thay đổi đều giữ kiểm tra phiên, quyền sở hữu, phiên bản và nhật ký.\"), campaignText(\"detail.noOutput\", \"Không tự đăng bài, gọi nhà cung cấp, tạo tác vụ, thanh toán hoặc đầu ra.\")]\n          : null;\n    const notes = audioNotes || campaignNotes || (Array.isArray(noteLabels.notes) && noteLabels.notes.length\n      ? noteLabels.notes\n      : (page.notes && page.notes.length ? page.notes : [\"Trạng thái bên ngoài chỉ được dùng sau khi backend kiểm tra quyền sở hữu và capability.\"]));\n    const integrationTitle = isAudioWorkspace ? audioWorkspaceText(\"notes.integrationTitle\", \"Trạng thái tích hợp\") : isCampaign ? campaignText(\"notes.integrationTitle\", \"Trạng thái kế hoạch\") : (typeof noteLabels.integrationTitle === \"string\" ? noteLabels.integrationTitle : \"Trạng thái tích hợp\");\n    const safetyTitle = isAudioWorkspace ? audioWorkspaceText(\"notes.safetyTitle\", \"Nguyên tắc an toàn\") : isCampaign ? campaignText(\"notes.safetyTitle\", \"Nguyên tắc an toàn\") : (typeof noteLabels.safetyTitle === \"string\" ? noteLabels.safetyTitle : \"Nguyên tắc an toàn\");\n    return `<div class=\"portal-panel-list\">${notes.map((note, index) => `<div class=\"portal-panel-row\"><span class=\"portal-panel-row-icon\" aria-hidden=\"true\">${portalIcon(index ? ICONS.security : ICONS.legal)}</span><div><strong>${safeText(index ? safetyTitle : integrationTitle)}</strong><span>${safeText(note)}</span></div></div>`).join(\"\")}</div>`;\n  }\n",
+      "after": "          ? [campaignText(\"detail.routeBody\", \"Chi tiết và trạng thái chỉ thuộc kế hoạch của tài khoản hiện tại.\"), campaignText(\"detail.safetyBody\", \"Mọi thay đổi đều giữ kiểm tra phiên, quyền sở hữu, phiên bản và nhật ký.\"), campaignText(\"detail.noOutput\", \"Không tự đăng bài, gọi nhà cung cấp, tạo tác vụ, thanh toán hoặc đầu ra.\")]\n          : null;\n    const preserveLegacyNotes = Boolean(\n      (page && (page.type === \"document-operation\" || page.type === \"storyboard-grid\"))\n      || /^\\/image\\/(?:edit|background-cleanup|brand-overlay|storyboard-grid|resize|history)(?:\\/|$)/.test(route)\n      || /^\\/documents\\/(?!translate(?:\\/|$))/.test(route)\n    );\n    const notes = audioNotes || campaignNotes || (Array.isArray(noteLabels.notes) && noteLabels.notes.length\n      ? noteLabels.notes\n      : (page.notes && page.notes.length ? page.notes : [preserveLegacyNotes ? \"Trạng thái bên ngoài chỉ được dùng sau khi backend kiểm tra quyền sở hữu và capability.\" : uiText(\"genericUi.notes.defaultBody\", \"Trạng thái bên ngoài chỉ được dùng sau khi backend kiểm tra quyền sở hữu và capability.\")]));\n    const integrationTitle = isAudioWorkspace ? audioWorkspaceText(\"notes.integrationTitle\", \"Trạng thái tích hợp\") : isCampaign ? campaignText(\"notes.integrationTitle\", \"Trạng thái kế hoạch\") : (typeof noteLabels.integrationTitle === \"string\" ? noteLabels.integrationTitle : (preserveLegacyNotes ? \"Trạng thái tích hợp\" : uiText(\"genericUi.notes.integrationTitle\", \"Trạng thái tích hợp\")));\n    const safetyTitle = isAudioWorkspace ? audioWorkspaceText(\"notes.safetyTitle\", \"Nguyên tắc an toàn\") : isCampaign ? campaignText(\"notes.safetyTitle\", \"Nguyên tắc an toàn\") : (typeof noteLabels.safetyTitle === \"string\" ? noteLabels.safetyTitle : (preserveLegacyNotes ? \"Nguyên tắc an toàn\" : uiText(\"genericUi.notes.safetyTitle\", \"Nguyên tắc an toàn\")));\n    return `<div class=\"portal-panel-list\">${notes.map((note, index) => `<div class=\"portal-panel-row\"><span class=\"portal-panel-row-icon\" aria-hidden=\"true\">${portalIcon(index ? ICONS.security : ICONS.legal)}</span><div><strong>${safeText(index ? safetyTitle : integrationTitle)}</strong><span>${safeText(note)}</span></div></div>`).join(\"\")}</div>`;\n  }\n",
+      "before_sha256": "354b2c389e0321215792dc512a148c213def0e08e2a48b6d6e3771f45bf72203",
+      "after_sha256": "e9978b5eeeb3e9f98e90819e79e5e1ef003895fc1e8327f3afd9c142c1afe78e"
+    },
+    {
+      "id": "portal-03",
+      "file": "static/portal/portal.js",
+      "before": "    const hasFields = page.fields && page.fields.length;\n    if (!hasFields) {\n      return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">Chờ dữ liệu Core Bridge</h2><p class=\"portal-card-subtitle\">Không có form hay action có thể làm thay đổi trạng thái tại trang này.</p></div>${badge(stateFor(page, context))}</div>${renderNotes(page)}</section>`;\n    }\n    const flow = context.featureFlows && context.featureFlows[route];\n",
+      "after": "    const hasFields = page.fields && page.fields.length;\n    if (!hasFields) {\n      return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(uiText(\"genericUi.form.waitingTitle\", \"Chờ dữ liệu Core Bridge\"))}</h2><p class=\"portal-card-subtitle\">${safeText(uiText(\"genericUi.form.waitingSubtitle\", \"Không có form hay action có thể làm thay đổi trạng thái tại trang này.\"))}</p></div>${badge(stateFor(page, context))}</div>${renderNotes(page)}</section>`;\n    }\n    const flow = context.featureFlows && context.featureFlows[route];\n",
+      "before_sha256": "4b17b6a2a59520712176d937cbb69491d7cb63e0bb83b743b0d5906c7dcb2e50",
+      "after_sha256": "fbeec2368786e876e8308408bd17209ef56a8f55d4c2b1544594920910e6e5d8"
+    },
+    {
+      "id": "portal-04",
+      "file": "static/portal/portal.js",
+      "before": "      : docTranslateTask ? docTranslateText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : musicUploadTask ? musicUploadText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : (workspaceDraftId ? \"Cập nhật bản nháp Web\" : \"Lưu bản nháp Web\");\n    const formAction = localAuthoringOnly ? localDraftAction : page.action;\n    const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly\n      ? (workspaceDraftId\n        ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-update\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-workspace-draft-id=\"${safeText(workspaceDraftId)}\">${voiceTask ? safeText(voiceUiText(\"draft.update\", \"\")) : imageTask ? safeText(imageUiText(\"draft.update\", \"\")) : musicTask ? safeText(musicProductText(\"draft.update\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.update\", \"Cập nhật bản nháp\")) : musicUploadTask ? safeText(musicUploadText(\"draft.update\", \"Cập nhật bản nháp\")) : \"Cập nhật bản nháp Web\"}</button><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.saveNew\", \"\")) : imageTask ? safeText(imageUiText(\"draft.saveNew\", \"\")) : musicTask ? safeText(musicProductText(\"draft.saveNew\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.saveNew\", \"Lưu thành bản mới\")) : musicUploadTask ? safeText(musicUploadText(\"draft.saveNew\", \"Lưu thành bản mới\")) : \"Lưu thành bản mới\"}</button>`\n        : `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.save\", \"\")) : imageTask ? safeText(imageUiText(\"draft.save\", \"\")) : musicTask ? safeText(musicProductText(\"draft.save\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.save\", \"Lưu bản nháp\")) : musicUploadTask ? safeText(musicUploadText(\"draft.save\", \"Lưu bản nháp\")) : \"Lưu bản nháp Web\"}</button>`)\n      : \"\";\n    const estimateControl = canEstimate && page.action !== \"feature-estimate\"\n      ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"feature-estimate\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"action.estimate\", \"Ước tính Xu\")) : imageTask ? safeText(imageUiText(\"action.estimate\", \"\")) : musicTask ? safeText(musicProductText(\"action.estimate\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.estimate\", \"Xem chi phí dự kiến\")) : musicUploadTask ? safeText(musicUploadText(\"action.estimate\", \"Xem chi phí dự kiến\")) : \"Ước tính Xu\"}</button>`\n      : \"\";\n    const executionReady = featureConfirmExecutionReady(page, context);\n",
+      "after": "      : docTranslateTask ? docTranslateText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : musicUploadTask ? musicUploadText(workspaceDraftId ? \"draft.update\" : \"draft.save\", workspaceDraftId ? \"Cập nhật bản nháp\" : \"Lưu bản nháp\")\n      : uiText(workspaceDraftId ? \"genericUi.draft.update\" : \"genericUi.draft.save\", workspaceDraftId ? \"Cập nhật bản nháp Web\" : \"Lưu bản nháp Web\");\n    const formAction = localAuthoringOnly ? localDraftAction : page.action;\n    const workspaceDraftControl = workspaceDraftEnabled && !localAuthoringOnly\n      ? (workspaceDraftId\n        ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-update\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-workspace-draft-id=\"${safeText(workspaceDraftId)}\">${voiceTask ? safeText(voiceUiText(\"draft.update\", \"\")) : imageTask ? safeText(imageUiText(\"draft.update\", \"\")) : musicTask ? safeText(musicProductText(\"draft.update\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.update\", \"Cập nhật bản nháp\")) : musicUploadTask ? safeText(musicUploadText(\"draft.update\", \"Cập nhật bản nháp\")) : safeText(uiText(\"genericUi.draft.update\", \"Cập nhật bản nháp Web\"))}</button><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.saveNew\", \"\")) : imageTask ? safeText(imageUiText(\"draft.saveNew\", \"\")) : musicTask ? safeText(musicProductText(\"draft.saveNew\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.saveNew\", \"Lưu thành bản mới\")) : musicUploadTask ? safeText(musicUploadText(\"draft.saveNew\", \"Lưu thành bản mới\")) : safeText(uiText(\"genericUi.draft.saveNew\", \"Lưu thành bản mới\"))}</button>`\n        : `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"workspace-draft-save\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"draft.save\", \"\")) : imageTask ? safeText(imageUiText(\"draft.save\", \"\")) : musicTask ? safeText(musicProductText(\"draft.save\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"draft.save\", \"Lưu bản nháp\")) : musicUploadTask ? safeText(musicUploadText(\"draft.save\", \"Lưu bản nháp\")) : safeText(uiText(\"genericUi.draft.save\", \"Lưu bản nháp Web\"))}</button>`)\n      : \"\";\n    const estimateControl = canEstimate && page.action !== \"feature-estimate\"\n      ? `<button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"feature-estimate\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\">${voiceTask ? safeText(voiceUiText(\"action.estimate\", \"Ước tính Xu\")) : imageTask ? safeText(imageUiText(\"action.estimate\", \"\")) : musicTask ? safeText(musicProductText(\"action.estimate\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.estimate\", \"Xem chi phí dự kiến\")) : musicUploadTask ? safeText(musicUploadText(\"action.estimate\", \"Xem chi phí dự kiến\")) : safeText(uiText(\"genericUi.action.estimate\", \"Ước tính Xu\"))}</button>`\n      : \"\";\n    const executionReady = featureConfirmExecutionReady(page, context);\n",
+      "before_sha256": "e945be16a4f543dc8d5824a66d9985d17dfba87e9a745d7373491e1d6bf150d3",
+      "after_sha256": "faf405411ed9d0c34f4f252b0ae64d1986ada2f85e45bbd4e281e5fefff98399"
+    },
+    {
+      "id": "portal-05",
+      "file": "static/portal/portal.js",
+      "before": "    const confirmControl = hasFreshEstimate\n      ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible\n        ? `<button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"feature-confirm\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-portal-confirm=\"${voiceTask ? safeText(voiceFormText(\"action.confirmPrompt\", \"\")) : imageTask ? safeText(imageUiText(\"action.confirmPrompt\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirmPrompt\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?\")) : musicUploadTask ? safeText(musicUploadText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu tải nhạc theo thông tin đã kiểm tra?\")) : \"Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định.\"}\">${voiceTask ? safeText(voiceFormText(\"action.confirm\", \"Xác nhận chạy\")) : imageTask ? safeText(imageUiText(\"action.confirm\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirm\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirm\", \"Xác nhận dịch\")) : musicUploadTask ? safeText(musicUploadText(\"action.confirm\", \"Xác nhận tải nhạc\")) : \"Xác nhận chạy\"}</button>`\n        : `<span class=\"portal-flow-note\" role=\"status\">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"Chưa thể xác nhận khi báo giá chưa rõ.\")) : docTranslateTask ? safeText(docTranslateText(\"action.waiting\", \"Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.\")) : musicUploadTask ? safeText(musicUploadText(\"action.waiting\", \"Đã có ước tính nhưng hiện chưa thể tải tệp nhạc lên. Hãy thử lại sau.\")) : \"Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu.\"}</span>`)\n      : \"\";\n    const flowControls = estimateControl || confirmControl ? `<div class=\"portal-flow-actions\">${estimateControl}${confirmControl}</div>` : \"\";\n    const fieldValues = { ...(flow && flow.input && typeof flow.input === \"object\" ? flow.input : {}), ...transientFormValues(route) };\n    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText(\"action.continue\", \"Tiếp tục\") : voiceTask ? voiceUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : imageTask ? imageUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : musicTask ? musicProductText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : docTranslateTask ? docTranslateText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : musicUploadTask ? musicUploadText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : (page.actionLabel || \"Tiếp tục\"));\n    const primaryDisabled = localAuthoringOnly || enabled ? \"\" : ` disabled title=\"${safeText(voiceTask ? voiceFormText(\"form.guarded\", reason) : imageTask ? imageUiText(\"form.guarded\", reason) : reason)}\"`;\n    const boundary = classifyPageBoundary(page, context);\n    let boundaryNotice = \"\";\n    if (boundary === \"canonical_bridge\") {\n      boundaryNotice = `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"canonical_bridge\"><strong>Cầu nối Job Canonical:</strong> Luồng này kết nối trực tiếp với hàng đợi xử lý canonical (/video/create). Khi gửi yêu cầu, job thực thi và trạng thái tiến trình được quản lý an toàn.</div>`;\n    } else if (boundary === \"web_planning\") {\n      boundaryNotice = `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"web_planning\"><strong>Không gian Kế hoạch Web:</strong> Đây là công cụ lập kế hoạch, kịch bản và lưu trữ bản nháp trên Web. Không trừ Xu khi soạn thảo.</div>`;\n    } else if (boundary === \"runtime_generator\") {\n      boundaryNotice = (musicTask || musicUploadTask)\n        ? \"\"\n        : executionReady\n          ? `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"runtime_generator\"><strong>Bộ tạo AI:</strong> Bộ tạo này đã sẵn sàng kết nối thực thi runtime.</div>`\n          : `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"runtime_generator\"><strong>Bộ tạo AI (Chế độ An toàn):</strong> Tính năng này thuộc Bot AI và đang trong chế độ an toàn trên Web. Thông số của bạn được lưu thành Bản nháp Web an toàn mà không trừ Xu.</div>`;\n    }\n    if (imageTask) {\n",
+      "after": "    const confirmControl = hasFreshEstimate\n      ? (executionReady && voiceQuoteVisible && imageQuoteVisible && musicQuoteVisible\n        ? `<button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"feature-confirm\" data-portal-route=\"${safeText(route)}\" data-portal-form-id=\"${safeText(formId)}\" data-portal-confirm=\"${voiceTask ? safeText(voiceFormText(\"action.confirmPrompt\", \"\")) : imageTask ? safeText(imageUiText(\"action.confirmPrompt\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirmPrompt\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu dịch theo chi phí dự kiến đã hiển thị?\")) : musicUploadTask ? safeText(musicUploadText(\"action.confirmPrompt\", \"Bạn muốn gửi yêu cầu tải nhạc theo thông tin đã kiểm tra?\")) : safeText(uiText(\"genericUi.action.confirmPrompt\", \"Xác nhận gửi yêu cầu cho Core Bridge? Xu, job và trạng thái chỉ do bot canonical quyết định.\"))}\">${voiceTask ? safeText(voiceFormText(\"action.confirm\", \"Xác nhận chạy\")) : imageTask ? safeText(imageUiText(\"action.confirm\", \"\")) : musicTask ? safeText(musicProductText(\"action.confirm\", \"\")) : docTranslateTask ? safeText(docTranslateText(\"action.confirm\", \"Xác nhận dịch\")) : musicUploadTask ? safeText(musicUploadText(\"action.confirm\", \"Xác nhận tải nhạc\")) : safeText(uiText(\"genericUi.action.confirm\", \"Xác nhận chạy\"))}</button>`\n        : `<span class=\"portal-flow-note\" role=\"status\">${voiceTask ? safeText(voiceUiText(voiceQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : imageTask ? safeText(imageUiText(imageQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"\")) : musicTask ? safeText(musicProductText(musicQuoteVisible ? \"action.waiting\" : \"flow.priceUnknown\", \"Chưa thể xác nhận khi báo giá chưa rõ.\")) : docTranslateTask ? safeText(docTranslateText(\"action.waiting\", \"Đã có chi phí dự kiến nhưng hiện chưa thể bắt đầu dịch. Hãy thử lại sau.\")) : musicUploadTask ? safeText(musicUploadText(\"action.waiting\", \"Đã có ước tính nhưng hiện chưa thể tải tệp nhạc lên. Hãy thử lại sau.\")) : safeText(uiText(\"genericUi.action.waiting\", \"Đã có estimate canonical. Web App đang chờ adapter tạo job canonical; chưa thể xác nhận chạy hoặc trừ Xu.\"))}</span>`)\n      : \"\";\n    const flowControls = estimateControl || confirmControl ? `<div class=\"portal-flow-actions\">${estimateControl}${confirmControl}</div>` : \"\";\n    const fieldValues = { ...(flow && flow.input && typeof flow.input === \"object\" ? flow.input : {}), ...transientFormValues(route) };\n    const primaryActionLabel = localAuthoringOnly ? localDraftLabel : (videoTask ? videoText(\"action.continue\", \"Tiếp tục\") : voiceTask ? voiceUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : imageTask ? imageUiText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : musicTask ? musicProductText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", \"Tiếp tục\") : docTranslateTask ? docTranslateText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : musicUploadTask ? musicUploadText(page.action === \"feature-estimate\" ? \"action.estimate\" : \"action.continue\", page.action === \"feature-estimate\" ? \"Xem chi phí dự kiến\" : \"Tiếp tục\") : (page.actionLabelKey ? uiText(page.actionLabelKey, page.actionLabel || \"Tiếp tục\") : page.action === \"feature-estimate\" ? uiText(\"genericUi.action.estimate\", page.actionLabel || \"Ước tính Xu\") : page.actionLabel === \"Tạo bản nháp\" ? uiText(\"genericUi.draft.save\", page.actionLabel) : uiText(\"genericUi.action.continue\", page.actionLabel || \"Tiếp tục\")));\n    const primaryDisabled = localAuthoringOnly || enabled ? \"\" : ` disabled title=\"${safeText(voiceTask ? voiceFormText(\"form.guarded\", reason) : imageTask ? imageUiText(\"form.guarded\", reason) : reason)}\"`;\n    const boundary = classifyPageBoundary(page, context);\n    let boundaryNotice = \"\";\n    if (boundary === \"canonical_bridge\") {\n      boundaryNotice = `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"canonical_bridge\"><strong>${safeText(uiText(\"genericUi.boundary.canonicalTitle\", \"Cầu nối Job Canonical\"))}:</strong> ${safeText(uiText(\"genericUi.boundary.canonicalBody\", \"Luồng này kết nối trực tiếp với hàng đợi xử lý canonical (/video/create). Khi gửi yêu cầu, job thực thi và trạng thái tiến trình được quản lý an toàn.\"))}</div>`;\n    } else if (boundary === \"web_planning\") {\n      boundaryNotice = `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"web_planning\"><strong>${safeText(uiText(\"genericUi.boundary.planningTitle\", \"Không gian Kế hoạch Web\"))}:</strong> ${safeText(uiText(\"genericUi.boundary.planningBody\", \"Đây là công cụ lập kế hoạch, kịch bản và lưu trữ bản nháp trên Web. Không trừ Xu khi soạn thảo.\"))}</div>`;\n    } else if (boundary === \"runtime_generator\") {\n      boundaryNotice = (musicTask || musicUploadTask)\n        ? \"\"\n        : executionReady\n          ? `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"runtime_generator\"><strong>${safeText(uiText(\"genericUi.boundary.runtimeReadyTitle\", \"Bộ tạo AI\"))}:</strong> ${safeText(uiText(\"genericUi.boundary.runtimeReadyBody\", \"Bộ tạo này đã sẵn sàng kết nối thực thi runtime.\"))}</div>`\n          : `<div class=\"portal-notice portal-notice--boundary\" data-ux-boundary=\"runtime_generator\"><strong>${safeText(uiText(\"genericUi.boundary.runtimeSafeTitle\", \"Bộ tạo AI (Chế độ An toàn)\"))}:</strong> ${safeText(uiText(\"genericUi.boundary.runtimeSafeBody\", \"Tính năng này thuộc Bot AI và đang trong chế độ an toàn trên Web. Thông số của bạn được lưu thành Bản nháp Web an toàn mà không trừ Xu.\"))}</div>`;\n    }\n    if (imageTask) {\n",
+      "before_sha256": "25c9d58fe9296943057195130f0c0484fbc1f92d16bd434fbbcaf4741e3dcbbf",
+      "after_sha256": "acf866f91b61cb5a5c71c487281585395dd31fcf6c375aed4e3eeec97f1d1489"
+    },
+    {
+      "id": "portal-06",
+      "file": "static/portal/portal.js",
+      "before": "      return `<section class=\"portal-music-request-review\" data-music-request-review aria-labelledby=\"music-request-review-title\"><h3 id=\"music-request-review-title\">${safeText(musicCopy(\"review.title\", \"Kiểm tra yêu cầu\"))}</h3><p>${safeText(musicCopy(\"review.note\", \"Các lựa chọn đã gửi để nhận báo giá này.\"))}</p><dl>${rows.join(\"\")}</dl><div class=\"portal-music-review-brief\"><strong>${safeText(musicCopy(\"field.brief.label\", \"Mô tả âm nhạc\"))}</strong><p class=\"portal-music-review-text\" data-music-review-brief>${safeText(input.brief)}</p></div>${lyricsMarkup}</section>`;\n    })();\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${page.layout === \"auth\" ? \"Thông tin xác thực\" : musicTask ? safeText(musicCopy(musicMode === \"song\" ? \"form.songTitle\" : \"form.backgroundTitle\", \"Chuẩn bị yêu cầu âm nhạc\")) : docTranslateTask ? safeText(docTranslateText(\"form.title\", \"Yêu cầu dịch tài liệu\")) : musicUploadTask ? safeText(musicUploadText(\"form.title\", \"Tải nhạc riêng tư\")) : \"Chuẩn bị yêu cầu\"}</h2><p class=\"portal-card-subtitle\">${musicTask ? safeText(enabled ? musicCopy(\"form.integrationReady\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draft\", \"\") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.ready\", \"Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draft\", \"Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.\") : reason)) : musicUploadTask ? safeText(enabled ? musicUploadText(\"form.ready\", \"Chọn tệp âm thanh và ghi chú trước khi tiếp tục.\") : (workspaceDraftEnabled ? musicUploadText(\"form.draft\", \"Bạn có thể lưu ghi chú cho tệp nhạc; chức năng tải tệp hiện chưa sẵn sàng.\") : reason)) : (enabled ? \"Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI.\" : (workspaceDraftEnabled ? \"Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng.\" : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>\n      ${boundaryNotice}\n      <form class=\"portal-form\" id=\"${safeText(formId)}\" data-portal-form data-portal-action=\"${safeText(formAction)}\" data-portal-route=\"${safeText(route)}\"${musicTask ? ` data-music-product-form=\"${safeText(musicMode)}\" data-music-product-enabled=\"${formFieldsEnabled ? \"true\" : \"false\"}\"` : \"\"}${workspaceDraftId ? ` data-workspace-draft-id=\"${safeText(workspaceDraftId)}\"` : \"\"} novalidate>${renderFields(genericFields, formFieldsEnabled, context, fieldValues)}${musicStatus}\n        <div class=\"portal-form-footer\"><span class=\"portal-form-note\">${musicTask ? safeText(enabled ? musicCopy(\"form.processingNote\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draftNote\", \"\") : musicCopy(\"form.guardedNote\", \"\"))) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.readyNote\", \"Kiểm tra thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draftNote\", \"Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.\") : docTranslateText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng này sẵn sàng.\"))) : musicUploadTask ? safeText(enabled ? musicUploadText(\"form.readyNote\", \"Kiểm tra tệp âm thanh và thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? musicUploadText(\"form.draftNote\", \"Bản nháp chỉ lưu thông tin bạn nhập, không giữ tệp đã chọn và chưa tải tệp lên.\") : musicUploadText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng tải nhạc sẵn sàng.\"))) : (enabled ? \"Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency.\" : (workspaceDraftEnabled ? \"Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider.\" : \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\"))}</span>${musicTask ? `<span class=\"portal-form-note portal-music-quote-freshness\" data-music-quote-freshness hidden role=\"status\" aria-live=\"polite\"></span>` : \"\"}\n          ${workspaceDraftControl}<button class=\"portal-button portal-button--primary\" type=\"submit\"${primaryDisabled}>${safeText(primaryActionLabel)}</button>\n        </div>\n",
+      "after": "      return `<section class=\"portal-music-request-review\" data-music-request-review aria-labelledby=\"music-request-review-title\"><h3 id=\"music-request-review-title\">${safeText(musicCopy(\"review.title\", \"Kiểm tra yêu cầu\"))}</h3><p>${safeText(musicCopy(\"review.note\", \"Các lựa chọn đã gửi để nhận báo giá này.\"))}</p><dl>${rows.join(\"\")}</dl><div class=\"portal-music-review-brief\"><strong>${safeText(musicCopy(\"field.brief.label\", \"Mô tả âm nhạc\"))}</strong><p class=\"portal-music-review-text\" data-music-review-brief>${safeText(input.brief)}</p></div>${lyricsMarkup}</section>`;\n    })();\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${page.layout === \"auth\" ? safeText(uiText(\"genericUi.form.authTitle\", \"Thông tin xác thực\")) : musicTask ? safeText(musicCopy(musicMode === \"song\" ? \"form.songTitle\" : \"form.backgroundTitle\", \"Chuẩn bị yêu cầu âm nhạc\")) : docTranslateTask ? safeText(docTranslateText(\"form.title\", \"Yêu cầu dịch tài liệu\")) : musicUploadTask ? safeText(musicUploadText(\"form.title\", \"Tải nhạc riêng tư\")) : safeText(uiText(\"genericUi.form.title\", \"Chuẩn bị yêu cầu\"))}</h2><p class=\"portal-card-subtitle\">${musicTask ? safeText(enabled ? musicCopy(\"form.integrationReady\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draft\", \"\") : reason)) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.ready\", \"Kiểm tra tài liệu, ngôn ngữ và yêu cầu của bạn trước khi tiếp tục.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draft\", \"Bạn có thể soạn và lưu yêu cầu. Chức năng dịch hiện chưa sẵn sàng.\") : reason)) : musicUploadTask ? safeText(enabled ? musicUploadText(\"form.ready\", \"Chọn tệp âm thanh và ghi chú trước khi tiếp tục.\") : (workspaceDraftEnabled ? musicUploadText(\"form.draft\", \"Bạn có thể lưu ghi chú cho tệp nhạc; chức năng tải tệp hiện chưa sẵn sàng.\") : reason)) : (enabled ? safeText(uiText(\"genericUi.form.readySubtitle\", \"Yêu cầu sẽ được chuyển tới lớp tích hợp thông qua custom event, không gọi trực tiếp từ UI.\")) : (workspaceDraftEnabled ? safeText(uiText(\"genericUi.form.draftSubtitle\", \"Bạn có thể soạn và lưu brief Web; estimate, job và integration ngoài chỉ bật theo capability riêng.\")) : safeText(reason)))}</p></div>${badge(flowStatus || stateFor(page, context))}</div>\n      ${boundaryNotice}\n      <form class=\"portal-form\" id=\"${safeText(formId)}\" data-portal-form data-portal-action=\"${safeText(formAction)}\" data-portal-route=\"${safeText(route)}\"${musicTask ? ` data-music-product-form=\"${safeText(musicMode)}\" data-music-product-enabled=\"${formFieldsEnabled ? \"true\" : \"false\"}\"` : \"\"}${workspaceDraftId ? ` data-workspace-draft-id=\"${safeText(workspaceDraftId)}\"` : \"\"} novalidate>${renderFields(genericFields, formFieldsEnabled, context, fieldValues)}${musicStatus}\n        <div class=\"portal-form-footer\"><span class=\"portal-form-note\">${musicTask ? safeText(enabled ? musicCopy(\"form.processingNote\", \"\") : (workspaceDraftEnabled ? musicCopy(\"form.draftNote\", \"\") : musicCopy(\"form.guardedNote\", \"\"))) : docTranslateTask ? safeText(enabled ? docTranslateText(\"form.readyNote\", \"Kiểm tra thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? docTranslateText(\"form.draftNote\", \"Bản nháp chỉ lưu nội dung bạn nhập, không giữ tệp đã chọn và không tự bắt đầu dịch.\") : docTranslateText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng này sẵn sàng.\"))) : musicUploadTask ? safeText(enabled ? musicUploadText(\"form.readyNote\", \"Kiểm tra tệp âm thanh và thông tin trước khi gửi yêu cầu.\") : (workspaceDraftEnabled ? musicUploadText(\"form.draftNote\", \"Bản nháp chỉ lưu thông tin bạn nhập, không giữ tệp đã chọn và chưa tải tệp lên.\") : musicUploadText(\"form.guardedNote\", \"Hãy thử lại sau khi chức năng tải nhạc sẵn sàng.\"))) : (enabled ? safeText(uiText(\"genericUi.form.readyNote\", \"Máy chủ vẫn phải xác minh phiên, CSRF, schema, ownership và idempotency.\")) : (workspaceDraftEnabled ? safeText(uiText(\"genericUi.form.draftNote\", \"Bản nháp chỉ giữ brief scalar trên Web; không lưu file, upload ID, quote, job, Xu hoặc provider.\")) : safeText(uiText(\"genericUi.form.guardedNote\", \"Các trường bị khóa cho tới khi máy chủ cấp khả năng cần thiết.\"))))}</span>${musicTask ? `<span class=\"portal-form-note portal-music-quote-freshness\" data-music-quote-freshness hidden role=\"status\" aria-live=\"polite\"></span>` : \"\"}\n          ${workspaceDraftControl}<button class=\"portal-button portal-button--primary\" type=\"submit\"${primaryDisabled}>${safeText(primaryActionLabel)}</button>\n        </div>\n",
+      "before_sha256": "2a5e1b9699cd528d6f68359e7d8a95412a606e45a54b46b456bece2c2433375b",
+      "after_sha256": "a6a8d0b6604fc6ecead1f194101fc8fa724e740a4170fe96d1f7630498e97e0e"
+    },
+    {
+      "id": "portal-07",
+      "file": "static/portal/portal.js",
+      "before": "\n  function resultLabel(key) {\n    return RESULT_LABELS[key] || String(key || \"Dữ liệu\").replace(/_/g, \" \");\n  }\n\n",
+      "after": "\n  function resultLabel(key) {\n    if (typeof key === \"string\" && Object.prototype.hasOwnProperty.call(RESULT_LABELS, key)) {\n      return uiText(\"genericUi.result.\" + key, RESULT_LABELS[key]);\n    }\n    return String(key || uiText(\"genericUi.value.data\", \"Dữ liệu\")).replace(/_/g, \" \");\n  }\n\n",
+      "before_sha256": "f292671db04c3cf060f79635aa70934556126c99de35b04267e838d8011f24fc",
+      "after_sha256": "1ac6ebaea09684a35b4a5fcd7b0213edac44fafa43da8c2720cbada7854cfaaf"
+    },
+    {
+      "id": "portal-08",
+      "file": "static/portal/portal.js",
+      "before": "    const level = Number(depth || 0);\n    if (value === null || value === undefined || value === \"\") return \"<span class=\\\"portal-result-empty\\\">—</span>\";\n    if (typeof value === \"boolean\") return `<span>${value ? \"Có\" : \"Không\"}</span>`;\n    if (typeof value === \"number\") return `<span>${safeText(String(value))}</span>`;\n    if (typeof value === \"string\") {\n",
+      "after": "    const level = Number(depth || 0);\n    if (value === null || value === undefined || value === \"\") return \"<span class=\\\"portal-result-empty\\\">—</span>\";\n    if (typeof value === \"boolean\") return `<span>${safeText(uiText(value ? \"genericUi.value.yes\" : \"genericUi.value.no\", value ? \"Có\" : \"Không\"))}</span>`;\n    if (typeof value === \"number\") return `<span>${safeText(String(value))}</span>`;\n    if (typeof value === \"string\") {\n",
+      "before_sha256": "9415062337e305cdd9df9e7c6e057db8b04e740714521b7f977ded1cccd8ed08",
+      "after_sha256": "0509502bdd3dbea9814f9bbf45c49024e37099ffd88fc3985159106287b5c85a"
+    },
+    {
+      "id": "portal-09",
+      "file": "static/portal/portal.js",
+      "before": "    if (level >= 3) return `<span>${safeText(JSON.stringify(value).slice(0, 500))}</span>`;\n    if (Array.isArray(value)) {\n      if (!value.length) return \"<span class=\\\"portal-result-empty\\\">Chưa có dữ liệu</span>\";\n      return `<ol class=\"portal-result-list\">${value.slice(0, 8).map((item) => `<li>${renderCanonicalValue(item, level + 1)}</li>`).join(\"\")}</ol>`;\n    }\n",
+      "after": "    if (level >= 3) return `<span>${safeText(JSON.stringify(value).slice(0, 500))}</span>`;\n    if (Array.isArray(value)) {\n      if (!value.length) return `<span class=\"portal-result-empty\">${safeText(uiText(\"genericUi.value.empty\", \"Chưa có dữ liệu\"))}</span>`;\n      return `<ol class=\"portal-result-list\">${value.slice(0, 8).map((item) => `<li>${renderCanonicalValue(item, level + 1)}</li>`).join(\"\")}</ol>`;\n    }\n",
+      "before_sha256": "77d80f89df7453aa14b89ae5fcc891ccebb48add98cb8d905c1fde37cd6c6f8b",
+      "after_sha256": "f69c77eb5f2d32f1a3495b1fc2cb1e59c8843210e70b7e2920f949090128cc24"
+    },
+    {
+      "id": "portal-10",
+      "file": "static/portal/portal.js",
+      "before": "    const targetRoute = normalizePath(route || \"\");\n    if (!content || !targetRoute.startsWith(\"/\") || !field) return \"\";\n    return `<div class=\"portal-canonical-actions\"><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"copy-canonical-draft\" data-canonical-text=\"${safeText(content)}\">Sao chép ${safeText(label || \"nội dung\")}</button><button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"apply-canonical-draft\" data-canonical-text=\"${safeText(content)}\" data-canonical-route=\"${safeText(targetRoute)}\" data-canonical-field=\"${safeText(field)}\">Dùng trong form</button></div>`;\n  }\n\n",
+      "after": "    const targetRoute = normalizePath(route || \"\");\n    if (!content || !targetRoute.startsWith(\"/\") || !field) return \"\";\n    const resolvedLabel = label === \"prompt\"\n      ? uiText(\"genericUi.action.copyPrompt\", \"nội dung gợi ý\")\n      : label === \"planning\"\n        ? uiText(\"genericUi.action.copyDraft\", \"nội dung\")\n        : (label || uiText(\"genericUi.action.copyContent\", \"nội dung\"));\n    return `<div class=\"portal-canonical-actions\"><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"copy-canonical-draft\" data-canonical-text=\"${safeText(content)}\">${safeText(uiText(\"genericUi.action.copy\", `Sao chép ${resolvedLabel}`, { label: resolvedLabel }))}</button><button class=\"portal-button portal-button--primary\" type=\"button\" data-portal-action=\"apply-canonical-draft\" data-canonical-text=\"${safeText(content)}\" data-canonical-route=\"${safeText(targetRoute)}\" data-canonical-field=\"${safeText(field)}\">${safeText(uiText(\"genericUi.action.apply\", \"Dùng trong form\"))}</button></div>`;\n  }\n\n",
+      "before_sha256": "2851e7460a2021a05b1ce9cefd5754fda2d9321bf27a66f4137ccf999b6a9645",
+      "after_sha256": "af1e6a1ff517d35207cdd39a8e125a556b430de225c978cc47a23e0c91562a15"
+    },
+    {
+      "id": "portal-11",
+      "file": "static/portal/portal.js",
+      "before": "  function renderCanonicalSuggestions(value, route, field) {\n    if (!Array.isArray(value) || !value.length) return \"\";\n    const cards = value.slice(0, 3).map((raw, index) => {\n      const item = raw && typeof raw === \"object\" ? raw : {};\n      const prompt = canonicalDraftText(item.prompt);\n      const meta = [\n        [\"Mood\", item.mood], [\"Tempo\", item.tempo], [\"Nhạc cụ\", item.instrument],\n        [\"Thời lượng\", item.duration], [\"Giọng\", item.vocal], [\"Dùng cho\", item.use_case]\n      ].filter(([, text]) => typeof text === \"string\" && text.trim());\n      return `<article class=\"portal-suggestion-card\"><div class=\"portal-suggestion-card-head\"><strong>${safeText(String(item.name || `Gợi ý ${index + 1}`))}</strong><span>Canonical planning</span></div>${meta.length ? `<dl class=\"portal-suggestion-meta\">${meta.map(([label, text]) => `<div><dt>${safeText(label)}</dt><dd>${safeText(String(text))}</dd></div>`).join(\"\")}</dl>` : \"\"}${prompt ? `<div class=\"portal-result-text\">${safeText(prompt)}</div>${canonicalDraftActions(prompt, route, field, \"prompt\")}` : \"\"}</article>`;\n    }).join(\"\");\n    return `<section class=\"portal-canonical-suggestions\"><div class=\"portal-section-heading\"><div><span class=\"portal-section-kicker\">Gợi ý canonical</span><h4>Chọn một hướng planning</h4><p>Các gợi ý do helper Bot phát hành, chưa gọi provider và chưa tạo asset/job.</p></div></div><div class=\"portal-suggestion-grid\">${cards}</div></section>`;\n  }\n\n",
+      "after": "  function renderCanonicalSuggestions(value, route, field) {\n    if (!Array.isArray(value) || !value.length) return \"\";\n    const badgeText = uiText(\"genericUi.suggestion.badge\", \"Canonical planning\");\n    const cards = value.slice(0, 3).map((raw, index) => {\n      const item = raw && typeof raw === \"object\" ? raw : {};\n      const prompt = canonicalDraftText(item.prompt);\n      const itemName = item.name || uiText(\"genericUi.suggestion.defaultName\", `Gợi ý ${index + 1}`, { number: index + 1 });\n      const meta = [\n        [uiText(\"genericUi.result.mood\", \"Mood\"), item.mood],\n        [uiText(\"genericUi.result.tempo\", \"Tempo\"), item.tempo],\n        [uiText(\"genericUi.result.instrument\", \"Nhạc cụ\"), item.instrument],\n        [uiText(\"genericUi.result.duration\", \"Thời lượng\"), item.duration],\n        [uiText(\"genericUi.result.vocal\", \"Giọng\"), item.vocal],\n        [uiText(\"genericUi.result.use_case\", \"Dùng cho\"), item.use_case]\n      ].filter(([, text]) => typeof text === \"string\" && text.trim());\n      return `<article class=\"portal-suggestion-card\"><div class=\"portal-suggestion-card-head\"><strong>${safeText(String(itemName))}</strong><span>${safeText(badgeText)}</span></div>${meta.length ? `<dl class=\"portal-suggestion-meta\">${meta.map(([label, text]) => `<div><dt>${safeText(label)}</dt><dd>${safeText(String(text))}</dd></div>`).join(\"\")}</dl>` : \"\"}${prompt ? `<div class=\"portal-result-text\">${safeText(prompt)}</div>${canonicalDraftActions(prompt, route, field, \"prompt\")}` : \"\"}</article>`;\n    }).join(\"\");\n    return `<section class=\"portal-canonical-suggestions\"><div class=\"portal-section-heading\"><div><span class=\"portal-section-kicker\">${safeText(badgeText)}</span><h4>${safeText(uiText(\"genericUi.suggestion.title\", \"Chọn một hướng planning\"))}</h4><p>${safeText(uiText(\"genericUi.suggestion.body\", \"Các gợi ý do helper Bot phát hành, chưa gọi provider và chưa tạo asset/job.\"))}</p></div></div><div class=\"portal-suggestion-grid\">${cards}</div></section>`;\n  }\n\n",
+      "before_sha256": "9acd54a8d2734d20d4bd5d5191de184760423e9867cebbd04ee5af72b620807d",
+      "after_sha256": "64f3849f54f15a1c5c77a4a96a895cc4ed61fe0019a7325391203650d0e1048f"
+    },
+    {
+      "id": "portal-12",
+      "file": "static/portal/portal.js",
+      "before": "    if (!payload || typeof payload !== \"object\") return \"\";\n    if (payload.available === false) {\n      return `<div class=\"portal-notice\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>Adapter chi tiết đang được bảo vệ</strong><p>${safeText(payload.reason || \"Core Bridge đã nhận input nhưng chưa có helper canonical cho bước này.\")}</p></div></div>`;\n    }\n    const content = payload.content || payload;\n    const heading = data.draft ? \"Bản nháp canonical\" : \"Ước tính canonical\";\n    const selectedFormat = payload.feature === \"image_create\" && flow && flow.input && typeof flow.input === \"object\" ? String(flow.input.format || \"\").trim() : \"\";\n    const selectionRequired = data.estimate && (data.estimate.tier_required === true || data.estimate.scene_count_required === true);\n    const selectionNotice = selectionRequired\n      ? `<div class=\"portal-notice portal-notice--info\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>Cần chọn cấu hình canonical trước khi xác nhận</strong><p>Bot đã trả lựa chọn quote nhưng chưa có tier hoặc số cảnh đủ để tạo receipt xác nhận. Chọn cấu hình trong form rồi ước tính lại; Portal không tự chọn giá trị thay bạn.</p></div></div>`\n      : \"\";\n    const preference = selectedFormat\n      ? `<div class=\"portal-notice portal-notice--info\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>Ưu tiên tỷ lệ bạn chọn: ${safeText(selectedFormat)}</strong><p>Đây là preference của request. Bản nháp P0 chưa chứng minh engine đã dùng tỷ lệ này; chỉ gợi ý canonical trong draft mới được hiển thị ở bên dưới.</p></div></div>`\n      : \"\";\n    const targetField = featureDraftTarget(flow, route);\n",
+      "after": "    if (!payload || typeof payload !== \"object\") return \"\";\n    if (payload.available === false) {\n      return `<div class=\"portal-notice\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(uiText(\"genericUi.flow.unavailableTitle\", \"Adapter chi tiết đang được bảo vệ\"))}</strong><p>${safeText(payload.reason || uiText(\"genericUi.flow.unavailableBody\", \"Core Bridge đã nhận input nhưng chưa có helper canonical cho bước này.\"))}</p></div></div>`;\n    }\n    const content = payload.content || payload;\n    const heading = data.draft ? uiText(\"genericUi.flow.draftHeading\", \"Bản nháp canonical\") : uiText(\"genericUi.flow.estimateHeading\", \"Ước tính canonical\");\n    const selectedFormat = payload.feature === \"image_create\" && flow && flow.input && typeof flow.input === \"object\" ? String(flow.input.format || \"\").trim() : \"\";\n    const selectionRequired = data.estimate && (data.estimate.tier_required === true || data.estimate.scene_count_required === true);\n    const selectionNotice = selectionRequired\n      ? `<div class=\"portal-notice portal-notice--info\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(uiText(\"genericUi.flow.selectionTitle\", \"Cần chọn cấu hình canonical trước khi xác nhận\"))}</strong><p>${safeText(uiText(\"genericUi.flow.selectionBody\", \"Bot đã trả lựa chọn quote nhưng chưa có tier hoặc số cảnh đủ để tạo receipt xác nhận. Chọn cấu hình trong form rồi ước tính lại; Portal không tự chọn giá trị thay bạn.\"))}</p></div></div>`\n      : \"\";\n    const preference = selectedFormat\n      ? `<div class=\"portal-notice portal-notice--info\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(uiText(\"genericUi.flow.preferenceTitle\", `Ưu tiên tỷ lệ bạn chọn: ${selectedFormat}`, { format: selectedFormat }))}</strong><p>${safeText(uiText(\"genericUi.flow.preferenceBody\", \"Đây là preference của request. Bản nháp P0 chưa chứng minh engine đã dùng tỷ lệ này; chỉ gợi ý canonical trong draft mới được hiển thị ở bên dưới.\"))}</p></div></div>`\n      : \"\";\n    const targetField = featureDraftTarget(flow, route);\n",
+      "before_sha256": "9b7cc0118558277ec5f80ec4ce2a7d5eb31dff0b7213f4dbe9edd6ccd4495ebe",
+      "after_sha256": "42817475ff0106bc2e0f02abab1e2f297a4cc71b06da1b5f30ffc96541e8a720"
+    },
+    {
+      "id": "portal-13",
+      "file": "static/portal/portal.js",
+      "before": "    const suggestions = content && typeof content === \"object\" && !Array.isArray(content) ? content.suggestions : [];\n    const applyAction = canonicalDraftActions(preferred, route, targetField, \"planning\");\n    return `<section class=\"portal-canonical-result\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${heading}</h3><p class=\"portal-card-subtitle\">Nguồn: ${safeText(payload.source || \"canonical_bot\")} · Chưa gọi provider · Chưa trừ Xu.</p></div>${badge(flow.status || \"draft\")}</div>${selectionNotice}${preference}${renderCanonicalValue(genericContent, 0)}${renderCanonicalSuggestions(suggestions, route, targetField)}${applyAction}</section>`;\n  }\n\n",
+      "after": "    const suggestions = content && typeof content === \"object\" && !Array.isArray(content) ? content.suggestions : [];\n    const applyAction = canonicalDraftActions(preferred, route, targetField, \"planning\");\n    const rawSource = payload.source && payload.source !== \"canonical_bot\"\n      ? String(payload.source)\n      : uiText(\"genericUi.flow.defaultSource\", \"Hệ thống TOAN AAS\");\n    const subtitleText = uiText(\"genericUi.flow.sourceNote\", `Nguồn: ${rawSource} · Chưa gọi provider · Chưa trừ Xu.`, { source: rawSource });\n    return `<section class=\"portal-canonical-result\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${safeText(heading)}</h3><p class=\"portal-card-subtitle\">${safeText(subtitleText)}</p></div>${badge(flow.status || \"draft\")}</div>${selectionNotice}${preference}${renderCanonicalValue(genericContent, 0)}${renderCanonicalSuggestions(suggestions, route, targetField)}${applyAction}</section>`;\n  }\n\n",
+      "before_sha256": "a048580750878cca9e6c44694d18207a5fb6a785c36a77a03751a5d2e3721a62",
+      "after_sha256": "901965dd43fdda64b72244042d8fa944bcf887b0a2cae97e70782d821b8e6ac2"
+    },
+    {
+      "id": "portal-14",
+      "file": "static/portal/portal.js",
+      "before": "    const tracking = safeFeatureTracking(flow);\n    if (!tracking) {\n      return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">Theo dõi công việc</h3><p class=\"portal-card-subtitle\">Bridge chưa cấp mã job xác thực cho request này.</p></div>${badge(\"guarded\")}</div><div class=\"portal-notice\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>Không ghép job theo thời gian hoặc tên feature</strong><p>Portal không suy đoán một job thuộc request hiện tại. Bạn vẫn có thể mở Job Center để xem các job canonical thuộc signed session.</p></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--quiet\" href=\"/jobs\">Mở Job Center</a></div></section>`;\n    }\n    const href = `/jobs/${encodeURIComponent(tracking.id)}`;\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">Theo dõi công việc</h3><p class=\"portal-card-subtitle\">Mã job được Core Bridge cấp rõ ràng cho chính request đã xác nhận.</p></div>${badge(tracking.status)}</div><div class=\"portal-summary-list\"><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">Job canonical</span><code class=\"portal-link-code\">${safeText(tracking.id)}</code></div><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">Trạng thái</span><span class=\"portal-summary-value\">${safeText(STATE_LABELS[tracking.status] || tracking.status)}</span></div></div><div class=\"portal-form-footer\"><span class=\"portal-form-note\">Job detail tiếp tục kiểm tra ownership qua signed session; Web không dùng ID này để cấp file, Xu hoặc quyền provider.</span><a class=\"portal-button portal-button--primary\" href=\"${safeText(href)}\">Theo dõi job</a></div></section>`;\n  }\n\n",
+      "after": "    const tracking = safeFeatureTracking(flow);\n    if (!tracking) {\n      return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${safeText(uiText(\"genericUi.tracking.title\", \"Theo dõi công việc\"))}</h3><p class=\"portal-card-subtitle\">${safeText(uiText(\"genericUi.tracking.pendingSubtitle\", \"Bridge chưa cấp mã job xác thực cho request này.\"))}</p></div>${badge(\"guarded\")}</div><div class=\"portal-notice\"><span class=\"portal-notice-icon\" aria-hidden=\"true\">i</span><div><strong>${safeText(uiText(\"genericUi.tracking.noInferTitle\", \"Không ghép job theo thời gian hoặc tên feature\"))}</strong><p>${safeText(uiText(\"genericUi.tracking.noInferBody\", \"Portal không suy đoán một job thuộc request hiện tại. Bạn vẫn có thể mở Job Center để xem các job canonical thuộc signed session.\"))}</p></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--quiet\" href=\"/jobs\">${safeText(uiText(\"genericUi.tracking.openJobs\", \"Mở Job Center\"))}</a></div></section>`;\n    }\n    const href = `/jobs/${encodeURIComponent(tracking.id)}`;\n    return `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h3 class=\"portal-card-title\">${safeText(uiText(\"genericUi.tracking.title\", \"Theo dõi công việc\"))}</h3><p class=\"portal-card-subtitle\">${safeText(uiText(\"genericUi.tracking.readySubtitle\", \"Mã job được Core Bridge cấp rõ ràng cho chính request đã xác nhận.\"))}</p></div>${badge(tracking.status)}</div><div class=\"portal-summary-list\"><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(uiText(\"genericUi.tracking.jobIdLabel\", \"Job canonical\"))}</span><code class=\"portal-link-code\">${safeText(tracking.id)}</code></div><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(uiText(\"genericUi.tracking.statusLabel\", \"Trạng thái\"))}</span><span class=\"portal-summary-value\">${safeText(stateLabel(tracking.status))}</span></div></div><div class=\"portal-form-footer\"><span class=\"portal-form-note\">${safeText(uiText(\"genericUi.tracking.readyNote\", \"Job detail tiếp tục kiểm tra ownership qua signed session; Web không dùng ID này để cấp file, Xu hoặc quyền provider.\"))}</span><a class=\"portal-button portal-button--primary\" href=\"${safeText(href)}\">${safeText(uiText(\"genericUi.tracking.openJob\", \"Theo dõi job\"))}</a></div></section>`;\n  }\n\n",
+      "before_sha256": "52f2d27258f2a48f1de083d4642101bda8f98bfa889e04379f3615e38a9ad5f2",
+      "after_sha256": "d2d72e7a4b5acd58aac17113462019ed0a387aaa49c67bd96924822aab152bce"
+    },
+    {
+      "id": "portal-15",
+      "file": "static/portal/portal.js",
+      "before": "    const feature = featureKeyForPage(page, context) || \"workflow\";\n    const musicHandoff = [\"/music/create\", \"/music/song\"].includes(normalizePath(page.routePath || page.path));\n    const handoffText = (key, fallback) => musicHandoff ? musicProductText(`handoff.${key}`, fallback) : fallback;\n    const handoff = FEATURE_BOT_HANDOFFS[feature] || null;\n    const handoffCommand = handoff ? handoff.command : \"/menu\";\n    const handoffLabel = handoff ? handoff.label : \"Mở Bot menu\";\n    if ((page.routePath || page.path) && normalizePath(page.routePath || page.path) === \"/documents/translate\") {\n      const docTranslateCompanion = botUrl\n",
+      "after": "    const feature = featureKeyForPage(page, context) || \"workflow\";\n    const musicHandoff = [\"/music/create\", \"/music/song\"].includes(normalizePath(page.routePath || page.path));\n    const handoffText = (key, fallback) => musicHandoff ? musicProductText(`handoff.${key}`, fallback) : uiText(`genericUi.handoff.${key}`, fallback);\n    const handoff = FEATURE_BOT_HANDOFFS[feature] || null;\n    const handoffCommand = handoff ? handoff.command : \"/menu\";\n    const handoffLabel = musicHandoff\n      ? (handoff ? handoff.label : \"Mở Bot menu\")\n      : uiText(`genericUi.handoff.cmd.${handoffCommand.slice(1)}`, handoff ? handoff.label : \"Mở Bot menu\");\n    if ((page.routePath || page.path) && normalizePath(page.routePath || page.path) === \"/documents/translate\") {\n      const docTranslateCompanion = botUrl\n",
+      "before_sha256": "2eccd592110f2a8472a8ecb82992ad43d440a72df819b8d31ad28eb572f5e23e",
+      "after_sha256": "539a148dfac8a4f1c02e810f65be885cbed5e766b5fa1fcad6121cf6f62f5d9a"
+    },
+    {
+      "id": "portal-16",
+      "file": "static/portal/portal.js",
+      "before": "      : handoffText(\"companionMissing\", \"Bot companion không có command khởi động riêng cho workflow này. Không truyền prompt, upload ID, Telegram ID, quote, Xu, session hoặc token.\");\n    const companion = botUrl\n      ? `<div class=\"portal-form-footer\"><span class=\"portal-form-note\"><strong>Bot companion (tùy chọn).</strong> ${handoffNote}</span><a class=\"portal-button portal-button--quiet\" href=\"${safeText(botUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">Mở Bot companion</a><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"copy-bot-companion-command\" data-copy-text=\"${safeText(handoffCommand)}\">${safeText(handoffLabel)}</button></div>`\n      : `<p class=\"portal-form-note\">${safeText(handoffText(\"companionMissing\", \"Bot companion chưa được cấu hình. Điều này không ảnh hưởng Project, Studio Document hoặc bản nháp Web.\"))}</p>`;\n    return `<section class=\"portal-card portal-card-pad\" data-feature-bot-handoff><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(title)}</h2><p class=\"portal-card-subtitle\">${safeText(explanation)}</p></div>${badge(\"guarded\")}</div><div class=\"portal-summary-list\"><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(handoffText(\"workflow\", \"Workflow Web\"))}</span><span class=\"portal-summary-value\">${safeText(feature)}</span></div><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(handoffText(\"sentData\", \"Dữ liệu gửi sang companion\"))}</span><span class=\"portal-summary-value\">${safeText(handoffText(\"none\", \"Không có\"))}</span></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--primary\" href=\"/projects\">${safeText(handoffText(\"project\", \"Mở Project Center\"))}</a></div>${companion}</section>`;\n",
+      "after": "      : handoffText(\"companionMissing\", \"Bot companion không có command khởi động riêng cho workflow này. Không truyền prompt, upload ID, Telegram ID, quote, Xu, session hoặc token.\");\n    const companion = botUrl\n      ? `<div class=\"portal-form-footer\"><span class=\"portal-form-note\"><strong>${safeText(handoffText(\"telegramTitle\", \"Bot companion (tùy chọn).\"))}</strong> ${handoffNote}</span><a class=\"portal-button portal-button--quiet\" href=\"${safeText(botUrl)}\" target=\"_blank\" rel=\"noopener noreferrer\">${safeText(handoffText(\"openTelegram\", \"Mở Bot companion\"))}</a><button class=\"portal-button portal-button--quiet\" type=\"button\" data-portal-action=\"copy-bot-companion-command\" data-copy-text=\"${safeText(handoffCommand)}\">${safeText(handoffLabel)}</button></div>`\n      : `<p class=\"portal-form-note\">${safeText(handoffText(\"companionMissing\", \"Bot companion chưa được cấu hình. Điều này không ảnh hưởng Project, Studio Document hoặc bản nháp Web.\"))}</p>`;\n    return `<section class=\"portal-card portal-card-pad\" data-feature-bot-handoff><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(title)}</h2><p class=\"portal-card-subtitle\">${safeText(explanation)}</p></div>${badge(\"guarded\")}</div><div class=\"portal-summary-list\"><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(handoffText(\"workflow\", \"Workflow Web\"))}</span><span class=\"portal-summary-value\">${safeText(feature)}</span></div><div class=\"portal-summary-item\"><span class=\"portal-summary-key\">${safeText(handoffText(\"sentData\", \"Dữ liệu gửi sang companion\"))}</span><span class=\"portal-summary-value\">${safeText(handoffText(\"none\", \"Không có\"))}</span></div></div><div class=\"portal-form-footer\"><a class=\"portal-button portal-button--primary\" href=\"/projects\">${safeText(handoffText(\"project\", \"Mở Project Center\"))}</a></div>${companion}</section>`;\n",
+      "before_sha256": "e817e6424a7a662181da9f3c4619736f42443e15d086cb0917fce1dbc181ace1",
+      "after_sha256": "30d293b5136cd416e9425035616c763eea9648496f90bcc8c3c1eeb1694fb913"
+    },
+    {
+      "id": "portal-17",
+      "file": "static/portal/portal.js",
+      "before": "    const flow = context.featureFlows && context.featureFlows[route];\n    const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : (route === \"/documents/translate\" || (route && normalizePath(route) === \"/documents/translate\")) && flow ? renderDocumentTranslateFlow(flow, route) : flow\n      ? `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(flow.message || \"Core Bridge đã cập nhật trạng thái.\")}</h3><p>Trạng thái canonical: ${safeText(STATE_LABELS[flow.status] || flow.status || \"guarded\")}. ${flow.status === \"completed\" ? \"Output chỉ được cấp qua asset đã xác minh.\" : \"Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ.\"}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`\n      : renderEmpty(videoTask ? uiText(\"videoUi.output.empty\", \"Chưa có kết quả video\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.empty\" : \"output.empty\", \"Chưa có kết quả\") : musicTask ? musicProductText(\"output.empty\", \"Chưa có kết quả\") : docTranslateTask ? uiText(\"docTranslate.output.empty\", \"Chưa có kết quả dịch\") : musicUploadTask ? uiText(\"musicUploadUi.output.empty\", \"Chưa có tệp nhạc được gửi\") : \"Chờ Engine Web hoặc integration tùy chọn\", videoTask ? uiText(\"videoUi.output.waiting\", \"\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.waiting\" : \"output.waiting\", \"\") : musicTask ? musicProductText(\"output.waiting\", \"\") : docTranslateTask ? uiText(\"docTranslate.output.waiting\", \"Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.\") : musicUploadTask ? uiText(\"musicUploadUi.output.waiting\", \"Tệp âm thanh sau khi kiểm tra hợp lệ sẽ xuất hiện tại đây. Để kiểm tra hoặc chuyển đổi tệp âm thanh đã lưu, hãy mở Công cụ tệp âm thanh.\") : \"Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.\", \"○\");\n    const voiceVault = page.path === \"/voice/saved\" ? renderVoiceVault(context) : \"\";\n    const interactiveWorkbench = videoTask || musicTask ? \"\" : renderInteractiveFeatureWorkbench(page, context);\n",
+      "after": "    const flow = context.featureFlows && context.featureFlows[route];\n    const flowOutput = voiceTask && flow ? renderVoiceFlowState(flow, route) : musicTask && flow ? renderMusicFlowState(flow, route) : (route === \"/documents/translate\" || (route && normalizePath(route) === \"/documents/translate\")) && flow ? renderDocumentTranslateFlow(flow, route) : flow\n      ? `<div class=\"portal-state\" data-state=\"${safeText(flow.status || \"guarded\")}\"><span class=\"portal-state-icon\" aria-hidden=\"true\">○</span><div><h3>${safeText(flow.message || uiText(\"genericUi.flow.statusUpdated\", \"Core Bridge đã cập nhật trạng thái.\"))}</h3><p>${safeText(uiText(\"genericUi.flow.statusLine\", `Trạng thái hiện tại: ${stateLabel(flow.status || \"guarded\")}.`, { status: stateLabel(flow.status || \"guarded\") }))} ${safeText(flow.status === \"completed\" ? uiText(\"genericUi.flow.completedNote\", \"Output chỉ được cấp qua asset đã xác minh.\") : uiText(\"genericUi.flow.pendingNote\", \"Bản nháp planning có thể hiển thị; output engine vẫn phải qua job và asset hợp lệ.\"))}</p></div></div>${renderCanonicalFlow(flow, route)}${renderFeatureTracking(flow)}`\n      : renderEmpty(videoTask ? uiText(\"videoUi.output.empty\", \"Chưa có kết quả video\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.empty\" : \"output.empty\", \"Chưa có kết quả\") : musicTask ? musicProductText(\"output.empty\", \"Chưa có kết quả\") : docTranslateTask ? uiText(\"docTranslate.output.empty\", \"Chưa có kết quả dịch\") : musicUploadTask ? uiText(\"musicUploadUi.output.empty\", \"Chưa có tệp nhạc được gửi\") : uiText(\"genericUi.output.emptyTitle\", \"Chờ Engine Web hoặc integration tùy chọn\"), videoTask ? uiText(\"videoUi.output.waiting\", \"\") : voiceTask ? voiceUiText(route === \"/voice/stt\" ? \"stt.output.waiting\" : \"output.waiting\", \"\") : musicTask ? musicProductText(\"output.waiting\", \"\") : docTranslateTask ? uiText(\"docTranslate.output.waiting\", \"Kết quả sẽ xuất hiện tại đây khi yêu cầu của bạn được xử lý.\") : musicUploadTask ? uiText(\"musicUploadUi.output.waiting\", \"Tệp âm thanh sau khi kiểm tra hợp lệ sẽ xuất hiện tại đây. Để kiểm tra hoặc chuyển đổi tệp âm thanh đã lưu, hãy mở Công cụ tệp âm thanh.\") : uiText(\"genericUi.output.emptyBody\", \"Khi một engine đã được cấp capability, backend mới cung cấp trạng thái và asset được xác minh.\"), \"○\");\n    const voiceVault = page.path === \"/voice/saved\" ? renderVoiceVault(context) : \"\";\n    const interactiveWorkbench = videoTask || musicTask ? \"\" : renderInteractiveFeatureWorkbench(page, context);\n",
+      "before_sha256": "9146a10ca15a411be3447db1e987366a7d8e297835f0b2da6414d639e07a1b38",
+      "after_sha256": "7e83b19d2a11aa0ac09b5e3dd7f52b1abd858b6820526bad7544315efc137d26"
+    },
+    {
+      "id": "portal-18",
+      "file": "static/portal/portal.js",
+      "before": "    const previousFormCollapsed = Boolean(voiceTask && flow && flow.phase === \"confirm\" && FEATURE_TRACKING_JOB_STATES.has(flow.status));\n    const visibleForm = previousFormCollapsed ? `<details class=\"portal-voice-task-form\" data-voice-task-form><summary>${safeText(voiceUiText(\"flow.form\", \"Biểu mẫu giọng đọc\"))}</summary>${formContent}</details>` : formContent;\n    const outputTitle = videoTask ? safeText(uiText(\"videoUi.output.title\", \"\")) : voiceTask ? safeText(voiceUiText(\"output.title\", \"\")) : musicTask ? safeText(musicProductText(\"output.title\", \"Kết quả và trạng thái\")) : docTranslateTask ? safeText(uiText(\"docTranslate.output.title\", \"Kết quả dịch\")) : musicUploadTask ? safeText(uiText(\"musicUploadUi.output.title\", \"Trạng thái tải nhạc\")) : \"Output & trạng thái\";\n    const outputSubtitle = videoTask || voiceTask || docTranslateTask || musicUploadTask ? \"\" : musicTask ? safeText(musicProductText(\"output.subtitle\", \"Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.\")) : \"Không tạo text, media, transcript hoặc file giả để thay thế engine thật.\";\n    const outputSection = musicTask && !(flow && typeof flow === \"object\" && !Array.isArray(flow) && Object.keys(flow).length > 0) ? \"\" : `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${outputTitle}</h2>${outputSubtitle ? `<p class=\"portal-card-subtitle\">${outputSubtitle}</p>` : \"\"}</div>${voiceTask ? \"\" : badge((flow && flow.status) || stateFor(page, context))}</div>${flowOutput}</section>`;\n    return `<article class=\"portal-page${videoTask ? \" portal-feature-workspace--video-task\" : voiceTask ? \" portal-feature-workspace--voice-task\" : musicTask ? \" portal-feature-workspace--music-task\" : docTranslateTask ? \" portal-document-translate\" : musicUploadTask ? \" portal-music-upload\" : \"\"}\">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? \"\" : `<div class=\"portal-status-grid\">${renderStatusCard(page, context)}${docTranslateTask || musicUploadTask ? \"\" : renderSummary(page, context)}</div>`}\n      ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : \"\"}\n      <div class=\"portal-work-grid\"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask || musicUploadTask ? \"\" : `<aside class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">Tích hợp an toàn</h2><p class=\"portal-card-subtitle\">UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.</p></div></div>${renderNotes(page)}</aside>`}</div>\n      ${voiceVault}${videoTask || voiceTask || musicTask ? \"\" : renderFeatureBotHandoff(page, context, flow)}${flowFirst ? \"\" : outputSection}</article>`;\n  }\n",
+      "after": "    const previousFormCollapsed = Boolean(voiceTask && flow && flow.phase === \"confirm\" && FEATURE_TRACKING_JOB_STATES.has(flow.status));\n    const visibleForm = previousFormCollapsed ? `<details class=\"portal-voice-task-form\" data-voice-task-form><summary>${safeText(voiceUiText(\"flow.form\", \"Biểu mẫu giọng đọc\"))}</summary>${formContent}</details>` : formContent;\n    const outputTitle = videoTask ? safeText(uiText(\"videoUi.output.title\", \"\")) : voiceTask ? safeText(voiceUiText(\"output.title\", \"\")) : musicTask ? safeText(musicProductText(\"output.title\", \"Kết quả và trạng thái\")) : docTranslateTask ? safeText(uiText(\"docTranslate.output.title\", \"Kết quả dịch\")) : musicUploadTask ? safeText(uiText(\"musicUploadUi.output.title\", \"Trạng thái tải nhạc\")) : safeText(uiText(\"genericUi.output.title\", \"Output & trạng thái\"));\n    const outputSubtitle = videoTask || voiceTask || docTranslateTask || musicUploadTask ? \"\" : musicTask ? safeText(musicProductText(\"output.subtitle\", \"Không tạo âm thanh, trình phát, tệp hoặc báo giá giả khi máy chủ chưa xác nhận.\")) : safeText(uiText(\"genericUi.output.subtitle\", \"Không tạo text, media, transcript hoặc file giả để thay thế engine thật.\"));\n    const outputSection = musicTask && !(flow && typeof flow === \"object\" && !Array.isArray(flow) && Object.keys(flow).length > 0) ? \"\" : `<section class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${outputTitle}</h2>${outputSubtitle ? `<p class=\"portal-card-subtitle\">${outputSubtitle}</p>` : \"\"}</div>${voiceTask ? \"\" : badge((flow && flow.status) || stateFor(page, context))}</div>${flowOutput}</section>`;\n    return `<article class=\"portal-page${videoTask ? \" portal-feature-workspace--video-task\" : voiceTask ? \" portal-feature-workspace--voice-task\" : musicTask ? \" portal-feature-workspace--music-task\" : docTranslateTask ? \" portal-document-translate\" : musicUploadTask ? \" portal-music-upload\" : \"\"}\">${renderHero(page, context)}${voiceWorkspaceNav}${voiceTask || musicTask ? \"\" : `<div class=\"portal-status-grid\">${renderStatusCard(page, context)}${docTranslateTask || musicUploadTask ? \"\" : renderSummary(page, context)}</div>`}\n      ${interactiveWorkbench}${musicGuidance}${flowFirst ? outputSection : \"\"}\n      <div class=\"portal-work-grid\"><div>${visibleForm}${subtitleStudioCompanion}</div>${voiceTask || musicTask || docTranslateTask || musicUploadTask ? \"\" : `<aside class=\"portal-card portal-card-pad\"><div class=\"portal-card-header\"><div><h2 class=\"portal-card-title\">${safeText(uiText(\"genericUi.aside.title\", \"Tích hợp an toàn\"))}</h2><p class=\"portal-card-subtitle\">${safeText(uiText(\"genericUi.aside.subtitle\", \"UI chỉ phát sự kiện có cấu trúc cho lớp FastAPI.\"))}</p></div></div>${renderNotes(page)}</aside>`}</div>\n      ${voiceVault}${videoTask || voiceTask || musicTask ? \"\" : renderFeatureBotHandoff(page, context, flow)}${flowFirst ? \"\" : outputSection}</article>`;\n  }\n",
+      "before_sha256": "037d6f74252e8e56045ea8abb713b39fe274f2dd3659690aae77956e22a58d77",
+      "after_sha256": "59ca602da94c2bfe7e2f112a4e8971be95971d9ba3d3a361c085d96316e8301f"
+    },
+    {
+      "id": "portal-19",
+      "file": "static/portal/portal.js",
+      "before": "  async function copyCanonicalDraftText(value) {\n    const text = canonicalDraftText(value);\n    if (!text) throw new Error(\"Nội dung planning canonical không hợp lệ để sao chép.\");\n    if (navigator.clipboard && window.isSecureContext) {\n      await navigator.clipboard.writeText(text);\n",
+      "after": "  async function copyCanonicalDraftText(value) {\n    const text = canonicalDraftText(value);\n    if (!text) throw new Error(uiText(\"genericUi.action.copyInvalid\", \"Nội dung planning canonical không hợp lệ để sao chép.\"));\n    if (navigator.clipboard && window.isSecureContext) {\n      await navigator.clipboard.writeText(text);\n",
+      "before_sha256": "82ac0507c6b1ddb5c69f5a244f8822809bed47738a80d0c523c9cfd8f1623406",
+      "after_sha256": "7f6ce0a30c85ffa63adcc983f8953013ad595da9cf5bbd5f3c84742ab4298797"
+    },
+    {
+      "id": "portal-20",
+      "file": "static/portal/portal.js",
+      "before": "    const copied = document.execCommand(\"copy\");\n    field.remove();\n    if (!copied) throw new Error(\"Trình duyệt chưa cho phép sao chép. Bạn có thể chọn nội dung planning và copy thủ công.\");\n  }\n\n",
+      "after": "    const copied = document.execCommand(\"copy\");\n    field.remove();\n    if (!copied) throw new Error(uiText(\"genericUi.action.copyFailed\", \"Trình duyệt chưa cho phép sao chép. Bạn có thể chọn nội dung planning và copy thủ công.\"));\n  }\n\n",
+      "before_sha256": "780dddc47dfacc30ff15bb37783e216bb938fa1746280da5d8aa4f3c4921b7fd",
+      "after_sha256": "3fe513530d22c32e7571aef50e8b30c785026191c10610771e8bd6bb90b6813c"
+    },
+    {
+      "id": "portal-21",
+      "file": "static/portal/portal.js",
+      "before": "    const definition = page && Array.isArray(page.fields) ? page.fields.find((item) => item && item.name === name) : null;\n    if (!definition || !text || !/^[a-z][a-z0-9_]{0,80}$/.test(name) || [\"file\", \"checkbox\", \"number\"].includes(String(definition.type || \"\")) || definition.control === \"select\") {\n      showToast(MUSIC_PRODUCT_ROUTES.includes(targetRoute) ? musicProductText(\"suggestion.invalidAction\", \"Mô tả này chưa phù hợp với mục đang mở.\") : \"Nội dung canonical này không phù hợp với trường nhập của workflow hiện tại.\", \"warning\");\n      return;\n    }\n",
+      "after": "    const definition = page && Array.isArray(page.fields) ? page.fields.find((item) => item && item.name === name) : null;\n    if (!definition || !text || !/^[a-z][a-z0-9_]{0,80}$/.test(name) || [\"file\", \"checkbox\", \"number\"].includes(String(definition.type || \"\")) || definition.control === \"select\") {\n      showToast(MUSIC_PRODUCT_ROUTES.includes(targetRoute) ? musicProductText(\"suggestion.invalidAction\", \"Mô tả này chưa phù hợp với mục đang mở.\") : uiText(\"genericUi.action.applyInvalid\", \"Nội dung canonical này không phù hợp với trường nhập của workflow hiện tại.\"), \"warning\");\n      return;\n    }\n",
+      "before_sha256": "e023081bdce2c208e592620e3935ee315a39dd165f59cdd52a75a2536e609f88",
+      "after_sha256": "ae64e73346ef2515e97ab642ce232139f8eedb4cc25ace21df28ba157eadad20"
+    },
+    {
+      "id": "portal-22",
+      "file": "static/portal/portal.js",
+      "before": "      if (control && typeof control.focus === \"function\") control.focus();\n    }, 0);\n    showToast(MUSIC_PRODUCT_ROUTES.includes(targetRoute) ? musicProductText(\"suggestion.applied\", \"Đã dùng mô tả này. Bạn có thể chỉnh sửa trước khi xem báo giá.\") : \"Đã đưa nội dung planning canonical vào form. Bạn vẫn có thể chỉnh sửa trước khi tạo draft/estimate.\");\n  }\n\n",
+      "after": "      if (control && typeof control.focus === \"function\") control.focus();\n    }, 0);\n    showToast(MUSIC_PRODUCT_ROUTES.includes(targetRoute) ? musicProductText(\"suggestion.applied\", \"Đã dùng mô tả này. Bạn có thể chỉnh sửa trước khi xem báo giá.\") : uiText(\"genericUi.action.applySuccess\", \"Đã đưa nội dung planning canonical vào form. Bạn vẫn có thể chỉnh sửa trước khi tạo draft/estimate.\"));\n  }\n\n",
+      "before_sha256": "65260b3a7929c6b7890ddb541c91a46933a7abda0334d52bb73b9279144744c1",
+      "after_sha256": "c8dea2dce51022bf4544582561ef0af3faa936b33016db1688697c006795ca2a"
+    },
+    {
+      "id": "portal-23",
+      "file": "static/portal/portal.js",
+      "before": "    if (action === \"copy-canonical-draft\") {\n      copyCanonicalDraftText(source.getAttribute(\"data-canonical-text\") || \"\")\n        .then(() => showToast(MUSIC_PRODUCT_ROUTES.includes(context.path) ? musicProductText(\"suggestion.copied\", \"Đã sao chép mô tả.\") : \"Đã sao chép nội dung planning canonical.\"))\n        .catch((error) => showToast(MUSIC_PRODUCT_ROUTES.includes(context.path) ? musicProductText(\"suggestion.copyFailed\", \"Chưa thể sao chép. Hãy chọn và sao chép nội dung trực tiếp.\") : ((error && error.message) || \"Không thể sao chép nội dung planning.\"), \"warning\"));\n      return;\n    }\n",
+      "after": "    if (action === \"copy-canonical-draft\") {\n      copyCanonicalDraftText(source.getAttribute(\"data-canonical-text\") || \"\")\n        .then(() => showToast(MUSIC_PRODUCT_ROUTES.includes(context.path) ? musicProductText(\"suggestion.copied\", \"Đã sao chép mô tả.\") : uiText(\"genericUi.action.copySuccess\", \"Đã sao chép nội dung planning canonical.\")))\n        .catch((error) => showToast(MUSIC_PRODUCT_ROUTES.includes(context.path) ? musicProductText(\"suggestion.copyFailed\", \"Chưa thể sao chép. Hãy chọn và sao chép nội dung trực tiếp.\") : ((error && error.message) || uiText(\"genericUi.action.copyFailedNotice\", \"Không thể sao chép nội dung planning.\")), \"warning\"));\n      return;\n    }\n",
+      "before_sha256": "6c5feca78733b3013b46c464fbe67bad2053b86dff71837af81bcf285d25dfa7",
+      "after_sha256": "a2c159f56ae787e0cd561e9b53a77d98a36c46635b99109690aaf51bca3d9669"
+    },
+    {
+      "id": "i18n-00",
+      "file": "static/portal/portal-i18n.js",
+      "before": "  MESSAGES.zh[\"chrome.utilities\"] = \"工具\";\n\n  function verifyEqualKeysets() {\n    const reference = Object.keys(MESSAGES[DEFAULT_LOCALE]).sort();\n",
+      "after": "  MESSAGES.zh[\"chrome.utilities\"] = \"工具\";\n\n  const GENERIC_UI_COPY_ROWS = [\n    [\"value.yes\", \"Có\", \"Yes\", \"是\"],\n    [\"value.no\", \"Không\", \"No\", \"否\"],\n    [\"value.empty\", \"Chưa có dữ liệu\", \"No data yet\", \"暂无数据\"],\n    [\"value.data\", \"Dữ liệu\", \"Data\", \"数据\"],\n    [\"result.title\", \"Tiêu đề\", \"Title\", \"标题\"],\n    [\"result.topic\", \"Chủ đề\", \"Topic\", \"主题\"],\n    [\"result.prompt\", \"Mô tả yêu cầu\", \"Prompt\", \"提示词\"],\n    [\"result.meta_prompts\", \"Các mô tả\", \"Prompts\", \"多个提示词\"],\n    [\"result.captions\", \"Chú thích\", \"Captions\", \"配文\"],\n    [\"result.hook\", \"Câu mở đầu\", \"Hook\", \"开头吸引语\"],\n    [\"result.hooks\", \"Các câu mở đầu\", \"Hooks\", \"开头吸引语列表\"],\n    [\"result.body\", \"Nội dung\", \"Body\", \"正文\"],\n    [\"result.cta\", \"Lời kêu gọi hành động\", \"Call to action\", \"行动号召\"],\n    [\"result.hashtags\", \"Nhãn chủ đề\", \"Hashtags\", \"话题标签\"],\n    [\"result.video_ideas\", \"Ý tưởng video\", \"Video ideas\", \"视频创意\"],\n    [\"result.post_ideas\", \"Ý tưởng bài đăng\", \"Post ideas\", \"图文创意\"],\n    [\"result.recommended_first\", \"Hướng nên làm trước\", \"Recommended first step\", \"优先建议\"],\n    [\"result.image_video_prompts\", \"Mô tả ảnh và video\", \"Image and video prompts\", \"图片与视频提示词\"],\n    [\"result.variants\", \"Biến thể\", \"Variants\", \"备选方案\"],\n    [\"result.script_15s\", \"Kịch bản 15 giây\", \"15-second script\", \"15 秒脚本\"],\n    [\"result.script_30s\", \"Kịch bản 30 giây\", \"30-second script\", \"30 秒脚本\"],\n    [\"result.shots\", \"Danh sách cảnh\", \"Shot list\", \"分镜列表\"],\n    [\"result.shot\", \"Cảnh\", \"Shot\", \"分镜\"],\n    [\"result.shot_count\", \"Số cảnh\", \"Shot count\", \"分镜数量\"],\n    [\"result.image_prompt\", \"Mô tả ảnh\", \"Image prompt\", \"图片提示词\"],\n    [\"result.video_prompt\", \"Mô tả video\", \"Video prompt\", \"视频提示词\"],\n    [\"result.scene_goal\", \"Mục tiêu cảnh\", \"Scene goal\", \"场景目标\"],\n    [\"result.main_action\", \"Hành động chính\", \"Main action\", \"核心动作\"],\n    [\"result.estimated_xu\", \"Ước tính Xu\", \"Estimated Xu\", \"预估积分\"],\n    [\"result.pricing_rule\", \"Cách tính chi phí\", \"Pricing rule\", \"计费规则\"],\n    [\"result.choices\", \"Các gói lựa chọn\", \"Package options\", \"可选套餐\"],\n    [\"result.tier_required\", \"Cần chọn gói\", \"Tier required\", \"需要选择套餐\"],\n    [\"result.scene_count_required\", \"Cần chọn số cảnh\", \"Scene count required\", \"需要选择分镜数\"],\n    [\"result.label\", \"Tên gói\", \"Plan label\", \"套餐名称\"],\n    [\"result.cost_xu\", \"Chi phí\", \"Cost (Xu)\", \"费用\"],\n    [\"result.note\", \"Ghi chú\", \"Note\", \"备注\"],\n    [\"result.source\", \"Nguồn\", \"Source\", \"来源\"],\n    [\"result.display_name\", \"Tên hiển thị\", \"Display name\", \"显示名称\"],\n    [\"result.sample_staged\", \"Mẫu âm thanh đã tải lên\", \"Audio sample ready\", \"音频样本已就绪\"],\n    [\"result.consent_confirmed\", \"Đã xác nhận quyền sử dụng\", \"Usage permission confirmed\", \"已确认使用授权\"],\n    [\"result.next_step\", \"Bước tiếp theo\", \"Next step\", \"下一步\"],\n    [\"result.mode\", \"Chế độ\", \"Mode\", \"模式\"],\n    [\"result.target_language\", \"Ngôn ngữ đích\", \"Target language\", \"目标语言\"],\n    [\"result.output_format\", \"Định dạng kết quả\", \"Output format\", \"输出格式\"],\n    [\"result.voice_speed\", \"Tốc độ giọng\", \"Voice speed\", \"语速\"],\n    [\"result.ready\", \"Sẵn sàng\", \"Ready\", \"已就绪\"],\n    [\"result.missing\", \"Thông tin còn thiếu\", \"Missing items\", \"缺失项\"],\n    [\"result.mux\", \"Ghép âm thanh và hình ảnh\", \"Audio & video mixing\", \"音视频合成\"],\n    [\"result.capability\", \"Chức năng khả dụng\", \"Available features\", \"可用功能\"],\n    [\"result.operation\", \"Thao tác\", \"Operation\", \"操作\"],\n    [\"result.page_count\", \"Số trang\", \"Page count\", \"页数\"],\n    [\"result.local_tool_status\", \"Trạng thái công cụ\", \"Tool status\", \"工具状态\"],\n    [\"result.duration_seconds\", \"Thời lượng (giây)\", \"Duration (seconds)\", \"时长（秒）\"],\n    [\"result.product_kind\", \"Loại sản phẩm\", \"Product kind\", \"产品类型\"],\n    [\"result.billing\", \"Chi tiết tính phí\", \"Billing details\", \"计费明细\"],\n    [\"result.invoice\", \"Chi phí dự kiến\", \"Estimated invoice\", \"预估账单\"],\n    [\"result.processing_quote\", \"Ước tính xử lý\", \"Processing estimate\", \"处理预估\"],\n    [\"result.tts_quote\", \"Ước tính đọc văn bản\", \"Voice estimate\", \"语音预估\"],\n    [\"result.name\", \"Tên gợi ý\", \"Suggestion name\", \"建议名称\"],\n    [\"result.mood\", \"Cảm xúc\", \"Mood\", \"氛围情绪\"],\n    [\"result.tempo\", \"Nhịp độ\", \"Tempo\", \"节奏\"],\n    [\"result.instrument\", \"Nhạc cụ\", \"Instrument\", \"乐器\"],\n    [\"result.duration\", \"Thời lượng\", \"Duration\", \"时长\"],\n    [\"result.vocal\", \"Giọng hát\", \"Vocals\", \"人声\"],\n    [\"result.use_case\", \"Mục đích sử dụng\", \"Use case\", \"适用场景\"],\n    [\"result.copyright_safe_request\", \"Yêu cầu hợp lệ bản quyền\", \"Copyright-safe request\", \"合规版权请求\"],\n    [\"result.search_ready\", \"Sẵn sàng tìm kiếm\", \"Ready to search\", \"可开始检索\"],\n    [\"result.provider_search_required\", \"Cần tìm thêm nội dung\", \"Library search needed\", \"需要检索内容库\"],\n    [\"flow.unavailableTitle\", \"Chi tiết tạm thời chưa khả dụng\", \"Details are currently unavailable\", \"详情暂不可用\"],\n    [\"flow.unavailableBody\", \"Hệ thống đã nhận thông tin nhưng chưa có dữ liệu chi tiết cho bước này.\", \"Your request was received, but detailed steps are not ready yet.\", \"系统已收到请求，但当前步骤的详细信息尚未准备就绪。\"],\n    [\"flow.draftHeading\", \"Bản nháp gợi ý\", \"Draft overview\", \"草稿概览\"],\n    [\"flow.estimateHeading\", \"Ước tính chi phí\", \"Cost estimate\", \"费用预估\"],\n    [\"flow.selectionTitle\", \"Cần chọn cấu hình trước khi xác nhận\", \"Select configuration before confirming\", \"确认前请先选择配置\"],\n    [\"flow.selectionBody\", \"Đã có thông tin báo giá nhưng bạn cần chọn đủ gói hoặc số cảnh. Hãy chọn lại bên trên rồi ước tính.\", \"Quote options are available, but tier or scene count is missing. Choose the options above and estimate again.\", \"已有报价选项，但缺少套餐或分镜数量，请在上方选择后重新预估。\"],\n    [\"flow.preferenceTitle\", \"Tỷ lệ bạn đã chọn: {format}\", \"Selected aspect ratio: {format}\", \"您选择的比例：{format}\"],\n    [\"flow.preferenceBody\", \"Lựa chọn tỷ lệ được lưu cùng bản nháp và sẽ dùng khi xử lý tác vụ phù hợp.\", \"This format preference is saved with your draft for supported workflows.\", \"此画面比例偏好已随草稿保存，并将在处理时作为参考。\"],\n    [\"flow.sourceNote\", \"Nguồn: {source} · Chưa gửi xử lý · Chưa trừ Xu.\", \"Source: {source} · Not executed yet · Zero Xu charged.\", \"来源：{source} · 尚未执行 · 未扣除积分。\"],\n    [\"flow.defaultSource\", \"Hệ thống TOAN AAS\", \"TOAN AAS\", \"TOAN AAS 系统\"],\n    [\"flow.statusUpdated\", \"Trạng thái yêu cầu đã được cập nhật.\", \"Request status updated.\", \"请求状态已更新。\"],\n    [\"flow.statusLine\", \"Trạng thái hiện tại: {status}.\", \"Current status: {status}.\", \"当前状态：{status}。\"],\n    [\"flow.completedNote\", \"Kết quả chỉ mở sau khi tệp đã được xác minh hợp lệ.\", \"Outputs are available only after verified file completion.\", \"仅在文件验证完成后才会提供下载结果。\"],\n    [\"flow.pendingNote\", \"Bản nháp đã sẵn sàng để kiểm tra; kết quả thật chỉ tạo khi bạn xác nhận.\", \"Your draft is ready to review; real output starts only after confirmation.\", \"草稿已可预览；实际处理需在您确认后才会启动。\"],\n    [\"suggestion.defaultName\", \"Gợi ý {number}\", \"Suggestion {number}\", \"建议 {number}\"],\n    [\"suggestion.badge\", \"Gợi ý\", \"Suggestion\", \"推荐方案\"],\n    [\"suggestion.title\", \"Chọn một phương án gợi ý\", \"Choose a suggested direction\", \"选择一个推荐方向\"],\n    [\"suggestion.body\", \"Các phương án dưới đây chỉ để bạn tham khảo và chỉnh sửa, chưa tạo tệp hay trừ Xu.\", \"These options are prepared for review and editing before creating assets or charging Xu.\", \"以下方案供您审阅与调整，不会直接生成文件或扣除积分。\"],\n    [\"action.copy\", \"Sao chép {label}\", \"Copy {label}\", \"复制{label}\"],\n    [\"action.copyPrompt\", \"gợi ý\", \"suggestion\", \"建议\"],\n    [\"action.copyDraft\", \"nội dung\", \"content\", \"内容\"],\n    [\"action.copyContent\", \"nội dung\", \"content\", \"内容\"],\n    [\"action.apply\", \"Dùng trong ô nhập\", \"Use in input\", \"填入输入框\"],\n    [\"action.continue\", \"Tiếp tục\", \"Continue\", \"继续\"],\n    [\"action.estimate\", \"Ước tính Xu\", \"Estimate Xu\", \"预估积分\"],\n    [\"action.confirm\", \"Xác nhận chạy\", \"Confirm & run\", \"确认运行\"],\n    [\"action.confirmPrompt\", \"Xác nhận gửi yêu cầu xử lý? Xu, tác vụ và trạng thái sẽ được hệ thống ghi nhận.\", \"Confirm sending this request? Xu, task creation, and status are verified on the server.\", \"确认提交处理请求吗？积分、任务与状态将由服务器核验记录。\"],\n    [\"action.waiting\", \"Đã có mức phí dự kiến, nhưng tính năng này hiện chỉ hỗ trợ soạn nháp và chưa thể chạy tự động.\", \"An estimate is ready, while direct Web execution is currently unavailable for this workflow.\", \"已生成费用预估，但该工作流目前仅支持网页草稿，暂不能直接运行。\"],\n    [\"action.copyInvalid\", \"Chưa có nội dung hợp lệ để sao chép.\", \"There is no valid text to copy.\", \"暂无可复制的有效内容。\"],\n    [\"action.copyFailed\", \"Trình duyệt chưa cho phép sao chép. Hãy chọn nội dung và chép thủ công.\", \"Clipboard copy was blocked. Please select the text and copy manually.\", \"浏览器暂不允许复制，请手动选中内容进行复制。\"],\n    [\"action.copySuccess\", \"Đã sao chép nội dung vào bộ nhớ tạm.\", \"Copied to your clipboard.\", \"内容已复制到剪贴板。\"],\n    [\"action.applyInvalid\", \"Nội dung này chưa phù hợp với ô nhập hiện tại.\", \"This text does not fit the active input field.\", \"该内容不适用于当前输入框。\"],\n    [\"action.applySuccess\", \"Đã điền gợi ý vào ô nhập liệu. Bạn có thể chỉnh sửa trước khi tiếp tục.\", \"Suggestion applied to the input field. You can edit it before continuing.\", \"已将建议填入输入框，您可以修改后继续操作。\"],\n    [\"action.copyFailedNotice\", \"Chưa thể sao chép nội dung. Hãy thử lại.\", \"Could not copy right now. Please try again.\", \"暂时无法复制内容，请重试。\"],\n    [\"tracking.title\", \"Theo dõi công việc\", \"Task tracking\", \"任务跟踪\"],\n    [\"tracking.pendingSubtitle\", \"Hệ thống chưa cấp mã công việc cho yêu cầu này.\", \"No task ID has been assigned to this request yet.\", \"系统尚未为当前请求分配任务编号。\"],\n    [\"tracking.noInferTitle\", \"Chỉ liên kết khi có mã công việc rõ ràng\", \"Only explicit task IDs are linked\", \"仅关联明确返回的任务编号\"],\n    [\"tracking.noInferBody\", \"Hệ thống không tự ghép công việc theo thời gian. Bạn có thể mở danh sách công việc để xem tất cả tác vụ trong tài khoản.\", \"Tasks are never matched by timestamp alone. Open Jobs to check all tasks in your account.\", \"系统不会仅凭时间猜测任务归属。您可以打开任务中心查看账户内的全部任务。\"],\n    [\"tracking.openJobs\", \"Mở danh sách công việc\", \"Open Jobs\", \"打开任务中心\"],\n    [\"tracking.readySubtitle\", \"Mã công việc đã được ghi nhận rõ ràng cho yêu cầu vừa xác nhận.\", \"An explicit task ID is assigned to your confirmed request.\", \"已为刚刚确认的请求分配明确的任务编号。\"],\n    [\"tracking.jobIdLabel\", \"Mã công việc\", \"Task ID\", \"任务编号\"],\n    [\"tracking.statusLabel\", \"Trạng thái\", \"Status\", \"状态\"],\n    [\"tracking.readyNote\", \"Trang chi tiết tiếp tục kiểm tra quyền sở hữu tài khoản trước khi mở tệp kết quả.\", \"The detail view verifies account ownership before exposing any result file.\", \"详情页会继续校验账户所有权，确保只有本人可查看结果文件。\"],\n    [\"tracking.openJob\", \"Theo dõi công việc\", \"Track task\", \"查看任务详情\"],\n    [\"output.emptyTitle\", \"Chưa có kết quả\", \"No results yet\", \"暂无结果\"],\n    [\"output.emptyBody\", \"Kết quả sẽ hiển thị tại đây sau khi tác vụ được xử lý hoàn tất.\", \"Verified results will appear here after task execution finishes.\", \"任务处理完成并验证后，结果将显示在此处。\"],\n    [\"output.title\", \"Kết quả & trạng thái\", \"Results & status\", \"结果与状态\"],\n    [\"output.subtitle\", \"Không tạo kết quả, văn bản hay tệp giả để thay thế xử lý thực từ máy chủ.\", \"No placeholder outputs, transcripts, or files are simulated before server execution.\", \"在服务器完成处理前，不会虚构展示结果文本或文件。\"],\n    [\"aside.title\", \"Lưu ý xử lý\", \"Processing notes\", \"处理说明\"],\n    [\"aside.subtitle\", \"Thông tin gửi đi luôn được kiểm tra an toàn qua hệ thống máy chủ.\", \"Submitted inputs are securely validated through the server workflow.\", \"提交的数据始终通过服务器流程进行安全校验。\"],\n    [\"form.waitingTitle\", \"Chờ dữ liệu máy chủ\", \"Waiting for server data\", \"等待服务器数据\"],\n    [\"form.waitingSubtitle\", \"Trang này hiện chỉ hiển thị thông tin tổng quan và không có ô chỉnh sửa.\", \"This page displays read-only status details without editable inputs.\", \"此页面当前仅展示只读状态信息。\"],\n    [\"form.authTitle\", \"Thông tin xác thực\", \"Authentication details\", \"身份验证信息\"],\n    [\"form.title\", \"Chuẩn bị yêu cầu\", \"Prepare request\", \"准备请求\"],\n    [\"form.readySubtitle\", \"Yêu cầu sẽ được gửi an toàn qua phiên làm việc đã xác thực.\", \"Your request is submitted safely through your signed session.\", \"请求将通过已验证的会话安全提交。\"],\n    [\"form.draftSubtitle\", \"Bạn có thể soạn và lưu bản nháp Web ngay; tính năng xử lý tự động hiện chưa bật.\", \"You can compose and save a Web draft now; live execution is paused for now.\", \"您现在可以编辑并保存网页草稿；自动执行功能暂未开启。\"],\n    [\"form.readyNote\", \"Máy chủ sẽ kiểm tra phiên đăng nhập, quyền truy cập và tính hợp lệ của dữ liệu.\", \"The server verifies session, ownership, and input rules before running.\", \"服务器会在执行前核验登录会话、权限及输入格式。\"],\n    [\"form.draftNote\", \"Bản nháp chỉ giữ nội dung chữ bạn đã nhập trên Web; chưa lưu tệp, báo giá hay trừ Xu.\", \"Drafts keep only your entered text on the Web without saving files, quotes, or deducting Xu.\", \"草稿仅在网页端保存您输入的文字信息，不会保存文件或扣除积分。\"],\n    [\"form.guardedNote\", \"Các trường nhập đang khóa cho tới khi công cụ này sẵn sàng phục vụ.\", \"Input fields stay locked until this tool is ready to run.\", \"在该工具就绪前，输入项将保持锁定状态。\"],\n    [\"draft.save\", \"Lưu bản nháp Web\", \"Save Web draft\", \"保存网页草稿\"],\n    [\"draft.update\", \"Cập nhật bản nháp Web\", \"Update Web draft\", \"更新网页草稿\"],\n    [\"draft.saveNew\", \"Lưu thành bản mới\", \"Save as new draft\", \"另存为新草稿\"],\n    [\"boundary.canonicalTitle\", \"Xử lý tác vụ trực tiếp\", \"Direct task queue\", \"直接任务处理\"],\n    [\"boundary.canonicalBody\", \"Luồng này gửi trực tiếp đến hàng đợi xử lý của hệ thống. Tiến trình và trạng thái được theo dõi an toàn.\", \"This workflow connects to the live processing queue with verified progress tracking.\", \"此流程直接提交至系统处理队列，并安全跟踪任务状态与进度。\"],\n    [\"boundary.planningTitle\", \"Không gian soạn thảo Web\", \"Web drafting space\", \"网页创作空间\"],\n    [\"boundary.planningBody\", \"Đây là công cụ lập kịch bản, chuẩn bị ý tưởng và lưu bản nháp trên Web. Không trừ Xu khi soạn thảo.\", \"Use this tool to write ideas, scripts, and save drafts on the Web with zero Xu charged.\", \"在此可自由撰写脚本与创意并保存草稿，编辑阶段不会扣除积分。\"],\n    [\"boundary.runtimeReadyTitle\", \"Bộ tạo AI\", \"AI Generator\", \"AI 生成器\"],\n    [\"boundary.runtimeReadyBody\", \"Bộ tạo AI đã sẵn sàng kết nối xử lý cho phiên làm việc hiện tại.\", \"This generator is ready for runtime execution in your current session.\", \"此生成器已准备好为您当前会话执行任务。\"],\n    [\"boundary.runtimeSafeTitle\", \"Bộ tạo AI (Chế độ an toàn)\", \"AI Generator (Safe Mode)\", \"AI 生成器（安全模式）\"],\n    [\"boundary.runtimeSafeBody\", \"Công cụ đang ở chế độ nháp an toàn trên Web. Thông số được lưu nháp và hoàn toàn chưa trừ Xu.\", \"This tool is running in Web safe draft mode. Your settings are saved as drafts without charging Xu.\", \"此工具当前处于网页安全草稿模式，参数会保存为草稿且不扣除积分。\"],\n    [\"handoff.guardedTitle\", \"Tính năng đang tạm khóa\", \"Feature currently paused\", \"功能暂未开放\"],\n    [\"handoff.engineTitle\", \"Xử lý tự động trên Web chưa bật\", \"Direct Web execution is paused\", \"网页端自动执行暂未开启\"],\n    [\"handoff.guardedBody\", \"Yêu cầu này chưa được chuyển đi xử lý. Bạn vẫn có thể tiếp tục soạn và lưu bản nháp trong Web Workspace.\", \"This request was not forwarded for execution. You can keep editing and saving drafts in Web Workspace.\", \"此请求尚未发送执行，您仍可继续在工作区中编辑并保存草稿。\"],\n    [\"handoff.engineBody\", \"Công cụ này chưa mở xử lý tự động trên Web. Bạn vẫn có thể lưu bản nháp, Dự án và Tài liệu.\", \"Live Web processing is not open here yet. You can still save drafts, Projects, and Studio Documents.\", \"此功能暂未开放网页端自动处理，但您仍可保存草稿、项目与工作室文档。\"],\n    [\"handoff.companionPrefix\", \"Nếu bạn đang dùng Telegram Bot, đây là lối tắt tùy chọn để mở\", \"If you use our Telegram assistant, this optional shortcut opens\", \"如果您正在使用 Telegram 助手，此可选快捷入口可打开\"],\n    [\"handoff.companionSuffix\", \"không truyền nội dung nhập, mã tệp, tài khoản Telegram, báo giá, Xu hoặc phiên đăng nhập.\", \"without sending your inputs, file IDs, Telegram IDs, quotes, Xu, or session tokens.\", \"且不会传递输入内容、文件编号、Telegram 账号、报价、积分或登录令牌。\"],\n    [\"handoff.companionMissing\", \"Công cụ này chưa có lệnh mở nhanh riêng trên Telegram. Điều này không ảnh hưởng Dự án, Tài liệu hay bản nháp Web.\", \"No dedicated Telegram command is required here. Your Projects, Documents, and Web drafts still work normally.\", \"此工具暂无专属 Telegram 指令，不影响您的项目、文档或网页草稿。\"],\n    [\"handoff.telegramTitle\", \"Trợ lý Telegram (tùy chọn).\", \"Telegram assistant (optional).\", \"Telegram 助手（可选）。\"],\n    [\"handoff.openTelegram\", \"Mở trợ lý Telegram\", \"Open Telegram assistant\", \"打开 Telegram 助手\"],\n    [\"handoff.workflow\", \"Quy trình Web\", \"Web workflow\", \"网页流程\"],\n    [\"handoff.sentData\", \"Dữ liệu gửi đi\", \"Data sent\", \"发送的数据\"],\n    [\"handoff.none\", \"Không có\", \"None\", \"无\"],\n    [\"handoff.project\", \"Mở Trung tâm Dự án\", \"Open Project Center\", \"打开项目中心\"],\n    [\"handoff.cmd.film\", \"Mở công cụ nội dung trên Telegram\", \"Open Content Studio in Telegram\", \"在 Telegram 打开内容工坊\"],\n    [\"handoff.cmd.image_tools\", \"Mở công cụ ảnh trên Telegram\", \"Open Image tools in Telegram\", \"在 Telegram 打开图片工具\"],\n    [\"handoff.cmd.create_media\", \"Mở xưởng media trên Telegram\", \"Open Media Studio in Telegram\", \"在 Telegram 打开媒体工坊\"],\n    [\"handoff.cmd.music\", \"Mở công cụ nhạc trên Telegram\", \"Open Music tools in Telegram\", \"在 Telegram 打开音乐工具\"],\n    [\"handoff.cmd.translate\", \"Mở công cụ dịch trên Telegram\", \"Open Translation tools in Telegram\", \"在 Telegram 打开翻译工具\"],\n    [\"handoff.cmd.doc_tools\", \"Mở công cụ tài liệu trên Telegram\", \"Open Document tools in Telegram\", \"在 Telegram 打开文档工具\"],\n    [\"handoff.cmd.menu\", \"Mở menu trợ lý Telegram\", \"Open Telegram menu\", \"打开 Telegram 菜单\"],\n    [\"state.empty.title\", \"Chưa có dữ liệu để hiển thị\", \"Nothing to display yet\", \"暂无可展示的数据\"],\n    [\"state.empty.body\", \"Dữ liệu, công việc và tệp kết quả sẽ xuất hiện sau khi bạn thực hiện thao tác được cấp quyền.\", \"Tasks, records, and output files appear here once returned by an authorized action.\", \"执行已授权操作后，任务、记录与结果文件将显示在此处。\"],\n    [\"state.error.title\", \"Chưa thể xác thực trạng thái\", \"Unable to verify status\", \"暂时无法确认状态\"],\n    [\"state.error.body\", \"Hệ thống không tự giả lập trạng thái lỗi. Hãy tải lại hoặc chờ phản hồi an toàn từ máy chủ.\", \"No fallback status is simulated. Reload the page or wait for a safe server response.\", \"系统不会模拟状态。请刷新页面或等待服务器安全返回结果。\"],\n    [\"state.queued.title\", \"Công việc đang được điều phối\", \"Task is in progress\", \"任务正在调度处理中\"],\n    [\"state.queued.body\", \"Trạng thái hoàn tất chỉ được cập nhật sau khi máy chủ xử lý xong tác vụ.\", \"Completion is updated only after the server finishes processing your task.\", \"仅在服务器完成处理后才会更新为已完成状态。\"],\n    [\"state.draft.title\", \"Bản nháp chờ luồng xác nhận\", \"Draft awaiting confirmation\", \"草稿等待确认\"],\n    [\"state.draft.body\", \"Nội dung bản nháp đã được lưu; hệ thống cần báo giá trước khi bạn xác nhận tạo công việc.\", \"Your draft is saved; an estimate is required before you confirm running the task.\", \"草稿已保存；在您确认提交任务前需要先生成费用预估。\"],\n    [\"state.completed.title\", \"Kết quả đã hoàn tất\", \"Completed\", \"已完成\"],\n    [\"state.completed.body\", \"Tệp kết quả được kiểm tra quyền sở hữu và liên kết tải an toàn trước khi mở xuống.\", \"Result files verify ownership and temporary signed links before download.\", \"下载前会核验文件权限与临时安全链接。\"],\n    [\"state.failed_no_charge.title\", \"Tác vụ chưa hoàn tất · chưa trừ Xu\", \"Task failed · zero Xu charged\", \"任务未完成 · 未扣除积分\"],\n    [\"state.failed_no_charge.body\", \"Hệ thống xác nhận không trừ Xu cho yêu cầu này. Bạn có thể kiểm tra lại điều kiện và thử lại.\", \"The server confirmed no Xu charge for this run. Review your inputs and try again.\", \"系统已确认此次未扣除积分，您可以核对条件后重试。\"],\n    [\"state.cancelled.title\", \"Yêu cầu đã hủy\", \"Request cancelled\", \"请求已取消\"],\n    [\"state.cancelled.body\", \"Hệ thống chỉ hiển thị trạng thái đã ghi nhận và không tự suy đoán thay đổi ví.\", \"Only the recorded status is shown without guessing balance or delivery changes.\", \"仅显示已记录的状态，不会擅自推测扣费或交付结果。\"],\n    [\"state.refunded.title\", \"Hoàn Xu đã được ghi nhận\", \"Xu refund recorded\", \"已记录退还积分\"],\n    [\"state.refunded.body\", \"Sổ cái giao dịch trên máy chủ là căn cứ xác nhận số Xu được hoàn.\", \"The server ledger records the exact refunded Xu amount and final state.\", \"实际退还积分数量与最终状态以服务器账本记录为准。\"],\n    [\"state.read_only.title\", \"Dữ liệu chỉ đọc\", \"Read-only data\", \"只读数据\"],\n    [\"state.read_only.body\", \"Bạn đang xem dữ liệu đã được kiểm tra quyền; mọi thay đổi cần thao tác xác nhận riêng.\", \"You are viewing permission-checked data; edits require separate confirmation steps.\", \"您正在查看已校验权限的数据；任何修改均需单独提交与确认。\"],\n    [\"state.disabled.title\", \"Tính năng đang tạm khóa\", \"Feature temporarily disabled\", \"功能暂已停用\"],\n    [\"state.disabled.body\", \"Tính năng này hiện đang tạm khóa bảo trì từ máy chủ; trình duyệt không thể tự mở lại.\", \"This feature is currently paused for maintenance by the server.\", \"该功能当前由服务器暂停维护，浏览器端无法自行重新开启。\"],\n    [\"state.webWorkspaceReady.title\", \"Web Workspace độc lập đã sẵn sàng\", \"Independent Web Workspace ready\", \"独立网页工作区已就绪\"],\n    [\"state.webWorkspaceReady.body\", \"Dự án, Tài liệu, bản nháp và không gian soạn thảo trên Web hoạt động trực tiếp không cần Telegram.\", \"Projects, Studio Documents, and Web drafts work directly here without requiring Telegram.\", \"项目、文档与网页草稿可直接在网页端独立运行，无需依赖 Telegram。\"],\n    [\"state.planningAvailable.title\", \"Không gian Web đã sẵn sàng; tác vụ chạy vẫn được bảo vệ\", \"Web authoring ready; live processing guarded\", \"网页创作已就绪；自动执行暂受保护\"],\n    [\"state.planningAvailable.body\", \"Bạn có thể soạn và lưu bản nháp ngay. Tính năng báo giá, tạo tác vụ và trừ Xu chỉ mở khi được kích hoạt.\", \"You can write and save drafts now. Quotes, charges, and live processing open once enabled.\", \"您可以立即编辑并保存草稿；预估、扣费与任务执行需待开启后使用。\"],\n    [\"state.adminLocked.title\", \"Khu vực quản trị cần quyền máy chủ\", \"Admin area requires server authorization\", \"管理区域需要服务器权限验证\"],\n    [\"state.adminLocked.body\", \"Máy chủ cần xác nhận phiên quản trị hợp lệ trước khi hiển thị dữ liệu hoặc thao tác.\", \"The server must verify a signed admin session before displaying data or enabling actions.\", \"系统需核验有效管理员会话后，才可展示数据或允许操作。\"],\n    [\"state.engineUnavailable.title\", \"Xử lý tự động trên Web chưa được bật\", \"Direct Web execution is not enabled\", \"网页端自动执行暂未启用\"],\n    [\"state.engineUnavailable.body\", \"Trình duyệt chỉ cho phép soạn thảo được cấp quyền; không tự gọi công cụ xử lý hay ví Xu tại đây.\", \"The browser allows authorized drafting only and never runs provider tools or charges directly.\", \"浏览器端仅开放已授权的草稿编辑，不会直接调用处理引擎或扣费。\"],\n    [\"feedback.unmapped\", \"Tính năng này chưa sẵn sàng cho thao tác hiện tại.\", \"This feature is not ready for the current action.\", \"此功能暂不支持当前操作。\"],\n    [\"feedback.confirmDisabled\", \"Tính năng này hiện chỉ hỗ trợ tạo bản nháp và ước tính Xu trên Web.\", \"This workflow currently supports drafts and Xu estimates only.\", \"此工作流目前仅支持网页草稿与积分预估。\"],\n    [\"feedback.filesChanged\", \"Tệp nguồn vừa thay đổi. Hãy ước tính lại trước khi xác nhận.\", \"Source files changed. Please estimate again before confirming.\", \"源文件已变更，请在确认前重新进行预估。\"],\n    [\"feedback.inFlight\", \"Yêu cầu đang được gửi. Vui lòng chờ phản hồi.\", \"Your request is already being sent. Please wait.\", \"请求正在发送中，请稍候。\"],\n    [\"feedback.staleEstimate\", \"Thông tin đã thay đổi hoặc chưa có báo giá hợp lệ. Hãy ước tính lại trước khi xác nhận.\", \"Inputs changed or no valid estimate is ready. Please estimate again before confirming.\", \"输入内容已变更或尚无有效预估，请重新预估后再确认。\"],\n    [\"feedback.guardedFallback\", \"Yêu cầu hiện đang được bảo vệ.\", \"This request is currently guarded.\", \"请求当前处于受保护状态。\"],\n    [\"feedback.actionPending\", \"Thao tác này hiện chưa mở kích hoạt trực tiếp.\", \"This action is awaiting activation.\", \"此操作暂未开放直接提交。\"],\n    [\"feedback.unconfirmedFallback\", \"Yêu cầu chưa được xác nhận.\", \"The request was not confirmed.\", \"请求尚未获得确认。\"],\n    [\"notes.integrationTitle\", \"Trạng thái kết nối\", \"Connection status\", \"连接状态\"],\n    [\"notes.safetyTitle\", \"Nguyên tắc an toàn\", \"Safety rules\", \"安全原则\"],\n    [\"notes.defaultBody\", \"Mọi thao tác gửi đi đều được kiểm tra quyền sở hữu và điều kiện an toàn trên máy chủ.\", \"All submitted actions are verified on the server for account ownership and safety.\", \"所有提交的操作均会由服务器核验账户权限与安全条件。\"]\n  ];\n  [\"vi\", \"en\", \"zh\"].forEach((locale, index) => {\n    GENERIC_UI_COPY_ROWS.forEach((row) => { MESSAGES[locale][`genericUi.${row[0]}`] = row[index + 1]; });\n  });\n\n  function verifyEqualKeysets() {\n    const reference = Object.keys(MESSAGES[DEFAULT_LOCALE]).sort();\n",
+      "before_sha256": "08a1ab3b05ced70aca68d0bd42beb5d152f6f1a8ef4b91fe11b95ed6aca14c2f",
+      "after_sha256": "c97cde2e2bf0dfeae0fc7833fc479eecfdd78f6dd9585baa0d8e960dbf5eb5a6"
+    },
+    {
+      "id": "integration-00",
+      "file": "static/portal/integration.js",
+      "before": "        try {\n          const result = await downloadPromptLibraryExport();\n          toast(result.message);\n        } finally {\n          setActionBusy(action, route, false);\n",
+      "after": "        try {\n          const result = await downloadPromptLibraryExport();\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        } finally {\n          setActionBusy(action, route, false);\n",
+      "before_sha256": "df22297d1f809a268638af16de4db84995886d2d901230f587b35e0a8fce7f81",
+      "after_sha256": "02d0f67078bb390c6f8292dca35aef567f98f4ad5ad5f9d1b426b1cad8bafcae"
+    },
+    {
+      "id": "integration-01",
+      "file": "static/portal/integration.js",
+      "before": "        try {\n          const result = await downloadAnalyticsManualCsvExport(reportId, expectedRevision);\n          toast(result.message);\n        } finally {\n          setActionBusy(action, route, false);\n",
+      "after": "        try {\n          const result = await downloadAnalyticsManualCsvExport(reportId, expectedRevision);\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        } finally {\n          setActionBusy(action, route, false);\n",
+      "before_sha256": "d686fd534b3fabec3529813cb8ae3f3b126897f453cc78ca7998dcc8ca2de572",
+      "after_sha256": "6651e58352754be9144a5ca3b605a32872618001d7a30a7ca941ed161cc75006"
+    },
+    {
+      "id": "integration-02",
+      "file": "static/portal/integration.js",
+      "before": "        if (fields.password !== fields.confirm_password) throw new Error(\"Xác nhận mật khẩu chưa khớp.\");\n        const result = await api(\"/auth/register\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ email: fields.email || \"\", password: fields.password || \"\", display_name: fields.name || \"\" }) });\n        toast(result.message);\n        // Registration deliberately does not start a signed session. Keeping\n        // both new and existing email responses identical prevents account\n",
+      "after": "        if (fields.password !== fields.confirm_password) throw new Error(\"Xác nhận mật khẩu chưa khớp.\");\n        const result = await api(\"/auth/register\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ email: fields.email || \"\", password: fields.password || \"\", display_name: fields.name || \"\" }) });\n        toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        // Registration deliberately does not start a signed session. Keeping\n        // both new and existing email responses identical prevents account\n",
+      "before_sha256": "57e543376199e0e54ff16ddfa936b5b905de9c8959164fab45a31d0512318d71",
+      "after_sha256": "ac185443149d480c48edd9a67583fe18f6148499d0e23e37ff6b2d4374c4dddd"
+    },
+    {
+      "id": "integration-03",
+      "file": "static/portal/integration.js",
+      "before": "        const recoveryForm = document.querySelector('[data-portal-form][data-portal-action=\"auth-password-recovery-start\"]');\n        if (recoveryForm && typeof recoveryForm.reset === \"function\") recoveryForm.reset();\n        toast(result.message);\n        return;\n      }\n",
+      "after": "        const recoveryForm = document.querySelector('[data-portal-form][data-portal-action=\"auth-password-recovery-start\"]');\n        if (recoveryForm && typeof recoveryForm.reset === \"function\") recoveryForm.reset();\n        toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        return;\n      }\n",
+      "before_sha256": "aad018085eee7b31d828024dc2b52720c84780d252d9aa750ecfc3b25b6765c3",
+      "after_sha256": "378e5e1110ca2cd4d46316ada5bbd0dd7ba511bfecbe1211035504fc94b6da71"
+    },
+    {
+      "id": "integration-04",
+      "file": "static/portal/integration.js",
+      "before": "          throw new Error(\"Tài khoản này không có quyền truy cập Admin\");\n        }\n        toast(result.message);\n        await hydrate();\n        const requested = requestedPortalRoute();\n",
+      "after": "          throw new Error(\"Tài khoản này không có quyền truy cập Admin\");\n        }\n        toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        await hydrate();\n        const requested = requestedPortalRoute();\n",
+      "before_sha256": "3e0993b82e44669e3cc29a893300e23f4be893c369e8483f9ec20e8b5631be53",
+      "after_sha256": "2505325078a4184c88ab13e06467064876c763c0009bb541e5679e8aaa87b467"
+    },
+    {
+      "id": "integration-05",
+      "file": "static/portal/integration.js",
+      "before": "        applyConfirmedProfileInterfaceLocale(confirmedProfileInterfaceLocale(result));\n        await hydrate();\n        toast(result.message);\n        return;\n      }\n",
+      "after": "        applyConfirmedProfileInterfaceLocale(confirmedProfileInterfaceLocale(result));\n        await hydrate();\n        toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        return;\n      }\n",
+      "before_sha256": "b5d17287b697cdec1d8a91874ebb0c83759ec5770419b636c5a32f7fe895ceea",
+      "after_sha256": "258cf93c1942699bab4c100edb724cf0f9cc0155b028809a429e46d660cb102e"
+    },
+    {
+      "id": "integration-06",
+      "file": "static/portal/integration.js",
+      "before": "            body: JSON.stringify({ email: fields.email || \"\", password: fields.password || \"\" })\n          });\n          toast(result.message);\n          await hydrate();\n        } finally {\n",
+      "after": "            body: JSON.stringify({ email: fields.email || \"\", password: fields.password || \"\" })\n          });\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n          await hydrate();\n        } finally {\n",
+      "before_sha256": "7cd751a4db04064b979f3c3493ccd994338797737de3fab427141df2864c2664",
+      "after_sha256": "f03473633a463afd71e748a998f6e38186d85c9054b0e1767268523cee59d859"
+    },
+    {
+      "id": "integration-07",
+      "file": "static/portal/integration.js",
+      "before": "          const result = await api(\"/auth/telegram/link/start\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: \"{}\" });\n          merge({ linkFlow: { status: result.status || \"awaiting_confirm\", message: result.message, data: result.data || {} }, linkStatus: { linked: false } });\n          toast(result.message);\n          scheduleTelegramLinkPolling();\n        } finally {\n",
+      "after": "          const result = await api(\"/auth/telegram/link/start\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: \"{}\" });\n          merge({ linkFlow: { status: result.status || \"awaiting_confirm\", message: result.message, data: result.data || {} }, linkStatus: { linked: false } });\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n          scheduleTelegramLinkPolling();\n        } finally {\n",
+      "before_sha256": "aa7fa3a209d7f0e9ed12e9d16cc64b601f2fb21d460fd209b6d10c7b60302959",
+      "after_sha256": "834345121a930261f056c70f56e386c34838062409184d1d63282cd287549d1b"
+    },
+    {
+      "id": "integration-08",
+      "file": "static/portal/integration.js",
+      "before": "          merge({ paymentFlow: nextFlow });\n          schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);\n          toast(result.message);\n          checkoutUrl = safePayosCheckout(result.data && result.data.checkout_url);\n          if (!checkoutUrl) throw new Error(\"PayOS trả về liên kết thanh toán không an toàn.\");\n",
+      "after": "          merge({ paymentFlow: nextFlow });\n          schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n          checkoutUrl = safePayosCheckout(result.data && result.data.checkout_url);\n          if (!checkoutUrl) throw new Error(\"PayOS trả về liên kết thanh toán không an toàn.\");\n",
+      "before_sha256": "23aac4fa5d1264e33822c61f18b9e97d1137e23b07bcd9d4fb9f66850dec22fc",
+      "after_sha256": "095fbfb6a51d63a65e090e96541eca9da8a75d819ffd3d619889c78b215876c2"
+    },
+    {
+      "id": "integration-09",
+      "file": "static/portal/integration.js",
+      "before": "          merge({ paymentFlow: nextFlow });\n          schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);\n          toast(result.message);\n        } finally {\n          setActionBusy(action, route, false);\n",
+      "after": "          merge({ paymentFlow: nextFlow });\n          schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        } finally {\n          setActionBusy(action, route, false);\n",
+      "before_sha256": "bc51fafe564a0afa6f08f3a4121fcf0efba65432ea9666165d82734b5fa14f8f",
+      "after_sha256": "89a255b22425686b8c65bc61068c9da0eec760422eb024eb8a25124da1e7b69f"
+    },
+    {
+      "id": "integration-10",
+      "file": "static/portal/integration.js",
+      "before": "        merge({ paymentFlow: nextFlow });\n        schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);\n        toast(result.message);\n        return;\n      }\n",
+      "after": "        merge({ paymentFlow: nextFlow });\n        schedulePaymentPolling(paymentIdFromData(nextFlow.data), nextFlow, undefined, true);\n        toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        return;\n      }\n",
+      "before_sha256": "4d8b9b27d3072b548ac946a0704b76a55be1809d56d81c2ef075aaa7f990ec9a",
+      "after_sha256": "8eea60029b46e0f5dcc6a8adf52d7039a83503c3c3ff2811c792e4ee71b88785"
+    },
+    {
+      "id": "integration-11",
+      "file": "static/portal/integration.js",
+      "before": "        try {\n          const result = await api(\"/support/tickets\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ subject, detail: detailText, idempotency_key: submission.key }) });\n          toast(result.message);\n          window.location.assign(\"/tickets\");\n        } finally {\n",
+      "after": "        try {\n          const result = await api(\"/support/tickets\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ subject, detail: detailText, idempotency_key: submission.key }) });\n          toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n          window.location.assign(\"/tickets\");\n        } finally {\n",
+      "before_sha256": "330443faf2de3f8c61518d13acdec0aa57e577fc683bd064f82f8e147ec38022",
+      "after_sha256": "8c5f69056887aac4f53be42fb82e5a0082ed348fb5c73b6f1c06924150c1c599"
+    },
+    {
+      "id": "integration-12",
+      "file": "static/portal/integration.js",
+      "before": "        featureSubmission = acquireSubmission(draftScope, initialFingerprint);\n        if (!featureSubmission) {\n          toast(\"Yêu cầu feature đang được gửi. Vui lòng chờ phản hồi canonical.\", \"error\");\n          return;\n        }\n",
+      "after": "        featureSubmission = acquireSubmission(draftScope, initialFingerprint);\n        if (!featureSubmission) {\n          toast(genericFeatureFeedbackText(\"Yêu cầu feature đang được gửi. Vui lòng chờ phản hồi canonical.\"), \"error\");\n          return;\n        }\n",
+      "before_sha256": "7be2ccc59f878b1e85771efd328862c6a8c9f76274feaba129c20f5286173c95",
+      "after_sha256": "1c9ec3df22e4f0edce88a291bd386ab1db0e0224ca61ce7adb824407cd9527a2"
+    },
+    {
+      "id": "integration-13",
+      "file": "static/portal/integration.js",
+      "before": "        const webQuoteReceipt = estimateAvailable && validWebQuoteReceipt(result.data && result.data.web_quote_receipt)\n          ? String(result.data.web_quote_receipt) : \"\";\n        toast(result.message);\n        merge({\n          pageStates: { ...(base().pageStates || {}), [route]: result.status },\n",
+      "after": "        const webQuoteReceipt = estimateAvailable && validWebQuoteReceipt(result.data && result.data.web_quote_receipt)\n          ? String(result.data.web_quote_receipt) : \"\";\n        toast(\n          genericFeatureFeedbackText(result.message),\n          [\"failed\", \"failed_no_charge\", \"error\", \"guarded\"].includes(result.status) ? \"error\" : undefined\n        );\n        merge({\n          pageStates: { ...(base().pageStates || {}), [route]: result.status },\n",
+      "before_sha256": "9e46ba852b44b3e1040077ae3acaaf0d4b5f4971550975328ea637b7d28bda82",
+      "after_sha256": "da190cfde7a4892e732d153ab61719d5c50cb61d6fa7d19898bd31494c01f7a1"
+    },
+    {
+      "id": "integration-14",
+      "file": "static/portal/integration.js",
+      "before": "        return;\n      }\n      toast(\"Thao tác này đang chờ adapter canonical được xác minh.\", \"error\");\n    } catch (error) {\n      if ((action === \"payment-create\" || action === \"payment-lookup\") && error && error.payload) {\n",
+      "after": "        return;\n      }\n      toast(genericFeatureFeedbackText(\"Thao tác này đang chờ adapter canonical được xác minh.\"), \"error\");\n    } catch (error) {\n      if ((action === \"payment-create\" || action === \"payment-lookup\") && error && error.payload) {\n",
+      "before_sha256": "206914727991ae1368e9d8e621d714055b4c7a8227fbd8aeb5927e9de74e4fbb",
+      "after_sha256": "a4a65d0ffc2896a983a28b97118ed9c153323042d677baf7fe724c530a6d48ad"
+    },
+    {
+      "id": "integration-15",
+      "file": "static/portal/integration.js",
+      "before": "      const editorialError = (action === \"music-direction-preset-compose\" || action === \"sfx-cue-sheet-compose\") ? musicSfxEditorialErrorText(action, error) : null;\n      const errorMessage = editorialError || ([\"media-workspace-filter\",\"media-workspace-filter-clear\",\"media-audio-filter\",\"media-audio-filter-clear\",\"media-collection-create\",\"media-collection-update\",\"media-collection-archive\",\"media-collection-restore\",\"media-collection-duplicate\",\"media-collection-restore-version\",\"media-collection-compose\",\"media-item-attach\",\"media-item-update\",\"media-item-detach\",\"media-audio-operation-handoff\"].includes(action) ? mediaWorkspaceErrorText(error) : null) || (error && error.payload && error.payload.message) || (error && error.message) || \"Yêu cầu chưa được xác nhận.\";\n      toast(action === \"audio-hub-review-pack-compose\" ? audioHubReviewFeedbackText(errorMessage, \"review.error\", \"Chưa thể rà soát bộ sưu tập. Hãy thử lại.\") : action === \"publish-review-pack-compose\" ? publishReviewPackFeedbackText(errorMessage, \"feedback.error\") : ([\"campaign-calendar-filter\", \"campaign-calendar-month\", \"campaign-calendar-refresh\"].includes(action) ? campaignCalendarFeedbackText(errorMessage) : ([\"voice-studio-filter\", \"voice-studio-filter-clear\", \"voice-studio-page\", \"voice-studio-refresh\", \"voice-vault-create\", \"voice-vault-update\", \"voice-vault-archive\", \"voice-vault-restore\", \"voice-vault-duplicate\", \"voice-vault-restore-version\", \"voice-vault-compose\", \"voice-script-create\", \"voice-script-update\", \"voice-script-archive\", \"voice-script-restore\", \"voice-script-duplicate\", \"voice-script-restore-version\", \"voice-script-cue-sheet\"].includes(action) ? voiceStudioActionFeedbackText(action, errorMessage) : errorMessage)), \"error\");\n    } finally {\n      if (featureSubmission) {\n",
+      "after": "      const editorialError = (action === \"music-direction-preset-compose\" || action === \"sfx-cue-sheet-compose\") ? musicSfxEditorialErrorText(action, error) : null;\n      const errorMessage = editorialError || ([\"media-workspace-filter\",\"media-workspace-filter-clear\",\"media-audio-filter\",\"media-audio-filter-clear\",\"media-collection-create\",\"media-collection-update\",\"media-collection-archive\",\"media-collection-restore\",\"media-collection-duplicate\",\"media-collection-restore-version\",\"media-collection-compose\",\"media-item-attach\",\"media-item-update\",\"media-item-detach\",\"media-audio-operation-handoff\"].includes(action) ? mediaWorkspaceErrorText(error) : null) || (error && error.payload && error.payload.message) || (error && error.message) || \"Yêu cầu chưa được xác nhận.\";\n      toast(action === \"audio-hub-review-pack-compose\" ? audioHubReviewFeedbackText(errorMessage, \"review.error\", \"Chưa thể rà soát bộ sưu tập. Hãy thử lại.\") : action === \"publish-review-pack-compose\" ? publishReviewPackFeedbackText(errorMessage, \"feedback.error\") : ([\"campaign-calendar-filter\", \"campaign-calendar-month\", \"campaign-calendar-refresh\"].includes(action) ? campaignCalendarFeedbackText(errorMessage) : ([\"voice-studio-filter\", \"voice-studio-filter-clear\", \"voice-studio-page\", \"voice-studio-refresh\", \"voice-vault-create\", \"voice-vault-update\", \"voice-vault-archive\", \"voice-vault-restore\", \"voice-vault-duplicate\", \"voice-vault-restore-version\", \"voice-vault-compose\", \"voice-script-create\", \"voice-script-update\", \"voice-script-archive\", \"voice-script-restore\", \"voice-script-duplicate\", \"voice-script-restore-version\", \"voice-script-cue-sheet\"].includes(action) ? voiceStudioActionFeedbackText(action, errorMessage) : ([\"feature-draft\", \"feature-estimate\", \"feature-confirm\"].includes(action) ? genericFeatureFeedbackText(errorMessage) : errorMessage))), \"error\");\n    } finally {\n      if (featureSubmission) {\n",
+      "before_sha256": "23922cd107d1084906270d855afc3dfef5c0f89c596e0b56456dd7f18e9f726a",
+      "after_sha256": "561747962c973519b2228f75fc4f1b8ecc737d517f1230827b795f395f84e593"
+    },
+    {
+      "id": "integration-16",
+      "file": "static/portal/integration.js",
+      "before": "        setActionBusy(action, route, false);\n      }\n    }\n  }\n\n  function synchronizeScriptToScreenEpisodeFields(target) {\n",
+      "after": "        setActionBusy(action, route, false);\n      }\n    }\n  }\n\n  const GENERIC_FEATURE_FEEDBACK_KEYS = Object.freeze({\n    \"Tính năng này chưa có mapping bridge an toàn.\": \"feedback.unmapped\",\n    \"Workflow này chưa có adapter tạo job canonical được phê duyệt. Web chỉ cho draft và estimate.\": \"feedback.confirmDisabled\",\n    \"Tệp nguồn đã thay đổi. Hãy estimate lại trước khi xác nhận để Core Bridge kiểm tra đúng input.\": \"feedback.filesChanged\",\n    \"Yêu cầu feature đang được gửi. Vui lòng chờ phản hồi canonical.\": \"feedback.inFlight\",\n    \"Thông tin đã thay đổi hoặc chưa có estimate canonical hợp lệ. Hãy ước tính lại trước khi xác nhận.\": \"feedback.staleEstimate\",\n    \"Yêu cầu đang được bảo vệ.\": \"feedback.guardedFallback\",\n    \"Thao tác này đang chờ adapter canonical được xác minh.\": \"feedback.actionPending\",\n    \"Yêu cầu chưa được xác nhận.\": \"feedback.unconfirmedFallback\"\n  });\n  function genericFeatureFeedbackText(value) {\n    const text = String(value || \"\").trim();\n    if (!Object.prototype.hasOwnProperty.call(GENERIC_FEATURE_FEEDBACK_KEYS, text)) return value;\n    const key = \"genericUi.\" + GENERIC_FEATURE_FEEDBACK_KEYS[text];\n    const i18n = typeof window !== \"undefined\" ? window.TOANAASI18n : null;\n    if (!i18n || typeof i18n.t !== \"function\") return text;\n    const translated = i18n.t(key);\n    return typeof translated === \"string\" && translated && translated !== key ? translated : value;\n  }\n\n  function synchronizeScriptToScreenEpisodeFields(target) {\n",
+      "before_sha256": "06aa6a18a5d3a978338091571fb5e46b5badf3b71fa261212133967da1ed3565",
+      "after_sha256": "04b6a6290cb37e6959a92d503b2ae9289b2a3e0130d21faed02933f728ceaa0a"
+    }
+  ],
+  "added_rows": [
+    {
+      "key": "genericUi.value.yes",
+      "vi": "Có",
+      "en": "Yes",
+      "zh": "是"
+    },
+    {
+      "key": "genericUi.value.no",
+      "vi": "Không",
+      "en": "No",
+      "zh": "否"
+    },
+    {
+      "key": "genericUi.value.empty",
+      "vi": "Chưa có dữ liệu",
+      "en": "No data yet",
+      "zh": "暂无数据"
+    },
+    {
+      "key": "genericUi.value.data",
+      "vi": "Dữ liệu",
+      "en": "Data",
+      "zh": "数据"
+    },
+    {
+      "key": "genericUi.result.title",
+      "vi": "Tiêu đề",
+      "en": "Title",
+      "zh": "标题"
+    },
+    {
+      "key": "genericUi.result.topic",
+      "vi": "Chủ đề",
+      "en": "Topic",
+      "zh": "主题"
+    },
+    {
+      "key": "genericUi.result.prompt",
+      "vi": "Mô tả yêu cầu",
+      "en": "Prompt",
+      "zh": "提示词"
+    },
+    {
+      "key": "genericUi.result.meta_prompts",
+      "vi": "Các mô tả",
+      "en": "Prompts",
+      "zh": "多个提示词"
+    },
+    {
+      "key": "genericUi.result.captions",
+      "vi": "Chú thích",
+      "en": "Captions",
+      "zh": "配文"
+    },
+    {
+      "key": "genericUi.result.hook",
+      "vi": "Câu mở đầu",
+      "en": "Hook",
+      "zh": "开头吸引语"
+    },
+    {
+      "key": "genericUi.result.hooks",
+      "vi": "Các câu mở đầu",
+      "en": "Hooks",
+      "zh": "开头吸引语列表"
+    },
+    {
+      "key": "genericUi.result.body",
+      "vi": "Nội dung",
+      "en": "Body",
+      "zh": "正文"
+    },
+    {
+      "key": "genericUi.result.cta",
+      "vi": "Lời kêu gọi hành động",
+      "en": "Call to action",
+      "zh": "行动号召"
+    },
+    {
+      "key": "genericUi.result.hashtags",
+      "vi": "Nhãn chủ đề",
+      "en": "Hashtags",
+      "zh": "话题标签"
+    },
+    {
+      "key": "genericUi.result.video_ideas",
+      "vi": "Ý tưởng video",
+      "en": "Video ideas",
+      "zh": "视频创意"
+    },
+    {
+      "key": "genericUi.result.post_ideas",
+      "vi": "Ý tưởng bài đăng",
+      "en": "Post ideas",
+      "zh": "图文创意"
+    },
+    {
+      "key": "genericUi.result.recommended_first",
+      "vi": "Hướng nên làm trước",
+      "en": "Recommended first step",
+      "zh": "优先建议"
+    },
+    {
+      "key": "genericUi.result.image_video_prompts",
+      "vi": "Mô tả ảnh và video",
+      "en": "Image and video prompts",
+      "zh": "图片与视频提示词"
+    },
+    {
+      "key": "genericUi.result.variants",
+      "vi": "Biến thể",
+      "en": "Variants",
+      "zh": "备选方案"
+    },
+    {
+      "key": "genericUi.result.script_15s",
+      "vi": "Kịch bản 15 giây",
+      "en": "15-second script",
+      "zh": "15 秒脚本"
+    },
+    {
+      "key": "genericUi.result.script_30s",
+      "vi": "Kịch bản 30 giây",
+      "en": "30-second script",
+      "zh": "30 秒脚本"
+    },
+    {
+      "key": "genericUi.result.shots",
+      "vi": "Danh sách cảnh",
+      "en": "Shot list",
+      "zh": "分镜列表"
+    },
+    {
+      "key": "genericUi.result.shot",
+      "vi": "Cảnh",
+      "en": "Shot",
+      "zh": "分镜"
+    },
+    {
+      "key": "genericUi.result.shot_count",
+      "vi": "Số cảnh",
+      "en": "Shot count",
+      "zh": "分镜数量"
+    },
+    {
+      "key": "genericUi.result.image_prompt",
+      "vi": "Mô tả ảnh",
+      "en": "Image prompt",
+      "zh": "图片提示词"
+    },
+    {
+      "key": "genericUi.result.video_prompt",
+      "vi": "Mô tả video",
+      "en": "Video prompt",
+      "zh": "视频提示词"
+    },
+    {
+      "key": "genericUi.result.scene_goal",
+      "vi": "Mục tiêu cảnh",
+      "en": "Scene goal",
+      "zh": "场景目标"
+    },
+    {
+      "key": "genericUi.result.main_action",
+      "vi": "Hành động chính",
+      "en": "Main action",
+      "zh": "核心动作"
+    },
+    {
+      "key": "genericUi.result.estimated_xu",
+      "vi": "Ước tính Xu",
+      "en": "Estimated Xu",
+      "zh": "预估积分"
+    },
+    {
+      "key": "genericUi.result.pricing_rule",
+      "vi": "Cách tính chi phí",
+      "en": "Pricing rule",
+      "zh": "计费规则"
+    },
+    {
+      "key": "genericUi.result.choices",
+      "vi": "Các gói lựa chọn",
+      "en": "Package options",
+      "zh": "可选套餐"
+    },
+    {
+      "key": "genericUi.result.tier_required",
+      "vi": "Cần chọn gói",
+      "en": "Tier required",
+      "zh": "需要选择套餐"
+    },
+    {
+      "key": "genericUi.result.scene_count_required",
+      "vi": "Cần chọn số cảnh",
+      "en": "Scene count required",
+      "zh": "需要选择分镜数"
+    },
+    {
+      "key": "genericUi.result.label",
+      "vi": "Tên gói",
+      "en": "Plan label",
+      "zh": "套餐名称"
+    },
+    {
+      "key": "genericUi.result.cost_xu",
+      "vi": "Chi phí",
+      "en": "Cost (Xu)",
+      "zh": "费用"
+    },
+    {
+      "key": "genericUi.result.note",
+      "vi": "Ghi chú",
+      "en": "Note",
+      "zh": "备注"
+    },
+    {
+      "key": "genericUi.result.source",
+      "vi": "Nguồn",
+      "en": "Source",
+      "zh": "来源"
+    },
+    {
+      "key": "genericUi.result.display_name",
+      "vi": "Tên hiển thị",
+      "en": "Display name",
+      "zh": "显示名称"
+    },
+    {
+      "key": "genericUi.result.sample_staged",
+      "vi": "Mẫu âm thanh đã tải lên",
+      "en": "Audio sample ready",
+      "zh": "音频样本已就绪"
+    },
+    {
+      "key": "genericUi.result.consent_confirmed",
+      "vi": "Đã xác nhận quyền sử dụng",
+      "en": "Usage permission confirmed",
+      "zh": "已确认使用授权"
+    },
+    {
+      "key": "genericUi.result.next_step",
+      "vi": "Bước tiếp theo",
+      "en": "Next step",
+      "zh": "下一步"
+    },
+    {
+      "key": "genericUi.result.mode",
+      "vi": "Chế độ",
+      "en": "Mode",
+      "zh": "模式"
+    },
+    {
+      "key": "genericUi.result.target_language",
+      "vi": "Ngôn ngữ đích",
+      "en": "Target language",
+      "zh": "目标语言"
+    },
+    {
+      "key": "genericUi.result.output_format",
+      "vi": "Định dạng kết quả",
+      "en": "Output format",
+      "zh": "输出格式"
+    },
+    {
+      "key": "genericUi.result.voice_speed",
+      "vi": "Tốc độ giọng",
+      "en": "Voice speed",
+      "zh": "语速"
+    },
+    {
+      "key": "genericUi.result.ready",
+      "vi": "Sẵn sàng",
+      "en": "Ready",
+      "zh": "已就绪"
+    },
+    {
+      "key": "genericUi.result.missing",
+      "vi": "Thông tin còn thiếu",
+      "en": "Missing items",
+      "zh": "缺失项"
+    },
+    {
+      "key": "genericUi.result.mux",
+      "vi": "Ghép âm thanh và hình ảnh",
+      "en": "Audio & video mixing",
+      "zh": "音视频合成"
+    },
+    {
+      "key": "genericUi.result.capability",
+      "vi": "Chức năng khả dụng",
+      "en": "Available features",
+      "zh": "可用功能"
+    },
+    {
+      "key": "genericUi.result.operation",
+      "vi": "Thao tác",
+      "en": "Operation",
+      "zh": "操作"
+    },
+    {
+      "key": "genericUi.result.page_count",
+      "vi": "Số trang",
+      "en": "Page count",
+      "zh": "页数"
+    },
+    {
+      "key": "genericUi.result.local_tool_status",
+      "vi": "Trạng thái công cụ",
+      "en": "Tool status",
+      "zh": "工具状态"
+    },
+    {
+      "key": "genericUi.result.duration_seconds",
+      "vi": "Thời lượng (giây)",
+      "en": "Duration (seconds)",
+      "zh": "时长（秒）"
+    },
+    {
+      "key": "genericUi.result.product_kind",
+      "vi": "Loại sản phẩm",
+      "en": "Product kind",
+      "zh": "产品类型"
+    },
+    {
+      "key": "genericUi.result.billing",
+      "vi": "Chi tiết tính phí",
+      "en": "Billing details",
+      "zh": "计费明细"
+    },
+    {
+      "key": "genericUi.result.invoice",
+      "vi": "Chi phí dự kiến",
+      "en": "Estimated invoice",
+      "zh": "预估账单"
+    },
+    {
+      "key": "genericUi.result.processing_quote",
+      "vi": "Ước tính xử lý",
+      "en": "Processing estimate",
+      "zh": "处理预估"
+    },
+    {
+      "key": "genericUi.result.tts_quote",
+      "vi": "Ước tính đọc văn bản",
+      "en": "Voice estimate",
+      "zh": "语音预估"
+    },
+    {
+      "key": "genericUi.result.name",
+      "vi": "Tên gợi ý",
+      "en": "Suggestion name",
+      "zh": "建议名称"
+    },
+    {
+      "key": "genericUi.result.mood",
+      "vi": "Cảm xúc",
+      "en": "Mood",
+      "zh": "氛围情绪"
+    },
+    {
+      "key": "genericUi.result.tempo",
+      "vi": "Nhịp độ",
+      "en": "Tempo",
+      "zh": "节奏"
+    },
+    {
+      "key": "genericUi.result.instrument",
+      "vi": "Nhạc cụ",
+      "en": "Instrument",
+      "zh": "乐器"
+    },
+    {
+      "key": "genericUi.result.duration",
+      "vi": "Thời lượng",
+      "en": "Duration",
+      "zh": "时长"
+    },
+    {
+      "key": "genericUi.result.vocal",
+      "vi": "Giọng hát",
+      "en": "Vocals",
+      "zh": "人声"
+    },
+    {
+      "key": "genericUi.result.use_case",
+      "vi": "Mục đích sử dụng",
+      "en": "Use case",
+      "zh": "适用场景"
+    },
+    {
+      "key": "genericUi.result.copyright_safe_request",
+      "vi": "Yêu cầu hợp lệ bản quyền",
+      "en": "Copyright-safe request",
+      "zh": "合规版权请求"
+    },
+    {
+      "key": "genericUi.result.search_ready",
+      "vi": "Sẵn sàng tìm kiếm",
+      "en": "Ready to search",
+      "zh": "可开始检索"
+    },
+    {
+      "key": "genericUi.result.provider_search_required",
+      "vi": "Cần tìm thêm nội dung",
+      "en": "Library search needed",
+      "zh": "需要检索内容库"
+    },
+    {
+      "key": "genericUi.flow.unavailableTitle",
+      "vi": "Chi tiết tạm thời chưa khả dụng",
+      "en": "Details are currently unavailable",
+      "zh": "详情暂不可用"
+    },
+    {
+      "key": "genericUi.flow.unavailableBody",
+      "vi": "Hệ thống đã nhận thông tin nhưng chưa có dữ liệu chi tiết cho bước này.",
+      "en": "Your request was received, but detailed steps are not ready yet.",
+      "zh": "系统已收到请求，但当前步骤的详细信息尚未准备就绪。"
+    },
+    {
+      "key": "genericUi.flow.draftHeading",
+      "vi": "Bản nháp gợi ý",
+      "en": "Draft overview",
+      "zh": "草稿概览"
+    },
+    {
+      "key": "genericUi.flow.estimateHeading",
+      "vi": "Ước tính chi phí",
+      "en": "Cost estimate",
+      "zh": "费用预估"
+    },
+    {
+      "key": "genericUi.flow.selectionTitle",
+      "vi": "Cần chọn cấu hình trước khi xác nhận",
+      "en": "Select configuration before confirming",
+      "zh": "确认前请先选择配置"
+    },
+    {
+      "key": "genericUi.flow.selectionBody",
+      "vi": "Đã có thông tin báo giá nhưng bạn cần chọn đủ gói hoặc số cảnh. Hãy chọn lại bên trên rồi ước tính.",
+      "en": "Quote options are available, but tier or scene count is missing. Choose the options above and estimate again.",
+      "zh": "已有报价选项，但缺少套餐或分镜数量，请在上方选择后重新预估。"
+    },
+    {
+      "key": "genericUi.flow.preferenceTitle",
+      "vi": "Tỷ lệ bạn đã chọn: {format}",
+      "en": "Selected aspect ratio: {format}",
+      "zh": "您选择的比例：{format}"
+    },
+    {
+      "key": "genericUi.flow.preferenceBody",
+      "vi": "Lựa chọn tỷ lệ được lưu cùng bản nháp và sẽ dùng khi xử lý tác vụ phù hợp.",
+      "en": "This format preference is saved with your draft for supported workflows.",
+      "zh": "此画面比例偏好已随草稿保存，并将在处理时作为参考。"
+    },
+    {
+      "key": "genericUi.flow.sourceNote",
+      "vi": "Nguồn: {source} · Chưa gửi xử lý · Chưa trừ Xu.",
+      "en": "Source: {source} · Not executed yet · Zero Xu charged.",
+      "zh": "来源：{source} · 尚未执行 · 未扣除积分。"
+    },
+    {
+      "key": "genericUi.flow.defaultSource",
+      "vi": "Hệ thống TOAN AAS",
+      "en": "TOAN AAS",
+      "zh": "TOAN AAS 系统"
+    },
+    {
+      "key": "genericUi.flow.statusUpdated",
+      "vi": "Trạng thái yêu cầu đã được cập nhật.",
+      "en": "Request status updated.",
+      "zh": "请求状态已更新。"
+    },
+    {
+      "key": "genericUi.flow.statusLine",
+      "vi": "Trạng thái hiện tại: {status}.",
+      "en": "Current status: {status}.",
+      "zh": "当前状态：{status}。"
+    },
+    {
+      "key": "genericUi.flow.completedNote",
+      "vi": "Kết quả chỉ mở sau khi tệp đã được xác minh hợp lệ.",
+      "en": "Outputs are available only after verified file completion.",
+      "zh": "仅在文件验证完成后才会提供下载结果。"
+    },
+    {
+      "key": "genericUi.flow.pendingNote",
+      "vi": "Bản nháp đã sẵn sàng để kiểm tra; kết quả thật chỉ tạo khi bạn xác nhận.",
+      "en": "Your draft is ready to review; real output starts only after confirmation.",
+      "zh": "草稿已可预览；实际处理需在您确认后才会启动。"
+    },
+    {
+      "key": "genericUi.suggestion.defaultName",
+      "vi": "Gợi ý {number}",
+      "en": "Suggestion {number}",
+      "zh": "建议 {number}"
+    },
+    {
+      "key": "genericUi.suggestion.badge",
+      "vi": "Gợi ý",
+      "en": "Suggestion",
+      "zh": "推荐方案"
+    },
+    {
+      "key": "genericUi.suggestion.title",
+      "vi": "Chọn một phương án gợi ý",
+      "en": "Choose a suggested direction",
+      "zh": "选择一个推荐方向"
+    },
+    {
+      "key": "genericUi.suggestion.body",
+      "vi": "Các phương án dưới đây chỉ để bạn tham khảo và chỉnh sửa, chưa tạo tệp hay trừ Xu.",
+      "en": "These options are prepared for review and editing before creating assets or charging Xu.",
+      "zh": "以下方案供您审阅与调整，不会直接生成文件或扣除积分。"
+    },
+    {
+      "key": "genericUi.action.copy",
+      "vi": "Sao chép {label}",
+      "en": "Copy {label}",
+      "zh": "复制{label}"
+    },
+    {
+      "key": "genericUi.action.copyPrompt",
+      "vi": "gợi ý",
+      "en": "suggestion",
+      "zh": "建议"
+    },
+    {
+      "key": "genericUi.action.copyDraft",
+      "vi": "nội dung",
+      "en": "content",
+      "zh": "内容"
+    },
+    {
+      "key": "genericUi.action.copyContent",
+      "vi": "nội dung",
+      "en": "content",
+      "zh": "内容"
+    },
+    {
+      "key": "genericUi.action.apply",
+      "vi": "Dùng trong ô nhập",
+      "en": "Use in input",
+      "zh": "填入输入框"
+    },
+    {
+      "key": "genericUi.action.continue",
+      "vi": "Tiếp tục",
+      "en": "Continue",
+      "zh": "继续"
+    },
+    {
+      "key": "genericUi.action.estimate",
+      "vi": "Ước tính Xu",
+      "en": "Estimate Xu",
+      "zh": "预估积分"
+    },
+    {
+      "key": "genericUi.action.confirm",
+      "vi": "Xác nhận chạy",
+      "en": "Confirm & run",
+      "zh": "确认运行"
+    },
+    {
+      "key": "genericUi.action.confirmPrompt",
+      "vi": "Xác nhận gửi yêu cầu xử lý? Xu, tác vụ và trạng thái sẽ được hệ thống ghi nhận.",
+      "en": "Confirm sending this request? Xu, task creation, and status are verified on the server.",
+      "zh": "确认提交处理请求吗？积分、任务与状态将由服务器核验记录。"
+    },
+    {
+      "key": "genericUi.action.waiting",
+      "vi": "Đã có mức phí dự kiến, nhưng tính năng này hiện chỉ hỗ trợ soạn nháp và chưa thể chạy tự động.",
+      "en": "An estimate is ready, while direct Web execution is currently unavailable for this workflow.",
+      "zh": "已生成费用预估，但该工作流目前仅支持网页草稿，暂不能直接运行。"
+    },
+    {
+      "key": "genericUi.action.copyInvalid",
+      "vi": "Chưa có nội dung hợp lệ để sao chép.",
+      "en": "There is no valid text to copy.",
+      "zh": "暂无可复制的有效内容。"
+    },
+    {
+      "key": "genericUi.action.copyFailed",
+      "vi": "Trình duyệt chưa cho phép sao chép. Hãy chọn nội dung và chép thủ công.",
+      "en": "Clipboard copy was blocked. Please select the text and copy manually.",
+      "zh": "浏览器暂不允许复制，请手动选中内容进行复制。"
+    },
+    {
+      "key": "genericUi.action.copySuccess",
+      "vi": "Đã sao chép nội dung vào bộ nhớ tạm.",
+      "en": "Copied to your clipboard.",
+      "zh": "内容已复制到剪贴板。"
+    },
+    {
+      "key": "genericUi.action.applyInvalid",
+      "vi": "Nội dung này chưa phù hợp với ô nhập hiện tại.",
+      "en": "This text does not fit the active input field.",
+      "zh": "该内容不适用于当前输入框。"
+    },
+    {
+      "key": "genericUi.action.applySuccess",
+      "vi": "Đã điền gợi ý vào ô nhập liệu. Bạn có thể chỉnh sửa trước khi tiếp tục.",
+      "en": "Suggestion applied to the input field. You can edit it before continuing.",
+      "zh": "已将建议填入输入框，您可以修改后继续操作。"
+    },
+    {
+      "key": "genericUi.action.copyFailedNotice",
+      "vi": "Chưa thể sao chép nội dung. Hãy thử lại.",
+      "en": "Could not copy right now. Please try again.",
+      "zh": "暂时无法复制内容，请重试。"
+    },
+    {
+      "key": "genericUi.tracking.title",
+      "vi": "Theo dõi công việc",
+      "en": "Task tracking",
+      "zh": "任务跟踪"
+    },
+    {
+      "key": "genericUi.tracking.pendingSubtitle",
+      "vi": "Hệ thống chưa cấp mã công việc cho yêu cầu này.",
+      "en": "No task ID has been assigned to this request yet.",
+      "zh": "系统尚未为当前请求分配任务编号。"
+    },
+    {
+      "key": "genericUi.tracking.noInferTitle",
+      "vi": "Chỉ liên kết khi có mã công việc rõ ràng",
+      "en": "Only explicit task IDs are linked",
+      "zh": "仅关联明确返回的任务编号"
+    },
+    {
+      "key": "genericUi.tracking.noInferBody",
+      "vi": "Hệ thống không tự ghép công việc theo thời gian. Bạn có thể mở danh sách công việc để xem tất cả tác vụ trong tài khoản.",
+      "en": "Tasks are never matched by timestamp alone. Open Jobs to check all tasks in your account.",
+      "zh": "系统不会仅凭时间猜测任务归属。您可以打开任务中心查看账户内的全部任务。"
+    },
+    {
+      "key": "genericUi.tracking.openJobs",
+      "vi": "Mở danh sách công việc",
+      "en": "Open Jobs",
+      "zh": "打开任务中心"
+    },
+    {
+      "key": "genericUi.tracking.readySubtitle",
+      "vi": "Mã công việc đã được ghi nhận rõ ràng cho yêu cầu vừa xác nhận.",
+      "en": "An explicit task ID is assigned to your confirmed request.",
+      "zh": "已为刚刚确认的请求分配明确的任务编号。"
+    },
+    {
+      "key": "genericUi.tracking.jobIdLabel",
+      "vi": "Mã công việc",
+      "en": "Task ID",
+      "zh": "任务编号"
+    },
+    {
+      "key": "genericUi.tracking.statusLabel",
+      "vi": "Trạng thái",
+      "en": "Status",
+      "zh": "状态"
+    },
+    {
+      "key": "genericUi.tracking.readyNote",
+      "vi": "Trang chi tiết tiếp tục kiểm tra quyền sở hữu tài khoản trước khi mở tệp kết quả.",
+      "en": "The detail view verifies account ownership before exposing any result file.",
+      "zh": "详情页会继续校验账户所有权，确保只有本人可查看结果文件。"
+    },
+    {
+      "key": "genericUi.tracking.openJob",
+      "vi": "Theo dõi công việc",
+      "en": "Track task",
+      "zh": "查看任务详情"
+    },
+    {
+      "key": "genericUi.output.emptyTitle",
+      "vi": "Chưa có kết quả",
+      "en": "No results yet",
+      "zh": "暂无结果"
+    },
+    {
+      "key": "genericUi.output.emptyBody",
+      "vi": "Kết quả sẽ hiển thị tại đây sau khi tác vụ được xử lý hoàn tất.",
+      "en": "Verified results will appear here after task execution finishes.",
+      "zh": "任务处理完成并验证后，结果将显示在此处。"
+    },
+    {
+      "key": "genericUi.output.title",
+      "vi": "Kết quả & trạng thái",
+      "en": "Results & status",
+      "zh": "结果与状态"
+    },
+    {
+      "key": "genericUi.output.subtitle",
+      "vi": "Không tạo kết quả, văn bản hay tệp giả để thay thế xử lý thực từ máy chủ.",
+      "en": "No placeholder outputs, transcripts, or files are simulated before server execution.",
+      "zh": "在服务器完成处理前，不会虚构展示结果文本或文件。"
+    },
+    {
+      "key": "genericUi.aside.title",
+      "vi": "Lưu ý xử lý",
+      "en": "Processing notes",
+      "zh": "处理说明"
+    },
+    {
+      "key": "genericUi.aside.subtitle",
+      "vi": "Thông tin gửi đi luôn được kiểm tra an toàn qua hệ thống máy chủ.",
+      "en": "Submitted inputs are securely validated through the server workflow.",
+      "zh": "提交的数据始终通过服务器流程进行安全校验。"
+    },
+    {
+      "key": "genericUi.form.waitingTitle",
+      "vi": "Chờ dữ liệu máy chủ",
+      "en": "Waiting for server data",
+      "zh": "等待服务器数据"
+    },
+    {
+      "key": "genericUi.form.waitingSubtitle",
+      "vi": "Trang này hiện chỉ hiển thị thông tin tổng quan và không có ô chỉnh sửa.",
+      "en": "This page displays read-only status details without editable inputs.",
+      "zh": "此页面当前仅展示只读状态信息。"
+    },
+    {
+      "key": "genericUi.form.authTitle",
+      "vi": "Thông tin xác thực",
+      "en": "Authentication details",
+      "zh": "身份验证信息"
+    },
+    {
+      "key": "genericUi.form.title",
+      "vi": "Chuẩn bị yêu cầu",
+      "en": "Prepare request",
+      "zh": "准备请求"
+    },
+    {
+      "key": "genericUi.form.readySubtitle",
+      "vi": "Yêu cầu sẽ được gửi an toàn qua phiên làm việc đã xác thực.",
+      "en": "Your request is submitted safely through your signed session.",
+      "zh": "请求将通过已验证的会话安全提交。"
+    },
+    {
+      "key": "genericUi.form.draftSubtitle",
+      "vi": "Bạn có thể soạn và lưu bản nháp Web ngay; tính năng xử lý tự động hiện chưa bật.",
+      "en": "You can compose and save a Web draft now; live execution is paused for now.",
+      "zh": "您现在可以编辑并保存网页草稿；自动执行功能暂未开启。"
+    },
+    {
+      "key": "genericUi.form.readyNote",
+      "vi": "Máy chủ sẽ kiểm tra phiên đăng nhập, quyền truy cập và tính hợp lệ của dữ liệu.",
+      "en": "The server verifies session, ownership, and input rules before running.",
+      "zh": "服务器会在执行前核验登录会话、权限及输入格式。"
+    },
+    {
+      "key": "genericUi.form.draftNote",
+      "vi": "Bản nháp chỉ giữ nội dung chữ bạn đã nhập trên Web; chưa lưu tệp, báo giá hay trừ Xu.",
+      "en": "Drafts keep only your entered text on the Web without saving files, quotes, or deducting Xu.",
+      "zh": "草稿仅在网页端保存您输入的文字信息，不会保存文件或扣除积分。"
+    },
+    {
+      "key": "genericUi.form.guardedNote",
+      "vi": "Các trường nhập đang khóa cho tới khi công cụ này sẵn sàng phục vụ.",
+      "en": "Input fields stay locked until this tool is ready to run.",
+      "zh": "在该工具就绪前，输入项将保持锁定状态。"
+    },
+    {
+      "key": "genericUi.draft.save",
+      "vi": "Lưu bản nháp Web",
+      "en": "Save Web draft",
+      "zh": "保存网页草稿"
+    },
+    {
+      "key": "genericUi.draft.update",
+      "vi": "Cập nhật bản nháp Web",
+      "en": "Update Web draft",
+      "zh": "更新网页草稿"
+    },
+    {
+      "key": "genericUi.draft.saveNew",
+      "vi": "Lưu thành bản mới",
+      "en": "Save as new draft",
+      "zh": "另存为新草稿"
+    },
+    {
+      "key": "genericUi.boundary.canonicalTitle",
+      "vi": "Xử lý tác vụ trực tiếp",
+      "en": "Direct task queue",
+      "zh": "直接任务处理"
+    },
+    {
+      "key": "genericUi.boundary.canonicalBody",
+      "vi": "Luồng này gửi trực tiếp đến hàng đợi xử lý của hệ thống. Tiến trình và trạng thái được theo dõi an toàn.",
+      "en": "This workflow connects to the live processing queue with verified progress tracking.",
+      "zh": "此流程直接提交至系统处理队列，并安全跟踪任务状态与进度。"
+    },
+    {
+      "key": "genericUi.boundary.planningTitle",
+      "vi": "Không gian soạn thảo Web",
+      "en": "Web drafting space",
+      "zh": "网页创作空间"
+    },
+    {
+      "key": "genericUi.boundary.planningBody",
+      "vi": "Đây là công cụ lập kịch bản, chuẩn bị ý tưởng và lưu bản nháp trên Web. Không trừ Xu khi soạn thảo.",
+      "en": "Use this tool to write ideas, scripts, and save drafts on the Web with zero Xu charged.",
+      "zh": "在此可自由撰写脚本与创意并保存草稿，编辑阶段不会扣除积分。"
+    },
+    {
+      "key": "genericUi.boundary.runtimeReadyTitle",
+      "vi": "Bộ tạo AI",
+      "en": "AI Generator",
+      "zh": "AI 生成器"
+    },
+    {
+      "key": "genericUi.boundary.runtimeReadyBody",
+      "vi": "Bộ tạo AI đã sẵn sàng kết nối xử lý cho phiên làm việc hiện tại.",
+      "en": "This generator is ready for runtime execution in your current session.",
+      "zh": "此生成器已准备好为您当前会话执行任务。"
+    },
+    {
+      "key": "genericUi.boundary.runtimeSafeTitle",
+      "vi": "Bộ tạo AI (Chế độ an toàn)",
+      "en": "AI Generator (Safe Mode)",
+      "zh": "AI 生成器（安全模式）"
+    },
+    {
+      "key": "genericUi.boundary.runtimeSafeBody",
+      "vi": "Công cụ đang ở chế độ nháp an toàn trên Web. Thông số được lưu nháp và hoàn toàn chưa trừ Xu.",
+      "en": "This tool is running in Web safe draft mode. Your settings are saved as drafts without charging Xu.",
+      "zh": "此工具当前处于网页安全草稿模式，参数会保存为草稿且不扣除积分。"
+    },
+    {
+      "key": "genericUi.handoff.guardedTitle",
+      "vi": "Tính năng đang tạm khóa",
+      "en": "Feature currently paused",
+      "zh": "功能暂未开放"
+    },
+    {
+      "key": "genericUi.handoff.engineTitle",
+      "vi": "Xử lý tự động trên Web chưa bật",
+      "en": "Direct Web execution is paused",
+      "zh": "网页端自动执行暂未开启"
+    },
+    {
+      "key": "genericUi.handoff.guardedBody",
+      "vi": "Yêu cầu này chưa được chuyển đi xử lý. Bạn vẫn có thể tiếp tục soạn và lưu bản nháp trong Web Workspace.",
+      "en": "This request was not forwarded for execution. You can keep editing and saving drafts in Web Workspace.",
+      "zh": "此请求尚未发送执行，您仍可继续在工作区中编辑并保存草稿。"
+    },
+    {
+      "key": "genericUi.handoff.engineBody",
+      "vi": "Công cụ này chưa mở xử lý tự động trên Web. Bạn vẫn có thể lưu bản nháp, Dự án và Tài liệu.",
+      "en": "Live Web processing is not open here yet. You can still save drafts, Projects, and Studio Documents.",
+      "zh": "此功能暂未开放网页端自动处理，但您仍可保存草稿、项目与工作室文档。"
+    },
+    {
+      "key": "genericUi.handoff.companionPrefix",
+      "vi": "Nếu bạn đang dùng Telegram Bot, đây là lối tắt tùy chọn để mở",
+      "en": "If you use our Telegram assistant, this optional shortcut opens",
+      "zh": "如果您正在使用 Telegram 助手，此可选快捷入口可打开"
+    },
+    {
+      "key": "genericUi.handoff.companionSuffix",
+      "vi": "không truyền nội dung nhập, mã tệp, tài khoản Telegram, báo giá, Xu hoặc phiên đăng nhập.",
+      "en": "without sending your inputs, file IDs, Telegram IDs, quotes, Xu, or session tokens.",
+      "zh": "且不会传递输入内容、文件编号、Telegram 账号、报价、积分或登录令牌。"
+    },
+    {
+      "key": "genericUi.handoff.companionMissing",
+      "vi": "Công cụ này chưa có lệnh mở nhanh riêng trên Telegram. Điều này không ảnh hưởng Dự án, Tài liệu hay bản nháp Web.",
+      "en": "No dedicated Telegram command is required here. Your Projects, Documents, and Web drafts still work normally.",
+      "zh": "此工具暂无专属 Telegram 指令，不影响您的项目、文档或网页草稿。"
+    },
+    {
+      "key": "genericUi.handoff.telegramTitle",
+      "vi": "Trợ lý Telegram (tùy chọn).",
+      "en": "Telegram assistant (optional).",
+      "zh": "Telegram 助手（可选）。"
+    },
+    {
+      "key": "genericUi.handoff.openTelegram",
+      "vi": "Mở trợ lý Telegram",
+      "en": "Open Telegram assistant",
+      "zh": "打开 Telegram 助手"
+    },
+    {
+      "key": "genericUi.handoff.workflow",
+      "vi": "Quy trình Web",
+      "en": "Web workflow",
+      "zh": "网页流程"
+    },
+    {
+      "key": "genericUi.handoff.sentData",
+      "vi": "Dữ liệu gửi đi",
+      "en": "Data sent",
+      "zh": "发送的数据"
+    },
+    {
+      "key": "genericUi.handoff.none",
+      "vi": "Không có",
+      "en": "None",
+      "zh": "无"
+    },
+    {
+      "key": "genericUi.handoff.project",
+      "vi": "Mở Trung tâm Dự án",
+      "en": "Open Project Center",
+      "zh": "打开项目中心"
+    },
+    {
+      "key": "genericUi.handoff.cmd.film",
+      "vi": "Mở công cụ nội dung trên Telegram",
+      "en": "Open Content Studio in Telegram",
+      "zh": "在 Telegram 打开内容工坊"
+    },
+    {
+      "key": "genericUi.handoff.cmd.image_tools",
+      "vi": "Mở công cụ ảnh trên Telegram",
+      "en": "Open Image tools in Telegram",
+      "zh": "在 Telegram 打开图片工具"
+    },
+    {
+      "key": "genericUi.handoff.cmd.create_media",
+      "vi": "Mở xưởng media trên Telegram",
+      "en": "Open Media Studio in Telegram",
+      "zh": "在 Telegram 打开媒体工坊"
+    },
+    {
+      "key": "genericUi.handoff.cmd.music",
+      "vi": "Mở công cụ nhạc trên Telegram",
+      "en": "Open Music tools in Telegram",
+      "zh": "在 Telegram 打开音乐工具"
+    },
+    {
+      "key": "genericUi.handoff.cmd.translate",
+      "vi": "Mở công cụ dịch trên Telegram",
+      "en": "Open Translation tools in Telegram",
+      "zh": "在 Telegram 打开翻译工具"
+    },
+    {
+      "key": "genericUi.handoff.cmd.doc_tools",
+      "vi": "Mở công cụ tài liệu trên Telegram",
+      "en": "Open Document tools in Telegram",
+      "zh": "在 Telegram 打开文档工具"
+    },
+    {
+      "key": "genericUi.handoff.cmd.menu",
+      "vi": "Mở menu trợ lý Telegram",
+      "en": "Open Telegram menu",
+      "zh": "打开 Telegram 菜单"
+    },
+    {
+      "key": "genericUi.state.empty.title",
+      "vi": "Chưa có dữ liệu để hiển thị",
+      "en": "Nothing to display yet",
+      "zh": "暂无可展示的数据"
+    },
+    {
+      "key": "genericUi.state.empty.body",
+      "vi": "Dữ liệu, công việc và tệp kết quả sẽ xuất hiện sau khi bạn thực hiện thao tác được cấp quyền.",
+      "en": "Tasks, records, and output files appear here once returned by an authorized action.",
+      "zh": "执行已授权操作后，任务、记录与结果文件将显示在此处。"
+    },
+    {
+      "key": "genericUi.state.error.title",
+      "vi": "Chưa thể xác thực trạng thái",
+      "en": "Unable to verify status",
+      "zh": "暂时无法确认状态"
+    },
+    {
+      "key": "genericUi.state.error.body",
+      "vi": "Hệ thống không tự giả lập trạng thái lỗi. Hãy tải lại hoặc chờ phản hồi an toàn từ máy chủ.",
+      "en": "No fallback status is simulated. Reload the page or wait for a safe server response.",
+      "zh": "系统不会模拟状态。请刷新页面或等待服务器安全返回结果。"
+    },
+    {
+      "key": "genericUi.state.queued.title",
+      "vi": "Công việc đang được điều phối",
+      "en": "Task is in progress",
+      "zh": "任务正在调度处理中"
+    },
+    {
+      "key": "genericUi.state.queued.body",
+      "vi": "Trạng thái hoàn tất chỉ được cập nhật sau khi máy chủ xử lý xong tác vụ.",
+      "en": "Completion is updated only after the server finishes processing your task.",
+      "zh": "仅在服务器完成处理后才会更新为已完成状态。"
+    },
+    {
+      "key": "genericUi.state.draft.title",
+      "vi": "Bản nháp chờ luồng xác nhận",
+      "en": "Draft awaiting confirmation",
+      "zh": "草稿等待确认"
+    },
+    {
+      "key": "genericUi.state.draft.body",
+      "vi": "Nội dung bản nháp đã được lưu; hệ thống cần báo giá trước khi bạn xác nhận tạo công việc.",
+      "en": "Your draft is saved; an estimate is required before you confirm running the task.",
+      "zh": "草稿已保存；在您确认提交任务前需要先生成费用预估。"
+    },
+    {
+      "key": "genericUi.state.completed.title",
+      "vi": "Kết quả đã hoàn tất",
+      "en": "Completed",
+      "zh": "已完成"
+    },
+    {
+      "key": "genericUi.state.completed.body",
+      "vi": "Tệp kết quả được kiểm tra quyền sở hữu và liên kết tải an toàn trước khi mở xuống.",
+      "en": "Result files verify ownership and temporary signed links before download.",
+      "zh": "下载前会核验文件权限与临时安全链接。"
+    },
+    {
+      "key": "genericUi.state.failed_no_charge.title",
+      "vi": "Tác vụ chưa hoàn tất · chưa trừ Xu",
+      "en": "Task failed · zero Xu charged",
+      "zh": "任务未完成 · 未扣除积分"
+    },
+    {
+      "key": "genericUi.state.failed_no_charge.body",
+      "vi": "Hệ thống xác nhận không trừ Xu cho yêu cầu này. Bạn có thể kiểm tra lại điều kiện và thử lại.",
+      "en": "The server confirmed no Xu charge for this run. Review your inputs and try again.",
+      "zh": "系统已确认此次未扣除积分，您可以核对条件后重试。"
+    },
+    {
+      "key": "genericUi.state.cancelled.title",
+      "vi": "Yêu cầu đã hủy",
+      "en": "Request cancelled",
+      "zh": "请求已取消"
+    },
+    {
+      "key": "genericUi.state.cancelled.body",
+      "vi": "Hệ thống chỉ hiển thị trạng thái đã ghi nhận và không tự suy đoán thay đổi ví.",
+      "en": "Only the recorded status is shown without guessing balance or delivery changes.",
+      "zh": "仅显示已记录的状态，不会擅自推测扣费或交付结果。"
+    },
+    {
+      "key": "genericUi.state.refunded.title",
+      "vi": "Hoàn Xu đã được ghi nhận",
+      "en": "Xu refund recorded",
+      "zh": "已记录退还积分"
+    },
+    {
+      "key": "genericUi.state.refunded.body",
+      "vi": "Sổ cái giao dịch trên máy chủ là căn cứ xác nhận số Xu được hoàn.",
+      "en": "The server ledger records the exact refunded Xu amount and final state.",
+      "zh": "实际退还积分数量与最终状态以服务器账本记录为准。"
+    },
+    {
+      "key": "genericUi.state.read_only.title",
+      "vi": "Dữ liệu chỉ đọc",
+      "en": "Read-only data",
+      "zh": "只读数据"
+    },
+    {
+      "key": "genericUi.state.read_only.body",
+      "vi": "Bạn đang xem dữ liệu đã được kiểm tra quyền; mọi thay đổi cần thao tác xác nhận riêng.",
+      "en": "You are viewing permission-checked data; edits require separate confirmation steps.",
+      "zh": "您正在查看已校验权限的数据；任何修改均需单独提交与确认。"
+    },
+    {
+      "key": "genericUi.state.disabled.title",
+      "vi": "Tính năng đang tạm khóa",
+      "en": "Feature temporarily disabled",
+      "zh": "功能暂已停用"
+    },
+    {
+      "key": "genericUi.state.disabled.body",
+      "vi": "Tính năng này hiện đang tạm khóa bảo trì từ máy chủ; trình duyệt không thể tự mở lại.",
+      "en": "This feature is currently paused for maintenance by the server.",
+      "zh": "该功能当前由服务器暂停维护，浏览器端无法自行重新开启。"
+    },
+    {
+      "key": "genericUi.state.webWorkspaceReady.title",
+      "vi": "Web Workspace độc lập đã sẵn sàng",
+      "en": "Independent Web Workspace ready",
+      "zh": "独立网页工作区已就绪"
+    },
+    {
+      "key": "genericUi.state.webWorkspaceReady.body",
+      "vi": "Dự án, Tài liệu, bản nháp và không gian soạn thảo trên Web hoạt động trực tiếp không cần Telegram.",
+      "en": "Projects, Studio Documents, and Web drafts work directly here without requiring Telegram.",
+      "zh": "项目、文档与网页草稿可直接在网页端独立运行，无需依赖 Telegram。"
+    },
+    {
+      "key": "genericUi.state.planningAvailable.title",
+      "vi": "Không gian Web đã sẵn sàng; tác vụ chạy vẫn được bảo vệ",
+      "en": "Web authoring ready; live processing guarded",
+      "zh": "网页创作已就绪；自动执行暂受保护"
+    },
+    {
+      "key": "genericUi.state.planningAvailable.body",
+      "vi": "Bạn có thể soạn và lưu bản nháp ngay. Tính năng báo giá, tạo tác vụ và trừ Xu chỉ mở khi được kích hoạt.",
+      "en": "You can write and save drafts now. Quotes, charges, and live processing open once enabled.",
+      "zh": "您可以立即编辑并保存草稿；预估、扣费与任务执行需待开启后使用。"
+    },
+    {
+      "key": "genericUi.state.adminLocked.title",
+      "vi": "Khu vực quản trị cần quyền máy chủ",
+      "en": "Admin area requires server authorization",
+      "zh": "管理区域需要服务器权限验证"
+    },
+    {
+      "key": "genericUi.state.adminLocked.body",
+      "vi": "Máy chủ cần xác nhận phiên quản trị hợp lệ trước khi hiển thị dữ liệu hoặc thao tác.",
+      "en": "The server must verify a signed admin session before displaying data or enabling actions.",
+      "zh": "系统需核验有效管理员会话后，才可展示数据或允许操作。"
+    },
+    {
+      "key": "genericUi.state.engineUnavailable.title",
+      "vi": "Xử lý tự động trên Web chưa được bật",
+      "en": "Direct Web execution is not enabled",
+      "zh": "网页端自动执行暂未启用"
+    },
+    {
+      "key": "genericUi.state.engineUnavailable.body",
+      "vi": "Trình duyệt chỉ cho phép soạn thảo được cấp quyền; không tự gọi công cụ xử lý hay ví Xu tại đây.",
+      "en": "The browser allows authorized drafting only and never runs provider tools or charges directly.",
+      "zh": "浏览器端仅开放已授权的草稿编辑，不会直接调用处理引擎或扣费。"
+    },
+    {
+      "key": "genericUi.feedback.unmapped",
+      "vi": "Tính năng này chưa sẵn sàng cho thao tác hiện tại.",
+      "en": "This feature is not ready for the current action.",
+      "zh": "此功能暂不支持当前操作。"
+    },
+    {
+      "key": "genericUi.feedback.confirmDisabled",
+      "vi": "Tính năng này hiện chỉ hỗ trợ tạo bản nháp và ước tính Xu trên Web.",
+      "en": "This workflow currently supports drafts and Xu estimates only.",
+      "zh": "此工作流目前仅支持网页草稿与积分预估。"
+    },
+    {
+      "key": "genericUi.feedback.filesChanged",
+      "vi": "Tệp nguồn vừa thay đổi. Hãy ước tính lại trước khi xác nhận.",
+      "en": "Source files changed. Please estimate again before confirming.",
+      "zh": "源文件已变更，请在确认前重新进行预估。"
+    },
+    {
+      "key": "genericUi.feedback.inFlight",
+      "vi": "Yêu cầu đang được gửi. Vui lòng chờ phản hồi.",
+      "en": "Your request is already being sent. Please wait.",
+      "zh": "请求正在发送中，请稍候。"
+    },
+    {
+      "key": "genericUi.feedback.staleEstimate",
+      "vi": "Thông tin đã thay đổi hoặc chưa có báo giá hợp lệ. Hãy ước tính lại trước khi xác nhận.",
+      "en": "Inputs changed or no valid estimate is ready. Please estimate again before confirming.",
+      "zh": "输入内容已变更或尚无有效预估，请重新预估后再确认。"
+    },
+    {
+      "key": "genericUi.feedback.guardedFallback",
+      "vi": "Yêu cầu hiện đang được bảo vệ.",
+      "en": "This request is currently guarded.",
+      "zh": "请求当前处于受保护状态。"
+    },
+    {
+      "key": "genericUi.feedback.actionPending",
+      "vi": "Thao tác này hiện chưa mở kích hoạt trực tiếp.",
+      "en": "This action is awaiting activation.",
+      "zh": "此操作暂未开放直接提交。"
+    },
+    {
+      "key": "genericUi.feedback.unconfirmedFallback",
+      "vi": "Yêu cầu chưa được xác nhận.",
+      "en": "The request was not confirmed.",
+      "zh": "请求尚未获得确认。"
+    },
+    {
+      "key": "genericUi.notes.integrationTitle",
+      "vi": "Trạng thái kết nối",
+      "en": "Connection status",
+      "zh": "连接状态"
+    },
+    {
+      "key": "genericUi.notes.safetyTitle",
+      "vi": "Nguyên tắc an toàn",
+      "en": "Safety rules",
+      "zh": "安全原则"
+    },
+    {
+      "key": "genericUi.notes.defaultBody",
+      "vi": "Mọi thao tác gửi đi đều được kiểm tra quyền sở hữu và điều kiện an toàn trên máy chủ.",
+      "en": "All submitted actions are verified on the server for account ownership and safety.",
+      "zh": "所有提交的操作均会由服务器核验账户权限与安全条件。"
+    }
+  ]
+}

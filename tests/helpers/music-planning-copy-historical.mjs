@@ -173,8 +173,8 @@ export function musicPlanningCopyHistoricalSource(source, file) {
     throw new TypeError("source and file must be strings");
   }
   const normFile = file.replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
-  if (normFile !== TARGET_FILE) return source;
   source = musicUploadCopilotHistoricalSource(source, normFile);
+  if (normFile !== TARGET_FILE) return source;
   const lines = splitLinesWithEol(source);
   const allEdits = [];
   for (const spec of OWNERS) {
