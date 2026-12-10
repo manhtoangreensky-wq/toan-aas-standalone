@@ -6,8 +6,21 @@ ID=ADMIN-CUSTOMER-LOCALE-5B
 BASE_SHA=bf23f517bf8010f868a49b5581174c6be7c9ec68
 BRANCH=codex/admin-locale-5b
 TRACKER=Issue689/comment7592672437
-STATUS=READY_LOCAL; RELEASE_AND_LIVE_OPEN
-PUSH_GATE=READY; CI_MERGE_DEPLOY_LIVE_PENDING
+STATUS=READY_LOCAL_R2; CORRECTIVE_CI_RELEASE_LIVE_OPEN
+PUSH_GATE=READY
+
+CI48617498161 new5bstep đạt cảa/b nhưng partitionb lỗi246ca whole-state
+equality ImageComposer. Root tái hiện tệp cũ258/12pass/246fail:3default
+customerownkeys bị thêm ngoài familycustomer. Đây là hồi quy mới;AC4
+mở lại, workerbootstrapscope-R2 đang xử lý. Không sửa/nới test/fixture
+Image cũ. Bằng chứng local bên dưới là trước correction, không làCIđạt.
+
+R2đãthu/applyexact:scopeinvarianceRED1→GREEN2;oldcomposerexactCIgroup
+506/506GREEN,expandedtarget35Node/history18Py/partition6GREEN.
+NativeR2representative b4pakovz rồifull12 w80afrgg đạt,3locale/2theme/
+2viewport,đúngdetailtheme/target/modal. ReviewR2C0/I0/M0;oldImagefiles
+khôngdiff. Fixture25record/95219bytes/hash1822ef6188106c35ca6059f1532846ee35e39f00309f7311b224d67c4b1d6e40.
+CorrectiveCI/merge/deploy/live vẫn mở, không nhận localGREEN là CIđạt.
 
 | Case | Kết quả cần đạt | Bằng chứng hiện có |
 |---|---|---|

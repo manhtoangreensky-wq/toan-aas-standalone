@@ -4176,3 +4176,12 @@ session-relative hoặc lịch phát WebAudio làm thời điểm âm nghe đư�
 Không dùng tài liệu cũ mô tả module đã render được làm bằng chứng trang
 đầy đủ nhận dữ liệu. Mốc này ghi ứng viên local, chưa là tính năng mới
 đã phát hành. Bản5a là PR880/runtimebf23f517;5b theoIssue689 riêng.
+
+Phát hiệnCI PR881/run48617498161:246state-equalitycases ngoài customer
+fail vì3defaultownkeys mới. Tái hiệnlocal258/12pass/246fail;không thay
+kỳ vọng cũ. Điều kiện bổ sung:noncustomer normalizedJSON phải khớp
+original5aBASE toàn bộ;chỉnativecustomer được giữ3displayfields.
+
+R2đãđạt điều kiện bổ sung bằng fullJSON/Object.keys trên16clean/injected
+trường hợp ngoài phạm vi/ID sai/thiếupath và kiểm dương native;nhóm
+composer506/506 đạt lại, khôngđổi fixture/test cũ. GateCIbản sửa vẫn mở.

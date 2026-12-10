@@ -8,7 +8,7 @@ export const ADMIN_CUSTOMER_DIRECTORY_FILE = "static/portal/admin-customer-direc
 export const PORTAL_FILE = "static/portal/portal.js";
 export const INTEGRATION_FILE = "static/portal/integration.js";
 const TARGET_FILES = [ADMIN_CUSTOMER_DIRECTORY_FILE, PORTAL_FILE, INTEGRATION_FILE];
-const FIXTURE_LF_SHA256 = "853ce0c14c7a04d13e650af72254115dcab81b619bfa5961eb275e6b6b3c5bf3";
+const FIXTURE_LF_SHA256 = "1822ef6188106c35ca6059f1532846ee35e39f00309f7311b224d67c4b1d6e40";
 const BASE_SHA = "bf23f517bf8010f868a49b5581174c6be7c9ec68";
 const SIGNALS_BY_FILE = new Map([
   [ADMIN_CUSTOMER_DIRECTORY_FILE, "  function text(vi, en, zh) {"],

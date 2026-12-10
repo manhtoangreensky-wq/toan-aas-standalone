@@ -176,7 +176,36 @@ behavioral regression and register that one file in the existing 5b CI
 command/test expectation. This is the last observed fixed-copy omission
 from the mounted views, not a broad renderer or pipeline redesign.
 
-## Final local gate evidence
+## CI correction — non-customer bootstrap state
+
+PR881 at `ec3d03b41bb0e494d03feffdb133c00a34b02b21`,
+run48617498161 passed the new5b step in both presentation jobs, but
+partitionb exposed246 failures in the existing composer state-equality
+checks. The local existing results test reproduces258total/12pass/246fail:
+the three customer display fields were added as default own properties
+to unrelated routes. This is a new regression; AC4 is reopened.
+
+Antigravity bootstrapscope-R2 must include the existing three fields only
+for the valid customer list/detail family. Non-customer normalized JSON
+must match original5aBASE without filtering fields or changing old tests.
+Keep every existing directory/modal guard and expression unchanged.
+Add one bounded scope regression; adapt only the owned currentness test's
+IIFE extraction for the conditional wrapper, and register the new test in
+the existing CI step/test expectation. No other runtime/authority change.
+
+Merge/deploy remain blocked until the old composer suite and new/native/
+historical gates pass on the corrected source and CI is green.
+
+R2 correction evidence: conditional wrapper only, all three expressions
+and modal guards unchanged. New scope test RED1/GREEN2, exact failed
+composer group506/506GREEN, expanded targets35/35, histories18/18,
+partition6/6, actual native representative then12/12 flowsGREEN.
+Independent R2-only reviewC0/I0/M0. Old Image tests/helpers/fixtures have
+zero diff. Fixture remains25records, new LF SHA256
+`1822ef6188106c35ca6059f1532846ee35e39f00309f7311b224d67c4b1d6e40`.
+AC4's local gate is restored; CI/release/live are not yet accepted.
+
+## Earlier local gate evidence — not a CI PASS
 
 All exact worker proposals were integrated serially. The final target
 group has 33 Node passes; histories have 18 Python passes. Existing module/

@@ -7,8 +7,44 @@ BASE_SHA=bf23f517bf8010f868a49b5581174c6be7c9ec68
 BRANCH=codex/admin-locale-5b
 HEAD_SHA=UNCOMMITTED_CANDIDATE; final source is bound by the Git commit/PR
 TRACKER=standalone Issue689/comment7594600750
-STATUS=BLOCKED_RELEASE_GATES_OPEN; LOCAL_CHECKS_PASSED
+STATUS=BLOCKED_RELEASE_GATES_OPEN; R2_LOCAL_CHECKS_PASSED
 PUSH_GATE=READY
+
+## Current CI finding supersedes initial local readiness
+
+PR881 HEAD `ec3d03b41bb0e494d03feffdb133c00a34b02b21`,
+run48617498161: the new5b step passed in both jobs, but presentationb
+failed246 existing composer state-equality cases. The old results test
+reproduces258total/12pass/246fail locally. Three default customer fields
+leaked into normalized non-customer state. This is a new application
+regression, not a flaky baseline and not permission to weaken old tests.
+
+Antigravity bootstrapscope-R2 returned the exact correction to emit those
+three fields only on valid customer list/detail routes; unrelated state
+must exactly match original5aBASE. AC4 and push/release gates are reopened.
+The ledger below records initial local evidence, not final CI acceptance.
+No merge or deployment has occurred for5b.
+
+R2 was applied without touching old Image composer tests/helpers/fixtures.
+The new scope test ran RED (one pass/one fail) before the app replacement,
+then GREEN. The exact eight-file composer command from the failed job now
+passes **506/506**, exit0. The expanded customer target group passes
+**35/35**, Python histories **18/18**, partition **6/6**. Actual native
+representative and the subsequent **12/12** flows pass again; final R2
+evidence folder is `admin5b-native-strict-w80afrgg`. Reviewer C0/I0/M0.
+Removing the scope wrapper in RAM makes the new invariant test fail.
+The modal IIFE/currentness assertions remain unchanged; only their source
+extraction became brace-bounded.
+
+Current fixture:25records/95,219bytes, LF SHA256
+`1822ef6188106c35ca6059f1532846ee35e39f00309f7311b224d67c4b1d6e40`.
+The earlier853ce fixture below belongs to the first published candidate.
+The CI step now requires nine Node files and two Python files; all old
+partition commands/jobs remain protected. Corrective CI is still pending.
+
+R2 metadata refresh retained286pathidentities and changed five measured
+rows. Its metadata suite again passed32withoneWindowsPOSIX-mode case
+deselected; no Linux CI assertion was altered.
 
 ## Scope and user-visible result
 

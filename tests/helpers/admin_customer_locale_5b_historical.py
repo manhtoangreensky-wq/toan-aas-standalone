@@ -18,7 +18,7 @@ _SIGNAL_BY_FILE: dict[str, str] = {
     INTEGRATION_FILE: "  function adminCustomerDirectoryFeedback(vi, en, zh) {",
 }
 _FIXTURE_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "admin-customer-locale-5b-history.json"
-_FIXTURE_LF_SHA256 = "853ce0c14c7a04d13e650af72254115dcab81b619bfa5961eb275e6b6b3c5bf3"
+_FIXTURE_LF_SHA256 = "1822ef6188106c35ca6059f1532846ee35e39f00309f7311b224d67c4b1d6e40"
 
 _raw_bytes = _FIXTURE_PATH.read_bytes().replace(b"\r\n", b"\n")
 if hashlib.sha256(_raw_bytes).hexdigest() != _FIXTURE_LF_SHA256:

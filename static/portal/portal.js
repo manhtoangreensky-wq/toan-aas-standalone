@@ -9510,6 +9510,7 @@
               : "guarded"
           }
         : { groups: [], canonical_admin: false, support_role: "none", web_local_admin: false, read_state: "guarded" },
+      ...(normalizePath(source.path) === "/admin/customers" || isAdminCustomerDirectoryDetailPath(normalizePath(source.path)) ? {
       // Preserve already-hydrated, display-only admin customer directory fields
       // across render cycles; integration.js owns normalization, fences, and reset.
       adminCustomerDirectory: source.adminCustomerDirectory && typeof source.adminCustomerDirectory === "object" && !Array.isArray(source.adminCustomerDirectory) ? source.adminCustomerDirectory : null,
@@ -9550,6 +9551,7 @@
         }
         return { mode, accountId };
       })(),
+      } : {}),
       pricingCatalog: source.pricingCatalog && typeof source.pricingCatalog === "object" ? source.pricingCatalog : {},
       packageCatalog: source.packageCatalog && typeof source.packageCatalog === "object" ? source.packageCatalog : {},
       // These are hydrated asynchronously by integration.js.  Preserve their

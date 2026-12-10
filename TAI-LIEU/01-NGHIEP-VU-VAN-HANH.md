@@ -5498,3 +5498,12 @@ callsite khách hàng; không đổi hero chung. Node33/Pythonhistory18/API+
 module33, partition6 và reviewC0/I0/M0 đạt; phát hành5b còn mở.
 Nguồn điều phối và tiêu chí: spec10-12admin-customer-locale-5b, phiên
 Tester5b và Issue689/comment7592672437. Chưa phát hành5b tại mốc này.
+
+CI đầu PR881 sau đó phát hiện246ca so sánh state ImageComposer sai do
+3trường customer mặc định xuất hiện trên cả trang khác. Worker R2 đang
+giới hạn projection đúng familycustomer, giữnguyên test cũ;chưa merge/
+deploy. Các số local ở trên không được dùng để bỏ qua hồi quyCI này.
+
+R2sauđó đãgiớihạn3trường đúngcustomer family, khôngđổi biểu thức/guard.
+Oldcomposer506/506,target35Node/history18Py/partition6/native12đạt lại;
+reviewR2C0/I0/M0. KhôngđổiImageoldtests. CIcủabản sửa/merge/deploy còn mở.

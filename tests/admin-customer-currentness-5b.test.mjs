@@ -96,9 +96,16 @@ function createHarness({ modObj, initialPath = `/admin/customers/${ID_A}`, initi
 function compileModalProjection(modObj) {
   const nb = portalSrc.indexOf("function normalizeBootstrap");
   const start = portalSrc.indexOf("adminCustomerSafetyModal:", nb);
-  const end = portalSrc.indexOf("pricingCatalog:", start);
-  assert.ok(nb >= 0 && start >= 0 && end > start, "Missing adminCustomerSafetyModal..pricingCatalog anchor");
-  const iife = portalSrc.slice(start + "adminCustomerSafetyModal:".length, end).trim().replace(/,\s*$/, "");
+  const pricing = portalSrc.indexOf("pricingCatalog:", start);
+  assert.ok(nb >= 0 && start >= 0 && pricing > start, "Missing adminCustomerSafetyModal..pricingCatalog anchor");
+  const iifeStart = portalSrc.indexOf("(() =>", start);
+  const bodyOpen = portalSrc.indexOf("{", iifeStart);
+  assert.ok(iifeStart > start && bodyOpen > iifeStart && bodyOpen < pricing, "Missing adminCustomerSafetyModal IIFE anchor");
+  assert.match(portalSrc.slice(start + "adminCustomerSafetyModal:".length, bodyOpen), /^\s*\(\(\)\s*=>\s*$/, "Unexpected adminCustomerSafetyModal IIFE header");
+  const bodyEnd = scanBracedEnd(portalSrc, bodyOpen);
+  assert.equal(portalSrc.slice(bodyEnd, bodyEnd + 3), ")()", "Missing adminCustomerSafetyModal closing )()");
+  assert.ok(bodyEnd + 3 < pricing, "Unexpected adminCustomerSafetyModal trailing anchor");
+  const iife = portalSrc.slice(iifeStart, bodyEnd + 3);
   const normalizePath = (p) => { const c = String(p || "/").split(/[?#]/)[0].trim() || "/"; const s = c.startsWith("/") ? c : `/${c}`; return s.length > 1 ? s.replace(/\/+$/, "") : "/"; };
   return vm.runInNewContext(`(function (source) { return ${iife}; })`, { normalizePath, window: modObj ? { TOANAASAdminCustomerDirectory: modObj } : {} }, { filename: "portal-modal-projection.js" });
 }
