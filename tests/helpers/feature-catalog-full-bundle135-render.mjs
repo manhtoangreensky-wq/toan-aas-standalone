@@ -21,6 +21,7 @@ export function fullBundleConsumerSource(portal){
   return[
     block("const ICONS = Object.freeze(","\n  function portalBrandMark("),
     block("function portalI18n(","\n  // Public access copy"),
+    block("function adminCustomerDirectoryText(","\n  function adminCustomer360Text("),
     block("function featureCatalogText(","\n  // Media Studio"),
     block("function safeText(","\n  function normalizePath("),
     block("function normalizePath(","\n  const CAPABILITY_HUB_FAMILY_KEYS"),

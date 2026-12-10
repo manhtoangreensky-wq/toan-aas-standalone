@@ -74,6 +74,11 @@ jobs:
           node --test tests/voice-studio-validation-locale.test.mjs tests/voice-studio-lane-natural-copy.test.mjs tests/voice-studio-form-copy-history.test.mjs tests/voice-lane-readability-history.test.mjs tests/voice-studio-action-feedback.test.mjs tests/voice-studio-action-feedback-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_studio_form_copy_historical.py tests/test_voice_lane_readability_historical.py tests/test_voice_studio_action_feedback_historical.py
 
+      - name: Admin customer locale and native lifecycle regressions
+        run: |
+          node --test tests/admin-customer-locale-5b.test.mjs tests/admin-customer-action-locale-5b.test.mjs tests/admin-customer-flow-locale-5b.test.mjs tests/admin-customer-currentness-5b.test.mjs tests/admin-customer-native-hydration-5b.test.mjs tests/admin-customer-locale-5b-history.test.mjs tests/admin-customer-hero-locale-5b.test.mjs tests/admin-customer-bootstrap-scope-5b.test.mjs tests/auth-lifecycle-4abc-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_admin_customer_locale_5b_historical.py tests/test_auth_lifecycle_4abc_historical.py
+
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

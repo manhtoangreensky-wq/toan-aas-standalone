@@ -449,7 +449,138 @@
     return uiText(`adminGeneric.${key}`, fallback, params);
   }
 
+  function adminCustomerDirectoryText(vi, en, zh) {
+    if (typeof window !== "undefined" && window.TOANAASAdminCustomerDirectory && typeof window.TOANAASAdminCustomerDirectory.text === "function") {
+      return window.TOANAASAdminCustomerDirectory.text(vi, en, zh);
+    }
+    const rawLocale = (typeof window !== "undefined" && window.TOANAASI18n && typeof window.TOANAASI18n.getLocale === "function")
+      ? String(window.TOANAASI18n.getLocale() || "vi").trim().toLowerCase()
+      : "vi";
+    if (/^en([_-]|$)/.test(rawLocale)) {
+      return en != null ? en : vi;
+    }
+    if (/^zh([_-]|$)/.test(rawLocale)) {
+      return zh != null ? zh : vi;
+    }
+    return vi;
+  }
+
+  function isAdminCustomerDirectoryDetailPath(path) {
+    return typeof path === "string"
+      && /^\/admin\/customers\/[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(path);
+  }
+
   function adminCustomer360Text(key, fallback, params) {
+    const unavailableCopy = ["Chưa có thông tin", "Not available", "暂无信息"];
+    const cleanCopy = {
+      "accountSafety.subtitle": [
+        "Trạng thái đăng nhập và các phiên đang hoạt động.",
+        "Sign-in status and active sessions.",
+        "登录状态和活跃会话。"
+      ],
+      "status.webLogin": [
+        "Đăng nhập ứng dụng",
+        "App sign-in",
+        "应用登录"
+      ],
+      "status.sessions": [
+        "Phiên đang hoạt động",
+        "Active sessions",
+        "活跃会话"
+      ],
+      "status.bot": [
+        "Truy cập Telegram",
+        "Telegram access",
+        "Telegram 访问"
+      ],
+      "status.botIndependent": [
+        "Được quản lý riêng",
+        "Managed separately",
+        "单独管理"
+      ],
+      "wallet.subtitle": [
+        "Số dư và các khoản nạp đã được xác nhận.",
+        "Confirmed balance and top-ups.",
+        "已确认的余额和充值记录。"
+      ],
+      "wallet.balance": [
+        "Số dư Xu",
+        "Xu balance",
+        "Xu 余额"
+      ],
+      "wallet.unavailableBridge": unavailableCopy,
+      "wallet.unavailableLedger": unavailableCopy,
+      "wallet.unavailableNotConfigured": unavailableCopy,
+      "wallet.truthNote": [
+        "Chỉ hiển thị số liệu đã được xác nhận.",
+        "Only confirmed figures are shown.",
+        "仅显示已确认的数据。"
+      ],
+      "jobs.subtitle": [
+        "Xem tiến độ công việc và các tệp đã có.",
+        "View job progress and available files.",
+        "查看任务进度和已有文件。"
+      ],
+      "jobs.unavailableWebSqlite": [
+        "Xem trong danh sách công việc",
+        "View in job list",
+        "在任务列表中查看"
+      ],
+      "action.ban": [
+        "Khóa tài khoản",
+        "Lock account",
+        "锁定账号"
+      ],
+      "action.unban": [
+        "Mở khóa tài khoản",
+        "Unlock account",
+        "解锁账号"
+      ],
+      "modal.banTitle": [
+        "Khóa tài khoản",
+        "Lock account",
+        "锁定账号"
+      ],
+      "modal.unbanTitle": [
+        "Mở khóa tài khoản",
+        "Unlock account",
+        "解锁账号"
+      ],
+      "modal.banButton": [
+        "Khóa tài khoản",
+        "Lock account",
+        "锁定账号"
+      ],
+      "jobs.title": [
+        "Công việc và tệp kết quả",
+        "Jobs and result files",
+        "任务与结果文件"
+      ],
+      "jobs.open": [
+        "Xem công việc →",
+        "View jobs →",
+        "查看任务 →"
+      ],
+      "jobs.assets": [
+        "Tệp kết quả",
+        "Result files",
+        "结果文件"
+      ],
+      "modal.banWarning": [
+        "Tài khoản sẽ bị khóa và mọi phiên đăng nhập hiện tại sẽ kết thúc. Thao tác này không khóa quyền truy cập Telegram.",
+        "The account will be locked and all current sign-in sessions will end. This does not lock Telegram access.",
+        "账户将被锁定，所有当前登录会话都将结束。此操作不会锁定 Telegram 访问。"
+      ],
+      "modal.unbanWarning": [
+        "Tài khoản sẽ được mở khóa. Khách hàng cần đăng nhập lại; các phiên đã kết thúc sẽ không được khôi phục.",
+        "The account will be unlocked. The customer will need to sign in again; ended sessions will not be restored.",
+        "账户将被解锁。客户需要重新登录；已结束的会话不会恢复。"
+      ]
+    };
+    if (Object.prototype.hasOwnProperty.call(cleanCopy, key)) {
+      const entry = cleanCopy[key];
+      return adminCustomerDirectoryText(entry[0], entry[1], entry[2]);
+    }
     return uiText(`adminCustomer360.${key}`, fallback, params);
   }
 
@@ -9379,6 +9510,48 @@
               : "guarded"
           }
         : { groups: [], canonical_admin: false, support_role: "none", web_local_admin: false, read_state: "guarded" },
+      ...(normalizePath(source.path) === "/admin/customers" || isAdminCustomerDirectoryDetailPath(normalizePath(source.path)) ? {
+      // Preserve already-hydrated, display-only admin customer directory fields
+      // across render cycles; integration.js owns normalization, fences, and reset.
+      adminCustomerDirectory: source.adminCustomerDirectory && typeof source.adminCustomerDirectory === "object" && !Array.isArray(source.adminCustomerDirectory) ? source.adminCustomerDirectory : null,
+      adminCustomerCreateOpen: source.adminCustomerCreateOpen === true,
+      adminCustomerSafetyModal: (() => {
+        const rawModal = source.adminCustomerSafetyModal;
+        if (!rawModal || typeof rawModal !== "object" || Array.isArray(rawModal)) {
+          return null;
+        }
+        const mode = rawModal.mode === "ban" || rawModal.mode === "unban" ? rawModal.mode : null;
+        const rawId = typeof rawModal.accountId === "string" ? rawModal.accountId : "";
+        if (!mode || !rawId) {
+          return null;
+        }
+        const parsedId = typeof window !== "undefined" &&
+          window.TOANAASAdminCustomerDirectory &&
+          typeof window.TOANAASAdminCustomerDirectory.accountIdFromPath === "function"
+          ? window.TOANAASAdminCustomerDirectory.accountIdFromPath("/admin/customers/" + rawId)
+          : null;
+        const accountId = typeof parsedId === "string" ? parsedId.toLowerCase() : "";
+        if (!accountId || accountId !== rawId.toLowerCase() || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(accountId)) {
+          return null;
+        }
+        if (typeof source.path !== "string" || normalizePath(source.path) !== "/admin/customers/" + accountId) {
+          return null;
+        }
+        const dir = source.adminCustomerDirectory;
+        if (!dir || typeof dir !== "object" || Array.isArray(dir) || dir.readState !== "ready") {
+          return null;
+        }
+        const customer = dir.customer;
+        if (!customer || typeof customer !== "object" || Array.isArray(customer)) {
+          return null;
+        }
+        const customerId = typeof customer.id === "string" ? customer.id.toLowerCase() : "";
+        if (customerId !== accountId) {
+          return null;
+        }
+        return { mode, accountId };
+      })(),
+      } : {}),
       pricingCatalog: source.pricingCatalog && typeof source.pricingCatalog === "object" ? source.pricingCatalog : {},
       packageCatalog: source.packageCatalog && typeof source.packageCatalog === "object" ? source.packageCatalog : {},
       // These are hydrated asynchronously by integration.js.  Preserve their
@@ -9680,7 +9853,7 @@
     if (/^\/admin\/customers\/[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(normalized)) {
       const customerId = normalized.split("/").pop();
       return Object.freeze({
-        path: "/admin/customers/:id", routePath: normalized, title: "Chi tiết khách hàng Web", icon: ICONS.users, section: "Khách hàng Web",
+        path: "/admin/customers/:id", routePath: normalized, title: "Chi tiết khách hàng Web", icon: ICONS.users, section: adminCustomerDirectoryText("Khách hàng", "Customers", "客户"),
         description: "Xem thông tin tài khoản và profile khách hàng Web đã redaction; không lộ định danh/credential nội bộ và không mutation.",
         status: "processing", access: "admin", layout: "admin-customer-directory-detail", action: "none", actionLabel: "", fields: [],
         recordId: customerId,
@@ -10109,6 +10282,12 @@
   function localizedPageTitle(page, context) {
     const fallback = displayPageTitle(page, context);
     const path = normalizePath(page && (page.routePath || page.path));
+    if (path === "/admin/customers") {
+      return adminCustomerDirectoryText("Khách hàng", "Customers", "客户");
+    }
+    if (isAdminCustomerDirectoryDetailPath(path)) {
+      return adminCustomerDirectoryText("Thông tin khách hàng", "Customer details", "客户详情");
+    }
     if (path === "/documents/translate") return uiText("docTranslate.page.title", "Dịch tài liệu");
     if (path === "/reminders") return uiText("shellNav.reminders", fallback);
     if (path === "/chat" || (page && page.layout === "chat-workspace-detail")) {
@@ -10262,6 +10441,20 @@
   function localizedPageDescription(page) {
     const fallback = typeof page.description === "string" ? page.description : "";
     const path = normalizePath(page && (page.routePath || page.path));
+    if (path === "/admin/customers") {
+      return adminCustomerDirectoryText(
+        "Tìm và quản lý tài khoản khách hàng.",
+        "Find and manage customer accounts.",
+        "查找并管理客户账户。"
+      );
+    }
+    if (isAdminCustomerDirectoryDetailPath(path)) {
+      return adminCustomerDirectoryText(
+        "Xem thông tin và hoạt động của khách hàng.",
+        "View customer information and activity.",
+        "查看客户信息和活动。"
+      );
+    }
     if (path === "/documents/translate") return uiText("docTranslate.page.description", "Chọn tài liệu và ngôn ngữ bạn muốn dịch, rồi kiểm tra yêu cầu trước khi tiếp tục.");
     if (path === "/free-prompt-gallery") return freePromptGalleryText("intro.body", fallback);
     if (path === "/chat" || (page && page.layout === "chat-workspace-detail")) {
@@ -39192,7 +39385,7 @@ function renderAutoPostHub(page, context) {
 
     const recentCases = Array.isArray(support.recent_cases) ? support.recent_cases : [];
     const casesHtml = recentCases.length
-      ? `<ul class="portal-list-reset" style="display: grid; gap: 8px; margin-top: 8px;">` + recentCases.map((cs) => `<li style="padding: 8px 12px; background: var(--portal-surface-subtle, rgba(255,255,255,0.03)); border-radius: 6px; border: 1px solid var(--portal-border, #1e293b);"><div style="display: flex; justify-content: space-between;"><strong>${safeText(cs.subject || "Yêu cầu hỗ trợ")}</strong><span class="portal-badge portal-badge--info">${safeText(cs.state || "new")}</span></div><div class="portal-text-muted" style="font-size: 0.85em; margin-top: 4px;">${safeText(copy("support.code", "Mã"))}: <code>${safeText(cs.id)}</code> · ${safeText((cs.created_at || "").slice(0, 10))}</div></li>`).join("") + `</ul>`
+      ? `<ul class="portal-list-reset" style="display: grid; gap: 8px; margin-top: 8px;">` + recentCases.map((cs) => `<li style="padding: 8px 12px; background: var(--portal-surface-subtle, rgba(255,255,255,0.03)); border-radius: 6px; border: 1px solid var(--portal-border, #1e293b);"><div style="display: flex; justify-content: space-between;"><strong>${safeText(cs.subject || adminCustomerDirectoryText("Yêu cầu hỗ trợ", "Support request", "支持请求"))}</strong><span class="portal-badge portal-badge--info">${safeText(cs.state || "new")}</span></div><div class="portal-text-muted" style="font-size: 0.85em; margin-top: 4px;">${safeText(copy("support.code", "Mã"))}: <code>${safeText(cs.id)}</code> · ${safeText((cs.created_at || "").slice(0, 10))}</div></li>`).join("") + `</ul>`
       : `<p class="portal-text-muted" style="margin-top: 8px;">${safeText(copy("support.empty", "Chưa có yêu cầu hỗ trợ nào."))}</p>`;
 
     const recentAudits = Array.isArray(audit.recent_events) ? audit.recent_events : [];
@@ -39204,13 +39397,28 @@ function renderAutoPostHub(page, context) {
       total: typeof support.total_cases === "number" ? support.total_cases : 0,
       open: typeof support.open_cases_count === "number" ? support.open_cases_count : 0
     });
+    const knownRoleLabels = {
+      "Quản trị viên": ["Quản trị viên", "Administrator", "管理员"],
+      "Quản lý hỗ trợ": ["Quản lý hỗ trợ", "Support manager", "支持主管"],
+      "Nhân viên hỗ trợ": ["Nhân viên hỗ trợ", "Support agent", "支持专员"],
+      "Khách hàng": ["Khách hàng", "Customer", "客户"],
+      "Vai trò khác": ["Vai trò khác", "Other role", "其他角色"]
+    };
+    const rawRoleLabel = c.role_label || copy("status.roleFallback", "Khách hàng");
+    const roleLabelEntry = Object.prototype.hasOwnProperty.call(knownRoleLabels, rawRoleLabel)
+      ? knownRoleLabels[rawRoleLabel]
+      : null;
+    const roleLabelText = roleLabelEntry
+      ? adminCustomerDirectoryText(roleLabelEntry[0], roleLabelEntry[1], roleLabelEntry[2])
+      : rawRoleLabel;
+    const rawRole = c.role || "user";
     return `<div class="portal-admin-grid" style="margin-top: 16px;">`
       + `<section class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">${safeText(copy("accountSafety.title", "An toàn tài khoản và quyền truy cập"))}</h2><p class="portal-card-subtitle">${safeText(copy("accountSafety.subtitle", "Trạng thái đăng nhập và thu hồi phiên Web."))}</p></div>${isLocked ? `<span class="portal-badge portal-badge--warning">${safeText(copy("badge.locked", "Bị khóa"))}</span>` : `<span class="portal-badge portal-badge--success">${safeText(copy("badge.active", "Hoạt động"))}</span>`}</div>`
       + `<dl class="portal-summary-list">`
       + `<div class="portal-summary-item"><dt class="portal-summary-key">${safeText(copy("status.webLogin", "Trạng thái đăng nhập Web"))}</dt><dd class="portal-summary-value">${isLocked ? `<strong style="color: var(--portal-warning, #f59e0b);">${safeText(copy("status.locked", "Bị khóa (từ chối truy cập)"))}</strong>` : `<strong style="color: var(--portal-success, #10b981);">${safeText(copy("status.active", "Đang hoạt động (cho phép)"))}</strong>`}</dd></div>`
       + `<div class="portal-summary-item"><dt class="portal-summary-key">${safeText(copy("status.sessions", "Phiên Web đang hoạt động"))}</dt><dd class="portal-summary-value"><code>${activeSessions}</code> ${safeText(copy("status.sessionUnit", "phiên"))}</dd></div>`
       + `<div class="portal-summary-item"><dt class="portal-summary-key">${safeText(copy("status.bot", "Trạng thái Bot / Telegram"))}</dt><dd class="portal-summary-value"><span class="portal-badge portal-badge--neutral">${safeText(copy("status.botIndependent", "Độc lập (không suy đoán)"))}</span></dd></div>`
-      + `<div class="portal-summary-item"><dt class="portal-summary-key">${safeText(copy("status.role", "Quyền hạn tài khoản"))}</dt><dd class="portal-summary-value">${safeText(c.role_label || copy("status.roleFallback", "Khách hàng"))} (<code>${safeText(c.role || "user")}</code>)</dd></div>`
+      + `<div class="portal-summary-item"><dt class="portal-summary-key">${safeText(copy("status.role", "Quyền hạn tài khoản"))}</dt><dd class="portal-summary-value" data-account-role="${safeText(rawRole)}">${safeText(roleLabelText)}</dd></div>`
       + `</dl>${dangerActionHtml}</section>`
       + `<section class="portal-card portal-card-pad"><div class="portal-card-header"><div><h2 class="portal-card-title">${safeText(copy("wallet.title", "Ví Xu và tài chính khách hàng"))}</h2><p class="portal-card-subtitle">${safeText(copy("wallet.subtitle", "Số liệu xác thực từ Core Bridge và nạp tiền Web."))}</p></div></div>`
       + `<dl class="portal-summary-list">`
@@ -39238,33 +39446,34 @@ function renderAutoPostHub(page, context) {
   }
 
   function renderAdminCustomerCreateModal(context) {
+    const optionalLabel = adminCustomerDirectoryText(" (tùy chọn)", " (optional)", "（可选）");
     return `<div class="portal-admin-manual-topup-modal" data-customer-create-modal>`
       + `<div class="portal-admin-manual-topup-backdrop" data-portal-action="admin-customer-create-close"></div>`
       + `<section class="portal-admin-manual-topup-dialog" role="dialog" aria-modal="true" aria-labelledby="customer-create-title" tabindex="-1">`
       + `<div class="portal-card-header" style="margin-bottom: 0;">`
-      + `<div><span class="portal-section-kicker">Quản trị khách hàng</span><h2 id="customer-create-title" class="portal-card-title">Thêm khách hàng mới</h2></div>`
-      + `<button class="portal-button portal-button--quiet" type="button" data-portal-action="admin-customer-create-close" aria-label="Đóng">✕</button>`
+      + `<div><span class="portal-section-kicker">${adminCustomerDirectoryText("Quản trị khách hàng", "Customer management", "客户管理")}</span><h2 id="customer-create-title" class="portal-card-title">${adminCustomerDirectoryText("Thêm khách hàng mới", "Add new customer", "添加新客户")}</h2></div>`
+      + `<button class="portal-button portal-button--quiet" type="button" data-portal-action="admin-customer-create-close" aria-label="${adminCustomerDirectoryText("Đóng", "Close", "关闭")}">✕</button>`
       + `</div>`
-      + `<p style="margin: 0; color: var(--portal-muted, #94a3b8);">Tạo tài khoản Web khách hàng. Hệ thống sẽ tự động cấp mã nạp tiền (Topup Code) duy nhất.</p>`
+      + `<p style="margin: 0; color: var(--portal-muted, #94a3b8);">${adminCustomerDirectoryText("Tạo tài khoản cho khách hàng. Mỗi tài khoản có một mã nạp tiền riêng.", "Create a customer account. Each account has a unique top-up code.", "为客户创建账户。每个账户都有独立的充值码。")}</p>`
       + `<form data-portal-form data-portal-action="admin-customer-create" style="display: grid; gap: 14px;">`
-      + `<div class="portal-form-group"><label for="new-cust-email"><strong>Email đăng nhập <span style="color: var(--portal-danger, #ef4444);">*</span></strong></label>`
-      + `<input class="portal-input" id="new-cust-email" name="email" type="email" required placeholder="khachhang@example.com"></div>`
-      + `<div class="portal-form-group"><label for="new-cust-name"><strong>Tên hiển thị</strong></label>`
-      + `<input class="portal-input" id="new-cust-name" name="display_name" type="text" placeholder="Nguyễn Văn A"></div>`
-      + `<div class="portal-form-group"><label for="new-cust-password"><strong>Mật khẩu ban đầu</strong> (tùy chọn)</label>`
-      + `<input class="portal-input" id="new-cust-password" name="password" type="password" minlength="6" placeholder="Tối thiểu 6 ký tự"></div>`
-      + `<div class="portal-form-group"><label for="new-cust-role"><strong>Vai trò hệ thống</strong></label>`
+      + `<div class="portal-form-group"><label for="new-cust-email"><strong>${adminCustomerDirectoryText("Email đăng nhập", "Sign-in email", "登录邮箱")} <span style="color: var(--portal-danger, #ef4444);">*</span></strong></label>`
+      + `<input class="portal-input" id="new-cust-email" name="email" type="email" required placeholder="${adminCustomerDirectoryText("khachhang@example.com", "customer@example.com", "customer@example.com")}"></div>`
+      + `<div class="portal-form-group"><label for="new-cust-name"><strong>${adminCustomerDirectoryText("Tên hiển thị", "Display name", "显示名称")}</strong></label>`
+      + `<input class="portal-input" id="new-cust-name" name="display_name" type="text" placeholder="${adminCustomerDirectoryText("Nguyễn Văn A", "Jane Doe", "张三")}"></div>`
+      + `<div class="portal-form-group"><label for="new-cust-password"><strong>${adminCustomerDirectoryText("Mật khẩu ban đầu", "Initial password", "初始密码")}</strong>${optionalLabel}</label>`
+      + `<input class="portal-input" id="new-cust-password" name="password" type="password" minlength="6" placeholder="${adminCustomerDirectoryText("Tối thiểu 6 ký tự", "At least 6 characters", "至少 6 个字符")}"></div>`
+      + `<div class="portal-form-group"><label for="new-cust-role"><strong>${adminCustomerDirectoryText("Vai trò hệ thống", "System role", "系统角色")}</strong></label>`
       + `<select class="portal-select" id="new-cust-role" name="role">`
-      + `<option value="user" selected>Khách hàng (User)</option>`
-      + `<option value="operator">Vận hành viên (Support Operator)</option>`
-      + `<option value="support_manager">Quản lý hỗ trợ (Support Manager)</option>`
-      + `<option value="admin">Quản trị viên (Admin)</option>`
+      + `<option value="user" selected>${adminCustomerDirectoryText("Khách hàng", "Customer", "客户")}</option>`
+      + `<option value="operator">${adminCustomerDirectoryText("Nhân viên hỗ trợ", "Support agent", "支持人员")}</option>`
+      + `<option value="support_manager">${adminCustomerDirectoryText("Quản lý hỗ trợ", "Support manager", "支持经理")}</option>`
+      + `<option value="admin">${adminCustomerDirectoryText("Quản trị viên", "Administrator", "管理员")}</option>`
       + `</select></div>`
-      + `<div class="portal-form-group"><label for="new-cust-cid"><strong>ID Core / Telegram liên kết</strong> (tùy chọn)</label>`
-      + `<input class="portal-input" id="new-cust-cid" name="canonical_user_id" type="text" placeholder="VD: 123456789"></div>`
+      + `<div class="portal-form-group"><label for="new-cust-cid"><strong>${adminCustomerDirectoryText("Mã tài khoản Telegram liên kết", "Linked Telegram account ID", "关联的 Telegram 账户 ID")}</strong>${optionalLabel}</label>`
+      + `<input class="portal-input" id="new-cust-cid" name="canonical_user_id" type="text" placeholder="${adminCustomerDirectoryText("VD: 123456789", "e.g. 123456789", "例如：123456789")}"></div>`
       + `<div class="portal-inline-actions" style="margin-top: 8px;">`
-      + `<button class="portal-button portal-button--quiet" type="button" data-portal-action="admin-customer-create-close">Hủy bỏ</button>`
-      + `<button class="portal-button portal-button--primary" type="submit">Tạo khách hàng</button>`
+      + `<button class="portal-button portal-button--quiet" type="button" data-portal-action="admin-customer-create-close">${adminCustomerDirectoryText("Hủy bỏ", "Cancel", "取消")}</button>`
+      + `<button class="portal-button portal-button--primary" type="submit">${adminCustomerDirectoryText("Tạo khách hàng", "Create customer", "创建客户")}</button>`
       + `</div></form></section></div>`;
   }
 
@@ -39431,7 +39640,7 @@ function renderAutoPostHub(page, context) {
           let content = window.TOANAASAdminCustomerDirectory.render(page, context, {
             safeText,
             badge,
-            renderHero: (p, ctx) => renderHero(p, ctx || context),
+            renderHero: (p, ctx) => renderHero({ ...p, section: adminCustomerDirectoryText("Khách hàng", "Customers", "客户") }, ctx || context),
             renderEmpty: (title, message) => `<section class="portal-card portal-card-pad"><div class="portal-state" data-state="empty"><div><h2>${safeText(title)}</h2><p>${safeText(message)}</p></div></div></section>`
           });
           if (page.layout === "admin-customer-directory-detail") {
@@ -39441,7 +39650,7 @@ function renderAutoPostHub(page, context) {
           const safetyModal = (context && context.adminCustomerSafetyModal) ? renderAdminCustomerSafetyModal(context) : "";
           return content + createModal + safetyModal;
         }
-        return '<article class="portal-page">' + renderHero(page, context) + '<section class="portal-card portal-card-pad"><div class="portal-state" data-state="guarded"><div><h2>Module quản trị tạm thời không khả dụng</h2><p>Không thể nạp UI directory khách hàng. Vui lòng thử lại sau.</p></div></div></section></article>';
+        return '<article class="portal-page">' + renderHero({ ...page, section: adminCustomerDirectoryText("Khách hàng", "Customers", "客户") }, context) + '<section class="portal-card portal-card-pad"><div class="portal-state" data-state="guarded"><div><h2>' + safeText(adminCustomerDirectoryText("Chức năng quản lý khách hàng tạm thời không khả dụng", "Customer management is temporarily unavailable", "客户管理功能暂不可用")) + '</h2><p>' + safeText(adminCustomerDirectoryText("Không thể tải danh sách khách hàng lúc này. Vui lòng thử lại sau.", "Unable to load the customer directory right now. Please try again later.", "暂时无法加载客户列表，请稍后再试。")) + '</p></div></div></section></article>';
       case "membership": return renderMembership(page, context);
       case "service-status": return renderServiceStatus(page, context);
       case "media-studio": return renderMediaStudio(page, context);

@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.admin_customer_locale_5b_historical import admin_customer_locale_5b_historical_source
+
 FAIL = "Unreviewed Auth continuation, provider surface & lifecycle history"
 PORTAL_AUTH_FILE = "static/portal/portal-auth.js"
 PORTAL_FILE = "static/portal/portal.js"
@@ -77,6 +79,7 @@ def auth_lifecycle_4abc_historical_source(source: str, file: str) -> str:
         raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str):
         raise TypeError(f"{FAIL}: file must be str")
+    source = admin_customer_locale_5b_historical_source(source, file)
     if file not in _RECORDS_BY_FILE or not source:
         return source
     if not _has_active_signal(source, file):

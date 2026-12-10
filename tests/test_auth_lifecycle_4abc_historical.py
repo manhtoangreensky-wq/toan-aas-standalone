@@ -8,6 +8,7 @@ import subprocess
 
 import pytest
 
+from tests.helpers.admin_customer_locale_5b_historical import admin_customer_locale_5b_historical_source
 from tests.helpers.auth_lifecycle_4abc_historical import (
     APP_FILE,
     COPYFAST_AUTH_FILE,
@@ -32,6 +33,13 @@ def _git_base(rel: str) -> str:
     return proc.stdout.decode("utf-8").replace("\r\n", "\n")
 
 
+def _read_current_5b(rel: str) -> str:
+    return admin_customer_locale_5b_historical_source(
+        (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n"),
+        rel,
+    )
+
+
 @pytest.mark.parametrize(
     "rel,base_hash,curr_hash",
     [
@@ -43,7 +51,7 @@ def _git_base(rel: str) -> str:
     ],
 )
 def test_restores_exact_base_lf_crlf_and_is_idempotent(rel: str, base_hash: str, curr_hash: str) -> None:
-    cur = (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur = _read_current_5b(rel)
     base = _git_base(rel)
     assert _sha(cur) == curr_hash
     assert _sha(base) == base_hash
@@ -61,11 +69,11 @@ def test_restores_exact_base_lf_crlf_and_is_idempotent(rel: str, base_hash: str,
 
 
 def test_identity_typeguards_and_fail_closed_mutations() -> None:
-    cur_auth = (ROOT / PORTAL_AUTH_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
-    cur_p = (ROOT / PORTAL_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
-    cur_int = (ROOT / INTEGRATION_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
-    cur_app = (ROOT / APP_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
-    cur_ca = (ROOT / COPYFAST_AUTH_FILE).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    cur_auth = _read_current_5b(PORTAL_AUTH_FILE)
+    cur_p = _read_current_5b(PORTAL_FILE)
+    cur_int = _read_current_5b(INTEGRATION_FILE)
+    cur_app = _read_current_5b(APP_FILE)
+    cur_ca = _read_current_5b(COPYFAST_AUTH_FILE)
     for foreign in ("static/portal/portal.css", "static/portal/portal-i18n.js", "./static/portal/portal.js", "other.js", ""):
         assert auth_lifecycle_4abc_historical_source(cur_auth, foreign) is cur_auth
         assert auth_lifecycle_4abc_historical_source(cur_p, foreign) is cur_p

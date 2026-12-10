@@ -3095,6 +3095,22 @@
     return normalized === "/admin/customers" || (window.TOANAASAdminCustomerDirectory && typeof window.TOANAASAdminCustomerDirectory.isRoute === "function" && window.TOANAASAdminCustomerDirectory.isRoute(normalized));
   }
 
+  function adminCustomerDirectoryFeedback(vi, en, zh) {
+    const mod = typeof window !== "undefined" ? window.TOANAASAdminCustomerDirectory : null;
+    if (mod && typeof mod.text === "function") {
+      return mod.text(vi, en, zh);
+    }
+    const rawLocale = (
+      typeof window !== "undefined" &&
+      window.TOANAASI18n &&
+      typeof window.TOANAASI18n.getLocale === "function"
+    ) ? window.TOANAASI18n.getLocale() : "vi";
+    const locale = String(rawLocale || "vi").trim().toLowerCase();
+    if (locale === "en" || locale.startsWith("en-") || locale.startsWith("en_")) return en || vi;
+    if (locale === "zh" || locale.startsWith("zh-") || locale.startsWith("zh_")) return zh || en || vi;
+    return vi;
+  }
+
   // Notification Center has an isolated scheduler identity, data boundary and
   // owner-scoped API. It must never be replaced by a generic Bot/Core Bridge
   // projection just because the signed account also linked Telegram.
@@ -13830,7 +13846,9 @@
     ++adminCustomerDirectoryListHydrationEpoch;
     ++adminCustomerDirectoryDetailHydrationEpoch;
     if (window.TOANAASAdminCustomerDirectory) {
-      merge({ adminCustomerDirectory: window.TOANAASAdminCustomerDirectory.emptyState() });
+      merge({ adminCustomerDirectory: window.TOANAASAdminCustomerDirectory.emptyState(), adminCustomerCreateOpen: false, adminCustomerSafetyModal: null });
+    } else {
+      merge({ adminCustomerCreateOpen: false, adminCustomerSafetyModal: null });
     }
     ++workspaceDraftSessionEpoch;
     ++telegramLinkStatusSessionEpoch;
@@ -16552,6 +16570,7 @@
     if (account && account.role === "admin" && currentPath === "/admin") {
       await hydrateAdminManualTopups("pending", "");
     }
+    if (account && isNativeAdminCustomerDirectoryPath(currentPath)) await hydrateAdminCustomerDirectory(currentPath);
     if (account && account.role === "admin") {
       try {
         const countRes = await api("/admin/topups/pending-count", { cache: "no-store" });
@@ -16569,7 +16588,7 @@
     // a Telegram/Core Bridge happens to be available, do not let the generic
     // canonical hydrator overwrite their data with `/support/tickets` or an
     // `/admin/*` bridge projection.
-    if (bridgeAvailable && currentPath !== "/account/data-controls" && currentPath !== "/admin/topups" && !isNativeWorkspaceCarePath(currentPath) && !isNativeWorkspaceMenuPath(currentPath) && !isNativeGuideCenterPath(currentPath) && !isNativeCommunityTrustPath(currentPath) && !isNativeInterfaceLocaleNavigatorPath(currentPath) && !isNativeSupportPath(currentPath) && !isNativeOperationsPath(currentPath) && !isNativeOperationsDeskPath(currentPath) && !isNativeAdminAutomationMonitorPath(currentPath) && !isNativeAdminSystemStewardshipPath(currentPath) && !isNativeAdminTaxReadinessPath(currentPath) && !isNativeAdminFinancePlanningPath(currentPath) && !isNativeAdminPostbackReadinessPath(currentPath) && !isNativeAdminJobRecoveryGuidePath(currentPath) && !isNativeAdminSecurityAccessPosturePath(currentPath) && !isNativeGovernanceDocumentsPath(currentPath) && !isNativeAdminArchivePath(currentPath) && !isNativeNotificationPath(currentPath) && !isNativeMediaWorkspacePath(currentPath) && !isNativePromptStudioPath(currentPath) && !isNativeContentPromptPackPath(currentPath) && !isNativeContentStudioPath(currentPath) && !isNativeChannelStrategyPath(currentPath) && !isNativeVoiceStudioPath(currentPath) && !isNativeVideoStudioPath(currentPath) && !isNativeImageStudioPath(currentPath) && !isNativeImagePromptComposerPath(currentPath) && !isNativeWorkboardPath(currentPath) && !isNativePartnerReadinessPath(currentPath) && !isNativeStarterKitsPath(currentPath)) await hydrateCanonicalData();
+    if (bridgeAvailable && currentPath !== "/account/data-controls" && currentPath !== "/admin/topups" && !isNativeWorkspaceCarePath(currentPath) && !isNativeWorkspaceMenuPath(currentPath) && !isNativeGuideCenterPath(currentPath) && !isNativeCommunityTrustPath(currentPath) && !isNativeInterfaceLocaleNavigatorPath(currentPath) && !isNativeSupportPath(currentPath) && !isNativeOperationsPath(currentPath) && !isNativeOperationsDeskPath(currentPath) && !isNativeAdminAutomationMonitorPath(currentPath) && !isNativeAdminSystemStewardshipPath(currentPath) && !isNativeAdminTaxReadinessPath(currentPath) && !isNativeAdminFinancePlanningPath(currentPath) && !isNativeAdminPostbackReadinessPath(currentPath) && !isNativeAdminJobRecoveryGuidePath(currentPath) && !isNativeAdminSecurityAccessPosturePath(currentPath) && !isNativeGovernanceDocumentsPath(currentPath) && !isNativeAdminArchivePath(currentPath) && !isNativeNotificationPath(currentPath) && !isNativeMediaWorkspacePath(currentPath) && !isNativePromptStudioPath(currentPath) && !isNativeContentPromptPackPath(currentPath) && !isNativeContentStudioPath(currentPath) && !isNativeChannelStrategyPath(currentPath) && !isNativeVoiceStudioPath(currentPath) && !isNativeVideoStudioPath(currentPath) && !isNativeImageStudioPath(currentPath) && !isNativeImagePromptComposerPath(currentPath) && !isNativeWorkboardPath(currentPath) && !isNativePartnerReadinessPath(currentPath) && !isNativeStarterKitsPath(currentPath) && !isNativeAdminCustomerDirectoryPath(currentPath)) await hydrateCanonicalData();
   }
 
   function adminErpNavigationRoute(value) {
@@ -16786,7 +16805,7 @@
       ? mod.emptyState()
       : { items: [], customer: null, filters: { q: "", status: "all" }, pagination: { limit: 25, offset: 0, returned: 0, has_more: false, next_offset: null }, readState: targetReadState || "loading", error: "" };
     if (targetReadState) empty.readState = targetReadState;
-    merge({ adminCustomerDirectory: empty });
+    merge({ adminCustomerDirectory: empty, adminCustomerCreateOpen: false, adminCustomerSafetyModal: null });
   }
 
   function adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail) {
@@ -16816,10 +16835,10 @@
         const result = await api(`/admin/customers/${encodeURIComponent(accountId)}`);
         if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
         if (result.status !== "read_only" || !result.data) {
-          throw new Error(result.message || "Không thể nạp thông tin khách hàng");
+          throw new Error(result.message || adminCustomerDirectoryFeedback("Chưa tải được thông tin khách hàng.", "Could not load customer information.", "未能加载客户信息。"));
         }
         const norm = mod.normalizeDetail(result.data);
-        if (!norm || !norm.customer) throw new Error("Dữ liệu khách hàng không hợp lệ");
+        if (!norm || !norm.customer) throw new Error(adminCustomerDirectoryFeedback("Thông tin khách hàng không hợp lệ. Hãy thử lại.", "Customer information is invalid. Please try again.", "客户信息无效，请重试。"));
         if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
         let crmData = null;
         try {
@@ -16828,6 +16847,7 @@
             crmData = crmResult.data;
           }
         } catch (_) {}
+        if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
         const current = (base().adminCustomerDirectory && typeof base().adminCustomerDirectory === "object") ? base().adminCustomerDirectory : mod.emptyState();
         merge({
           adminCustomerDirectory: {
@@ -16842,7 +16862,7 @@
         return norm;
       } catch (err) {
         if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
-        const msg = (err && err.message) || "Không thể nạp thông tin khách hàng Web";
+        const msg = (err && err.message) || adminCustomerDirectoryFeedback("Chưa tải được thông tin khách hàng.", "Could not load customer information.", "未能加载客户信息。");
         const current = (base().adminCustomerDirectory && typeof base().adminCustomerDirectory === "object") ? base().adminCustomerDirectory : mod.emptyState();
         merge({
           adminCustomerDirectory: {
@@ -16877,10 +16897,10 @@
       const result = await api(apiPath);
       if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
       if (result.status !== "read_only" || !result.data) {
-        throw new Error(result.message || "Không thể nạp danh sách khách hàng");
+        throw new Error(result.message || adminCustomerDirectoryFeedback("Chưa tải được danh sách khách hàng.", "Could not load customer list.", "未能加载客户列表。"));
       }
       const norm = mod.normalizeList(result.data);
-      if (!norm) throw new Error("Dữ liệu danh sách khách hàng không hợp lệ");
+      if (!norm) throw new Error(adminCustomerDirectoryFeedback("Danh sách khách hàng không hợp lệ. Hãy thử lại.", "Customer list is invalid. Please try again.", "客户列表无效，请重试。"));
       if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
       merge({
         adminCustomerDirectory: {
@@ -16902,7 +16922,7 @@
       return norm;
     } catch (err) {
       if (!adminCustomerDirectoryRequestIsCurrent(requestEpoch, sessionEpoch, expectedPath, isDetail)) return null;
-      const msg = (err && err.message) || "Không thể nạp danh sách khách hàng Web";
+      const msg = (err && err.message) || adminCustomerDirectoryFeedback("Chưa tải được danh sách khách hàng.", "Could not load customer list.", "未能加载客户列表。");
       merge({
         adminCustomerDirectory: {
           ...current,
@@ -39591,9 +39611,9 @@
         return;
       }
       if (action === "admin-customer-filter" || action === "admin-customer-clear" || action === "admin-customer-page" || action === "admin-customer-refresh") {
-        if (!(base().session && base().session.authenticated === true)) throw new Error("Cần signed Web session để xem danh sách khách hàng.");
+        if (!(base().session && base().session.authenticated === true)) throw new Error(adminCustomerDirectoryFeedback("Vui lòng đăng nhập để xem danh sách khách hàng.", "Please sign in to view the customer list.", "请登录后查看客户列表。"));
         const mod = window.TOANAASAdminCustomerDirectory;
-        if (!mod) throw new Error("Module Customer Directory chưa sẵn sàng.");
+        if (!mod) throw new Error(adminCustomerDirectoryFeedback("Danh sách khách hàng chưa sẵn sàng. Hãy thử lại.", "The customer list is not ready yet. Please try again.", "客户列表尚未就绪，请重试。"));
         const current = (base().adminCustomerDirectory && typeof base().adminCustomerDirectory === "object") ? base().adminCustomerDirectory : mod.emptyState();
         let filter = current.filters;
         let offset = (current.pagination && current.pagination.offset) || 0;
@@ -39609,15 +39629,15 @@
         setActionBusy(action, route, true);
         try {
           const refreshed = await hydrateAdminCustomerDirectory(route, filter, offset);
-          if (!refreshed) throw new Error("Không thể nạp dữ liệu khách hàng.");
+          if (!refreshed) throw new Error(adminCustomerDirectoryFeedback("Chưa tải được thông tin khách hàng.", "Could not load customer information.", "未能加载客户信息。"));
           if (action === "admin-customer-refresh") {
-            toast("Đã làm mới dữ liệu khách hàng Web.");
+            toast(adminCustomerDirectoryFeedback("Đã làm mới thông tin khách hàng.", "Customer information refreshed.", "已刷新客户信息。"));
           } else if (action === "admin-customer-filter") {
-            toast("Đã áp dụng bộ lọc khách hàng.");
+            toast(adminCustomerDirectoryFeedback("Đã áp dụng bộ lọc khách hàng.", "Customer filters applied.", "已应用客户筛选条件。"));
           } else if (action === "admin-customer-clear") {
-            toast("Đã đặt lại bộ lọc khách hàng.");
+            toast(adminCustomerDirectoryFeedback("Đã đặt lại bộ lọc khách hàng.", "Customer filters reset.", "已重置客户筛选条件。"));
           } else if (action === "admin-customer-page") {
-            toast("Đã tải trang danh sách khách hàng.");
+            toast(adminCustomerDirectoryFeedback("Đã tải trang danh sách khách hàng.", "Customer list page loaded.", "已加载客户列表页。"));
           }
         } finally {
           setActionBusy(action, route, false);
@@ -39625,9 +39645,9 @@
         return;
       }
       if (action === "admin-customer-create") {
-        if (!(base().session && base().session.authenticated === true)) throw new Error("Cần signed Web session để tạo khách hàng.");
+        if (!(base().session && base().session.authenticated === true)) throw new Error(adminCustomerDirectoryFeedback("Vui lòng đăng nhập để thêm khách hàng.", "Please sign in to add a customer.", "请登录后添加客户。"));
         const email = String(fields.email || "").trim().toLowerCase();
-        if (!email || !email.includes("@")) throw new Error("Vui lòng nhập địa chỉ email hợp lệ.");
+        if (!email || !email.includes("@")) throw new Error(adminCustomerDirectoryFeedback("Vui lòng nhập địa chỉ email hợp lệ.", "Please enter a valid email address.", "请输入有效的电子邮箱地址。"));
         const displayName = String(fields.display_name || "").trim();
         const role = String(fields.role || "user").trim();
         const password = String(fields.password || "").trim();
@@ -39647,8 +39667,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
-          if (!res || !res.ok) throw new Error((res && res.message) || "Không thể tạo khách hàng mới.");
-          toast("Đã thêm khách hàng mới thành công.");
+          if (!res || !res.ok) throw new Error((res && res.message) || adminCustomerDirectoryFeedback("Chưa thể thêm khách hàng. Hãy thử lại.", "Could not add the customer. Please try again.", "未能添加客户，请重试。"));
+          toast(adminCustomerDirectoryFeedback("Đã thêm khách hàng.", "Customer added.", "已添加客户。"));
           merge({ adminCustomerCreateOpen: false });
           const current = (base().adminCustomerDirectory && typeof base().adminCustomerDirectory === "object") ? base().adminCustomerDirectory : {};
           await hydrateAdminCustomerDirectory(route || "/admin/customers", current.filters, 0);
@@ -39684,7 +39704,7 @@
         const accountId = (form && form.dataset && form.dataset.accountId) || (base().adminCustomerSafetyModal && base().adminCustomerSafetyModal.accountId);
         const reasonInput = form && form.querySelector('input[name="reason"]');
         const reason = reasonInput ? reasonInput.value.trim() : "";
-        if (!reason) throw new Error("Vui lòng nhập lý do khóa tài khoản.");
+        if (!reason) throw new Error(adminCustomerDirectoryFeedback("Vui lòng nhập lý do khóa tài khoản.", "Please enter a reason for locking the account.", "请输入锁定账号的原因。"));
         setActionBusy(action, route, true);
         try {
           const res = await api(`/admin/customers/${encodeURIComponent(accountId)}`, {
@@ -39692,8 +39712,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "ban", reason })
           });
-          if (!res || !res.ok) throw new Error((res && res.message) || "Không thể khóa tài khoản khách hàng.");
-          toast(res.message || "Đã khóa tài khoản khách hàng thành công.");
+          if (!res || !res.ok) throw new Error((res && res.message) || adminCustomerDirectoryFeedback("Chưa thể khóa tài khoản khách hàng.", "Could not lock the customer account.", "未能锁定客户账号。"));
+          toast(res.message || adminCustomerDirectoryFeedback("Đã khóa tài khoản khách hàng.", "Customer account locked.", "已锁定客户账号。"));
           merge({ adminCustomerSafetyModal: null });
           await hydrateAdminCustomerDirectory(route || `/admin/customers/${accountId}`);
         } finally {
@@ -39706,7 +39726,7 @@
         const accountId = (form && form.dataset && form.dataset.accountId) || (base().adminCustomerSafetyModal && base().adminCustomerSafetyModal.accountId);
         const reasonInput = form && form.querySelector('input[name="reason"]');
         const reason = reasonInput ? reasonInput.value.trim() : "";
-        if (!reason) throw new Error("Vui lòng nhập lý do mở khóa tài khoản.");
+        if (!reason) throw new Error(adminCustomerDirectoryFeedback("Vui lòng nhập lý do mở khóa tài khoản.", "Please enter a reason for unlocking the account.", "请输入解锁账号的原因。"));
         setActionBusy(action, route, true);
         try {
           const res = await api(`/admin/customers/${encodeURIComponent(accountId)}`, {
@@ -39714,8 +39734,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "unban", reason })
           });
-          if (!res || !res.ok) throw new Error((res && res.message) || "Không thể mở khóa tài khoản khách hàng.");
-          toast(res.message || "Đã mở khóa tài khoản khách hàng thành công.");
+          if (!res || !res.ok) throw new Error((res && res.message) || adminCustomerDirectoryFeedback("Chưa thể mở khóa tài khoản khách hàng.", "Could not unlock the customer account.", "未能解锁客户账号。"));
+          toast(res.message || adminCustomerDirectoryFeedback("Đã mở khóa tài khoản khách hàng.", "Customer account unlocked.", "已解锁客户账号。"));
           merge({ adminCustomerSafetyModal: null });
           await hydrateAdminCustomerDirectory(route || `/admin/customers/${accountId}`);
         } finally {
@@ -39732,8 +39752,8 @@
         }
         if (isNativeAdminCustomerDirectoryPath(path)) {
           const refreshed = await hydrateAdminCustomerDirectory(path);
-          if (!refreshed) throw new Error("Không thể nạp dữ liệu khách hàng.");
-          toast("Đã làm mới danh mục khách hàng Web.");
+          if (!refreshed) throw new Error(adminCustomerDirectoryFeedback("Chưa tải được thông tin khách hàng.", "Could not load customer information.", "未能加载客户信息。"));
+          toast(adminCustomerDirectoryFeedback("Đã làm mới thông tin khách hàng.", "Customer information refreshed.", "已刷新客户信息。"));
           return;
         }
         if (isNativeAdminSecurityAccessPosturePath(path) || isNativeAdminTaxReadinessPath(path) || isNativeAdminFinancePlanningPath(path) || isNativeAdminPostbackReadinessPath(path) || isNativeAdminJobRecoveryGuidePath(path)) {
