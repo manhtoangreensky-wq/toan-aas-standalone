@@ -10479,7 +10479,7 @@
         "bot_to_web_parity_matrix.json",
         "config.py"
       ],
-      "occurrences": 1296,
+      "occurrences": 1297,
       "provider": "PayOS"
     },
     {
@@ -10732,7 +10732,7 @@
         "copyfast_guide_center.py",
         "copyfast_image_generation_job_bridge.py"
       ],
-      "occurrences": 2553,
+      "occurrences": 2571,
       "provider": "Telegram"
     }
   ],
@@ -18884,39 +18884,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 860,
-  "source_files_scanned": 860,
-  "source_fingerprint_sha256": "85005fc6388e2814ef3f01dd123f207a9ecaf3e6927d19c735e8089c64bb5e55",
+  "source_files_discovered": 863,
+  "source_files_scanned": 863,
+  "source_fingerprint_sha256": "5c61b7731749a1755b9fe906c15f7878b22fe94ddbb6ef1ac9302c440fcf9143",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36600,
+      "line": 36791,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36916,
+      "line": 37107,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36264,
+      "line": 36455,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36513,
+      "line": 36704,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 35885,
+      "line": 36076,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36177,
+      "line": 36368,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19156,7 +19156,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 38036,
+      "line": 38227,
       "path": "/features"
     },
     {
