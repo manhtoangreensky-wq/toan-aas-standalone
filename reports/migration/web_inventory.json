@@ -18886,37 +18886,37 @@
   "schema_version": "2.0",
   "source_files_discovered": 863,
   "source_files_scanned": 863,
-  "source_fingerprint_sha256": "5c61b7731749a1755b9fe906c15f7878b22fe94ddbb6ef1ac9302c440fcf9143",
+  "source_fingerprint_sha256": "f4b857565cc035fb133c4be4d44f9ccd13c553c5aaafdaeee867f751ad46c5a2",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36791,
+      "line": 36793,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37107,
+      "line": 37109,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36455,
+      "line": 36457,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36704,
+      "line": 36706,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36076,
+      "line": 36078,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36368,
+      "line": 36370,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19156,7 +19156,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 38227,
+      "line": 38229,
       "path": "/features"
     },
     {
