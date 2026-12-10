@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from tests.helpers.responsive_a11y_5a_historical import responsive_a11y_5a_historical_source
 
 FAIL = "Unreviewed auth toggle contrast history"
 RAW = (Path(__file__).parents[1] / "fixtures/auth-toggle-contrast-history.json").read_bytes().replace(b"\r\n", b"\n")
@@ -95,6 +96,7 @@ def music_preset_cue_historical_source(source: str, file: str) -> str:
     assert isinstance(source, str), FAIL
     if file != "static/portal/portal-theme.css":
         return source
+    source = responsive_a11y_5a_historical_source(source, file)
     if not MUSIC_MARKER_RE.search(source):
         return source
     versions = [MUSIC_AFTER, MUSIC_AFTER.replace("\n", "\r\n")]

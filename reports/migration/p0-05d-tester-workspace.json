@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-10T09:58:00.000Z",
-  "local_files_refresh_scope": "AUTH-LIFECYCLE-4ABC:5 modified files (app.py, copyfast_auth.py, static/portal/portal-auth.js, portal.js, integration.js), 22 historical records across 5 files; primary 6/6 JS + 3/3 Py + 2/2 JS history + 6/6 Py history; 181/181 parallel CI sweep (presentation-a/b, partition, voice-*, 4abc); 50/50 shared contracts (BOT_ROOT); 7/7 Verify Web App groups (415 critical + 148 route-engine + 176+22+111 realtime + 10 composer); isolated Chrome E2E 4a/4b/4c PASS (8 screenshots, 0 exceptions, 0 console errors). PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
+  "local_files_refreshed_at": "2026-12-10T13:32:27.000Z",
+  "local_files_refresh_scope": "RESPONSIVE-A11Y-5A:1 modified CSS file (static/portal/portal-theme.css, +57/-0 R218-5A) preserving all protected runtime, Bot, SubDub, wallet/PayOS and historical pins; 4 historical/chain files + 4 5a tests; Chrome CDP 54 landing checks + 320..1440 customer/dropdown/kbd/admin/PWA verified (0 failures); 116/116 Node + 124/124 Py + 7/7 Verify Web App groups PASS; PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2685,
-      "bytes": 275186,
-      "sha256": "1900cafd162b158fb8f0417d5a65382567a0a06e6f50826e765d976dc162f153"
+      "lines": 2690,
+      "bytes": 276795,
+      "sha256": "8137909d05531e0a773ca69db8d4705d9e8562cf1a37f92e70f941877ddff96a"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5471,
-      "bytes": 410262,
-      "sha256": "44768b68b36f5e1d201add39186c5f2631c42bb4ea40812d996c40cea264dd9b"
+      "lines": 5479,
+      "bytes": 412749,
+      "sha256": "af90f7134d177d53f270827405f67de2c662d91898039d07bb0676122c6c2184"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4152,
-      "bytes": 363163,
-      "sha256": "b19df3428a951c1b9c12d52066c99fa281aba8fd29c647d7969e2d1f3a555bdb"
+      "lines": 4163,
+      "bytes": 364736,
+      "sha256": "1a0c6bf2302102342a41e1a823da036c89455d1615501112399f8bcd6de45892"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3334,9 +3334,9 @@
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24247,
-      "bytes": 868546,
-      "sha256": "3d9242ed76b0b3b12cf35d7cd327aa3d064e050423b9fda6d79aa55da6dd0ee5"
+      "lines": 24304,
+      "bytes": 870271,
+      "sha256": "7b97d5dc87d0de24f19eeda580d91c4edf010e4506cd391fa8e7bdaf30a82dd9"
     },
     {
       "path": "static/portal/portal.js",
@@ -3634,9 +3634,9 @@
     },
     {
       "path": "tests/helpers/auth-toggle-contrast-historical.mjs",
-      "lines": 131,
-      "bytes": 8684,
-      "sha256": "35312cb36cfbf154790948b9780ab46709f23506cc88a8a27f77cf8c8a2ee06f"
+      "lines": 133,
+      "bytes": 8829,
+      "sha256": "41be97a4dae3a01a2dfb3da62fbfede572540d4279fe83a78f821a6464d59be1"
     },
     {
       "path": "tests/helpers/auth_login_error_historical.py",
@@ -3670,9 +3670,9 @@
     },
     {
       "path": "tests/helpers/auth_toggle_contrast_historical.py",
-      "lines": 147,
-      "bytes": 8309,
-      "sha256": "ef567fcbac2bc347c00fe64a0b4664b38fbc347f9a9f9782ddd44501ac9e76df"
+      "lines": 149,
+      "bytes": 8466,
+      "sha256": "b6a3384afdfcabc911eaf2a17d63f96c8fbe3c07468a8bb84f1e0097214ada71"
     },
     {
       "path": "tests/helpers/customer-language-cleanup-historical.mjs",
@@ -6902,5 +6902,26 @@
       "wallet_mutations": 0,
       "production_data_writes": 0
     }
+  },
+  "latest_responsive_a11y_5a_session": {
+    "id": "RESPONSIVE-A11Y-5A",
+    "base_sha": "3cdbb6a8a86d644961468dcb860df3de16e443b6",
+    "branch": "codex/responsive-a11y-5a",
+    "tracker_issue": 689,
+    "manifest": "KIEM-THU/PHIEN-RESPONSIVE-A11Y-5A-20261210.md",
+    "spec": "docs/superpowers/specs/2026-12-10-responsive-a11y-5a.md",
+    "case_ids": [
+      "RA5A-01",
+      "RA5A-02",
+      "RA5A-03",
+      "RA5A-04",
+      "RA5A-05H",
+      "RA5A-06"
+    ],
+    "case_count": 6,
+    "status": "VERIFIED_LOCAL_PRE_PR",
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0
   }
 }

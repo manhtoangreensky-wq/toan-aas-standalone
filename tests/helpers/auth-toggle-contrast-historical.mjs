@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
+import {responsiveA11y5aHistoricalSource} from "./responsive-a11y-5a-historical.mjs";
 const fail = "Unreviewed auth toggle contrast history";
 const raw = fs.readFileSync(new URL("../fixtures/auth-toggle-contrast-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 assert.equal(createHash("sha256").update(raw).digest("hex"), "9fdc2800e70bbbb4038ee4a1234f7897a062463d3664f7023bfae96daa365ea5", fail + " fixture");
@@ -86,6 +87,7 @@ function hasZeroCssBraceDepth(source, limit) {
 export function musicPresetCueHistoricalSource(source, file) {
   assert.equal(typeof source, "string", fail);
   if (file !== fixture.file) return source;
+  source = responsiveA11y5aHistoricalSource(source, file);
   if (countMatches(source, musicMarker) === 0) return source;
   const musicVersions = [musicAfter, musicAfter.replace(/\n/g, "\r\n")];
   assert.equal(musicVersions.reduce((count, version) => count + source.split(version).length - 1, 0), 1, fail + " music");

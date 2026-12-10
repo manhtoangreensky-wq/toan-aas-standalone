@@ -24245,3 +24245,60 @@ html:not([data-portal-theme="dark"]) .portal-page.portal-free-prompt-gallery .po
   color: var(--portal-muted-strong);
   opacity: 1;
 }
+
+/* R218-5A: responsive header, dark locale contrast, touch targets, and single scrollcontainer. */
+html[data-portal-theme="dark"] .portal-landing-locale-link:is(:hover, :focus-visible, [aria-current="true"]) {
+  background: var(--portal-teal-dark-soft);
+  color: var(--portal-teal-dark-ink);
+}
+@media (max-width: 420px) {
+  .portal-landing-brand {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+@media (min-width: 1241px) {
+  .portal-landing-nav {
+    gap: 14px;
+  }
+  .portal-landing-nav-links {
+    gap: clamp(8px, 1vw, 18px);
+  }
+  .portal-landing-nav-links a {
+    white-space: nowrap;
+  }
+  .portal-landing-nav-actions {
+    gap: 6px;
+  }
+  .portal-landing-nav-actions .portal-landing-locale-link {
+    padding-inline: 6px;
+  }
+  .portal-landing-nav-actions .portal-button {
+    padding-inline: 12px;
+  }
+}
+.portal-shell:not(.portal-shell--auth):not(.portal-shell--landing) .portal-workspace {
+  position: relative;
+}
+:root .portal-shell :is(.portal-user-dropdown-item, .portal-user-dropdown-logout) {
+  min-height: 44px;
+}
+:root .portal-shell .portal-user-dropdown-item:is(:hover, :focus-visible) {
+  background: var(--portal-control-hover);
+  color: var(--portal-ink);
+}
+:root .portal-shell .portal-user-dropdown-logout {
+  color: var(--portal-danger);
+}
+:root .portal-shell .portal-user-dropdown-logout:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--portal-danger) 12%, var(--portal-surface));
+  color: var(--portal-danger);
+}
+:root .portal-shell :is(.portal-user-dropdown-item, .portal-user-dropdown-logout):focus-visible {
+  outline: 2px solid var(--portal-focus);
+  outline-offset: -2px;
+}
+.portal-header-actions .portal-command-trigger kbd {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
