@@ -5477,3 +5477,24 @@ candidate 99 pass; reviewer độc lập 13 pass/0 fail. Đây là bằng chứn
 chưa là CI/deploy hay giảm trễ thật. Giữ mục tiêu caption median≤2s/p95≤4s,
 voice median≤4s/p95≤7s. Phiên Tester và các gate còn mở:
 `KIEM-THU/PHIEN-RT-LATENCY-TRACE-20261205.md`.
+
+## Danh sách khách hàng — tiếp tục 5b, 10/12/2026
+
+Bản 5a đã phát hành qua PR880, runtime `bf23f517`. Bản 5b đang được
+nghiệm thu tại máy: chữ cố định của bộ lọc, bảng, chi tiết, hộp thoại và
+thông báo dùng VI/EN/ZH; nội dung khách và thông báo tùy ý từ máy chủ
+được giữ nguyên. Mã loại/vai trò giữ trong thuộc tính dữ liệu, nhãn hiển
+thị được dịch riêng; không thay quyền hoặc thao tác quản trị.
+
+Rà dựng trang đầy đủ phát hiện bước chuẩn hóa bootstrap bỏ mất dữ liệu
+danh sách và trạng thái hộp thoại. Kiểm native tiếp theo thấy danh sách
+đứng tải15giây khi không có bridge: initial loader Web-native bị đặt sau
+canonical bridge gate. Đã tích hợp điểm gọi native riêng, giữ guard và
+loại route khỏi generic hydration để không gọi hai lần. Luồng thật local
+cuối12tổ hợp đã có dữ liệu, mở chi tiết và đóng hộp đúng khách;24PNG đã
+kiểm. Không dùng generic12màn hình cũ còn loading thay bằng chứng này.
+Dòng hero ADMIN ERP đã thay bằng Khách hàng/Customers/客户 tại đúng hai
+callsite khách hàng; không đổi hero chung. Node33/Pythonhistory18/API+
+module33, partition6 và reviewC0/I0/M0 đạt; phát hành5b còn mở.
+Nguồn điều phối và tiêu chí: spec10-12admin-customer-locale-5b, phiên
+Tester5b và Issue689/comment7592672437. Chưa phát hành5b tại mốc này.

@@ -1,0 +1,71 @@
+# Phiên kiểm thử — ngôn ngữ Danh sách khách hàng
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+ID=ADMIN-CUSTOMER-LOCALE-5B
+BASE_SHA=bf23f517bf8010f868a49b5581174c6be7c9ec68
+BRANCH=codex/admin-locale-5b
+TRACKER=Issue689/comment7592672437
+STATUS=READY_LOCAL; RELEASE_AND_LIVE_OPEN
+PUSH_GATE=READY; CI_MERGE_DEPLOY_LIVE_PENDING
+
+| Case | Kết quả cần đạt | Bằng chứng hiện có |
+|---|---|---|
+| AC5B-01 | VI/EN/ZH list/detail/loading/empty/error, đổi ngôn ngữ cùng module | 5 Node renderer tests đạt; 60 lượt Chrome renderer-only, 0 console/page error |
+| AC5B-02 | Tên/email/ID/lỗi tùy ý giữ nguyên và được escape; mã enum còn đúng | Node renderer, action harness và historical inverse; ảnh raw đã xem |
+| AC5B-03 | Hộp tạo/khóa/mở khóa và title/breadcrumb đúng ngôn ngữ trong shell | R2 representative1+full60 đạt0targetfail,2focus/Tab/actionemitcase; native kiểm actualclose riêng |
+| AC5B-04 | Payload/guard/thứ tự/finally và thông báo cố định đúng locale | 4 Node action-harness tests đạt; không request mạng |
+| AC5B-05 | Dữ liệu directory và hai trạng thái modal tồn tại sau mount | Finalnative12tổ hợp có hàng dữ liệu thật,detail và dialogopenclose/đúngtarget;24PNG hợp lệ |
+| AC5B-06 | Validator/API/quyền/khóa/thu hồi phiên giữ hành vi | 6 Python module contracts và 27 API/360 tests đạt; dữ liệu thử riêng |
+| AC5B-07 | Phép so lịch sử không thay hash/kỳ vọng cũ | Final33Node gồm6history5b+2old4abc;18Python đạt;25record inverse khôi phục BASE cả3appfile; downstream24 đạt sau nativeentry |
+| AC5B-08 | Review, CI/artifact, merge/deploy/runtime/live có bằng chứng | Chưa mở PR; không đánh dấu hoàn tất |
+| AC5B-09 | Modal chỉ nhắm khách hiện hành; reset phiên đóng modal và CRM trả muộn không ghi đè | Currentness5đạt; inverseapptrongRAM gây5fail; reviewC0/I0/M0 |
+| AC5B-10 | Fixed role “Vai trò khác” dịch trong EN/ZH, raw role và nhãn tùy ý giữ nguyên | Bổ sung regression trongmodule6Node;inverse mapping làm1testRED;unknownlabelescapegiữ |
+| AC5B-11 | Danh sách Web tải được khi không có kết nối Bot; không tải hai lần khi có kết nối | NativeRED15s→final12actualflowsGREEN;3Nodebranchtestsbridgefalse/true,signed/null,sibling/invalid;không đổi API |
+| AC5B-12 | CI bắt buộc chạy đúng bộ kiểm 5b, giữ mọi gate cũ | Bước8Node/2Py mới;partition6đạt;missing/skipnewstepvàđổioldcommandđềuRED;oldjob172commandsbyteexact |
+| AC5B-13 | Hero cố định theo locale, không còn ADMIN ERP | NewtestRED1→GREEN1;native12final cảlist/detailđúngsection;không đổipagegốc/renderHerodùngchung |
+
+Ứng dụng chỉ được đổi trong ba tệp JS đã liệt kê ở spec. Các tệp Bot,
+auth/backend/route-engine/tiền/provider/CSS/motion/CI giữ nguyên. Mười
+state YAML chưa theo dõi có trước task được bảo toàn.
+
+Một lượt Python gom có TestClient bị treo dưới sandbox đã được ngắt đúng
+session; không nhận là PASS. Chạy lại nhóm API trong môi trường cho phép
+TestClient:27passed. Nhóm history riêng:18passed. Không cộng các lượt chạy
+lặp thành số ca duy nhất. Chrome60 lượt là renderer-only, chưa phải auth,
+server API, dữ liệu production hay whole-app accessibility.
+
+Native run12views ban đầu dùng công cụ CI hiện có thoát0 nhưng chỉ chứng minh
+route/theme/locale/khung không lỗi, không chứng minh tải xong. Ảnh đều
+hiện loading nên không dùng làm AC5B-05/11 PASS. Strict representative:
+`admin5b-native-ready-9do7d_7a/r21711-authenticated-qa-error.json`,
+không có customer row sau15s. Worker chỉ nhận source windows/MAP, không
+nhận phản hồi API/login hoặc dữ liệu fixture của runner.
+
+## Final local evidence
+
+- Target8Nodefiles:33passed,0failed,exit0.
+- Pythonhistory:18passed,exit0; oldmodule/API/Customer360:33passed,exit0.
+- Downstream4Nodefiles:24passed,exit0; partition6passed ngoài sandbox.
+- Fixture25records,95070bytes,LFsha
+  `853ce0c14c7a04d13e650af72254115dcab81b619bfa5961eb275e6b6b3c5bf3`.
+- Finalnative evidence:
+  `admin5b-native-strict-0b5brr5z/r21711-authenticated-qa-matrix.json`.
+  12records/0fail;6darkdetail;12matchingtargets;24PNG đã decode.
+  Nativewrapper ghi original link navigation riêng rồi dùng explicit
+  locale/theme cho detail; không giả detaildark từ một ảnh đanglight.
+- Finalnative representative h_nfpxsu đạt trướcfull12. Lượt trước9vt8psyc
+  fail vì `innerText` trả chữ uppercase doCSS, không phảilỗilocale; chuyển
+  phép đọc sang `textContent`, không sửaapp để ép xanh.
+- ShellR2 fullreport: `toanaas-admin5b-shell-0wHWm3/report.json`;
+ 61views/0targetfailure; baseline86consolefindings là đúng1faviconURL
+ bị chặn có chủ đích trongrenderer-onlytool, không suppressapp errors.
+ Actualclose/production/API không suy từshell; nativebổ sung riêng.
+- Reviewfinalcorrections: C0/I0/M0. Không còn worker đang chạy;
+ lịch nhận5worker đã xóa sau khi thu hết, không để daemon trùng.
+
+Không kiểm submit tạo/khóa/mở khóa trênproduction. Các thao tácAPI được
+kiểm trongDBtạm. Escapeđóngmodal/fullAX/flowthu tiền/provider output
+không được nhậnPASS từscope này. ReleaseCI/deploy/scopedLIVE còn mở.
+
+PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.

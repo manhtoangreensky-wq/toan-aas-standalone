@@ -4161,3 +4161,18 @@ Nguồn yêu cầu gốc: recovery handoff30/11, RT-07/RT-08 và Issue675.
 
 Có audio/cue không còn đủ để gọi realtime đạt nghiệm thu. Không dùng SRT
 session-relative hoặc lịch phát WebAudio làm thời điểm âm nghe được thật.
+
+## Danh sách khách hàng — đối chiếu 5b, 10/12/2026
+
+| Yêu cầu/hành vi có sẵn | Hiện trạng đã đo | Điều kiện đóng |
+|---|---|---|
+| Danh sách/chi tiết tài khoản có kiểm quyền | API/36027ca đạt; module6ca đạt; fixed chrome trước sửa viết cứng VI | Giữ schema/route/quyền/data, dịch riêng chữ giao diện |
+| Bộ chọn ngôn ngữ VI/EN/ZH | Renderer EN trước sửa vẫn chứa VI/redaction; ứng viên60lượt renderer-only đạt | Full shell phải thể hiện title/list/detail/modal đúng ngôn ngữ |
+| Hộp tạo và khóa/mở khóa khách hàng | Giữ3trường/resetmodal/currentness;native12 luồng tải dữ liệu/openclose/đúngtarget đạt | Không dùng shell thiếuintegration để nhận actualclose |
+| Tải danh sách Web độc lập với Bot | RED15giây→nativeentryriêng;final12tổ hợp đạt, không gọi hai hydrator | CI/deploy/live còn mở; không đổi quyền máy chủ |
+| Dòng đầu trang và đăng ký kiểm | Hero chỉ riêng2callsite đổi Khách hàng/Customers/客户;8Node+2Pyfile được đăng ký bắt buộc | Partition6 đạt và old172commands nguyên;chờ CIexactHEAD |
+| Lịch sử kiểm thử và phát hành | Adapter mới đảo chính xác phạm vi về BASE; hash/kỳ vọng cũ giữ | CI, PR, deploy và live5b chưa hoàn tất |
+
+Không dùng tài liệu cũ mô tả module đã render được làm bằng chứng trang
+đầy đủ nhận dữ liệu. Mốc này ghi ứng viên local, chưa là tính năng mới
+đã phát hành. Bản5a là PR880/runtimebf23f517;5b theoIssue689 riêng.

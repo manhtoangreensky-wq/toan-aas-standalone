@@ -2488,15 +2488,15 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 345,
-      "bytes": 16568,
-      "sha256": "537fb3ae9df40e39f4fb5242c6c284c5c9efd8d429611a1f073c205a92bf779f"
+      "lines": 350,
+      "bytes": 17208,
+      "sha256": "0e9f4a2750bddc7c954e9c1dae3b769ce6415a7003254f435f62e9219032040d"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2690,
-      "bytes": 276795,
-      "sha256": "8137909d05531e0a773ca69db8d4705d9e8562cf1a37f92e70f941877ddff96a"
+      "lines": 2710,
+      "bytes": 279782,
+      "sha256": "63abc2a1bbb4e46bf1fb77671da00fa1217d0cde276697e3d1d2d776f2da2d6b"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5479,
-      "bytes": 412749,
-      "sha256": "af90f7134d177d53f270827405f67de2c662d91898039d07bb0676122c6c2184"
+      "lines": 5500,
+      "bytes": 414278,
+      "sha256": "d9f0eeee00530a12b0c03e571e661a406ee0534210afc4b56e3d1c3fd7494d70"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4163,
-      "bytes": 364736,
-      "sha256": "1a0c6bf2302102342a41e1a823da036c89455d1615501112399f8bcd6de45892"
+      "lines": 4178,
+      "bytes": 366394,
+      "sha256": "cc0cad68328cfb3ba875f5d221b97b25ca1ee275e7c6e7dfb1b8f9f14b3ea123"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3316,9 +3316,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40389,
-      "bytes": 2543190,
-      "sha256": "e25b740954b2811b36d9b634b6fd80070b35b5e42d0ac991df23a48c556e80e3"
+      "lines": 40409,
+      "bytes": 2547014,
+      "sha256": "8f7a35ae4f1da0c5b37818cb443c0735453ebfea8b6aad4ac4375b860c60773f"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -3340,9 +3340,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 43853,
-      "bytes": 4589867,
-      "sha256": "1a542099d67bd281b52854820a94e2bf43d4919c4c7b3ef3bfef5d702908bb62"
+      "lines": 44060,
+      "bytes": 4600342,
+      "sha256": "049687c8deba9233ad437a383e61e2985d7f1e10b44c0523fe91778d6a309c94"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",

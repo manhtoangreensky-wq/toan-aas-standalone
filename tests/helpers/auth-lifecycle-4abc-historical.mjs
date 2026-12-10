@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { adminCustomerLocale5bHistoricalSource } from "./admin-customer-locale-5b-historical.mjs";
 
 const FAIL = "Unreviewed Auth continuation, provider surface & lifecycle history";
 export const PORTAL_AUTH_FILE = "static/portal/portal-auth.js";
@@ -62,6 +63,7 @@ export function authLifecycle4abcHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
   if (!RECORDS_BY_FILE.has(file) || source.length === 0) return source;
+  source = adminCustomerLocale5bHistoricalSource(source, file);
   if (!hasActiveSignal(source, file)) return source;
 
   const recs = RECORDS_BY_FILE.get(file);

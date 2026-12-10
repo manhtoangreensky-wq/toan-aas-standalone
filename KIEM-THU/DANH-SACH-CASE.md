@@ -2688,3 +2688,23 @@ Phiên nguồn: [RT-LATENCY-TRACE](PHIEN-RT-LATENCY-TRACE-20261205.md).
 | RTLAT-PROTECTED | chặn-bán-hàng | Strip đúng hook/helper, hồi quy client | SourceBASE exact, routes/engine/auth/ví không đổi | comparator+99clientpass |
 | RTLAT-DELIVERY | nặng | CI→merge/tree→Web-only→runtime | Exact-source, capture-idle, không Bot/worker delta | PENDING |
 | RTLAT-LIVE | nặng | Một lượt video visible, timing bật, Stop đúng trần | Trace thật; chọn khâu chậm, không nhận hết trễ | PENDING |
+
+## ADMIN-CUSTOMER-LOCALE-5B — ngôn ngữ và danh sách khách hàng
+
+Phiên nguồn: [ADMIN-CUSTOMER-LOCALE-5B](PHIEN-ADMIN-CUSTOMER-LOCALE-5B-20261210.md).
+Tracker duy nhất: Issue #689; không tạo thẻ hoặc checklist sản phẩm trùng.
+Mốc nguồn bắt đầu: `bf23f517bf8010f868a49b5581174c6be7c9ec68`.
+Sửa case tại bảng nguồn này trước; local đạt không thay bằng chứng phát hành.
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+| AD5B-LOCALE | nặng | Đổi VI/EN/ZH trên list/detail/loading/empty/error | Chữ cố định đúng ngôn ngữ; dữ liệu khách/lỗi tùy ý không bị dịch | Module6 + flow6 Node; renderer60 và mounted61 đã đo trước hero-final |
+| AD5B-DATA | chặn-bán-hàng | Đọc dữ liệu và render tên/email/ID/nhãn tùy ý chứa HTML | Raw data giữ nguyên; escape; data-role/type và validator không đổi | Module6, API/360+module33Python; fixture25 exactBASE |
+| AD5B-ENTRY | chặn-bán-hàng | Đăng nhập QA khi bridge không sẵn sàng; list→detail | Có hàng dữ liệu thật, detail đúng ID; không đứng loading hay gọi hai hydrator | RED15s→GREEN;finalnative12/24PNG;6darkdetailđãđoactualtheme |
+| AD5B-MODALS | chặn-bán-hàng | Mở/đóng hộp tạo và hộp khóa đúng khách, không submit | Hộp xuất hiện/đóng thật; form đúng accountId; focus reason nằm trong hộp | Native12tổ hợp; không có production writes |
+| AD5B-STALE | chặn-bán-hàng | Đổi route/phiên hoặc có lượt tải mới trước phản hồi CRM | Không merge dữ liệu cũ; reset đóng hộp; modal không nhắm khách trước | Currentness5Node GREEN; inverse app trongRAM làm5ca RED |
+| AD5B-ROLE | nặng | Fixed “Vai trò khác” trong EN/ZH, nhãn tùy ý chứa HTML | Other role/其他角色; raw role_label vẫn nguyên; nhãn tùy ý escape | Module6Node; inverse mapping làm đúng1ca RED |
+| AD5B-LAYOUT | nặng | List/detail/create/ban/unban ở390/1440, sáng/tối,3ngôn ngữ | Không tràn; input mobile≥16px; nhãn/ID không lỗi; Tab hoạt động | Mounted61view0targetfailure;2keyboardcase. Shell không chứng minh actualclose; native kiểm riêng |
+| AD5B-HERO | vừa | Xem dòng đầu trang list và fallback trong3ngôn ngữ | Không còn ADMIN ERP; không sửa hero dùng chung | HeroRED1→GREEN1;finalnative12list/detailđúngsection |
+| AD5B-CI | nặng | Chạy bộ kiểm mới trong pipeline giữ nguyên172lệnh/4job | Bước5b bắt buộc; không skip; gate cũ vẫn bắt đổi command | Partition6Node; remove/skipnewstep hoặc đổioldcommand đềuRED;8Node/2Pyfileđãđăngký |
+| AD5B-RELEASE | chặn-bán-hàng | ExactHEAD→PR→CI/artifacts→merge→VPS→đọc giao diện | Nguồn/runtime/assets khớp; dịch vụactive; scopedlive có chứng cứ riêng | PENDING; chưa commit/push/PR/merge/deploy5b |

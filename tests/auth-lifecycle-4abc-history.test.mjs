@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { adminCustomerLocale5bHistoricalSource } from "./helpers/admin-customer-locale-5b-historical.mjs";
 import {
   APP_FILE,
   COPYFAST_AUTH_FILE,
@@ -22,7 +23,7 @@ const lf = (s) => s.replace(/\r\n/g, "\n");
 const crlf = (s) => lf(s).replace(/\n/g, "\r\n");
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 const gitBase = (file) => lf(execFileSync("git", ["show", `${BASE_SHA}:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
-const readCur = (file) => lf(fs.readFileSync(path.join(ROOT, file), "utf8"));
+const readCur = (file) => adminCustomerLocale5bHistoricalSource(lf(fs.readFileSync(path.join(ROOT, file), "utf8")), file);
 
 test("4abc historical source adapter restores physical portal-auth.js, portal.js, integration.js, app.py, and copyfast_auth.py to exact 70f6fe12 BASE LF/CRLF and is idempotent", () => {
   for (const [file, baseHash, currHash] of [

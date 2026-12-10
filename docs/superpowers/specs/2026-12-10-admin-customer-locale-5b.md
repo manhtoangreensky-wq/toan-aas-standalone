@@ -1,0 +1,202 @@
+# Admin Customer Directory — natural language (`5b`)
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+SPEC_ID=ADMIN-CUSTOMER-LOCALE-5B
+BASE_SHA=bf23f517bf8010f868a49b5581174c6be7c9ec68
+BRANCH=codex/admin-locale-5b
+TRACKER=manhtoangreensky-wq/toan-aas-standalone#689
+STATUS=BLOCKED_RELEASE_GATES_OPEN; LOCAL_CHECKS_PASSED
+DEPENDENCY=5a PR880; CI48558056630/48566846644; deploy48576311700
+
+## Observable result
+
+The customer list and detail pages, create and account-access dialogs,
+and their fixed action feedback use the selected Vietnamese, English or
+Chinese language. Vietnamese copy uses familiar words. Customer names,
+emails, IDs, search text, dates, reasons, audit details and arbitrary
+server messages remain exact and escaped.
+
+## Evidence before implementation
+
+- `admin-customer-directory.js:151–275`: fixed filter, table, pagination,
+  loading, error and detail copy is Vietnamese; visible internal terms
+  include redaction, Alias, UUID and Avatar.
+- `portal.js`: detail title/description, create dialog and missing-module
+  state are Vietnamese. Customer360 already has translations but still
+  presents implementation terms in its fixed explanations.
+- `integration.js`: customer-only fixed errors and feedback are Vietnamese.
+- The module is 293 lines; preserve the existing 300-line gate. Prefer a
+  small local trilingual text selector and inline fixed text, keeping the
+  frozen module export and validator behavior intact.
+- No application changes have been made for this spec at contract time.
+
+## Scope and execution
+
+Application allowlist: `static/portal/admin-customer-directory.js`,
+`static/portal/portal.js`, `static/portal/integration.js`.
+`portal-i18n.js` is unchanged; reuse its active locale and existing
+translations where appropriate. Add only bounded tests/helpers/fixtures
+required by actual dependencies, plus this spec, parent checklist,
+Tester/operations/prepush/release evidence and measured metadata.
+
+Three independent Antigravity proposal sessions may prepare the module,
+portal chrome and action feedback. Every packet includes exact source
+windows, this contract and the full MAP. Root integrates serially and
+reviews a stable version once. Each same-criterion code failure is counted;
+only two substantive failures permit Root to repair that exact part.
+Transport, missing context and coordinator errors are not code failures.
+
+No permission, auth, validation, route, payload, endpoint, timing,
+financial calculation or business-action change. In particular preserve
+the consequences of account locking: current sessions are revoked,
+unlocking does not restore them, and Telegram access is independent.
+Do not send tests, customer data, API/login responses or secrets to workers.
+Workers cannot run tools, mutate the checkout, Git or VPS.
+
+## Acceptance and checklist
+
+- [x] AC0: recover current GitHub/main/PR/deploy evidence and verify VPS
+  HEAD, CSS hash and active Web/Bot/nginx services.
+- [x] AC1-preflight: inventory real directory consumers and dependencies;
+  preserve pre-existing ten untracked state files.
+- [x] AC1: list/detail/loading/empty/error fixed copy is correct in VI/EN/ZH,
+  including labels, accessible names, known account-type labels and paging.
+- [x] AC2: detail hero, create dialog, existing Customer360 warnings and
+  missing-module state are natural and translated; inputs/actions unchanged.
+- [x] AC3: only fixed customer feedback is translated; arbitrary response
+  messages are retained; success/error branches and busy cleanup unchanged.
+- [x] AC4: meaningful renderer/action regression checks pass; validators,
+  route/ID/payload/permission fields and all unrelated application bytes
+  compare with BASE. Module stays at most 300 lines.
+- [x] AC5: real rendered list/detail/dialog/state views at 390 and 1440,
+  light/dark, VI/EN/ZH show readable text, keyboard access and no overflow.
+  Use only isolated synthetic data; no production customer-data writes.
+- [ ] AC6: review, operating docs, original-feature comparison and Tester
+  evidence ready before push; one PR; required CI and artifacts inspected.
+- [ ] AC7: merge/deploy/runtime/source/service and scoped live evidence
+  recorded independently on Issue689 and read back.
+
+## Amendment — mounted page prerequisite
+
+Inspection of the explicit `normalizeBootstrap()` return proved that
+`adminCustomerDirectory`, `adminCustomerCreateOpen` and
+`adminCustomerSafetyModal` were discarded, although the real page renderer
+reads all three. Module-only views cannot prove the mounted page works.
+Antigravity receives a separate bounded correction to retain the already
+hydrated directory object and strict modal display state. This is the only
+approved state-preservation change in 5b; no server authorization or request
+behavior changes. Verify actual mounted list/detail/open/close behavior,
+and preserve the existing directory reset/session/request fences.
+
+The first portal proposal also accepted malformed UUIDs in its new
+presentation route helper. That first code finding was returned to the
+same worker; R2 uses the exact existing version/variant contract.
+Omitted loader copy, incomplete test context and a cross-realm test issue
+are recorded separately from application code defects.
+
+Browser plugin is not listed; reuse existing Playwright/local isolated
+application tooling. Run one representative case before the full matrix.
+Do not rerun unchanged accepted groups without a new concern.
+
+## Amendment — retained modal lifecycle and delayed CRM response
+
+The mounted-state prerequisite requires its existing lifecycle fences to
+remain effective. Independent review found that a retained safety dialog
+could refer to customer A while customer B was displayed, and the detail
+loader did not recheck currentness after its CRM await. This amendment is
+bounded to those same three application files; it does not change server
+authorization, endpoints, payloads or business-action consequences.
+
+Antigravity lifecycle-r1 added the existing currentness check immediately
+after the CRM await; session and directory resets now close both customer
+dialogs. Modal projection requires a canonical matching detail path, ready
+directory data and the same customer ID. Antigravity rolefix-r1 supplied
+the fifth fixed role label `Vai trò khác`; arbitrary labels remain exact.
+The focused correction review found C0/I0/M0 for these two old findings.
+
+Fresh local evidence after those exact app replacements:
+
+- 23 Node renderer/action/flow/history checks passed.
+- 18 Python historical-source checks passed.
+- The historical fixture has 24 measured records, LF SHA256
+  `3772996b3b77acb0450f5ea94b2c263af1d5aede777921cea70a523e509a0583`;
+  inverse reconstruction matches BASE exactly for all three app files.
+  The older 4abc fixture and checksum pins remain unchanged.
+- lifecycle-r1 test: 3 race checks passed; 2 checks failed on VM object
+  prototype identity, not mismatched values. A test-only R2 is prepared;
+  application code must not be changed to satisfy that test defect.
+- Full-shell R1A has harness defects; its R2 transport returned quota429,
+  not a second code failure. Representative and full-shell GREEN remain
+  open. No merge, deployment or LIVE claim is made for 5b.
+
+## Amendment — initial native load must not require the Bot bridge
+
+The real isolated authenticated runner opened 12 route/locale/theme/
+viewport combinations without errors, but its generic criterion accepted
+the loading state. None of those 12 screenshots proves directory data
+readiness. A stricter single EN/dark/1440 representative waited 15 seconds
+for a real customer row and failed: the page still showed loading.
+
+Source diagnosis: the initial directory hydration is reached only through
+the generic canonical hydrator, whose caller and currentness fence both
+require an available bridge. The directory API itself is standalone and
+already enforces `require_admin`. This is a same-scope mounted prerequisite,
+not permission to alter the bridge, server authorization or data.
+
+Antigravity nativehydrate-r1 must add one native directory call in the
+signed-account branch of `hydrate()` and exclude that route from the final
+generic bridge invocation. Preserve all existing guards, APIs and unrelated
+routes. AC4/AC5 remain open until branch-execution tests and a real
+wait-for-record plus dialog-open/close representative pass, followed by
+the VI/EN/ZH matrix. Generic loading-state PASS is explicitly insufficient.
+
+## Amendment — mandatory CI registration
+
+The workflow uses finite test lists, not automatic discovery of every new
+test. Register the seven relevant Node files and the two Python historical
+files as one unconditional presentation step before the unchanged 172-
+command partition. The explicit tool allowlist is extended only to
+`.github/workflows/webapp-quality.yml` and
+`tests/webapp-presentation-partition.test.mjs` test5's exact tail assertion.
+Antigravity ciregister-r1 must preserve every old command, job, dependency,
+prerequisite, permission, timeout, artifact and deployment step. Test5 must
+require the added step, not ignore it; all older raw-byte and split checks
+remain. This does not alter application runtime or deploy authorization.
+
+## Final rendered omission
+
+Reviewing actual screenshots after native readiness GREEN exposed the
+list hero section `ADMIN ERP`, inherited from shared page metadata.
+Antigravity herofinish-r1 must override only the two customer-specific
+hero calls with a non-mutating, render-time VI/EN/ZH section:
+`Khách hàng` / `Customers` / `客户`. Do not change shared renderHero,
+page metadata for siblings, layouts, actions or data. Add its bounded
+behavioral regression and register that one file in the existing 5b CI
+command/test expectation. This is the last observed fixed-copy omission
+from the mounted views, not a broad renderer or pipeline redesign.
+
+## Final local gate evidence
+
+All exact worker proposals were integrated serially. The final target
+group has 33 Node passes; histories have 18 Python passes. Existing module/
+API/Customer360 has 33 Python passes; downstream Node has 24 passes.
+The partition contract has six passes and preserves all old commands.
+Final fixture25 LF SHA256 is
+`853ce0c14c7a04d13e650af72254115dcab81b619bfa5961eb275e6b6b3c5bf3`.
+The final independent correction review returned C0/I0/M0.
+
+Actual isolated browser verification: representative GREEN followed by
+12 locale/theme/viewport combinations with loaded rows, real detail
+navigation, create open/close and correct-target safety open/focus/close.
+All final detail theme/locale values were explicitly checked, including
+six dark detail views; 24 PNG files were decoded and representative images
+opened. Shell R2 separately covered representative1+full60 states and two
+focus/Tab/action-emission cases. Its missing integration is not used to
+claim actual close; that evidence comes from the native run.
+
+AC6/AC7 remain open for publication, CI, artifacts, merge, deployment and
+scoped live proof. Code/local evidence does not close the whole goal.
+
+PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.
+WHOLE_GOAL_COMPLETE=false. Next order: 5c, 6, 7a, 7b.

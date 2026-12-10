@@ -1,0 +1,143 @@
+# Admin customer directory 5b — pre-push evidence
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+TASK=ADMIN-CUSTOMER-LOCALE-5B
+BASE_SHA=bf23f517bf8010f868a49b5581174c6be7c9ec68
+BRANCH=codex/admin-locale-5b
+HEAD_SHA=UNCOMMITTED_CANDIDATE; final source is bound by the Git commit/PR
+TRACKER=standalone Issue689/comment7594600750
+STATUS=BLOCKED_RELEASE_GATES_OPEN; LOCAL_CHECKS_PASSED
+PUSH_GATE=READY
+
+## Scope and user-visible result
+
+The customer directory, details, account creation and access dialogs use
+the selected Vietnamese, English or Chinese language. Fixed explanations
+use ordinary language. Names, emails, identifiers, search values, profile
+values and arbitrary server messages remain unchanged and escaped.
+Known account/role labels are translated without changing their raw codes.
+
+The application changes only:
+
+1. `static/portal/admin-customer-directory.js`
+2. `static/portal/portal.js`
+3. `static/portal/integration.js`
+
+Mounted verification found three prerequisites: normalization discarded
+directory/modal state; retained dialogs and a delayed CRM response needed
+current-route/session fences; initial native directory reads incorrectly
+depended on a Bot bridge. The corrections preserve server authorization,
+endpoints, payloads, validation and account-lock consequences. The last
+rendered omission was the inherited `ADMIN ERP` hero section; only the two
+customer-specific hero calls now receive a translated page copy.
+
+The existing quality workflow gains one mandatory step for eight Node and
+two Python test files. The partition test requires its exact ordered
+commands. All old 172 partition commands, four job names/dependencies,
+timeouts, prerequisites and deployment workflow remain unchanged.
+
+No Bot, engine, bridge configuration, provider, wallet/PayOS, ENV, auth
+implementation, schema, production data, CSS or motion change is included.
+Ten pre-existing untracked state files and the separate 5c draft are not
+part of this release unit.
+
+## Verification ledger
+
+| Evidence | Observed result | Limit |
+|---|---|---|
+| New module/action/flow/currentness/native-entry/hero/history + old4abc Node group | 33 passed, 0 failed, exit0 on final application source | Does not prove VPS or provider output |
+| New5b + old4abc Python historical tests | 18 passed, exit0 on the final fixture/source | Exact fixture required |
+| Existing directory module/API/Customer360 Python tests | 33 passed, 2 pre-existing deprecation warnings, exit0 | Isolated DB/TestClient, no production writes |
+| Downstream generic/voice-form/customer-language/Customer360 Node | 24 passed, 0 failed, exit0 | Ran after native entry, before final hero-only change |
+| Partition contract | 6 passed, 0 failed, exit0 outside sandbox | Sandbox Git Bash startup3221225794 was not a code defect |
+| Native entry RED | Two branch tests and strict browser readiness failed before the app fix | Generic loading-state PASS was rejected |
+| Native representative GREEN | Real rows, create open/close, detail ready, correct-target safety open/focus/close | Synthetic accounts in a temporary local DB |
+| Final native12 action combinations | 12 passed, 0 failed, exit0; all list/detail locales/themes match, 12 exact dialog targets | Explicit detail query controls the requested theme; original link navigation is recorded separately |
+| Shell-mount R2 | Representative1 + full60 states, 0 target failures | No integration/server/auth/API in this shell tool |
+| Shell keyboard | Two dialog focus/Tab and expected close-action emissions passed | Escape/actual close not proven by shell; native verifies actual button-close separately |
+| Final correction review | Critical0 / Important0 / Minor0 | Native entry, final hero and CI registration only |
+
+Do not add repeated runs as unique tests. The earlier generic native
+runner returned 12/12 while every view still showed loading; it is evidence
+of route/shell visibility only and is not functional acceptance.
+
+## Historical/source integrity
+
+The final 5b fixture has 25 records and 95,070 UTF-8/LF bytes:
+
+`853ce0c14c7a04d13e650af72254115dcab81b619bfa5961eb275e6b6b3c5bf3`
+
+Composing the exact reviewed Antigravity replacements matches the physical
+three application files. Inverse reconstruction restores their BASE
+exactly. Older 4abc fixture/checksum pins and old behavior expectations
+remain unchanged. The existing 4abc readers only preprocess the new finite
+5b inverse before their older authority.
+
+Mutation checks substitute source in RAM, without rewriting application
+files: reversing lifecycle yields five failing tests, removing the fifth
+role mapping yields one, removing/skipping the new CI step yields one,
+and changing an old partition command still yields one. The final hero
+regression was run RED before its exact application replacement and GREEN
+afterward. Final fixture tests verify malformed/partial/duplicate images
+still fail closed.
+
+## Pre-push reporting and Tester
+
+Operations: `TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md`, bounded 5b section.
+Original/current behavior comparison:
+`TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md`, 5b table.
+Original source documents reviewed: the reconciled plan and linked
+R217/R218 master documents; this is a correction of existing directory
+behavior, not a claim of new Bot parity.
+
+TESTER_PROJECT_ID=ADMIN-CUSTOMER-LOCALE-5B; existing Issue689
+TESTER_SOURCE=KIEM-THU/PHIEN-ADMIN-CUSTOMER-LOCALE-5B-20261210.md
+CANONICAL_CASES=KIEM-THU/DANH-SACH-CASE.md; AD5B section
+TESTER_PROJECT_STATUS=READY; LOCAL_EVIDENCE_COMPLETE
+
+Final native evidence was parsed row by row: 12 actual data-ready list/
+detail flows, six explicitly dark detail views, 12 matching dialog account
+IDs and 24 valid PNG files. The final representative was run before this
+matrix. Vietnamese/mobile/light list and Chinese/desktop/dark detail
+images were opened and inspected. The early uppercase-text assertion was
+a QA issue (`innerText` reflects CSS text-transform); the final check uses
+literal `textContent`, without changing the application to satisfy it.
+
+The local secret keyword scanner flagged three lines: one intentionally
+synthetic VM-only test password and two embedded before/after source
+records containing variable assignment expressions, not stored credential
+values. Manual inspection confirmed zero real credentials. Preserve
+the scanner result as three reviewed false positives, not an automatic
+zero-finding result. No login response, ENV value or customer data is in
+the publication unit.
+
+Generated Tester metadata: all 286 existing path identities were retained
+and remeasured; six rows changed. Metadata suite: 32 passed, one deselected
+for the previously observed Windows-versus-POSIX private-file mode check.
+The CI test remains unchanged and runs that mode assertion on Linux.
+Python compilation and JavaScript syntax checks exit0.
+
+GitHub labels were read back: all 12 required Tester labels are present.
+The account lacks `read:project` for Projects inspection; no auth refresh
+or duplicate Project/Issue was attempted. The existing Issue689, canonical
+case source and independent Tester session are the working record.
+
+## Release boundaries
+
+Commit/push/one draft PR are allowed only after the final native result,
+scope/secret checks and generated metadata are complete. Refresh Web-only
+migration evidence after the source commit and verify it at final HEAD.
+CI results, artifacts, merge, VPS deployment, runtime/services/assets and
+scoped live checks must each be recorded separately.
+
+PROVIDER_CALLS=0
+WALLET_MUTATIONS=0
+PRODUCTION_DATA_WRITES=0
+DEPLOY=NO_FOR_5B
+LIVE_PASS=NOT_TESTED_FOR_5B
+WHOLE_GOAL_COMPLETE=false
+
+Next dependency order remains 5c, release/live reconciliation6,
+navigation7a and motion performance7b. This report does not close those
+requirements or treat a loading page, HTTP200, CI or merge as final output.
