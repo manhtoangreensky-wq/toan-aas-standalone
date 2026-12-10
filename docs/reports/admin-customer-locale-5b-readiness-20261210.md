@@ -12,6 +12,23 @@ PUSH_GATE=READY; exact-HEAD provenance binding remains mandatory before push
 
 ## Current CI finding supersedes initial local readiness
 
+Newest run48637078722/HEAD57ddf220 is terminalFAILURE: (b)SUCCESS,
+(a)FBC135435checks/429pass/6ReferenceErrors, verify/authSKIPPED.
+The current-source VM helper omitted two real portal dependencies.
+Allow only `tests/helpers/feature-catalog-full-bundle135-render.mjs`;
+Antigravity snippet-deps-R1 returned one exact inserted source-block line,
+now applied. Provenance/reverse proof confirms every other helper byte,
+all app/fixtures/assertions/workflow unchanged. The actual extracted
+locale helper passes3locales and the real predicate retains strictUUID
+validation, no stubs/historical projection. Remaining Node tail15files
+passes1020/1020. Exact435recheck now passes435/435 (RED6→GREEN435).
+Metadata refresh measures286paths/0changedrows. The remaining Python10
+files now pass578/578 with one existing Starlette/httpx deprecation warning;
+no test failure. Local presentation(a) tail is complete: FBC435/435,
+Node1020/1020 and Python578/578. Tester/pre-push evidence remains READY.
+Commit only the helper and bounded docs, then refresh/verify provenance at
+the final HEAD before pushing the same PR.
+
 Newest run48628775377/HEAD00de3f72 passes DocumentTranslation156,
 then DocumentConvert33checks/32pass/1fail at its immutable151source
 pins: the admin module bypasses5b inverse in the4abc historical adapter.

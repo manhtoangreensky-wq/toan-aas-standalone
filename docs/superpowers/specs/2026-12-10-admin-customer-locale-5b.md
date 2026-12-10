@@ -282,6 +282,30 @@ Mechanical replay matches worker proposals; reverse restores exact
 00de3f72 contents for all four files. Application/workflow/fixture delta0.
 Metadata/provenance/newCI/release/live remain separate gates.
 
+## CI correction — current-source snippet dependency closure
+
+Run48637078722/HEAD57ddf220: presentation(b)SUCCESS; presentation(a)
+reaches the FBC135 group then fails6of435 checks. Three Documents
+descriptions and three non-catalog fallbacks throw ReferenceError:
+`isAdminCustomerDirectoryDetailPath is not defined`. The actual portal
+defines that helper and `adminCustomerDirectoryText`; the FBC test VM
+extracts title/description source without extracting those dependencies.
+
+Test-only allowlist amendment:
+`tests/helpers/feature-catalog-full-bundle135-render.mjs`.
+Antigravity snippet-deps-R1 must add one existing `block(...)` extraction
+for the contiguous real-source region from `function adminCustomerDirectoryText(`
+up to the next `function adminCustomer360Text(`. It includes the real
+locale selector and strict detail-path predicate. No false stub, no5b
+historical projection of current-source acceptance, no app/assertion/
+fixture/pin/workflow change. Existing helper export signatures stay exact.
+Direct consumer scan:3files/7matches for fullBundleConsumer, same helper
+and two caller tests. Other metadata helpers use full-bundle execution.
+
+Reproduce exact435group before transfer, then same groupGREEN; execute
+the remaining unchanged presentation(a) tail groups locally before the
+samePR corrective push. CI/artifact/release/live still remain open.
+
 ## Earlier local gate evidence — not a CI PASS
 
 All exact worker proposals were integrated serially. The final target
