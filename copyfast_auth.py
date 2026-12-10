@@ -856,7 +856,13 @@ def _oauth_return_locale_from_query(query: str) -> str:
 
 def _safe_oauth_return_path(value: str | None) -> str:
     candidate = str(value or "").strip()
-    if not candidate or not candidate.startswith("/") or candidate.startswith("//") or "\\" in candidate:
+    if (
+        not candidate
+        or not candidate.startswith("/")
+        or candidate.startswith("//")
+        or "\\" in candidate
+        or any(ord(ch) < 32 or ord(ch) == 127 for ch in candidate)
+    ):
         return "/dashboard"
     parsed = urlparse(candidate)
     if parsed.scheme or parsed.netloc or parsed.params or parsed.fragment:
@@ -864,14 +870,16 @@ def _safe_oauth_return_path(value: str | None) -> str:
     # The shell resolves route access itself; do not put a provider callback,
     # private API or untrusted URL into the post-login redirect.
     path = parsed.path or "/dashboard"
+    normalized = path.rstrip("/") or "/"
     # No signed OAuth return needs an encoded path segment. Reject it rather
     # than relying on a later router's percent-decoding behavior, and keep
-    # exact API/internal roots aligned with the final HTML-shell fence.
+    # exact API/internal roots and auth/onboarding loops blocked.
     if (
         "%" in path
-        or path in {"/api", "/internal"}
-        or path.startswith("/api/")
-        or path.startswith("/internal/")
+        or any(segment in {".", ".."} for segment in normalized.split("/"))
+        or normalized in {"/api", "/internal", "/login", "/register", "/password-recovery", "/onboarding", "/admin/login"}
+        or normalized.startswith("/api/")
+        or normalized.startswith("/internal/")
     ):
         return "/dashboard"
     # OAuth has historically stripped every query parameter from the return

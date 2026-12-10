@@ -840,6 +840,9 @@
       window.TOANAASPortal.clearTransientFormDraft(PROJECT_CREATE_ROUTE);
       window.TOANAASPortal.clearTransientFormDraft("/wallet/topup");
     }
+    if (window.TOANAASPortal && typeof window.TOANAASPortal.clearAllTransientFormDrafts === "function") {
+      window.TOANAASPortal.clearAllTransientFormDrafts();
+    }
   }
 
   function toast(message, type) {
@@ -38435,6 +38438,11 @@
         // both new and existing email responses identical prevents account
         // enumeration; login is the single password flow that issues cookie
         // and CSRF credentials.
+        const nextTarget = requestedPortalRoute();
+        if (nextTarget) {
+          window.location.assign(`/login?registered=1&lang=${publicAuthInterfaceLocale()}&next=${encodeURIComponent(nextTarget)}`);
+          return;
+        }
         window.location.assign(`/login?registered=1&lang=${publicAuthInterfaceLocale()}`);
         return;
       }

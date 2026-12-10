@@ -164,6 +164,7 @@
   const transientFormDrafts = new Map();
   let voiceWorkspaceDraftSession = "";
   let musicWorkspaceDraftSession = "";
+  let customerTransientDraftSession = "";
   const musicSuggestionSnapshots = new Map();
   let musicSuggestionSnapshotSession = "";
   // A continuation may only open one of these finite local Image Operations.
@@ -11801,6 +11802,22 @@
     if (!targetRoute) return;
     transientFormDrafts.delete(targetRoute);
     transientWorkspaceDraftIds.delete(targetRoute);
+  }
+
+  function clearAllTransientFormDrafts() {
+    transientFormDrafts.clear();
+    transientWorkspaceDraftIds.clear();
+  }
+
+  function synchronizeCustomerTransientDraftSession(context) {
+    const session = context && context.session;
+    const token = session && session.authenticated === true && typeof session.csrfToken === "string" ? session.csrfToken : "";
+    const currentPath = normalizePath((context && context.path) || (typeof window !== "undefined" && window.location ? window.location.pathname : ""));
+    const publicAccessRoute = ["/login", "/register", "/password-recovery", "/admin/login"].includes(currentPath);
+    if ((customerTransientDraftSession && token !== customerTransientDraftSession) || (!token && !publicAccessRoute)) {
+      clearAllTransientFormDrafts();
+    }
+    customerTransientDraftSession = token;
   }
 
   function restoreImageOperationContinuation(route, assetId) {
@@ -33369,6 +33386,25 @@ function renderAutoPostHub(page, context) {
     return `<section class="portal-auth-provider"><div class="portal-card-header"><div><h3 class="portal-card-title">${safeText(accessPresentationText("provider.registerSectionTitle", "Tạo hoặc tiếp tục với OAuth"))}</h3><p class="portal-card-subtitle">${safeText(accessPresentationText("provider.registerSectionBody", "OAuth là phương thức riêng và không tự ghép tài khoản chỉ vì trùng email. Liên kết Bot được thực hiện sau khi bạn đã vào Workspace."))}</p></div></div>${enabledProviders ? `<div class="portal-auth-provider-list">${enabledProviders}</div>` : `<p class="portal-auth-provider-empty">${safeText(accessPresentationText("provider.noProviderForRegistration", "Chưa có phương thức OAuth được cấu hình. Bạn vẫn có thể tạo tài khoản bằng Email + mật khẩu."))}</p>`}${unavailableProviders ? `<details class="portal-auth-unavailable"><summary>${safeText(accessPresentationText("provider.pendingProviderMethods", "Xem các phương thức đang chờ cấu hình"))}</summary><div class="portal-auth-provider-list">${unavailableProviders}</div></details>` : ""}</section>`;
   }
 
+  function safeAuthContinuationRoute(value) {
+    if (typeof value !== "string") return "";
+    const route = value.trim();
+    if (!route || !route.startsWith("/") || route.startsWith("//") || route.includes("\\") || /[\u0000-\u001f\u007f]/.test(route) || route.includes("#")) return "";
+    const separator = route.indexOf("?");
+    const pathname = separator >= 0 ? route.slice(0, separator) : route;
+    const query = separator >= 0 ? route.slice(separator + 1) : "";
+    const normalized = normalizePath(pathname);
+    if (normalized === "/api" || normalized.startsWith("/api/")
+      || normalized === "/internal" || normalized.startsWith("/internal/")
+      || normalized.includes("%") || normalized.split("/").some((segment) => segment === "." || segment === "..")
+      || ["/login", "/register", "/password-recovery", "/onboarding", "/admin/login"].includes(normalized)) return "";
+    if (!query) return normalized;
+    const params = new URLSearchParams(query);
+    const entries = Array.from(params.entries());
+    if (entries.length !== 1 || entries[0][0] !== "lang" || !["vi", "en", "zh"].includes(entries[0][1])) return "";
+    return `${normalized}?lang=${encodeURIComponent(entries[0][1])}`;
+  }
+
   function renderAuth(page, context) {
     const accessText = (key, fallback) => uiText(`access.${key}`, fallback);
     const isLogin = page.path === "/login" || page.path === "/admin/login";
@@ -33488,31 +33524,39 @@ function renderAutoPostHub(page, context) {
         </div>
       </aside>`;
 
+    const authNextTarget = typeof window !== "undefined" && window.location
+      ? safeAuthContinuationRoute(new URLSearchParams(window.location.search || "").get("next") || "")
+      : "";
+    const authNextQuery = authNextTarget ? `&next=${safeText(encodeURIComponent(authNextTarget))}` : "";
+    const oauthNextHref = (provider) => `/api/v1/auth/oauth/${provider}/start?next=${authNextTarget ? encodeURIComponent(authNextTarget) : "/dashboard"}`;
     const authSwitch = isAdminLogin
       ? `<div class="portal-auth-admin-gate"><span aria-hidden="true">${portalIcon(ICONS.shield)}</span><span>${safeText(accessText("admin.switchLabel", "Cổng quản trị và vận hành"))}</span></div>`
-      : `<nav class="portal-auth-switch" aria-label="${safeText(accessText("switch.label", "Chọn phương thức truy cập"))}"><a href="/login?lang=${safeText(requestedLocale)}"${page.path === "/login" ? ' aria-current="page"' : ""}>${safeText(accessText("switch.signIn", "Đăng nhập"))}</a><a href="/register?lang=${safeText(requestedLocale)}"${isRegister ? ' aria-current="page"' : ""}>${safeText(accessText("switch.register", "Tạo tài khoản"))}</a></nav>`;
+      : `<nav class="portal-auth-switch" aria-label="${safeText(accessText("switch.label", "Chọn phương thức truy cập"))}"><a href="/login?lang=${safeText(requestedLocale)}${authNextQuery}"${page.path === "/login" ? ' aria-current="page"' : ""}>${safeText(accessText("switch.signIn", "Đăng nhập"))}</a><a href="/register?lang=${safeText(requestedLocale)}${authNextQuery}"${isRegister ? ' aria-current="page"' : ""}>${safeText(accessText("switch.register", "Tạo tài khoản"))}</a></nav>`;
 
     const googleEnabled = context.oauthProviders && context.oauthProviders.google && context.oauthProviders.google.enabled === true;
     const appleEnabled = context.oauthProviders && context.oauthProviders.apple && context.oauthProviders.apple.enabled === true;
     let socialAnchors = "";
     if (googleEnabled || appleEnabled) {
       const googleAnchor = googleEnabled ? `
-          <a class="portal-btn-direct-social google" href="/api/v1/auth/oauth/google/start?next=/dashboard" title="Đăng nhập bằng Google">
+          <a class="portal-btn-direct-social google" href="${safeText(oauthNextHref("google"))}" title="Đăng nhập bằng Google">
             <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
             <span>Google</span>
           </a>` : "";
       const appleAnchor = appleEnabled ? `
-          <a class="portal-btn-direct-social apple" href="/api/v1/auth/oauth/apple/start?next=/dashboard" title="Đăng nhập bằng Apple ID">
+          <a class="portal-btn-direct-social apple" href="${safeText(oauthNextHref("apple"))}" title="Đăng nhập bằng Apple ID">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.88-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.76 1 .08 2.03-.49 2.65-1.23"/></svg>
             <span>Apple</span>
           </a>` : "";
       socialAnchors = `\n        <div class="portal-social-pair">${googleAnchor}${appleAnchor}\n        </div>`;
     }
 
+    const directBotDisabled = context.telegramConnection && typeof context.telegramConnection === "object" && Object.keys(context.telegramConnection).length > 0 && !telegramConnectionReady(context)
+      ? ` disabled aria-disabled="true"`
+      : "";
     // Direct, Prominent 1-Click Social & Bot Login
     const directSocialLogin = (mfaLoginPending || isAdminLogin) ? "" : `
       <div class="portal-direct-social-auth">
-        <button type="button" class="portal-btn-direct-social telegram" data-portal-action="start-telegram-login" data-portal-route="/login" title="Tạo mã bảo mật và mở Bot Telegram @toanaasbot">
+        <button type="button" class="portal-btn-direct-social telegram" data-portal-action="start-telegram-login" data-portal-route="/login" title="Tạo mã bảo mật và mở Bot Telegram @toanaasbot"${directBotDisabled}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z"/></svg>
           <span>Đăng nhập với Telegram Bot</span>
         </button>${socialAnchors}
@@ -42849,6 +42893,7 @@ function renderAutoPostHub(page, context) {
     synchronizeMusicSuggestionSnapshots(context);
     synchronizeSubDubWorkspaceDraftSession(context);
     synchronizeImageWorkspaceDraftSession(context);
+    synchronizeCustomerTransientDraftSession(context);
     const page = resolvePage(context.path);
     applyInterfaceLocale(context);
     const sidebar = document.querySelector("[data-portal-sidebar]");
@@ -43786,6 +43831,7 @@ function renderAutoPostHub(page, context) {
     resolvePage,
     mount: mountPortal,
     clearTransientFormDraft,
+    clearAllTransientFormDrafts,
     restoreImageOperationContinuation,
     restoreWorkspaceDraft,
     states: Object.freeze({ ...STATE_LABELS })

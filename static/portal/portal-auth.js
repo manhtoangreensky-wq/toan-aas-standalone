@@ -70,7 +70,9 @@
       mfaSuccess: "Bạn đã đăng nhập và xác minh thành công.",
       telegramStart: "Mở Telegram để xác nhận, sau đó quay lại đây để tiếp tục đăng nhập.",
       validationRequired: "Vui lòng điền thông tin này.",
-      validationShort: "Vui lòng nhập ít nhất {min} ký tự."
+      validationShort: "Vui lòng nhập ít nhất {min} ký tự.",
+      githubTitle: "Đăng nhập bằng GitHub", githubLabel: "GitHub",
+      telegramOidcTitle: "Đăng nhập trực tiếp bằng tài khoản Telegram (OIDC)", telegramOidcLabel: "Telegram Login"
     },
     en: {
       brand: "Workspace", back: "Overview", language: "Interface language", login: "Sign in",
@@ -117,7 +119,9 @@
       mfaSuccess: "You have signed in and completed verification.",
       telegramStart: "Open Telegram to confirm, then return here to continue signing in.",
       validationRequired: "Please fill out this field.",
-      validationShort: "Please enter at least {min} characters."
+      validationShort: "Please enter at least {min} characters.",
+      githubTitle: "Sign in with GitHub", githubLabel: "GitHub",
+      telegramOidcTitle: "Sign in directly with Telegram (OIDC)", telegramOidcLabel: "Telegram Login"
     },
     zh: {
       brand: "工作空间", back: "产品介绍", language: "界面语言", login: "登录", register: "创建账户",
@@ -163,10 +167,12 @@
       mfaSuccess: "您已登录并完成验证。",
       telegramStart: "请打开 Telegram 确认，然后返回此处继续登录。",
       validationRequired: "请填写此项。",
-      validationShort: "请至少输入 {min} 个字符。"
+      validationShort: "请至少输入 {min} 个字符。",
+      githubTitle: "使用 GitHub 登录", githubLabel: "GitHub",
+      telegramOidcTitle: "使用 Telegram 账号直连登录 (OIDC)", telegramOidcLabel: "Telegram Login"
     }
   }[locale];
-  const state = { providers: {}, connection: {}, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
+  const state = { providers: {}, connection: {}, connectionLoaded: false, telegram: {}, mfa: null, pollTimer: 0, pollFailures: 0, pollDeadline: 0 };
   let pwaInstallPrompt = null;
   let pwaInstalled = false;
   let authMotionTimer = 0;
@@ -374,24 +380,42 @@
   }
 
   function socialLogin() {
+    const nextTarget = nextRoute();
+    const oauthHref = (provider) => {
+      const target = nextTarget || "/dashboard";
+      return `/api/v1/auth/oauth/${provider}/start?next=${target === "/dashboard" ? "/dashboard" : encodeURIComponent(target)}`;
+    };
+    const botDisabled = state.connectionLoaded && !(state.connection && state.connection.ready === true) ? ' disabled aria-disabled="true"' : "";
+    const telegramOidcEnabled = state.providers.telegram && state.providers.telegram.enabled === true;
     const googleEnabled = state.providers.google && state.providers.google.enabled === true;
     const appleEnabled = state.providers.apple && state.providers.apple.enabled === true;
+    const githubEnabled = state.providers.github && state.providers.github.enabled === true;
     const google = googleEnabled ? `
-          <a class="portal-btn-direct-social google" href="/api/v1/auth/oauth/google/start?next=/dashboard" title="${safe(text.googleTitle)}">
+          <a class="portal-btn-direct-social google" href="${safe(oauthHref("google"))}" title="${safe(text.googleTitle)}">
             <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
             <span>Google</span>
           </a>` : "";
     const apple = appleEnabled ? `
-          <a class="portal-btn-direct-social apple" href="/api/v1/auth/oauth/apple/start?next=/dashboard" title="${safe(text.appleTitle)}">
+          <a class="portal-btn-direct-social apple" href="${safe(oauthHref("apple"))}" title="${safe(text.appleTitle)}">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.92-2.88-.9.04-1.99.6-2.63 1.35-.57.65-1.07 1.72-.94 2.76 1 .08 2.03-.49 2.65-1.23"/></svg>
             <span>Apple</span>
           </a>` : "";
-    const pair = google || apple ? `
-        <div class="portal-social-pair">${google}${apple}
+    const github = githubEnabled ? `
+          <a class="portal-btn-direct-social apple github" href="${safe(oauthHref("github"))}" title="${safe(text.githubTitle)}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            <span>${safe(text.githubLabel)}</span>
+          </a>` : "";
+    const telegramOidc = telegramOidcEnabled ? `
+          <a class="portal-btn-direct-social google telegram-oidc" href="${safe(oauthHref("telegram"))}" title="${safe(text.telegramOidcTitle)}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z"/></svg>
+            <span>${safe(text.telegramOidcLabel)}</span>
+          </a>` : "";
+    const pair = google || apple || github || telegramOidc ? `
+        <div class="portal-social-pair">${telegramOidc}${google}${apple}${github}
         </div>` : "";
     return `
       <div class="portal-direct-social-auth">
-        <button type="button" class="portal-btn-direct-social telegram" data-portal-action="start-telegram-login" data-portal-route="/login" title="${safe(text.telegramButtonTitle)}">
+        <button type="button" class="portal-btn-direct-social telegram" data-portal-action="start-telegram-login" data-portal-route="/login" title="${safe(text.telegramButtonTitle)}"${botDisabled}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z"/></svg>
           <span>${safe(text.telegramButtonLabel)}</span>
         </button>${pair}
@@ -466,7 +490,9 @@
         <p class="portal-field-help" data-pwa-install-status role="status" aria-live="polite" hidden></p>
       </div>
     </aside>`;
-    const authSwitch = `<nav class="portal-auth-switch" aria-label="${safe(text.switchLabel)}"><a href="/login?lang=${locale}"${isLogin ? ' aria-current="page"' : ""}>${safe(text.login)}</a><a href="/register?lang=${locale}"${!isLogin ? ' aria-current="page"' : ""}>${safe(text.register)}</a></nav>`;
+    const nextTarget = nextRoute();
+    const nextSuffix = nextTarget ? `&next=${encodeURIComponent(nextTarget)}` : "";
+    const authSwitch = `<nav class="portal-auth-switch" aria-label="${safe(text.switchLabel)}"><a href="/login?lang=${locale}${nextSuffix}"${isLogin ? ' aria-current="page"' : ""}>${safe(text.login)}</a><a href="/register?lang=${locale}${nextSuffix}"${!isLogin ? ' aria-current="page"' : ""}>${safe(text.register)}</a></nav>`;
     main.innerHTML = `<article class="portal-auth-page portal-auth-page--access"><header class="portal-auth-header"><div class="portal-auth-brand"><span class="portal-brand-mark" aria-hidden="true">${brandMark()}</span><span><strong>TOAN AAS</strong><small>${safe(text.brand)}</small></span></div><nav class="portal-auth-locale-nav" aria-label="${safe(text.language)}">${localeMarkup}</nav><div class="portal-auth-header-actions">${themeToggle()}<a class="portal-auth-back" href="/welcome?lang=${locale}" aria-label="${safe(text.back)}"><span class="portal-auth-back-label">${safe(text.back)}</span><span aria-hidden="true">${icon('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span></a></div></header><div class="portal-auth-shell"><section class="portal-auth-intro"><h1 class="portal-title">${safe(isLogin ? text.loginHeading : text.registerHeading)}</h1><p class="portal-description">${safe(isLogin ? text.loginIntro : text.registerIntro)}</p>${contextMarkup}</section><section class="portal-card portal-card-pad portal-auth-card"><div class="portal-auth-card-top">${authSwitch}</div>${queryNotice()}<div class="portal-auth-primary">${primaryForm()}</div>${state.mfa ? "" : socialLogin()}</section></div><footer class="portal-auth-footer" hidden><div class="portal-auth-footer-grid"></div></footer></article>`;
     scheduleAuthMotionSettle(main);
     restoreEmailDraft();
@@ -587,7 +613,8 @@
         const result = await api("/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: values.email || "", password: values.password || "", display_name: values.name || "" }) });
         clearEmailDraft();
         toast(text.registeredBody);
-        window.location.assign(`/login?registered=1&lang=${locale}`);
+        const nextTarget = typeof nextRoute === "function" ? nextRoute() : "";
+        window.location.assign(nextTarget ? `/login?registered=1&lang=${locale}&next=${encodeURIComponent(nextTarget)}` : `/login?registered=1&lang=${locale}`);
       } else if (form.dataset.portalAction === "auth-mfa-login") {
         const code = String(values.code || "").trim().toUpperCase();
         if (!state.mfa || !/^(?:[0-9]{6}|[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4})$/.test(code)) throw new Error(text.genericError);
@@ -750,6 +777,7 @@
   Promise.all([publicData("/auth/providers"), publicData("/auth/telegram/connection/status")]).then(async ([providers, connection]) => {
     state.providers = providers.providers && typeof providers.providers === "object" ? providers.providers : {};
     state.connection = connection;
+    state.connectionLoaded = true;
     render();
     try { await resumeTelegram(); } catch (_) { /* Public Auth stays fail-closed. */ }
   });

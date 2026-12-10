@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from tests.helpers.auth_lifecycle_4abc_historical import auth_lifecycle_4abc_historical_source
 
 _raw = (Path(__file__).parents[1] / "fixtures/auth-native-validation-history.json").read_text(encoding="utf-8").replace("\r\n", "\n")
 assert hashlib.sha256(_raw.encode()).hexdigest() == "aa928bcdf252a37ec3a404d079ae1c4ccc4a30b2a9784847f510517c03507512"
@@ -18,6 +19,7 @@ for _row in _fixture["records"]:
 def auth_native_validation_historical_source(source: str, file: str) -> str:
     failure = "Unreviewed auth native validation history"
     assert isinstance(source, str), failure
+    source = auth_lifecycle_4abc_historical_source(source, file)
     if file != _fixture["file"]:
         return source
     normalized = source.replace("\r\n", "\n")

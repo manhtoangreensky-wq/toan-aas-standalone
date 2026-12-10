@@ -1,10 +1,20 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Generic flow, suggestions & confirm `3a/3b/3c` — đối chiếu trước PR, 10/12/2026
+## Auth continuation, provider surface & lifecycle `4a/4b/4c` — đối chiếu trước PR, 10/12/2026
 
-Nguồn: `docs/superpowers/specs/2026-12-10-generic-flow-suggestions-confirm.md` và đối chiếu trực tiếp `static/portal/portal.js`, `static/portal/portal-i18n.js`, `static/portal/integration.js`.
+Nguồn: `docs/superpowers/specs/2026-12-10-auth-lifecycle-4abc.md` và đối chiếu trực tiếp `app.py`, `copyfast_auth.py`, `static/portal/portal-auth.js`, `static/portal/portal.js`, `static/portal/integration.js`.
 
-| Hạng mục | Trên `main` `9426407e` (`2c`) | Ứng viên `3a/3b/3c` (chưa deploy) |
+| Hạng mục | Trên `main` `70f6fe12` (`3abc`) | Ứng viên `4a/4b/4c` (chưa deploy) |
+|---|---|---|
+| `4a` Auth continuation & safe-return | Đã đăng nhập mở `/login` luôn bị đẩy cứng về `/dashboard`; `portal-auth.js` và `portal.js` hardcode `?next=/dashboard` trên OAuth anchors, tab `/login`/`/register` và sau `auth-register`; `_safe_oauth_return_path` chưa kiểm tra ASCII control chars / `.` / `..` / trailing-slash auth routes | Giữ `next` hợp lệ xuyên suốt OAuth, tab chuyển, đăng ký -> đăng nhập và redirect khi đã có phiên; khóa an toàn control chars, traversal và auth/onboarding loops |
+| `4b` Server-driven provider surface | `portal-auth.js` chỉ render Google/Apple và nút Telegram Bot (không hiện GitHub/Telegram OIDC dù bật từ server và không phản ánh trạng thái `ready === false` của Bot) | Chỉ hiện OAuth providers khi `enabled === true` (gồm `google`, `apple`, `github`, `telegram` OIDC với nhãn tự nhiên `VI/EN/ZH`); tách biệt rõ Telegram OIDC với Telegram Bot và disable Bot khi server báo chưa sẵn sàng |
+| `4c` Session / draft isolation & stale reads | `clearSessionScopedTransientDrafts()` chỉ xóa nháp các workspace riêng lẻ (`voice`/`music`/`subdub`/`image`), bỏ sót các route khác (như `/video/product`, `/image/resize`); chưa có hàm dọn toàn bộ `transientFormDrafts` khi đổi phiên trong `mountPortal` | Bổ sung `customerTransientDraftSession`, `clearAllTransientFormDrafts()`, `synchronizeCustomerTransientDraftSession(context)` để đăng xuất hoặc đổi Account A -> Account B xóa sạch toàn bộ nháp; stale/failed reads giữ trạng thái `guarded` trung thực |
+
+## Generic flow, suggestions & confirm `3a/3b/3c` — đã phát hành ở PR #878 (`70f6fe12`), 10/12/2026
+
+Nguồn: `docs/superpowers/specs/2026-12-10-generic-flow-suggestions-confirm.md` và `docs/reports/generic-flow-suggestions-confirm-release-20261210.md`.
+
+| Hạng mục | Trên `main` `9426407e` (`2c`) | Đã phát hành ở PR #878 (`70f6fe12`) |
 |---|---|---|
 | `3a` Flow, payload, form/notes & workspace chung | Nhiều nhãn `statusMessage`, `resultLabel`, `renderCanonicalValue`, `renderCanonicalFlow`, `renderWorkspace`, `renderNotes` còn tiếng Việt cứng pha từ kỹ thuật (`canonical`, `core bridge`, `payload`, `adapter`, `capability`, `backend`) | Dùng `197` khóa `genericUi.*` `VI/EN/ZH`, bảo toàn `flow.message`/reason/source, HTML escaping và giữ nguyên layout/copy của `/documents/*`, `/image/{edit,background-cleanup,brand-overlay,storyboard-grid,resize,history}`, `/features/image` |
 | `3b` Suggestions (`renderCanonicalSuggestions`, apply/copy draft) | Nhãn chọn, badge, nút hành động và toast điền/chép gợi ý còn tiếng Việt thô pha thuật ngữ nội bộ | Bản địa hóa `VI/EN/ZH` giữ nguyên tên/prompt/mood/tempo từ server, không tự chọn thay khách, khớp `test_light_canonical_suggestions_keep_generated_text_readable` |
