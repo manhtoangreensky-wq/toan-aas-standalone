@@ -65,3 +65,26 @@ ownership checked after any PWA update.
 The public allow-list includes `portal-first-paint.css`. This does not widen
 the cache boundary: Auth/session/provider responses and every private route
 remain network-only and are never added at runtime.
+
+## Offline notice continuity — 5c source candidate, 11 December 2026
+
+The standalone offline notice selects an exact `vi`, `en`, or `zh` URL
+language, otherwise the browser's supported base language, otherwise `vi`.
+The current URL is usable only when it is http(s), parses successfully and
+matches the current location origin. The retry link retains only the exact
+public paths listed above in the worker: `/welcome`, `/legal`, `/privacy`,
+`/login`, `/register`. It preserves other query values and the hash while
+replacing `lang`; invalid/missing/private context keeps exact `/welcome`.
+The no-JavaScript HTML fallback remains `/welcome`.
+
+An existing login/register `next` value is opaque to the offline notice.
+It is retained in the public page's query, never executed or recursively
+decoded. Existing online auth-return validation remains the authority.
+Language selection introduces no persistence, network or history mutation.
+
+Real Chrome tests use the unchanged worker and actual offline assets.
+Online pages in the local harness are explicit no-store fixtures, not
+signed app or production proof. Local evidence for generation waiting,
+cache isolation, private/API/non-GET failures, retry and six rendered views
+is recorded in `docs/reports/offline-pwa-5c-readiness-20261211.md`.
+This source contract is not a claim that candidate5c has been deployed.

@@ -47,6 +47,14 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
+Phụ lục11/12/2026 trước BUILD5c: Owner yêu cầu tiếp tục và tự xử lý
+trong phạm vi.5b đã mergePR881/runtime`ad6bccf3`, PRCI48656848492 và
+mainCI48665348183 SUCCESS4/4, deploy48665624099 SUCCESS. Dependency5c
+được đổi rõ thành “nguồn/CI/phát hành5b đã kiểm”; phần public offline
+độc lập được chạy tiếp. **5b AC7 sau đăng nhập production vẫn NOT_TESTED,
+không tick nghiệm thu**, chuyển giữ bắt buộc ở bước6 trước khi đóng goal.
+Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc nhậnLIVE từ hash.
+
 | Thứ tự / SPEC_ID | Phát hiện hoặc việc còn thiếu | Điều kiện nghiệm thu | Trạng thái |
 |---|---|---|---|
 | 0 / `VOICE-UPLOAD-NOTICE-READABILITY-05A` | Bản sửa đã lên VPS quaPR852,c9e266f1 | CI47092878455+474ảnhđạt,deploy47117103866; hai route0tệpvàClone7bướcđạt;108ca/36ảnh sau phát hành giữ mở để kiểm chung | DEPLOYED; GROUPED_LIVE_OPEN |
@@ -77,9 +85,9 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 | 4b / `AUTH-LIFECYCLE-4ABC` | Capability server strict `=== true` cho Google/Apple/GitHub/Telegram OIDC (`VI/EN/ZH`), phân biệt `Telegram Login` OIDC và Bot, khóa Bot khi `ready !== true` | PR879(`3cdbb6a8`);live SHA `portal-auth.js` khớp;Chrome E2E `4b-disabled-bot-vi-light-390.png` & `4b-all-providers-vi-dark/light-1280.png`;live `oauthCount=0` | DEPLOYED; LIVE_BUNDLE_VERIFIED_20261210 |
 | 4c / `AUTH-LIFECYCLE-4ABC` | `clearAllTransientFormDrafts()` + `synchronizeCustomerTransientDraftSession()` dọn sạch toàn bộ `transientFormDrafts` khi logout/đổi phiên A→B; đọc `/projects` lỗi/stale không báo "Đã lưu" | PR879(`3cdbb6a8`);live SHA `portal.js`+`integration.js` khớp;Chrome E2E `A->B` clean `/video/product` & `/projects` `500` `guarded`;Issue689/7584703563 | DEPLOYED; LIVE_BUNDLE_VERIFIED_20261210 |
 | 5a / Responsive + accessibility | Năm điểm thực đo đã phát hành trong `portal-theme.css` (`R218-5A`) | PR880; CI48558056630/48566846644 đủ4job; deploy48576311700; VPS HEADbf23f517, CSS7b97d5dc và3dịch vụactive đối chiếu lại; Issue689/comment7590606129 có570PNG/native/live scoped | DEPLOYED; SCOPED_LIVE_20261210 |
-| 5b / `ADMIN-CUSTOMER-LOCALE-5B` | PR881CI48637078722bSUCCESS,aFBC135thiếuhaihelpertrongVM | snippet-deps-R1exact1line1testhelper,actualprobe3locale/UUIDđạt;FBC435/435+Node1020/1020+Python578/578;metadata2860rowchange;app/assertions/fixture0delta | LOCAL_GATES_PASS; CORRECTIVE_CI_RELEASE_LIVE_OPEN; NOT_DEPLOYED |
-| 5c / Offline/PWA | Phạm vi offline và hành vi sau cập nhật chưa đủ bằng chứng hiện hành | Không giả thành công khi mất mạng; trang riêng tư không bị cache sai; cập nhật và quay lại app giữ route/session đúng contract | OPEN |
-| 6 / Release/live | Nhiều báo cáo local cũ không gắn bản hiện hành | Ghi riêng SHA merge/deploy/runtime, source, services, artifact và giao diện; chức năng bị khóa hoặc chưa chạy ghi rõ chưa kiểm | OPEN |
+| 5b / `ADMIN-CUSTOMER-LOCALE-5B` | PR881 nguồn/CI/artefact/release/runtime đã kiểm | PRCI48656848492/mainCI48665348183 đủ4job; deploy48665624099/runtimead6bccf3;474PNG hiện hành+96PNG lịch sử phân biệt;12native local không thay signed production | DEPLOYED; AC7_SIGNED_LIVE_OPEN_IN_STEP6 |
+| 5c / `OFFLINE-PWA-CONTINUITY-5C` | PR882firstCI(a)old151pinFAIL,(b)SUCCESS;history2recordleaf/hookexactproposalđãsửa,app0delta |61Node/17Python/native11/6PNGgiữ;historyJS17/Py46,DocumentConvert33,partition6,C0I0M0;oldpins/assertionsnguyên | CORRECTION_LOCAL_PASS; FRESH_CI_RELEASE_LIVE_OPEN; NOT_DEPLOYED |
+| 6 / Release/live | Các báo cáo local cần gắn bản hiện hành; gồm5b AC7 signed list/detail/dialog còn mở | Ghi riêng SHA merge/deploy/runtime, source, services, artifact và giao diện; chức năng bị khóa hoặc chưa chạy ghi rõ chưa kiểm | OPEN; 5B_AC7_MANDATORY |
 | 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
 | 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
 

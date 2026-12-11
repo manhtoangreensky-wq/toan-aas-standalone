@@ -1,0 +1,34 @@
+{
+  "spec_id": "OFFLINE-PWA-CONTINUITY-5C",
+  "base_sha": "ad6bccf3a5982854bf8a546fb71885428c959a55",
+  "records": [
+    {
+      "id": "offline-locale-retry",
+      "file": "static/portal/offline.js",
+      "before": "  const buttons = Array.from(languageSwitch.querySelectorAll(\"[data-offline-locale]\"));\n  function setLocale(value) {\n    const locale = Object.prototype.hasOwnProperty.call(copy, value) ? value : \"vi\";\n    const strings = copy[locale];\n    document.documentElement.lang = locale;\n    document.title = `TOAN AAS — ${strings.title}`;\n    title.textContent = strings.title;\n    message.textContent = strings.message;\n    retry.textContent = strings.retry;\n    languageSwitch.setAttribute(\"aria-label\", strings.language);\n    buttons.forEach((button) => {\n      button.setAttribute(\"aria-pressed\", button.dataset.offlineLocale === locale ? \"true\" : \"false\");\n    });\n  }\n\n  buttons.forEach((button) => {\n    button.addEventListener(\"click\", () => setLocale(button.dataset.offlineLocale));\n  });\n\n  const browserLocale = String(window.navigator && window.navigator.language || \"vi\")\n    .split(/[-_]/, 1)[0]\n    .toLowerCase();\n  setLocale(Object.prototype.hasOwnProperty.call(copy, browserLocale) ? browserLocale : \"vi\");\n})();",
+      "after": "  const publicPaths = new Set([\"/welcome\", \"/legal\", \"/privacy\", \"/login\", \"/register\"]);\n\n  function normalizeLocale(value) {\n    return typeof value === \"string\" && Object.prototype.hasOwnProperty.call(copy, value) ? value : \"\";\n  }\n\n  function parseUrl(rawHref) {\n    try {\n      return new URL(rawHref);\n    } catch {\n      return null;\n    }\n  }\n\n  function getSafeContext() {\n    if (typeof URL !== \"function\" || !window || !window.location) return null;\n    const { href, origin } = window.location;\n    if (typeof href !== \"string\" || !href || typeof origin !== \"string\" || !origin || origin === \"null\") {\n      return null;\n    }\n    const parsed = parseUrl(href);\n    if (!parsed || (parsed.protocol !== \"http:\" && parsed.protocol !== \"https:\")) return null;\n    if (parsed.origin === \"null\" || parsed.origin !== origin) return null;\n    return parsed;\n  }\n\n  function buildRetryHref(contextHref, locale) {\n    if (!contextHref) return \"/welcome\";\n    const retryUrl = parseUrl(contextHref);\n    if (!retryUrl) return \"/welcome\";\n    retryUrl.searchParams.set(\"lang\", locale);\n    return `${retryUrl.pathname}${retryUrl.search}${retryUrl.hash}`;\n  }\n\n  function setRetryHref(href) {\n    if (typeof retry.setAttribute === \"function\") {\n      retry.setAttribute(\"href\", href);\n    }\n    let target = retry;\n    let descriptor;\n    while (target && !(descriptor = Object.getOwnPropertyDescriptor(target, \"href\"))) {\n      target = Object.getPrototypeOf(target);\n    }\n    if (!descriptor || descriptor.writable || typeof descriptor.set === \"function\") {\n      retry.href = href;\n    }\n  }\n\n  const context = getSafeContext();\n  const eligibleContextHref = context && publicPaths.has(context.pathname) ? context.href : null;\n\n  const buttons = Array.from(languageSwitch.querySelectorAll(\"[data-offline-locale]\"));\n  function setLocale(value) {\n    const locale = normalizeLocale(value) || \"vi\";\n    const strings = copy[locale];\n    document.documentElement.lang = locale;\n    document.title = `TOAN AAS — ${strings.title}`;\n    title.textContent = strings.title;\n    message.textContent = strings.message;\n    retry.textContent = strings.retry;\n    setRetryHref(buildRetryHref(eligibleContextHref, locale));\n    languageSwitch.setAttribute(\"aria-label\", strings.language);\n    buttons.forEach((button) => {\n      button.setAttribute(\"aria-pressed\", button.dataset.offlineLocale === locale ? \"true\" : \"false\");\n    });\n  }\n\n  buttons.forEach((button) => {\n    button.addEventListener(\"click\", () => setLocale(button.dataset.offlineLocale));\n  });\n\n  const urlLocale = context ? normalizeLocale(context.searchParams.get(\"lang\")) : \"\";\n  const browserLocale = String(window.navigator && window.navigator.language || \"vi\")\n    .split(/[-_]/, 1)[0]\n    .toLowerCase();\n  setLocale(urlLocale || normalizeLocale(browserLocale) || \"vi\");\n})();",
+      "before_sha256": "26c1010611668933c22d65af6f12974245bfd3427d4e0a0c4c66f9b8b19653f4",
+      "after_sha256": "f01a4cf2e67da4e04b596ba0bec7bfa8b2115a1ab68b88b28f77ddbba0fb37a1"
+    },
+    {
+      "id": "offline-selected-contrast",
+      "file": "static/portal/offline.html",
+      "before": ".offline-language-switcher button[aria-pressed=\"true\"] { border-color: #5eead4; background: #0d9488; color: #ffffff; }",
+      "after": ".offline-language-switcher button[aria-pressed=\"true\"] { border-color: #5eead4; background: #0f766e; color: #ffffff; }",
+      "before_sha256": "96b27d556f75424ef886cf15c02565969e0b727d2f8e17b6f08b698e7811d4e3",
+      "after_sha256": "17473881b5f7e23d6393f0d9dc7abdc97be82595b1e620b69072161faf06ffde"
+    }
+  ],
+  "files": [
+    {
+      "file": "static/portal/offline.js",
+      "before_lf_sha256": "94c197bfb52199d41ab35dbdcf43995aa6839c4f90a28c071ddecaf2f57159d6",
+      "after_lf_sha256": "07907d0b54f4f2c3eb4af98a9beeaefdca60e666bf22d57bf224ea01b17c0bd2"
+    },
+    {
+      "file": "static/portal/offline.html",
+      "before_lf_sha256": "cc8a54608aee86826d9cfec05cde52959877a6ba1b806631ea297ef1bc5c066c",
+      "after_lf_sha256": "0ae3e0038565c4ceafd53e8260ec876f50a80b3b0543407f89d100a0753a9a35"
+    }
+  ]
+}

@@ -28,15 +28,67 @@
   const retry = document.querySelector("[data-offline-retry]");
   if (!languageSwitch || !title || !message || !retry) return;
 
+  const publicPaths = new Set(["/welcome", "/legal", "/privacy", "/login", "/register"]);
+
+  function normalizeLocale(value) {
+    return typeof value === "string" && Object.prototype.hasOwnProperty.call(copy, value) ? value : "";
+  }
+
+  function parseUrl(rawHref) {
+    try {
+      return new URL(rawHref);
+    } catch {
+      return null;
+    }
+  }
+
+  function getSafeContext() {
+    if (typeof URL !== "function" || !window || !window.location) return null;
+    const { href, origin } = window.location;
+    if (typeof href !== "string" || !href || typeof origin !== "string" || !origin || origin === "null") {
+      return null;
+    }
+    const parsed = parseUrl(href);
+    if (!parsed || (parsed.protocol !== "http:" && parsed.protocol !== "https:")) return null;
+    if (parsed.origin === "null" || parsed.origin !== origin) return null;
+    return parsed;
+  }
+
+  function buildRetryHref(contextHref, locale) {
+    if (!contextHref) return "/welcome";
+    const retryUrl = parseUrl(contextHref);
+    if (!retryUrl) return "/welcome";
+    retryUrl.searchParams.set("lang", locale);
+    return `${retryUrl.pathname}${retryUrl.search}${retryUrl.hash}`;
+  }
+
+  function setRetryHref(href) {
+    if (typeof retry.setAttribute === "function") {
+      retry.setAttribute("href", href);
+    }
+    let target = retry;
+    let descriptor;
+    while (target && !(descriptor = Object.getOwnPropertyDescriptor(target, "href"))) {
+      target = Object.getPrototypeOf(target);
+    }
+    if (!descriptor || descriptor.writable || typeof descriptor.set === "function") {
+      retry.href = href;
+    }
+  }
+
+  const context = getSafeContext();
+  const eligibleContextHref = context && publicPaths.has(context.pathname) ? context.href : null;
+
   const buttons = Array.from(languageSwitch.querySelectorAll("[data-offline-locale]"));
   function setLocale(value) {
-    const locale = Object.prototype.hasOwnProperty.call(copy, value) ? value : "vi";
+    const locale = normalizeLocale(value) || "vi";
     const strings = copy[locale];
     document.documentElement.lang = locale;
     document.title = `TOAN AAS — ${strings.title}`;
     title.textContent = strings.title;
     message.textContent = strings.message;
     retry.textContent = strings.retry;
+    setRetryHref(buildRetryHref(eligibleContextHref, locale));
     languageSwitch.setAttribute("aria-label", strings.language);
     buttons.forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.offlineLocale === locale ? "true" : "false");
@@ -47,8 +99,9 @@
     button.addEventListener("click", () => setLocale(button.dataset.offlineLocale));
   });
 
+  const urlLocale = context ? normalizeLocale(context.searchParams.get("lang")) : "";
   const browserLocale = String(window.navigator && window.navigator.language || "vi")
     .split(/[-_]/, 1)[0]
     .toLowerCase();
-  setLocale(Object.prototype.hasOwnProperty.call(copy, browserLocale) ? browserLocale : "vi");
+  setLocale(urlLocale || normalizeLocale(browserLocale) || "vi");
 })();
