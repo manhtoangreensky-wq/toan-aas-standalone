@@ -1,0 +1,92 @@
+{
+  "task": "OFFLINE-PWA-CONTINUITY-5C",
+  "correction": "history-integration",
+  "againstHead": "62a563bd0cd1a118e5d16b75b7a2129e8c98f14c",
+  "proposals": [
+    {
+      "role": "history-js-r1a-transport1",
+      "conversationId": "915722e8-1e30-4021-aee0-85779bfa2539",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "resultSha256": "aaf9cad0bb85894a181ff282505f9e437ea41e484a8e5c1a26b13ef54c7d0b6b",
+      "packetSha256": "6acae7b7a7c95b69c155159dbc03e00fd8f48b0039445accfeec351ce3bb6bed",
+      "patchSha256": "9c15a9530468d864f99aebfffa0177cd8fd5a9d49ef42e9ffa6f6d1810bb045f",
+      "verification": "NOT_RUN_BY_WORKER",
+      "rootExactTransfer": true
+    },
+    {
+      "role": "history-py-r1a-transport1",
+      "conversationId": "e5d84870-cca8-4b70-b256-346eefb29169",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "resultSha256": "a87a0fca990d5f69cc574b446cf34f77d4d6b09d65b03755f9c1f0e6baf83e71",
+      "packetSha256": "72c2f06c977ed8e47c47f910241a0f636b738794f8587ca169c51248fcd30fc8",
+      "patchSha256": "d22eb4e99af64aa7dc2b4b6941cacf0e52566e6cd974eb1f173ecb67d415f369",
+      "verification": "NOT_RUN_BY_WORKER",
+      "rootExactTransfer": true
+    },
+    {
+      "role": "history-ciregister-r1",
+      "conversationId": "c88839a3-1670-49bc-bf60-b3d3ec0f8a39",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "resultSha256": "31f7f9f78997966985c7f1123aaeb29a9ff62ac5e4a3eb67751467ed0b4bae20",
+      "packetSha256": "1210345704f44f47db0c95c5737436095e16308ed33debe73d6c6c7c1ca6f1dc",
+      "patchSha256": "4bfd0af5ff8e43b3b09a1b47862c0fdc0084bd6d3784cbd18bf80dd2a775deb1",
+      "verification": "NOT_RUN_BY_WORKER",
+      "rootExactTransfer": true
+    },
+    {
+      "role": "history-pytest-r2",
+      "conversationId": "55654add-63eb-47a6-b2e2-2a3f85f8381c",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "resultSha256": "e84111c11e6f7de24a76cb43dbc820da96e8187203a9164d162437a1b484100a",
+      "packetSha256": "df12abf90513d74fa9b5d3aec424ca93e5aeb53978e94dfed08c4d5a711487c7",
+      "patchSha256": "2fc5578d874a57ee67978379a0dd21d2bcd55b18c927362be19279a4d9084e6a",
+      "verification": "NOT_RUN_BY_WORKER",
+      "rootExactTransfer": true
+    }
+  ],
+  "files": {
+    "tests/helpers/admin-customer-locale-5b-historical.mjs": {
+      "sha256Lf": "33fd7c48d9c1e380e856799eb097112b8bb67fa71de2b9121509e2c52338db26",
+      "lines": 144
+    },
+    "tests/helpers/offline-pwa-continuity-5c-historical.mjs": {
+      "sha256Lf": "a27ada06c4237e69877104c68edf307dfb066b59e888cba78e72af66cb34275c",
+      "lines": 203
+    },
+    "tests/offline-pwa-continuity-5c-history.test.mjs": {
+      "sha256Lf": "f41496dec9effa351e7fba2c321e18322d09399f6288be1a4e978c4db81bacc9",
+      "lines": 254
+    },
+    "tests/helpers/admin_customer_locale_5b_historical.py": {
+      "sha256Lf": "c51da0504a834b923412b73dff4409243cb968ac6c0c7fab5004dee28fcc47a8",
+      "lines": 147
+    },
+    "tests/helpers/offline_pwa_continuity_5c_historical.py": {
+      "sha256Lf": "6e7964fb477e9946eaedb1565cc0fa4b68a08dfbe87ab67ea2e0273149e085a4",
+      "lines": 160
+    },
+    ".github/workflows/webapp-quality.yml": {
+      "sha256Lf": "4399344f30110c13bb8665f0436f7a3fc7a466588bd514731c2dffdcc706c90c",
+      "lines": 354
+    },
+    "tests/webapp-presentation-partition.test.mjs": {
+      "sha256Lf": "ca18495f5d66216d3735309b060099789e87451d869001fec15e3c2941ca715e",
+      "lines": 184
+    },
+    "tests/test_offline_pwa_continuity_5c_historical.py": {
+      "sha256Lf": "bb5b3eb0ec6ab8b1672124ddc7f92b7e4e064a984d8f41e94e4b64a59e06ea61",
+      "lines": 276
+    }
+  },
+  "fixtureLfSha256": "08ffc8f0fdd03ad17c89abde355192ab85be0406906ebcd4f786170d20119c16",
+  "exactTransferredFiles": 8,
+  "appDelta": 0,
+  "oldFixtureDelta": 0,
+  "providerCalls": 0,
+  "walletMutations": 0,
+  "productionDataWrites": 0
+}

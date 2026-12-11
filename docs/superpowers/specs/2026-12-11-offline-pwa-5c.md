@@ -148,6 +148,15 @@ CI files and exact one-HTML-color5C-08 amendments were posted before edits
 (Issue689/comments7616203725/7616243247). Independentreview, finalmetadata/
 provenance, CI/release/publicLIVE remain open; no ACCEPTED/fullgoal claim.
 
+CI amendment/history prerequisite after firstPR:48761370353(a)FAIL at
+old151sourcepin,(b)SUCCESS,Verify/AuthSKIPPED. SameIssue689/7617558628
+allows2finitehistoryhelpers+2newtests+1new2recordfixture, import/call-only
+hooks in2existing5bhelpers andextensionofexisting5cCIcommand/partition.
+Application/oldfixtures/pins/assertions unchanged. NewJSchainRED3→17/17,
+PychainRED3→46/46, originalDocumentConvert33/33,partition6/6; independent
+reviewC0/I0/M0. Nativeacceptedsourceunchanged; do notrerunforcounts.
+CorrectedCI/artifacts/releaseLIVE stillmandatory, notwaivedbythese results.
+
 Existing starting commands, to be run only after relevant changes:
 
 ```text

@@ -34,6 +34,11 @@ phải bằng chứng đăng nhập, VPS, cài PWA vào Windows hoặc LIVE prod
 CI/phát hành/live5c vẫn mở. Báo cáo:
 `docs/reports/offline-pwa-5c-readiness-20261211.md`.
 
+SauCI đầu củaPR882, bổ sung riêng lớp kiểm lịch sử để hai tệp offline
+đã thay đổi không bị so trực tiếp với phiên bản cũ. Không đổi hành vi
+ứng dụng, chính sách cache hoặc bỏ giá trị kiểm chuẩn cũ. Localhistory
+JS17/Py46 và nguyên nhóm DocumentConvert33 đạt; freshCI/release/live còn mở.
+
 ## Ứng viên Responsive & Accessibility `5a` — 10/12/2026 (đã kiểm cục bộ, chuẩn bị mở PR)
 
 Nhánh `codex/responsive-a11y-5a` tách từ `main` (`3cdbb6a8a86d644961468dcb860df3de16e443b6`), chỉ chỉnh `static/portal/portal-theme.css` (`+57/-0` dòng khối `R218-5A`) dựa trên đo đạc trực tiếp trong Headless Chrome CDP:

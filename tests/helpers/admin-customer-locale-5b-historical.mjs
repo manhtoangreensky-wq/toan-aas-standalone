@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { offlinePwaContinuity5cHistoricalSource } from "./offline-pwa-continuity-5c-historical.mjs";
 
 const FAIL = "Unreviewed Admin customer locale 5b";
 export const ADMIN_CUSTOMER_DIRECTORY_FILE = "static/portal/admin-customer-directory.js";
@@ -85,6 +86,7 @@ function hasActiveSignal(source, file) {
 export function adminCustomerLocale5bHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
+  source = offlinePwaContinuity5cHistoricalSource(source, file);
   if (!RECORDS_BY_FILE.has(file) || source.length === 0) return source;
   if (!hasActiveSignal(source, file)) return source;
 

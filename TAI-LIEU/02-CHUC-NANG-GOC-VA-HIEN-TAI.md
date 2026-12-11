@@ -20,6 +20,11 @@ chọn ngôn ngữ/thử lại. Không được diễn giải “PWA” thành m
 khi mất mạng.61Node/17Python và native localhost là bằng chứng cục bộ;
 CI/release/runtime/publicLIVE5c, signed5bAC7 và các mục6→7a→7b vẫn mở.
 
+Phụ lục kiểm lịch sử sauCI đầuPR882 chỉ đảo đúng2delta đã duyệt để giữ
+nguyên151pin phiênbảncũ. Không phải thay đổi chức năng hoặc miễn kiểm tra.
+Nguồn appkhôngđổi; rawcorruption vẫn bị phát hiện. Nhóm từng lỗi đã33/33,
+haihistoryJS17/Py46; kếtquảCI mới và phát hành vẫn là bằng chứng riêng.
+
 ## Responsive & Accessibility `5a` — đối chiếu trước PR, 10/12/2026
 
 Nguồn: `docs/superpowers/specs/2026-12-10-responsive-a11y-5a.md` và đo thực nghiệm Headless Chrome CDP trên `static/portal/portal-theme.css`.

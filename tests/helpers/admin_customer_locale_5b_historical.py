@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests.helpers.offline_pwa_continuity_5c_historical import offline_pwa_continuity_5c_historical_source
+
 FAIL = "Unreviewed Admin customer locale 5b"
 SPEC_ID = "ADMIN-CUSTOMER-LOCALE-5B"
 BASE_SHA = "bf23f517bf8010f868a49b5581174c6be7c9ec68"
@@ -95,6 +97,7 @@ def admin_customer_locale_5b_historical_source(source: str, file: str) -> str:
         raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str):
         raise TypeError(f"{FAIL}: file must be str")
+    source = offline_pwa_continuity_5c_historical_source(source, file)
     if file not in _RECORDS_BY_FILE or not source:
         return source
     if not _has_active_signal(source, file):

@@ -2726,4 +2726,4 @@ Nativeonlinepage là fixturelocalhost; không thay bằng chứngsigned/LIVE.
 | OF5C06 | chặn-bán-hàng | Installedworker/onlineprobe rồi offline |17publicentries,private/API/POST khôngcached/failoffline | NativeChrome; LOCAL_PASS |
 | OF5C07 | nặng |2tabA,registerB,đónglầnlượt,otherappcache | Bwaiting đến tabcuốiđóng; xóaA,giữB+other | NativeChrome; LOCAL_PASS |
 | OF5C08 | nặng | VI/EN/ZH×390/1440,Space/Tab/Enter |0overflow/error,44px,contrast>=4.5,pressedđúng |6PNG;5,4732500812:1; LOCAL_PASS |
-| OF5C09 | chặn-bán-hàng | ExactHEADCI/artifacts/merge/Webdeploy/runtime/publiclive | Mỗi cấp có bằng chứng riêng | PENDING;khôngticktừlocalPASS |
+| OF5C09 | chặn-bán-hàng | ExactHEADCI/artifacts/merge/Webdeploy/runtime/publiclive | Mỗi cấp có bằng chứng riêng | PR882CI48761370353aFAIL/bSUCCESS;151historypinlocalRED1→DocumentConvert33GREEN;JS17/Py46/partition6;freshCI/releasePENDING |

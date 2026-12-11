@@ -10,6 +10,47 @@ HEAD_SHA=recorded by reports/migration/preflight.json webapp.revision.checkout_s
 
 ## Kết quả và phạm vi
 
+### Bổ sung sau CI đầu — history integration, 11/12/2026
+
+PR882 HEAD`62a563bd` /run48761370353 kết thúcFAILURE: nhóm(a)FAIL,
+nhóm(b)SUCCESS, Verify/AuthenticatedSKIPPED. Không cancel/rerun nhóm(b),
+không merge/deploy bản lỗi. Một151sourcepin ở DocumentConvert đọc
+`offline.html` hiện tại so với lịch sử cũ; local tái hiện đúng1fail.
+Không đổi old151pins, fixture, assertion hoặc revert giao diện để épđạt.
+
+Thêm leaf đối chiếu lịch sử JS/Python chỉ cho hai tệp offline,2records
+OLD/NEW lấy cơ học từ proposal đã duyệt. Hook vào đầu helper5b sau hai
+typecheck/trước targetguard. Nguồn hiện tại khi kiểm lịch sử khôi phục
+đúng BASEad6bccf3; không dùng leaf này trong ứng dụng hoặc newDOMacceptance.
+Ứng dụng và native6PNG được khóa, appdelta0 so với HEAD62a563bd.
+
+JS/PyR1 trảSPEC_MISSING vì phiếuRoot thiếu đường dẫn/fullcontext; không
+tính codefailure. GóiR1A đầu vượt giới hạn dòng lệnhWindows trước khi
+workerstart, không tính codefailure; gói đủ dữ kiện được nén phần trùng,
+vẫn có fullsource/fullMAP, trảPATCH_READY. PhiếuCI R1 giữ nguyênkếtquả.
+Pythonnewtest353dòng vượt300: worker sửa đúng format thành276dòng,
+ASTidentical, không mấtassertion/case/decorator. Đây một lỗi footprint
+được worker sửa, không phải tự sửa app hoặc nới test.
+
+Bằng chứng cục bộ:
+
+- JSnewhistory trước hook6pass/3fail→17/17 cùngold5b/4abc.
+- Pythonnewhistory trước hook24pass/3fail→46/46 cùngold5b/4abc.
+- Nguyên hai tệp DocumentConvert đã lỗi:33/33,exit0.
+- Partition6/6, old172commands/4jobs/prerequisites nguyênvẹn.
+- Mechanicaltransfer8tệp khớp proposal; appdelta0, oldfixturedelta0.
+- Review độc lập đúng nhóm correctionmới:C0/I0/M0,READY_FOR_CI.
+- Sourcepinchecks liên quan18kiểm thực sự được chọn trong12tệp đạt.
+  Lượt lọc đầu có3filemarker không chọn test; không tính chúng làPASS.
+  MediaFixed đã chạy bổ sung đúng4checks; hai tệp Edit/PDF không chứa
+  bảng151offlinepin nên không nhậnmarker của chúng là kiểm151đãchạy.
+- NewDOMphysical40/40 đạt sau hook; không dùng inverse làm đầu vào.
+  Native không chạy lại vì appbyteskhôngđổi.
+
+Audit bổ sung: `reports/audit/offline5c-history-provenance-20261211.json`.
+Amendment trướcworker: Issue689/comment7617558628. FreshCI trên correction,
+artefact/release/runtime/publicLIVE còn mở; không nhậnCI đầu làPASS.
+
 Chỉ offline.js được thêm logic ưu tiên ngôn ngữ URL và giữ ngữ cảnh thử
 lại. offline.html đổi đúng một màu nền nút chọn để chữ trắng dễ đọc.
 Giữ staticfallback `/welcome`, tất cả câu chữ, DOM/ARIA/focus và worker/

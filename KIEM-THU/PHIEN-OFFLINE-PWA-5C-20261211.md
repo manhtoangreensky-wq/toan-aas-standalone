@@ -10,6 +10,17 @@ STATUS=READY_LOCAL_EVIDENCE; CI_RELEASE_PUBLIC_LIVE_OPEN
 PUSH_GATE=READY_AFTER_EXACT_HEAD_PROVENANCE_VERIFY
 SOURCE=KIEM-THU/DANH-SACH-CASE.md; OF5C01–09
 
+Latest correction: CI48761370353(a)FAIL/(b)SUCCESS/Verify+AuthSKIPPED.
+Old151pin tại DocumentConvert tái hiện1fail; newhistory2records
+LFsha08ffc8f0fdd03ad17c89abde355192ab85be0406906ebcd4f786170d20119c16.
+Không sửa oldfixture/assertion/pin/app. Hai leaf JS/Py và hookbeforeguard
+đã tích hợp exactproposal; JSRED6pass3fail→17/17; PyRED24pass3fail→46/46;
+nguyên DocumentConvert33/33; partition6/6. ReviewC0/I0/M0.
+PythonnewtestworkerformatR2 có276dòng,ASTsame; không mấtcase/assertion.
+Applicationdelta0/nativeevidenceđãđạtgiữnguyên. FreshCI/releaseLIVEchưachốt.
+Relatedsourcepins18selectedchecks/12filesPASS; không tính3filemarkers
+không chọn test làPASS. NewDOMphysical40/40sauhookPASS, không inverseinput.
+
 ## Phạm vi và bằng chứng
 
 Hai tệp ứng dụng: offline.js, một màu offline.html. Worker, manifest,
