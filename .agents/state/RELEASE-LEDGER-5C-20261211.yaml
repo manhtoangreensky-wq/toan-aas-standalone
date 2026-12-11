@@ -1,5 +1,5 @@
 task_id: RELEASE-LEDGER-5C-20261211
-phase: VERIFY
+phase: REPORT
 goal: Reconcile tracked 5c release records without accepting blocked production flows.
 base_sha: 318c29a9115217ad5db4c8ff7db5ef3cb6940a39
 branch: codex/release-ledger-5c
@@ -31,7 +31,10 @@ verification:
   metadata: 286 identities preserved, only three document rows mechanically refreshed.
   protected_comparator: Zero changed application, test, workflow or script paths.
   changed_content_secrets: Zero findings.
-  provenance: Pending clean source commit and Web-only evidence refresh.
+  source_commit: d7c55e8c0862eeba6623e17060299681c2195c1d
+  provenance: Web-only refreshed from clean source; exact-HEAD verifier required before push.
+  source_fingerprint: 0bf96039e5f5412c24bd016a3921d1b91f57bca27c95d2aae41371aeea9c9c2b
+  bot_evidence: Unchanged; Web inventory differs only in source fingerprint.
 prohibited_actions:
   - No ENV or flag change, login, provider call, wallet mutation or production write.
   - No app rework, old native test rerun, new tracker or duplicate release receipt.
@@ -43,4 +46,5 @@ release:
   main_ci: 48779674694
   deploy: 48779736077
 whole_goal_complete: false
+publication: Draft documentation PR next; CI before ready/merge; no deploy.
 next: Resolve 5c evidence/configuration gate, then 6, 7a, 7b last.
