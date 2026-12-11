@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "spec_id": "PUBLIC-LEGAL-PRIVACY-LOCALE-6A",
+  "base_sha": "1901dcc52fd028ab9b21942dce86a30e4088c237",
+  "application_reference": "318c29a9115217ad5db4c8ff7db5ef3cb6940a39",
+  "workers": [
+    {
+      "role": "application-r1",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "0e24c3dd045c771a343611515569c5f2ba15a50145c45ed87abda177a3480c3f",
+      "output_sha256": "f67ec24aa70da9d21b4319274f46579f434e7373acd6d16a308d18b4ad599b68",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "js-r1",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "138f1e9a8cfb22da69f0468ed77bc9836506ce0f9b33d171a5107629ec73ec40",
+      "output_sha256": "5aab267c356e3153b93c6df87831b80806472cf58b69480ce2d9d4667302d893",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "py-r1",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "a4755f0b200bd374386c88242f9549622c957b86d194858b2235a8903727e841",
+      "output_sha256": "fb18ad44cb217ee844d9bcb8d75d5d4a6a3ca95a8ca2e6135d4631a8f938d9cf",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "py-format-r2",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "8255c4685b8f2bccc1f4ace5d5b7099f05e25ae7ba85795ad526023f697a7475",
+      "output_sha256": "06e059c17d633df71a0da1abe5c40fb8e526c24f23535587782bd645868684b6",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "ci-r1",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "b661570079532f877b7603a64b1b87e7c13085acd476293dbc11d6f76cf39e44",
+      "output_sha256": "ff714bffbbe8bbb521fbd760d997931c6193ef2733d0f2ea9eaf7149a99fb717",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "js-hook-r1a",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "516179733658b59ca9dcb54bcb28c1f910ec932ad9c5fff13634b5980c709d28",
+      "output_sha256": "591a889e7d52885a0628cf3a11efb84c47900487d7dd7ba0abcd68e704436095",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "py-hook-r1a",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "6d5f8d8e131f9ff24ad4cb8bf386f3b121f9420ff832820824ce83896eb77a32",
+      "output_sha256": "dd7fecd6e91e393c813111c6a5bc567f7dbf4f3ca1868e9ea68a7523f15a03f1",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "native-host-r1b",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "279b8b32e1e3a72bf27516f7459be67093eee9f84ee0dd698e5b5e0cd5785520",
+      "output_sha256": "faf11fc7918ae6be6516e1d7ff6f11edfd9a612a32f714f44ee47f5be4336410",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "native-runner-r1b",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "6e0b4d84679b5a2e77975b3e0209ada296593bf22e382ab95006ece073513d2a",
+      "output_sha256": "3abe265222a85d5834a0334a47c45a367da31fcaa13a078445e25dfa1d59280c",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
+    }
+  ],
+  "source_files": [
+    {
+      "file": "app.py",
+      "lf_sha256": "72585b4428cf5be27f949f4c84a174a18fb6073dab2c3c404c67126a6d57ae7b"
+    },
+    {
+      "file": ".github/workflows/webapp-quality.yml",
+      "lf_sha256": "2beabab4f621c6e904900074ae259a1dfde56e3d48bda49e257aece53a555337"
+    },
+    {
+      "file": "tests/webapp-presentation-partition.test.mjs",
+      "lf_sha256": "f22a6c3ea1e85645a1a38f0e1fad621a5fbcfcee453fd9be92de1c3d55817284"
+    },
+    {
+      "file": "tests/helpers/admin-customer-locale-5b-historical.mjs",
+      "lf_sha256": "4d1c22b442ccef173feebb78c9f08e4c18b053520ffc57d14c1bcf1f68fe2620"
+    },
+    {
+      "file": "tests/helpers/admin_customer_locale_5b_historical.py",
+      "lf_sha256": "dadfbadaece3201843e61ef7c617a6c5e6414b350c1f747883c0743e46e3c154"
+    },
+    {
+      "file": "tests/helpers/public-legal-privacy-locale-6a-historical.mjs",
+      "lf_sha256": "b34090438ec1487e20b7504b9ed17e6d06c7aff7f52a07b514c7c90af9d71e30"
+    },
+    {
+      "file": "tests/helpers/public_legal_privacy_locale_6a_historical.py",
+      "lf_sha256": "f5fc97d5b53842b55438e40e3dfac9cd96bc5dc65dbe4944fa6d99e85c6072e0"
+    },
+    {
+      "file": "tests/public-legal-privacy-locale-6a-history.test.mjs",
+      "lf_sha256": "1e962bc1aa3f27dce56c44d30b3a2ad8566fb08dab919c861da8a5b900e7978e"
+    },
+    {
+      "file": "tests/test_public_legal_privacy_locale_6a_historical.py",
+      "lf_sha256": "c5cf5f2438a0e2bbe265578deb5396731d65436c9953b3ba6221eada8a231651"
+    },
+    {
+      "file": "tests/test_public_legal_privacy_route_locale_6a.py",
+      "lf_sha256": "71a264fd1d6c11c8fa8d5c6a5e69ce4a52b41ef03805287687e6dcea716ca1fd"
+    },
+    {
+      "file": "tests/fixtures/public-legal-privacy-locale-6a-history.json",
+      "lf_sha256": "fa4490eb5a51c58856870415b204f876d3db897c0fb36875434835a8bb944b0d"
+    }
+  ],
+  "exact_proposal_transfer": true,
+  "application_files_changed": [
+    "app.py"
+  ],
+  "verification": {
+    "route_red": {
+      "passed": 33,
+      "failed": 9,
+      "exit": 1
+    },
+    "route_green": {
+      "passed": 42,
+      "failed": 0,
+      "exit": 0
+    },
+    "compile_exit": 0,
+    "node_group": {
+      "passed": 32,
+      "failed": 0,
+      "exit": 0
+    },
+    "python_group": {
+      "passed": 65,
+      "failed": 0,
+      "exit": 0
+    },
+    "document_convert_original": {
+      "passed": 33,
+      "failed": 0,
+      "exit": 0
+    },
+    "partition_ram_mutants": [
+      {
+        "variant": "remove",
+        "passed": 5,
+        "failed": 1,
+        "exit": 1
+      },
+      {
+        "variant": "skip",
+        "passed": 5,
+        "failed": 1,
+        "exit": 1
+      },
+      {
+        "variant": "node-path",
+        "passed": 5,
+        "failed": 1,
+        "exit": 1
+      },
+      {
+        "variant": "python-path",
+        "passed": 5,
+        "failed": 1,
+        "exit": 1
+      }
+    ],
+    "native": {
+      "scope": "Actual extracted page AST plus real renderer/static assets; synthetic bootstrap; no full ASGI/auth/DB",
+      "browser": "159.0.8154.58",
+      "report_sha256": "16622df80d156b0cde1b9a0d8c52c9387d3fa80815eaffa454e2e10cbb591eb5",
+      "smoke_report_sha256": "dd30537b0726a237f60e20858e45c716e69ce36d6de540a8ea65714c9b791fc6",
+      "counts": {
+        "viewsTotal": 24,
+        "viewsPassed": 24,
+        "checkpointsTotal": 6,
+        "checkpointsPassed": 6,
+        "hardReloadPassed": 2,
+        "fallbackPassed": 4,
+        "keyboardPassed": 1,
+        "screenshotsCount": 6,
+        "pageErrorsCount": 0,
+        "consoleErrorsCount": 0,
+        "unexpectedHttpErrorsCount": 0,
+        "overflowCount": 0,
+        "blockedNonGetCount": 0,
+        "blockedExternalCount": 0,
+        "allowedLocalGetCount": 561,
+        "expectedAnon401Count": 33,
+        "expectedAnon401ConsoleCount": 33
+      },
+      "images": [
+        {
+          "name": "legal-vi-light-390.png",
+          "bytes": 67211,
+          "sha256": "8bae77a300977a5e666adc3b2002ea8a089c3ef7fa75731b8afeb9cd3e4b2591",
+          "decoded": true
+        },
+        {
+          "name": "legal-en-light-390.png",
+          "bytes": 59403,
+          "sha256": "ee8172c4129fac8c48a5d9f1ab60bd39ba83247aa1837e447984e063fbcc9eb5",
+          "decoded": true
+        },
+        {
+          "name": "legal-zh-light-390.png",
+          "bytes": 56918,
+          "sha256": "169194c5f236d971e4756318988e36af3f1190096494bfa88814f5a8dbe7cb30",
+          "decoded": true
+        },
+        {
+          "name": "privacy-vi-light-390.png",
+          "bytes": 76289,
+          "sha256": "eac9d82c13b625011474f8f9e4e3ab1635300553be26c57e54d937ec3948928c",
+          "decoded": true
+        },
+        {
+          "name": "privacy-en-light-390.png",
+          "bytes": 75574,
+          "sha256": "15449a5c5efaf5888bee1a5ee0cd18dfa1320ebaa39797ab5e36d4940672e3b5",
+          "decoded": true
+        },
+        {
+          "name": "privacy-zh-light-390.png",
+          "bytes": 70319,
+          "sha256": "ae4332a9870be960340e3e81eca9e06336dc7f2619a22fc50f434ce437b4752f",
+          "decoded": true
+        }
+      ],
+      "owned_host_exited": true,
+      "owned_processes_remaining": 0,
+      "listeners_remaining": 0,
+      "cookie_inspection": "NOT_PERFORMED",
+      "signed_production": "NOT_TESTED",
+      "offline_production": "NOT_TESTED",
+      "contrast_motion_full_accessibility": "NOT_TESTED"
+    }
+  },
+  "history": [
+    {
+      "stage": "sandbox route run",
+      "outcome": "TIMEOUT30S_NO_PASS",
+      "classification": "ENVIRONMENT_TOOLING",
+      "retry": "Same source/command outside sandbox after process check"
+    },
+    {
+      "stage": "first hook integration",
+      "outcome": "Node30PASS2FAIL_Py63PASS2FAIL",
+      "classification": "ROOT_SPEC_MISSING_CALLER",
+      "correction": "Worker moved hook from4abc to5b; old4abc restored exact"
+    },
+    {
+      "stage": "Py footprint",
+      "outcome": "182lines_exceeded180cap",
+      "correction": "Worker removed blanks only to167lines; AST/nonblank identical"
+    },
+    {
+      "stage": "native R1",
+      "outcome": "NOT_RUN",
+      "classification": "ROOT_SPEC_MISSING_TRANSITIVE_IMPORT",
+      "correction": "Static catalogue AST isolation; forbid auth/DB modules"
+    },
+    {
+      "stage": "native R1A",
+      "outcome": "24views6checkpointsPASS_OVERALLFAIL99HTTP404",
+      "classification": "ROOT_SPEC_MISSING_PUBLIC_BOOTSTRAP_FIXTURES",
+      "report_sha256": "226d8139cb05eb1fe8d76b72b462bc8fe71d66b4f7f3a569b3059780303d4fef",
+      "correction": "3syntheticGETfixtures; smoke/failfast; no errorfilter weakening"
+    }
+  ],
+  "protected": {
+    "auth_4abc_helpers_base_exact": true,
+    "old_fixture_assertion_pin_mutations": 0,
+    "bot_engine_provider_wallet_payos_env_production_data_mutations": 0,
+    "application_self_repair": false
+  },
+  "publication": {
+    "pushed": false,
+    "pr": null,
+    "deploy": "NO",
+    "live_after_fix": "NOT_TESTED"
+  },
+  "whole_goal_complete": false
+}

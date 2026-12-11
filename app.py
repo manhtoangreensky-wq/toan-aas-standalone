@@ -163,7 +163,7 @@ def _public_welcome_interface_locale(request: Request) -> str:
 def _public_access_interface_locale(request: Request) -> str:
     """Allow only reviewed display locales before a signed profile exists.
 
-    This controls presentation for public account routes only. It never writes
+    This controls presentation for reviewed public pages only. It never writes
     a preference, accepts a Telegram locale, or influences identity/session
     authority.
     """
@@ -2918,6 +2918,8 @@ async def page(page_path: str, request: Request):
     if normalized == "/welcome":
         portal_interface_locale = _public_welcome_interface_locale(request)
     elif normalized == "/password-recovery":
+        portal_interface_locale = _public_access_interface_locale(request)
+    elif normalized in {"/legal", "/privacy"}:
         portal_interface_locale = _public_access_interface_locale(request)
     return _attach_live_translate_studio(
         render_portal(page_path, interface_locale=portal_interface_locale),

@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Hai trang thông tin công khai `6A` — ứng viên, chưa phát hành
+
+Nguồn gốc: `tests/test_legal_privacy_locale_contracts.py`,
+`copyfast_pages.py` và bộ17key`legalPrivacy.*` mỗi ngôn ngữ.
+PR883 docs-only đã merge1901dcc5;runtimeứngdụng318c29a9 không đổi.
+
+| Cơ chế đã có | Phát hiện hiện hành / ứng viên6A | Không được suy rộng |
+|---|---|---|
+|Renderer nhậnlocale có metadata/JSdictionaryVI/EN/ZH|Olddirectrenderer3/3PASSnhưngroutelegal/privacybỏlang|Testgọi rendererkhôngchứngminhroutehandler hoặcLIVE|
+|Publicpagehandler mặc địnhVI;welcome/recovery nhậnquery|Chỉ thêmnhánhlegal/privacygọi cùnghelper allowlistvi/en/zh|Không nới publicroute/quyền/returntarget hoặc thay preference tài khoản|
+|Oldsourcepin bảo vệapp.py và luồngauth đã phát hành|Finiteleaf2record/hook5b trả đúng phiên bản cũ cho test;Node32/Py65/DocumentConvert33PASS|Không đổioldassertion/fixture/BASEpin,không dùnginverse làmđầuvào42hànhvi mới|
+|Tài liệu pháp lý/copyfixed có câu kỹ thuật vàchưađủbằngchứngchínhthức|Giữfindingriêng,khôngbịađiềukhoảnhoặclờibảođảm|6A chỉlocalehandoff,không nhậnlegalcontent/alllocale sạch|
+
+BASE33P9F→candidate42P0F đã đo ở capsuleactualsource,khôngfullASGI/
+signedproduction. Native/CI/release/publicLIVE6A chưa chốt;full5c và5bAC7
+vẫn mở. Bằng chứng tại spec6A ngày11/12 vàIssue689/7622443211.
+
 ## Offline/PWA `5c` — đã phát hành, giới hạn hiện hành ngày11/12/2026
 
 PR882 merged/runtime `318c29a9115217ad5db4c8ff7db5ef3cb6940a39`;

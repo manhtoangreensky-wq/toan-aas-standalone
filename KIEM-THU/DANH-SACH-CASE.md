@@ -2730,3 +2730,19 @@ từ direct-notice/hash/CI hoặc ảnh lịch sử.
 | OF5C07 | nặng |2tabA,registerB,đónglầnlượt,otherappcache | Bwaiting đến tabcuốiđóng; xóaA,giữB+other | NativeChromeLOCAL_PASS; production BLOCKED_FLAG_FALSE |
 | OF5C08 | nặng | VI/EN/ZH×390/1440,Space/Tab/Enter |0overflow/error,44px,contrast>=4.5,pressedđúng | Local6PNG+publicnotice6PNG/4checkpoint;5,4732500812:1; NOTICE_UI_PASS_ONLY |
 | OF5C09 | chặn-bán-hàng | ExactHEADCI/artifacts/merge/Webdeploy/runtime/publiclive | Mỗi cấp có bằng chứng riêng | PR882/318c29a9;PRCI48770825445+mainCI48779674694 SUCCESS4/4;deploy48779736077;474currentPNG/96historical;public3hash/noticePASS;fullproductionofflineBLOCKED |
+
+## PUBLIC-LEGAL-PRIVACY-LOCALE-6A — ngôn ngữ trang thông tin công khai
+
+Phiên nguồn: [PUBLIC-LEGAL-PRIVACY-LOCALE-6A](PHIEN-PUBLIC-LEGAL-PRIVACY-LOCALE-6A-20261211.md).
+BASE1901dcc5;trackerIssue689/7622443211. Chỉlocaleonline của2route;
+không đổi nội dung pháp lý,auth/quyền/route/API/PWA/ENV/provider/tiền/data.
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+|PL6A-ROUTE|nặng|Legal/privacy×10queryliteral|Vi/en/zhđúng;invalid/missing→vi,nextkhôngthựcthi|20actualsourcecases;BASE8localeRED→GREEN|
+|PL6A-CONTROL|nặng|Welcome/recovery×cùng10query|Khôngđổilocale/quyền,khôngđọcsession|20controlcasesPASS|
+|PL6A-SCOPE|chặn-bán-hàng|SoASThandler/helpervàexactproposal|Ngoàinhánhmớibyte/ASTgiữ;2deltaapp.py|2comparatorPASS;handlerBASEmissingbranchRED|
+|PL6A-HISTORY|chặn-bán-hàng|Leaf2record/hook5b/negative/composition/old151pins|Oldfixture/assertion/FAILidentitynguyên|Node32/Py65/DocumentConvert33GREENsauhookR1A|
+|PL6A-CI|nặng|Remove/skip/saiNode/saiPythonstepmới trongRAM|Mỗi biến thểbịtừchối,172lệnhcũ/4jobgiữ|Partition6PASS;4mutantseach5P1F/exit1|
+|PL6A-NATIVE|nặng|2route×3locale×2theme×390/1440,reload/fallback/keyboard|Chữ/heading/title/langđúng,khôngtràn/lỗitrang|R1BsmokePASS→24view/6checkpoint/keyboardPASS;6PNGdecode;0error/overflow;facadekhôngthayfullASGI/signed/offlineproof|
+|PL6A-RELEASE|chặn-bán-hàng|Exactsource/CI/artefact/merge/Webdeploy/runtime/publicUI|Mỗicấpbằngchứngriêng;khôngHTTP/hashthayUI|NOT_RELEASED;WHOLE_GOAL_OPEN|

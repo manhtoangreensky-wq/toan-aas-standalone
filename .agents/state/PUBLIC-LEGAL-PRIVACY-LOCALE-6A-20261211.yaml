@@ -1,0 +1,52 @@
+task_id: PUBLIC-LEGAL-PRIVACY-LOCALE-6A
+phase: VERIFY
+status: LOCAL_GATES_PASS_RELEASE_OPEN
+repo: manhtoangreensky-wq/toan-aas-standalone
+branch: codex/public-legal-privacy-locale-6a
+base_sha: 1901dcc52fd028ab9b21942dce86a30e4088c237
+application_reference: 318c29a9115217ad5db4c8ff7db5ef3cb6940a39
+application_delta:
+  file: app.py
+  replacements: 2
+  lines_of_executable_logic_added: 2
+  lf_sha256: 72585b4428cf5be27f949f4c84a174a18fb6073dab2c3c404c67126a6d57ae7b
+tracker:
+  issue: 689
+  finding: 7622202930
+  contract: 7622443211
+  history_ci_amendment: 7622617330
+  hook_placement_amendment: 7623257199
+verification:
+  route_baseline: 33 passed, 9 failed, exit1; exact source in isolated capsule.
+  route_candidate: 42 passed, 0 failed, exit0; compile exit0.
+  node_group: 32 passed, 0 failed, exit0 after hook R1A.
+  python_group: 65 passed, 0 failed, exit0 after hook R1A.
+  original_document_convert: 33 passed, 0 failed, exit0; old151pins held.
+  partition_mutants: Four RAM variants each5passed1failed, exit1 as required.
+  native: R1Bsmoke1PASS then24views6checkpointskeyboardPASS, zero unexpectederrors/overflow.
+  native_report_sha256: 16622df80d156b0cde1b9a0d8c52c9387d3fa80815eaffa454e2e10cbb591eb5
+  native_cleanup: Smoke/full ownedhosts exited and ports61842/51203 closed;6PNGdecoded.
+  metadata: 286 identities preserved,4rows refreshed;32passed1WindowsPOSIXdeselected.
+  provenance: Pending clean source commit.
+failure_history:
+  first_hook_group: Node30passed2failed and Py63passed2failed; Root spec placed hook too late.
+  hook_correction: Worker moved import/call to5b;4abc restored BASE exact.
+  py_footprint: R1 exceeded180lines; workerR2 only removed blank lines to167; AST identical.
+  sandbox_attempt: Route test timed out30s; noPASS; no remaining owned process before outside retry.
+  native_context: R1 not executed; Root found transitive auth/DB import and corrected packet.
+  native_bootstrap: R1A missed3publicbootstrapGETfixtures, Rootspecerror; no errorfilter relaxation.
+worker_functional_failures: 0
+worker_footprint_failures: 1
+protected:
+  - No auth, role, redirect, next, public-route-set or API behavior change.
+  - No Bot, engine, provider, wallet, PayOS, ENV or production data mutation.
+  - No policy/copy/CSS/motion change; legal content remains a separate finding.
+  - Old fixtures, assertions and pins unchanged;42behaviorcases use physical source.
+  - Ten pre-existing untracked YAML preserved and excluded from staging.
+deploy: NO
+live_pass: NOT_TESTED_AFTER_FIX
+whole_goal_complete: false
+remaining_global_gates:
+  - Full5c offline production BLOCKED_FLAG_FALSE.
+  - 5bAC7 signed production NOT_TESTED.
+  - Step6 reconciliation, then7a,7b last.

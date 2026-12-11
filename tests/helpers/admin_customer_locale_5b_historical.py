@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from tests.helpers.offline_pwa_continuity_5c_historical import offline_pwa_continuity_5c_historical_source
+from tests.helpers.public_legal_privacy_locale_6a_historical import public_legal_privacy_locale_6a_historical_source
 
 FAIL = "Unreviewed Admin customer locale 5b"
 SPEC_ID = "ADMIN-CUSTOMER-LOCALE-5B"
@@ -97,6 +98,7 @@ def admin_customer_locale_5b_historical_source(source: str, file: str) -> str:
         raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str):
         raise TypeError(f"{FAIL}: file must be str")
+    source = public_legal_privacy_locale_6a_historical_source(source, file)
     source = offline_pwa_continuity_5c_historical_source(source, file)
     if file not in _RECORDS_BY_FILE or not source:
         return source

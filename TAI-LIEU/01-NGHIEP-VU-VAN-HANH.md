@@ -1,5 +1,26 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Ngôn ngữ trang công khai `6A` — ứng viên, chưa phát hành 11/12/2026
+
+PR883 chỉ cập nhật tài liệu đã merge1901dcc5 lúc14:07:59Z sauCI đủ4job,
+khôngdeploy/restart. Bản ứng dụng thực tế vẫnPR882/318c29a9.
+Trong kiểm công khai trên bản này,legal/privacyEN/ZH vẫnhiệnVI;
+56mẫulayout thuộc4tổ hợp trang/ngôn ngữ đã được ghiIssue689/7622202930.
+
+Ứng viên6A chỉ thêm nhánh chọn ngôn ngữ hai trang và đổi một câu mô tả
+helper trongapp.py. `lang=vi/en/zh` được nhận;thiếu/khônghợplệ vềVI.
+Không đổi session/quyền/redirect/API,không lưu preference,không gọi
+Bot/engine/provider/ví. Nội dung pháp lý và câu kỹ thuật đang có chưa
+được sửa trong6A;không khẳng định tài liệu chính thức đã được xuất bản.
+
+Capsule kiểm actualsource:BASE33đạt/9lỗi→candidate42/42đạt,cúphápđạt.
+Node32/Python65 và nguyênDocumentConvert33đạt sau bổ sung hook lịch sử;
+giữ oldfixture/pin/assertion. Nativefacade24view/6checkpoint/bànphím/
+6PNGđạt,khôngtràn/lỗi;khôngthayfullASGI/signedLIVE. CI/pháthành/
+publicLIVE6A vẫn mở. Báo cáo`docs/reports/public-legal-privacy-locale-6a-readiness-20261211.md`.
+Chưa dùng kết quả cục bộ để nói khách đã thấy bản sửa trên web.
+Full5c mất mạng và5b signedproduction vẫn mở như ghi dưới đây.
+
 ## Mất mạng và quay lại trang `5c` — đã phát hành, còn giới hạn ngày11/12/2026
 
 PR882 đã merge lúc2026-12-11T12:09:12Z (19:09:12 giờViệtNam), runtime
