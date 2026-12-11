@@ -3,12 +3,39 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 SPEC_ID=OFFLINE-PWA-CONTINUITY-5C
-STATUS=BLOCKED_PENDING_RELEASE_GATES; LOCAL_GATES=PASS
+STATUS=DEPLOYED_NOTICE_UI_PASS; FULL_OFFLINE_PRODUCTION=BLOCKED_FLAG_FALSE
 DEPENDENCY=5b source/CI/release verified; signed-live AC7 retained in step6
 BASE_SHA=ad6bccf3a5982854bf8a546fb71885428c959a55; TRACKER=standalone Issue689
 BRANCH=codex/offline-pwa-5c
 REFERENCE_MERGE_SHA=ad6bccf3a5982854bf8a546fb71885428c959a55
 WORKER_DISPATCH=4_TERMINAL_PROPOSALS; APPLICATION_FILES_CHANGED=2
+
+## Current release checkpoint — 11 December 2026
+
+PR882 merged at2026-12-11T12:09:12Z. TestedHEAD
+`6e100b3412cb0973fce439a50bbc797718623c6c`; merge/runtime
+`318c29a9115217ad5db4c8ff7db5ef3cb6940a39`; both trees
+`892b0fef104c5299dbb65d5e4f205029c72ccbe1`.
+PRCI48770825445 and mainCI48779674694 SUCCESS4/4; Web-only
+deploy48779736077 SUCCESS. Issue689/comment7620347008 is the canonical
+release receipt. SSH confirmed clean tracked runtime,10source hashes,
+health and active Web/Bot/nginx; the workflow restarted only Web.
+
+Current CI artefacts:18browser pages/0errors and456authenticated cases/
+0failures;474current PNG decoded,96historical PNG kept separate.
+Three public asset hashes matched the merge. Direct notice rendering
+passed4checkpoints/6PNG,VI/EN/ZH×390/1440,44px and5.4733:1.
+This proves the deployed notice, NOT an installed production offline flow.
+
+Public status explicitly reports `data.flags.pwa_enabled=false`.
+The existing integration guard therefore retires this app's worker/cache.
+Do not change `WEBAPP_PWA_ENABLED`, registration/retirement policy or ENV
+to force acceptance. 5C-03/06/07 production flows remain blocked;5C-09
+release provenance is complete but its full offline-live component is not.
+Local real-worker proof remains valid only for its localhost fixture scope.
+5bAC7 signed production remains NOT_TESTED in step6;7a/7b are not accepted.
+The pre-release observations and original hashes below are historical BASE
+evidence, not current deployed bytes.
 
 ## Dependency checkpoint — 11 December 2026
 
@@ -23,8 +50,8 @@ completion. No login/session/credential is fabricated to close the gate.
 The earlier DRAFT requirement “5b fully accepted” is superseded only for
 starting independent public5c; it is not removed from the completion ledger.
 
-The current three offline-policy files compare unchanged with that merge.
-Measured SHA256:
+At the pre-BUILD checkpoint, the three offline-policy files compared unchanged
+with that merge. Historical measured SHA256:
 
 | File | SHA256 |
 |---|---|
@@ -134,19 +161,22 @@ data is included in the proposal packet.
   explicit expected VI/EN/ZH/click/unsafe/missing-context behavior.
 - [x] Root source review and meaningful offline DOM regression; unknown page context
   fails safely; no storage/network introduced.
-- [x] Real installed-worker browser test: public page offline fallback;
+- [x] Local real installed-worker browser test: public page offline fallback;
   private/API remain unavailable and absent from Cache Storage.
-- [x] Cache generation/update waiting/two-tab behavior and unrelated cache
+- [x] Local cache generation/update waiting/two-tab behavior and unrelated cache
   preservation; return online and retry to the correct page.
-- [ ] Current source, operating docs, Tester, CI, artifacts, release and
-  scoped live evidence; same Issue689.
+- [x] Current source, CI, artifacts, merge, Webdeploy/runtime and scoped
+  direct-notice evidence; same Issue689/comment7620347008.
+- [ ] Installed production offline/online and update evidence: BLOCKED_FLAG_FALSE.
+- [ ] Full5c acceptance; no substitution of direct notice, hashes or local fixtures.
 
 Local result11December:61Node/17Python,0applicablefail;native11checkpoints/
 6PNG,0pageerror/overflow,button44px and5.4732500812:1. Nativeonlinepages
 are localhost no-store fixtures, not signed app/LIVE. Two tooling-only
 CI files and exact one-HTML-color5C-08 amendments were posted before edits
-(Issue689/comments7616203725/7616243247). Independentreview, finalmetadata/
-provenance, CI/release/publicLIVE remain open; no ACCEPTED/fullgoal claim.
+(Issue689/comments7616203725/7616243247). Independent review, metadata,
+provenance and release later completed as recorded above; full offline
+production acceptance remains open. No fullgoal claim.
 
 CI amendment/history prerequisite after firstPR:48761370353(a)FAIL at
 old151sourcepin,(b)SUCCESS,Verify/AuthSKIPPED. SameIssue689/7617558628
@@ -155,7 +185,8 @@ hooks in2existing5bhelpers andextensionofexisting5cCIcommand/partition.
 Application/oldfixtures/pins/assertions unchanged. NewJSchainRED3→17/17,
 PychainRED3→46/46, originalDocumentConvert33/33,partition6/6; independent
 reviewC0/I0/M0. Nativeacceptedsourceunchanged; do notrerunforcounts.
-CorrectedCI/artifacts/releaseLIVE stillmandatory, notwaivedbythese results.
+CorrectedCI/artifacts/release were later verified separately above;
+these local results alone did not waive those gates.
 
 Existing starting commands, to be run only after relevant changes:
 

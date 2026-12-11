@@ -1,12 +1,49 @@
-# Offline/PWA 5c — bằng chứng trước phát hành, 11 December 2026
+# Offline/PWA 5c — bằng chứng phát hành và giới hạn, 11 December 2026
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
-TASK=OFFLINE-PWA-CONTINUITY-5C; LOCAL_GATES_PASS_RELEASE_OPEN
+TASK=OFFLINE-PWA-CONTINUITY-5C; DEPLOYED_NOTICE_UI_PASS_FULL_OFFLINE_BLOCKED
 BASE_SHA=ad6bccf3a5982854bf8a546fb71885428c959a55
 BRANCH=codex/offline-pwa-5c
 TRACKER=standalone Issue689
-HEAD_SHA=recorded by reports/migration/preflight.json webapp.revision.checkout_sha
+HEAD_SHA=6e100b3412cb0973fce439a50bbc797718623c6c
+
+## Mốc phát hành hiện hành — 11/12/2026
+
+PR882 merged2026-12-11T12:09:12Z, merge/runtime
+`318c29a9115217ad5db4c8ff7db5ef3cb6940a39`; tested/merged/runtime tree
+`892b0fef104c5299dbb65d5e4f205029c72ccbe1` khớp. PRCI48770825445
+và mainCI48779674694 SUCCESS4/4; Webdeploy48779736077 SUCCESS.
+Receipt chuẩn: Issue689/comment7620347008. SSH sau deploy12:11:15Z
+xác nhận trackedsource sạch,10hash khớp,health đúng,Web/Bot/nginx active.
+Chỉ Web được restart; không đổi ENV/provider/ví/dữ liệu production.
+
+Đã kiểm độc lập18trang browser/0lỗi và456/456ca authenticated/0fail,
+456hash ảnh đúng. Giải mã474PNG hiện hành;96PNG lịch sử không tính làm
+bằng chứng giao diện mới. Browser artefact16519806866/digest
+`f35291198618eafe47f35f4f71604f8b5fcf01dc650b5a983afdc8f2194799c9`;
+authenticated16519688618/digest
+`e05c166bd35fb00684890f355297a585622103f7310ba3fd51d140b3cacdbcc4`.
+Ma trận cô lập này không thay signed production.
+
+| Tệp public | SHA256 khớp merge |
+|---|---|
+| offline.js |07907d0b54f4f2c3eb4af98a9beeaefdca60e666bf22d57bf224ea01b17c0bd2|
+| offline.html |0ae3e0038565c4ceafd53e8260ec876f50a80b3b0543407f89d100a0753a9a35|
+| service-worker.js |2476cd117ff20b9a80673ea9c27f7c426f0d4d730cce59310433f5e04141215b|
+
+Trang thông báo public mở trực tiếp đạt4checkpoint/6PNG giải mã,
+VI/EN/ZH×390/1440,0pageerror/overflow,nút44px,tương phản5,4733:1,
+bàn phím/pressedstate và fallback`/welcome` đúng.
+**Chỉ nghiệm thu trang thông báo; không phải luồng offline production.**
+Public status báo `data.flags.pwa_enabled=false`; guard hiện hành gỡ
+worker/cache đúng cấu hình. Không tự đổi `WEBAPP_PWA_ENABLED` hoặc guard.
+5C-03/06/07 và phần productionoffline của5C-09 vẫn mở.5bAC7 signed
+production vẫn NOT_TESTED; quan sát `/legal?lang=en` có tiêu đềVI là
+finding cần kiểm lại ở bước6, chưa sửa trong5c.
+
+Các mục trước phát hành dưới đây được giữ làm lịch sử RED/GREEN.
+Không chạy lại native/ảnh/ứng dụng không đổi chỉ để tăng số kiểm.
 
 ## Kết quả và phạm vi
 
@@ -49,7 +86,8 @@ Bằng chứng cục bộ:
 
 Audit bổ sung: `reports/audit/offline5c-history-provenance-20261211.json`.
 Amendment trướcworker: Issue689/comment7617558628. FreshCI trên correction,
-artefact/release/runtime/publicLIVE còn mở; không nhậnCI đầu làPASS.
+artefact/release/runtime khi đó còn mở; đã chốt riêng ở mốc hiện hành.
+Không nhậnCI đầu làPASS.
 
 Chỉ offline.js được thêm logic ưu tiên ngôn ngữ URL và giữ ngữ cảnh thử
 lại. offline.html đổi đúng một màu nền nút chọn để chữ trắng dễ đọc.
@@ -142,7 +180,7 @@ the wholefile scan zero. New/changedpublicationcontent is scanned separately.
 
 ## Báo cáo trạng thái
 
-FILES_CHANGED=2app;2CItooling;1newtest;scoped docs/evidence/generatedmetadata
+FILES_CHANGED=26PRpaths;2appfiles;noadditionalappdeltaafterhistorycorrection
 BASELINE_FAILURES=25newmatrixcases+parent;contrast;nooldregressionfailure
 BRANCH_FAILURES=0 applicable local tests after final proposals
 NEW_FAILURES=0 in comparable old19Node/17Python/6partition
@@ -151,10 +189,10 @@ workflow inverse toBASE and172oldcommands unchanged
 PROVIDER_CALLS=0
 WALLET_MUTATIONS=0
 PRODUCTION_DATA_WRITES=0
-DEPLOY=NO_FOR_5C
-RUNTIME_SHA=ad6bccf3a5982854bf8a546fb71885428c959a55 (5b)
-LIVE_PASS=NOT_TESTED_FOR_5C
-BLOCKERS=exactHEADprovenance/CI/release/live gates still open
+DEPLOY=SUCCESS48779736077; noadditionaldeployforthisdocumentation
+RUNTIME_SHA=318c29a9115217ad5db4c8ff7db5ef3cb6940a39
+LIVE_PASS=STANDALONE_NOTICE_ONLY; INSTALLED_OFFLINE_PRODUCTION=BLOCKED_FLAG_FALSE
+BLOCKERS=PWAflagfalse;5bAC7signedproductionnotyetverified
 LESSON_CANDIDATE=NONE
 WHOLE_GOAL_COMPLETE=false
-NEXT=5c release →6(including5bAC7)→7a→7bLAST
+NEXT=resolve5cflag/evidence→6(including5bAC7)→7a→7bLAST

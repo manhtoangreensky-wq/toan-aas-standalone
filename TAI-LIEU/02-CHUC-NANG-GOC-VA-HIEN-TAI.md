@@ -1,14 +1,21 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Offline/PWA `5c` — đối chiếu ngày11/12/2026, chưa phát hành
+## Offline/PWA `5c` — đã phát hành, giới hạn hiện hành ngày11/12/2026
+
+PR882 merged/runtime `318c29a9115217ad5db4c8ff7db5ef3cb6940a39`;
+PRCI48770825445/mainCI48779674694 SUCCESS4/4; Webdeploy48779736077 SUCCESS.
+Receipt chuẩn: Issue689/comment7620347008. Bảng dưới mô tả hành vi nguồn
+đã kiểm bằng worker thật tại localhost; production đang báo
+`data.flags.pwa_enabled=false`, nên không được hứa dùng khi mất mạng.
+Trang thông báo public đã kiểm riêng4checkpoint/6PNG; không thay offlineflow.
 
 Nguồn đối chiếu: `docs/migration/PWA_ROLLOUT_VERSIONING_CONTRACT.md`
 (Purpose, Controlled worker lifecycle, Cache boundary) và nguồn BASE
 `ad6bccf3a5982854bf8a546fb71885428c959a55`.
 
-| Yêu cầu gốc / cơ chế BASE | Ứng viên5c đã đo | Giới hạn giữ nguyên |
+| Yêu cầu gốc / cơ chế BASE | Bản5c đã đo | Giới hạn giữ nguyên |
 |---|---|---|
-| “public-shell availability contract only” | Worker thật trả thông báo khi năm trang công khai mất mạng; nút thử lại quay đúng trang | Không biến dữ liệu tài khoản thành dữ liệu dùng được offline |
+| “public-shell availability contract only” | Worker thật tại localhost trả thông báo khi năm trang công khai mất mạng; nút thử lại quay đúng trang | Production đang tắtPWA; không biến dữ liệu tài khoản thành dữ liệu dùng được offline |
 | BASE chọn chỉ ngôn ngữ trình duyệt | Ngôn ngữ URLvi/en/zh hợp lệ được ưu tiên;33ca ma trận và các ca fallback/legacy đã chạy | Không dịch tên/nội dung khách hoặc ghi preference |
 | BASE nút thử lại luôn `/welcome` | Giữ publicpath/query/hash và giá trị next; private/unsafe context vẫn `/welcome` | Không thay auth-return validator hoặc thực thi next trong trang offline |
 | “does not call skipWaiting(), clients.claim(), or reload” | Hai tab oldA giữBwaiting; đóng tab cuối thìBactive | Không ép chuyển bản trong lúc khách đang làm việc |
@@ -18,12 +25,16 @@ Nguồn đối chiếu: `docs/migration/PWA_ROLLOUT_VERSIONING_CONTRACT.md`
 Tài liệu cũ mô tả biên lưu dữ liệu đúng nhưng chưa chứng minh trải nghiệm
 chọn ngôn ngữ/thử lại. Không được diễn giải “PWA” thành mọi chức năng chạy
 khi mất mạng.61Node/17Python và native localhost là bằng chứng cục bộ;
-CI/release/runtime/publicLIVE5c, signed5bAC7 và các mục6→7a→7b vẫn mở.
+CI/release/runtime và publicnotice UI đã kiểm riêng.474PNG hiện hành và
+96PNG lịch sử được tách rõ. Fullproductionoffline5c, signed5bAC7 và
+các mục6→7a→7b vẫn mở; không tự đổi ENV hoặc bỏ guard hiện hành.
 
 Phụ lục kiểm lịch sử sauCI đầuPR882 chỉ đảo đúng2delta đã duyệt để giữ
 nguyên151pin phiênbảncũ. Không phải thay đổi chức năng hoặc miễn kiểm tra.
 Nguồn appkhôngđổi; rawcorruption vẫn bị phát hiện. Nhóm từng lỗi đã33/33,
-haihistoryJS17/Py46; kếtquảCI mới và phát hành vẫn là bằng chứng riêng.
+haihistoryJS17/Py46; kếtquảCI mới và phát hành đã chốt bằng chứng riêng
+ở mốc trên. Các mô tả “chưa phát hành” phía dưới là lịch sử, không thay
+mốc hiện hành hoặc xóa các điều kiện nghiệm thu còn mở.
 
 ## Responsive & Accessibility `5a` — đối chiếu trước PR, 10/12/2026
 

@@ -2715,15 +2715,18 @@ Sửa case tại bảng nguồn này trước; local đạt không thay bằng c
 Phiên nguồn: [OFFLINE-PWA-CONTINUITY-5C](PHIEN-OFFLINE-PWA-5C-20261211.md).
 Tracker duy nhấtIssue689; BASE`ad6bccf3`; sửa case ở nguồn này trước.
 Nativeonlinepage là fixturelocalhost; không thay bằng chứngsigned/LIVE.
+PR882 đã phát hành; receiptIssue689/comment7620347008. Publicnotice UI
+đã kiểm riêng; fullproductionoffline vẫn BLOCKED_FLAG_FALSE, không tick
+từ direct-notice/hash/CI hoặc ảnh lịch sử.
 
 | Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng/trạng thái |
 |---|---|---|---|---|
 | OF5C01 | nặng | URLvi/en/zh khác browser | Ngôn ngữ URL hợp lệ được ưu tiên | ActualsourceVM/native; LOCAL_PASS |
 | OF5C02 | nặng | Không hỗ trợ/thiếu lang, browser hoặc URLglobal | Browserbase/vi fallback, không throw |33literal matrix+legacy; LOCAL_PASS |
-| OF5C03 | nặng | Login/register/next/hash/duplicatequery; thử lạionline | Giữpubliccontext/opaque next, chỉđổilang | DOM/nativeclick đúngroute; LOCAL_PASS |
+| OF5C03 | nặng | Login/register/next/hash/duplicatequery; thử lạionline | Giữpubliccontext/opaque next, chỉđổilang | DOM/nativeclick đúngroute; LOCAL_PASS; productionoffline BLOCKED_FLAG_FALSE |
 | OF5C04 | chặn-bán-hàng | Private/API/pathlookalike/malformed/crossorigin | Retryexact/welcome, khôngexternal/privatehref | Negativematrix/nativefailure; LOCAL_PASS |
 | OF5C05 | chặn-bán-hàng | Mount/click khistorage/network/history bị chặn | Không gọi/lưu/đổi history | Throwingsentinels/unchangedcache; LOCAL_PASS |
-| OF5C06 | chặn-bán-hàng | Installedworker/onlineprobe rồi offline |17publicentries,private/API/POST khôngcached/failoffline | NativeChrome; LOCAL_PASS |
-| OF5C07 | nặng |2tabA,registerB,đónglầnlượt,otherappcache | Bwaiting đến tabcuốiđóng; xóaA,giữB+other | NativeChrome; LOCAL_PASS |
-| OF5C08 | nặng | VI/EN/ZH×390/1440,Space/Tab/Enter |0overflow/error,44px,contrast>=4.5,pressedđúng |6PNG;5,4732500812:1; LOCAL_PASS |
-| OF5C09 | chặn-bán-hàng | ExactHEADCI/artifacts/merge/Webdeploy/runtime/publiclive | Mỗi cấp có bằng chứng riêng | PR882CI48761370353aFAIL/bSUCCESS;151historypinlocalRED1→DocumentConvert33GREEN;JS17/Py46/partition6;freshCI/releasePENDING |
+| OF5C06 | chặn-bán-hàng | Installedworker/onlineprobe rồi offline |17publicentries,private/API/POST khôngcached/failoffline | NativeChromeLOCAL_PASS; production BLOCKED_FLAG_FALSE |
+| OF5C07 | nặng |2tabA,registerB,đónglầnlượt,otherappcache | Bwaiting đến tabcuốiđóng; xóaA,giữB+other | NativeChromeLOCAL_PASS; production BLOCKED_FLAG_FALSE |
+| OF5C08 | nặng | VI/EN/ZH×390/1440,Space/Tab/Enter |0overflow/error,44px,contrast>=4.5,pressedđúng | Local6PNG+publicnotice6PNG/4checkpoint;5,4732500812:1; NOTICE_UI_PASS_ONLY |
+| OF5C09 | chặn-bán-hàng | ExactHEADCI/artifacts/merge/Webdeploy/runtime/publiclive | Mỗi cấp có bằng chứng riêng | PR882/318c29a9;PRCI48770825445+mainCI48779674694 SUCCESS4/4;deploy48779736077;474currentPNG/96historical;public3hash/noticePASS;fullproductionofflineBLOCKED |
