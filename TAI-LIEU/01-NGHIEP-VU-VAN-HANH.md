@@ -1,14 +1,15 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Mất mạng và quay lại trang `5c` — ứng viên ngày11/12/2026
+## Mất mạng và quay lại trang `5c` — đã phát hành, còn giới hạn ngày11/12/2026
 
-Trạng thái phát hành gần nhất đã đối chiếu là PR881/runtime
-`ad6bccf3a5982854bf8a546fb71885428c959a55`; PRCI48656848492 và
-mainCI48665348183 đủ4job, Webdeploy48665624099 thànhcông. Kiểm giao diện
-khách hàng sau đăng nhập production của5b vẫn chưa thực hiện, giữ ở bước6.
-Các đoạn “ứng viên5a/5b” cũ bên dưới là lịch sử, không thay mốc này.
+PR882 đã merge lúc2026-12-11T12:09:12Z (19:09:12 giờViệtNam), runtime
+`318c29a9115217ad5db4c8ff7db5ef3cb6940a39`. PRCI48770825445 và
+mainCI48779674694 SUCCESS4/4, Webdeploy48779736077 SUCCESS. Đã đối chiếu
+trackedsource sạch,10hash nguồn,health và Web/Bot/nginx active trênVPS.
+Chỉ Web được restart. Receipt: Issue689/comment7620347008.
+Các đoạn “ứng viên” cũ bên dưới là lịch sử, không thay mốc hiện hành.
 
-Ứng viên5c chỉ sửa hai tệp thông báo khi mất mạng:
+Bản5c chỉ sửa hai tệp thông báo khi mất mạng:
 `static/portal/offline.js` và một màu trong `offline.html`.
 Thông báo ưu tiên `lang=vi/en/zh` hợp lệ, rồi ngôn ngữ trình duyệt, rồi
 tiếng Việt. Đổi ngôn ngữ chỉ đổi thông báo và nút thử lại; không lưu
@@ -31,13 +32,24 @@ offline/SW thật,6ảnh VI/EN/ZH×390/1440,0lỗi trang/0tràn ngang. Nút ch�
 cao44px, tương phản từ3,7443 lên5,4733:1; bàn phím đổi lựa chọn đúng.
 Trang online trong phép kiểm là nội dung giả định tại localhost, không
 phải bằng chứng đăng nhập, VPS, cài PWA vào Windows hoặc LIVE production.
-CI/phát hành/live5c vẫn mở. Báo cáo:
+PRCI/mainCI/phát hành đã đạt.474PNG hiện hành được giải mã,96PNG lịch sử
+giữ riêng; không dùng ảnh lịch sử làm bằng chứng giao diện mới.
+Ba tệp public khớp bản merge; mở trực tiếp trang thông báo public đạt
+4checkpoint/6PNG VI/EN/ZH×390/1440. Đây chỉ là trang thông báo,
+**không phải bằng chứng ứng dụng production dùng được khi mất mạng**.
+Public status trả `data.flags.pwa_enabled=false`; cơ chế hiện hành sẽ
+gỡ worker/cache của ứng dụng. Không tự bật `WEBAPP_PWA_ENABLED`, sửa ENV
+hoặc bỏ guard để ép kiểm đạt. Luồng mất mạng production chưa nghiệm thu.
+5bAC7 trang khách hàng có đăng nhập production vẫn NOT_TESTED ở bước6.
+Báo cáo:
 `docs/reports/offline-pwa-5c-readiness-20261211.md`.
 
 SauCI đầu củaPR882, bổ sung riêng lớp kiểm lịch sử để hai tệp offline
 đã thay đổi không bị so trực tiếp với phiên bản cũ. Không đổi hành vi
 ứng dụng, chính sách cache hoặc bỏ giá trị kiểm chuẩn cũ. Localhistory
-JS17/Py46 và nguyên nhóm DocumentConvert33 đạt; freshCI/release/live còn mở.
+JS17/Py46 và nguyên nhóm DocumentConvert33 đạt; CI mới và phát hành sau đó
+đã chốt riêng như trên, không sửa kết quả FAIL củaCI đầu. Toàn mục tiêu
+vẫn mở; thứ tự tiếp là giải quyết bằng chứng/giới hạn5c→6→7a→7bcuối.
 
 ## Ứng viên Responsive & Accessibility `5a` — 10/12/2026 (đã kiểm cục bộ, chuẩn bị mở PR)
 

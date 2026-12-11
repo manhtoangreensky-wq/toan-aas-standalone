@@ -47,6 +47,16 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
+Mốc hiện hành11/12/2026 sau phát hành5c: PR882 đã merge lúc
+12:09:12Z, merge/runtime `318c29a9115217ad5db4c8ff7db5ef3cb6940a39`.
+PRCI48770825445 và mainCI48779674694 đều SUCCESS4/4; Webdeploy48779736077
+SUCCESS. Receipt duy nhất: Issue689/comment7620347008. Đã kiểm474PNG
+hiện hành, tách96PNG lịch sử; trang thông báo public có6PNG/4checkpoint
+VI/EN/ZH×390/1440. **Đây không phải nghiệm thu luồng mất mạng production**:
+`data.flags.pwa_enabled=false`; không tự đổi ENV hoặc bỏ guard gỡPWA.
+5bAC7 signedproduction và các phần6→7a→7b vẫn mở. Các phụ lục trước
+BUILD bên dưới giữ làm lịch sử, không thay mốc phát hành này.
+
 Phụ lục11/12/2026 trước BUILD5c: Owner yêu cầu tiếp tục và tự xử lý
 trong phạm vi.5b đã mergePR881/runtime`ad6bccf3`, PRCI48656848492 và
 mainCI48665348183 SUCCESS4/4, deploy48665624099 SUCCESS. Dependency5c
@@ -86,8 +96,8 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 4c / `AUTH-LIFECYCLE-4ABC` | `clearAllTransientFormDrafts()` + `synchronizeCustomerTransientDraftSession()` dọn sạch toàn bộ `transientFormDrafts` khi logout/đổi phiên A→B; đọc `/projects` lỗi/stale không báo "Đã lưu" | PR879(`3cdbb6a8`);live SHA `portal.js`+`integration.js` khớp;Chrome E2E `A->B` clean `/video/product` & `/projects` `500` `guarded`;Issue689/7584703563 | DEPLOYED; LIVE_BUNDLE_VERIFIED_20261210 |
 | 5a / Responsive + accessibility | Năm điểm thực đo đã phát hành trong `portal-theme.css` (`R218-5A`) | PR880; CI48558056630/48566846644 đủ4job; deploy48576311700; VPS HEADbf23f517, CSS7b97d5dc và3dịch vụactive đối chiếu lại; Issue689/comment7590606129 có570PNG/native/live scoped | DEPLOYED; SCOPED_LIVE_20261210 |
 | 5b / `ADMIN-CUSTOMER-LOCALE-5B` | PR881 nguồn/CI/artefact/release/runtime đã kiểm | PRCI48656848492/mainCI48665348183 đủ4job; deploy48665624099/runtimead6bccf3;474PNG hiện hành+96PNG lịch sử phân biệt;12native local không thay signed production | DEPLOYED; AC7_SIGNED_LIVE_OPEN_IN_STEP6 |
-| 5c / `OFFLINE-PWA-CONTINUITY-5C` | PR882firstCI(a)old151pinFAIL,(b)SUCCESS;history2recordleaf/hookexactproposalđãsửa,app0delta |61Node/17Python/native11/6PNGgiữ;historyJS17/Py46,DocumentConvert33,partition6,C0I0M0;oldpins/assertionsnguyên | CORRECTION_LOCAL_PASS; FRESH_CI_RELEASE_LIVE_OPEN; NOT_DEPLOYED |
-| 6 / Release/live | Các báo cáo local cần gắn bản hiện hành; gồm5b AC7 signed list/detail/dialog còn mở | Ghi riêng SHA merge/deploy/runtime, source, services, artifact và giao diện; chức năng bị khóa hoặc chưa chạy ghi rõ chưa kiểm | OPEN; 5B_AC7_MANDATORY |
+| 5c / `OFFLINE-PWA-CONTINUITY-5C` | PR882 đã phát hành; trang thông báo public đã kiểm; luồng mất mạng production bị tắt | PRCI48770825445/mainCI48779674694 SUCCESS4/4; deploy48779736077/runtime318c29a9;474PNG hiện hành+96lịch sử; public3hash/notice6PNG; native11checkpoint chỉlocalhost | DEPLOYED; NOTICE_UI_PASS; FULL_OFFLINE_BLOCKED_FLAG_FALSE; NOT_FULLY_ACCEPTED |
+| 6 / Release/live | Đối chiếu từng mục còn mở với bản hiện hành; gồm5b AC7 signed list/detail/dialog, giới hạnPWA và nghi vấn `/legal?lang=en` có tiêu đềVI | Ghi riêng SHA merge/deploy/runtime, source, services, artifact và giao diện; chức năng bị khóa hoặc chưa chạy ghi rõ chưa kiểm; không dùng fixture/hash thay signedLIVE | OPEN; 5B_AC7_MANDATORY; PUBLIC_LOCALE_RECHECK_REQUIRED |
 | 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
 | 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
 
@@ -148,6 +158,9 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 - [ ] Music accepted theo các nhóm đã xác nhận.
 - [ ] Generic accepted theo ba nhóm phụ thuộc.
 - [ ] Auth/lifecycle/responsive/accessibility/offline accepted theo checklist gốc.
+- [x] 5c PR882/PRCI/mainCI/Webdeploy/runtime và trang thông báo public có bằng chứng riêng.
+- [ ] 5c luồng mất mạng production: đang bị tắt; cần quyết định riêng về ENV/phạm vi nghiệm thu, không suy từ quyền sửa UI.
+- [ ] 5b AC7 list/detail/dialog có đăng nhập production, giữ ở bước6.
 - [ ] Rà giao diện VI/EN/ZH toàn phạm vi cuối; tên riêng được giữ.
 - [ ] Motion trên bản hiện hành được đo, sửa nếu có lỗi và nghiệm thu.
 - [ ] Checklist gốc/local/GitHub đã đối chiếu từng mục với bằng chứng.
