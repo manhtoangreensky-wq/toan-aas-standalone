@@ -28,6 +28,7 @@ verification:
   native_cleanup: Smoke/full ownedhosts exited and ports61842/51203 closed;6PNGdecoded.
   metadata: 286 identities preserved,4rows refreshed;32passed1WindowsPOSIXdeselected.
   provenance: Pending clean source commit.
+  ast_portability: Worker canonicalJSON oracle;42cases rerun33P9Fto42P0F onlocal3.14.5;CI3.11pending.
 failure_history:
   first_hook_group: Node30passed2failed and Py63passed2failed; Root spec placed hook too late.
   hook_correction: Worker moved import/call to5b;4abc restored BASE exact.
@@ -35,6 +36,7 @@ failure_history:
   sandbox_attempt: Route test timed out30s; noPASS; no remaining owned process before outside retry.
   native_context: R1 not executed; Root found transitive auth/DB import and corrected packet.
   native_bootstrap: R1A missed3publicbootstrapGETfixtures, Rootspecerror; no errorfilter relaxation.
+  ast_oracle: Root ast.dump version coupling corrected beforepush; no application change.
 worker_functional_failures: 0
 worker_footprint_failures: 1
 protected:

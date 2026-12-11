@@ -71,6 +71,13 @@ byteexact. ĐâylàSPEC_MISSINGcủaRoot,khôngtínhworkerfunctional failure.
 
 ## Trạng thái kiểm
 
+AmendmentIssue689/7624678672 trước push sửa oracleAST doRootkhóa
+`ast.dump`theoPython3.14máy,CI3.11khác. Antigravitychỉđổi1testmới:
+canonicalJSONgiữmọifield/empty/None,bỏchỉtype_paramsrỗng,khácrỗngFAIL.
+Giữ42case/scopechecks;chạylạiduyđúng42caseBASE33P9F→candidate42P0F.
+Khôngđổiứngdụng/history/native. Python3.11thực trênCIvẫn là gate,
+khôngnhậnPASSchỉtừsuyđoántínhtươngthích.
+
 - [x]CapsuleBASE33PASS/9FAIL→candidate42PASS/0FAIL,compileexit0.
 - [x]NhómNode32/32 vàPython65/65 sauhookR1A.
 - [x]Partition6/6,4RAMmutants mỗi biến thể5PASS/1FAIL/exit1.

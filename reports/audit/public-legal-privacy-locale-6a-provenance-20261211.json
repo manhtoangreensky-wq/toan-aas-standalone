@@ -93,6 +93,16 @@
       "terminal_exit": 0,
       "proposal_only": true,
       "worker_verification": "NOT_RUN"
+    },
+    {
+      "role": "ast-portability-r1a",
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "packet_sha256": "bb9ae2f4f8d4fc8ca9089c2dca9ba4ce01b59422e81408b53bafef04957973dd",
+      "output_sha256": "25c8f68d0e921ccd5956fe19b44c0a24ac9a94d62ebaed3329fecf797223f105",
+      "terminal_exit": 0,
+      "proposal_only": true,
+      "worker_verification": "NOT_RUN"
     }
   ],
   "source_files": [
@@ -134,7 +144,7 @@
     },
     {
       "file": "tests/test_public_legal_privacy_route_locale_6a.py",
-      "lf_sha256": "71a264fd1d6c11c8fa8d5c6a5e69ce4a52b41ef03805287687e6dcea716ca1fd"
+      "lf_sha256": "71b42a60f2827486cc57838a3f5828e5840ed1507e619a392d06832d3de16432"
     },
     {
       "file": "tests/fixtures/public-legal-privacy-locale-6a-history.json",
@@ -267,6 +277,15 @@
       "signed_production": "NOT_TESTED",
       "offline_production": "NOT_TESTED",
       "contrast_motion_full_accessibility": "NOT_TESTED"
+    },
+    "ast_portability": {
+      "local_python": "3.14.5",
+      "ci_python": "3.11",
+      "ci_execution": "PENDING",
+      "scheme": "Canonical JSON all AST fields; ignore only empty type_params, reject nonempty",
+      "baseline_handler_pin": "cf28027c6bed0aa2ac07155ff0660ec29730a0de3e042ddab2cb39b311e070f3",
+      "baseline_helper_pin": "1ca23974d3ce185e405991e0350c9a397471bfca613c43de6cc163adb38ffc59",
+      "report_sha256": "e3eb776625d45c82449d46fbf7b9a88f102ecad2df9661a21f37f1dd3c8c67a1"
     }
   },
   "history": [
@@ -299,6 +318,12 @@
       "classification": "ROOT_SPEC_MISSING_PUBLIC_BOOTSTRAP_FIXTURES",
       "report_sha256": "226d8139cb05eb1fe8d76b72b462bc8fe71d66b4f7f3a569b3059780303d4fef",
       "correction": "3syntheticGETfixtures; smoke/failfast; no errorfilter weakening"
+    },
+    {
+      "stage": "AST oracle portability",
+      "classification": "ROOT_ORACLE_VERSION_COUPLING",
+      "outcome": "Corrected before push; application unchanged; only42case oracle rerun33P9F→42P0F",
+      "ci_python311": "PENDING"
     }
   ],
   "protected": {

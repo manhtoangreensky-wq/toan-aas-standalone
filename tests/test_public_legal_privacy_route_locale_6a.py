@@ -6,6 +6,7 @@ import ast
 import asyncio
 import copy
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
@@ -17,14 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_PATH = ROOT / "app.py"
 SOURCE_TEXT = APP_PATH.read_text(encoding="utf-8")
 MODULE_AST = ast.parse(SOURCE_TEXT)
-
 EXPECTED_HANDLER_AST_SHA256 = (
-    "8962702523d9787701e2a4378c479fb61813705662bd7801510a721a8ca57b6b"
+    "cf28027c6bed0aa2ac07155ff0660ec29730a0de3e042ddab2cb39b311e070f3"
 )
 EXPECTED_ACCESS_HELPER_AST_SHA256 = (
-    "e029adf15c4bb01b74fc923218b6a4c874aad4963d1a5088f7a246d7737f9efb"
+    "1ca23974d3ce185e405991e0350c9a397471bfca613c43de6cc163adb38ffc59"
 )
-
 QUERY_CASES: tuple[tuple[str, str], ...] = (
     ("", "vi"),
     ("lang=", "vi"),
@@ -78,7 +77,6 @@ def _build_page_namespace() -> tuple[
     welcome_helper.decorator_list = []
     access_helper.decorator_list = []
     page_handler.decorator_list = []
-
     exec_module = ast.Module(
         body=[
             ast.ImportFrom(
@@ -111,7 +109,6 @@ def _build_page_namespace() -> tuple[
 
     def _unexpected_current_session(_request: Request) -> dict[str, Any]:
         raise AssertionError("public route must not read current_session")
-
     namespace: dict[str, Any] = {
         "Request": Request,
         "HTTPException": HTTPException,
@@ -225,6 +222,24 @@ def _is_in_final_if_chain(page_ast: ast.AsyncFunctionDef, target_if: ast.If) -> 
     return False
 
 
+def _canonical_ast_sha256(node: ast.AST) -> str:
+    def _canonical(value: Any) -> Any:
+        if isinstance(value, ast.AST):
+            result: dict[str, Any] = {"_type": type(value).__name__}
+            for name in value._fields:
+                if name == "type_params":
+                    assert not getattr(value, name)
+                    continue
+                result[name] = _canonical(getattr(value, name))
+            return result
+        return [_canonical(x) for x in value] if isinstance(value, list) else value
+
+    raw = json.dumps(
+        _canonical(node), ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 def test_page_handler_ast_outside_new_branch_matches_base() -> None:
     """Verify page AST outside the added /legal,/privacy elif matches base."""
     page_ast = _extract_top_level_def(ast.AsyncFunctionDef, "page")
@@ -240,13 +255,10 @@ def test_page_handler_ast_outside_new_branch_matches_base() -> None:
     assert _is_in_final_if_chain(page_ast, target_if)
     assert len(target_if.body) == 1
     assert _is_exact_access_locale_assign(target_if.body[0])
-
     # Splice only this elif while preserving any following orelse so extra
     # fallback branches fail the base AST hash check.
     parent.orelse = target_if.orelse
-    digest = hashlib.sha256(
-        ast.dump(page_ast, include_attributes=False).encode("utf-8")
-    ).hexdigest()
+    digest = _canonical_ast_sha256(page_ast)
     assert digest == EXPECTED_HANDLER_AST_SHA256
 
 
@@ -263,7 +275,5 @@ def test_public_access_locale_helper_ast_matches_base_without_docstring() -> Non
         and isinstance(first_stmt.value.value, str)
     )
     helper_ast.body = helper_ast.body[1:]
-    digest = hashlib.sha256(
-        ast.dump(helper_ast, include_attributes=False).encode("utf-8")
-    ).hexdigest()
+    digest = _canonical_ast_sha256(helper_ast)
     assert digest == EXPECTED_ACCESS_HELPER_AST_SHA256

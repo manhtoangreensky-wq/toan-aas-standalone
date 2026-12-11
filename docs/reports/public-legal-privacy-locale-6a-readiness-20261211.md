@@ -80,6 +80,14 @@ vẫnchưasửatrong6A,khôngchechúngtrongbáocáo.
 
 ## Cổng trước push
 
+OracleAST trước push được worker điều chỉnh theo amendment7624678672:
+máy3.14.5/CI3.11;khôngdùngcáchin`ast.dump`làmgiaoướchash.
+CanonicalJSONđủfield/empty/None,bỏchỉemptytype_params/nonemptyFAIL;
+42case và mọi guard giữ. Lượt mớiBASE33P9F→candidate42P0F,compile0.
+Chỉkiểmlạinhómđổioracle,giữnative/32/65/33vìapp/helperskhôngđổi.
+ActualPython3.11CIpending,khôngsuyPASS. Audit cậpnhật10workerreceipt
+vàhashnewtest,khôngxóalịchsửRootspecfailures.
+
 - [x] Reviewgroup/protectedcomparators:app2delta/4abcBASEexact/oldpinsheld.
 - [x] Nativeactualsourcefacade và ảnh/checkpoint/cleanup được kiểm.
 - [x] Operatingdocs/initialcomparison/Tester nguồn cập nhật đầy đủ.

@@ -53,6 +53,9 @@ vàCI/pháthành/publicLIVE vẫn là gate riêng.
 
 ## Giới hạn không được đánh tráo
 
+- TestASTchuyểncanonicalJSONđộc lậpcáchinPython3.14/3.11,trướcpush;
+  amendment7624678672,worker1newtest,42casegiữ và33P9F→42P0F đo lại.
+  CI3.11thực vẫnPENDING,khôngnhậnđãchạy3.11cụcbộ.
 - Browserfacade sẽ dùng actualpageAST+renderer vàsyntheticstatus/401,
   khôngfullASGI/signedapp/production/offline/contrast/motionproof.
 - 5cPWAproductiontắt và5bAC7signedNOT_TESTED vẫn mở.
