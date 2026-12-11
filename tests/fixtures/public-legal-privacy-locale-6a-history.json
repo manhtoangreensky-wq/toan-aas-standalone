@@ -1,0 +1,28 @@
+{
+  "spec_id": "PUBLIC-LEGAL-PRIVACY-LOCALE-6A",
+  "base_sha": "318c29a9115217ad5db4c8ff7db5ef3cb6940a39",
+  "files": {
+    "app.py": {
+      "before_lf_sha256": "76bbab99028ff420a17283a17be19571a4e7953854c4334feb06ea9a36e4970f",
+      "after_lf_sha256": "72585b4428cf5be27f949f4c84a174a18fb6073dab2c3c404c67126a6d57ae7b"
+    }
+  },
+  "records": [
+    {
+      "id": "public-page-locale-docstring",
+      "before": "This controls presentation for public account routes only.",
+      "after": "This controls presentation for reviewed public pages only.",
+      "file": "app.py",
+      "before_sha256": "44c7299706292d879a0ecb0e7e9454b07c710541f51187599c96297bcd72ba8e",
+      "after_sha256": "04e25a8cad7fdca7eaa314a7a8bae86ef390056493c03d30b3b99034ee55a29f"
+    },
+    {
+      "id": "public-legal-privacy-locale-handoff",
+      "before": "    elif normalized == \"/password-recovery\":\n        portal_interface_locale = _public_access_interface_locale(request)\n    return _attach_live_translate_studio(",
+      "after": "    elif normalized == \"/password-recovery\":\n        portal_interface_locale = _public_access_interface_locale(request)\n    elif normalized in {\"/legal\", \"/privacy\"}:\n        portal_interface_locale = _public_access_interface_locale(request)\n    return _attach_live_translate_studio(",
+      "file": "app.py",
+      "before_sha256": "d66d117ce44509b686260f87353ad4f4b5a17bb90bdcea95dd561e535c9ee598",
+      "after_sha256": "87aca58183ed2e776907f66d5fef4fff10d92216a51ca11c3757ebba215a4c66"
+    }
+  ]
+}

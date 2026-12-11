@@ -83,6 +83,10 @@ jobs:
         run: |
           node --test tests/pwa-offline-continuity-5c.test.mjs tests/pwa-offline-locale.test.mjs tests/auth-pwa-install-control.test.mjs tests/pwa-landing-install-placement.test.mjs tests/offline-pwa-continuity-5c-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_offline_pwa_continuity_5c_historical.py
+      - name: Public legal and privacy locale regressions
+        run: |
+          node --test tests/public-legal-privacy-locale-6a-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_public_legal_privacy_route_locale_6a.py tests/test_public_legal_privacy_locale_6a_historical.py
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh
