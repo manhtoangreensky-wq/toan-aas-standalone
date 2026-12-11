@@ -1,5 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Offline/PWA `5c` — đối chiếu ngày11/12/2026, chưa phát hành
+
+Nguồn đối chiếu: `docs/migration/PWA_ROLLOUT_VERSIONING_CONTRACT.md`
+(Purpose, Controlled worker lifecycle, Cache boundary) và nguồn BASE
+`ad6bccf3a5982854bf8a546fb71885428c959a55`.
+
+| Yêu cầu gốc / cơ chế BASE | Ứng viên5c đã đo | Giới hạn giữ nguyên |
+|---|---|---|
+| “public-shell availability contract only” | Worker thật trả thông báo khi năm trang công khai mất mạng; nút thử lại quay đúng trang | Không biến dữ liệu tài khoản thành dữ liệu dùng được offline |
+| BASE chọn chỉ ngôn ngữ trình duyệt | Ngôn ngữ URLvi/en/zh hợp lệ được ưu tiên;33ca ma trận và các ca fallback/legacy đã chạy | Không dịch tên/nội dung khách hoặc ghi preference |
+| BASE nút thử lại luôn `/welcome` | Giữ publicpath/query/hash và giá trị next; private/unsafe context vẫn `/welcome` | Không thay auth-return validator hoặc thực thi next trong trang offline |
+| “does not call skipWaiting(), clients.claim(), or reload” | Hai tab oldA giữBwaiting; đóng tab cuối thìBactive | Không ép chuyển bản trong lúc khách đang làm việc |
+| “no API cache ... dashboard, account, wallet ...” |17entry vỏ công khai, private/API/POST thất bại khi offline và cache không thêm mục | Không có quyền offline, quyền tài khoản hoặc chức năng provider mới |
+| Chữ trắng trên nền nút chọn `#0d9488` | Nativecontrast3,7443→5,4733:1 sau đúng một màu `#0f766e`;44px | Không thay bố cục, câu chữ, focus hoặc motion |
+
+Tài liệu cũ mô tả biên lưu dữ liệu đúng nhưng chưa chứng minh trải nghiệm
+chọn ngôn ngữ/thử lại. Không được diễn giải “PWA” thành mọi chức năng chạy
+khi mất mạng.61Node/17Python và native localhost là bằng chứng cục bộ;
+CI/release/runtime/publicLIVE5c, signed5bAC7 và các mục6→7a→7b vẫn mở.
+
 ## Responsive & Accessibility `5a` — đối chiếu trước PR, 10/12/2026
 
 Nguồn: `docs/superpowers/specs/2026-12-10-responsive-a11y-5a.md` và đo thực nghiệm Headless Chrome CDP trên `static/portal/portal-theme.css`.

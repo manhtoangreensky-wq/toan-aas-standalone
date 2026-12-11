@@ -1,5 +1,39 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mất mạng và quay lại trang `5c` — ứng viên ngày11/12/2026
+
+Trạng thái phát hành gần nhất đã đối chiếu là PR881/runtime
+`ad6bccf3a5982854bf8a546fb71885428c959a55`; PRCI48656848492 và
+mainCI48665348183 đủ4job, Webdeploy48665624099 thànhcông. Kiểm giao diện
+khách hàng sau đăng nhập production của5b vẫn chưa thực hiện, giữ ở bước6.
+Các đoạn “ứng viên5a/5b” cũ bên dưới là lịch sử, không thay mốc này.
+
+Ứng viên5c chỉ sửa hai tệp thông báo khi mất mạng:
+`static/portal/offline.js` và một màu trong `offline.html`.
+Thông báo ưu tiên `lang=vi/en/zh` hợp lệ, rồi ngôn ngữ trình duyệt, rồi
+tiếng Việt. Đổi ngôn ngữ chỉ đổi thông báo và nút thử lại; không lưu
+tùy chọn, gọi mạng, đổi lịch sử trang hoặc xử lý tài khoản.
+
+Thử lại giữ đúng một trong năm trang công khai `/welcome`, `/legal`,
+`/privacy`, `/login`, `/register`, cùng tham số và phần đánh dấu đang xem.
+Tham số `next` trên trang đăng nhập/đăng ký được giữ nguyên giá trị,
+không được thực thi hoặc tự nới điều kiện; máy chủ vẫn kiểm tra khi online.
+Ngữ cảnh thiếu, không hợp lệ hoặc trang riêng tư dùng đích an toàn `/welcome`.
+Không có JavaScript thì liên kết HTML vẫn là `/welcome`.
+
+Giữ nguyên chính sách chỉ lưu17tệp vỏ công khai. Trang riêng tư, API và
+yêu cầu ghi không được lưu hay thay bằng thông báo công khai. Bản cập nhật
+chờ các tab cũ đóng, không ép tải lại; chỉ xóa phần lưu tạm cũ của ứng dụng,
+không xóa phần do ứng dụng khác sở hữu.
+
+Đã kiểm cục bộ61Node/17Python; Chrome thật cài worker và dùng ba tệp
+offline/SW thật,6ảnh VI/EN/ZH×390/1440,0lỗi trang/0tràn ngang. Nút chọn
+cao44px, tương phản từ3,7443 lên5,4733:1; bàn phím đổi lựa chọn đúng.
+Trang online trong phép kiểm là nội dung giả định tại localhost, không
+phải bằng chứng đăng nhập, VPS, cài PWA vào Windows hoặc LIVE production.
+CI/phát hành/live5c vẫn mở. Báo cáo:
+`docs/reports/offline-pwa-5c-readiness-20261211.md`.
+
 ## Ứng viên Responsive & Accessibility `5a` — 10/12/2026 (đã kiểm cục bộ, chuẩn bị mở PR)
 
 Nhánh `codex/responsive-a11y-5a` tách từ `main` (`3cdbb6a8a86d644961468dcb860df3de16e443b6`), chỉ chỉnh `static/portal/portal-theme.css` (`+57/-0` dòng khối `R218-5A`) dựa trên đo đạc trực tiếp trong Headless Chrome CDP:

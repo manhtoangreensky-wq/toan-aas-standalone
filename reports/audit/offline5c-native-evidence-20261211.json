@@ -1,0 +1,224 @@
+{
+  "task": "OFFLINE-PWA-CONTINUITY-5C",
+  "base": "ad6bccf3a5982854bf8a546fb71885428c959a55",
+  "ok": true,
+  "source": {
+    "service-worker.js": "79fb7b6b676c8aaa277f5aed1165f815368161085063c9daa84f77a112ea0664",
+    "offline.js": "9a370ec1caa4dd773a36526dc44eb03ef26d54da069db232e06f8fb0ec902235",
+    "offline.html": "cf43d0e99906e664df2f59172dc7291baaed288033a0361e331ad26c69d7bc5a"
+  },
+  "browserVersion": "159.0.8154.58",
+  "reportSha256": "1b35e5ff947c9ba5bdb1e2f51d2890d33a65a484fdf49764d97bb82468051c02",
+  "fixtureLimit": "Real worker/assets; online pages are local no-store fixtures, not signed app/live",
+  "records": [
+    {
+      "name": "generation-A-controlled",
+      "ok": true
+    },
+    {
+      "name": "offline-legal",
+      "lang": "en",
+      "title": "TOAN AAS — You’re offline",
+      "href": "/legal?lang=en",
+      "url": "LOCAL_ORIGIN/legal?lang=en"
+    },
+    {
+      "name": "keyboard-and-pressed",
+      "ok": true
+    },
+    {
+      "name": "public-context",
+      "route": "/privacy?lang=zh#data",
+      "lang": "zh",
+      "href": "/privacy?lang=zh#data"
+    },
+    {
+      "name": "public-context",
+      "route": "/login?lang=en&next=%2Fvideo%2Fproduct%3Flang%3Den#start",
+      "lang": "en",
+      "href": "/login?lang=en&next=%2Fvideo%2Fproduct%3Flang%3Den#start"
+    },
+    {
+      "name": "public-context",
+      "route": "/register?lang=zh&next=%2Fprojects",
+      "lang": "zh",
+      "href": "/register?lang=zh&next=%2Fprojects"
+    },
+    {
+      "name": "actual-online-retry",
+      "url": "LOCAL_ORIGIN/register?lang=zh&next=%2Fprojects",
+      "ok": true
+    },
+    {
+      "name": "private-api-post-not-cached",
+      "probes": [
+        {
+          "url": "/dashboard?offline5c=1",
+          "success": false
+        },
+        {
+          "url": "/api/v1/projects/offline5c",
+          "success": false
+        },
+        {
+          "url": "/legal",
+          "success": false
+        }
+      ],
+      "cacheUnchanged": true
+    },
+    {
+      "name": "before-update-controls",
+      "first": "LOCAL_ORIGIN/service-worker.js?build=offline5c-A",
+      "second": "LOCAL_ORIGIN/service-worker.js?build=offline5c-A"
+    },
+    {
+      "name": "update-waiting-snapshot",
+      "active": "LOCAL_ORIGIN/service-worker.js?build=offline5c-A",
+      "waiting": "LOCAL_ORIGIN/service-worker.js?build=offline5c-B",
+      "controller": "LOCAL_ORIGIN/service-worker.js?build=offline5c-A",
+      "caches": [
+        "toan-aas-portal-shell-offline5c-A",
+        "offline5c-other-app",
+        "toan-aas-portal-shell-offline5c-B"
+      ]
+    },
+    {
+      "name": "two-tabs-natural-update",
+      "waiting": {
+        "active": "LOCAL_ORIGIN/service-worker.js?build=offline5c-A",
+        "waiting": "LOCAL_ORIGIN/service-worker.js?build=offline5c-B",
+        "controller": "LOCAL_ORIGIN/service-worker.js?build=offline5c-A",
+        "caches": [
+          "toan-aas-portal-shell-offline5c-A",
+          "offline5c-other-app",
+          "toan-aas-portal-shell-offline5c-B"
+        ]
+      },
+      "finalCaches": {
+        "offline5c-other-app": [
+          "LOCAL_ORIGIN/__other_app_sentinel"
+        ],
+        "toan-aas-portal-shell-offline5c-B": [
+          "LOCAL_ORIGIN/static/portal/portal-first-paint.css?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal.css?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal-theme.css?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal-theme.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal-feature-catalog-copy.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal-features.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal-i18n.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/portal-motion.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/integration.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/live-translate-studio.css?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/live-translate-studio.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/manifest.webmanifest?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/app-icon.svg?build=offline5c-B",
+          "LOCAL_ORIGIN/static/logo_ch%C3%ADnh_th%E1%BB%A9c.png?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/offline.js?build=offline5c-B",
+          "LOCAL_ORIGIN/static/portal/offline.html?build=offline5c-B"
+        ]
+      },
+      "otherAppPreserved": true,
+      "ok": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "offline-vi-390.png",
+      "sha256": "2f40cc5636826fce96fbb1b12e999a89d8f6ddac41a89dbdfbf3e10b4c203a6a",
+      "bytes": 17940,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "offline-vi-1440.png",
+      "sha256": "019354d3af147b66b3d48285f5c47e8d274c75a05bdc9947d3f81b1ae5430035",
+      "bytes": 23983,
+      "width": 1440,
+      "height": 844
+    },
+    {
+      "name": "offline-en-390.png",
+      "sha256": "2006f2108d14df4dcdc95f9eea263d13e53466452bb7e72f265a1c3a3b0ab951",
+      "bytes": 15820,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "offline-en-1440.png",
+      "sha256": "45b0aa51b0e653c32f44f61d1f6bc2ac5e8b2bd059fae263e526676cae4cc31d",
+      "bytes": 21602,
+      "width": 1440,
+      "height": 844
+    },
+    {
+      "name": "offline-zh-390.png",
+      "sha256": "74def9926a9c7ee5620b3c6af4ed6809cdb668e5d24a4446007bbd9e6545af9e",
+      "bytes": 21043,
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "offline-zh-1440.png",
+      "sha256": "93dc8016572aa5960df23a2959758b45b03c149166c3c13f18af252665b26e6e",
+      "bytes": 27665,
+      "width": 1440,
+      "height": 844
+    }
+  ],
+  "readability": {
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(15, 118, 110)",
+    "height": 44,
+    "selectedContrast": 5.473250081210842
+  },
+  "initialCaches": {
+    "toan-aas-portal-shell-offline5c-A": [
+      "LOCAL_ORIGIN/static/portal/portal-first-paint.css?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal.css?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal-theme.css?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal-theme.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal-feature-catalog-copy.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal-features.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal-i18n.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/portal-motion.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/integration.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/live-translate-studio.css?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/live-translate-studio.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/manifest.webmanifest?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/app-icon.svg?build=offline5c-A",
+      "LOCAL_ORIGIN/static/logo_ch%C3%ADnh_th%E1%BB%A9c.png?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/offline.js?build=offline5c-A",
+      "LOCAL_ORIGIN/static/portal/offline.html?build=offline5c-A"
+    ]
+  },
+  "errors": [],
+  "expectedOfflineNetworkFailures": [
+    {
+      "phase": "offline-private",
+      "url": "LOCAL_ORIGIN/dashboard?offline5c=1",
+      "reason": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "phase": "offline-private",
+      "url": "LOCAL_ORIGIN/api/v1/projects/offline5c",
+      "reason": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "phase": "offline-private",
+      "url": "LOCAL_ORIGIN/legal",
+      "reason": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "phase": "offline-private",
+      "url": "LOCAL_ORIGIN/dashboard?offline5c=1",
+      "reason": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "productionLive": "NOT_TESTED",
+  "providerCalls": 0,
+  "walletMutations": 0,
+  "productionDataWrites": 0
+}

@@ -2708,4 +2708,22 @@ Sửa case tại bảng nguồn này trước; local đạt không thay bằng c
 | AD5B-LAYOUT | nặng | List/detail/create/ban/unban ở390/1440, sáng/tối,3ngôn ngữ | Không tràn; input mobile≥16px; nhãn/ID không lỗi; Tab hoạt động | Mounted61view0targetfailure;2keyboardcase. Shell không chứng minh actualclose; native kiểm riêng |
 | AD5B-HERO | vừa | Xem dòng đầu trang list và fallback trong3ngôn ngữ | Không còn ADMIN ERP; không sửa hero dùng chung | HeroRED1→GREEN1;finalnative12list/detailđúngsection |
 | AD5B-CI | nặng | Chạy bộ kiểm mới trong pipeline giữ nguyên172lệnh/4job | Bước5b bắt buộc; không skip; gate cũ vẫn bắt đổi command | Partition6Node; remove/skipnewstep hoặc đổioldcommand đềuRED;9Node/2Pyfileđãđăngký sauR2 |
-| AD5B-RELEASE | chặn-bán-hàng | ExactHEAD→PR→CI/artifacts→merge→VPS→đọc giao diện | Nguồn/runtime/assets khớp; dịch vụactive; scopedlive có chứng cứ riêng | PENDING; chưa commit/push/PR/merge/deploy5b |
+| AD5B-RELEASE | chặn-bán-hàng | ExactHEAD→PR→CI/artifacts→merge→VPS→đọc giao diện | Nguồn/runtime/assets khớp; dịch vụactive; scopedlive có chứng cứ riêng | PR881/runtimead6bccf3,CI48656848492+48665348183/4job,deploy48665624099; signedproductionAC7 NOT_TESTED giữstep6; Issue689/7594600750 |
+
+## OFFLINE-PWA-CONTINUITY-5C — mất mạng và quay lại đúng trang
+
+Phiên nguồn: [OFFLINE-PWA-CONTINUITY-5C](PHIEN-OFFLINE-PWA-5C-20261211.md).
+Tracker duy nhấtIssue689; BASE`ad6bccf3`; sửa case ở nguồn này trước.
+Nativeonlinepage là fixturelocalhost; không thay bằng chứngsigned/LIVE.
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+| OF5C01 | nặng | URLvi/en/zh khác browser | Ngôn ngữ URL hợp lệ được ưu tiên | ActualsourceVM/native; LOCAL_PASS |
+| OF5C02 | nặng | Không hỗ trợ/thiếu lang, browser hoặc URLglobal | Browserbase/vi fallback, không throw |33literal matrix+legacy; LOCAL_PASS |
+| OF5C03 | nặng | Login/register/next/hash/duplicatequery; thử lạionline | Giữpubliccontext/opaque next, chỉđổilang | DOM/nativeclick đúngroute; LOCAL_PASS |
+| OF5C04 | chặn-bán-hàng | Private/API/pathlookalike/malformed/crossorigin | Retryexact/welcome, khôngexternal/privatehref | Negativematrix/nativefailure; LOCAL_PASS |
+| OF5C05 | chặn-bán-hàng | Mount/click khistorage/network/history bị chặn | Không gọi/lưu/đổi history | Throwingsentinels/unchangedcache; LOCAL_PASS |
+| OF5C06 | chặn-bán-hàng | Installedworker/onlineprobe rồi offline |17publicentries,private/API/POST khôngcached/failoffline | NativeChrome; LOCAL_PASS |
+| OF5C07 | nặng |2tabA,registerB,đónglầnlượt,otherappcache | Bwaiting đến tabcuốiđóng; xóaA,giữB+other | NativeChrome; LOCAL_PASS |
+| OF5C08 | nặng | VI/EN/ZH×390/1440,Space/Tab/Enter |0overflow/error,44px,contrast>=4.5,pressedđúng |6PNG;5,4732500812:1; LOCAL_PASS |
+| OF5C09 | chặn-bán-hàng | ExactHEADCI/artifacts/merge/Webdeploy/runtime/publiclive | Mỗi cấp có bằng chứng riêng | PENDING;khôngticktừlocalPASS |

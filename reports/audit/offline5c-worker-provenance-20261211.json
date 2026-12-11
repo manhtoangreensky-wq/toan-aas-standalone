@@ -1,0 +1,98 @@
+{
+  "task": "OFFLINE-PWA-CONTINUITY-5C",
+  "base": "ad6bccf3a5982854bf8a546fb71885428c959a55",
+  "roles": [
+    {
+      "role": "app",
+      "round": 1,
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "conversationId": "c08605c1-fa16-4a26-8b44-bae99802cb6c",
+      "resultSha256": "6372316df6fad0f19b9a11aa79d11a40393bb3b5f246b57b88ab34fb6f222dfc",
+      "packetSha256": "1638f51f26189c449cc8174253feb74010dc6c2bc23e1f62e626c287a5d64244",
+      "patchSha256": "4004b41b297f14eff6276d0c67f6e24fd5d24c12e0d9a1dc13038c43c5a02f51",
+      "files": [
+        "static/portal/offline.js"
+      ],
+      "verification": "NOT_RUN_BY_WORKER",
+      "checkoutWrites": false,
+      "rootExactTransfer": true
+    },
+    {
+      "role": "domtest",
+      "round": 1,
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "conversationId": "ecf5f8eb-fcb0-4454-b979-3d39342cc42b",
+      "resultSha256": "2d5bd66e744f8bce1e29f2dc2f244315e2cc249089a1cafac2a3132e4e096f83",
+      "packetSha256": "0bdf0c8fa2b9d6749e978432c92a463d54279778652ead6e1efee88908640f36",
+      "patchSha256": "e60b5554f2e73c177f7a257786de0391c0bbff1c0ae76fc8b5a58147e7b37170",
+      "files": [
+        "tests/pwa-offline-continuity-5c.test.mjs"
+      ],
+      "verification": "NOT_RUN_BY_WORKER",
+      "checkoutWrites": false,
+      "rootExactTransfer": true
+    },
+    {
+      "role": "ci",
+      "round": 1,
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "conversationId": "004521e1-129d-4112-8623-2d0b0158a09d",
+      "resultSha256": "ca73171cc4d2b084069676e80699777699063a7b4388c0b188039d6cf322ed2c",
+      "packetSha256": "2b60732430715a80abf5509322c6df1c5a733a3d05f8b96c35c9d44875afab1b",
+      "patchSha256": "3c3762c3bbcde4f04bb7f736baddca1c8d6514d4dbe1fa3611bedcf6b3451263",
+      "files": [
+        ".github/workflows/webapp-quality.yml",
+        "tests/webapp-presentation-partition.test.mjs"
+      ],
+      "verification": "NOT_RUN_BY_WORKER",
+      "checkoutWrites": false,
+      "rootExactTransfer": true
+    },
+    {
+      "role": "readability",
+      "round": 1,
+      "model": "gemini-4-hydrogen-xhigh",
+      "effort": "xhigh",
+      "conversationId": "f8f5f937-2828-4429-8746-b182ae3f0260",
+      "resultSha256": "afde85814c90a9b04d07de8a293679e0572a7c55df0ddbc8de382c6c146df3d9",
+      "packetSha256": "6cb20fbe8e7f8ce9a5189a1505353403318fa6c39a778cad5b632bd3b1c5003a",
+      "patchSha256": "4cf1e62029dc378ad0173713e4c544401801c70164a1760015149da6fe2f0b08",
+      "files": [
+        "static/portal/offline.html"
+      ],
+      "verification": "NOT_RUN_BY_WORKER",
+      "checkoutWrites": false,
+      "rootExactTransfer": true
+    }
+  ],
+  "fileHashesLf": {
+    "static/portal/offline.js": "07907d0b54f4f2c3eb4af98a9beeaefdca60e666bf22d57bf224ea01b17c0bd2",
+    "tests/pwa-offline-continuity-5c.test.mjs": "c1b9b326e79a8b27b45ed8a2a5ac494f000bcf4520d417bf50fba8e44dcea64a",
+    ".github/workflows/webapp-quality.yml": "3ebabfddf0f7007d953cdb6077256fd185ecc084edfbdd03e99ed79bf56a1385",
+    "tests/webapp-presentation-partition.test.mjs": "db8c5199f052a4b8d49bd31c46bc04444460bd8a8ace274ab943fd03cd0f1cb7",
+    "static/portal/offline.html": "0ae3e0038565c4ceafd53e8260ec876f50a80b3b0543407f89d100a0753a9a35"
+  },
+  "protectedHashesLf": {
+    "static/portal/service-worker.js": "2476cd117ff20b9a80673ea9c27f7c426f0d4d730cce59310433f5e04141215b",
+    "static/portal/manifest.webmanifest": "5979d0fe06fa2d5d55e09c3097bddf5cb15c3ff21a00ef2dc6955d242b748fa2",
+    "static/portal/portal.js": "8a584431aa3885520a92273c2cb071b92345648c5e106d1e6a20cc76d6719a6f",
+    "static/portal/integration.js": "8f7a35ae4f1da0c5b37818cb443c0735453ebfea8b6aad4ac4375b860c60773f",
+    "static/portal/portal-theme.css": "7b97d5dc87d0de24f19eeda580d91c4edf010e4506cd391fa8e7bdaf30a82dd9",
+    "static/portal/portal-motion.js": "2bd037f2b06e3a98196e4c5776497298953dbddb4ec38fcf275a19457238db90",
+    "static/portal/portal-auth.js": "4691616acfc75da4d416f01f780882203090bee9482069cb1108cd27e38069e1",
+    "copyfast_auth.py": "190ede15962db96813f745f615faaeb99a88bd7c3dc4459c093a1379d7d4d2f5",
+    "app.py": "76bbab99028ff420a17283a17be19571a4e7953854c4334feb06ea9a36e4970f",
+    ".github/workflows/deploy-vps.yml": "164f5401cfe133eddf0e7a65c5717a3ecfb3693b9e6d340107fa934cc0302fb2",
+    "scripts/ci/presentation-a.sh": "7f4c5b09e90c70ceb1ddc289bd40f75925074e38ed1aaa410d6346ac37694b2c",
+    "scripts/ci/presentation-b.sh": "3bbe08aadf7c1f9ea8b0435dc75515fdaa34f887ea57485c32fc1ef384883166"
+  },
+  "appFilesChanged": 2,
+  "substantiveWorkerFailures": 0,
+  "providerCalls": 0,
+  "walletMutations": 0,
+  "productionDataWrites": 0,
+  "rootImplementedApp": false
+}
