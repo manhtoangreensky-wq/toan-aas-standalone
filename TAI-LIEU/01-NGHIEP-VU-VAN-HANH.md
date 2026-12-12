@@ -1,6 +1,22 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Hiện trạng 12/12/2026 — 6C1 đã phát hành, C05-D02 đang chuẩn bị
+## Hiện trạng 12/12/2026 — C05 đã phát hành, C06 đã kiểm cục bộ
+
+Web đang chạy PR887 tại `9996727e44e584452c67b3f90b5e3af7cd4a9d2e`:
+PRCI48984140992/mainCI48989812699 đều4/4, Web-onlydeploy48994760688
+SUCCESS. Sáu source vật lý/bảy asset, Web/nginx/health khớp release;
+signedUIoutput chưa kiểm, không suy từ hash. Báo cáo:
+`docs/reports/voice-logout-currentness-c05-d02-release-20261212.md`.
+
+Ứng viênC06 `8a503e28` sửa mở lại bản nháp bị mất nội dung sau hydrate.
+594kiểm tra hữu hạn đạt; nativeVI390 singleResume và haiResumeA/B
+giữ nhápB sau phản hồiA muộn đều đạt. Không ghi production hoặc đổi
+quyền/backend/API, Bot/provider/ví/PayOS. Chưa phát hànhC06.
+Câu thông báo kỹ thuật vẫn được giữ để sửa riêng trongC12; không nhận
+giao diện đã sạch chữ. Mọi phạm vi/giới hạn nằm trong
+`docs/reports/workspace-draft-stable-resume-c06-readiness-20261212.md`.
+
+## Lịch sử trước PR887 — 6C1 đã phát hành, C05-D02 đang chuẩn bị
 
 Web đang chạy PR886 tại `bdda71d7da4cdad7f1d2583e1e73f63e42ebc548`:
 mainCI48969285116 đủ4/4, Web-only deploy48973727188 SUCCESS,

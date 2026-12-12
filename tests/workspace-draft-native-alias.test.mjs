@@ -32,7 +32,13 @@ function extractUniqueSlice(source, label, startMarker, endMarker) {
   return source.slice(startIdx, endIdx);
 }
 
-function createRuntime({ catalog, apiEnvelope = null, restoreReturn = true }) {
+function createRuntime({
+  catalog,
+  apiEnvelope = null,
+  restoreReturn = true,
+  session = { authenticated: true, email: "alias-user@example.com", csrfToken: "alias-csrf-token" },
+  initialPath = "/",
+}) {
   const source = fs.readFileSync(INTEGRATION_PATH, "utf8");
   const featureMapBlock = extractUniqueSlice(source, "FEATURE_BY_PATH", ...ANCHORS.featureMap);
   const helperBlock = extractUniqueSlice(source, "workspaceDraftFeatureForRoute", ...ANCHORS.helper);
@@ -45,17 +51,26 @@ function createRuntime({ catalog, apiEnvelope = null, restoreReturn = true }) {
   const mergeCalls = [];
   const toastCalls = [];
   let hydrateCalls = 0;
+  let currentPath = initialPath;
+  const currentSession = { ...session };
+  const location = { pathname: initialPath };
 
   const sandbox = {
-    base: () => ({ catalog }),
+    workspaceDraftResumeRequestEpoch: 0,
+    portalHydrationEpoch: 0,
+    workspaceDraftSessionEpoch: 0,
+    canonicalSessionEpoch: 0,
+    base: () => ({ catalog, session: { ...currentSession }, path: currentPath }),
     api: async (requestPath) => {
       apiCalls.push(requestPath);
       return apiEnvelope;
     },
     window: {
+      location,
       history: {
         pushState(state, unused, url) {
           pushStateCalls.push([state, unused, url]);
+          location.pathname = typeof url === "string" ? url.split(/[?#]/)[0] : "";
         },
       },
       TOANAASPortal: {
@@ -65,8 +80,17 @@ function createRuntime({ catalog, apiEnvelope = null, restoreReturn = true }) {
         },
       },
     },
-    merge: (patch) => { mergeCalls.push(patch); },
-    hydrate: async () => { hydrateCalls += 1; },
+    merge: (patch) => {
+      mergeCalls.push(patch);
+      if (patch && typeof patch.path === "string") currentPath = patch.path;
+    },
+    // Focused alias fixture stub only; real physical hydrate proof comes from separate 72 checks.
+    hydrate: async () => {
+      hydrateCalls += 1;
+      sandbox.portalHydrationEpoch += 1;
+      sandbox.workspaceDraftSessionEpoch += 1;
+      sandbox.canonicalSessionEpoch += 1;
+    },
     toast: (message) => { toastCalls.push(message); },
   };
 
@@ -95,21 +119,41 @@ function createRuntime({ catalog, apiEnvelope = null, restoreReturn = true }) {
   };
 }
 
+function assertFrozenInputExact(actual, expected) {
+  assert.ok(actual !== null && typeof actual === "object" && !Array.isArray(actual));
+  assert.ok(Object.isFrozen(actual));
+  assert.notStrictEqual(actual, expected);
+  assert.deepStrictEqual(Object.getOwnPropertySymbols(actual), []);
+  const expectedKeys = Object.keys(expected);
+  assert.deepStrictEqual(Object.getOwnPropertyNames(actual), expectedKeys);
+  assert.deepStrictEqual(Object.keys(actual), expectedKeys);
+  const plainCopy = {};
+  for (const key of expectedKeys) {
+    assert.strictEqual(actual[key], expected[key]);
+    Object.defineProperty(plainCopy, key, { value: actual[key], enumerable: true, writable: true, configurable: true });
+  }
+  assert.deepStrictEqual(plainCopy, expected);
+}
+
 function assertResumeSuccess(rt, expectedRoute, expectedInput) {
   assert.deepStrictEqual(rt.apiCalls, [`/workspace/drafts/${DRAFT_ID}`]);
-  assert.strictEqual(rt.restoreCalls.length, 1);
-  assert.strictEqual(rt.restoreCalls[0].route, expectedRoute);
-  assert.strictEqual(rt.restoreCalls[0].input, expectedInput);
-  assert.strictEqual(rt.restoreCalls[0].id, DRAFT_ID);
+  assert.strictEqual(rt.restoreCalls.length, 2);
+  for (const call of rt.restoreCalls) {
+    assert.strictEqual(call.route, expectedRoute);
+    assertFrozenInputExact(call.input, expectedInput);
+    assert.strictEqual(call.id, DRAFT_ID);
+  }
   assert.strictEqual(rt.pushStateCalls.length, 1);
   assert.ok(rt.pushStateCalls[0][0] && typeof rt.pushStateCalls[0][0] === "object" && !Array.isArray(rt.pushStateCalls[0][0]));
   assert.strictEqual(Object.keys(rt.pushStateCalls[0][0]).length, 0);
   assert.strictEqual(rt.pushStateCalls[0][1], "");
   assert.strictEqual(rt.pushStateCalls[0][2], expectedRoute);
-  assert.strictEqual(rt.mergeCalls.length, 1);
-  assert.strictEqual(rt.mergeCalls[0].path, expectedRoute);
-  assert.strictEqual(rt.mergeCalls[0].title, "TOAN AAS");
-  assert.strictEqual(Object.keys(rt.mergeCalls[0]).length, 2);
+  assert.strictEqual(rt.mergeCalls.length, 2);
+  for (const patch of rt.mergeCalls) {
+    assert.strictEqual(patch.path, expectedRoute);
+    assert.strictEqual(patch.title, "TOAN AAS");
+    assert.strictEqual(Object.keys(patch).length, 2);
+  }
   assert.strictEqual(rt.getHydrateCalls(), 1);
   assert.strictEqual(rt.toastCalls.length, 1);
   assert.strictEqual(typeof rt.toastCalls[0], "string");
@@ -135,13 +179,16 @@ function makeDraftEnvelope(spec) {
 }
 
 async function runResumeSuccessCase(featureKey, itemRoute, input, expectedRoute) {
+  const originalInput = { ...input };
   const { catalog } = makePublicCatalog();
   const rt = createRuntime({
     catalog,
     apiEnvelope: makeDraftEnvelope({ id: DRAFT_ID, featureKey, route: itemRoute, input }),
   });
   await rt.runResume("workspace-draft-resume", { workspaceDraftId: DRAFT_ID });
-  assertResumeSuccess(rt, expectedRoute, input);
+  assertResumeSuccess(rt, expectedRoute, originalInput);
+  assert.deepStrictEqual(input, originalInput);
+  assert.strictEqual(Object.isFrozen(input), false);
 }
 
 const isVmError = (err) =>
@@ -268,6 +315,7 @@ test("14. resume rejects missing item with no restore/navigation/hydration", asy
 test("15. resume rejects when restore boundary returns false before history/merge/hydrate/toast", async () => {
   const { catalog } = makePublicCatalog();
   const input = { script: "Không khôi phục" };
+  const originalInput = { ...input };
   const rt = createRuntime({
     catalog,
     apiEnvelope: makeDraftEnvelope({ id: DRAFT_ID, featureKey: "voice_tts", route: "/voice/create", input }),
@@ -275,6 +323,8 @@ test("15. resume rejects when restore boundary returns false before history/merg
   });
   await assert.rejects(() => rt.runResume("workspace-draft-resume", { workspaceDraftId: DRAFT_ID }), isVmError);
   assertNoResumeSideEffects(rt, 1);
-  assert.strictEqual(rt.restoreCalls[0].input, input);
+  assertFrozenInputExact(rt.restoreCalls[0].input, originalInput);
   assert.strictEqual(rt.restoreCalls[0].id, DRAFT_ID);
+  assert.deepStrictEqual(input, originalInput);
+  assert.strictEqual(Object.isFrozen(input), false);
 });

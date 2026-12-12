@@ -631,6 +631,7 @@
   let adminCustomerDirectoryDetailHydrationEpoch = 0;
   let workspaceDraftSessionEpoch = 0;
   let workspaceDraftHydrationEpoch = 0;
+  let workspaceDraftResumeRequestEpoch = 0;
   // Telegram linking and the PayOS entry metadata are signed account state.
   // Their reads are still Web-only projections and must not survive a route
   // change, sign-out or account switch.
@@ -38327,22 +38328,235 @@
         return;
       }
       if (action === "workspace-draft-resume") {
-        const draftId = String(detail.workspaceDraftId || "").trim();
+        const resumeEpoch = ++workspaceDraftResumeRequestEpoch;
+        const draftId = String((detail && detail.workspaceDraftId) || "").trim();
         if (!validWorkspaceDraftId(draftId)) throw new Error("Mã bản nháp không hợp lệ.");
-        const result = await api(`/workspace/drafts/${encodeURIComponent(draftId)}`);
-        const item = result.data && result.data.item && typeof result.data.item === "object" ? result.data.item : null;
-        const feature = item && workspaceDraftFeatureForRoute(item.route);
-        if (!item || !feature || String(feature.key || "") !== String(item.feature_key || "")) throw new Error("Bản nháp không còn khớp workflow Web đã đăng ký.");
-        const restoreRoute = item.route === "/voice/create" && feature.key === "voice_tts" ? "/voice/tts" : item.route;
-        const restored = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
-          ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, item.input, item.id)
-          : false;
-        if (!restored) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
-        window.history.pushState({}, "", restoreRoute);
-        merge({ path: restoreRoute, title: "TOAN AAS" });
-        await hydrate();
-        toast("Đã đưa brief Web trở lại form. Tệp, upload, quote và lựa chọn canonical cần được chọn/kiểm tra lại.");
-        return;
+
+        const readIdentitySnapshot = () => {
+          const current = base();
+          const session = current.session && typeof current.session === "object" ? current.session : {};
+          return {
+            authenticated: Boolean(session.authenticated),
+            email: typeof session.email === "string" ? session.email : "",
+            csrfToken: typeof session.csrfToken === "string" ? session.csrfToken : ""
+          };
+        };
+        const sameIdentitySnapshot = (left, right) => (
+          left.authenticated === right.authenticated
+          && left.email === right.email
+          && left.csrfToken === right.csrfToken
+        );
+        const readContextPath = () => {
+          const current = base();
+          return typeof current.path === "string" ? current.path : "";
+        };
+        const readLocationPath = () => (
+          typeof window.location.pathname === "string" ? window.location.pathname : ""
+        );
+
+        const entryPortalEpoch = portalHydrationEpoch;
+        const entryWorkspaceSessionEpoch = workspaceDraftSessionEpoch;
+        const entryCanonicalEpoch = canonicalSessionEpoch;
+        const entryIdentity = readIdentitySnapshot();
+        const entryContextPath = readContextPath();
+        const entryLocationPath = readLocationPath();
+
+        const isOriginOwned = () => (
+          resumeEpoch === workspaceDraftResumeRequestEpoch
+          && portalHydrationEpoch === entryPortalEpoch
+          && workspaceDraftSessionEpoch === entryWorkspaceSessionEpoch
+          && canonicalSessionEpoch === entryCanonicalEpoch
+          && sameIdentitySnapshot(entryIdentity, readIdentitySnapshot())
+          && readContextPath() === entryContextPath
+          && readLocationPath() === entryLocationPath
+        );
+
+        let phase = "origin";
+        let expectedPortalEpoch = entryPortalEpoch;
+        let expectedWorkspaceSessionEpoch = entryWorkspaceSessionEpoch;
+        let expectedCanonicalEpoch = entryCanonicalEpoch;
+        let expectedErrorPortalEpoch = entryPortalEpoch;
+        let expectedErrorWorkspaceSessionEpoch = entryWorkspaceSessionEpoch;
+        let expectedErrorCanonicalEpoch = entryCanonicalEpoch;
+        let hydrateInvocationValid = false;
+        let destinationRoute = "";
+        let snapshotItemRoute = "";
+        let snapshotFeatureKey = "";
+        let destinationFormEdited = false;
+        let listenerAttached = false;
+
+        const isDestinationRouteAndSessionOwned = () => (
+          resumeEpoch === workspaceDraftResumeRequestEpoch
+          && sameIdentitySnapshot(entryIdentity, readIdentitySnapshot())
+          && readContextPath() === destinationRoute
+          && readLocationPath() === destinationRoute
+        );
+        const isPostHydrateOwned = () => {
+          if (
+            !isDestinationRouteAndSessionOwned()
+            || portalHydrationEpoch !== expectedPortalEpoch
+            || workspaceDraftSessionEpoch !== expectedWorkspaceSessionEpoch
+            || canonicalSessionEpoch !== expectedCanonicalEpoch
+          ) return false;
+          const postIdentity = readIdentitySnapshot();
+          if (!postIdentity.authenticated) return false;
+          const postFeature = workspaceDraftFeatureForRoute(snapshotItemRoute);
+          return Boolean(postFeature && String(postFeature.key || "") === snapshotFeatureKey);
+        };
+        const isCurrentForError = () => {
+          if (phase === "origin") return isOriginOwned();
+          if (phase === "location_pushed") {
+            return (
+              resumeEpoch === workspaceDraftResumeRequestEpoch
+              && portalHydrationEpoch === entryPortalEpoch
+              && workspaceDraftSessionEpoch === entryWorkspaceSessionEpoch
+              && canonicalSessionEpoch === entryCanonicalEpoch
+              && sameIdentitySnapshot(entryIdentity, readIdentitySnapshot())
+              && readLocationPath() === destinationRoute
+              && (readContextPath() === entryContextPath || readContextPath() === destinationRoute)
+            );
+          }
+          if (phase === "navigated") {
+            return (
+              isDestinationRouteAndSessionOwned()
+              && portalHydrationEpoch === entryPortalEpoch
+              && workspaceDraftSessionEpoch === entryWorkspaceSessionEpoch
+              && canonicalSessionEpoch === entryCanonicalEpoch
+            );
+          }
+          return (
+            hydrateInvocationValid
+            && isDestinationRouteAndSessionOwned()
+            && portalHydrationEpoch === expectedErrorPortalEpoch
+            && workspaceDraftSessionEpoch === expectedErrorWorkspaceSessionEpoch
+            && canonicalSessionEpoch === expectedErrorCanonicalEpoch
+          );
+        };
+
+        const onDestinationFormEdit = (event) => {
+          if (destinationFormEdited || !destinationRoute) return;
+          const target = event && event.target;
+          const form = target && typeof target.closest === "function" ? target.closest("form") : null;
+          if (!form || typeof form.getAttribute !== "function") return;
+          if (form.getAttribute("data-portal-route") !== destinationRoute) return;
+          if (!isDestinationRouteAndSessionOwned()) return;
+          const validPortalEpoch = portalHydrationEpoch === entryPortalEpoch || portalHydrationEpoch === expectedPortalEpoch;
+          const validWorkspaceEpoch = workspaceDraftSessionEpoch === entryWorkspaceSessionEpoch || workspaceDraftSessionEpoch === expectedWorkspaceSessionEpoch;
+          const validCanonicalEpoch = canonicalSessionEpoch === entryCanonicalEpoch || canonicalSessionEpoch === expectedCanonicalEpoch;
+          if (!validPortalEpoch || !validWorkspaceEpoch || !validCanonicalEpoch) return;
+          destinationFormEdited = true;
+        };
+
+        try {
+          const result = await api(`/workspace/drafts/${encodeURIComponent(draftId)}`);
+          if (!isOriginOwned()) return;
+
+          const rawItem = result && typeof result === "object" && result.data && typeof result.data === "object" && result.data.item && typeof result.data.item === "object" && !Array.isArray(result.data.item)
+            ? result.data.item
+            : null;
+          const itemId = rawItem && typeof rawItem.id === "string" ? rawItem.id : "";
+          const itemRoute = rawItem && typeof rawItem.route === "string" ? rawItem.route : "";
+          const itemFeatureKey = rawItem && typeof rawItem.feature_key === "string" ? rawItem.feature_key : "";
+          const validRoute = /^\/(?!\/)[^\s?#]*$/.test(itemRoute) && itemRoute !== "/" && !itemRoute.endsWith("/") && !/\/\.\.?(\/|$)/.test(itemRoute);
+          const feature = rawItem && validRoute ? workspaceDraftFeatureForRoute(itemRoute) : null;
+          if (!rawItem || itemId !== draftId || !feature || !itemFeatureKey || String(feature.key || "") !== itemFeatureKey) {
+            throw new Error("Bản nháp không còn khớp workflow Web đã đăng ký.");
+          }
+
+          const restoreRoute = itemRoute === "/voice/create" && feature.key === "voice_tts" ? "/voice/tts" : itemRoute;
+          const rawInput = rawItem.input && typeof rawItem.input === "object" && !Array.isArray(rawItem.input) ? rawItem.input : null;
+          let snapshotInput = null;
+          if (rawInput) {
+            const frozenCopy = {};
+            Object.entries(rawInput).forEach(([fieldName, fieldValue]) => {
+              if (typeof fieldValue === "string") {
+                Object.defineProperty(frozenCopy, fieldName, { value: fieldValue, enumerable: true });
+              }
+            });
+            snapshotInput = Object.freeze(frozenCopy);
+          }
+          const snapshotDraftId = itemId;
+          snapshotItemRoute = itemRoute;
+          snapshotFeatureKey = itemFeatureKey;
+          destinationRoute = restoreRoute;
+
+          const restored = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
+            ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, snapshotInput, snapshotDraftId)
+            : false;
+          if (!restored) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
+          if (!isOriginOwned()) return;
+
+          window.history.pushState({}, "", restoreRoute);
+          phase = "location_pushed";
+          if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+            document.addEventListener("input", onDestinationFormEdit, true);
+            document.addEventListener("change", onDestinationFormEdit, true);
+            listenerAttached = true;
+          }
+          merge({ path: restoreRoute, title: "TOAN AAS" });
+          phase = "navigated";
+
+          if (
+            !isDestinationRouteAndSessionOwned()
+            || portalHydrationEpoch !== entryPortalEpoch
+            || workspaceDraftSessionEpoch !== entryWorkspaceSessionEpoch
+            || canonicalSessionEpoch !== entryCanonicalEpoch
+          ) return;
+
+          expectedPortalEpoch = entryPortalEpoch + 1;
+          expectedWorkspaceSessionEpoch = entryWorkspaceSessionEpoch + 1;
+          expectedCanonicalEpoch = entryCanonicalEpoch + 1;
+          phase = "hydrating";
+          let hydratePromise;
+          try {
+            hydratePromise = hydrate();
+          } finally {
+            const invokePortalEpoch = portalHydrationEpoch;
+            const invokeWorkspaceSessionEpoch = workspaceDraftSessionEpoch;
+            const invokeCanonicalEpoch = canonicalSessionEpoch;
+            const portalDelta = invokePortalEpoch - entryPortalEpoch;
+            const canonicalDelta = invokeCanonicalEpoch - entryCanonicalEpoch;
+            const workspaceDelta = invokeWorkspaceSessionEpoch - entryWorkspaceSessionEpoch;
+            const validHydrateProgress = (
+              portalDelta === 1
+              && (
+                (canonicalDelta === 0 && workspaceDelta === 0)
+                || (canonicalDelta === 1 && (workspaceDelta === 0 || workspaceDelta === 1))
+              )
+            );
+            if (validHydrateProgress && isDestinationRouteAndSessionOwned()) {
+              hydrateInvocationValid = true;
+              expectedErrorPortalEpoch = invokePortalEpoch;
+              expectedErrorCanonicalEpoch = invokeCanonicalEpoch;
+              expectedErrorWorkspaceSessionEpoch = invokeWorkspaceSessionEpoch;
+            }
+          }
+          if (!hydrateInvocationValid) {
+            Promise.resolve(hydratePromise).catch(() => {});
+            return;
+          }
+          await hydratePromise;
+
+          if (destinationFormEdited || !isPostHydrateOwned()) return;
+
+          const reapplied = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
+            ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, snapshotInput, snapshotDraftId)
+            : false;
+          if (!reapplied) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
+          merge({ path: restoreRoute, title: "TOAN AAS" });
+
+          if (destinationFormEdited || !isPostHydrateOwned()) return;
+          toast("Đã đưa brief Web trở lại form. Tệp, upload, quote và lựa chọn canonical cần được chọn/kiểm tra lại.");
+          return;
+        } catch (error) {
+          if (isCurrentForError()) throw error;
+          return;
+        } finally {
+          if (listenerAttached && typeof document !== "undefined" && typeof document.removeEventListener === "function") {
+            document.removeEventListener("input", onDestinationFormEdit, true);
+            document.removeEventListener("change", onDestinationFormEdit, true);
+          }
+        }
       }
       if (action === "workspace-draft-attach") {
         if (!(base().capabilities && base().capabilities["workspace-draft-attach"] === true)) {

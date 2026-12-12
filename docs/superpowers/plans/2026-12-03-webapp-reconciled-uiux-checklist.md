@@ -47,6 +47,13 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
+Mốc mới12/12: C05PR887 đã phát hành/runtime9996 qua PRCI48984140992,
+mainCI48989812699 đủ4/4 và Web-onlydeploy48994760688;6source7asset/
+services/health exact,signedUIoutputNOT_TESTED. C06source8a503e28
+đã đạt594check hữu hạn và nativeP0S/O1VI390, chưa phát hành.
+C12toast kỹ thuật/locale và CJKreadability giữ mở, motion vẫn cuối.
+Nguồn: releaseC05/readinessC06 và plan6C evidence reconciliation.
+
 Mốc hiện hành6B ngày12/12/2026: PR885 merged/runtime
 `fb60c059c42465a2a4f0cc065ad0b70c26697e64`;PRCI48919656731 và
 mainCI48925312719 SUCCESS4/4;Web-onlydeploy48930582292 SUCCESS.
@@ -134,7 +141,8 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 6a / `PUBLIC-LEGAL-PRIVACY-LOCALE-6A` | Đã phát hành đúng2dòng chọnngônngữ,không sửa nội dung pháp lý | PR884/PRCI48812412292+mainCI48822330815 SUCCESS4/4/deploy48822659044/runtimea61b;REALpublic84view7checkpoint6PNG/15hash;receipt7625229949 | DEPLOYED; SCOPED_PUBLIC_LOCALE_LIVE_PASS; MAIN_CI_PASS |
 | 6b / `PUBLIC-LEGAL-PRIVACY-CLARITY-6B` | Bốn nguồn exactproposal đãpháthành;chỉ một thông báo trung thựcVI/EN/ZH | PR885/PRCI48919656731/mainCI48925312719 SUCCESS4/4;570PNG/456record;deploy48930582292/runtimefb60c059;local172command/1971corrective/native84/48;PUBLIC84general+24notice/48node16px/12.352–14.396:1/6PNG;postLIVE5source6asset/healthđạt | ACCEPTED_SCOPED_ANONYMOUS_PUBLIC_LIVE; LEGAL_TEXT_UNPUBLISHED; WHOLE_GOAL_OPEN |
 | 6c1 / `SHELL-METADATA-NATURAL-COPY-6C1` |90metadata leaf vàonegenericSet từAntigravity đãpháthànhPR886|mainCI48969285116đủ4/4;deploy48973727188/runtimebdda;5source6asset/services/healthkhớp;27GETkhôngcookieAUTH_REQUIRED|DEPLOYED; SIGNED_METADATA_LIVE_OPEN; WHOLE_GOAL_OPEN|
-| 6c05 / `STEP6-ISOLATED-DELTA/C05-D02` |Cue cũ không hiện/toast khi logout pending;apponeinsert|Candidate1652,63current/protected+159historyNode+246Python+6partitionđạt;same nativeVI390RED→GREEN|LOCAL_SCOPED_PASS; TESTER_PROVENANCE_RELEASE_OPEN; OTHER_C05_RACES_OPEN|
+| 6c05 / `STEP6-ISOLATED-DELTA/C05-D02` |Cue cũ không hiện/toast khi logout pending;apponeinsert|PR887/runtime9996,PRCI48984140992+mainCI48989812699 4/4,deploy48994760688,6source7asset/services/healthPASS|DEPLOYED; SIGNED_UI_AND_OTHER_C05_RACES_OPEN|
+| 6c06 / `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` |Resume giữ nội dung qua ownhydrate,latestintentthắng|Source8a503e28,actual594checks+sameP0SGREEN+O1nativeGREENVI390;16sourcehash/inverseexact|LOCAL_SCOPED_GREEN; TESTER_METADATA_PROVENANCE_RELEASE_OPEN; OTHER_W3_OPEN|
 | 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
 | 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
 

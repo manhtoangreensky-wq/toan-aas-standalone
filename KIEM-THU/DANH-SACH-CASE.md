@@ -1,5 +1,18 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C06 — mở lại bản nháp giữ nội dung, cùng Issue689
+
+Phiên nguồn: [C06](PHIEN-WORKSPACE-DRAFT-STABLE-RESUME-C06-20261212.md).
+BASE9996/source8a503e28, không tạo tracker cạnh tranh.
+
+| Case | Mức | Thao tác | Kết quả cần đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+|C06-STABLE|chặn-bán-hàng|Native mở nháp một lần, đợi allfetch/XHR+twoframes|Immediate/stable form/ID/scalar đúng|SameP0SRED→GREENVI390;khôngsignedLIVE|
+|C06-NEWEST|chặn-bán-hàng|Aheld→nativeB→Bready→Arelease|Bkhôngbịghìđè,chỉmộttoast|O1nativeGREENVI390,actualresponsecontrolled|
+|C06-OWNER|nặng|Current/stale/session/route/hydrate/edit boundaries|Stalesilent,currenterrorhiện,privacycleargiữ|72functionallatestdistinct;nativeotherbranchesOPEN|
+|C06-COMPAT|nặng|Physicalsource/finiteinverse/pins/CI|Giữprotectedbytes/assertions,bốnjob172commands|Actual594checksPASS;107depsheldcóoverlap,khôngcộngtrùng|
+|C06-RELEASE|chặn-bán-hàng|Tester/docs/metadata/provenance→CI→merge→Webdeploy/runtime/LIVE|Bằngchứngtừngcấp|OPEN,sourcecommitlocalchưapush|
+
 ## C05-D02 — phản hồi cũ khi đang đăng xuất
 
 Phiên nguồn: [C05-D02](PHIEN-VOICE-LOGOUT-CURRENTNESS-C05-20261212.md).
@@ -10,7 +23,7 @@ BASEbdda/candidate1652; cùng Issue689, không tạo issue cạnh tranh.
 |C05-D02-CURRENT|nặng|Cue current thành công/lỗi và logout locale|Giữ current/error identity/busyfinally,đủ9logoutcase|Nhóm63NodePASS|
 |C05-D02-STALE|chặn-bán-hàng|Hold cue thật→native confirmed logout→hold logout→releasecue|Cùngdocument/logoutpending,khôngcue/toastcũ|NativeRED→GREENVI390,candidate1652;khôngsignedproduction|
 |C05-D02-HISTORY|nặng|Rawsource+oneinsert,inverse/foreign/EOL/historychain|Pin/assertion/bytesngoàiownedblockgiữ|159Node+246PythonPASS|
-|C05-D02-RELEASE|chặn-bán-hàng|Tester/provenance→CI→merge→Webdeploy→runtime/LIVE|Bằngchứngmỗicấp,khôngsuytừHTTP200|OPEN;chưapush/deployC05|
+|C05-D02-RELEASE|chặn-bán-hàng|Tester/provenance→CI→merge→Webdeploy→runtime/LIVE|Bằngchứngmỗicấp,khôngsuytừHTTP200|PR887merged9996;PRCI/mainCI4/4,deploy48994760688/runtime6source7assetPASS;signedUIOPEN|
 
 ## PUBLIC-LEGAL-PRIVACY-CLARITY-6B — một thông báo rõ và dễ đọc
 

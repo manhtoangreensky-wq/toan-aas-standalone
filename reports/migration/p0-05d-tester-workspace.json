@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-12T14:03:20.156Z",
-  "local_files_refresh_scope": "STEP6-C05-D02-CI-METADATA: six measured local_files records updated after CI48978263319 detected stale workflow metadata; all 286 rows retained, historical remote facts unchanged, no application/test/CI source edits in this correction. Local and replacement CI results are reported separately; no release or LIVE claim. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
+  "local_files_refreshed_at": "2026-12-12T16:33:17Z",
+  "local_files_refresh_scope": "STEP6-C06-STABLE-RESUME: all 286 local_files records measured; six registered source/test/CI/document records refreshed for source snapshot 8a503e28 and current C06 documents. All rows and historical remote/status facts retained; application/test/CI logic unchanged by this metadata update. Independent Tester, final provenance, remote CI and release gates remain separate; no signed LIVE or whole-goal claim. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2488,15 +2488,15 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 366,
-      "bytes": 18906,
-      "sha256": "367689862dee1c90ea0d7acb85846c94883b5d7904667a3ae6a8c29d2544fc1c"
+      "lines": 371,
+      "bytes": 19405,
+      "sha256": "1b51eccd142e0066c6086dfd9378531613bc5ce4afc477e478d4821cd65ee1ae"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2793,
-      "bytes": 288613,
-      "sha256": "7cd0b56426129eae92939f6a8410931b02f8ac0bff9b635fd92d94d76d4da170"
+      "lines": 2806,
+      "bytes": 289808,
+      "sha256": "2da65c178a7b22100e6bbc2f313a79935c2249046ff0e647ec5b31589bdd8ae9"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5678,
-      "bytes": 426155,
-      "sha256": "c049caac25a17f4481edad633ef1d1cdfef4f39b7b121af622270f4f95b9f1f3"
+      "lines": 5694,
+      "bytes": 427153,
+      "sha256": "2de8b3915e047c7f7b0dba0ca3fdddc0be7bf784b6e54146a98f585a7187fcb6"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4320,
-      "bytes": 378641,
-      "sha256": "ce72ecc7ab3561f478ef8b914571d47a69ca60c893d498ae28ba159d94b70cc4"
+      "lines": 4339,
+      "bytes": 380282,
+      "sha256": "c3343ab509c49e5fecbf429408a83a36c0a80d690b29c1464a2fd0360930c08d"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3316,9 +3316,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40410,
-      "bytes": 2547049,
-      "sha256": "6407eb141e41fc0b476562474a20eb3f53189319c299084e392864aa37c9b762"
+      "lines": 40624,
+      "bytes": 2557636,
+      "sha256": "8b3a27303ef97830654b8e26d05fb136a40733fb6033316843219db8b0756e56"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -4180,9 +4180,9 @@
     },
     {
       "path": "tests/workspace-draft-native-alias.test.mjs",
-      "lines": 280,
-      "bytes": 13837,
-      "sha256": "0157ae378f583f6c507983d612e8aa2984c09046fa6d3559bf7ec131d6179938"
+      "lines": 330,
+      "bytes": 15780,
+      "sha256": "e9dad170fa9035cac6370fb5d90ecfb14e91ce096b21df316aadfda2a7400a15"
     },
     {
       "path": "tests/workspace-draft-stale-session.test.mjs",

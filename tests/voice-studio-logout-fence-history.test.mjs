@@ -8,6 +8,9 @@ import { fileURLToPath } from "node:url";
 import {
   AFTER, BEFORE, FAIL, FILE, voiceStudioLogoutFenceHistoricalSource,
 } from "./helpers/voice-studio-logout-fence-historical.mjs";
+import {
+  applyWorkspaceDraftStableResumeHistorical,
+} from "./helpers/workspace-draft-stable-resume-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_SHA = "8940bdab53d43ecb89346f596de1ffcabee64a6b";
@@ -30,7 +33,10 @@ test("physical integration.js matches BASE plus single Voice logout increment an
   assert.equal(voiceStudioLogoutFenceHistoricalSource(baseRaw, FILE), baseRaw);
   assert.equal(voiceStudioLogoutFenceHistoricalSource(baseLf, FILE), baseLf);
 
-  const curRaw = fs.readFileSync(path.join(ROOT, FILE), "utf8");
+  const curRaw = applyWorkspaceDraftStableResumeHistorical(
+    fs.readFileSync(path.join(ROOT, FILE), "utf8"),
+    FILE,
+  );
   const curLf = lf(curRaw);
   const expectedCurLf = baseLf.split(BEFORE).join(AFTER);
   assert.equal(curLf, expectedCurLf);

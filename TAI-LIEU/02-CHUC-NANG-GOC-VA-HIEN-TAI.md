@@ -1,6 +1,25 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## C05-D02 — đối chiếu với contract gốc, 12/12/2026
+## C06 — đối chiếu bản nháp gốc và hành vi hiện tại, 12/12/2026
+
+Nguồn gốc có thật:
+`docs/superpowers/specs/2026-11-30-workspace-draft-native-alias.md`,
+`2026-10-20-r218-native-draft-safe-fields.md` cùng thư mục, và source
+restore/clearAll/hydrate tại BASE9996. Không bịa feature list.
+
+| Cơ chế gốc | Candidate8a503e28 đã đo | Giữ nguyên/giới hạn |
+|---|---|---|
+|Lưu scalar an toàn, route alias đăng ký sẵn, khôi phục nội dung/ID trong RAM|P0S giữ exact form/ID/scalar sau realhydrate; O1 giữ nhápB trước/sau A muộn|Không phục hồi tệp, quyền, giá hoặc tự bắt đầu xử lý;không đổi DTO/backend|
+|Auth lifecycle clearAll xóa transient drafts khi bootstrap|Chỉ nhánh Resume reapply guarded sau hydrate của chính thao tác|Không bỏ privacyclear/đổi account boundary;user edit hủy stale reapply|
+|Alias test dùng hydrate stub|Giữ alias assertions bằng fixture ownership/immutablevalues; thêm physicalfunctional/nativeproof riêng|Stub không là oracle cho realhydrate;C06native mớiVI390|
+|Pins và historical source bảo vệ release cũ|Inverse2record có hash,physicalsourcepositive/negative và mandatoryCI giữ|Không đổi oldpins/golden/exports hoặc normalizewholefileđểnéassertions|
+
+C05PR887 đã deploy/runtime9996; native QA không thay signedLIVE.
+C06 còn gate Tester/metadata/provenance/CI/release, C12copy và các
+native race khác giữ mở. Không thêm/bỏ sản phẩm hay dùng nhãn “đã
+phát hành” cho candidate. Báo cáo readinessC06 là bằng chứng hữu hạn.
+
+## Lịch sử C05-D02 trước PR887 — đối chiếu với contract gốc
 
 Tài liệu gốc có thật: `docs/migration/VOICE_STUDIO_CONTRACT.md`;
 đối chiếu thêm handler/guard raw tại BASEbdda, không bịa feature list.

@@ -1,6 +1,9 @@
 // Finite historical compatibility adapter for STEP6-ISOLATED-DELTA/C05-D02. Never loaded by the app.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import {
+  applyWorkspaceDraftStableResumeHistorical,
+} from "./workspace-draft-stable-resume-historical.mjs";
 
 export const FILE = "static/portal/integration.js";
 export const FAIL = "Unreviewed Voice Studio logout fence";
@@ -67,20 +70,21 @@ export function voiceStudioLogoutFenceHistoricalSource(source, file) {
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
   if (file !== FILE || source.length === 0) return source;
 
-  const lfHits = findOccurrences(source, AFTER);
-  const crlfHits = findOccurrences(source, AFTER_CRLF);
+  const currentSource = applyWorkspaceDraftStableResumeHistorical(source, file);
+  const lfHits = findOccurrences(currentSource, AFTER);
+  const crlfHits = findOccurrences(currentSource, AFTER_CRLF);
   const totalHits = lfHits.length + crlfHits.length;
   if (totalHits > 1) {
     throw new Error(`${FAIL}: duplicate postimage in ${file}`);
   }
 
-  let reverted = source;
+  let reverted = currentSource;
   if (totalHits === 1) {
     const isLf = lfHits.length === 1;
     const idx = isLf ? lfHits[0] : crlfHits[0];
     const afterStr = isLf ? AFTER : AFTER_CRLF;
     const beforeStr = isLf ? BEFORE : BEFORE_CRLF;
-    reverted = source.slice(0, idx) + beforeStr + source.slice(idx + afterStr.length);
+    reverted = currentSource.slice(0, idx) + beforeStr + currentSource.slice(idx + afterStr.length);
   }
 
   if (hasVoiceInLogoutBranch(reverted) || CANONICAL_TO_VOICE_RE.test(reverted)) {
