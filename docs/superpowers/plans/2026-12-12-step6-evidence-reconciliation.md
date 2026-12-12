@@ -13,6 +13,24 @@ spec khác; spec đơn giản độc lập có thể chạy song song, spec ph�
 chạy tuần tự. Antigravity chỉ trả đề xuất trong gói riêng; Codex tích
 hợp và kiểm tuần tự. Không đăng nhập lại hoặc đổi cài đặt CLI.
 
+Mốc mới13/12 sauPR889:CI49021686099 haihistoricaldictionaryconsumer
+FAIL;exactBASE/currentDocument1P→1F vàChat12P→1F.
+AG4XHighR1Ađãtrả đúngsáutệp test/CI,khôngsửaapp;
+guard14P/actualpartition6P,finite26filebatch1033P0Fexit0;
+deltaTesterSCOPED_DELTA_SOURCE_REVIEW_PASS/khôngP0/P1/P2mới.
+Issue689phụlục7659582533/7659647964;chỉpushcùngPR889sau đủ
+delta/tester/docs/provenance/prepush. KhôngrerunoldCI/native,
+khôngmerge/deployhoặcnhậnLIVEtrướccổngrelease.
+
+Mốc13/12 trướcPR: C06PR888 đãdeliveryruntimeD967, PRCI48999432903/
+mainCI49005371205đủ4/4,deploy49010858996SUCCESS,6source7asset/
+services/health exact. C12sourceD07A local21source/current105/
+history159/Pythonlatest217/partition6/syntax2 đạt; nativeactual
+VI→EN→ZH P0S3/O1ZH1,8fieldPNG/cleanup/sourceheld đạt.
+C12chưa push/deploy; Tester/scopeddocs/metadatađạt,
+provenance/prepush/CIrelease cònmở.
+Findingpreset0.85× kháctốcđộ1.1 giữC06recheckBASE; khôngsửa ké.
+
 ## Các mốc được giữ nguyên
 
 - 07B2 / PR875, 2b3 / PR876, 2c / PR877, 3abc / PR878 và
@@ -42,13 +60,13 @@ hợp và kiểm tuần tự. Không đăng nhập lại hoặc đổi cài đ�
 | C03 | Voice validation / lane EN/ZH | Đã phát hành; local 12 tổ hợp | Chỉ kiểm các nhánh chưa có bằng chứng; locale thật của phiên, không dùng query để giả locale |
 | C04 | Voice action feedback | 13 nhánh handler; native chỉ một phần | Gom các thao tác còn thiếu vào DB QA tạm, không ghi production |
 | C05 | Cue delayed read / route-session race | PR887/runtime9996;D02nativeGREEN/CI/deploy/runtimeexact | SignedUIvàracekhácOPEN,khôngnhậnfullC05 |
-| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | Source8a503e28:594checks/P0SstableGREEN/O1newestwinsGREENVI390 | KhépTester/metadata/provenance/release;O2/S1/S2/R1/H1/H2/E1/editedUpdateassociationOPEN |
+| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | PR888/runtimeD967 đãdelivery;C12nativeP0S3locale/O1ZH1scoped | O2/S1/S2/R1/H1/H2/E1/editedUpdateassociationOPEN;presetdisplay0.85vs1.1cầnrecheckBASE |
 | C07 | Grouped signed/product LIVE | Music/generic bundle đã phát hành | Ánh xạ từng AC sang read-only LIVE hoặc QA tương tác; không suy rộng từ hash hoặc redirect |
 | C08 | Admin5b AC7 | Merge/CI/deploy đã đạt | List có dữ liệu → detail → mở/focus/đóng dialog, không submit; không thu dữ liệu khách |
 | C09 | Responsive / contrast / accessibility rộng | Năm finding 5a đã đóng | Chỉ đo surface/state còn thiếu ở 320/375/390/414/768/1024/1440; PNG không thay full AX |
 | C10 | Thiết bị thật / Safari / screen reader | Chưa có bằng chứng tương ứng | Dùng thiết bị/công cụ thực có; nếu không có ghi NOT_TESTED, không nhận emulation là thiết bị thật |
 | C11 | PWA production offline | Thông báo public đạt; flag đã đo false | Giữ giới hạn; không bật ENV, bỏ guard hay giả worker để đóng gate |
-| C12 | Rà VI/EN/ZH cuối | Namespacegiữ;6C1đãdeploy;Resume toast kỹ thuật đã thấy thật | NaturalcopyVI/EN/ZHtheocaller saufunctionalcurrentness;khôngdịchdữliệukhách/grepmù |
+| C12 | Rà VI/EN/ZH cuối | C12D07Alocal12leaf/4nativecase/8fieldPNG/Tester/scopeddocs/metadatađạt | Khépprovenance/releaseC12;fullcopy/CJKsurfacekhác/signedLIVEcònmở |
 | C13 | Music nghi vấn | Chưa tái hiện `state.song` / membership / failed label | Chỉ mở sửa khi chứng minh đúng caller/runtime; không coi nghi vấn là lỗi |
 | C14 | Đối chiếu toàn bộ AC gốc | R217-11 isolated456 và R217-12 scoped đã có closure | Nối receipt/disposition; giữ Bot/SubDub/provider/wallet/PayOS ngoài phạm vi |
 
@@ -63,7 +81,8 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 |---|---|---|---|
 | `SHELL-METADATA-NATURAL-COPY-6C1` | Tiêu đề/mô tả ban đầu tự nhiên, đúng VI/EN/ZH | 6B giữ nguyên | PR886/runtimebddaDEPLOYED;main4/4;5source6assetPASS;27AUTH_REQUIRED;SIGNED_LIVE_OPEN |
 | `STEP6-ISOLATED-DELTA/C05-D02` | Không cue/toast cũ khi logout pending | NativeRED vàdepreserveđãcó | PR887DEPLOYED_RUNTIME9996;signedUIvàotherC05OPEN |
-| `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` | Resume giữ form qua ownedhydrate,latestintentthắng | C05deliveryđãđạt | Source8a503e28LOCAL594+P0S/O1GREEN;Tester/provenance/releaseOPEN;khôngfullW3claim |
+| `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` | Resume giữ form qua ownedhydrate,latestintentthắng | C05deliveryđãđạt | PR888DEPLOYED_RUNTIME_D967;signedUIvàotherC06OPEN |
+| `STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY` | BốnmessageResumeVI/EN/ZH tựnhiên | C06deliveryđãđạt | D07Alocalgroups/native4case8PNG/Tester/scopeddocs/metadatađạt;provenance/releaseOPEN |
 | `STEP6-ISOLATED-DELTA/C04` | 11action×3locale native | Adapter/fixturelocalrole | Workeroracleguardsđạt;33nativeNOT_RUN |
 | `STEP6-SIGNED-READONLY` | C02/C03/C07/C08 đúng phiên và dữ liệu sẵn có | Phiên có quyền, đúng locale, dữ liệu hiện hữu | BLOCKED_SESSION: Chrome chuyển về login ở lần kiểm hiện hành |
 | `STEP6-FINAL-LOCALE-AX` | C09/C10/C12/C14 có evidence/disposition từng mục | Các delta được kiểm | OPEN; không tick gộp |
@@ -85,7 +104,9 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 - [x] C04/C05/C06: delta inventory và phiếu đã có;đánh dấu này chỉ là
   inventory,khôngnhậnfunctional/nativecoveragehoànthành.
 - [x] C05-D02:PR887/mainCI/deploy/runtimeexact9996đạt;signedUIcònmở.
-- [x] C06-P0S/O1: source8a503e28 local594,strictnativeGREEN;chưarelease.
+- [x] C06-P0S/O1: PR888/mainCI/deploy/runtimeD967đãdelivery;khôngfullW3claim.
+- [x] C12: sourceD07Alocalgroups vànativeVI/EN/ZH3P0S+O1ZH1/8PNGđạt,
+  R1capturefail/R2fixminh bạch;chưarelease,fullcopy/CJKcònmở.
 - [ ] Signed LIVE và các giới hạn C01–C14 có bằng chứng/disposition thật.
 - [ ] Báo cáo trước push, Tester, CI, merge, Web-only deploy và LIVE
   được ghi riêng; chưa đủ thì không ghi goal hoàn thành.

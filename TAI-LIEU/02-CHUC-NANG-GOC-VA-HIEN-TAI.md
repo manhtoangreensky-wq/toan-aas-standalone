@@ -1,5 +1,34 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## C12 — câu chữ mở lại nháp, đối chiếu13/12/2026
+
+SauPR889HEAD07bb,CI49021686099 phát hiện haiconsumer lịch sử thiếu
+mốc từ điển C12. Đợt sửa theoIssue6897659582533/7659647964 chỉ
+đổi sáu tệp test/CI,không có khác biệt chức năng gốc hoặc nghiệp vụ.
+Guard14/partition6PASS;26fileconsumerbatch1033PASS0FAILexit0;
+reviewdeltaSOURCE_PASS,khôngP0/P1/P2mới.
+Không dùng bảninverse trong test để che rawcurrentrenderer hoặc
+thay đổi lời hứa sản phẩm;C12 chưa merge/deploy.
+
+Nguồn gốc có thật: nhánh `workspace-draft-resume` và helper save trong
+`integration.js` tại BASEd967, dictionary `portal-i18n.js`, contract
+nativealias30/11 và C06stable12/12. Không bịa featurelist hoặc dùng
+testinverse thay thực thi của ứng dụng hiện hành.
+
+| Cơ chế/giá trị gốc | C12sourceD07A đã kiểm | Giữ nguyên/giới hạn |
+|---|---|---|
+|Bốn messageResumeVI, trong đó success có brief/form/upload/quote/canonical|12leafVI/EN/ZH theo caller, helperriêng và5calls, không đổi helper save|Message/fallback tự nhiên; không dịch text khách hoặc đổi chức năng|
+|C06guardedrestore/hydrate/currentness và newestintent|Wholeappinverse7records trả đúngBASE2files; nativeP0S3locale/O1ZH giữID/scalars/order|Không sửa auth/API/quyền/engine hoặc mở rộng thành mọi W3race|
+|Ngôn ngữ là signedprofilepreference|Mộtaccount/context, radio+submit thật đổiEN/ZH, exactreceipt/readback vàreloadZH đạt|Không dùng query/setLocale/DBwrite để giả signedlocale; không productionaccount|
+|Historicalfull-source pins vàmandatoryCI|FiniteC12leaf,8seams+documentconsumer, currentaliasactualhelperextract;172commands/4jobs giữ|Không đổi oldpins/exports/assertions hoặc skip để nhậnPASS|
+|Nativecapture cũ chụp cảtrang|C12consumerfield-only8PNG, inner-scroll đúngcontainer,29P0Sboolean mỗi locale vàstrictO1 giữ|R1capturefail→R2fixed cólog; không đổ lỗiapp hoặc nhận diagnosticrerun là coverage|
+
+C06PR888đãdeliveryruntimeD967; C12chưa phát hành. FullC01–C14,
+signedLIVE/device/Safari/PWA/CJK/otherC06races cònmở. Ôpreset0.85×
+khác numeric1.1 làfindingảnh chưa đốichiếuBASE, không được gọi đãsửa.
+ReadinessC12 ghi rõ từng gate; không thêm/bỏ sản phẩm hoặc đổi nghiệp
+vụ Bot/provider/ví/PayOS/dữ liệu.
+
 ## C06 — đối chiếu bản nháp gốc và hành vi hiện tại, 12/12/2026
 
 Nguồn gốc có thật:

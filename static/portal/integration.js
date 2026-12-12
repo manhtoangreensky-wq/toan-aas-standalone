@@ -13335,6 +13335,13 @@
       ? i18n.t(fullKey) : fallback;
   }
 
+  function workspaceDraftResumeText(key, fallback) {
+    const i18n = window.TOANAASI18n;
+    const fullKey = `workspaceDrafts.resume.${key}`;
+    return i18n && typeof i18n.t === "function" && typeof i18n.has === "function" && i18n.has(fullKey)
+      ? i18n.t(fullKey) : fallback;
+  }
+
   function workspaceDraftInput(fields) {
     const forbidden = new Set(["upload_ids", "upload_id", "source", "sample", "audio", "document", "documents", "file", "files", "attachment", "voice_profile_id", "web_quote_receipt", "quote_receipt", "idempotency_key", "consent"]);
     const result = {};
@@ -38330,7 +38337,7 @@
       if (action === "workspace-draft-resume") {
         const resumeEpoch = ++workspaceDraftResumeRequestEpoch;
         const draftId = String((detail && detail.workspaceDraftId) || "").trim();
-        if (!validWorkspaceDraftId(draftId)) throw new Error("Mã bản nháp không hợp lệ.");
+        if (!validWorkspaceDraftId(draftId)) throw new Error(workspaceDraftResumeText("invalidId", "Không tìm thấy bản nháp hợp lệ. Vui lòng mở lại bản nháp và thử lại."));
 
         const readIdentitySnapshot = () => {
           const current = base();
@@ -38460,7 +38467,7 @@
           const validRoute = /^\/(?!\/)[^\s?#]*$/.test(itemRoute) && itemRoute !== "/" && !itemRoute.endsWith("/") && !/\/\.\.?(\/|$)/.test(itemRoute);
           const feature = rawItem && validRoute ? workspaceDraftFeatureForRoute(itemRoute) : null;
           if (!rawItem || itemId !== draftId || !feature || !itemFeatureKey || String(feature.key || "") !== itemFeatureKey) {
-            throw new Error("Bản nháp không còn khớp workflow Web đã đăng ký.");
+            throw new Error(workspaceDraftResumeText("featureMismatch", "Không thể mở bản nháp này bằng công cụ hiện tại."));
           }
 
           const restoreRoute = itemRoute === "/voice/create" && feature.key === "voice_tts" ? "/voice/tts" : itemRoute;
@@ -38483,7 +38490,7 @@
           const restored = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
             ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, snapshotInput, snapshotDraftId)
             : false;
-          if (!restored) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
+          if (!restored) throw new Error(workspaceDraftResumeText("restoreEmpty", "Bản nháp này không có nội dung phù hợp để mở lại."));
           if (!isOriginOwned()) return;
 
           window.history.pushState({}, "", restoreRoute);
@@ -38542,11 +38549,11 @@
           const reapplied = window.TOANAASPortal && typeof window.TOANAASPortal.restoreWorkspaceDraft === "function"
             ? window.TOANAASPortal.restoreWorkspaceDraft(restoreRoute, snapshotInput, snapshotDraftId)
             : false;
-          if (!reapplied) throw new Error("Bản nháp không có trường an toàn để đưa trở lại form.");
+          if (!reapplied) throw new Error(workspaceDraftResumeText("restoreEmpty", "Bản nháp này không có nội dung phù hợp để mở lại."));
           merge({ path: restoreRoute, title: "TOAN AAS" });
 
           if (destinationFormEdited || !isPostHydrateOwned()) return;
-          toast("Đã đưa brief Web trở lại form. Tệp, upload, quote và lựa chọn canonical cần được chọn/kiểm tra lại.");
+          toast(workspaceDraftResumeText("resumed", "Đã mở lại bản nháp. Vui lòng chọn lại tệp, xem lại báo giá và kiểm tra lại các lựa chọn trước khi tiếp tục. Việc xử lý chưa tự động bắt đầu."));
           return;
         } catch (error) {
           if (isCurrentForError()) throw error;

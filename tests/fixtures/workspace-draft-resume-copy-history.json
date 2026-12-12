@@ -1,0 +1,87 @@
+{
+  "schema_version": "c12-resume-copy-history.v1",
+  "spec_id": "STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY",
+  "base_sha": "d9675fdf93977195a7caecf765d4cec6de1c8975",
+  "application_proposal_sha256": "0804cee7c5dcf421d84946fffd94d827a5b792fd5a4bc019c9c951681ba0d403",
+  "files": [
+    {
+      "file": "static/portal/integration.js",
+      "base_source_lf_sha256": "8b3a27303ef97830654b8e26d05fb136a40733fb6033316843219db8b0756e56",
+      "candidate_source_lf_sha256": "756dca6bc2f2c0cbe9552320024c490c7d7b3d5f81a8867f5b252e1a0e0b47fd",
+      "record_ids": [
+        "C12-resume-helper",
+        "C12-resume-invalid-id",
+        "C12-resume-feature-mismatch",
+        "C12-resume-restore-first",
+        "C12-resume-restore-final",
+        "C12-resume-success"
+      ]
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "base_source_lf_sha256": "a7786e2c5b4a960132f56ccc71f5b66eb5ccacedbc6b56828bd3a1fa636635c2",
+      "candidate_source_lf_sha256": "5255288ce281581c7d246efb8a8912913a25dac37d6b25622eaa300ff5b35197",
+      "record_ids": [
+        "C12-resume-dictionary"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "C12-resume-helper",
+      "file": "static/portal/integration.js",
+      "before": "  function workspaceDraftText(key, fallback) {\n    const i18n = window.TOANAASI18n;\n    const fullKey = `workspaceDrafts.save.${key}`;\n    return i18n && typeof i18n.t === \"function\" && typeof i18n.has === \"function\" && i18n.has(fullKey)\n      ? i18n.t(fullKey) : fallback;\n  }\n",
+      "after": "  function workspaceDraftText(key, fallback) {\n    const i18n = window.TOANAASI18n;\n    const fullKey = `workspaceDrafts.save.${key}`;\n    return i18n && typeof i18n.t === \"function\" && typeof i18n.has === \"function\" && i18n.has(fullKey)\n      ? i18n.t(fullKey) : fallback;\n  }\n\n  function workspaceDraftResumeText(key, fallback) {\n    const i18n = window.TOANAASI18n;\n    const fullKey = `workspaceDrafts.resume.${key}`;\n    return i18n && typeof i18n.t === \"function\" && typeof i18n.has === \"function\" && i18n.has(fullKey)\n      ? i18n.t(fullKey) : fallback;\n  }\n",
+      "before_sha256": "a1abe5a1c26635a095359bbb379e3094841f2fca217929c9fada15ffd8017b98",
+      "after_sha256": "e92a1c96c79f6df64cbb92345029ce19f777056465cb281d2aebebff9832896f"
+    },
+    {
+      "id": "C12-resume-invalid-id",
+      "file": "static/portal/integration.js",
+      "before": "      if (action === \"workspace-draft-resume\") {\n        const resumeEpoch = ++workspaceDraftResumeRequestEpoch;\n        const draftId = String((detail && detail.workspaceDraftId) || \"\").trim();\n        if (!validWorkspaceDraftId(draftId)) throw new Error(\"Mã bản nháp không hợp lệ.\");\n",
+      "after": "      if (action === \"workspace-draft-resume\") {\n        const resumeEpoch = ++workspaceDraftResumeRequestEpoch;\n        const draftId = String((detail && detail.workspaceDraftId) || \"\").trim();\n        if (!validWorkspaceDraftId(draftId)) throw new Error(workspaceDraftResumeText(\"invalidId\", \"Không tìm thấy bản nháp hợp lệ. Vui lòng mở lại bản nháp và thử lại.\"));\n",
+      "before_sha256": "352608d1afcb2f75d5a066f8d7a0c2cb8518d79dfd255365eada8df71cfebb6b",
+      "after_sha256": "17012d78542b88c84ce62bc1caa15ce98db16f258b3e8be337abdfe1f893182a"
+    },
+    {
+      "id": "C12-resume-feature-mismatch",
+      "file": "static/portal/integration.js",
+      "before": "            throw new Error(\"Bản nháp không còn khớp workflow Web đã đăng ký.\");\n",
+      "after": "            throw new Error(workspaceDraftResumeText(\"featureMismatch\", \"Không thể mở bản nháp này bằng công cụ hiện tại.\"));\n",
+      "before_sha256": "1e497176b0ed68152a16daef05bd6b05e52d06a0cf9799d5551a20fa11ef29e1",
+      "after_sha256": "daf1bae677179c96545c5730fe965e1466c0a0439d366fc48f6b087a674f32a7"
+    },
+    {
+      "id": "C12-resume-restore-first",
+      "file": "static/portal/integration.js",
+      "before": "          if (!restored) throw new Error(\"Bản nháp không có trường an toàn để đưa trở lại form.\");\n",
+      "after": "          if (!restored) throw new Error(workspaceDraftResumeText(\"restoreEmpty\", \"Bản nháp này không có nội dung phù hợp để mở lại.\"));\n",
+      "before_sha256": "95e1ace015f1bd685459e606eecb835236763e05282ed737353db839ab2064d4",
+      "after_sha256": "e82d571203e8a84ab09d3c0d7b4f7c7756ed49ef3603254e9ddc6210ce687c6a"
+    },
+    {
+      "id": "C12-resume-restore-final",
+      "file": "static/portal/integration.js",
+      "before": "          if (!reapplied) throw new Error(\"Bản nháp không có trường an toàn để đưa trở lại form.\");\n",
+      "after": "          if (!reapplied) throw new Error(workspaceDraftResumeText(\"restoreEmpty\", \"Bản nháp này không có nội dung phù hợp để mở lại.\"));\n",
+      "before_sha256": "7426b3c3036ba5f98e208fe837042e0dbacc9c1c4400a9532baeea142a4ea59d",
+      "after_sha256": "99ef945801732133763632fdd235b7805c8a24c66d03ddb6de6724a6f33e07b7"
+    },
+    {
+      "id": "C12-resume-success",
+      "file": "static/portal/integration.js",
+      "before": "          toast(\"Đã đưa brief Web trở lại form. Tệp, upload, quote và lựa chọn canonical cần được chọn/kiểm tra lại.\");\n",
+      "after": "          toast(workspaceDraftResumeText(\"resumed\", \"Đã mở lại bản nháp. Vui lòng chọn lại tệp, xem lại báo giá và kiểm tra lại các lựa chọn trước khi tiếp tục. Việc xử lý chưa tự động bắt đầu.\"));\n",
+      "before_sha256": "7fc548b065ec34975594c0d31b8fbd2f6b6d3a122f96831cc56fbb52480979c3",
+      "after_sha256": "15de386e4f857fc609661377a82c86532b45352fca2fb82c9e6e0dbbdcbadf9e"
+    },
+    {
+      "id": "C12-resume-dictionary",
+      "file": "static/portal/portal-i18n.js",
+      "before": "  verifyEqualKeysets();\n",
+      "after": "  const WORKSPACE_DRAFT_RESUME_COPY_ROWS = [\n    [\"invalidId\", \"Không tìm thấy bản nháp hợp lệ. Vui lòng mở lại bản nháp và thử lại.\", \"Unable to find a valid draft. Please reopen the draft and try again.\", \"未找到有效的草稿。请重新打开草稿后再试。\"],\n    [\"featureMismatch\", \"Không thể mở bản nháp này bằng công cụ hiện tại.\", \"This draft cannot be opened with the current tool.\", \"无法使用当前工具打开此草稿。\"],\n    [\"restoreEmpty\", \"Bản nháp này không có nội dung phù hợp để mở lại.\", \"This draft has no suitable content to reopen.\", \"此草稿没有适合重新打开的内容。\"],\n    [\"resumed\", \"Đã mở lại bản nháp. Vui lòng chọn lại tệp, xem lại báo giá và kiểm tra lại các lựa chọn trước khi tiếp tục. Việc xử lý chưa tự động bắt đầu.\", \"This draft has been reopened. Please select your files again, review the pricing, and check your choices before continuing. Processing has not started automatically.\", \"草稿已重新打开。继续前请重新选择文件、查看报价并检查各项选择。处理尚未自动开始。\"]\n  ];\n  [\"vi\", \"en\", \"zh\"].forEach((locale, index) => {\n    WORKSPACE_DRAFT_RESUME_COPY_ROWS.forEach((row) => { MESSAGES[locale][`workspaceDrafts.resume.${row[0]}`] = row[index + 1]; });\n  });\n\n  verifyEqualKeysets();\n",
+      "before_sha256": "56ac8d9aec78a68e02530522fdfe05e7a4f1830560fc6e7236827a9338f31018",
+      "after_sha256": "7cb2a630f0087ed7d895633338705d7d2cfd5905bf163ee4f9265cc1f22efad7"
+    }
+  ]
+}

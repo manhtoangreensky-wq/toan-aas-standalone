@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import hashlib as _hashlib
 
+from tests.helpers.workspace_draft_resume_copy_historical import (
+    apply_workspace_draft_resume_copy_historical as _apply_workspace_draft_resume_copy_historical_source,
+)
 from tests.helpers.workspace_draft_stable_resume_historical import (
     apply_workspace_draft_stable_resume_historical as _apply_workspace_draft_stable_resume_historical_source,
 )
@@ -89,6 +92,7 @@ def voice_studio_logout_fence_historical_source(source: str, file: str) -> str:
         raise TypeError(f"{FAIL}: source must be str")
     if not isinstance(file, str):
         raise TypeError(f"{FAIL}: file must be str")
+    source = _apply_workspace_draft_resume_copy_historical_source(source, file)
     if file != FILE or not source:
         return source
     source = _apply_workspace_draft_stable_resume_historical_source(source, file)

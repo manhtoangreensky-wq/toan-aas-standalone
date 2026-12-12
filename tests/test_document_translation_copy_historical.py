@@ -6,6 +6,7 @@ import subprocess
 import pytest
 
 from tests.helpers.document_translation_copy_historical import document_translation_historical_source as inverse
+from tests.helpers.workspace_draft_resume_copy_historical import apply_workspace_draft_resume_copy_historical as _apply_c12_resume_copy
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((ROOT / "tests/fixtures/document-translation-copy-history.json").read_text(encoding="utf-8"))
@@ -49,6 +50,7 @@ def test_duplicate_owned_record_is_rejected(index):
 @pytest.mark.parametrize("file", FILES)
 def test_changed_owned_postimage_is_rejected(file):
     after = (ROOT / file).read_text(encoding="utf-8")
+    after = _apply_c12_resume_copy(after, file)
     row = next(row for row in FIXTURE["records"] if row["file"] == file and row["after"] in after)
     changed = after.replace(row["after"], row["after"][:-1] + "X", 1)
     with pytest.raises(AssertionError, match="Unreviewed document translation history"):

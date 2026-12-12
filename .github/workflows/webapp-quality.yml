@@ -100,6 +100,10 @@ jobs:
           node --check tests/helpers/workspace-draft-stable-resume-runtime.mjs
           node --test tests/workspace-draft-stable-resume.test.mjs tests/workspace-draft-stable-resume-ownership.test.mjs tests/workspace-draft-native-alias.test.mjs tests/workspace-draft-stable-resume-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_workspace_draft_stable_resume_historical.py
+      - name: Workspace draft resume copy regressions
+        run: |
+          node --test tests/workspace-draft-resume-copy.test.mjs tests/workspace-draft-resume-copy-history.test.mjs tests/workspace-draft-resume-copy-consumers.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_workspace_draft_resume_copy_historical.py
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

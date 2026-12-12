@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { publicLegalPrivacyClarity6bHistoricalSource as invert } from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
 import { shellMetadataNaturalCopy6c1HistoricalSource } from "./helpers/shell-metadata-natural-copy-6c1-historical.mjs";
+import { applyWorkspaceDraftResumeCopyHistorical } from "./helpers/workspace-draft-resume-copy-historical.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_PATH = path.join(REPO_ROOT, "tests/fixtures/public-legal-privacy-clarity-6b-history.json");
@@ -24,7 +25,13 @@ const gitShow = (file) =>
     maxBuffer: 32 * 1024 * 1024,
   });
 
-const physicalRawByFile = new Map(FILES.map((f) => [f, shellMetadataNaturalCopy6c1HistoricalSource(fs.readFileSync(path.join(REPO_ROOT, f), "utf8"), f)]));
+const physicalRawByFile = new Map(FILES.map((f) => [
+  f,
+  shellMetadataNaturalCopy6c1HistoricalSource(
+    applyWorkspaceDraftResumeCopyHistorical(fs.readFileSync(path.join(REPO_ROOT, f), "utf8"), f),
+    f,
+  ),
+]));
 const physicalLfByFile = new Map(FILES.map((f) => [f, physicalRawByFile.get(f).replace(/\r\n/g, "\n")]));
 const baseLfByFile = new Map(FILES.map((f) => [f, gitShow(f).replace(/\r\n/g, "\n")]));
 

@@ -47,12 +47,23 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
-Mốc mới12/12: C05PR887 đã phát hành/runtime9996 qua PRCI48984140992,
-mainCI48989812699 đủ4/4 và Web-onlydeploy48994760688;6source7asset/
-services/health exact,signedUIoutputNOT_TESTED. C06source8a503e28
-đã đạt594check hữu hạn và nativeP0S/O1VI390, chưa phát hành.
-C12toast kỹ thuật/locale và CJKreadability giữ mở, motion vẫn cuối.
-Nguồn: releaseC05/readinessC06 và plan6C evidence reconciliation.
+Mốc mới13/12 sauPR889:CI49021686099 failhaihistoricalconsumer,
+khôngchấpnhậnrelease.Antigravity4XHighR1Ađãtrả6filetest/CIfix
+theophụlụcIssue6897659582533/7659647964,apphashkhôngđổi.
+14guard/6partitionPASS;26consumerfilebatch1033PASS0FAILexit0;
+deltaTesterSOURCE_REVIEW_PASS,khôngP0/P1/P2mới.
+TiếptụccùngPR889sauđủcổng,khôngrerunCIcũhoặcsửakélànkhác.
+
+Mốc13/12 trướcPR: C06PR888 đãdeliveryruntimeD967 quaPRCI48999432903/
+mainCI49005371205 đủ4/4,Web-onlydeploy49010858996SUCCESS;
+6source7asset/services/health exact,signedUIoutputNOT_TESTED.
+C12sourceD07A local21source đãseal, current105Node/history159Node/
+Pythonlatest217/partition6/syntax2đạt. NativeoneaccountVI→EN→ZH
+P0S3/O1ZH1,8fieldPNG/cleanup đạt;Tester/scopeddocs/metadatađạt,
+cònprovenance/prepush/CI/release.
+Ôgợiýtốcđộ0.85× khácnumeric1.1 đãthấy trênảnh, cầnrecheckBASE
+trongC06; CJKsurfacekhác/fullcopy cònmở. Motion7a→7b vẫn cuối.
+Nguồn: readinessC12/releaseC06 và plan6C evidence reconciliation.
 
 Mốc hiện hành6B ngày12/12/2026: PR885 merged/runtime
 `fb60c059c42465a2a4f0cc065ad0b70c26697e64`;PRCI48919656731 và

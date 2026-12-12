@@ -122,6 +122,7 @@ export function createWorkspaceDraftResumeRuntime({
   initialCatalog = makeDefaultCatalog(),
   email = "user1@example.invalid",
   csrfToken = "csrf-fixture-1",
+  locale = "vi",
   restoreMode = "physical",
   onMount = null,
 } = {}) {
@@ -157,10 +158,10 @@ export function createWorkspaceDraftResumeRuntime({
     __TOAN_AAS_PORTAL__: {
       path: initialPath, catalog: initialCatalog,
       session: { authenticated: true, csrfReady: true, csrfToken, displayName: "Fixture User", email },
-      profile: { displayName: "Fixture User", email, locale: "vi" },
+      profile: { displayName: "Fixture User", email, locale },
       capabilities: { "workspace-draft-resume": true, "auth-logout": true },
       bridge: { available: false, csrfReady: true, configured: false, copyfastEnabled: false, featureExecutionAvailable: false, featureExecutionFeatures: [] },
-      voiceInventoryReadState: "ready", interfaceLocale: "vi",
+      voiceInventoryReadState: "ready", interfaceLocale: locale,
     },
     addEventListener(type, fn, opts) { winListeners.push({ type, fn, capture: Boolean(opts) }); },
     removeEventListener(type, fn, opts) { const i = winListeners.findIndex((r) => r.type === type && r.fn === fn && r.capture === Boolean(opts)); if (i >= 0) winListeners.splice(i, 1); },
@@ -194,7 +195,7 @@ export function createWorkspaceDraftResumeRuntime({
       : makeJsonResponse({ ok: false, status: "guarded" }, 400);
     if (urlPath === "/api/v1/core/status") return makeJsonResponse({ ok: true, status: "read_only", data: { bridge_configured: false, web_feature_execution_available: false, web_feature_execution_features: [], flags: {} } });
     if (urlPath === "/api/v1/auth/me") return cfg.meStatus === 200
-      ? makeJsonResponse({ ok: true, status: "read_only", data: { account: { id: "acct-1", email: cfg.email, display_name: "Fixture User", account_type: "standard", role: "user", telegram_linked: false, profile: { locale: "vi" }, login_methods: { email: true, telegram: false } }, csrf_token: cfg.csrfToken } })
+      ? makeJsonResponse({ ok: true, status: "read_only", data: { account: { id: "acct-1", email: cfg.email, display_name: "Fixture User", account_type: "standard", role: "user", telegram_linked: false, profile: { locale }, login_methods: { email: true, telegram: false } }, csrf_token: cfg.csrfToken } })
       : makeJsonResponse({ ok: false, status: "unauthenticated", message: "Auth required" }, cfg.meStatus);
     if (urlPath === "/api/v1/auth/providers") return makeJsonResponse({ ok: true, status: "read_only", data: { providers: {} } });
     if (urlPath === "/api/v1/auth/telegram/connection/status") return makeJsonResponse({ ok: true, status: "read_only", data: { ready: false } });

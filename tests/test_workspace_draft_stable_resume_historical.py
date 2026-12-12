@@ -10,6 +10,9 @@ from types import MappingProxyType
 import pytest
 
 from tests.helpers import workspace_draft_stable_resume_historical as helper_mod
+from tests.helpers.workspace_draft_resume_copy_historical import (
+    apply_workspace_draft_resume_copy_historical,
+)
 from tests.helpers.workspace_draft_stable_resume_historical import (
     APPLICATION_PROPOSAL_SHA256,
     BASE_SHA,
@@ -95,7 +98,10 @@ def test_git_base_forward_two_records_and_full_source_lf_crlf_inverse() -> None:
     candidate_lf = base_lf.replace(_C_BEFORE, _C_AFTER, 1).replace(_B_BEFORE, _B_AFTER, 1)
     assert _sha(candidate_lf) == CANDIDATE_SOURCE_LF_SHA256
 
-    physical_raw = (ROOT / FILE).read_bytes().decode("utf-8")
+    physical_raw = apply_workspace_draft_resume_copy_historical(
+        (ROOT / FILE).read_bytes().decode("utf-8"),
+        FILE,
+    )
     physical_lf = physical_raw.replace("\r\n", "\n")
     assert physical_lf == candidate_lf
     assert _sha(physical_lf) == CANDIDATE_SOURCE_LF_SHA256

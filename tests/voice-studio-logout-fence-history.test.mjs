@@ -9,6 +9,9 @@ import {
   AFTER, BEFORE, FAIL, FILE, voiceStudioLogoutFenceHistoricalSource,
 } from "./helpers/voice-studio-logout-fence-historical.mjs";
 import {
+  applyWorkspaceDraftResumeCopyHistorical,
+} from "./helpers/workspace-draft-resume-copy-historical.mjs";
+import {
   applyWorkspaceDraftStableResumeHistorical,
 } from "./helpers/workspace-draft-stable-resume-historical.mjs";
 
@@ -34,7 +37,10 @@ test("physical integration.js matches BASE plus single Voice logout increment an
   assert.equal(voiceStudioLogoutFenceHistoricalSource(baseLf, FILE), baseLf);
 
   const curRaw = applyWorkspaceDraftStableResumeHistorical(
-    fs.readFileSync(path.join(ROOT, FILE), "utf8"),
+    applyWorkspaceDraftResumeCopyHistorical(
+      fs.readFileSync(path.join(ROOT, FILE), "utf8"),
+      FILE,
+    ),
     FILE,
   );
   const curLf = lf(curRaw);

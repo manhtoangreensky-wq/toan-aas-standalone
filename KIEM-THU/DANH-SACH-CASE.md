@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C12 — thông báo mở lại nháp đúng ngôn ngữ, cùng Issue689
+
+Phiên nguồn: [C12](PHIEN-WORKSPACE-DRAFT-RESUME-COPY-C12-20261213.md).
+BASEd967/sourceD07A; C06PR888đã phát hành, không tạo tracker cạnh tranh.
+
+| Case | Mức | Thao tác | Kết quả cần đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+|C12-COPY|nặng|BốnmessageResume theoVI/EN/ZH/fallback|Đúng12leaf, inputkhách/oldkeyvalues giữ|23current+72C06=95PASS;BASE0P23Fmessageassertion|
+|C12-COMPAT|nặng|Physicalsource/finiteinverse/oldconsumers|Pins/assertions/wholeBASE/172CIcommands4jobs giữ|21source seal;JS7/Py24/alias15/old104/negative4held;actualbroadgroups đạt riêng|
+|C12-NATIVE|chặn-bán-hàng|MộtaccountVI→EN→ZH bằngradio/submit/reload|MỗiP0S29boolean true,ID/scalars/toast1/error0|Actual4case/3locale/8PNGexit0;khôngsignedproduction|
+|C12-LATE|chặn-bán-hàng|O1ZH:Aheld→Bready→Arelease|Bgiữ nguyên,successđúng1,khôngfalseextra|ActualZHoneO1/strictorder,2fieldPNGidenticalhash|
+|C12-CONSUMER-CI|nặng|HaioldDictionaryseams/source vàpostrender tuple,giữrawSUT|Document/Chat originalassertionsGREEN;finite4keyguards vàoldpins giữ|CI49021686099A/BFAIL→AG6filepatch;14guard/6partition/26file1033PASS,deltaTesterSOURCE_PASS;apphashkhôngđổi|
+|C12-RELEASE|chặn-bán-hàng|Tester/docs286/provenance/CI/ship/LIVE|Bằng chứng từngcấp,khôngsuy từmerge|OPEN;PR889HEAD07bbđãpush,correctivedeltađangkiểm,chưamerge/deploy|
+|C06-PRESET-DISPLAY|vừa|Đối chiếu numeric1.1 vớipreset0.85× đã thấy trênảnh|Xác địnhhànhvi/BASE, không nhãnmâu thuẫn|OBSERVED_RECHECK_BASE_REQUIRED;khôngsửa kéC12|
+
 ## C06 — mở lại bản nháp giữ nội dung, cùng Issue689
 
 Phiên nguồn: [C06](PHIEN-WORKSPACE-DRAFT-STABLE-RESUME-C06-20261212.md).
@@ -11,7 +26,7 @@ BASE9996/source8a503e28, không tạo tracker cạnh tranh.
 |C06-NEWEST|chặn-bán-hàng|Aheld→nativeB→Bready→Arelease|Bkhôngbịghìđè,chỉmộttoast|O1nativeGREENVI390,actualresponsecontrolled|
 |C06-OWNER|nặng|Current/stale/session/route/hydrate/edit boundaries|Stalesilent,currenterrorhiện,privacycleargiữ|72functionallatestdistinct;nativeotherbranchesOPEN|
 |C06-COMPAT|nặng|Physicalsource/finiteinverse/pins/CI|Giữprotectedbytes/assertions,bốnjob172commands|Actual594checksPASS;107depsheldcóoverlap,khôngcộngtrùng|
-|C06-RELEASE|chặn-bán-hàng|Tester/docs/metadata/provenance→CI→merge→Webdeploy/runtime/LIVE|Bằngchứngtừngcấp|OPEN,sourcecommitlocalchưapush|
+|C06-RELEASE|chặn-bán-hàng|Tester/docs/metadata/provenance→CI→merge→Webdeploy/runtime/LIVE|Bằngchứngtừngcấp|PR888/mainCI4/4/deploy49010858996/runtimeD967đạt;signedUILIVEOPEN|
 
 ## C05-D02 — phản hồi cũ khi đang đăng xuất
 
