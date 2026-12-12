@@ -47,7 +47,14 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
-Mốc mới13/12: C06PR888 đãdeliveryruntimeD967 quaPRCI48999432903/
+Mốc mới13/12 sauPR889:CI49021686099 failhaihistoricalconsumer,
+khôngchấpnhậnrelease.Antigravity4XHighR1Ađãtrả6filetest/CIfix
+theophụlụcIssue6897659582533/7659647964,apphashkhôngđổi.
+14guard/6partitionPASS;26consumerfilebatch1033PASS0FAILexit0;
+deltaTesterSOURCE_REVIEW_PASS,khôngP0/P1/P2mới.
+TiếptụccùngPR889sauđủcổng,khôngrerunCIcũhoặcsửakélànkhác.
+
+Mốc13/12 trướcPR: C06PR888 đãdeliveryruntimeD967 quaPRCI48999432903/
 mainCI49005371205 đủ4/4,Web-onlydeploy49010858996SUCCESS;
 6source7asset/services/health exact,signedUIoutputNOT_TESTED.
 C12sourceD07A local21source đãseal, current105Node/history159Node/

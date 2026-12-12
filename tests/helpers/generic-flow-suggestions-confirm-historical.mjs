@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { authLifecycle4abcHistoricalSource } from "./auth-lifecycle-4abc-historical.mjs";
+import { workspaceDraftResumeCopyHistoricalSnapshot } from "./workspace-draft-resume-copy-snapshot.mjs";
 
 const FAIL = "Unreviewed Generic flow, suggestions & confirm history";
 const PORTAL_FILE = "static/portal/portal.js";
@@ -129,6 +130,7 @@ export function genericFlowSuggestionsConfirmHistoricalSnapshot(entries, locale)
   if (!Array.isArray(entries)) throw new TypeError(`${FAIL}: entries must be an array`);
   if (typeof locale !== "string") throw new TypeError(`${FAIL}: locale must be a string`);
   if (!LOCALES.includes(locale)) throw new RangeError(`${FAIL}: unsupported locale ${locale}`);
+  entries = workspaceDraftResumeCopyHistoricalSnapshot(entries, locale);
 
   for (const entry of entries) {
     const key = Array.isArray(entry)

@@ -213,3 +213,64 @@ Final HEAD/provenance/prepush, PR/remote CI/actual artefacts, merge/
 main CI, Web-only deploy/runtime và scoped signed LIVE vẫn là các cấp
 riêng. Review này không cấp quyền phát hành. Full C01–C14, fullcopy,
 CJK/device/Safari/PWA/signedUI/other C06 races và motion7a→7b giữ mở.
+
+## Phụ lục independent delta review sau CI PR889
+
+TASK=C12-CI-CONSUMER-DELTA-TESTER.
+AC=OLDER_DICTIONARY_EPOCH_CONSUMER_CI.
+DELTA_BASE=07bb7db239234f79bfb1e8d092c06833e5d170a9.
+VERDICT=SCOPED_DELTA_SOURCE_REVIEW_PASS;RELEASE_APPROVAL=NONE.
+OWN_TEST_RERUNS=0;CONSUMER_BATCH=PENDING_AT_REVIEW.
+
+Reviewer độc lập đã đọc toàn bộ proposalR1A,sáu tệp vật lý,diff bốn
+tệp cũ,exacttransferreceipt,14guardstdout và6partitionreceipt.
+Không phát hiện P0/P1/P2 mới có căn cứ trong delta;không nhận
+hai lỗi CI đã biết là không tồn tại hoặc toàn goal đã đạt.
+SáuOLDanchor mỗi1hit,bốnfullfileexpected dựng trongRAM từ07bb
+khớp vật lý;hai newfilesbyteexact;19originalsourcepins ngoài
+haichỗCI được phép đổi giữ nguyên.
+
+| Tệp delta | SHA256 LF |
+|---|---|
+|6Bsourcehelper|`9b716147f4f1bcccf52172d2c6938abadacaa115532d724c9b6529e99292d159`|
+|Generichistoryhelper|`f9a1b997f5ac1519ab78d8cb650a04d66ef136e95409959ae2f4d33ada3ea46c`|
+|Workflow|`da14fae71b3b36294e9d51e8ed29506980e4d54b255bea24b17a4c5862077b89`|
+|Partitiontest|`eaf091e4b63e2dbdabca30ebecca4eb8bb0d792bc87218523f6365ea1ed925d5`|
+|Newtupleleaf|`707ee7076254ae1a71aaf1adf6cef965a6d6be0e128cd6960a9b155133ab0d26`|
+|Newregressiontest|`d6a647de29ba4e09b2e4e1d7fd940f73fd830966cb7e9fb247f62f0a0e478809`|
+
+6Bcall đúng sau type/empty/knownfileguards trước shell6C1,foreign
+integration/aliases giữ identity. GenericSnapshotcall sau ba guards,
+SourceAPI/genericrows/oldpins/assertions giữ. Newleaf không import
+oldhistory;chỉ bóc đúng bốn reviewedrows theo locale/value/order/
+contiguous/all-or-none,giữ foreignprefix/save/suffix references,
+inputimmutability và no-signal identity. Rawcurrentrender/app không
+được inverse,đủ12C12leaf vẫn hiện hữu.
+
+Testauthority chạy pinnedRECORDS[6].after trongVM riêng,không lấy
+expected từ chính SUT. LF/CRLF/outside/foreign/oldtype/malformedC12,
+tuplepositiveVI/EN/ZH và negatives/corruptGeneric đã được đọc.
+MandatoryCI chỉ thêm một argument trong command và expectation;
+tailcount10,172shellcommands/fourjobs/needs/permissions giữ.
+Newleaf97/newtest211lines vật lý;worker notes95/189 không chính xác
+về số dòng nên không được dùng làm authority,không sửa code để khớp.
+
+Retained root outputs:guard/history14P0F/partition6P0F,exit0,
+0skip/cancel/stderr. Reviewer không chạy lại. Nhóm26consumerfiles
+chưa terminal tại mốc review,phải có receipt thật trước correctivepush.
+R1SPEC_MISSING doCodex thiếu path không tính implementationfailure.
+Một lỗi chép thiếu PWAcommand của coordinator đã được khôi phục
+exactworkerbytes trước kiểm thử,không tính thành lỗi Antigravity.
+PROVIDER_CALLS=0;WALLET_MUTATIONS=0;DEPLOY=NO;LIVE_PASS=NOT_TESTED.
+BLOCKERS=CONSUMER_BATCH_TERMINAL_AND_PREPUSH_RELEASE_GATES.
+
+### Terminal addendum của coordinator, sau mốc review nguồn
+
+Nhóm26file đã kết thúc2026-12-12T21:07:44.879Z:
+1033tests/1033pass/0fail/skip/cancel,exit0,stderr0,495604ms.
+OriginalDocumentdictionarycase vàVI/EN/ZHChatfixed29cases đềuPASS
+trongrawstdout. Receipt`c12-ci-consumer-delta-consumers-r2/receipt.json`.
+Haiapp/haifrozenBotreporthash trước/sau và10Owneruntrackedfilenames
+giữ. Không rerunreviewer/guards/partition/native để thêm addendum.
+Đây là evidenceRoot mới nhận,không nhận reviewer đã đọc output
+trước khi output tồn tại. Còn prepush/provenance/newCI/ship/LIVE.

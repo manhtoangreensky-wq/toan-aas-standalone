@@ -3,12 +3,63 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 TASK=STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY.
-STATUS=LOCAL_GATES_PASS_RELEASE_GATES_OPEN.
+STATUS=PR889_CORRECTIVE_LOCAL_GATES_PASS_PREPUSH_RELEASE_OPEN.
 BASE_SHA=d9675fdf93977195a7caecf765d4cec6de1c8975.
 HEAD_SHA=d07a010b9893c62b281b13e7fa8aaec9671028cc.
 TREE=dd6d50546477a642d906d1735a41f8337b8c17e7.
 FILES_CHANGED=21source/test/CI;2app,19test/helper/fixture/CI.
-PUSH=NO;DEPLOY=NO;LIVE_PASS=NOT_TESTED.
+PUSH=ORIGINAL34FILE_HEAD07BB_PUBLISHED_PR889_DRAFT;
+CORRECTIVE_PUSH=NO;DEPLOY=NO;LIVE_PASS=NOT_TESTED.
+
+## Mốc mới sau PR889 — không dùng báo cáo cũ thay CI
+
+OriginalHEAD`07bb7db239234f79bfb1e8d092c06833e5d170a9` đã push.
+CI49021686099 cả presentationA/BFAIL,Verify/AuthSKIPPED.
+A49P1FởoldDocumentdictionary;BChatfile setupFAILtại
+`operation reference feedback keys must append`.
+Hai phép so sánh exactBASE/candidate xác nhận lỗi mới trong
+consumer:Document1P→1F,Chat12P→1F. BốnC12key/locale xuất hiện trong
+dictionary hiện tại nhưng oldhistoricalepoch chưa bóc. App
+current/native fingerprints không đổi;không tuyên bố allCI hoặcLIVE.
+
+Inventory26direct6Bimports/21dictionaryfiles và rawtuplebypass đã
+gộp vào phụ lục Issue689`7659582533`,không vá21testbodies.
+AGconversation`cf706d5d-d119-4a10-a89c-c14be2143fd1`,model4XHigh:
+R1SPEC_MISSING doCodex thiếu exactleafpath;R1A bổ sung và trả patch.
+Sáu file gồm haiexistinghelper import/call,two newfinitehelper/test,
+twoexistingCIcommand insertions. Exact6replacements+2newfilebytes
+đã seal;mọioldfilewholeinverseexact07bb;Rootimplementationrepair0.
+Một lỗi chép thiếu oldPWAcommand của coordinator đã được khôi phục
+đúng byteworker trước chạytest,không app/worker failure.
+
+Deltaverify:14PASS guard/history,6PASS actualpartition,
+exit0/0skip/cancel;26consumerfiles đã kết thúc1033PASS/0fail/skip/
+cancel,exit0/495604ms/stderr0. Rawstdout có originalDocumentcase
+và VI/EN/ZHChatfixed29casesPASS. DeltaTesterđộc lập kết luận
+SCOPED_DELTA_SOURCE_REVIEW_PASS,khôngP0/P1/P2mới,khôngchạytestlặp.
+QAprecheck lần đầu đếm all33YAML thay10untracked nên chưa hề chạy
+test;đã sửa runner witness,không tính vào appfailures.
+Cả haiapphash và rawBotinventory/parity hash trước/sau giữ nguyên.
+Chỉ cập nhật cùngPR889 sau delta/tester/docs/provenance/prepush đạt;
+không chạy lại oldCI hoặc nativechỉvìdocs/HEAD.
+
+Các section tiếp theo là bằng chứng originalsourceD07A theo mốc
+trướcCI;không dùng `latestscoped0` bên dưới để phủ nhận hai lỗi mới.
+
+Receipt correction: `c12-ci-consumer-delta-consumers-r2/receipt.json`;
+SHA`2d636e44bd32febffc16b5796eefe278518275280eec23bf1019097769a36c3f`
+đã đo bằng SHA256 trên receipt vật lý.
+Không cộng14+6+1033 với các nhóm cũ thành coverage toànrepo vì có
+overlap. Haiapp/rawBotinventory/parity hashes trước/sau và10Owner
+untrackedfilenames giữ;không sourcewrite trong verify.
+
+Metadata cục bộ đã đo lại đủ286row hiện hữu,đổi đúng4registeredrows
+soHEAD07bb:workflow/cases/TAI01/TAI02;khôngthêm/xóarow hoặc đổi
+historicalremotefacts. Wholeinverse4rows+2fields exact07bb.
+Actualassertion`test_readiness_json_has_explicit_truth_and_file_metadata`
+1PASS/1.10s/exit0. MetadataSHA
+`12e7ea558c2ce2607c5a8b8bba55f0c1cd96f1961a9e88f6c8ba1387f153e753`.
+Không chạy lại nhóm1033/14/6 sau cập nhật tài liệu hoặcmetadata.
 
 ## Scope và comparator
 

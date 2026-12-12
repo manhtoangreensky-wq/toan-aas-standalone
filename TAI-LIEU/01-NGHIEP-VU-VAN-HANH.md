@@ -2,6 +2,15 @@
 
 ## Hiện trạng 13/12/2026 — C06 đã phát hành, C12 đã kiểm ba ngôn ngữ cục bộ
 
+Cập nhật sau khi công bốPR889:HEAD07bb đã push,CI49021686099
+phát hiện hai bộ đối chiếu từ điển cũ thiếu bốn khóa C12.
+Bản ứng dụng không đổi trong đợt sửa tiếp:sáu tệp test/CI theo
+phụ lụcIssue6897659582533/7659647964,không thêm hoặc bỏ chức năng.
+Guard14/partition6 đã đạt;26fileconsumerbatch1033PASS0FAILexit0,
+deltaTesterreviewsourcePASS,khôngP0/P1/P2mới. C12 chưa merge/deploy,
+web đã phát hành vẫn làD967 bên dưới.
+Không dùng kiểm thử cục bộ hoặc bản sửa test để nhận signedLIVE.
+
 Bản Web đã phát hành gần nhất là PR888/runtime
 `d9675fdf93977195a7caecf765d4cec6de1c8975`: PRCI48999432903 và
 mainCI49005371205 đều4/4, Web-onlydeploy49010858996SUCCESS.
@@ -28,7 +37,7 @@ mỗi case một thông báo thành công/không lỗi. Tám ảnhfield-only gi�
 được, Root mở ba ảnhstable; không có header/tài khoản trong các ảnh này.
 Provider/ví/productiondata/ENV không đổi, host/browser đã đóng sạch.
 
-C12chưa push/merge/deploy. Finding ảnh: ô gợi ý tốc độ hiện0.85× khi
+C12đãpushPR889,chưamerge/deploy. Finding ảnh: ô gợi ý tốc độ hiện0.85× khi
 numeric là1.1; cần đối chiếu BASE/ý nghĩa preset trước sửa riêngC06.
 CJK ởbaảnh đọc được, không đóng readability các surfacekhác.
 Nguồn: `docs/reports/workspace-draft-resume-natural-copy-c12-readiness-20261213.md`.

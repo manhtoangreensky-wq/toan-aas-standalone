@@ -6,7 +6,40 @@ SPEC_ID=STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY.
 BASE_SHA=d9675fdf93977195a7caecf765d4cec6de1c8975.
 SOURCE_SNAPSHOT=d07a010b9893c62b281b13e7fa8aaec9671028cc.
 BRANCH=codex/step6-resume-natural-copy-c12.
-TRACKER=Issue689;STATUS=LOCAL_GATES_PASS_RELEASE_GATES_OPEN.
+TRACKER=Issue689;STATUS=PR889_CORRECTIVE_LOCAL_GATES_PASS_PREPUSH_RELEASE_OPEN.
+
+## Phụ lục hiện hành — consumer từ điển lịch sử
+
+PR889 đã công bố tại HEAD`07bb7db2`;CI`49021686099` phát hiện hai
+consumer lịch sử thiếu mốc C12, không phải bằng chứng lỗi thao tác app.
+A:documentdictionary BASE1PASS/candidate1FAIL;B:Chat setup
+BASE12PASS/candidate1FAIL tại strict-tail assertion. Verify/Auth bị
+SKIPPED do dependency; không rerun/cancel hoặc merge/deploy khi còn lỗi.
+
+Phạm vi phụ lục đã đăng Issue689comment`7659582533`,context bổ sung
+`7659647964`:sáu tệp test/CI,không app. Hai helper cũ chỉ thêm
+import/call:6Bsource sau own known-file guard trước shell6C1;
+GenericSnapshot sau array/type/localeguards. Thêm finite4keytupleleaf
+và regressiontest,thêm testargument vào existingCIstep và exact
+partitioncomparator. Không bỏ oldassertions,pins,BASE,unknownrows
+hoặc đổi rawcurrentrenderer thành historicalSUT.
+
+Antigravity4XHigh trả R1SPEC_MISSING vì coordinator thiếu đường dẫn
+leaf;R1A bổ sung cùng phiên rồi trả đúng6records+2newfiles.
+Chuyển nguyên patch đã kiểm exactwholeinverse07bb,Rootlogicrepair0.
+Implementationfailures0;thiếucontext/harness không tính appfailure.
+Guard14PASS và actualpartition6PASS;finite26fileconsumerbatch
+1033PASS/0fail/skip/cancel/exit0 trong495604ms;deltaTester
+SCOPED_DELTA_SOURCE_REVIEW_PASS,khôngP0/P1/P2mới. Đã thấy original
+Documenttest và VI/EN/ZHChatfixed29tests đềuPASS trongstdout.
+Tiếp theo cập nhật prepush/provenance và push cùngPR889. Original21source snapshot
+và local/native evidence bên dưới giữ theo fingerprints ứng dụng;
+không tự nhận nhóm đã thay helper vẫn đạt từ output cũ.
+
+Appintegration`756dca6b` và i18n`5255288c` không đổi. Source footprint
+dự kiến từ21→25tệp so applicationBASE:thêm2existinghelpers+2newfiles,
+workflow/partition đã có trong21. Count cuối phải từGitthật.
+Release/production/signedLIVE/fullC01–C14 vẫn mở,motion7a→7bcuối.
 
 ## Kết quả duy nhất và ranh giới
 

@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-12T20:02:11Z",
-  "local_files_refresh_scope": "STEP6-C12-RESUME-COPY: all 286 local_files records measured; eight registered source/test/CI/document records refreshed for source snapshot d07a010b and current C12/C06 delivery documents. The initial source-only measurement found five changed rows; three operating/case documents add the final three. All rows and historical remote/status facts retained; no application/test/CI logic changed by metadata refresh. Local native VI/EN/ZH P0S and ZH O1 passed with eight decoded field PNGs; independent Tester, final provenance, remote CI, release and signed LIVE remain separate. Speed-preset display observation remains recheck-required, whole C01-C14 goal stays open. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
+  "local_files_refreshed_at": "2026-12-12T21:10:14Z",
+  "local_files_refresh_scope": "STEP6-C12-RESUME-COPY corrective historical dictionary consumers after PR889 CI49021686099: all 286 existing local_files rows measured; four registered workflow/case/operating-document rows refreshed against previous HEAD07bb. No rows added or removed, historical remote/status facts retained. Exact Antigravity six-file delta, 14 guard/history checks, 6 real partition checks and 1033 checks over 26 consumer files passed with zero failure/skip/cancel. Independent delta source review found no new P0/P1/P2; application hashes and prior scoped native evidence unchanged. Corrective PR CI, merge, Web-only deploy, runtime and signed LIVE remain separate. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2489,14 +2489,14 @@
     {
       "path": ".github/workflows/webapp-quality.yml",
       "lines": 375,
-      "bytes": 19718,
-      "sha256": "68d8875730f8f761638e34afc74854ef0837ba8b997184ac80400c1f694f9835"
+      "bytes": 19771,
+      "sha256": "da14fae71b3b36294e9d51e8ed29506980e4d54b255bea24b17a4c5862077b89"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2820,
-      "bytes": 291220,
-      "sha256": "daef98bd6880679b136d53568225a0b7b3398e236c3cd318cc99e55e5572b670"
+      "lines": 2821,
+      "bytes": 291533,
+      "sha256": "f98645ac061b384680a4c2412b2533afb8746aff2a1d5b34d7c1ba037590db2d"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5727,
-      "bytes": 429264,
-      "sha256": "d656d5705bc264221972d1269637a27004e4d9fcbc9bc3001b87b42492550a8d"
+      "lines": 5736,
+      "bytes": 429863,
+      "sha256": "9bbfbe332dec51451e347ec30482af2a87251889fffc430cd2969881619438ff"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4360,
-      "bytes": 382239,
-      "sha256": "537543a9bc59bfdd08f07b656892371f8a515b548bc1ae5ea21b5a3c270089c0"
+      "lines": 4368,
+      "bytes": 382724,
+      "sha256": "e5e2099d46a9515c59ad7af9db93a957cc5037f708b71657217ea5ada3e081f3"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",

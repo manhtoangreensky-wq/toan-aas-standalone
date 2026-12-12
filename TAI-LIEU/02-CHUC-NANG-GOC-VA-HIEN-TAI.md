@@ -2,6 +2,14 @@
 
 ## C12 — câu chữ mở lại nháp, đối chiếu13/12/2026
 
+SauPR889HEAD07bb,CI49021686099 phát hiện haiconsumer lịch sử thiếu
+mốc từ điển C12. Đợt sửa theoIssue6897659582533/7659647964 chỉ
+đổi sáu tệp test/CI,không có khác biệt chức năng gốc hoặc nghiệp vụ.
+Guard14/partition6PASS;26fileconsumerbatch1033PASS0FAILexit0;
+reviewdeltaSOURCE_PASS,khôngP0/P1/P2mới.
+Không dùng bảninverse trong test để che rawcurrentrenderer hoặc
+thay đổi lời hứa sản phẩm;C12 chưa merge/deploy.
+
 Nguồn gốc có thật: nhánh `workspace-draft-resume` và helper save trong
 `integration.js` tại BASEd967, dictionary `portal-i18n.js`, contract
 nativealias30/11 và C06stable12/12. Không bịa featurelist hoặc dùng

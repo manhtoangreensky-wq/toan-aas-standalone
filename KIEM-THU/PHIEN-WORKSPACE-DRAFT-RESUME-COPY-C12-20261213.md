@@ -3,7 +3,7 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 PROJECT_ID=TESTER-C12-RESUME-NATURAL-COPY-20261213.
-PROJECT_STATUS=ONE_INDEPENDENT_READ_ONLY_REVIEW_DONE_SCOPED_PASS.
+PROJECT_STATUS=ORIGINAL_AND_CORRECTIVE_DELTA_SCOPED_REVIEW_PASS_RELEASE_OPEN.
 REPOSITORY=manhtoangreensky-wq/toan-aas-standalone.
 BRANCH=codex/step6-resume-natural-copy-c12.
 BASE_SHA=d9675fdf93977195a7caecf765d4cec6de1c8975.
@@ -11,6 +11,22 @@ SOURCE_SNAPSHOT=d07a010b9893c62b281b13e7fa8aaec9671028cc.
 TRACKER=Issue689;CASE_SOURCE=KIEM-THU/DANH-SACH-CASE.md.
 SPEC=docs/superpowers/specs/2026-12-13-workspace-draft-resume-natural-copy-c12.md.
 EVIDENCE=docs/reports/workspace-draft-resume-natural-copy-c12-readiness-20261213.md.
+
+## Lượt delta sau CI PR889
+
+CI49021686099 có hai historicalconsumerfailures,đã đo comparable
+BASE/candidate:Document1P→1F và Chat12P→1F. Originalreview dưới đây
+giữ mốc21source,không tự phủ nhận lỗi consumer đượcCIphát hiện.
+Allowlistdelta6files theoIssue689comments7659582533/7659647964.
+AG4XHigh trả6records+2newfiles,exacttransferseal có wholeinverse
+oldfiles07bb và newfilesbyteexact;không đổi app/nativefingerprints.
+Reviewer độc lập đọc full6filediff/AGproposal/receipts,pins/guard/SUT/
+testauthority/CIcommand,không viếtimplementation hoặc chạytestlặp.
+Guard14PASS,partition6PASS;26filebatch1033PASS0FAIL0SKIP0CANCEL,
+exit0/495604ms. Reviewer đọc14/6vàsource;Root bổ sung terminal1033
+không chạy lại reviewer hoặctest. Rawstdout có originalfailurecases
+GREEN. DELTA_REVIEW=SCOPED_DELTA_SOURCE_REVIEW_PASS_NO_NEW_P0_P1_P2;
+CORRECTIVE_PUSH=NO;RELEASE=PREPUSH_PROVENANCE_CI_AND_SHIP_OPEN.
 
 Một independentread-onlyreview sauBuilder/RootQA;khôngrerun test/native/
 network/Git/VPS,khôngđọcDB/credential/rawAPIresponse/OwnerYAMLcontent.

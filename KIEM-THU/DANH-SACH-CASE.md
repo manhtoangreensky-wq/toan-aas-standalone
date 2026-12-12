@@ -11,7 +11,8 @@ BASEd967/sourceD07A; C06PR888đã phát hành, không tạo tracker cạnh tranh
 |C12-COMPAT|nặng|Physicalsource/finiteinverse/oldconsumers|Pins/assertions/wholeBASE/172CIcommands4jobs giữ|21source seal;JS7/Py24/alias15/old104/negative4held;actualbroadgroups đạt riêng|
 |C12-NATIVE|chặn-bán-hàng|MộtaccountVI→EN→ZH bằngradio/submit/reload|MỗiP0S29boolean true,ID/scalars/toast1/error0|Actual4case/3locale/8PNGexit0;khôngsignedproduction|
 |C12-LATE|chặn-bán-hàng|O1ZH:Aheld→Bready→Arelease|Bgiữ nguyên,successđúng1,khôngfalseextra|ActualZHoneO1/strictorder,2fieldPNGidenticalhash|
-|C12-RELEASE|chặn-bán-hàng|Tester/docs286/provenance/CI/ship/LIVE|Bằng chứng từngcấp,khôngsuy từmerge|OPEN;sourceD07Alocalchưapush|
+|C12-CONSUMER-CI|nặng|HaioldDictionaryseams/source vàpostrender tuple,giữrawSUT|Document/Chat originalassertionsGREEN;finite4keyguards vàoldpins giữ|CI49021686099A/BFAIL→AG6filepatch;14guard/6partition/26file1033PASS,deltaTesterSOURCE_PASS;apphashkhôngđổi|
+|C12-RELEASE|chặn-bán-hàng|Tester/docs286/provenance/CI/ship/LIVE|Bằng chứng từngcấp,khôngsuy từmerge|OPEN;PR889HEAD07bbđãpush,correctivedeltađangkiểm,chưamerge/deploy|
 |C06-PRESET-DISPLAY|vừa|Đối chiếu numeric1.1 vớipreset0.85× đã thấy trênảnh|Xác địnhhànhvi/BASE, không nhãnmâu thuẫn|OBSERVED_RECHECK_BASE_REQUIRED;khôngsửa kéC12|
 
 ## C06 — mở lại bản nháp giữ nội dung, cùng Issue689
