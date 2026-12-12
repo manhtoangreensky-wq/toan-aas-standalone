@@ -10,6 +10,7 @@ import {
   RESPONSIVE_A11Y_5A_FIXTURE,
   responsiveA11y5aHistoricalSource,
 } from "./helpers/responsive-a11y-5a-historical.mjs";
+import { publicLegalPrivacyClarity6bHistoricalSource } from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = RESPONSIVE_A11Y_5A_FIXTURE.file;
@@ -19,7 +20,7 @@ const crlf = (s) => lf(s).replace(/\n/g, "\r\n");
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 
 test("exact BASE and HEAD SHA round-trip, LF/CRLF idempotence, and prefix/interior/suffix preservation", () => {
-  const disk = lf(fs.readFileSync(path.join(ROOT, FILE), "utf8"));
+  const disk = lf(publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync(path.join(ROOT, FILE), "utf8"), FILE));
   const base = lf(execFileSync("git", ["show", `${BASE_SHA}:${FILE}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
   assert.equal(sha(disk), RESPONSIVE_A11Y_5A_FIXTURE.curr_lf_sha256);
   assert.equal(sha(base), RESPONSIVE_A11Y_5A_FIXTURE.base_lf_sha256);
@@ -44,7 +45,7 @@ test("foreign files, invalid types, and unreviewed/mutated/duplicate/wrapped/det
     assert.throws(() => responsiveA11y5aHistoricalSource(badType, FILE), new RegExp(RESPONSIVE_A11Y_5A_FAIL));
     assert.throws(() => responsiveA11y5aHistoricalSource(badType, "static/portal/portal.css"), new RegExp(RESPONSIVE_A11Y_5A_FAIL));
   }
-  const disk = lf(fs.readFileSync(path.join(ROOT, FILE), "utf8"));
+  const disk = lf(publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync(path.join(ROOT, FILE), "utf8"), FILE));
   for (const foreign of ["static/portal/portal.css", "static/portal/portal.js", "", "other.css"]) {
     assert.equal(responsiveA11y5aHistoricalSource(disk, foreign), disk);
   }

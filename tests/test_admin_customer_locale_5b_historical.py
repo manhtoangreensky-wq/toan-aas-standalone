@@ -19,6 +19,7 @@ from tests.helpers.admin_customer_locale_5b_historical import (
     admin_customer_locale_5b_historical_source,
 )
 from tests.helpers.auth_lifecycle_4abc_historical import auth_lifecycle_4abc_historical_source
+from tests.helpers.public_legal_privacy_clarity_6b_historical import public_legal_privacy_clarity_6b_historical_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "admin-customer-locale-5b-history.json").read_bytes().replace(b"\r\n", b"\n"))
@@ -41,7 +42,10 @@ def _git_show(sha: str, rel: str) -> str:
 
 
 def _read_physical(rel: str) -> str:
-    return (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    return public_legal_privacy_clarity_6b_historical_source(
+        (ROOT / rel).read_bytes().decode("utf-8"),
+        rel,
+    ).replace("\r\n", "\n")
 
 
 def _alter(text: str) -> str:

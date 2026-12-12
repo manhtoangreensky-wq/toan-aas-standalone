@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import {contextSectionHistoricalSnapshot,contextSectionHistoricalPortalSource} from './helpers/chat-context-section-snapshot.mjs';
 import {summaryRenderer,summarySources} from './helpers/chat-detail-summary-editor-runtime.mjs';
 import {summaryHistoricalSnapshot,summaryHistoricalPortalSource} from './helpers/chat-detail-summary-editor-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 const live=summarySources(),source={...live,portal:contextSectionHistoricalPortalSource(live.portal)},oldSource=summarySources(true);
 const actual=await summaryRenderer(source),before=await summaryRenderer(oldSource);
 const current=(...args)=>{
@@ -80,7 +82,9 @@ for(const locale of ['vi','en','zh']){
     assert.equal(html.includes('<img'),false);assert.ok(html.includes(now.qa.safeText(hostile)));assert.equal(html.includes('&amp;lt;img'),false);
   });
   test(`${locale}: exactly 11 new entries, every prior value/order and frozen dictionary remain`,()=>{
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=contextSectionHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(0,b.length))),JSON.parse(JSON.stringify(b)));
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(b.length))),Object.entries(copy));assert.equal(now.catalogFrozen[locale],true);
   });

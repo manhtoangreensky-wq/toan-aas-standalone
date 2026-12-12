@@ -5,6 +5,8 @@ import {chatHistoryRenderer,chatHistorySources} from './helpers/chat-history-run
 import {historyHistoricalSnapshot,historyHistoricalPortalSource} from './helpers/chat-history-snapshot.mjs';
 import {cardsTurnHistoricalPortalSource} from './helpers/chat-context-cards-turn-snapshot.mjs';
 import {requestPanelHistoricalSnapshot,requestPanelHistoricalPortalSource} from './helpers/chat-request-panel-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 const live=chatHistorySources(),source={...live,portal:requestPanelHistoricalPortalSource(live.portal)},oldSource=chatHistorySources(true);
 const actual=await chatHistoryRenderer(source),before=await chatHistoryRenderer(oldSource);
 const current=(...args)=>{
@@ -80,7 +82,9 @@ for(const locale of ['vi','en','zh']){
     for(const action of ['__proto__','constructor','toString'])assert.equal(activityRows(a)[actions.indexOf(action)][1],now.qa.safeText(e.chatHistoryActivityUiUnknown));
   });
   test(`${locale}: empty guidance, runtime locale, VI fallbacks, safe interpolation and frozen ordered catalog remain`,()=>{
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);assert.equal(now.catalogFrozen[locale],true);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=requestPanelHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);assert.equal(now.catalogFrozen[locale],true);
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(0,b.length))),JSON.parse(JSON.stringify(b)));assert.deepEqual(JSON.parse(JSON.stringify(a.slice(b.length))),Object.entries(e));
     const empty=render(now,'draft',true,7,true);assert.ok(empty.includes(now.qa.safeText(e.chatHistoryVersionUiEmpty)));assert.ok(empty.includes(now.qa.safeText(e.chatHistoryActivityUiEmpty)));
     const next=locale==='vi'?'en':locale==='en'?'zh':'vi';

@@ -3,6 +3,8 @@ import {accountPlainLanguageHistoricalSnapshot} from './helpers/account-plain-la
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 import {renderChild} from './helpers/publishing-child-render.mjs';
 const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/last-two-outer-controls.json',import.meta.url),'utf8'));
 const fingerprint=html=>crypto.createHash('sha256').update([...html.matchAll(/<(?:form|input|select|textarea|option|button)\b[^>]*>/g)].map(m=>m[0].replace(/\s(?:placeholder|aria-label|title)="[^"]*"/g,'')).join('\n')).digest('hex');
@@ -23,7 +25,9 @@ for(const d of fixture.definitions)for(const locale of['vi','en','zh'])for(const
 for(const locale of['vi','en','zh']){
  const messages=renderChild(locale,'/studio',{}).messages[locale];
  test(locale+': all 10349 released catalog entries remain unchanged',()=>{
-  const entries=accountPlainLanguageHistoricalSnapshot(Object.entries(messages),locale).filter(([k])=>!k.startsWith('lastTwoPlannerUi.')&&!k.startsWith('lastTwoResultUi.')&&!k.startsWith('lastTwoSaveUi.')&&!k.startsWith('lastTwoFeedbackUi.')&&!k.startsWith('lastTwoOperationFeedbackUi.')).sort(([a],[b])=>a<b?-1:a>b?1:0);
+  const pre6bI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+  const historicalMessages=renderPlainLanguage(locale,'/studio',{},'',{i18n:pre6bI18n}).messages;
+  const entries=accountPlainLanguageHistoricalSnapshot(Object.entries(historicalMessages),locale).filter(([k])=>!k.startsWith('lastTwoPlannerUi.')&&!k.startsWith('lastTwoResultUi.')&&!k.startsWith('lastTwoSaveUi.')&&!k.startsWith('lastTwoFeedbackUi.')&&!k.startsWith('lastTwoOperationFeedbackUi.')).sort(([a],[b])=>a<b?-1:a>b?1:0);
   assert.equal(entries.length,fixture.oldCatalogCount);assert.equal(crypto.createHash('sha256').update(JSON.stringify(entries)).digest('hex'),fixture.catalog[locale]);
  });
  test(locale+': new last-two catalog contains only the 75 used keys',()=>assert.equal(Object.keys(messages).filter(k=>k.startsWith('lastTwoPlannerUi.')).length,fixture.newCatalogCount));

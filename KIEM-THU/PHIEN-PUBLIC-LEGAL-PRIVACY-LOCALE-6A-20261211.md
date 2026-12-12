@@ -6,9 +6,16 @@ ID=PUBLIC-LEGAL-PRIVACY-LOCALE-6A
 BASE_SHA=1901dcc52fd028ab9b21942dce86a30e4088c237
 BRANCH=codex/public-legal-privacy-locale-6a
 TRACKER=Issue689/comments7622443211,7622617330,7623257199
-STATUS=BLOCKED_PENDING_RELEASE; LOCAL_GATES=PASS
+STATUS=DEPLOYED_SCOPED_PUBLIC_LOCALE_LIVE; POSTMERGE_MAIN_CI=PASS
 PUSH_GATE=READY_AFTER_CHANGED_CONTENT_SECRET_AND_EXACT_HEAD_PROVENANCE_VERIFY
 TESTER_PROJECT_STATUS=READY_LOCAL; RELEASE_CASE_OPEN
+
+Mốc hiện hành: PR884/runtimea61b,PRCI48812412292 đủ4job,
+deploy48822659044 SUCCESS;15hash/sourceclean/health/3services đạt.
+REALpublic84/84view,7checkpoint/6PNG giải mã,0lỗi/tràn. Receipt chuẩn
+Issue689/comment7625229949 vàPR884body. MainCI48822330815 đã SUCCESS4/4;
+gate được thu riêng,không nhận từ ma trận local hoặc PRCI. Copy/pháp lý/contrast
+vẫn mở; các dòng trước phát hành dưới đây là lịch sử.
 
 ## Phạm vi
 
@@ -25,7 +32,7 @@ App.py đúng2delta; bản dịch/renderer/frontendasset giữ nguyên.
 |PL6A-HISTORY|Chuỗi lịch sử giữ nguyênfixture/pin/assertion và lỗi corruption|Node32/Py65GREEN sauhookR1A;nguyênDocumentConvert33PASS/0FAIL|
 |PL6A-CI|Không remove/skip hoặc đổiđườngdẫnnewtests;172lệnh cũ nguyên|Partition6PASS;4RAMmutantseachFAIL1|
 |PL6A-BROWSER|VI/EN/ZH×2route×2theme×390/1440;reload/fallback/keyboard|R1Bsmoke1PASS→full24/24+6checkpoint+keyboardPASS,6PNGdecode,0error/404/overflow;cleanupđạt|
-|PL6A-RELEASE|Source→CI→artefact→merge→Webdeploy→runtime→publicUI|Chưa push/PR/phát hành6A|
+|PL6A-RELEASE|Source→CI→artefact→merge→Webdeploy→runtime→publicUI|PR884/PRCI4job/deploy48822659044/runtimea61b/84publicview7checkpoint6PNGđạt;mainCI48822330815SUCCESS4job|
 
 ## Kết quả cục bộ đã có
 
@@ -63,5 +70,5 @@ vàCI/pháthành/publicLIVE vẫn là gate riêng.
 - 6A chưa được phát hành;ảnhwebcũ là bằng chứngRED,không phảiGREENLIVE.
 
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0
-ENV_MUTATIONS=0;DEPLOY=NO;LIVE_PASS=NOT_TESTED_AFTER_FIX
+ENV_MUTATIONS=0;DEPLOY=SUCCESS48822659044;LIVE_PASS=PUBLIC_LOCALE_ONLY
 WHOLE_GOAL_COMPLETE=false

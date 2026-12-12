@@ -1,0 +1,184 @@
+task_id: PUBLIC-LEGAL-PRIVACY-CLARITY-6B
+phase: REVIEW
+status: LOCAL_GATES_AND_FINAL_SCOPE_PASS_SOURCE_COMMIT_PROVENANCE_PENDING_NOT_RELEASED
+goal_status: ACTIVE
+whole_goal_complete: false
+base_sha: a61bffa647d860b4ee28444ef491a49872e2db48
+head_sha: a61bffa647d860b4ee28444ef491a49872e2db48_LOCAL_CHANGES_NOT_COMMITTED
+branch: codex/public-legal-privacy-clarity-6b
+repository: manhtoangreensky-wq/toan-aas-standalone
+remote: github_ORIGIN_IS_LOCAL_BUNDLE_DO_NOT_PUSH_ORIGIN
+spec: docs/superpowers/specs/2026-12-12-public-legal-privacy-clarity-6b.md
+spec_sha256: 476931b8ea68a088e213190acf1ad41e0e6a1e90c38477a7cd9fdc899ed460ef
+tracker_issue: 689
+authorization:
+  original_spec_four_R1_and_history_CI_VERIFY_packets: OWNER_APPROVED
+  three_catalogue_consumer_packets_and_amendment: EXACT_OWNER_REPLY_APPROVED
+  subsequent_public_source_only_repairs: OWNER_CONTINUE_ALL_IN_GOAL_NO_REPEATED_PERMISSION
+  worker_model: gemini-4-hydrogen-xhigh
+  worker_effort: xhigh
+  proposal_only_isolated_capsules: true
+  no_login_or_settings_changes: true
+  protected_owner_gates: ENV_secrets_data_money_provider_payments_NO_MUTATION
+published_contracts:
+  original:
+    comment: 7635441581
+    sha256: 476931b8ea68a088e213190acf1ad41e0e6a1e90c38477a7cd9fdc899ed460ef
+  history_CI:
+    comment: 7637129385
+    sha256: 03ef3303889ec359a8bde4a1dae13250db160321e01072536d521565b44f3a90
+  catalogue_readers:
+    comment: 7638953029
+    sha256: 38607f4e86cfdae7eee51fa7b73bcc6d56aea6bc41d30af88ada28e60621b47a
+  Gallery:
+    comment: 7639785085
+    sha256: e7fc12b9d78009b80bb075b5a32f33695eee4e70d66347883d5e3435d1ac7705
+  Chat_first_two:
+    comment: 7640583615
+    sha256: 165210535ffe902d3d12a8e22ac66a3eb85e7b98f757cdb660f220f70e9c1e99
+    readback: EXACT2981CHARACTERS
+    local_payload: _giao-viec/AMENDMENT-PUBLIC-CLARITY6B-CHAT-READERS-20261212.md
+  Chat_context_detail:
+    comment: 7640762709
+    sha256: 9a4e587309459863ab0590ef1d652567c31ed8c58d5742876680c3a395628d77
+    readback: EXACT3363CHARACTERS
+    local_payload: _giao-viec/AMENDMENT-PUBLIC-CLARITY6B-CHAT-CONTEXT-DETAIL-20261212.md
+  Landing:
+    comment: 7641891376
+    sha256: 39cb5130b6cd34d1799fab206f7463b1e6ff582b4f1a553d68b875962b089653
+    readback: EXACT2385CHARACTERS
+    local_payload: _giao-viec/AMENDMENT-PUBLIC-CLARITY6B-LANDING-READER-20261212.md
+  frozen_payloads_must_not_change: true
+  regression_closure:
+    comment: 7642157237
+    sha256: 513a24c90a21fd168874a71d690b7ea2d89486febb0a9f5f766f06336fbf7d77
+    readback: EXACT5582CHARACTERS
+application:
+  scope: renderLegal_legalPrivacy_catalogue_six_server_descriptions_three_scoped_CSS_append_rules
+  source_sha256:
+    static/portal/portal.js: dc7eb001283c901ceb6556732f3794aa1539fea45788820c74e9bd47f7f74d5d
+    static/portal/portal-i18n.js: a7786e2c5b4a960132f56ccc71f5b66eb5ccacedbc6b56828bd3a1fa636635c2
+    copyfast_pages.py: d6d14b517d054a6b27fe1f9a369f3a5c2e22258d125d8f541b60f6b45f99e76b
+    static/portal/portal-theme.css: 197b86150dce6ccec5c572c301d13cabd85094240feecb6b9891c747d2899291
+  exact_BASE_plus_four_fixture_records: VERIFIED
+  policy_or_security_promises_invented: false
+  current_tests_use_physical_sources: true
+current_verification:
+  RED_Node: 21_total13pass8fail_EXIT1
+  RED_Python: 3total3fail_EXIT1
+  GREEN_Node: 21of21PASS_EXIT0
+  GREEN_Python: 3of3PASS_EXIT0
+  reports: public-clarity6b-current-red-r1_and_public-clarity6b-current-green-r1
+  escaping: 6PASS
+  unrelated_HTML_controls: 6PASS
+  syntax_and_compile: PASS
+history:
+  fixture: tests/fixtures/public-legal-privacy-clarity-6b-history.json
+  fixture_sha256: 2d620e2f22ffdd8287c541c85cf91cbec2c399219173a2bc2754a284cf3acfd7
+  records: 4
+  leaf_JS: 6of6PASS
+  leaf_Python: 6of6PASS
+  old5A5B_Node: 8of8PASS
+  old5A5B_Python: 15of15PASS
+  hooks: 21unique_anchors10files_PASS_REVIEW
+  reader_order: Hook_after_guards_before_legacy_input_normalization
+  pins_assertions_error_identity_and_old_fixtures: UNCHANGED
+  partition_contract: 6of6PASS
+  partition_environment_retry: GitBash_DLL3221225794_sandbox_failed_same_test_native_exit0_no_test_change
+  workflow: Mandatory6B_added4lines_jobs_dependencies_timeouts_unchanged
+native:
+  status: PASS_EXIT0_FINAL_R2A
+  report_name: public-clarity6b-native-fREi4h
+  report_sha256: 7adb4d76d363a23e2425aa740478d270979d667bec768deaf32f256b5cbe038f
+  tool_sha256: 69c03dba55bff25fcf38ee5bfac2fedd0c20c625f26602bdfeac7f68c60184f2
+  views: 84of84PASS
+  widths: [320, 375, 390, 414, 768, 1024, 1440]
+  measured_views: 24of24PASS
+  current_connected_visible_stable_nodes: 48of48PASS
+  font_px: 16
+  line_height_px: strong24_paragraph26
+  contrast_range: 12.352_to14.396
+  invalid_unknown_or_unexpected_errors_overflow_requests: 0
+  synthetic_control_cases: 12of12PASS_36matched_samples_NOT_SIGNED_PRODUCTION
+  cache_disabled_reload: 2of2PASS
+  keyboard: PASS
+  PNG_decoded_hashed: 6
+  representative_visually_opened: target-legal-vi-light-w390.png
+  owned_host_and_browser_closed: true
+  rejected_tool_history: R1_five_safety_defects_not_run_R2_canonical_zh_context_fail_retained_R2A_fixed_map_only
+  repeat_baseline_or_native: NO_UNLESS_APPLICATION_CHANGES
+regression:
+  status: PASS_AGGREGATED_EVERY_ORIGINAL_COMMAND
+  original_commands: 172
+  partition: a90_b82_UNCHANGED
+  original_pass: 152
+  original_fail: 20
+  corrected_commands_pass: 20
+  current_commands_pass: 172
+  current_failed_or_pending_commands: 0
+  repaired_source_files_hash_verified: 21
+  aggregate_report: public-clarity6b-regression-aggregate.json
+  aggregate_sha256: 1a665264e590791b205c5d69b673c4758ac32b20a544588e7c018266673932b9
+  exact_original_commands_and_no_duplicate_retests: VERIFIED
+  original_RED_and_timeouts_preserved: true
+  initial_180s_timeouts: Not_PASS_serial_exact_commands_later_completed_no_assertion_change
+  no_legacy_refactor_or_global_projection: true
+  groups:
+    direct: 82of82PASS_report_public-clarity6b-catalogue-direct-green-r1
+    media: 242of242PASS_report_public-clarity6b-catalogue-media-green-r1
+    Gallery: 155of155PASS_report_public-clarity6b-gallery-green-r2
+    planners: 926of926PASS_report_public-clarity6b-catalogue-planners-green-r1
+    Chat_first_two: 47of47PASS_report_public-clarity6b-chat-consumers-green-r1
+    Chat_context: 44of44PASS_report_public-clarity6b-chat-context-consumers-green-r1a
+    Chat_detail: 106of106PASS_report_public-clarity6b-chat-detail-consumers-green-r1a
+    Landing: 369of369PASS_report_public-clarity6b-landing-consumer-green-r1
+  corrective_retest_total: 1971PASS_0FAIL
+  application_and_current6b_test_hashes: UNCHANGED_CANONICAL_GREEN
+worker_review:
+  exact_proposal_transfer_only: true
+  Gallery_R1: Rejected_extra_preleaf_normalization_erased_mixed_EOL_damage_RAM_proven
+  Gallery_R2: One_delta_removed_normalization_only_155PASS_sameACfailures1
+  Chat_context_detail_R1: SPEC_MISSING_no_patch_dispatcher_context_defect_not_worker_failure
+  Chat_context_detail_R1A: Explicit_API_context_added_same_scope_exact_proposals_and150testsPASS
+  substantive_failures_before_any_Root_direct_implementation: ROOT_IMPLEMENTATION_NOT_USED
+  current_model_workers: ALL_TERMINAL_NO_RELAUNCH
+prepush:
+  source_scope_independent_review: PASS_for_original38candidate_files_followup_deltas_separately_reviewed
+  protected_paths: 19UNCHANGED
+  current5A_and_old_fixture_comparators: UNCHANGED
+  current_app_runtime_imports_of_leaf: NONE_TEST_PATHS_ONLY
+  secrets_account_login_or_customer_data_in_scope: NONE_FOUND_RECHECK_FINAL_STAGED_DIFF
+  absolute_machine_path_and_automation_ids: REMOVED_PUBLIC_STATE_DETAILS_IN_GIT_IGNORED_CONTINUATION
+  preservation: Eight_preexisting6Aledger_files_travel_TenOwner_untrackedYAML_NEVER_STAGE_OR_DELETE
+  documentation_Tester_final_checkpoint: UPDATED_LOCAL172COMMANDS1971TESTS_PASS_RELEASE_ROW_OPEN
+  metadata: 286identities8measuredrows_refreshed_no_schema_or_semantic_change_PASS
+  metadata_targeted_RED: 1FAIL39PASS1DESELECTED_expected_stale_workflow_measurement
+  metadata_targeted_GREEN: failed_case_only1PASS_after_mechanical_refresh
+  build_cache_versioning: 7of7PASS_no_app_change
+  tester_metadata: 32distinctPASS1WindowsPOSIXdeselected_LinuxCI_required
+  final_scope: 56files_including8preexisting6Aledger_10OwnerYAML_excluded_19protected_UNCHANGED
+  final_source_hashes: Four_app_and_two_current6Btests_EXACT_CANONICAL_GREEN
+  frozen_spec_hash: UNCHANGED
+  public_payload_machine_paths: 0
+  web_only_provenance: PENDING_CLEAN_SOURCE_COMMIT_EXACT_HEAD
+  secret_gate_added_payload: PASS_no_findings
+  staged_diff_gate: PENDING_ALLOWLIST_ONLY_STAGE
+  push_gate: NOT_READY_UNTIL_SOURCE_AND_PROVENANCE_COMMIT_VERIFY
+continuation:
+  local_only_details: _giao-viec/6B-LOCAL-CONTINUATION.json_NEVER_STAGE
+  old_history_archive: _giao-viec/6B-STATE-HISTORY-PRE-CLOSURE.yaml_NEVER_STAGE
+  QA_handles: ALL_TERMINAL_COLLECTED
+  scheduled_QA_heartbeat: DELETED_AFTER_ALL_TERMINAL_AND_REGRESSION_CLOSURE_SAVED
+next_actions:
+  - Stage56_allowlisted_files_verify_index_and_commit_source
+  - Refresh_only_two_Web_provenance_files_and_verify_source_then_evidence_commit
+  - Final_exact_HEAD_verify_then_push_github_and_one_draftPR
+  - ExactHEAD_CI_artifacts_merge_Webonlydeploy_runtime_publicLIVE
+  - Keep5b_signed_AC7_PWA_flag_limit_and_motion7a_then7b_LAST_open
+provider_calls: 0
+wallet_mutations: 0
+production_data_writes: 0
+env_mutations: 0
+deploy: NO_FOR_6B
+live_pass: NOT_TESTED_FOR_6B
+lesson_candidate: NONE

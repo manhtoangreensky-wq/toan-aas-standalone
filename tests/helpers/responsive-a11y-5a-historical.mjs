@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { publicLegalPrivacyClarity6bHistoricalSource } from "./public-legal-privacy-clarity-6b-historical.mjs";
 
 export const RESPONSIVE_A11Y_5A_FAIL = "Unreviewed responsive-a11y-5a history";
 const FIXTURE_RAW = fs.readFileSync(
@@ -85,6 +86,7 @@ function findAnchorAndAddition(source, eol) {
 export function responsiveA11y5aHistoricalSource(source, file) {
   assert.equal(typeof source, "string", RESPONSIVE_A11Y_5A_FAIL);
   if (file !== RESPONSIVE_A11Y_5A_FIXTURE.file) return source;
+  source = publicLegalPrivacyClarity6bHistoricalSource(source, file);
   const markerHits = source.match(MARKER_RE) || [];
   if (markerHits.length === 0) return source;
   const candidates = [

@@ -4,6 +4,8 @@ import {execFileSync} from "node:child_process";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {galleryNativeHistoricalSource,galleryNativeHistoricalSnapshot} from "./helpers/gallery-native-historical.mjs";
+import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
+import {renderPlainLanguage} from "./helpers/account-plain-language-render.mjs";
 import {galleryFiles,physicalGallerySources,galleryRendererFromSources,galleryContext,galleryAssertNormalized,
   galleryKnownDescription,galleryKnownInstruction,galleryCustomer,galleryEscape as esc} from "./helpers/gallery-customer-copy-render.mjs";
 const base="bf95e4017717622d694cbef02fde07799a823a8a",physical=physicalGallerySources();
@@ -77,10 +79,12 @@ for(const row of fixture.copyRows)for(const locale of locales)test(`Gallery revi
 });
 for(const locale of locales)test(`Gallery ${locale} leaves every unrelated fixed message and key unchanged`,()=>{
   const {row,old}=rows.get(locale+":list"),owned=new Set(fixture.copyRows.map(copy=>copy.key));
+  const projectedSource=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync("static/portal/portal-i18n.js","utf8"),"static/portal/portal-i18n.js");
+  const projectedMessages=renderPlainLanguage(locale,"/free-prompt-gallery",{},"",{i18n:projectedSource}).messages;
   const historical=messages=>galleryNativeHistoricalSnapshot(Object.entries(messages).filter(([key])=>key!=="voiceUi.form.staged"),locale);
   const outside=messages=>historical(messages).filter(([key])=>!owned.has(key));
-  assert.deepEqual(outside(row.messages[locale]),outside(old.messages[locale]));
-  assert.deepEqual(historical(row.messages[locale]).map(([key])=>key),historical(old.messages[locale]).map(([key])=>key));
+  assert.deepEqual(outside(projectedMessages),outside(old.messages[locale]));
+  assert.deepEqual(historical(projectedMessages).map(([key])=>key),historical(old.messages[locale]).map(([key])=>key));
 });
 for(const pin of fixture.applicationSources)test("physical "+pin.file+" equals BASE plus only approved Gallery records",()=>{
   let expected=before[pin.file];

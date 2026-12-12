@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from tests.helpers.public_legal_privacy_clarity_6b_historical import public_legal_privacy_clarity_6b_historical_source
+
 RESPONSIVE_A11Y_5A_FAIL = "Unreviewed responsive-a11y-5a history"
 _FIXTURE_RAW = (
     Path(__file__).parents[1] / "fixtures/responsive-a11y-5a-history.json"
@@ -79,6 +81,7 @@ def responsive_a11y_5a_historical_source(source: str, file: str) -> str:
     assert isinstance(source, str), RESPONSIVE_A11Y_5A_FAIL
     if file != RESPONSIVE_A11Y_5A_FIXTURE["file"]:
         return source
+    source = public_legal_privacy_clarity_6b_historical_source(source, file)
     if not _MARKER_RE.search(source):
         return source
     candidates = _find_anchor_and_addition(source, "\n") + _find_anchor_and_addition(source, "\r\n")

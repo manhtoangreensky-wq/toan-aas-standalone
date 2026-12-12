@@ -1,5 +1,36 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 6B — đối chiếu ứng viên cục bộ ngày12/12/2026
+
+Nguồn gốc đối chiếu là renderer `renderLegal`,khối
+`LEGAL_PRIVACY_MESSAGES`,sáu mô tả trang trong`copyfast_pages.py` tại
+BASE`a61bffa647d860b4ee28444ef491a49872e2db48`;không suy từ tênphiếu.
+Đây chưa phải hành vi đã phát hành. Runtimekhách vẫn ở mốc6A dưới.
+
+| Cơ chế trước6B | Ứng viên6B đã đo | Ranh giới giữ nguyên |
+|---|---|---|
+|Hai trang có tiêu đề,giới thiệu,ba khung thông tin và một thông báo chưa có nội dung chính thức|Giữ tiêu đề/giới thiệu,một card/thông báo;không còn panel/action dư;21Node/3Python đạt sauRED|Không tự soạn chính sách,ngày hiệu lực hay cam kết bảo mật/hoàn tiền|
+|17key`legalPrivacy.*`mỗi ngôn ngữ,10keyhàng không còn cần|Giữ7key/mỗi ngôn ngữ,thay5giá trị được giữ;30keyhàng được bỏ đúngrecord đãpin|VI/EN/ZH giữ keyset cân bằng,nội dung khách không đổi|
+|Baseline192node:96mẫu nền sáng không đủ tương phản;96mẫu tối đạt|48node hiển thị hiện hành16px,24/26px,12.352–14.396:1;84view/bảy chiều rộng đạt|CSS chỉ ba rule được giới hạn vào hai trang;12controlcase/36sample khớp là kiểm tổng hợp,khôngsignedLIVE|
+|Comparator cũ bảo vệ toàn bộ catalogue và các pin nguồn|Leaf/hook5A5B giữ pin/assertion/erroridentity;20command sửađầu vào được kiểm lại1971testđạt,đủ172commandPASS|Không cập nhật golden,lọc bỏlegalPrivacy hoặc chiếu lịch sử vào test UI hiện tại|
+
+Tài liệu gốc mô tả “khung hiển thị” và các chi tiết triển khai không
+còn phù hợp với câu chữ khách cần đọc.6B chỉ thu gọn và làm rõ phần
+hiển thị,không biến thông báo chưa xuất bản thành tài liệu pháp lý.
+CI/phát hành/publicLIVE6B vẫn mở;không đóng5bAC7,PWA hoặcmotion.
+Biên bản:
+`docs/reports/public-legal-privacy-clarity-6b-readiness-20261212.md`.
+
+## Đối chiếu sau phát hành 6A
+
+Lỗi bỏlang trong hai route công khai đã được sửa bằng đúng hai dòng
+chọn ngôn ngữ,không đổi dữ liệu/quyền/API. PR884/runtimea61b,PRCI4job,
+deploy48822659044 vàpublic84view/7checkpoint/6PNGđãxácminh;mainCI
+48822330815 cũngSUCCESS4job. ReceiptIssue689/comment7625229949 là mốc hiện hành.
+Không dùng kết quả này để nhậnnội dung pháp lý/copy/contrast,signed
+production hoặcPWAoffline đã hoàn tất. “Ứng viên,chưa phát hành” ở các
+đoạn dưới là lịch sử;ứng viên6B và giới hạn được tách riêng ở trên.
+
 ## Hai trang thông tin công khai `6A` — ứng viên, chưa phát hành
 
 Nguồn gốc: `tests/test_legal_privacy_locale_contracts.py`,

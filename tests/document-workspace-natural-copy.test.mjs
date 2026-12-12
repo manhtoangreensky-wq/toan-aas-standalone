@@ -7,6 +7,7 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {webcrypto} from "node:crypto";
 import {customerNaturalHistoricalSnapshot} from "./helpers/customer-natural-followup-historical.mjs";
+import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
 
 // Catches leaked implementation wording while preserving the actual controls,
 // authored text, input rules and machine values in the document preparation UI.
@@ -165,7 +166,8 @@ for (const locale of ["vi","en","zh"]) {
   });
 }
 test("new document dictionary values are complete; every previous key and value stays exact", () => {
-  const raw=runtime("vi","/document-workspace").window.TOANAASI18n.messages;
+  const pre6bI18n=publicLegalPrivacyClarity6bHistoricalSource(current["static/portal/portal-i18n.js"],"static/portal/portal-i18n.js");
+  const raw=runtime("vi","/document-workspace",{...current,"static/portal/portal-i18n.js":pre6bI18n}).window.TOANAASI18n.messages;
   // Only this older value comparator sees its original dictionary epoch.
   const now=Object.fromEntries(["vi","en","zh"].map(locale=>[locale,
     Object.fromEntries(customerNaturalHistoricalSnapshot(Object.entries(raw[locale]),locale))]));

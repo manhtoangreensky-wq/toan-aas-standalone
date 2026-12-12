@@ -33096,23 +33096,13 @@ function renderAutoPostHub(page, context) {
 
   function renderLegal(page, context) {
     const privacy = page.path === "/privacy";
-    const firstTitle = privacy
-      ? legalPrivacyText("row.privacyFirstTitle", "Thu thập tối thiểu")
-      : legalPrivacyText("row.legalFirstTitle", "Sử dụng có trách nhiệm");
-    const firstBody = privacy
-      ? legalPrivacyText("row.privacyFirstBody", "Browser không nhận hoặc lưu Telegram ID, OAuth token, password, wallet ledger hay file output. Server chỉ giữ Telegram identity canonical sau xác minh Bot và HMAC-hash identity OAuth để bảo vệ signed session/Core Bridge; OAuth token bị hủy sau xác minh.")
-      : legalPrivacyText("row.legalFirstBody", "Provider, payment, job và Xu được điều phối bởi Core Bridge canonical.");
-    const secondTitle = privacy
-      ? legalPrivacyText("row.privacySecondTitle", "Quyền truy cập")
-      : legalPrivacyText("row.legalSecondTitle", "Xác nhận rõ ràng");
-    const secondBody = privacy
-      ? legalPrivacyText("row.privacySecondBody", "Dữ liệu riêng tư cần ownership và role check server-side trước khi render hoặc tải xuống.")
-      : legalPrivacyText("row.legalSecondBody", "Flow feature sử dụng draft → estimate → confirm → queued/processing → completed/failed/guarded.");
-    return `<article class="portal-page">${renderHero(page, context)}<section class="portal-card portal-card-pad"><div class="portal-notice portal-notice--info"><span class="portal-notice-icon" aria-hidden="true">${portalIcon(ICONS.info)}</span><div><strong>${safeText(legalPrivacyText("notice.title", "Khung nội dung phiên bản hóa"))}</strong><p>${safeText(privacy ? legalPrivacyText("notice.privacyBody", "Chính sách chính thức cần được máy chủ phát hành cùng phiên bản và ngày hiệu lực.") : legalPrivacyText("notice.legalBody", "Điều khoản chính thức cần được máy chủ phát hành cùng phiên bản và ngày hiệu lực."))}</p></div></div>
-      <div class="portal-panel-list" style="margin-top:16px"><div class="portal-panel-row"><span class="portal-panel-row-icon" aria-hidden="true">${portalIcon(ICONS.legal)}</span><div><strong>${safeText(firstTitle)}</strong><span>${safeText(firstBody)}</span></div></div>
-        <div class="portal-panel-row"><span class="portal-panel-row-icon" aria-hidden="true">${portalIcon(ICONS.security)}</span><div><strong>${safeText(secondTitle)}</strong><span>${safeText(secondBody)}</span></div></div>
-        <div class="portal-panel-row"><span class="portal-panel-row-icon" aria-hidden="true">${portalIcon(ICONS.check)}</span><div><strong>${safeText(legalPrivacyText("row.thirdTitle", "Thông báo cập nhật"))}</strong><span>${safeText(legalPrivacyText("row.thirdBody", "Văn bản pháp lý đầy đủ sẽ thay thế khung này khi module content được đưa vào production."))}</span></div></div></div>
-    </section></article>`;
+    const noticeTitle = safeText(legalPrivacyText("notice.title", "Chưa có nội dung chính thức"));
+    const noticeBody = safeText(
+      privacy
+        ? legalPrivacyText("notice.privacyBody", "Chính sách riêng tư chưa được công bố tại đây.")
+        : legalPrivacyText("notice.legalBody", "Điều khoản sử dụng chưa được công bố tại đây.")
+    );
+    return `<article class="portal-page portal-legal-privacy-page">${renderHero(page, context)}<section class="portal-card portal-card-pad"><div class="portal-notice portal-notice--info"><span class="portal-notice-icon" aria-hidden="true">${portalIcon(ICONS.info)}</span><div><strong>${noticeTitle}</strong><p>${noticeBody}</p></div></div></section></article>`;
   }
 
   function safeTelegramLink(value) {

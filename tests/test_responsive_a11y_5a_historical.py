@@ -6,6 +6,9 @@ import subprocess
 
 import pytest
 
+from tests.helpers.public_legal_privacy_clarity_6b_historical import (
+    public_legal_privacy_clarity_6b_historical_source,
+)
 from tests.helpers.responsive_a11y_5a_historical import (
     RESPONSIVE_A11Y_5A_FAIL,
     RESPONSIVE_A11Y_5A_FIXTURE,
@@ -30,7 +33,7 @@ def _sha(s: str) -> str:
 
 
 def test_responsive_a11y_5a_round_trip_and_preserves_foreign_and_eols() -> None:
-    disk = _lf((ROOT / FILE).read_bytes().decode("utf-8"))
+    disk = _lf(public_legal_privacy_clarity_6b_historical_source((ROOT / FILE).read_bytes().decode("utf-8"), FILE))
     base = _lf(
         subprocess.check_output(["git", "show", f"{BASE_SHA}:{FILE}"], cwd=ROOT).decode("utf-8")
     )
@@ -57,7 +60,7 @@ def test_responsive_a11y_5a_fails_closed_on_invalid_or_mutated_variants() -> Non
         with pytest.raises(AssertionError, match=RESPONSIVE_A11Y_5A_FAIL):
             responsive_a11y_5a_historical_source(bad_type, FILE)  # type: ignore[arg-type]
 
-    disk = _lf((ROOT / FILE).read_bytes().decode("utf-8"))
+    disk = _lf(public_legal_privacy_clarity_6b_historical_source((ROOT / FILE).read_bytes().decode("utf-8"), FILE))
     add = RESPONSIVE_A11Y_5A_FIXTURE["addition"]
     full = RESPONSIVE_A11Y_5A_FIXTURE["anchor"] + add
 

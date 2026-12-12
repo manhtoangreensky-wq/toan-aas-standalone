@@ -1,6 +1,6 @@
 task_id: PUBLIC-LEGAL-PRIVACY-LOCALE-6A
-phase: VERIFY
-status: LOCAL_GATES_PASS_RELEASE_OPEN
+phase: REPORT
+status: DEPLOYED_SCOPED_PUBLIC_LOCALE_LIVE_MAIN_CI_PASS
 repo: manhtoangreensky-wq/toan-aas-standalone
 branch: codex/public-legal-privacy-locale-6a
 base_sha: 1901dcc52fd028ab9b21942dce86a30e4088c237
@@ -45,8 +45,19 @@ protected:
   - No policy/copy/CSS/motion change; legal content remains a separate finding.
   - Old fixtures, assertions and pins unchanged;42behaviorcases use physical source.
   - Ten pre-existing untracked YAML preserved and excluded from staging.
-deploy: NO
-live_pass: NOT_TESTED_AFTER_FIX
+release:
+  pr: 884
+  tested_head: 95792d367440510c7425a727c634c5fa3acd1ba7
+  runtime_sha: a61bffa647d860b4ee28444ef491a49872e2db48
+  tree: 77fc52110df3f1c620100d5274384773826e12c5
+  pr_ci: SUCCESS48812412292_4of4
+  deploy: SUCCESS48822659044
+  source_matches: 15
+  public_live: 84views7checkpoints6PNG_PASS
+  receipt: Issue689_comment7625229949
+  main_ci: SUCCESS48822330815_4of4_verified20261211T165717Z
+deploy: SUCCESS48822659044
+live_pass: PUBLIC_LEGAL_PRIVACY_LOCALE_ONLY
 whole_goal_complete: false
 remaining_global_gates:
   - Full5c offline production BLOCKED_FLAG_FALSE.

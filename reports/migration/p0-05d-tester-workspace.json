@@ -2488,15 +2488,15 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 358,
-      "bytes": 18012,
-      "sha256": "2beabab4f621c6e904900074ae259a1dfde56e3d48bda49e257aece53a555337"
+      "lines": 362,
+      "bytes": 18380,
+      "sha256": "104a2dca94ddf393c8b6c345f3efce0299483123f687f9cd238b762b8d2d5c58"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2748,
-      "bytes": 284099,
-      "sha256": "c9d1fc1edeef652a43cb6f9fa126f0dd0deac56444830af362d2a3f702aadf55"
+      "lines": 2764,
+      "bytes": 285640,
+      "sha256": "48fd1f36cf460e1b14ae0b1117e13a5ef76e94b199ee37533ee6ad358c960e06"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5581,
-      "bytes": 419956,
-      "sha256": "033f47eefedb693dfbecef3f776f0bb334644c91a1614f33c3beccf582d2e075"
+      "lines": 5623,
+      "bytes": 422704,
+      "sha256": "0cfeea57f396df2d1b614b9d1b9aab9b70e031e320b89af8b6ccd9051e3fecbc"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4240,
-      "bytes": 371737,
-      "sha256": "621b83e1081b98a7db1b214a7ac07307c49f9a29900801bbc6f0fefbbe27a881"
+      "lines": 4271,
+      "bytes": 374450,
+      "sha256": "7a61aec29c8f9b26cca11c40191ae111450c34fd29fba94f4126ee2a60acbb0b"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3328,21 +3328,21 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26928,
-      "bytes": 2893886,
-      "sha256": "9853fe987fcab5ef39c38933e72aab339bf0a49a2984786da0803f19eccc4478"
+      "lines": 26898,
+      "bytes": 2889706,
+      "sha256": "a7786e2c5b4a960132f56ccc71f5b66eb5ccacedbc6b56828bd3a1fa636635c2"
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24304,
-      "bytes": 870271,
-      "sha256": "7b97d5dc87d0de24f19eeda580d91c4edf010e4506cd391fa8e7bdaf30a82dd9"
+      "lines": 24321,
+      "bytes": 870806,
+      "sha256": "197b86150dce6ccec5c572c301d13cabd85094240feecb6b9891c747d2899291"
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 44062,
-      "bytes": 4600487,
-      "sha256": "8a584431aa3885520a92273c2cb071b92345648c5e106d1e6a20cc76d6719a6f"
+      "lines": 44052,
+      "bytes": 4598389,
+      "sha256": "dc7eb001283c901ceb6556732f3794aa1539fea45788820c74e9bd47f7f74d5d"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3454,9 +3454,9 @@
     },
     {
       "path": "tests/customer-language-cleanup.test.mjs",
-      "lines": 74,
-      "bytes": 6897,
-      "sha256": "defbdd03face09ee56f1bf8f68ad80caa56f9d06a2cc30c10b6fa2d586c65b54"
+      "lines": 78,
+      "bytes": 7285,
+      "sha256": "ee796f1a4a102f229220395d3d28f8c63732840fef820706f85ca6aa8b7b215e"
     },
     {
       "path": "tests/customer-natural-followup-copy.test.mjs",

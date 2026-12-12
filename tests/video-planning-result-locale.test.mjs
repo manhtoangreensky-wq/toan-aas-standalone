@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import {customerCopyHistoricalSnapshot} from './helpers/customer-copy-snapshot.mjs';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import test from 'node:test';
+import { publicLegalPrivacyClarity6bHistoricalSource } from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import { renderPlainLanguage } from './helpers/account-plain-language-render.mjs';
 import { renderChild, plain } from './helpers/publishing-child-render.mjs';
 
 // Independent, coordinator-reviewed literal translations. Renderer code is
@@ -324,8 +327,9 @@ for (const locale of locales) {
     assert.equal(result.region.includes('data-portal-action='), false);
   });
   test(locale + ':catalog preserves every preexisting translation and namespace entry', () => {
-    const result = rendered.get(locale + ':motion:selected');
-    const original = customerCopyHistoricalSnapshot(Object.entries(result.messages[locale]), locale)
+    const pre6bI18n = publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js', 'utf8'), 'static/portal/portal-i18n.js');
+    const historicalMessages = renderPlainLanguage(locale, '/studio', {}, '', { i18n: pre6bI18n }).messages;
+    const original = customerCopyHistoricalSnapshot(Object.entries(historicalMessages), locale)
       .filter(([key]) => !key.startsWith('videoMotionResultUi.') && !key.startsWith('videoRoadmapResultUi.')
         && !key.startsWith('videoMotionOptionsUi.') && !key.startsWith('videoRoadmapReceiptUi.')
         && !key.startsWith('videoMotionFormUi.') && !key.startsWith('videoRoadmapFormUi.') && !key.startsWith('videoPlanningMetaUi.')

@@ -4,6 +4,8 @@ import fs from "node:fs";
 import {BASE, IDS, CUSTOMER, OLD_RIGHTS, sources, runtime, context, collection, plain, freeze, hash} from "./helpers/media-collection-locale-runtime.mjs";
 import {mediaReadFeedbackHistoricalSnapshot} from "./helpers/media-read-feedback-snapshot.mjs";
 import {mediaDetailCustomerCopyHistoricalSource} from "./helpers/media-detail-customer-copy-snapshot.mjs";
+import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
+import {renderPlainLanguage} from "./helpers/account-plain-language-render.mjs";
 
 const reviewedRaw = fs.readFileSync(new URL("./fixtures/media-collection-locale-reviewed.json", import.meta.url));
 assert.equal(hash(reviewedRaw), "f0da75ecb63d7f0abc432053441502cd8db99fcc487aa4b192a6514c84ea0515");
@@ -97,8 +99,13 @@ for (const locale of LOCALES) {
   test(`${locale}: exact 38-row reviewed catalogue target and all unrelated BASE messages are protected`, () => {
     // Historical PR782 catalogue comparison only; the other93 cases still
     // execute current physical renderer/i18n without a source projection.
+    const pre6bMessages = renderPlainLanguage(locale, "/", {}, "", {
+      i18n: publicLegalPrivacyClarity6bHistoricalSource(
+        fs.readFileSync("static/portal/portal-i18n.js", "utf8"),
+        "static/portal/portal-i18n.js")
+    }).messages;
     const now = Object.fromEntries(mediaReadFeedbackHistoricalSnapshot(
-      Object.entries(runtime(CURRENT, locale).messages[locale]), locale));
+      Object.entries(pre6bMessages), locale));
     const before = runtime(ORIGINAL, locale).messages[locale];
     assert.equal(COPY.length, 38); assert.equal(new Set(COPY.map(row => row[0])).size, 38);
     const allow = new Set(COPY.map(row => "audioWorkspace." + row[0]));

@@ -24302,3 +24302,20 @@ html[data-portal-theme="dark"] .portal-landing-locale-link:is(:hover, :focus-vis
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* PUBLIC-LEGAL-PRIVACY-CLARITY-6B: readable public notice only. */
+:root .portal-page.portal-legal-privacy-page .portal-notice--info {
+  background: var(--portal-control-surface);
+  border-color: var(--portal-border);
+  color: var(--portal-ink);
+}
+:root .portal-page.portal-legal-privacy-page .portal-notice--info strong {
+  color: var(--portal-ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+:root .portal-page.portal-legal-privacy-page .portal-notice--info p {
+  color: var(--portal-ink);
+  font-size: 16px;
+  line-height: 1.625;
+}
