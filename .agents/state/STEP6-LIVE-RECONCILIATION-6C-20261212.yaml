@@ -1,9 +1,10 @@
 task_id: STEP6-LIVE-RECONCILIATION-6C
-phase: VERIFY
-status: SOURCE_COMMITTED_LOCAL_PREPUSH_READY_FINAL_PROVENANCE_GUARD_PENDING
+phase: REPORT
+status: PREPUSH_READY_FINAL_ELIGIBLE_SOURCE_PROVENANCE_VERIFIED
 whole_goal_complete: false
 base_sha: fb60c059c42465a2a4f0cc065ad0b70c26697e64
 source_sha: 5c955131f477ccaa0b3f8153a6674cbf9cdccb31
+eligible_source_sha: 7ac6154859fc313d103b7ea02435920059d986f7
 branch: codex/step6-live-reconciliation-6c
 repository: manhtoangreensky-wq/toan-aas-standalone
 remote: github
@@ -159,7 +160,7 @@ workers:
   private_capsule_root: QA_ARTIFACT_ROOT_NOT_FOR_PUBLICATION
 current_gates:
   prepush: docs/reports/shell-metadata-6c1-prepush-20261212.md
-  prepush_status: READY_LOCAL_REVIEW_TESTER_SOURCE_SNAPSHOT_FINAL_HEAD_GUARD_PENDING
+  prepush_status: READY_FINAL_ELIGIBLE_SOURCE_VERIFIED_COMMIT_EVIDENCE_THEN_HEAD_GUARD
   readiness: docs/reports/shell-metadata-natural-copy-6c1-readiness-20261212.md
   CI_partition: 6of6PASS_EXACT8GATE_AND_CONTROLS_COMMAND
   full_regression: LOCAL_DELTA_EVIDENCE_DONE_REMOTE_CI_REQUIRED_NO_EARLY_RELEASE
@@ -178,6 +179,13 @@ current_gates:
     protected_diff: EMPTY
     secret_added_payload: PASS
     owner_yaml_excluded: 10
+  final_eligible_source_provenance:
+    refresh: PASS_EXIT0
+    verify: PASS_EXIT0
+    recorded_sha: 7ac6154859fc313d103b7ea02435920059d986f7
+    fingerprint: 2c2f4d700512bbbd60e329bb1d46d55e0cfb37be05f1277260d079a7908db0d6
+    non_Web_preflight_and_Bot_evidence: UNCHANGED_COMPARATOR_REQUIRED_BEFORE_COMMIT
+    final_evidence_commit: ONLY_TWO_MIGRATION_REPORTS_AND_THIS_NON_SOURCE_YAML
   dependency_audit: docs/reports/shell-metadata-6c1-dependency-audit-20261212.md
   signed_production: BLOCKED_EXISTING_CHROME_REDIRECTED_LOGIN
   production_offline: FLAG_FALSE_NO_ENV_AUTHORITY_IN_SCOPE
@@ -197,6 +205,7 @@ merge: NO
 deploy: NO
 live_pass: NOT_TESTED_FOR_6C
 next:
-  - EXACT_STAGING_SECRET_PROTECTED_REVIEW_AND_SOURCE_COMMIT
-  - REFRESH_METADATA_OPERATIONS_DOCS_AND_TESTER_PREPUSH_GATE
-  - ONLY_AFTER_GATES_PUSH_CI_MERGE_WEBONLY_DEPLOY_SCOPED_LIVE
+  - COMMIT_EXACT_THREE_EVIDENCE_FILES_THEN_VERIFY_FINAL_HEAD
+  - PUSH_EXPLICIT_BRANCH_TO_GITHUB_AND_CREATE_ONE_DRAFT_PR
+  - COLLECT_REMOTE_CI_AND_REAL_ARTIFACTS_BEFORE_READY_MERGE
+  - WEB_ONLY_DEPLOY_RUNTIME_AND_SCOPED_LIVE_KEEP_BROAD_GOAL_OPEN
