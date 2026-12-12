@@ -26632,6 +26632,16 @@
     "docTranslate.result.provider_search_required": "需要查找更多内容"
   });
 
+  const WORKSPACE_DRAFT_RESUME_COPY_ROWS = [
+    ["invalidId", "Không tìm thấy bản nháp hợp lệ. Vui lòng mở lại bản nháp và thử lại.", "Unable to find a valid draft. Please reopen the draft and try again.", "未找到有效的草稿。请重新打开草稿后再试。"],
+    ["featureMismatch", "Không thể mở bản nháp này bằng công cụ hiện tại.", "This draft cannot be opened with the current tool.", "无法使用当前工具打开此草稿。"],
+    ["restoreEmpty", "Bản nháp này không có nội dung phù hợp để mở lại.", "This draft has no suitable content to reopen.", "此草稿没有适合重新打开的内容。"],
+    ["resumed", "Đã mở lại bản nháp. Vui lòng chọn lại tệp, xem lại báo giá và kiểm tra lại các lựa chọn trước khi tiếp tục. Việc xử lý chưa tự động bắt đầu.", "This draft has been reopened. Please select your files again, review the pricing, and check your choices before continuing. Processing has not started automatically.", "草稿已重新打开。继续前请重新选择文件、查看报价并检查各项选择。处理尚未自动开始。"]
+  ];
+  ["vi", "en", "zh"].forEach((locale, index) => {
+    WORKSPACE_DRAFT_RESUME_COPY_ROWS.forEach((row) => { MESSAGES[locale][`workspaceDrafts.resume.${row[0]}`] = row[index + 1]; });
+  });
+
   verifyEqualKeysets();
 
   function deepFreeze(value) {

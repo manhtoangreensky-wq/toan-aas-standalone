@@ -8,6 +8,7 @@ const INTEGRATION_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url
 const ANCHORS = {
   featureMap: ["  const FEATURE_BY_PATH = {", "  const ADMIN_DIRECT_ENDPOINTS = Object.freeze({"],
   helper: ["  function workspaceDraftFeatureForRoute(route) {", "  function workspaceDraftText("],
+  resumeText: ["  function workspaceDraftResumeText(", "  function workspaceDraftInput("],
   validId: ["  function validWorkspaceDraftId(value) {", "  function validMemoryId("],
   resume: ['      if (action === "workspace-draft-resume") {', '      if (action === "workspace-draft-attach") {'],
 };
@@ -42,6 +43,7 @@ function createRuntime({
   const source = fs.readFileSync(INTEGRATION_PATH, "utf8");
   const featureMapBlock = extractUniqueSlice(source, "FEATURE_BY_PATH", ...ANCHORS.featureMap);
   const helperBlock = extractUniqueSlice(source, "workspaceDraftFeatureForRoute", ...ANCHORS.helper);
+  const resumeTextBlock = extractUniqueSlice(source, "workspaceDraftResumeText", ...ANCHORS.resumeText);
   const validIdBlock = extractUniqueSlice(source, "validWorkspaceDraftId", ...ANCHORS.validId);
   const resumeBlock = extractUniqueSlice(source, "workspace-draft-resume", ...ANCHORS.resume);
 
@@ -98,6 +100,7 @@ function createRuntime({
   const script = [
     featureMapBlock,
     helperBlock,
+    resumeTextBlock,
     validIdBlock,
     "async function __runResumeAction(action, detail) {",
     resumeBlock,

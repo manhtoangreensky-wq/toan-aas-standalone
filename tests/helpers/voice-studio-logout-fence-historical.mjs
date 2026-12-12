@@ -2,6 +2,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
+  applyWorkspaceDraftResumeCopyHistorical,
+} from "./workspace-draft-resume-copy-historical.mjs";
+import {
   applyWorkspaceDraftStableResumeHistorical,
 } from "./workspace-draft-stable-resume-historical.mjs";
 
@@ -68,6 +71,7 @@ function hasVoiceInLogoutBranch(source) {
 export function voiceStudioLogoutFenceHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
+  source = applyWorkspaceDraftResumeCopyHistorical(source, file);
   if (file !== FILE || source.length === 0) return source;
 
   const currentSource = applyWorkspaceDraftStableResumeHistorical(source, file);

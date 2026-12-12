@@ -20,6 +20,9 @@ import {
   applyWorkspaceDraftStableResumeHistorical,
   parsePinnedWorkspaceDraftStableResumeFixture,
 } from "./helpers/workspace-draft-stable-resume-historical.mjs";
+import {
+  applyWorkspaceDraftResumeCopyHistorical,
+} from "./helpers/workspace-draft-resume-copy-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [COUNTER_REC, BRANCH_REC] = RECORDS;
@@ -57,7 +60,10 @@ test("git BASE 9996 forward 2 records reaches candidate 8b3a and LF/CRLF inverse
     .split(BRANCH_REC.before).join(BRANCH_REC.after);
   assert.equal(sha(candidateLf), CANDIDATE_SOURCE_LF_SHA256);
 
-  const curRaw = fs.readFileSync(path.join(ROOT, FILE), "utf8");
+  const curRaw = applyWorkspaceDraftResumeCopyHistorical(
+    fs.readFileSync(path.join(ROOT, FILE), "utf8"),
+    FILE,
+  );
   const curLf = lf(curRaw);
   assert.equal(curLf, candidateLf);
   assert.equal(sha(curLf), CANDIDATE_SOURCE_LF_SHA256);

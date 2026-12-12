@@ -15,6 +15,9 @@ from tests.helpers.voice_studio_logout_fence_historical import (
     FILE,
     voice_studio_logout_fence_historical_source,
 )
+from tests.helpers.workspace_draft_resume_copy_historical import (
+    apply_workspace_draft_resume_copy_historical,
+)
 from tests.helpers.workspace_draft_stable_resume_historical import (
     apply_workspace_draft_stable_resume_historical,
 )
@@ -55,7 +58,10 @@ def test_physical_source_matches_base_plus_single_insert_and_inverse_restores_ba
 
     expected_current_lf = base_lf.replace(BEFORE, AFTER, 1)
     physical_raw = apply_workspace_draft_stable_resume_historical(
-        (ROOT / FILE).read_bytes().decode("utf-8"),
+        apply_workspace_draft_resume_copy_historical(
+            (ROOT / FILE).read_bytes().decode("utf-8"),
+            FILE,
+        ),
         FILE,
     )
     physical_lf = physical_raw.replace("\r\n", "\n")
