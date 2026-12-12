@@ -1,11 +1,33 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## 6C1 — bản cục bộ đang kiểm, chưa phát hành 12/12/2026
+## Hiện trạng 12/12/2026 — 6C1 đã phát hành, C05-D02 đang chuẩn bị
+
+Web đang chạy PR886 tại `bdda71d7da4cdad7f1d2583e1e73f63e42ebc548`:
+mainCI48969285116 đủ4/4, Web-only deploy48973727188 SUCCESS,
+năm source vật lý/sáu asset công khai khớp Git, Web/nginx active và
+health JSON đúng. Không restart Bot.27GET metadata không cookie đều
+về login; đây là AUTH_REQUIRED, không phải UI/signed LIVE PASS.
+
+Candidate C05-D02 `1652ee2f` chỉ chặn read Voice cũ từ lúc bắt đầu
+đăng xuất.474kiểm tra và cùng nativeVI390 đã đạt: cue cũ và toast
+thành công không hiện lại khi logout còn pending. Chưa có bằng chứng
+triển khai C05; phát hành theo PR/receipt riêng sau các gate còn mở.
+Không đổi quyền/API/CSRF/session server, request mạng hoặc chức năng
+tạo âm thanh. Không nhận đã chặn13write callbacks hoặc mọi race.
+Nghiệp vụ dữ liệu, ví, PayOS, provider và Bot giữ nguyên; không đo lại
+số tài khoản/bản ghi production vì ngoài phạm vi.
+
+Nguồn hiện trạng:
+`docs/reports/voice-logout-currentness-c05-d02-readiness-20261212.md`.
+Các mốc bên dưới là lịch sử có ngày; không dùng trạng thái cục bộ cũ
+để phủ nhận release6C1, cũng không dùng release để đóng signed LIVE.
+
+## Lịch sử chuẩn bị 6C1 trước PR886 — 12/12/2026
 
 Ứng viên6C1 chỉ làm tự nhiên90giá trị tiêu đề/mô tả HTML ban đầu
 và thêm một tên chung vào bộ nhận diện tiêu đề của trình duyệt.
 Không đổi chức năng,đường dẫn,quyền,API,dữ liệu,tính tiền hoặc motion.
-Mốc production đã xác minh gần nhất của phiên vẫn là6B bên dưới;
+Tại mốc chuẩn bị trước PR886, production gần nhất vẫn là6B bên dưới;
 không dùng câu “đã có trên web” cho6C1 khi chưa deploy/LIVE.
 
 Current427case đã đạt sauRED407fail/20pass;gate cuối gồm476Python

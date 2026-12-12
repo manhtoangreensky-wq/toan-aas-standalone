@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { offlinePwaContinuity5cHistoricalSource } from "./offline-pwa-continuity-5c-historical.mjs";
 import { publicLegalPrivacyClarity6bHistoricalSource } from "./public-legal-privacy-clarity-6b-historical.mjs";
 import { publicLegalPrivacyLocale6aHistoricalSource } from "./public-legal-privacy-locale-6a-historical.mjs";
+import { voiceStudioLogoutFenceHistoricalSource } from "./voice-studio-logout-fence-historical.mjs";
 
 const FAIL = "Unreviewed Admin customer locale 5b";
 export const ADMIN_CUSTOMER_DIRECTORY_FILE = "static/portal/admin-customer-directory.js";
@@ -88,6 +89,7 @@ function hasActiveSignal(source, file) {
 export function adminCustomerLocale5bHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
+  source = voiceStudioLogoutFenceHistoricalSource(source, file);
   source = publicLegalPrivacyClarity6bHistoricalSource(source, file);
   source = publicLegalPrivacyLocale6aHistoricalSource(source, file);
   source = offlinePwaContinuity5cHistoricalSource(source, file);
