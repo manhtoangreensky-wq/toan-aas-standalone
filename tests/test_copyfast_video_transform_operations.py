@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import importlib
 import json
 from pathlib import Path
@@ -52,6 +53,15 @@ def make_client(tmp_path, monkeypatch, *, asset_vault_enabled: bool = True) -> T
 
 
 def register_and_login(client: TestClient, email: str) -> str:
+    async def finish_fixture_startup():
+        await asyncio.wait_for(asyncio.shield(
+            client.app.state.copyfast_startup_reconciliation_task), timeout=5)
+
+    # Test-fixture scope only (not a runtime fix): wait for app startup
+    # reconciliation so callers test feature boundaries, not the deliberately
+    # fail-closed auth behavior during a competing startup write. Keep real
+    # auth and SQLite.
+    client.portal.call(finish_fixture_startup)
     registered = client.post(
         "/api/v1/auth/register",
         json={"email": email, "password": "correct-horse-battery-staple", "display_name": "Video Finishing Owner"},
