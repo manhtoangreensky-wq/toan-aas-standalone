@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-12T16:33:17Z",
-  "local_files_refresh_scope": "STEP6-C06-STABLE-RESUME: all 286 local_files records measured; six registered source/test/CI/document records refreshed for source snapshot 8a503e28 and current C06 documents. All rows and historical remote/status facts retained; application/test/CI logic unchanged by this metadata update. Independent Tester, final provenance, remote CI and release gates remain separate; no signed LIVE or whole-goal claim. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
+  "local_files_refreshed_at": "2026-12-12T20:02:11Z",
+  "local_files_refresh_scope": "STEP6-C12-RESUME-COPY: all 286 local_files records measured; eight registered source/test/CI/document records refreshed for source snapshot d07a010b and current C12/C06 delivery documents. The initial source-only measurement found five changed rows; three operating/case documents add the final three. All rows and historical remote/status facts retained; no application/test/CI logic changed by metadata refresh. Local native VI/EN/ZH P0S and ZH O1 passed with eight decoded field PNGs; independent Tester, final provenance, remote CI, release and signed LIVE remain separate. Speed-preset display observation remains recheck-required, whole C01-C14 goal stays open. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2488,15 +2488,15 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 371,
-      "bytes": 19405,
-      "sha256": "1b51eccd142e0066c6086dfd9378531613bc5ce4afc477e478d4821cd65ee1ae"
+      "lines": 375,
+      "bytes": 19718,
+      "sha256": "68d8875730f8f761638e34afc74854ef0837ba8b997184ac80400c1f694f9835"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2806,
-      "bytes": 289808,
-      "sha256": "2da65c178a7b22100e6bbc2f313a79935c2249046ff0e647ec5b31589bdd8ae9"
+      "lines": 2820,
+      "bytes": 291220,
+      "sha256": "daef98bd6880679b136d53568225a0b7b3398e236c3cd318cc99e55e5572b670"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5694,
-      "bytes": 427153,
-      "sha256": "2de8b3915e047c7f7b0dba0ca3fdddc0be7bf784b6e54146a98f585a7187fcb6"
+      "lines": 5727,
+      "bytes": 429264,
+      "sha256": "d656d5705bc264221972d1269637a27004e4d9fcbc9bc3001b87b42492550a8d"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4339,
-      "bytes": 380282,
-      "sha256": "c3343ab509c49e5fecbf429408a83a36c0a80d690b29c1464a2fd0360930c08d"
+      "lines": 4360,
+      "bytes": 382239,
+      "sha256": "537543a9bc59bfdd08f07b656892371f8a515b548bc1ae5ea21b5a3c270089c0"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3316,9 +3316,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40624,
-      "bytes": 2557636,
-      "sha256": "8b3a27303ef97830654b8e26d05fb136a40733fb6033316843219db8b0756e56"
+      "lines": 40631,
+      "bytes": 2558251,
+      "sha256": "756dca6bc2f2c0cbe9552320024c490c7d7b3d5f81a8867f5b252e1a0e0b47fd"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -3328,9 +3328,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26898,
-      "bytes": 2889706,
-      "sha256": "a7786e2c5b4a960132f56ccc71f5b66eb5ccacedbc6b56828bd3a1fa636635c2"
+      "lines": 26908,
+      "bytes": 2891087,
+      "sha256": "5255288ce281581c7d246efb8a8912913a25dac37d6b25622eaa300ff5b35197"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3970,9 +3970,9 @@
     },
     {
       "path": "tests/test_document_translation_copy_historical.py",
-      "lines": 55,
-      "bytes": 2488,
-      "sha256": "75562aa35b6d99fc6cb043c333080a739f5a7994830cff1affaa2f8cb83163d3"
+      "lines": 57,
+      "bytes": 2672,
+      "sha256": "7bc858306283a3e123e5a555bb0a62e2171f2cdb1e8a7793ffeee517d0049124"
     },
     {
       "path": "tests/test_interface_locale_navigator_portal_contracts.py",
@@ -4180,9 +4180,9 @@
     },
     {
       "path": "tests/workspace-draft-native-alias.test.mjs",
-      "lines": 330,
-      "bytes": 15780,
-      "sha256": "e9dad170fa9035cac6370fb5d90ecfb14e91ce096b21df316aadfda2a7400a15"
+      "lines": 333,
+      "bytes": 15997,
+      "sha256": "e888439933db8c318f181ac369d903891debdb3a00ba910eb2e4d0d5d44888cc"
     },
     {
       "path": "tests/workspace-draft-stale-session.test.mjs",

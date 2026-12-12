@@ -1,6 +1,39 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Hiện trạng 12/12/2026 — C05 đã phát hành, C06 đã kiểm cục bộ
+## Hiện trạng 13/12/2026 — C06 đã phát hành, C12 đã kiểm ba ngôn ngữ cục bộ
+
+Bản Web đã phát hành gần nhất là PR888/runtime
+`d9675fdf93977195a7caecf765d4cec6de1c8975`: PRCI48999432903 và
+mainCI49005371205 đều4/4, Web-onlydeploy49010858996SUCCESS.
+Sáu source vật lý/bảyasset công khai khớp Git, Web/nginx active,
+health hợp lệ. Không restart Bot. SignedproductionUI vẫnNOT_TESTED;
+không dùng deployment/hash để đóng các luồng chưa kiểm.
+
+Ứng viênC12 `d07a010b9893c62b281b13e7fa8aaec9671028cc` chỉ đổi bốn
+thông báo mở lại bản nháp thành câu tự nhiên VI/EN/ZH qua12leaf.
+Không dịch nội dung khách nhập, không thay guard/restore/hydrate/
+route/auth/API/busy, không tự bắt đầu xử lý hoặc phục hồi tệp.
+App thay đúng hai bundle;19tệp còn lại là test/helper/fixture/CI.
+
+CurrentNode105/historyNode159/Pythonlatest217 và partition6 đạt;
+syntax2exit0. Python có một lỗi consumer trướcSUT đã giữ bằng chứng
+216P1F và sửa đúng2records bằng Antigravity; targeted3PASS, không cộng
+trùng hai parameter đã đạt. Các nhóm đã kiểm trên cùnghash được giữ,
+không nhận đây làfullsuite của toàn ứng dụng.
+
+Chrome cục bộ390×844/light trên DB/assets tạm đã kiểm một tài khoản:
+VI→EN→ZH bằng radio/submit thật, haiPOSTngônngữ, mộtreloadZH;
+baP0S và mộtO1ZH đạt. Bốntrường/mãnháp/thứtự/phản hồi đúng,
+mỗi case một thông báo thành công/không lỗi. Tám ảnhfield-only giải mã
+được, Root mở ba ảnhstable; không có header/tài khoản trong các ảnh này.
+Provider/ví/productiondata/ENV không đổi, host/browser đã đóng sạch.
+
+C12chưa push/merge/deploy. Finding ảnh: ô gợi ý tốc độ hiện0.85× khi
+numeric là1.1; cần đối chiếu BASE/ý nghĩa preset trước sửa riêngC06.
+CJK ởbaảnh đọc được, không đóng readability các surfacekhác.
+Nguồn: `docs/reports/workspace-draft-resume-natural-copy-c12-readiness-20261213.md`.
+
+## Lịch sử trước PR888 — C05 đã phát hành, C06 đã kiểm cục bộ
 
 Web đang chạy PR887 tại `9996727e44e584452c67b3f90b5e3af7cd4a9d2e`:
 PRCI48984140992/mainCI48989812699 đều4/4, Web-onlydeploy48994760688
