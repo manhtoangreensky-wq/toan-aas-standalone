@@ -2,7 +2,7 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
-PUSH_GATE=BLOCKED_PENDING_REVISION_PROVENANCE_AND_STAGING
+PUSH_GATE=READY_LOCAL_REVIEW_TESTER_AND_SOURCE_SNAPSHOT_VERIFIED
 PUSH=NO; PR=NOT_CREATED; MERGE=NO; DEPLOY=NO_FOR_6C1.
 Không dùng báo cáo này thay quyền hoặc bằng chứng phát hành.
 
@@ -12,7 +12,7 @@ PRODUCT=Standalone WebApp
 REPOSITORY=manhtoangreensky-wq/toan-aas-standalone
 BRANCH=codex/step6-live-reconciliation-6c
 BASE_SHA=fb60c059c42465a2a4f0cc065ad0b70c26697e64
-SOURCE_REVISION=NOT_COMMITTED
+SOURCE_REVISION=5c955131f477ccaa0b3f8153a6674cbf9cdccb31
 TRACKING_ISSUE=689
 REMOTE=github; origin là bundle cục bộ,không dùng đểpush.
 
@@ -66,15 +66,25 @@ RELEASE_ACCEPTANCE=NOT_GRANTED_PENDING_DECLARED_GATES
   PASS0FAIL;giữ240case đầuthành590case/28file,khôngrerun.
 - [x] Aggregateparse/hashreceipt/stdoutgiữnguồnappđúngfingerprint;
   khôngfailuremớitrongnhóm,khônggọifull172/UIUX/signedLIVEPASS.
-- [ ] Chốt danh sách staging exact,secret/sensitive scan vàprotecteddiff.
-- [ ] Commit source/candidate đúngnhánh;refreshchỉWebprovenance
-  trênrevisionđó,khôngđọchoặcghiBotevidence.
+- [x] Chốt55tệpsource/doc/testđúngallowlist;10OwnerYAMLngoàiindex;
+  secretadded-payloadPASS,khôngđườngdẫnmáycánhântrongpayloadrepo,
+  protecteddiffrỗng;6BreleasereportgiữexactSHA.
+- [x] Sourcecommit55tệp `5c955131f477ccaa0b3f8153a6674cbf9cdccb31`
+  đúngnhánh;refresh/verifychỉWebprovenanceđạt,khôngđụngBotevidence.
+  Fingerprintcủasnapshotnày:
+  `db98946a4fd87c530b22cc417e9572c340fef01fc810129019e9f717171b7081`.
 - [ ] Cổng286measuredrowsvàmigrationverify:giữidentity,pin vàđiềukiện.
   Đãrefreshđúng5rowtrong286;32testđạt/1failmode0600trênWindows;
   exactcaseBASEcũng438!=384,khôngđổiassertionđểcheplatformfailure.
-- [ ] ReconcileTester/prepush/docscùngexactHEAD,trướckhipush.
+- [x] Testerreview/current-sourcefingerprintsđúng;khôngP0/P1/P2,
+  P3summaryđãhòagiải. Mọilocalgatelimitsđượcghi,khônggiảfullPASS.
+- [ ] Sau commitđónghồsơnày,refresh/verifylạiprovenance trênHEADcuối;
+  đây làguardthựcthibắtbuộc ngaytrướcpush,khôngsửaapp/test.
 - [ ] RemoteCI/artefact/merge/Web-onlydeploy/runtimevàLIVEphảikiểmriêng.
 
+Reportnàyđónglocalreviewgate;candidateHEADcuốichỉđượcpushkhi
+provenanceguardfreshvàstate/prepushreceiptcuốiđạt. CIremotechưađạt
+thìkhôngmerge/deploy. KhôngdùngREADYlocalđểtựnhậnLIVE.
 Mọiworkflowtest/platformfailuregiữnguyêntrongreadiness;khôngđổi
 permissionsENVhoặctestđểđẩyxanh. Chưaquagatekhôngpush.
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0;

@@ -4,7 +4,8 @@
 
 TASK=SHELL-METADATA-NATURAL-COPY-6C1; IN_PROGRESS_NOT_RELEASED
 BASE_SHA=fb60c059c42465a2a4f0cc065ad0b70c26697e64
-HEAD_SHA=fb60c059c42465a2a4f0cc065ad0b70c26697e64_WITH_LOCAL_DELTA
+SOURCE_SHA=5c955131f477ccaa0b3f8153a6674cbf9cdccb31
+HEAD_SHA=SOURCE_SNAPSHOT_PLUS_DOCUMENTED_PROVENANCE_FOLLOWUP
 BRANCH=codex/step6-live-reconciliation-6c
 TRACKER=Issue689
 
@@ -80,8 +81,8 @@ Không tính lỗi điều phối/sandbox TEMP thành worker failure.
   Không sửa các yêu cầu cũ ngoài delta hoặc gọi nhóm nàyfullPASS.
 - Full downstream history/presentation, native/local UI cần thiết,
   metadata provenance refresh, Tester/pre-push report còn chưa khép.
-- Chưa commit/push/PR/CI remote/merge/deploy6C1. Không nhận427PASS là
-  whole release hoặc whole goal complete.
+- Source snapshot6C1đãcommit;chưapush/PR/CIremote/merge/deploy.
+  Không nhận427PASS làwhole release hoặcwholegoalcomplete.
 - Signed production session hiện chuyển về login; không tự đăng nhập/
   đổi profile/giả phiên. Giới hạnPWA/device và motion7a→7b vẫn theo plan.
 
@@ -117,3 +118,15 @@ DEPLOY=NO_FOR_6C1
 LIVE_PASS=NOT_TESTED_FOR_6C1
 BLOCKERS=REMAINING_DECLARED_VERIFICATION_AND_SIGNED_SESSION
 WHOLE_GOAL_COMPLETE=false
+
+## Mốc source snapshot và cổng trước push
+
+Sourcecommit55tệpđãtạo:5c955131f477ccaa0b3f8153a6674cbf9cdccb31.
+Chưapush/merge/deploy6C1.10OwnerYAMLgiữngoàiindex,khôngxóahoặcsửa.
+OnlyWebrefresh+verify trênsourceSHAđãexit0,fingerprintdb98946a4fd87c530b22cc417e9572c340fef01fc810129019e9f717171b7081.
+Only2reportprovenancethayđổi;non-WebpreflightvàBotevidencephảiso
+nguyêndữliệu trướccommitcuối. Metadata286caseđúngdữliệumớiđã
+kiểmlại1/1PASS(0.98s),khôngchạylạinhóm32đãđạt.
+ReportprepushlocalREADY;HEADđónghồsơsẽđượcrefresh/verifyfreshlần
+cuốitrướckhipush,mọigaterelease/LIVEvẫnmở. Specbảnrepođãbỏđường
+dẫninterpretercánhân;authority/ACkhôngđổi,commentcontractgốcgiữ.

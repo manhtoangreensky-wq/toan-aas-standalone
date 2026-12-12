@@ -1,8 +1,9 @@
 task_id: STEP6-LIVE-RECONCILIATION-6C
 phase: VERIFY
-status: LOCAL_GATES_AND_TESTER_DONE_READY_FOR_REVISION_PROVENANCE
+status: SOURCE_COMMITTED_LOCAL_PREPUSH_READY_FINAL_PROVENANCE_GUARD_PENDING
 whole_goal_complete: false
 base_sha: fb60c059c42465a2a4f0cc065ad0b70c26697e64
+source_sha: 5c955131f477ccaa0b3f8153a6674cbf9cdccb31
 branch: codex/step6-live-reconciliation-6c
 repository: manhtoangreensky-wq/toan-aas-standalone
 remote: github
@@ -158,7 +159,7 @@ workers:
   private_capsule_root: QA_ARTIFACT_ROOT_NOT_FOR_PUBLICATION
 current_gates:
   prepush: docs/reports/shell-metadata-6c1-prepush-20261212.md
-  prepush_status: BLOCKED_PENDING_REVISION_PROVENANCE_AND_STAGING
+  prepush_status: READY_LOCAL_REVIEW_TESTER_SOURCE_SNAPSHOT_FINAL_HEAD_GUARD_PENDING
   readiness: docs/reports/shell-metadata-natural-copy-6c1-readiness-20261212.md
   CI_partition: 6of6PASS_EXACT8GATE_AND_CONTROLS_COMMAND
   full_regression: LOCAL_DELTA_EVIDENCE_DONE_REMOTE_CI_REQUIRED_NO_EARLY_RELEASE
@@ -167,6 +168,16 @@ current_gates:
     test: 32PASS1FAIL_WINDOWS_MODE0600
     baseline_exact_failing_case: SAME438_VS384_FAIL_ON_ARCHIVED_BASE
     new_failure: false_IN_MATCHED_CASE
+    changed_metadata_only_recheck: 1of1PASS_EXIT0
+  first_source_provenance:
+    refresh: PASS_EXIT0
+    verify: PASS_EXIT0
+    recorded_sha: 5c955131f477ccaa0b3f8153a6674cbf9cdccb31
+    fingerprint: db98946a4fd87c530b22cc417e9572c340fef01fc810129019e9f717171b7081
+    source_commit_files: 55
+    protected_diff: EMPTY
+    secret_added_payload: PASS
+    owner_yaml_excluded: 10
   dependency_audit: docs/reports/shell-metadata-6c1-dependency-audit-20261212.md
   signed_production: BLOCKED_EXISTING_CHROME_REDIRECTED_LOGIN
   production_offline: FLAG_FALSE_NO_ENV_AUTHORITY_IN_SCOPE
