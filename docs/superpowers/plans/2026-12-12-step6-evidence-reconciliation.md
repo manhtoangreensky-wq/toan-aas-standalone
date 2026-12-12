@@ -25,6 +25,9 @@ hợp và kiểm tuần tự. Không đăng nhập lại hoặc đổi cài đ�
 - 6A / PR884 và 6B / PR885 đã đóng đúng phạm vi công khai.
   Receipt 6B: Issue #689 comment `7644973813`; runtime đúng BASE.
   Không dùng 6B để đóng phần tài khoản hoặc toàn bộ goal.
+- 6C1 / PR886 đã phát hành runtimebdda qua mainCI48969285116 đủ4/4 và
+  deploy48973727188;5source/6asset/services/health khớp.27GET không
+  cookie đều AUTH_REQUIRED; signed metadata/consumer LIVE giữ mở.
 
 ## Ma trận bằng chứng còn thiếu trước motion
 
@@ -34,14 +37,14 @@ hợp và kiểm tuần tự. Không đăng nhập lại hoặc đổi cài đ�
 | C02 | Voice detail / nhãn / mobile | Local 12 tổ hợp; production chưa có hồ sơ phù hợp | Cần hồ sơ có sẵn và ít nhất hai lời thoại; bổ sung đúng 701px, không tạo dữ liệu production |
 | C03 | Voice validation / lane EN/ZH | Đã phát hành; local 12 tổ hợp | Chỉ kiểm các nhánh chưa có bằng chứng; locale thật của phiên, không dùng query để giả locale |
 | C04 | Voice action feedback | 13 nhánh handler; native chỉ một phần | Gom các thao tác còn thiếu vào DB QA tạm, không ghi production |
-| C05 | Cue delayed read / route-session race | Null/throw/finally đã đạt | Antigravity chuẩn bị kiểm browser cô lập cho phản hồi muộn; không sửa khi chưa tái hiện |
-| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | 4abc đã đóng lát hẹp | Lập delta của expiry/401/session/route/order chưa có bằng chứng; giữ keyboard/hydration đã đạt |
+| C05 | Cue delayed read / route-session race | D02 nativeRED→candidate1652GREEN,474localPASS;chưapháthànhC05 | Khép Tester/provenance/CI/release D02;nhữngracekhácvẫnOPEN,khôngnhậnfullC05 |
+| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | SingleResumeP0S nativeRED:immediateđúng,stableformmất;4abcgiữlátcũ | SauC05sửanguyênnhânvớiguardownership;khôngchạylạiRED/O1trướcsửa;expiry/401/session/orderkhácOPEN |
 | C07 | Grouped signed/product LIVE | Music/generic bundle đã phát hành | Ánh xạ từng AC sang read-only LIVE hoặc QA tương tác; không suy rộng từ hash hoặc redirect |
 | C08 | Admin5b AC7 | Merge/CI/deploy đã đạt | List có dữ liệu → detail → mở/focus/đóng dialog, không submit; không thu dữ liệu khách |
 | C09 | Responsive / contrast / accessibility rộng | Năm finding 5a đã đóng | Chỉ đo surface/state còn thiếu ở 320/375/390/414/768/1024/1440; PNG không thay full AX |
 | C10 | Thiết bị thật / Safari / screen reader | Chưa có bằng chứng tương ứng | Dùng thiết bị/công cụ thực có; nếu không có ghi NOT_TESTED, không nhận emulation là thiết bị thật |
 | C11 | PWA production offline | Thông báo public đạt; flag đã đo false | Giữ giới hạn; không bật ENV, bỏ guard hay giả worker để đóng gate |
-| C12 | Rà VI/EN/ZH cuối | Các namespace đã phát hành được giữ | Theo caller và trạng thái hiển thị, không sửa bằng grep mù; 6C1 bên dưới là một lỗi nguồn cụ thể |
+| C12 | Rà VI/EN/ZH cuối | Namespacegiữ;6C1đãdeploy;Resume toast kỹ thuật đã thấy thật | NaturalcopyVI/EN/ZHtheocaller saufunctionalcurrentness;khôngdịchdữliệukhách/grepmù |
 | C13 | Music nghi vấn | Chưa tái hiện `state.song` / membership / failed label | Chỉ mở sửa khi chứng minh đúng caller/runtime; không coi nghi vấn là lỗi |
 | C14 | Đối chiếu toàn bộ AC gốc | R217-11 isolated456 và R217-12 scoped đã có closure | Nối receipt/disposition; giữ Bot/SubDub/provider/wallet/PayOS ngoài phạm vi |
 
@@ -54,8 +57,10 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 
 | SPEC_ID | Kết quả chính | Dependency | Trạng thái / điều kiện mở khóa |
 |---|---|---|---|
-| `SHELL-METADATA-NATURAL-COPY-6C1` | Tiêu đề/mô tả ban đầu tự nhiên, đúng VI/EN/ZH | 6B giữ nguyên | LOCAL476PY+5NODE_PASS;28file590case0fail;TesterNO_P0P1P2;provenance/pháthànhmở |
-| `STEP6-ISOLATED-DELTA` | Bộ kiểm riêng cho C04/C05/C06 còn thiếu | Inventory AC chính xác | PREPARATION; chưa giao sửa ứng dụng |
+| `SHELL-METADATA-NATURAL-COPY-6C1` | Tiêu đề/mô tả ban đầu tự nhiên, đúng VI/EN/ZH | 6B giữ nguyên | PR886/runtimebddaDEPLOYED;main4/4;5source6assetPASS;27AUTH_REQUIRED;SIGNED_LIVE_OPEN |
+| `STEP6-ISOLATED-DELTA/C05-D02` | Không cue/toast cũ khi logout pending | NativeRED vàdepreserveđãcó | Candidate1652LOCAL474PASS+sameNativeGREEN;Tester/provenance/pháthànhOPEN |
+| `STEP6-ISOLATED-DELTA/C06-P0S` | Resume không mất form sau hydration | C05delivery | NativeREDđãkhép;chưasửaứngdụngC06,khôngmởlạiorderkhipositivecònsai |
+| `STEP6-ISOLATED-DELTA/C04` | 11action×3locale native | Adapter/fixturelocalrole | Workeroracleguardsđạt;33nativeNOT_RUN |
 | `STEP6-SIGNED-READONLY` | C02/C03/C07/C08 đúng phiên và dữ liệu sẵn có | Phiên có quyền, đúng locale, dữ liệu hiện hữu | BLOCKED_SESSION: Chrome chuyển về login ở lần kiểm hiện hành |
 | `STEP6-FINAL-LOCALE-AX` | C09/C10/C12/C14 có evidence/disposition từng mục | Các delta được kiểm | OPEN; không tick gộp |
 | `MOTION-7A` | Tái hiện rồi khóa navigation/focus/scroll | Bước6 được hòa giải | LAST; chưa BUILD |
@@ -73,7 +78,10 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 - [x] 6C1: consumer có exact amendments;corehistory/6B
   history/wholeHTML21/partition6đạt;28file590case0fail,18resumecommandexit0.
   Initialtimeoutkhôngcótổngcommand,khônggọifull172PASS.
-- [ ] C04/C05/C06: có delta inventory đủ chi tiết để giao worker.
+- [x] C04/C05/C06: delta inventory và phiếu đã có;đánh dấu này chỉ là
+  inventory,khôngnhậnfunctional/nativecoveragehoànthành.
+- [x] C05-D02: candidate474local vàsame nativeGREEN đã có;releasecònmở.
+- [x] C06-P0S: đãtáihiệnstableformmấttừsingleResume;khôngnhậnđãsửa.
 - [ ] Signed LIVE và các giới hạn C01–C14 có bằng chứng/disposition thật.
 - [ ] Báo cáo trước push, Tester, CI, merge, Web-only deploy và LIVE
   được ghi riêng; chưa đủ thì không ghi goal hoàn thành.

@@ -1,5 +1,18 @@
 # Phiên Tester — SHELL-METADATA-NATURAL-COPY-6C1
 
+## Mốc phát hành mới hơn — 12/12/2026
+
+PR886/runtimebdda đã phát hành:PRCI48963758792/mainCI48969285116 đủ4/4,
+deploy48973727188 SUCCESS,năm source/sáu asset/services/health khớp.
+570PNG đã kiểm,474ảnh hiện hành/96lịch sử tách riêng,456auth+18browser.
+27GET không cookie trên Web đều AUTH_REQUIRED,0metadata matched;
+signed initialHTML/consumer LIVE còn mở,không nhận fullSM6C-08.
+Closure: `docs/reports/shell-metadata-6c1-release-20261212.md`.
+Các dòng HEAD/chưaCI/chưapháthành bên dưới là hồ sơ trước PR886,
+không phải trạng thái runtime hiện hành và không được chạy lại vì chúng.
+
+## Hồ sơ review cục bộ trước PR886
+
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 PROJECT_ID=TESTER-6C1-20261212

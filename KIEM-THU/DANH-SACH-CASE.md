@@ -1,5 +1,17 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C05-D02 — phản hồi cũ khi đang đăng xuất
+
+Phiên nguồn: [C05-D02](PHIEN-VOICE-LOGOUT-CURRENTNESS-C05-20261212.md).
+BASEbdda/candidate1652; cùng Issue689, không tạo issue cạnh tranh.
+
+| Case | Mức | Thao tác | Kết quả cần đạt | Bằng chứng |
+|---|---|---|---|---|
+|C05-D02-CURRENT|nặng|Cue current thành công/lỗi và logout locale|Giữ current/error identity/busyfinally,đủ9logoutcase|Nhóm63NodePASS|
+|C05-D02-STALE|chặn-bán-hàng|Hold cue thật→native confirmed logout→hold logout→releasecue|Cùngdocument/logoutpending,khôngcue/toastcũ|NativeRED→GREENVI390,candidate1652;khôngsignedproduction|
+|C05-D02-HISTORY|nặng|Rawsource+oneinsert,inverse/foreign/EOL/historychain|Pin/assertion/bytesngoàiownedblockgiữ|159Node+246PythonPASS|
+|C05-D02-RELEASE|chặn-bán-hàng|Tester/provenance→CI→merge→Webdeploy→runtime/LIVE|Bằngchứngmỗicấp,khôngsuytừHTTP200|OPEN;chưapush/deployC05|
+
 ## PUBLIC-LEGAL-PRIVACY-CLARITY-6B — một thông báo rõ và dễ đọc
 
 Phiên nguồn: [PUBLIC-LEGAL-PRIVACY-CLARITY-6B](PHIEN-PUBLIC-LEGAL-PRIVACY-CLARITY-6B-20261212.md).

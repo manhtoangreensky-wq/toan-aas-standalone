@@ -1,6 +1,28 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## 6C1 — đối chiếu nguồn, ứng viên chưa phát hành 12/12/2026
+## C05-D02 — đối chiếu với contract gốc, 12/12/2026
+
+Tài liệu gốc có thật: `docs/migration/VOICE_STUDIO_CONTRACT.md`;
+đối chiếu thêm handler/guard raw tại BASEbdda, không bịa feature list.
+
+| Chức năng/cơ chế gốc | Candidate1652 đã đo | Giữ nguyên/giới hạn |
+|---|---|---|
+|“Cue-sheet được ước lượng xác định từ text và pace”|Positive cue thật vẫn đạt; current success/error trong unit giữ|Không tạo audio,provider_called=false/audio_created=false;không biến thành provider output|
+|Read guard dựa session epoch nhưng logout chưa tăng Voice epoch trước await|Thêm đúng oneinsert;tình huống cue trả khi logout pending chuyển nativeRED→GREEN|Không hủy request/đổi auth/API/CSRF/quyền;chưa chứng minh mọi mutation/race|
+|Logout giữ locale và POST thật|Chín case cũ giữ toàn bộ assertion,Voice counter40→41|Rejected logout không bị nhận thành thành công|
+|Comparator cũ bảo vệ pin/source các batch trước|Finite inverse một block,JS/Python LF/CRLF vàwhole-source chain đạt|Không đổi BASE/hash/golden/skip;test-only không được app nạp|
+
+Đây không phải thêm/bỏ chức năng gốc. Current contract trước đó thiếu
+bằng chứng logout-pending; candidate khóa đúng lát này với474case và
+một nativeVI390. Chưa deploy C05; role/backend/payment/provider contracts
+không sửa và không nhận được kiểm lại toàn bộ từ một case này.
+
+6C1 đã phát hành PR886/runtimebdda,CI4/4/deploy48973727188 và5source/
+6asset/service/health khớp.27GET không cookie đều AUTH_REQUIRED, nên
+signed metadata/consumer LIVE còn mở. Các phần“ứng viên chưa phát hành”
+dưới đây là lịch sử trước PR886, không phải trạng thái hiện hành.
+
+## Lịch sử đối chiếu 6C1 trước PR886 — 12/12/2026
 
 Nguồn gốc cụ thể là bảng `_PORTAL_SHELL_COPY`,
 `_PORTAL_SHELL_TITLES`,`_PORTAL_SHELL_DESCRIPTIONS`,hai hàm metadata
