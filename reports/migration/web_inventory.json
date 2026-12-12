@@ -10467,6 +10467,7 @@
         "KIEM-THU/PHIEN-SHELL-METADATA-6C1-20261212.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
         "KIEM-THU/PHIEN-VOICE-FORM-COPY-20261204.md",
+        "KIEM-THU/PHIEN-VOICE-LOGOUT-CURRENTNESS-C05-20261212.md",
         "KIEM-THU/PHIEN-VOICE-STEPS-NATURAL-20261201.md",
         "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
         "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
@@ -10476,10 +10477,9 @@
         "admin.html",
         "admin_capability_matrix.json",
         "admin_ops.py",
-        "app.py",
-        "billing.py"
+        "app.py"
       ],
-      "occurrences": 1298,
+      "occurrences": 1301,
       "provider": "PayOS"
     },
     {
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 880,
-  "source_files_scanned": 880,
-  "source_fingerprint_sha256": "2c2f4d700512bbbd60e329bb1d46d55e0cfb37be05f1277260d079a7908db0d6",
+  "source_files_discovered": 884,
+  "source_files_scanned": 884,
+  "source_fingerprint_sha256": "54e398f547037ce174dd741e14a76fd4711e584789bc309773e6afed70a4cc90",
   "source_root": "repository-root",
   "ui_path_references": [
     {
