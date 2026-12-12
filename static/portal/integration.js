@@ -38662,6 +38662,7 @@
         const logoutLocale = publicAuthInterfaceLocale();
         clearSessionScopedTransientDrafts();
         ++canonicalSessionEpoch;
+        ++voiceStudioSessionEpoch;
         ++adminManualTopupHydrationEpoch;
         ++adminManualTopupDetailEpoch;
         ++adminManualTopupWriteEpoch;

@@ -19,12 +19,14 @@ async function logout(locale, {duringReply, reject = false, destinations = []} =
   const execute = new AsyncFunction("base", "INTERFACE_LOCALES", "clearSessionScopedTransientDrafts",
     "emptyAdminManualTopupState", "musicLibraryListingProjection", "merge", "api", "toast", "window", `
       let canonicalSessionEpoch=7,adminManualTopupHydrationEpoch=8,adminManualTopupDetailEpoch=9,
-        adminManualTopupWriteEpoch=10,mediaWorkspaceSessionEpoch=11,musicLibraryHydrationEpoch=12;
+        adminManualTopupWriteEpoch=10,mediaWorkspaceSessionEpoch=11,musicLibraryHydrationEpoch=12,
+        voiceStudioSessionEpoch=40;
       let adminManualTopupState={private:"CUSTOMER"};
       ${helper}
       await (async()=>{const action="auth-logout";${handler}})();
       return {canonicalSessionEpoch,adminManualTopupHydrationEpoch,adminManualTopupDetailEpoch,
-        adminManualTopupWriteEpoch,mediaWorkspaceSessionEpoch,musicLibraryHydrationEpoch,adminManualTopupState};
+        adminManualTopupWriteEpoch,mediaWorkspaceSessionEpoch,musicLibraryHydrationEpoch,
+        voiceStudioSessionEpoch,adminManualTopupState};
     `);
   const value = await execute(() => state, new Set(["vi", "en", "zh"]),
     () => calls.push("clear"),
@@ -52,7 +54,7 @@ for (const [input, expected] of [["vi", "vi"], ["en", "en"], ["zh", "zh"], ["", 
     assert.deepEqual(actual.calls[3], {toast: "CUSTOMER_MESSAGE"});
     assert.deepEqual(actual.value, {canonicalSessionEpoch: 8, adminManualTopupHydrationEpoch: 9,
       adminManualTopupDetailEpoch: 10, adminManualTopupWriteEpoch: 11, mediaWorkspaceSessionEpoch: 12,
-      musicLibraryHydrationEpoch: 13, adminManualTopupState: {status: "guarded"}});
+      musicLibraryHydrationEpoch: 13, voiceStudioSessionEpoch: 41, adminManualTopupState: {status: "guarded"}});
     assert.deepEqual(actual.calls[1].merge.musicLibraryItems, []);
     assert.deepEqual(actual.calls[1].merge.musicLibraryFilter, {q: ""});
     assert.equal(actual.calls[1].merge.musicLibraryReadState, "guarded");
