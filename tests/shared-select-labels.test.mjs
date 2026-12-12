@@ -4,6 +4,8 @@ import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {BASE, sources, runtime, freeze, clone, IDS, CUSTOMER, asset, context} from "./helpers/shared-select-labels-runtime.mjs";
 import {mediaCollectionHistoricalSnapshot} from "./helpers/media-collection-locale-snapshot.mjs";
+import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
+import {renderPlainLanguage} from "./helpers/account-plain-language-render.mjs";
 
 const physical = sources(), baseline = sources({baseline: true});
 const LOCALES = ["vi", "en", "zh"];
@@ -75,7 +77,12 @@ for (const locale of LOCALES) {
     }
     // This four-key BASE comparison is historical; current media acceptance
     // independently checks all38 reviewed rows and the complete physical files.
-    const current = Object.fromEntries(mediaCollectionHistoricalSnapshot(Object.entries(clone(now.messages[locale])), locale)),
+    const pre6bMessages = renderPlainLanguage(locale, "/", {}, "", {
+      i18n: publicLegalPrivacyClarity6bHistoricalSource(
+        fs.readFileSync("static/portal/portal-i18n.js", "utf8"),
+        "static/portal/portal-i18n.js")
+    }).messages;
+    const current = Object.fromEntries(mediaCollectionHistoricalSnapshot(Object.entries(clone(pre6bMessages)), locale)),
       previous = clone(old.messages[locale]);
     assert.deepEqual(Object.keys(current).filter(key => !Object.hasOwn(previous, key) && key !== "voiceUi.form.staged").sort(), [...KEYS].sort());
     assert.deepEqual(Object.keys(previous).filter(key => !Object.hasOwn(current, key)), []);

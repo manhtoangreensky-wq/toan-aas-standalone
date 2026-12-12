@@ -3,11 +3,24 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 SPEC_ID=PUBLIC-LEGAL-PRIVACY-LOCALE-6A
-STATUS=BLOCKED_PENDING_RELEASE_GATES; LOCAL_GATES=PASS
+STATUS=DEPLOYED_SCOPED_PUBLIC_LOCALE_LIVE; POSTMERGE_MAIN_CI=PASS
 BASE_SHA=1901dcc52fd028ab9b21942dce86a30e4088c237
 APPLICATION_REFERENCE=318c29a9115217ad5db4c8ff7db5ef3cb6940a39
 BRANCH=codex/public-legal-privacy-locale-6a
 TRACKER=Issue689; finding7622202930; contract7622443211
+
+## Mốc phát hành hiện hành
+
+PR884 merged2026-12-11T16:12:36Z, merge/runtime
+`a61bffa647d860b4ee28444ef491a49872e2db48`, cây mã
+`77fc52110df3f1c620100d5274384773826e12c5` khớp testedHEAD95792d36.
+PRCI48812412292 SUCCESS4/4; Webdeploy48822659044 SUCCESS. SSH sau deploy
+15sourcehash/clean/health/3services đạt. REALpublic84/84view ở7widths,
+7/7checkpoint (hai tải lại bỏcache),6PNG giải mã,0lỗi ngoài dự kiến/tràn.
+Receipt chuẩn Issue689/comment7625229949 và PR884body.
+MainCI48822330815 đã SUCCESS4/4, đã thu kết quả cuối đúngmergea61b.
+Các đoạn “chưa phát hành” bên dưới giữ làm lịch sử; copy/pháp lý/contrast,
+5c offline và5b signed không nằm trong nghiệm thu hẹp này.
 
 ## Lý do và thứ tự
 
@@ -86,7 +99,8 @@ khôngnhậnPASSchỉtừsuyđoántínhtươngthích.
   6PNGdecode,0error/404/overflow;ownedhostthoát/portđóng.
 - [x]Reviewscope/metadata/Tester:286identities/4rows,32PASS/1WindowsPOSIXdeselected.
 - [ ]Finalchanged-contentsecret/provenanceexactHEAD trước push.
-- [ ]ExactHEADCI/artefacts/merge/Webdeploy/runtime/publicLIVE.
+- [x]ExactHEADPRCI/artefacts/merge/Webdeploy/runtime/publiclocaleLIVE.
+- [x]MainCI48822330815 sau merge SUCCESS4/4; không dùng PRCI/LIVE thay thế.
 
 42test hành vi đọc nguồn vật lý,không dùnghistoricalprojection; testAST
 không import/startfullapp,khôngENV/DB/network. Nativefacade cũng không

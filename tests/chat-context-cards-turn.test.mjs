@@ -5,6 +5,8 @@ import {historyHistoricalSnapshot,historyHistoricalPortalSource} from './helpers
 import {cardsTurnRenderer,cardsTurnSources} from './helpers/chat-context-cards-turn-runtime.mjs';
 import {cardsTurnHistoricalSnapshot,cardsTurnHistoricalPortalSource} from './helpers/chat-context-cards-turn-snapshot.mjs';
 import {contextSectionHistoricalPortalSource} from './helpers/chat-context-section-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 const live=cardsTurnSources(),source={...live,portal:historyHistoricalPortalSource(live.portal)},oldSource=cardsTurnSources(true);
 const actual=await cardsTurnRenderer(source),before=await cardsTurnRenderer(oldSource);
 const current=(...args)=>{
@@ -93,7 +95,9 @@ for(const locale of ['vi','en','zh']){
     }
   });
   test(`${locale}: exactly sixteen approved ordered keys and real frozen old dictionary survive strict mutations`,()=>{
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);assert.equal(now.catalogFrozen[locale],true);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=historyHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);assert.equal(now.catalogFrozen[locale],true);
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(0,b.length))),JSON.parse(JSON.stringify(b)));assert.deepEqual(JSON.parse(JSON.stringify(a.slice(b.length))),Object.entries(copy));
     const normalized=cardsTurnHistoricalSnapshot(a,locale);assert.equal(normalized.length,a.length-16);
     for(const key of Object.keys(copy)){

@@ -5,6 +5,8 @@ import {cardsTurnHistoricalSnapshot,cardsTurnHistoricalPortalSource} from './hel
 import {contextSectionRenderer,contextSectionSources} from './helpers/chat-context-section-runtime.mjs';
 import {contextSectionHistoricalSnapshot,contextSectionHistoricalPortalSource} from './helpers/chat-context-section-snapshot.mjs';
 import {summaryHistoricalPortalSource} from './helpers/chat-detail-summary-editor-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 
 const live=contextSectionSources(),source={...live,portal:cardsTurnHistoricalPortalSource(live.portal)},oldSource=contextSectionSources(true);
 const actual=await contextSectionRenderer(source),before=await contextSectionRenderer(oldSource);
@@ -68,7 +70,9 @@ for(const locale of ['vi','en','zh']){
     }
   });
   test(`${locale}: runtime locale, escaping and exact frozen catalog/strict historical values remain`,()=>{
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=cardsTurnHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);
     assert.equal(now.catalogFrozen[locale],true);assert.deepEqual(JSON.parse(JSON.stringify(a.slice(0,b.length))),JSON.parse(JSON.stringify(b)));
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(b.length))),Object.entries(e));
     const next=locale==='vi'?'en':locale==='en'?'zh':'vi';

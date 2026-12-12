@@ -3,10 +3,19 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {sources, runtime, hash} from "./helpers/media-collection-locale-runtime.mjs";
 import {mediaCollectionHistoricalSnapshot as inverse} from "./helpers/media-collection-locale-snapshot.mjs";
+import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
+import {renderPlainLanguage} from "./helpers/account-plain-language-render.mjs";
 
 const raw = fs.readFileSync(new URL("./fixtures/media-collection-baseline-copy-reviewed.json", import.meta.url));
 const fixture = JSON.parse(raw), before = runtime(sources({baseline: true})).messages;
-const current = runtime(sources()).messages, locales = ["vi", "en", "zh"], fail = /Unreviewed media collection locale/;
+const locales = ["vi", "en", "zh"], fail = /Unreviewed media collection locale/;
+const pre6bI18n = publicLegalPrivacyClarity6bHistoricalSource(
+  fs.readFileSync("static/portal/portal-i18n.js", "utf8"),
+  "static/portal/portal-i18n.js");
+const current = Object.fromEntries(locales.map(locale => [
+  locale,
+  renderPlainLanguage(locale, "/", {}, "", {i18n: pre6bI18n}).messages
+]));
 test("31 immutable old copy rows are bound to actual complete BASE i18n and main reviewed authority", () => {
   assert.equal(hash(raw), "03e14f63b5a9018f9ff948c2a4e39153ec25fc3dc8388bbff186e351175423a9");
   assert.equal(fixture.base, "4080b879ad8d6ded081aa47313bf9cac67121f0b");

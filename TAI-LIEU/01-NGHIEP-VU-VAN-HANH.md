@@ -1,5 +1,47 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Ứng viên 6B — đã kiểm giao diện cục bộ, chưa phát hành 12/12/2026
+
+Bản đang phục vụ khách vẫn là6A/runtime`a61bffa6` bên dưới. 6B không
+đổi quyền truy cập hai trang `/legal` và `/privacy`,không tự tạo điều
+khoản hoặc chính sách mới. Ứng viên chỉ giữ tiêu đề/phần giới thiệu
+và một thông báo trung thực: nội dung chính thức chưa được công bố
+tại đây. Câu cố định có đủ VI/EN/ZH,không dịch nội dung do khách nhập.
+
+Ba khung giải thích nội bộ và30key hàng thông tin không dùng
+(10mỗi ngôn ngữ) được bỏ. Chữ thông báo16px,chiều cao dòng24/26px;
+đo48vùng chữ hiện hành đạt tương phản12.352–14.396:1. Chrome kiểm
+84/84lượt xem tại bảy chiều rộng320–1440px,không tràn/lỗi ngoài dự
+kiến;hai lần tải lại tắtcache và thao tác bàn phím đạt.12ca so kiểu
+hiển thị/36mẫu của hai trang đối chiếu dùng dữ liệu tổng hợp,không
+phải bằng chứng đăng nhập thật.
+
+Nguồn ứng dụng chỉ bốn tệp: `portal.js`,`portal-i18n.js`,
+`portal-theme.css`,`copyfast_pages.py`. Không đổi session/auth/API,
+Bot/engine/provider/ví/PayOS/ENV hoặc dữ liệu production.
+Current21Node/3Python và các leaf/hook lịch sử đã đạt. Hồi quy rộng
+đã khép172/172command qua152lệnh đạtngay và20lệnh sửađầu vào lịch
+sử,kiểm lại1971testđạt;không đổi giá trị chuẩn cũ hoặc câuUIkhác.
+Chỉ sau metadata/provenance,CI,merge,deploy và kiểm tên miền thật
+mới cập nhật mốc vận hành;không gọi localPASS là đãlênweb.
+Bằng chứng chi tiết:
+`docs/reports/public-legal-privacy-clarity-6b-readiness-20261212.md`.
+
+## Bản đang chạy sau 6A — 11/12/2026
+
+PR884 đã hợp nhất lúc23:12:36 giờ Việt Nam thành
+`a61bffa647d860b4ee28444ef491a49872e2db48`; Webdeploy48822659044 thành
+công,15hash nguồn và cây mã/health/ba dịch vụ đã đối chiếu. Hai trang
+Điều khoản và Quyền riêng tư đã kiểm trên tên miền thật:84/84view,
+7/7điểm kiểm,6PNG giải mã;ngôn ngữ đúng,không tràn/lỗi ngoài dự kiến.
+PRCI48812412292 vàmainCI48822330815 đềuSUCCESS4job,đãthu riêng.
+Biên nhận chuẩn ởIssue689/comment7625229949 vàPR884.
+
+Đây chỉ là sửa truyền ngôn ngữ. Câu kỹ thuật/nội dung pháp lý/độ rõ chữ
+chưa được6Asửa;ứng viên6B được mô tả riêng ở trên,không bịa chính sách.
+Full5c offline và5b signed vẫn mở. Các mốc “ứng viên6A” dưới đây là
+lịch sử trước phát hành, không thay bản đang chạy đã ghi ở trên.
+
 ## Ngôn ngữ trang công khai `6A` — ứng viên, chưa phát hành 11/12/2026
 
 PR883 chỉ cập nhật tài liệu đã merge1901dcc5 lúc14:07:59Z sauCI đủ4job,

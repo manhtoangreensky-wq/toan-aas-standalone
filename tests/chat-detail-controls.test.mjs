@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import {detailRenderer,detailSources} from './helpers/chat-detail-controls-runtime.mjs';
 import {detailHistoricalSnapshot,detailHistoricalPortalSource} from './helpers/chat-detail-controls-snapshot.mjs';
 import {summaryHistoricalSnapshot,summaryHistoricalPortalSource} from './helpers/chat-detail-summary-editor-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 const live=detailSources(),source={...live,portal:summaryHistoricalPortalSource(live.portal)},oldSource=detailSources(true);
 const actual=await detailRenderer(source),before=await detailRenderer(oldSource);
 const current=(...args)=>{
@@ -88,7 +90,9 @@ for(const locale of ['vi','en','zh']){
     assert.deepEqual(noncopy(now.html),noncopy(old.html));assert.deepEqual(json(now.context),json(old.context));
     assert.ok(now.html.includes(now.qa.safeText(thread.title)));assert.ok(now.html.includes(thread.objective));
     for(const suffix of ['ContextKindLabel','ContextTitleLabel','ContextBodyLabel','ContextTagsLabel','TurnKindLabel','TurnBodyLabel','RunLabel'])assert.ok(now.html.includes(now.qa.safeText(e['chatDetailFieldUi'+suffix])));
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=summaryHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);
     assert.deepEqual(json(a.slice(0,b.length)),json(b));assert.deepEqual(json(a.slice(b.length)),Object.entries(e));assert.equal(now.catalogFrozen[locale],true);
   });
   test(`${locale}: strict historical adapter rejects missing/mutated/reordered keys and preserves unknown text`,()=>{

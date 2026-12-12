@@ -1,5 +1,21 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## PUBLIC-LEGAL-PRIVACY-CLARITY-6B — một thông báo rõ và dễ đọc
+
+Phiên nguồn: [PUBLIC-LEGAL-PRIVACY-CLARITY-6B](PHIEN-PUBLIC-LEGAL-PRIVACY-CLARITY-6B-20261212.md).
+BASE`a61bffa6`;specIssue689/comment7635441581;phụlụccomment7637129385.
+Chưapháthành6B;khôngđóngtoànbộgoal.
+
+| Case | Mức | Thao tác/đầu vào | Kết quả cần đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+|PC6B-COPY|nặng|Legal/privacy×VI/EN/ZH|Đúngchữ,mộtcard/notice,0panel/action|21Node+3PyGREENsauRED|
+|PC6B-ESCAPE|chặn-bán-hàng|Notice.titleHTMLthửtrongRAM|Chỉhiệnchữ,khôngchènmã,rawkhôngđổi|6currentNodePASS|
+|PC6B-CONTROL|nặng|Onboarding/activity×3locale|HTMLkhớpBASE;computedstylesgiữ|HTML6PASS;style12case/36samplePASS tổng hợp,khôngsignedLIVE|
+|PC6B-HISTORY|chặn-bán-hàng|4delta/crossfile/EOL/old5A5B|Giữpins/assertions/erroridentity|Leaf6JS+6Py;old8Node+15PyPASS|
+|PC6B-CI|nặng|Mandatory6B+partitioncũ|172lệnh90/82,bốnjob/dependency/timeoutgiữ|StructurePASS;đủ172/172command,20REDcommandđãkhép1971test;aggregateSHA1a665264|
+|PC6B-NATIVE|nặng|84view/7width;48textsampleở390/1440|16px/4.5:1,0unknown/overflow/lỗi|84/84view,48/48node16px/12.352–14.396:1;6PNGdecode/hash/ảnhVIđãmở;PASS_LOCAL|
+|PC6B-RELEASE|chặn-bán-hàng|ExactCI/artefact/merge/Webdeploy/runtime/publicUI|Bằngchứngtừngcấp,khôngHTTP200thayđầura|OPEN;NO6BDEPLOY|
+
 ## Responsive & Accessibility `5a` — cùng Issue689
 
 Phiên `PHIEN-RESPONSIVE-A11Y-5A-20261210.md`, ID `RESPONSIVE-A11Y-5A`.
@@ -2745,4 +2761,4 @@ không đổi nội dung pháp lý,auth/quyền/route/API/PWA/ENV/provider/tiề
 |PL6A-HISTORY|chặn-bán-hàng|Leaf2record/hook5b/negative/composition/old151pins|Oldfixture/assertion/FAILidentitynguyên|Node32/Py65/DocumentConvert33GREENsauhookR1A|
 |PL6A-CI|nặng|Remove/skip/saiNode/saiPythonstepmới trongRAM|Mỗi biến thểbịtừchối,172lệnhcũ/4jobgiữ|Partition6PASS;4mutantseach5P1F/exit1|
 |PL6A-NATIVE|nặng|2route×3locale×2theme×390/1440,reload/fallback/keyboard|Chữ/heading/title/langđúng,khôngtràn/lỗitrang|R1BsmokePASS→24view/6checkpoint/keyboardPASS;6PNGdecode;0error/overflow;facadekhôngthayfullASGI/signed/offlineproof|
-|PL6A-RELEASE|chặn-bán-hàng|Exactsource/CI/artefact/merge/Webdeploy/runtime/publicUI|Mỗicấpbằngchứngriêng;khôngHTTP/hashthayUI|NOT_RELEASED;WHOLE_GOAL_OPEN|
+|PL6A-RELEASE|chặn-bán-hàng|Exactsource/CI/artefact/merge/Webdeploy/runtime/publicUI|Mỗicấpbằngchứngriêng;khôngHTTP/hashthayUI|PR884/PRCI48812412292+mainCI48822330815SUCCESS4job/deploy48822659044/runtimea61b/15hash/REAL84view7checkpoint6PNG;WHOLE_GOAL_OPEN|

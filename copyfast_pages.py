@@ -363,14 +363,14 @@ _PORTAL_SHELL_DESCRIPTIONS = {
         "zh": "先独立使用 Web 工作台；仅在需要 Bot 验证的权威数据时，使用一次性代码安全关联 Telegram。",
     },
     "/legal": {
-        "vi": "Khung hiển thị điều khoản sử dụng của TOAN AAS; văn bản chính thức được phát hành theo phiên bản và ngày hiệu lực.",
-        "en": "A reviewed shell for TOAN AAS Terms of Use; the official text is published with a version and effective date.",
-        "zh": "TOAN AAS 使用条款的已审核框架；正式文本会随版本和生效日期发布。",
+        "vi": "Thông tin về điều khoản sử dụng của TOAN AAS.",
+        "en": "Information about the TOAN AAS Terms of Use.",
+        "zh": "关于 TOAN AAS 使用条款的信息。",
     },
     "/privacy": {
-        "vi": "Khung hiển thị chính sách riêng tư của TOAN AAS; văn bản chính thức được phát hành theo phiên bản và ngày hiệu lực.",
-        "en": "A reviewed shell for the TOAN AAS Privacy Policy; the official text is published with a version and effective date.",
-        "zh": "TOAN AAS 隐私政策的已审核框架；正式文本会随版本和生效日期发布。",
+        "vi": "Thông tin về quyền riêng tư khi sử dụng TOAN AAS.",
+        "en": "Information about privacy when using TOAN AAS.",
+        "zh": "关于使用 TOAN AAS 时隐私方面的信息。",
     },
     "/account/data-controls": {
         "vi": "Xuất dữ liệu authoring thuộc Web và tạo yêu cầu review xóa theo phạm vi, không tác động Bot hoặc hệ thống canonical khác.",

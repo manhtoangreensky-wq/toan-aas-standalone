@@ -1,4 +1,4 @@
-"""Locale contracts for the public legal and privacy shells."""
+"""Locale contracts for the public legal and privacy notices."""
 
 from __future__ import annotations
 
@@ -23,17 +23,16 @@ FIXED_KEYS = frozenset(
         "notice.title",
         "notice.legalBody",
         "notice.privacyBody",
-        "row.legalFirstTitle",
-        "row.privacyFirstTitle",
-        "row.legalFirstBody",
-        "row.privacyFirstBody",
-        "row.legalSecondTitle",
-        "row.privacySecondTitle",
-        "row.legalSecondBody",
-        "row.privacySecondBody",
-        "row.thirdTitle",
-        "row.thirdBody",
     }
+)
+
+JARGON_FRAGMENTS = (
+    "Khung hiển thị",
+    "reviewed shell",
+    "已审核框架",
+    "phiên bản và ngày hiệu lực",
+    "version and effective date",
+    "版本和生效日期",
 )
 
 
@@ -42,21 +41,31 @@ def _section(source: str, start: str, end: str) -> str:
     return source[begin : source.index(end, begin + len(start))]
 
 
-def _catalogue_keys(locale: str) -> set[str]:
+def _catalogue_block(locale: str) -> str:
     match = re.search(
         rf"Object\.assign\(LEGAL_PRIVACY_MESSAGES\.{re.escape(locale)}, \{{(?P<body>.*?)\n  \}}\);",
         I18N,
         flags=re.DOTALL,
     )
     assert match, f"Missing legal/privacy catalogue for {locale}"
-    return set(re.findall(r'^\s*"legalPrivacy\.([^"]+)"\s*:', match.group("body"), flags=re.MULTILINE))
+    return match.group("body")
+
+
+def _catalogue_keys(locale: str) -> set[str]:
+    body = _catalogue_block(locale)
+    keys = re.findall(r'^\s*"legalPrivacy\.([^"]+)"\s*:', body, flags=re.MULTILINE)
+    assert len(keys) == len(set(keys)), f"Duplicate legal/privacy key in {locale}"
+    assert not any(key.startswith("row.") for key in keys), f"Forbidden row.* key in {locale}"
+    assert '"legalPrivacy.row.' not in body
+    for jargon in JARGON_FRAGMENTS:
+        assert jargon not in body
+    return set(keys)
 
 
 def test_legal_privacy_catalogue_has_equal_reviewed_vi_en_zh_keys() -> None:
     assert "const LEGAL_PRIVACY_MESSAGES = { vi: {}, en: {}, zh: {} };" in I18N
     catalogues = {locale: _catalogue_keys(locale) for locale in ("vi", "en", "zh")}
-    assert catalogues["vi"] == catalogues["en"] == catalogues["zh"]
-    assert FIXED_KEYS <= catalogues["vi"]
+    assert catalogues["vi"] == catalogues["en"] == catalogues["zh"] == FIXED_KEYS
     assert "LEGAL_PRIVACY_MESSAGES[locale]" in I18N
     for key in FIXED_KEYS:
         assert I18N.count(f'"legalPrivacy.{key}"') == 3
@@ -66,40 +75,62 @@ def test_render_legal_keeps_route_boundary_and_localizes_fixed_copy() -> None:
     renderer = _section(PORTAL, "function renderLegal(page, context)", "function safeTelegramLink")
     assert "function legalPrivacyText(" in PORTAL
     assert 'const privacy = page.path === "/privacy";' in renderer
+    assert "renderHero(page, context)" in renderer
+    assert "aria-hidden" in renderer
+    assert renderer.count("safeText(") >= 2
+    assert "portal-page" in renderer
+    assert "portal-legal-privacy-page" in renderer
+    assert "portal-notice--info" in renderer
+    class_tokens = [
+        token
+        for groups in re.findall(
+            r"""\bclass\s*=\s*(?:\\"(.*?)\\"|"(.*?)"|'(.*?)')""",
+            renderer,
+            flags=re.DOTALL,
+        )
+        for attr in groups
+        if attr
+        for token in attr.split()
+    ]
+    assert class_tokens.count("portal-card") == 1
+    assert class_tokens.count("portal-notice") == 1
     for key in (
         'legalPrivacyText("notice.title"',
         'legalPrivacyText("notice.legalBody"',
         'legalPrivacyText("notice.privacyBody"',
-        'legalPrivacyText("row.legalFirstTitle"',
-        'legalPrivacyText("row.privacyFirstTitle"',
-        'legalPrivacyText("row.legalFirstBody"',
-        'legalPrivacyText("row.privacyFirstBody"',
-        'legalPrivacyText("row.legalSecondTitle"',
-        'legalPrivacyText("row.privacySecondTitle"',
-        'legalPrivacyText("row.legalSecondBody"',
-        'legalPrivacyText("row.privacySecondBody"',
-        'legalPrivacyText("row.thirdTitle"',
-        'legalPrivacyText("row.thirdBody"',
     ):
         assert key in renderer
-    assert 'data-portal-action=' not in renderer
+    for fallback in (
+        "Chưa có nội dung chính thức",
+        "Điều khoản sử dụng chưa được công bố tại đây.",
+        "Chính sách riêng tư chưa được công bố tại đây.",
+    ):
+        assert fallback in renderer
+    assert not re.search(r"\brow\.[A-Za-z0-9_]+", renderer)
+    assert "portal-panel-list" not in renderer
+    assert "portal-panel-row" not in renderer
+    assert "data-portal-action=" not in renderer
     assert 'href="/legal"' not in renderer
     assert 'href="/privacy"' not in renderer
+    assert "href=" not in renderer
+    assert "<form" not in renderer
+    for jargon in JARGON_FRAGMENTS:
+        assert jargon not in renderer
 
 
 def test_legal_privacy_first_paint_has_route_and_locale_specific_metadata() -> None:
     expected = {
         "vi": {
-            "/legal": ("Điều khoản sử dụng · TOAN AAS", "Khung hiển thị điều khoản sử dụng của TOAN AAS; văn bản chính thức được phát hành theo phiên bản và ngày hiệu lực."),
-            "/privacy": ("Chính sách riêng tư · TOAN AAS", "Khung hiển thị chính sách riêng tư của TOAN AAS; văn bản chính thức được phát hành theo phiên bản và ngày hiệu lực."),
+            "/legal": ("Điều khoản sử dụng · TOAN AAS", "Thông tin về điều khoản sử dụng của TOAN AAS."),
+            "/privacy": ("Chính sách riêng tư · TOAN AAS", "Thông tin về quyền riêng tư khi sử dụng TOAN AAS."),
         },
         "en": {
-            "/legal": ("Terms of Use · TOAN AAS", "A reviewed shell for TOAN AAS Terms of Use; the official text is published with a version and effective date."),
-            "/privacy": ("Privacy Policy · TOAN AAS", "A reviewed shell for the TOAN AAS Privacy Policy; the official text is published with a version and effective date."),
+            "/legal": ("Terms of Use · TOAN AAS", "Information about the TOAN AAS Terms of Use."),
+            "/privacy": ("Privacy Policy · TOAN AAS", "Information about privacy when using TOAN AAS."),
         },
         "zh": {
-            "/legal": ("使用条款 · TOAN AAS", "TOAN AAS 使用条款的已审核框架；正式文本会随版本和生效日期发布。"),
-            "/privacy": ("隐私政策 · TOAN AAS", "TOAN AAS 隐私政策的已审核框架；正式文本会随版本和生效日期发布。"),
+            "/legal": ("使用条款 · TOAN AAS", "关于 TOAN AAS 使用条款的信息。"),
+            "/privacy": ("隐私政策 · TOAN AAS", "关于使用 TOAN AAS 时隐私方面的信息。"),
         },
     }
     assert '"/legal": {' in PAGES
@@ -110,3 +141,9 @@ def test_legal_privacy_first_paint_has_route_and_locale_specific_metadata() -> N
             assert response.status_code == 200
             assert f"<title>{title}</title>".encode("utf-8") in response.body
             assert f'<meta name="description" content="{description}">'.encode("utf-8") in response.body
+            meta = re.search(rb'<meta name="description" content="([^"]*)">', response.body)
+            assert meta is not None
+            meta_text = meta.group(1).decode("utf-8")
+            assert meta_text == description
+            for jargon in JARGON_FRAGMENTS:
+                assert jargon not in meta_text

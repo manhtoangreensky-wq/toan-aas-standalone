@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import {chatCardsSources,chatCardsRenderer} from './helpers/chat-cards-customer-runtime.mjs';
 import {chatCardsHistoricalSnapshot,chatCardsHistoricalPortalSource} from './helpers/chat-cards-customer-snapshot.mjs';
 import {datePagesHistoricalSnapshot,datePagesHistoricalPortalSource} from './helpers/chat-dates-pages-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 
 // Catches missing translation, lost customer data/controls, false execution
 // promises, a retained technical aside, and silently normalized regressions.
@@ -34,7 +36,9 @@ for(const locale of ['vi','en','zh']){
   const e=expected[locale],{now,old}=sessions[locale];
   const cards=(items,ctx=now.context)=>now.qa.renderChatWorkspaceCards(items,ctx);
   test(`${locale}: exactly 20 approved keys, old values/order and freeze remain`,()=>{
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=datePagesHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(0,b.length))),JSON.parse(JSON.stringify(b)));
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(b.length))),Object.entries(e));
     assert.equal(now.catalogFrozen[locale],true,'actual runtime catalog must remain frozen before historical projection');

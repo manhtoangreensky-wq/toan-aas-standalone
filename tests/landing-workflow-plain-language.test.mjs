@@ -8,6 +8,8 @@ import {renderChild} from './helpers/publishing-child-render.mjs';
 import {landingWorkflowHistoricalSnapshot} from './helpers/landing-workflow-snapshot.mjs';
 import {membershipPlainLanguageHistoricalSnapshot} from './helpers/membership-plain-language-snapshot.mjs';
 import {chatDocAccessHistoricalSnapshot} from './helpers/chat-doc-access-snapshot.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
 
 // Catch technical implementation prose returning to the customer workflow.
 // Execute the real landing renderer and prove every other message/HTML unchanged.
@@ -28,8 +30,10 @@ for(const locale of ['vi','en','zh'])test(locale+': customer workflow uses natur
   assert.equal(typeof text,'string');assert.ok(text.trim());
   assert.doesNotMatch(text,/signed|canonical|ledger|audit|provider|browser|ownership|nhà cung cấp|trình duyệt|sổ Xu|nhật ký|quyền sở hữu|已验证|所有权|操作记录|外部服务|浏览器|账本/i);
   for(const concept of concepts[locale])assert.match(text,concept);
+  const projectedSource=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync(path.join(root,'static/portal/portal-i18n.js'),'utf8'),'static/portal/portal-i18n.js');
   for(const language of ['vi','en','zh']){
-    const a={...before.messages[language]},b=Object.fromEntries(membershipPlainLanguageHistoricalSnapshot(chatDocAccessHistoricalSnapshot(Object.entries(after.messages[language]),language),language));delete a[key];delete b[key];
+    const projectedDictionary=renderPlainLanguage(language,'/welcome',{},'',{i18n:projectedSource}).messages;
+    const a={...before.messages[language]},b=Object.fromEntries(membershipPlainLanguageHistoricalSnapshot(chatDocAccessHistoricalSnapshot(Object.entries(projectedDictionary),language),language));delete a[key];delete b[key];
     assert.equal(JSON.stringify(b),JSON.stringify(a),'all other message values and keys are preserved for '+language);
   }
   const oldHtml=escape(old),newHtml=escape(text);

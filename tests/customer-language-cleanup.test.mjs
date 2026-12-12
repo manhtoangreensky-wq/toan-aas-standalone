@@ -5,6 +5,8 @@ import path from "node:path";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {renderChild as current} from "./helpers/publishing-child-render.mjs";
+import {renderPlainLanguage} from "./helpers/account-plain-language-render.mjs";
+import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const BASE="2817dd9d221e04aa45945165ae60d5838cf9d920";
 let helper=fs.readFileSync(path.join(ROOT,"tests/helpers/publishing-child-render.mjs"),"utf8");
@@ -58,9 +60,11 @@ for(const locale of ["vi","en","zh"])for(const item of cases)test(`${locale}/${i
 });
 test("only the declared existing dictionary values and two new three-language keys can change",async()=>{
  const {documentTranslationHistoricalSnapshot}=await import("./helpers/document-translation-copy-historical.mjs");
- const before=old("vi","/account",{}).messages,raw=current("vi","/account",{}).messages;
+ const pre6bI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync(path.join(ROOT,"static/portal/portal-i18n.js"),"utf8"),"static/portal/portal-i18n.js");
+ const before=old("vi","/account",{}).messages;
  const after=Object.fromEntries(["vi","en","zh"].map(locale=>[locale,
-   Object.fromEntries(documentTranslationHistoricalSnapshot(Object.entries(raw[locale]),locale))]));
+   Object.fromEntries(documentTranslationHistoricalSnapshot(
+     Object.entries(renderPlainLanguage(locale,"/account",{},"",{i18n:pre6bI18n}).messages),locale))]));
  const allowed=new Set(["page.account.description","page.workspaceSetup.description","setup.webNative","accountCenter.profile.upgradeEmailHelp",
   "accountCenter.profile.unlinkedBody","accountCenter.profile.profileFact","accountCenter.profile.dataControlsLink","accountCenter.profile.sessionFact",
   "accountCenter.profile.sessionLabel","accountCenter.profile.canonicalFact","page.interfaceLocale.description","interfaceLocale.formLegend",

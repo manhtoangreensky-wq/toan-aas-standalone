@@ -6,6 +6,8 @@ import {requestPanelHistoricalSnapshot,requestPanelHistoricalPortalSource,reques
 import {historyHistoricalPortalSource,historyHistoricalSnapshot} from './helpers/chat-history-snapshot.mjs';
 import {pageMetaHistoricalSnapshot,pageMetaHistoricalPortalSource} from './helpers/chat-page-meta-snapshot.mjs';
 import {imageEditCustomerHistoricalSource} from './helpers/image-edit-customer-copy-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 const live=requestPanelSources(),source={...live,portal:pageMetaHistoricalPortalSource(live.portal)},oldSource=requestPanelSources(true);
 // Historical CSS comparator only; source.css and runtime renderer retain physical CSS.
 const historicalCss=imageEditCustomerHistoricalSource(source.css,'static/portal/portal.css');
@@ -80,7 +82,9 @@ for(const locale of ['vi','en','zh']){
     for(const chatRuns of [[],ignored,undefined,null]){const empty=panel(render(now,{chatRuns}));assert.equal(timeline(empty),'');assert.ok(empty.includes('<h3>'+esc(now,copy[locale].chatRunTimelineUiEmptyTitle)+'</h3>'));assert.ok(empty.includes('<p>'+esc(now,copy[locale].chatRunTimelineUiEmptyBody)+'</p>'));}
   });
   test(`${locale}: per-render locale/VI fallback, fixed29 copy, catalog order/freeze and single escaping remain exact`,()=>{
-    const entries=Object.entries(now.messages[locale]),previous=Object.entries(old.messages[locale]);assert.equal(now.catalogFrozen[locale],true);assert.deepEqual(JSON.parse(JSON.stringify(entries.slice(0,previous.length))),JSON.parse(JSON.stringify(previous)));assert.deepEqual(JSON.parse(JSON.stringify(entries.slice(previous.length))),Object.entries(copy[locale]));
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const entries=pageMetaHistoricalSnapshot(Object.entries(projectedDictionary),locale),previous=Object.entries(old.messages[locale]);assert.equal(now.catalogFrozen[locale],true);assert.deepEqual(JSON.parse(JSON.stringify(entries.slice(0,previous.length))),JSON.parse(JSON.stringify(previous)));assert.deepEqual(JSON.parse(JSON.stringify(entries.slice(previous.length))),Object.entries(copy[locale]));
     const next=locale==='vi'?'en':locale==='en'?'zh':'vi';try{now.setLocale(next);checkRows(now,render(now,{chatRuns:runs}),runs,next);checkPanel(now,next,render(now),render(sessions[next].old),{});}finally{now.setLocale(locale);}
     const fallback=now.qa.withUiText((key,value)=>value,()=>render(now,{chatRuns:runs}));checkRows(now,fallback,runs,'vi');checkPanel(now,'vi',fallback,render(sessions.vi.old,{chatRuns:runs}),{});
     const empty=now.qa.withUiText((key,value)=>value,()=>panel(render(now)));for(const key of ['chatRunTimelineUiEmptyTitle','chatRunTimelineUiEmptyBody'])assert.ok(empty.includes(esc(now,copy.vi[key])));

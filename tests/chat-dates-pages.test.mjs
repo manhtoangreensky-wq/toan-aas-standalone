@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {datePagesRenderer,datePagesSources} from './helpers/chat-dates-pages-runtime.mjs';
 import {datePagesHistoricalSnapshot,datePagesHistoricalPortalSource} from './helpers/chat-dates-pages-snapshot.mjs';
 import {detailHistoricalSnapshot,detailHistoricalPortalSource} from './helpers/chat-detail-controls-snapshot.mjs';
+import {publicLegalPrivacyClarity6bHistoricalSource} from './helpers/public-legal-privacy-clarity-6b-historical.mjs';
+import {renderPlainLanguage} from './helpers/account-plain-language-render.mjs';
 const live=datePagesSources(),sources={...live,portal:detailHistoricalPortalSource(live.portal)},priorSources=datePagesSources(true);
 const actual=await datePagesRenderer(sources),before=await datePagesRenderer(priorSources);
 const render=(...args)=>{
@@ -80,7 +83,9 @@ for(const locale of ['vi','en','zh']){
     try{now.setLocale(next);checkPage(now,old,next,{total:75,offset:0,returned:20,previous_offset:null,next_offset:20},[1,20,75],[0,20],[true,false]);}finally{now.setLocale(locale);}
   });
   test(`${locale}: exactly four appended keys preserve every old value, order and frozen catalog`,()=>{
-    const a=Object.entries(now.messages[locale]),b=Object.entries(old.messages[locale]);
+    const projectedI18n=publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync('static/portal/portal-i18n.js','utf8'),'static/portal/portal-i18n.js');
+    const projectedDictionary=renderPlainLanguage(locale,'/chat',{},'',{i18n:projectedI18n}).messages;
+    const a=detailHistoricalSnapshot(Object.entries(projectedDictionary),locale),b=Object.entries(old.messages[locale]);
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(0,b.length))),JSON.parse(JSON.stringify(b)));
     assert.deepEqual(JSON.parse(JSON.stringify(a.slice(b.length))),Object.entries(copy[locale]));
     assert.equal(now.catalogFrozen[locale],true);

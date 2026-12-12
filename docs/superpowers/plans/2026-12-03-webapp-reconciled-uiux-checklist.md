@@ -47,6 +47,19 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
+Mốc phát hành 6A ngày 11/12/2026: PR884 đã hợp nhất lúc16:12:36Z,
+runtime `a61bffa647d860b4ee28444ef491a49872e2db48`. PRCI48812412292
+SUCCESS4/4; Webdeploy48822659044 SUCCESS. SSH xác nhận cây mã và15hash
+nguồn khớp, health hợp lệ, ba dịch vụ active. Kiểm trên tên miền thật:
+84/84 view ở7kíchthước,7/7 checkpoint,6PNG giải mã,0lỗi ngoài dự kiến
+hoặc tràn ngang. Receipt chuẩn: Issue689/comment7625229949 và PR884body.
+MainCI48822330815 đã SUCCESS4/4, thu kết quả cuối lúc23:57:17 giờ Việt Nam.
+6A chỉ đóng lỗi truyền ngôn ngữ public, không đóng copy/pháp lý/contrast.
+Tại mốc phát hành6A,6B chưa sửa ứng dụng. Đến12/12,ứng viên6B đã
+đạt kiểm hiện hành/trình duyệt cục bộ;hồi quy và phát hành còn mở
+theo hàng6b bên dưới. Các đoạn trước phát hành là lịch sử,không thay
+thế mốc đang phục vụ khách.
+
 Phụ lục6A11/12/2026: PR883 tài liệu đã merge lúc14:07:59Z thành
 `1901dcc52fd028ab9b21942dce86a30e4088c237` sauPRCI48790336272 SUCCESS4/4,
 khôngdeploy/restart; runtime ứng dụng vẫn318c29a9. Bước6 có một lỗi công
@@ -105,8 +118,9 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 5a / Responsive + accessibility | Năm điểm thực đo đã phát hành trong `portal-theme.css` (`R218-5A`) | PR880; CI48558056630/48566846644 đủ4job; deploy48576311700; VPS HEADbf23f517, CSS7b97d5dc và3dịch vụactive đối chiếu lại; Issue689/comment7590606129 có570PNG/native/live scoped | DEPLOYED; SCOPED_LIVE_20261210 |
 | 5b / `ADMIN-CUSTOMER-LOCALE-5B` | PR881 nguồn/CI/artefact/release/runtime đã kiểm | PRCI48656848492/mainCI48665348183 đủ4job; deploy48665624099/runtimead6bccf3;474PNG hiện hành+96PNG lịch sử phân biệt;12native local không thay signed production | DEPLOYED; AC7_SIGNED_LIVE_OPEN_IN_STEP6 |
 | 5c / `OFFLINE-PWA-CONTINUITY-5C` | PR882 đã phát hành; trang thông báo public đã kiểm; luồng mất mạng production bị tắt | PRCI48770825445/mainCI48779674694 SUCCESS4/4; deploy48779736077/runtime318c29a9;474PNG hiện hành+96lịch sử; public3hash/notice6PNG; native11checkpoint chỉlocalhost | DEPLOYED; NOTICE_UI_PASS; FULL_OFFLINE_BLOCKED_FLAG_FALSE; NOT_FULLY_ACCEPTED |
-| 6 / Release/live | Đối chiếu từng mục còn mở với bản hiện hành; gồm5b AC7 signed list/detail/dialog, giới hạnPWA và nghi vấn `/legal?lang=en` có tiêu đềVI | Ghi riêng SHA merge/deploy/runtime, source, services, artifact và giao diện; chức năng bị khóa hoặc chưa chạy ghi rõ chưa kiểm; không dùng fixture/hash thay signedLIVE | OPEN; 5B_AC7_MANDATORY; PUBLIC_LOCALE_RECHECK_REQUIRED |
-| 6a / `PUBLIC-LEGAL-PRIVACY-LOCALE-6A` | Legal/privacyEN/ZH đã tái hiệnVI ở56mẫu;đã ghép đúngproposal2deltaapp.py,không sửa nội dung pháp lý | BASE33P9F→42P0F;Node32/Py65/DocumentConvert33đạt;nativefacade24view/6checkpoint/keyboard/6PNG,0error/overflow;CI/release/publicLIVEcònmở | LOCAL_GATES_PASS; NOT_RELEASED; FULL_STEP6_OPEN |
+| 6 / Release/live | Đối chiếu từng mục còn mở;5b AC7 signed list/detail/dialog, giới hạnPWA, copy và độ rõ chữ của trang công khai vẫn mở | Giữ từng cấp source/CI/merge/deploy/runtime/đầu ra; lỗi publiclocale đã sửa trong6A không chạy lại khi nguồn không đổi | OPEN; 5B_AC7_MANDATORY; PUBLIC_COPY_READABILITY_OPEN |
+| 6a / `PUBLIC-LEGAL-PRIVACY-LOCALE-6A` | Đã phát hành đúng2dòng chọnngônngữ,không sửa nội dung pháp lý | PR884/PRCI48812412292+mainCI48822330815 SUCCESS4/4/deploy48822659044/runtimea61b;REALpublic84view7checkpoint6PNG/15hash;receipt7625229949 | DEPLOYED; SCOPED_PUBLIC_LOCALE_LIVE_PASS; MAIN_CI_PASS |
+| 6b / `PUBLIC-LEGAL-PRIVACY-CLARITY-6B` | Bốn nguồn exactproposal đã sửa cục bộ;chỉ một thông báo trung thựcVI/EN/ZH | current21Node/3Py;leaf6JS/6Py;old5A5B8Node/15Py;native84view/48node16px/12.352–14.396:1,12controlcase/36sample/6PNGđạt;đủ172/172command,20corrective1971testPASS;aggregateSHA1a665264;Issue689/7642157237exact;scope/hygieneđãrà | LOCAL_GATES_PASS; PREPUSH_METADATA_PROVENANCE_OPEN; NOT_RELEASED; NO_6B_DEPLOY |
 | 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
 | 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
 
@@ -170,7 +184,9 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 - [x] 5c PR882/PRCI/mainCI/Webdeploy/runtime và trang thông báo public có bằng chứng riêng.
 - [ ] 5c luồng mất mạng production: đang bị tắt; cần quyết định riêng về ENV/phạm vi nghiệm thu, không suy từ quyền sửa UI.
 - [ ] 5b AC7 list/detail/dialog có đăng nhập production, giữ ở bước6.
-- [ ] 6A hai trang thông tin công khai nhận đúng ngôn ngữ,được phát hành và kiểm publicLIVE;không tự đóng nội dung pháp lý/copy còn mở.
+- [x] 6A hai trang nhận đúng ngôn ngữ, đã phát hành và kiểm84publicview/7checkpoint/6PNG; không đóng copy/pháp lý.
+- [x] 6A mainCI48822330815 sau merge thu đủ4jobSUCCESS; không dùng PRCI/LIVE thay thế.
+- [ ] 6B câu chữ và độ dễ đọc của hai trang, theo số đo/spec riêng trước BUILD.
 - [ ] Rà giao diện VI/EN/ZH toàn phạm vi cuối; tên riêng được giữ.
 - [ ] Motion trên bản hiện hành được đo, sửa nếu có lỗi và nghiệm thu.
 - [ ] Checklist gốc/local/GitHub đã đối chiếu từng mục với bằng chứng.

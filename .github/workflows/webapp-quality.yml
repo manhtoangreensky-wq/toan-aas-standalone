@@ -87,6 +87,10 @@ jobs:
         run: |
           node --test tests/public-legal-privacy-locale-6a-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_public_legal_privacy_route_locale_6a.py tests/test_public_legal_privacy_locale_6a_historical.py
+      - name: Public legal and privacy clarity regressions
+        run: |
+          node --test tests/legal-privacy-clarity-6b.test.mjs tests/public-legal-privacy-clarity-6b-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_legal_privacy_locale_contracts.py tests/test_public_legal_privacy_clarity_6b_historical.py
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

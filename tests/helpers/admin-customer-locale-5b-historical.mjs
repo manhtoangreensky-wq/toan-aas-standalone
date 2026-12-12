@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { offlinePwaContinuity5cHistoricalSource } from "./offline-pwa-continuity-5c-historical.mjs";
+import { publicLegalPrivacyClarity6bHistoricalSource } from "./public-legal-privacy-clarity-6b-historical.mjs";
 import { publicLegalPrivacyLocale6aHistoricalSource } from "./public-legal-privacy-locale-6a-historical.mjs";
 
 const FAIL = "Unreviewed Admin customer locale 5b";
@@ -87,6 +88,7 @@ function hasActiveSignal(source, file) {
 export function adminCustomerLocale5bHistoricalSource(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
+  source = publicLegalPrivacyClarity6bHistoricalSource(source, file);
   source = publicLegalPrivacyLocale6aHistoricalSource(source, file);
   source = offlinePwaContinuity5cHistoricalSource(source, file);
   if (!RECORDS_BY_FILE.has(file) || source.length === 0) return source;

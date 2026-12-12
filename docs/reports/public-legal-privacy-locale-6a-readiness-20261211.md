@@ -7,7 +7,23 @@ BASE_SHA=1901dcc52fd028ab9b21942dce86a30e4088c237
 APPLICATION_REFERENCE=318c29a9115217ad5db4c8ff7db5ef3cb6940a39
 BRANCH=codex/public-legal-privacy-locale-6a
 HEAD_SHA=source commit recorded by reports/migration/preflight.json webapp.revision.checkout_sha
-STATUS=BLOCKED_PENDING_RELEASE_GATES; LOCAL_GATES=PASS
+STATUS=DEPLOYED_SCOPED_PUBLIC_LOCALE_LIVE; POSTMERGE_MAIN_CI=PASS
+
+## Phát hành đã xác minh — 11/12/2026
+
+PR884 hợp nhất16:12:36Z; merge/runtime
+`a61bffa647d860b4ee28444ef491a49872e2db48`, cây mã
+`77fc52110df3f1c620100d5274384773826e12c5` khớp bản tested95792d36.
+PRCI48812412292 đủ4job;18trang không lỗi/456ca đạt,474PNG hiện hành
+giải mã,96PNG lịch sử tách riêng. Webdeploy48822659044 SUCCESS.
+SSH15hash nguồn/clean/health/3services đạt. REALpublic84/84view,
+7/7checkpoint/6PNG giải mã;0lỗi ngoài dự kiến/tràn ngang.
+PublicLIVEreportSHA
+`c30dc6aebc4e5eb3e9d30b90dada9c6a70217628bd1a66a0b13e466e02ddfa73`.
+Receipt chuẩn Issue689/comment7625229949 và PR884body.
+MainCI48822330815 đã SUCCESS4/4, thu kết quả cuối đúngmerge. Không coi scopedlocaleLIVE là fullcopy,
+contrast,pháp lý,signed/offline hoặc toàn bộ goal đã đạt. Phần trước
+phát hành dưới đây là lịch sử, không làm mất các giới hạn đó.
 
 ## Điều đã sửa trong nguồn ứng viên
 
@@ -93,7 +109,8 @@ vàhashnewtest,khôngxóalịchsửRootspecfailures.
 - [x] Operatingdocs/initialcomparison/Tester nguồn cập nhật đầy đủ.
 - [x] Metadata286identities/4rowsđolại;32PASS/1WindowsPOSIXdeselected.
 - [ ] Provenance exactHEAD được đo và verify sau clean source commit.
-- [ ] Một PR6A;CI/artefact/merge/Webdeploy/runtime/publicLIVE riêng.
+- [x] Một PR6A;PRCI/artefact/merge/Webdeploy/runtime/publiclocaleLIVE riêng.
+- [x] MainCI48822330815 sau merge SUCCESS4/4; đã thu terminal riêng.
 
 FILES_CHANGED=1appfile2deltas;scopedtest/history/CItooling/docs
 BASELINE_FAILURES=8routecases+missingbranchcomparator
@@ -104,11 +121,12 @@ PROVIDER_CALLS=0
 WALLET_MUTATIONS=0
 PRODUCTION_DATA_WRITES=0
 ENV_MUTATIONS=0
-DEPLOY=NO
-LIVE_PASS=NOT_TESTED_AFTER_FIX
+DEPLOY=SUCCESS48822659044
+RUNTIME_SHA=a61bffa647d860b4ee28444ef491a49872e2db48
+LIVE_PASS=PUBLIC_LEGAL_PRIVACY_LOCALE_ONLY;84views7checkpoints6PNG
 PUSH_GATE=READY_AFTER_CHANGED_CONTENT_SECRET_AND_EXACT_HEAD_PROVENANCE_VERIFY
 TESTER_PROJECT_STATUS=READY_LOCAL; RELEASE_CASE_OPEN
 AUDIT_SOURCE=reports/audit/public-legal-privacy-locale-6a-provenance-20261211.json
-BLOCKERS=finalsecret/provenance/CI/release/livegatesopen
+BLOCKERS=NONE_FOR_SCOPED6A;globalcopy/legal/contrast/5c/5bsigned/motionremainopen
 WHOLE_GOAL_COMPLETE=false
 LESSON_CANDIDATE=NONE

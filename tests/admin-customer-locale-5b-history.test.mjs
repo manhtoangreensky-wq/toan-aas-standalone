@@ -9,6 +9,7 @@ import {
   ADMIN_CUSTOMER_DIRECTORY_FILE, INTEGRATION_FILE, PORTAL_FILE, adminCustomerLocale5bHistoricalSource,
 } from "./helpers/admin-customer-locale-5b-historical.mjs";
 import { authLifecycle4abcHistoricalSource } from "./helpers/auth-lifecycle-4abc-historical.mjs";
+import { publicLegalPrivacyClarity6bHistoricalSource } from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/admin-customer-locale-5b-history.json", import.meta.url), "utf8").replace(/\r\n/g, "\n"));
@@ -25,7 +26,7 @@ const lf = (s) => s.replace(/\r\n/g, "\n");
 const crlf = (s) => lf(s).replace(/\n/g, "\r\n");
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 const gitBase = (f) => lf(execFileSync("git", ["show", `${BASE_SHA}:${f}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }));
-const readCur = (f) => lf(fs.readFileSync(path.join(ROOT, f), "utf8"));
+const readCur = (f) => lf(publicLegalPrivacyClarity6bHistoricalSource(fs.readFileSync(path.join(ROOT, f), "utf8"), f));
 
 const byFile = new Map(TARGET_FILES.map((f) => [f, []]));
 for (const rec of fixture.records) if (byFile.has(rec.file)) byFile.get(rec.file).push(rec);
