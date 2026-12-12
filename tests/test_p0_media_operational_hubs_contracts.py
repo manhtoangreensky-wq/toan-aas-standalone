@@ -13,9 +13,11 @@ UI route/control -> actual API -> canonical backend -> isolated DB/file state ->
 
 from __future__ import annotations
 
+import asyncio
 import importlib
 from io import BytesIO
 from pathlib import Path
+import threading
 import uuid
 
 from fastapi.testclient import TestClient
@@ -230,3 +232,64 @@ def test_behavioral_free_tool_representative_behavior_e2e(tmp_path: Path, monkey
         assert len(data["categories"]) > 0
         assert data["boundaries"]["execution"] == "web_native_static_prompt_gallery"
         assert data["boundaries"]["provider_called"] is False
+
+
+def _start_blocked_startup_writer(tmp_path, monkeypatch):
+    """Configure an isolated TestClient with a blocking startup writer step."""
+    client = vto.make_client(tmp_path, monkeypatch)
+    application = importlib.import_module("app")
+    database = importlib.import_module("copyfast_db")
+    acquired, release = threading.Event(), threading.Event()
+
+    def startup_writer():
+        with database.transaction():
+            acquired.set()
+            assert release.wait(5)
+
+    monkeypatch.setattr(
+        application, "STARTUP_RECONCILIATION_STEPS", [("fixture_writer", startup_writer)]
+    )
+    return client, acquired, release
+
+
+def test_media_fixture_login_waits_for_pending_startup_writer(tmp_path, monkeypatch):
+    client, acquired, release = _start_blocked_startup_writer(tmp_path, monkeypatch)
+    releasing = threading.Timer(1.0, release.set)
+    try:
+        with client:
+            assert acquired.wait(2)
+            releasing.start()
+            csrf = vto.register_and_login(client, "fixture-startup-test@example.invalid")
+            assert csrf
+            assert client.app.state.copyfast_startup_reconciliation["status"] == "completed"
+            assert client.app.state.copyfast_startup_reconciliation["failed_steps"] == []
+    finally:
+        release.set()
+        releasing.cancel()
+
+
+def test_media_auth_stays_fail_closed_while_startup_writer_holds_lock(tmp_path, monkeypatch):
+    client, acquired, release = _start_blocked_startup_writer(tmp_path, monkeypatch)
+
+    async def finish_fixture_startup():
+        await asyncio.wait_for(
+            asyncio.shield(client.app.state.copyfast_startup_reconciliation_task), timeout=5
+        )
+
+    with client:
+        try:
+            assert acquired.wait(2)
+            response = client.post(
+                "/api/v1/auth/register",
+                json={"email": "fakeemail@example.invalid", "password": "fakepassword", "display_name": "Fake Owner"},
+            )
+            assert response.status_code == 503
+            body = response.json()
+            detail = body.get("detail")
+            error_code = body.get("error_code") or (
+                detail.get("error_code") if isinstance(detail, dict) else None
+            )
+            assert error_code == "AUTH_THROTTLE_UNAVAILABLE"
+        finally:
+            release.set()
+            client.portal.call(finish_fixture_startup)

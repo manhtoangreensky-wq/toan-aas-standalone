@@ -32,13 +32,13 @@ NEW_KEYS = (
 FIRST_PAINT_TITLES = {
     "/admin/jobs": {"vi": "Công việc · TOAN AAS", "en": "Jobs · TOAN AAS", "zh": "任务 · TOAN AAS"},
     "/admin/jobs/failed": {"vi": "Công việc thất bại · TOAN AAS", "en": "Failed jobs · TOAN AAS", "zh": "失败任务 · TOAN AAS"},
-    "/admin/job-recovery-guide": {"vi": "Hướng dẫn xử lý Job-Lock · TOAN AAS", "en": "Job-Lock Recovery Guide · TOAN AAS", "zh": "任务锁恢复指南 · TOAN AAS"},
+    "/admin/job-recovery-guide": {"vi": "Hướng dẫn khôi phục công việc · TOAN AAS", "en": "Job-Lock Recovery Guide · TOAN AAS", "zh": "任务锁恢复指南 · TOAN AAS"},
     "/admin/providers": {"vi": "Nhà cung cấp & chi phí · TOAN AAS", "en": "Providers & cost · TOAN AAS", "zh": "服务商与成本 · TOAN AAS"},
     "/admin/provider-cost": {"vi": "Chi phí nhà cung cấp · TOAN AAS", "en": "Provider cost · TOAN AAS", "zh": "服务商成本 · TOAN AAS"},
-    "/admin/workers": {"vi": "Workers · TOAN AAS", "en": "Workers · TOAN AAS", "zh": "工作进程 · TOAN AAS"},
+    "/admin/workers": {"vi": "Xử lý công việc · TOAN AAS", "en": "Workers · TOAN AAS", "zh": "工作进程 · TOAN AAS"},
     "/admin/features": {"vi": "Sẵn sàng tính năng · TOAN AAS", "en": "Feature readiness · TOAN AAS", "zh": "功能就绪状态 · TOAN AAS"},
     "/admin/freezes": {"vi": "Bảo trì & đóng băng · TOAN AAS", "en": "Maintenance & freeze · TOAN AAS", "zh": "维护与冻结 · TOAN AAS"},
-    "/admin/runtime": {"vi": "Runtime · TOAN AAS", "en": "Runtime · TOAN AAS", "zh": "运行时 · TOAN AAS"},
+    "/admin/runtime": {"vi": "Tình trạng hệ thống · TOAN AAS", "en": "Runtime · TOAN AAS", "zh": "运行时 · TOAN AAS"},
 }
 
 

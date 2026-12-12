@@ -42,7 +42,7 @@ def test_chat_first_paint_uses_reviewed_title_and_allowlisted_locale(route, loca
 def test_chat_shell_compatibility_sentinels_keep_actual_legacy_behavior(locale):
     # /chat/new is allowed as a compatibility shell, not a UUID detail.
     title, payload, lang, _ = _shell("/chat/new", locale)
-    assert title == {"vi": "TOAN AAS Workspace", "en": "TOAN AAS Workspace", "zh": "TOAN AAS 工作台"}[locale]
+    assert title == {"vi": "Không gian làm việc · TOAN AAS", "en": "TOAN AAS Workspace", "zh": "TOAN AAS 工作台"}[locale]
     assert payload["title"] == title and payload["path"] == "/chat/new"
     assert lang == {"vi": "vi", "en": "en", "zh": "zh-CN"}[locale]
     # Invalid IDs remain rejected by the actual existing route policy.

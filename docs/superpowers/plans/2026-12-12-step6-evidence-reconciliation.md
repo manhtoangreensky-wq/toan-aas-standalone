@@ -1,0 +1,91 @@
+# Bước 6C — đối chiếu phần còn mở, 12/12/2026
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+Mục tiêu: tiếp tục checklist ngày 03/12, không tạo tiêu chuẩn hoàn thành
+mới và không chạy lại các batch đã nghiệm thu khi nguồn không đổi.
+Repo `manhtoangreensky-wq/toan-aas-standalone`, Issue #689,
+BASE `fb60c059c42465a2a4f0cc065ad0b70c26697e64`,
+nhánh `codex/step6-live-reconciliation-6c`.
+
+Note: chia plan chi tiết ra thành từng spec kèm kết quả cần đạt để qua
+spec khác; spec đơn giản độc lập có thể chạy song song, spec phức tạp
+chạy tuần tự. Antigravity chỉ trả đề xuất trong gói riêng; Codex tích
+hợp và kiểm tuần tự. Không đăng nhập lại hoặc đổi cài đặt CLI.
+
+## Các mốc được giữ nguyên
+
+- 07B2 / PR875, 2b3 / PR876, 2c / PR877, 3abc / PR878 và
+  4abc / PR879 đã phát hành. Không giao lại các bản sửa này.
+- 5a / PR880 đã xử lý năm lỗi đo được, gồm vùng cuộn thừa RA5A-03.
+  Không còn coi nghi vấn ảnh 07B1 là lỗi hiện hành chưa chẩn đoán.
+- 5b / PR881 đã phát hành; riêng AC7 sau đăng nhập vẫn mở.
+- 5c / PR882 đã phát hành thông báo mất mạng; không đồng nghĩa
+  toàn bộ chức năng dùng khi mất mạng đã bật trên production.
+- 6A / PR884 và 6B / PR885 đã đóng đúng phạm vi công khai.
+  Receipt 6B: Issue #689 comment `7644973813`; runtime đúng BASE.
+  Không dùng 6B để đóng phần tài khoản hoặc toàn bộ goal.
+
+## Ma trận bằng chứng còn thiếu trước motion
+
+| ID | Phần còn mở | Bằng chứng đã giữ | Bước tiếp theo đúng phạm vi |
+|---|---|---|---|
+| C01 | Voice05A đủ 108 trạng thái / 36 ảnh | Local đầy đủ; bản thật mới 0 tệp | Tách natural LIVE khỏi trạng thái tệp giả trong RAM; không upload hoặc nhận hai loại là một |
+| C02 | Voice detail / nhãn / mobile | Local 12 tổ hợp; production chưa có hồ sơ phù hợp | Cần hồ sơ có sẵn và ít nhất hai lời thoại; bổ sung đúng 701px, không tạo dữ liệu production |
+| C03 | Voice validation / lane EN/ZH | Đã phát hành; local 12 tổ hợp | Chỉ kiểm các nhánh chưa có bằng chứng; locale thật của phiên, không dùng query để giả locale |
+| C04 | Voice action feedback | 13 nhánh handler; native chỉ một phần | Gom các thao tác còn thiếu vào DB QA tạm, không ghi production |
+| C05 | Cue delayed read / route-session race | Null/throw/finally đã đạt | Antigravity chuẩn bị kiểm browser cô lập cho phản hồi muộn; không sửa khi chưa tái hiện |
+| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | 4abc đã đóng lát hẹp | Lập delta của expiry/401/session/route/order chưa có bằng chứng; giữ keyboard/hydration đã đạt |
+| C07 | Grouped signed/product LIVE | Music/generic bundle đã phát hành | Ánh xạ từng AC sang read-only LIVE hoặc QA tương tác; không suy rộng từ hash hoặc redirect |
+| C08 | Admin5b AC7 | Merge/CI/deploy đã đạt | List có dữ liệu → detail → mở/focus/đóng dialog, không submit; không thu dữ liệu khách |
+| C09 | Responsive / contrast / accessibility rộng | Năm finding 5a đã đóng | Chỉ đo surface/state còn thiếu ở 320/375/390/414/768/1024/1440; PNG không thay full AX |
+| C10 | Thiết bị thật / Safari / screen reader | Chưa có bằng chứng tương ứng | Dùng thiết bị/công cụ thực có; nếu không có ghi NOT_TESTED, không nhận emulation là thiết bị thật |
+| C11 | PWA production offline | Thông báo public đạt; flag đã đo false | Giữ giới hạn; không bật ENV, bỏ guard hay giả worker để đóng gate |
+| C12 | Rà VI/EN/ZH cuối | Các namespace đã phát hành được giữ | Theo caller và trạng thái hiển thị, không sửa bằng grep mù; 6C1 bên dưới là một lỗi nguồn cụ thể |
+| C13 | Music nghi vấn | Chưa tái hiện `state.song` / membership / failed label | Chỉ mở sửa khi chứng minh đúng caller/runtime; không coi nghi vấn là lỗi |
+| C14 | Đối chiếu toàn bộ AC gốc | R217-11 isolated456 và R217-12 scoped đã có closure | Nối receipt/disposition; giữ Bot/SubDub/provider/wallet/PayOS ngoài phạm vi |
+
+Nguồn: checklist ngày03/12; các release report Voice05A, Voice detail,
+Voice form/action; Tester5a/5b/5c; R217-01/02/03/11/12 và R218 master.
+Các báo cáo trước phát hành giữ lịch sử RED/NOT_DEPLOYED; mốc release
+mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở BUILD cũ.
+
+## Hàng đợi thực hiện
+
+| SPEC_ID | Kết quả chính | Dependency | Trạng thái / điều kiện mở khóa |
+|---|---|---|---|
+| `SHELL-METADATA-NATURAL-COPY-6C1` | Tiêu đề/mô tả ban đầu tự nhiên, đúng VI/EN/ZH | 6B giữ nguyên | LOCAL476PY+5NODE_PASS;28file590case0fail;TesterNO_P0P1P2;provenance/pháthànhmở |
+| `STEP6-ISOLATED-DELTA` | Bộ kiểm riêng cho C04/C05/C06 còn thiếu | Inventory AC chính xác | PREPARATION; chưa giao sửa ứng dụng |
+| `STEP6-SIGNED-READONLY` | C02/C03/C07/C08 đúng phiên và dữ liệu sẵn có | Phiên có quyền, đúng locale, dữ liệu hiện hữu | BLOCKED_SESSION: Chrome chuyển về login ở lần kiểm hiện hành |
+| `STEP6-FINAL-LOCALE-AX` | C09/C10/C12/C14 có evidence/disposition từng mục | Các delta được kiểm | OPEN; không tick gộp |
+| `MOTION-7A` | Tái hiện rồi khóa navigation/focus/scroll | Bước6 được hòa giải | LAST; chưa BUILD |
+| `MOTION-7B` | Trace/frames/CLS/LCP/INP có điều kiện đo | 7a | LAST; chưa BUILD |
+
+## Checklist batch 6C
+
+- [x] Đối chiếu BASE với GitHub main và đúng Issue689 ngày12/12.
+- [x] Giữ 6B đã nghiệm thu và mười YAML Owner ngoài staging.
+- [x] Phân biệt release đã đóng với coverage rộng còn mở.
+- [x] Xác định nguồn metadata được `render_portal` đưa thật vào
+  `<title>`, bootstrap title và `<meta name="description">`.
+- [x] 6C1: source worker đúng90leaf+oneSet;RED407F20P→current427P,
+  gate cuối476Python/5Node đạt;wholeAST/BASEplusone-literal đạt.
+- [x] 6C1: consumer có exact amendments;corehistory/6B
+  history/wholeHTML21/partition6đạt;28file590case0fail,18resumecommandexit0.
+  Initialtimeoutkhôngcótổngcommand,khônggọifull172PASS.
+- [ ] C04/C05/C06: có delta inventory đủ chi tiết để giao worker.
+- [ ] Signed LIVE và các giới hạn C01–C14 có bằng chứng/disposition thật.
+- [ ] Báo cáo trước push, Tester, CI, merge, Web-only deploy và LIVE
+  được ghi riêng; chưa đủ thì không ghi goal hoàn thành.
+
+Testerproject `KIEM-THU/PHIEN-SHELL-METADATA-6C1-20261212.md` đã READY
+cho independent review. Expected-copy17selector:BASEvàbranch cùng
+133P22F/cùng22ID,NEW0trongnhóm;khôngsửa22yêucầucũđểnhậnxanh.
+
+## Giới hạn và bảo toàn
+
+Không sửa Bot/SubDub/route-engine/provider/wallet/PayOS/ENV/secrets,
+không ghi dữ liệu production, không gọi dịch vụ trả phí.
+Tám hồ sơ hậu phát hành 6B đang local sẽ đi cùng batch sau review;
+mười YAML Owner không stage, không sửa, không xóa.
+`MERGED != DEPLOYED != LIVE`; UI/source proof không thay signed LIVE.

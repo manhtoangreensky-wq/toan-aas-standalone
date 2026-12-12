@@ -1,10 +1,37 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Ứng viên 6B — đã kiểm giao diện cục bộ, chưa phát hành 12/12/2026
+## 6C1 — bản cục bộ đang kiểm, chưa phát hành 12/12/2026
 
-Bản đang phục vụ khách vẫn là6A/runtime`a61bffa6` bên dưới. 6B không
+Ứng viên6C1 chỉ làm tự nhiên90giá trị tiêu đề/mô tả HTML ban đầu
+và thêm một tên chung vào bộ nhận diện tiêu đề của trình duyệt.
+Không đổi chức năng,đường dẫn,quyền,API,dữ liệu,tính tiền hoặc motion.
+Mốc production đã xác minh gần nhất của phiên vẫn là6B bên dưới;
+không dùng câu “đã có trên web” cho6C1 khi chưa deploy/LIVE.
+
+Current427case đã đạt sauRED407fail/20pass;gate cuối gồm476Python
+(427current+5history+44control) và5Node đều đạt. Comparator toàn HTML
+ba suite cũ21case đạt;CIpartition6/6đạt. Một JSONbootstrap lặp trong
+comment HTML bất hoạt cũng đổi title khi renderer thay placeholder;
+testexpected chỉ cập nhật đúng vùng này,không sửa template hay bỏ
+byte khỏi comparator.
+
+Rà17selector rộng:BASEvàbranch đều133pass/22fail,cùng22ID,
+không có lỗi mới trong nhóm này;không gọi đây làfullPASS. Nhóm28file
+lịch sử đã có590caseđạt/0fail:240case từlượttimeoutvà350case của
+18commandchạytiếpđều exit0;khônggọilàfull172commandPASS.
+ReviewTesterđộclập khôngcóP0/P1/P2;cổngprovenance/CI/phát hành còn mở.
+Chưa đo lại số liệu/tài khoản/dữ liệu production vì ngoài phạm vi.
+Biên bản: `docs/reports/shell-metadata-natural-copy-6c1-readiness-20261212.md`.
+
+## Bản đang chạy sau 6B — 12/12/2026
+
+PR885 đã phát hành tại `fb60c059c42465a2a4f0cc065ad0b70c26697e64`.
+PR CI48919656731 và main CI48925312719 đều đạt4/4; Web-only deploy
+48930582292 thành công. Sau kiểm LIVE, VPS HEAD,5hash nguồn vật lý,
+6tài nguyên công khai, Web/nginx vàhealthJSON vẫn khớp bản phát hành.
+6B không
 đổi quyền truy cập hai trang `/legal` và `/privacy`,không tự tạo điều
-khoản hoặc chính sách mới. Ứng viên chỉ giữ tiêu đề/phần giới thiệu
+khoản hoặc chính sách mới. Bản hiện hành chỉ giữ tiêu đề/phần giới thiệu
 và một thông báo trung thực: nội dung chính thức chưa được công bố
 tại đây. Câu cố định có đủ VI/EN/ZH,không dịch nội dung do khách nhập.
 
@@ -22,12 +49,18 @@ Bot/engine/provider/ví/PayOS/ENV hoặc dữ liệu production.
 Current21Node/3Python và các leaf/hook lịch sử đã đạt. Hồi quy rộng
 đã khép172/172command qua152lệnh đạtngay và20lệnh sửađầu vào lịch
 sử,kiểm lại1971testđạt;không đổi giá trị chuẩn cũ hoặc câuUIkhác.
-Chỉ sau metadata/provenance,CI,merge,deploy và kiểm tên miền thật
-mới cập nhật mốc vận hành;không gọi localPASS là đãlênweb.
+Metadata/provenance,CI,merge,deploy và kiểm tên miền thật
+đã được kiểm riêng,không dùng localPASS để suy đãlênweb.
+Trên tên miền thật:84/84khung nhìn ởbảyđộrộng,7/7checkpoint và
+6/6assethash đạt;phépđonotice riêng24/24view/48node đạt16px,
+24/26px,12.352–14.396:1,0unknown/lỗi. SáuPNGnotice đãgiảimã/
+đốichiếuhash/mởxemđủVI/EN/ZH;24contextvàbrowserđãđóng.
+Hai nhómLIVE khôngcộngthành108caduynhất. Nội dung chính sách
+chính thức vẫn chưa công bố;6B chỉ nghiệm thu cách hiển thị.
 Bằng chứng chi tiết:
-`docs/reports/public-legal-privacy-clarity-6b-readiness-20261212.md`.
+`docs/reports/public-legal-privacy-clarity-6b-release-20261212.md`.
 
-## Bản đang chạy sau 6A — 11/12/2026
+## Mốc phát hành 6A — lịch sử ngày 11/12/2026
 
 PR884 đã hợp nhất lúc23:12:36 giờ Việt Nam thành
 `a61bffa647d860b4ee28444ef491a49872e2db48`; Webdeploy48822659044 thành
@@ -38,7 +71,7 @@ PRCI48812412292 vàmainCI48822330815 đềuSUCCESS4job,đãthu riêng.
 Biên nhận chuẩn ởIssue689/comment7625229949 vàPR884.
 
 Đây chỉ là sửa truyền ngôn ngữ. Câu kỹ thuật/nội dung pháp lý/độ rõ chữ
-chưa được6Asửa;ứng viên6B được mô tả riêng ở trên,không bịa chính sách.
+chưa được6Asửa;6B đã xử lý phần hiển thị ở trên,không bịa chính sách.
 Full5c offline và5b signed vẫn mở. Các mốc “ứng viên6A” dưới đây là
 lịch sử trước phát hành, không thay bản đang chạy đã ghi ở trên.
 

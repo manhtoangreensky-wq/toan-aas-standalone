@@ -3,10 +3,11 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 TESTER_PROJECT_ID=PUBLIC-LEGAL-PRIVACY-CLARITY-6B-20261212
-STATUS=READY_LOCAL_GATES_PASS_RELEASE_OPEN; NOT_RELEASE_ACCEPTED
+STATUS=ACCEPTED_SCOPED_ANONYMOUS_PUBLIC_LIVE; WHOLE_GOAL_OPEN
 PRODUCT=TOAN_AAS_STANDALONE_WEBAPP
 BASE_SHA=a61bffa647d860b4ee28444ef491a49872e2db48
-HEAD_SHA=a61bffa647d860b4ee28444ef491a49872e2db48; LOCAL_CHANGES_NOT_COMMITTED
+HEAD_SHA=40a761ac82a0d6b494a71c0af27c147f7a612592
+RUNTIME_SHA=fb60c059c42465a2a4f0cc065ad0b70c26697e64
 BRANCH=codex/public-legal-privacy-clarity-6b
 TRACKING_ISSUE=standalone689
 SPEC_COMMENT=7635441581
@@ -38,13 +39,16 @@ hoặc lời khẳng định chưa có bằng chứng. Không tự soạn chính
 |6B-READABILITY|48textsampleđangkếtnối,16px,strong24px/p26px,contrast≥4.5,0unknown|R2Aexit0;48/48node đạt;16px;24/26px;12.352–14.396:1;0unknown|PASS_LOCAL|
 |6B-WIDTHS|84view/7width320/375/390/414/768/1024/1440 không tràn|R2A84/84view đạt,0overflow/lỗi ngoài dự kiến;6PNGdecode/hash và ảnhVI đã mở|PASS_LOCAL|
 |6B-CONTROL-STYLE|12casefixturetổnghợp giữ computedstyles/nonzerosamples|R2A12/12case,36sample khớp;fixture tổng hợp không có mạng,không phải signedLIVE|PASS_LOCAL_SYNTHETIC_ONLY|
-|6B-RELEASE|ExactHEADCI/artefact/merge/deploy/runtime/publicoutput|Chưacommit/push/PR|OPEN|
+|6B-LIVE-GENERAL|Hai trang công khai thật,bảywidth,VI/EN/ZH,sáng/tối|84/84view,7/7checkpoint,6/6assethash,6PNGdecoded;0unexpected|PASS_PUBLIC_LIVE_SCOPED|
+|6B-LIVE-NOTICE|Đúngcopy/description/mộtcard/notice;24view/48node|24/24view,48/48node16px/LH24&26px,contrast12.352–14.396:1,0unknown;6PNGdecoded/hash/mởđủ|PASS_PUBLIC_LIVE_SCOPED|
+|6B-RELEASE|ExactHEADCI/artefact/merge/deploy/runtime/publicoutput|PR885;PRCI48919656731/mainCI48925312719 SUCCESS4/4;570PNG/456record;deploy48930582292/runtimefb60c059;postLIVE5source6asset/healthđạt|PASS_SCOPED_RELEASE|
 
 ## Môi trường và nguồn chứng cứ
 
 Current và historicaltest dùngNodehiệncó vàPythonQA3.14.5,pytest9.1.1;
-CIchuẩnPython3.11vẫn phải kiểm riêng. Không nới cổng để bỏ khác biệt
-phiên bản. Tất cả dữ liệu test tổng hợp,không token/dữliệukhách.
+CIchuẩnPython3.11đãđạtởPR/mainđúngrevision. Không nới cổng để bỏ
+khác biệtphiênbản. Dữliệutesttổnghợp;PUBLICLIVEkhôngđăngnhập/
+khôngđọcauthbody/cookie,dùngGET-only;khôngtoken/dữliệukhách.
 
 - `public-clarity6b-current-red-r1/report.json`
 - `public-clarity6b-current-green-r1/report.json`
@@ -99,13 +103,19 @@ Không xóa/sửa các record/pin/assertion lịch sử;khôngthayđổiapp.py,
 auth/API/bridge/integration/Bot/engine/provider/ví/PayOS/ENV/data.
 PWAflagfalsevà5bAC7signedLIVEgiữmở ở checklistmẹ;motion7a→7bcuối.
 
-Đã hoàn tất localgate;không cònworker/QAprocess. Phần metadata/
-secret/stageddiff/provenanceCI/merge/deploy/publicoutput cònmở,
-không dùng phiênTester này làm bằng chứng đãlênweb.
+Cácgate6Bđãkhépđếnđầuracôngkhaithật. Báocáopháthành:
+`docs/reports/public-legal-privacy-clarity-6b-release-20261212.md`.
+GeneralLIVEreportSHA46ccbcf7;noticeLIVEreportSHA4091fcfb;toolR2SHA77c31777;
+postLIVEruntime/source/publicassetreportSHAe1183aa4. Hai nhómLIVE
+khácphạmvi,khôngcộngthành108caduynhất;smokekhôngcộngvàofull.
+LivereadabilityR1bịloạitrướcrundoerrorreceiptstartup;R2chỉ2hunk,
+phépđo/guardgiữbytes,441dòng;invalidCLIexpectedFAILvàsmoke/fullPASS.
+Đãđóng24context/browser,mọiworkerterminal;khôngsửaứngdụngthêm.
+Hồsơhậupháthànhlocalđicùngbatchkếtiếp,khôngsửađổispecđóngbăng.
 
 PROVIDER_CALLS=0
 WALLET_MUTATIONS=0
 PRODUCTION_DATA_WRITES=0
-DEPLOY=NO_FOR_6B
-LIVE_PASS=NOT_TESTED_FOR_6B
+DEPLOY=SUCCESS_48930582292_WEBONLY
+LIVE_PASS=ANONYMOUS_PUBLIC_LEGAL_PRIVACY_NOTICE_ONLY
 WHOLE_GOAL_COMPLETE=false

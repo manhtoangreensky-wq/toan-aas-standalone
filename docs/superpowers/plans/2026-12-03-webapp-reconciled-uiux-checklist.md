@@ -47,7 +47,20 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
-Mốc phát hành 6A ngày 11/12/2026: PR884 đã hợp nhất lúc16:12:36Z,
+Mốc hiện hành6B ngày12/12/2026: PR885 merged/runtime
+`fb60c059c42465a2a4f0cc065ad0b70c26697e64`;PRCI48919656731 và
+mainCI48925312719 SUCCESS4/4;Web-onlydeploy48930582292 SUCCESS.
+SauLIVE,VPS5physicalsource/6publicasset/services/healthđúngrelease.
+GeneralPUBLICLIVE84view/7checkpoint/6asset đạt;noticePUBLICLIVE
+24view/48node16px/LH24&26px/contrast12.352–14.396:1,0unknown/lỗi,
+6PNGnoticegiảimã/hash/mởđủ. Hai nhómkhácphạmvi,khôngcộngtrùng.
+Biên bản: `docs/reports/public-legal-privacy-clarity-6b-release-20261212.md`;
+Issue689/comment7644973813đãđọclạinguyênvăn,PR885đủ4checkboxpháthành.
+6B chỉ đóng copy/readability hai trang;văn bản pháp lý chưa công bố.
+5bAC7signed,giới hạnPWA/groupedLIVE vàkiểmcuốitoànngônngữ cònmở
+trướcmotion7a→7b. Không coi6B làhoànthànhtoànbộgoal.
+
+Mốc lịch sử phát hành6A ngày11/12/2026: PR884 đã hợp nhất lúc16:12:36Z,
 runtime `a61bffa647d860b4ee28444ef491a49872e2db48`. PRCI48812412292
 SUCCESS4/4; Webdeploy48822659044 SUCCESS. SSH xác nhận cây mã và15hash
 nguồn khớp, health hợp lệ, ba dịch vụ active. Kiểm trên tên miền thật:
@@ -55,9 +68,8 @@ nguồn khớp, health hợp lệ, ba dịch vụ active. Kiểm trên tên mi�
 hoặc tràn ngang. Receipt chuẩn: Issue689/comment7625229949 và PR884body.
 MainCI48822330815 đã SUCCESS4/4, thu kết quả cuối lúc23:57:17 giờ Việt Nam.
 6A chỉ đóng lỗi truyền ngôn ngữ public, không đóng copy/pháp lý/contrast.
-Tại mốc phát hành6A,6B chưa sửa ứng dụng. Đến12/12,ứng viên6B đã
-đạt kiểm hiện hành/trình duyệt cục bộ;hồi quy và phát hành còn mở
-theo hàng6b bên dưới. Các đoạn trước phát hành là lịch sử,không thay
+Tại mốc phát hành6A,6B chưa sửa ứng dụng;6B nayđãkhépnhưmốc
+hiệnhànhởtrên. Các đoạn trước phát hành là lịch sử,không thay
 thế mốc đang phục vụ khách.
 
 Phụ lục6A11/12/2026: PR883 tài liệu đã merge lúc14:07:59Z thành
@@ -104,7 +116,7 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 1f / `VOICE-STUDIO-LANE-NATURAL-COPY-06E` | Hai mô tả chọn giọng còn nhắc máy chủ, đã tái hiện trênWeb | Exact2rowVI/EN/ZH;12renderer/native12đạt;PR862/runtimedbfb7b6f;VIproduction4sángtốidesktopmobilegiữ3href/order | DEPLOYED; SCOPED_LIVE; EN_ZH_SIGNED_LIVE_OPEN |
 | 1f1 / `VOICE-STUDIO-LANE-READABILITY-06E1` | Native sáng1280: ba thẻ nền trắng nhưng chữ sáng, mô tả10px |3ruleCSScụcbộ;PR862CI4job/474PNGđạt/runtime dbfb;VIproduction4tổhợpcontrast12,35/13,90;12px;input16mobile;focusoutline | DEPLOYED; SCOPED_LIVE |
 | 2a / Music product | Bốn khóa `action.waiting`, `report.reason`, `form.guardedNote`, `field.tier.help` đã phát hànhPR857 | Giữ lý do/lựa chọn/quyền/báogiá/xácnhận;3locale renderer+VI nativeđạt,khôngdùnglocalEN/ZHthayLIVE | DEPLOYED; SCOPED_LIVE |
-| 2b / Music planning/SFX | Kicker/legend/selected cần tự nhiên hơn;bodySuffixVÀresult.noteđangẩn | Capsule04/12đãtrả4finding;khôngunhide/thêmgiớihạn/khôngtrừXuđểgiảvisiblefix;đọcform/herođúngluồngtrướcBUILD | PREPARATION_REVIEWED; NOT_INTEGRATED |
+| 2b / Music planning/SFX | Hàng chuẩn bị04/12 đã được các batch07B2/2b3/2c tiếp nhận;bodySuffixVÀresult.noteẩnđượcgiữnguyên | PR875/876/877 vàreceipt tươngứngởdưới;khôngunhide hoặcgiao lại cácbản sửacopyđãpháthành | SUPERSEDED_BY_RELEASED_07B2_2B3_2C; BROAD_SIGNED_COVERAGE_SEPARATE |
 | 2b1 / `MUSIC-PLANNING-CUE-READABILITY-07B1` | Nhãn chọn mẫu nhỏ/nhạt đã sửa và phát hành |PR867/CI47504682424/474PNG;runtime3cbb/deploy47508562821;local24tổhợp/120cue,VIproduction8/8/40cue12px/40selection/8keyboardđạt;source/assets/PIDkhớp;Issue689/comment7431224773readback15346chars | DEPLOYED; ACCEPTED_SCOPED_VI_LIVE |
 | 2b2 / `MUSIC-PLANNING-NATURAL-COPY-07B2` | 14hànglegend/help/result/SFX;CTA/Mởlộ đã thấy lại trênwebVI390 |PR875(`4fe305fc`);CI48144290288/48178754671(4/4,570PNG)/Deploy48205651709;VPS/public`portal-i18n.js`SHA`275af8a7...`khớp;native24/24+6/6đạt;Issue689/7551893272 | DEPLOYED; ACCEPTED_LIVE_BUNDLE_20261209 |
 | 2b3 / Music/SFX fixed result copy | SourceWebresultVI vẫn cócue sheet/receipt/timeline/preview/asset |PR876(`282d00e4`);CI48322105578/48331039398(4/4,570PNG)/Deploy48340015755;VPS/public`copyfast_music_media.py`SHA`2172956f...`khớp;native24/24+8/8compose;Issue689/7556773884 | DEPLOYED; ACCEPTED_LIVE_BUNDLE_20261209 |
@@ -118,9 +130,10 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 5a / Responsive + accessibility | Năm điểm thực đo đã phát hành trong `portal-theme.css` (`R218-5A`) | PR880; CI48558056630/48566846644 đủ4job; deploy48576311700; VPS HEADbf23f517, CSS7b97d5dc và3dịch vụactive đối chiếu lại; Issue689/comment7590606129 có570PNG/native/live scoped | DEPLOYED; SCOPED_LIVE_20261210 |
 | 5b / `ADMIN-CUSTOMER-LOCALE-5B` | PR881 nguồn/CI/artefact/release/runtime đã kiểm | PRCI48656848492/mainCI48665348183 đủ4job; deploy48665624099/runtimead6bccf3;474PNG hiện hành+96PNG lịch sử phân biệt;12native local không thay signed production | DEPLOYED; AC7_SIGNED_LIVE_OPEN_IN_STEP6 |
 | 5c / `OFFLINE-PWA-CONTINUITY-5C` | PR882 đã phát hành; trang thông báo public đã kiểm; luồng mất mạng production bị tắt | PRCI48770825445/mainCI48779674694 SUCCESS4/4; deploy48779736077/runtime318c29a9;474PNG hiện hành+96lịch sử; public3hash/notice6PNG; native11checkpoint chỉlocalhost | DEPLOYED; NOTICE_UI_PASS; FULL_OFFLINE_BLOCKED_FLAG_FALSE; NOT_FULLY_ACCEPTED |
-| 6 / Release/live | Đối chiếu từng mục còn mở;5b AC7 signed list/detail/dialog, giới hạnPWA, copy và độ rõ chữ của trang công khai vẫn mở | Giữ từng cấp source/CI/merge/deploy/runtime/đầu ra; lỗi publiclocale đã sửa trong6A không chạy lại khi nguồn không đổi | OPEN; 5B_AC7_MANDATORY; PUBLIC_COPY_READABILITY_OPEN |
+| 6 / Release/live | Đối chiếu từng mục còn mở;5b AC7 signed list/detail/dialog,giới hạnPWA/groupedLIVE vàràtoànngônngữ vẫn mở;6A/6Bpublic đãkhépđúngphạmvi | Giữ từng cấp source/CI/merge/deploy/runtime/đầu ra;khôngchạylại6A/6Bkhinguồnkhôngđổi | OPEN; 5B_AC7_MANDATORY; GROUPED_SIGNED_AND_OFFLINE_LIMITS_OPEN |
 | 6a / `PUBLIC-LEGAL-PRIVACY-LOCALE-6A` | Đã phát hành đúng2dòng chọnngônngữ,không sửa nội dung pháp lý | PR884/PRCI48812412292+mainCI48822330815 SUCCESS4/4/deploy48822659044/runtimea61b;REALpublic84view7checkpoint6PNG/15hash;receipt7625229949 | DEPLOYED; SCOPED_PUBLIC_LOCALE_LIVE_PASS; MAIN_CI_PASS |
-| 6b / `PUBLIC-LEGAL-PRIVACY-CLARITY-6B` | Bốn nguồn exactproposal đã sửa cục bộ;chỉ một thông báo trung thựcVI/EN/ZH | current21Node/3Py;leaf6JS/6Py;old5A5B8Node/15Py;native84view/48node16px/12.352–14.396:1,12controlcase/36sample/6PNGđạt;đủ172/172command,20corrective1971testPASS;aggregateSHA1a665264;Issue689/7642157237exact;scope/hygieneđãrà | LOCAL_GATES_PASS; PREPUSH_METADATA_PROVENANCE_OPEN; NOT_RELEASED; NO_6B_DEPLOY |
+| 6b / `PUBLIC-LEGAL-PRIVACY-CLARITY-6B` | Bốn nguồn exactproposal đãpháthành;chỉ một thông báo trung thựcVI/EN/ZH | PR885/PRCI48919656731/mainCI48925312719 SUCCESS4/4;570PNG/456record;deploy48930582292/runtimefb60c059;local172command/1971corrective/native84/48;PUBLIC84general+24notice/48node16px/12.352–14.396:1/6PNG;postLIVE5source6asset/healthđạt | ACCEPTED_SCOPED_ANONYMOUS_PUBLIC_LIVE; LEGAL_TEXT_UNPUBLISHED; WHOLE_GOAL_OPEN |
+| 6c1 / `SHELL-METADATA-NATURAL-COPY-6C1` |90metadata leaf tự nhiên vàonegenericSet literal từAntigravity;khôngđổi logic/route/auth|RED407F20P→current427P;final476Py/5Node;HTML21/partition6;17selectorBASEvàbranch133P22F/cùng22ID/NEW0;28file590case0fail/18resumeexit0;TesterNO_P0P1P2|LOCAL_TARGETED_PASS; PROVENANCE_AND_RELEASE_OPEN; WHOLE_GOAL_OPEN|
 | 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
 | 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
 
@@ -129,8 +142,10 @@ khi mount; membership của `shellNav.sfxCueSheet` chưa được chứng minh;
 không sửa chỉ vì tìm thấy literal. `failed_no_charge`/`failedNoCharge`
 là nghi vấn riêng, chưa có lỗi runtime xác nhận.
 
-ẢnhLIVE07B1 có dấu hiệu hai vùng cuộn dọc cạnh phải; giữ ở5a để đo
-scrollcontainers trước khi kết luận, không coi là lỗi mới do rulecue.
+Nghi vấn hai vùng cuộn dọc trên ảnhLIVE07B1 đã được5a/RA5A-03 đo và
+xử lý: `htmlScrollH===vh`, `rightScrolls<=1`, phát hànhPR880.
+Không giao lại lỗi này khi chưa tái hiện mới; coverage signed từng
+surface khác vẫn được ghi riêng, không suy rộng từ phép đo đã đạt.
 Một phép đo quá sớm sau đổi theme có mismatch chưa rõ nguyên nhân;
 không tắt hiệu ứng để nhậnPASS. Phép đo trạng thái sẵn sàng đạt, còn
 navigation/motion trong7a/7b phải được kiểm riêng đúng thứ tự cuối.
@@ -178,15 +193,15 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 - [ ] VoiceStudio06 accepted.
 - [ ] VoiceStudio06B nhãn/focus trang chi tiết đúng từng form; không ID trùng.
 - [ ] VoiceStudio06C ô nhập chi tiết trên điện thoại đủ 16px, không đổi desktop.
-- [ ] Music accepted theo các nhóm đã xác nhận.
-- [ ] Generic accepted theo ba nhóm phụ thuộc.
+- [x] Music07B1/07B2/2b3/2c đã phát hành đúng các bundle/receipt trên; không thay toàn bộ signed product coverage.
+- [x] Generic3abc ba nhóm đã phát hành quaPR878, có evidence riêng; không thay toàn bộ W3/functionality coverage.
 - [ ] Auth/lifecycle/responsive/accessibility/offline accepted theo checklist gốc.
 - [x] 5c PR882/PRCI/mainCI/Webdeploy/runtime và trang thông báo public có bằng chứng riêng.
 - [ ] 5c luồng mất mạng production: đang bị tắt; cần quyết định riêng về ENV/phạm vi nghiệm thu, không suy từ quyền sửa UI.
 - [ ] 5b AC7 list/detail/dialog có đăng nhập production, giữ ở bước6.
 - [x] 6A hai trang nhận đúng ngôn ngữ, đã phát hành và kiểm84publicview/7checkpoint/6PNG; không đóng copy/pháp lý.
 - [x] 6A mainCI48822330815 sau merge thu đủ4jobSUCCESS; không dùng PRCI/LIVE thay thế.
-- [ ] 6B câu chữ và độ dễ đọc của hai trang, theo số đo/spec riêng trước BUILD.
+- [x] 6B câu chữ/độdễđọchai trang:PR885/runtimefb60c059,CI/deploy/publicLIVE24view48node6PNG vànguồncuốikhớp;khôngtựxuấtbảnchínhsách.
 - [ ] Rà giao diện VI/EN/ZH toàn phạm vi cuối; tên riêng được giữ.
 - [ ] Motion trên bản hiện hành được đo, sửa nếu có lỗi và nghiệm thu.
 - [ ] Checklist gốc/local/GitHub đã đối chiếu từng mục với bằng chứng.
@@ -194,3 +209,9 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 `WHOLE_GOAL_COMPLETE=false`. Bản plan không phải xác nhận mọi chức năng
 đã hoạt động. Kết nối Web với nguồn chuẩn chỉ kiểm ở phía Web trong
 phạm vi hiện tại; các sửa Bot/engine/SubDub được giữ ở luồng riêng.
+
+Phụ lục6C12/12: ma trận14nhóm còn thiếu và thứ tự kiểm nằm tại
+`2026-12-12-step6-evidence-reconciliation.md` cùng thư mục.
+Đây là bảng delta/evidence, không thay checklist gốc. Chrome hiện hữu
+đã chuyển vềlogin; không nhận signedLIVE từ phiên chưa đăng nhập,
+không tự đăng nhập lại/đổi locale hoặc tạo dữ liệu production.

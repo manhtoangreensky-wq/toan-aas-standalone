@@ -174,15 +174,15 @@ def test_onboarding_first_paint_is_route_and_locale_specific() -> None:
     expected = {
         "vi": {
             "title": "Bắt đầu với TOAN AAS",
-            "description": "Bắt đầu với Workspace Web độc lập hoặc liên kết Telegram bằng mã một lần an toàn khi cần dữ liệu canonical do Bot xác minh.",
+            "description": "Bắt đầu sử dụng TOAN AAS. Bạn có thể liên kết Telegram khi cần.",
         },
         "en": {
             "title": "Get started with TOAN AAS",
-            "description": "Start with an independent Web Workspace or securely link Telegram with a one-time code when Bot-verified canonical data is needed.",
+            "description": "Get started with TOAN AAS. You can link Telegram when needed.",
         },
         "zh": {
             "title": "开始使用 TOAN AAS",
-            "description": "先独立使用 Web 工作台；仅在需要 Bot 验证的权威数据时，使用一次性代码安全关联 Telegram。",
+            "description": "开始使用 TOAN AAS。您可以在需要时关联 Telegram。",
         },
     }
 

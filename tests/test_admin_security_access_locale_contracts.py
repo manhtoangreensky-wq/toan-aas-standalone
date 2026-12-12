@@ -48,8 +48,8 @@ def test_security_access_fixed_copy_uses_reviewed_locale_catalogue() -> None:
     assert "ADMIN_SECURITY_ACCESS_POSTURE_BOUNDARIES" in portal
     for forbidden in ("fetch(", "/internal/", "localStorage", "sessionStorage", "data-portal-action", "<button"):
         assert forbidden.lower() not in renderer.lower()
-    assert '"/admin/security": {"vi": "Security Posture · TOAN AAS", "en": "Security Posture · TOAN AAS", "zh": "安全态势 · TOAN AAS"}' in pages
-    assert '"/admin/access": {"vi": "Access Posture · TOAN AAS", "en": "Access Posture · TOAN AAS", "zh": "访问态势 · TOAN AAS"}' in pages
+    assert '"/admin/security": {"vi": "Tình trạng bảo mật · TOAN AAS", "en": "Security Posture · TOAN AAS", "zh": "安全态势 · TOAN AAS"}' in pages
+    assert '"/admin/access": {"vi": "Quyền truy cập · TOAN AAS", "en": "Access Posture · TOAN AAS", "zh": "访问态势 · TOAN AAS"}' in pages
     assert 'if (path === "/admin/security") return adminSecurityAccessText("route.securityTitle", fallback);' in page_titles
     assert 'if (path === "/admin/access") return adminSecurityAccessText("route.accessTitle", fallback);' in page_titles
     assert 'if (path === "/admin/security") return adminSecurityAccessText("route.securityDescription", fallback);' in page_descriptions

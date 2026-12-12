@@ -1,12 +1,17 @@
-# 6B — sẵn sàng cục bộ, chưa phát hành — 12/12/2026
+# 6B — đã phát hành, nghiệm thu phạm vi công khai — 12/12/2026
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
-TASK=PUBLIC-LEGAL-PRIVACY-CLARITY-6B; LOCAL_GATES_FINAL_SCOPE_METADATA_PASS_SOURCE_PROVENANCE_PENDING
+TASK=PUBLIC-LEGAL-PRIVACY-CLARITY-6B; ACCEPTED_SCOPED_ANONYMOUS_PUBLIC_LIVE
 BASE_SHA=a61bffa647d860b4ee28444ef491a49872e2db48
-HEAD_SHA=a61bffa647d860b4ee28444ef491a49872e2db48; LOCAL_CHANGES_NOT_COMMITTED
-DEPLOY=NO_FOR_6B; LIVE_PASS=NOT_TESTED_FOR_6B
-WHOLE_GOAL_COMPLETE=false; PUSH_GATE=NOT_READY
+HEAD_SHA=40a761ac82a0d6b494a71c0af27c147f7a612592
+RUNTIME_SHA=fb60c059c42465a2a4f0cc065ad0b70c26697e64
+DEPLOY=SUCCESS_48930582292_WEBONLY; LIVE_PASS=PUBLIC_LEGAL_PRIVACY_NOTICE_ONLY
+WHOLE_GOAL_COMPLETE=false; PUSH_GATE=DELIVERED_PR885_POSTRELEASE_LEDGER_LOCAL
+
+Biên bản phát hành và toàn bộ hash LIVE hiện hành:
+`docs/reports/public-legal-privacy-clarity-6b-release-20261212.md`.
+Các kết quả local bên dưới được giữ nguyên, không chạy lại sau phát hành.
 
 ## Kết quả và ranh giới
 
@@ -47,6 +52,12 @@ motion/PWA/shell,deployworkflow hoặc Bot/engine/provider/ví/PayOS.
 |Testerđolường|286identity;8rowđượcđolạibằngLFbyte/hash;khôngđổischema/semantics|
 |MetadataRED→GREEN|Nhómcuối39PASS/1FAIL/1deselecteddođolườngcũ;chỉcasefailchạylại1PASS|
 |Windowsgiớihạn|32TesterPASS;1POSIXchmoddeselected;LinuxCIvẫnbắtbuộc|
+|PR/mainCI|48919656731/48925312719 đềuSUCCESS4/4 đúngHEAD tươngứng|
+|ArtefactPR|2ZIPdigest/CRC/JSON;570PNGdecoded,474current/96historical;456/456recordđạt|
+|Web-onlydeploy/runtime|48930582292SUCCESS;VPSfb60c059,5physicalsource/6publicassetkhớp|
+|PublicLIVEtổngquát|84/84view,7/7checkpoint,6/6assethash;0unexpected|
+|PublicLIVEnotice|24/24view,48/48node16px/LH24–26px;contrast12.352–14.396:1;0unknown|
+|Ảnh/cleanupLIVE|6noticePNGdecoded/hash/mởđủ;24contextvàbrowserđóng|
 
 Không dùng sourceleaf lịch sử cho current6B hoặcnative. Control
 fixture là dữ liệu tổng hợp không mạng,không phải signedproduction.
@@ -90,6 +101,7 @@ chưacôngbố,fixture/log/APIresponse/login/ENV/token/dữ liệu khách.
 |Landing|7641891376|39cb5130b6cd34d1799fab206f7463b1e6ff582b4f1a553d68b875962b089653;exact2385ký tự|
 |Tiếnđộdirect/media|7639519472|3aa6e131daecac59a0105c9047c83d8ef61a9e61c58b42a799c6372625e44157;exact2540ký tự|
 |Khép172command/1971test|7642157237|513a24c90a21fd168874a71d690b7ea2d89486febb0a9f5f766f06336fbf7d77;exact5582ký tự|
+|Nghiệmthu6Bpháthành/publicLIVE|7644973813|c4575dbd99a9d238129efcc118665a08412bf3bd52c9ab4b4621681656a62dd1;exactreadback;PR885đủ4checkbox|
 
 Các payload đã công bố giữ nguyên,không chỉnh lại trạng thái ban
 đầu trong spec đóng băng để giả lịch sử. Canonicalstate/báo cáo này
@@ -97,7 +109,7 @@ phản ánh checkpoint mới;chi tiết vận hành máy/IDlịch lưu riêng tr
 continuationgitignore,khôngstage. Lịch chờ QA được xóa sau khi mọi
 QAterminalđã thu,không restartworker/test đãxong.
 
-## Cổng còn thiếu trước phát hành
+## Cổng đã khép trong phạm vi 6B
 
 - [x] Current/historical/partition/native đầy đủ bằng chứng.
 - [x] Đủ172command,và20commandlỗi kiểm lại1.971PASS;REDgiữ.
@@ -107,22 +119,24 @@ QAterminalđã thu,không restartworker/test đãxong.
 - [x] Metadata cuối286identity/8rowvàbuild/cache7/7đạt.
 - [x] Allowlist56tệp,19protectedpathgiữ;10YAMLOwnerloạikhỏigói.
 - [x] SecretgatephầnthêmPASS;0machine-localpathtrongpayload.
-- [ ] Stageddiffkhớpđúng56allowlistedfile,trướctạosourcecommit.
-- [ ] Sourcecommit sạch vàWeb-onlyprovenance exactHEAD đãverify.
-- [ ] Một draftPR6B,CIexactHEAD vàartefact đủ/đãđọc.
-- [ ] Merge,Web-onlydeploy,runtime/source/health/publicLIVE.
+- [x] Stageddiffkhớpđúng56allowlistedfile,trướctạosourcecommit.
+- [x] Sourcecommit3a09c95f vàevidenceHEAD40a761ac đãverify.
+- [x] PR885,CIexactHEAD vàartefact đủ/đãđọc/570PNGdecoded.
+- [x] Mergefb60c059,mainCI4/4,Web-onlydeploy48930582292.
+- [x] Runtime/source/health vàPUBLICLIVE84general+24noticeđãchứngminhriêng.
 
 MườiYAMLOwner khôngstage/xóa;támledger6Ađãcó được giữ đi cùng.
 Khôngstage `_giao-viec`,rawmodelmetadata/log/ảnh/QA/tmp. Bảnkhách
-vẫn6A/runtimea61b;không nhận 6Bđãpháthành từlocalPASS.
+đã6B/runtimefb60c059;hồsơhậupháthànhlocalđi cùngbatchkếtiếpnhư6A,
+khôngmởPRứngdụngmớichỉđểghilạimốc. Spec/phụlụcđóngbănggiữbytes.
 5bAC7signed/PWAflagfalse vàmotion7a→7bcuối vẫn mở.
 
 FILES_CHANGED=4app+current/history/reader/CItests+docs;preserve8ledger6A/exclude10OwnerYAML
-TESTS=172commandPASS;20corrective1971testPASS;native84view48nodesPASS
+TESTS=172commandPASS;20corrective1971testPASS;native84view48nodesPASS;PR_MAIN_CI4of4;PUBLIC84general24noticePASS
 BASELINE_FAILURES=Intended6B_RED8Node3Python;oldcatalogueREDpreserved
 BRANCH_FAILURES=0incompletedcurrent/history/presentation/nativegates
-NEW_FAILURES=0incompletedcomparable172commandgates;CI/releaseNOT_RUN
+NEW_FAILURES=0incompletedcomparable6Bgates;CI_release_publicLIVE_COMPLETE
 PROTECTED_COMPARATORS=19pathdiff0;unchangedpins/fixtures/assertions/currentUI
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;ENV_MUTATIONS=0;PRODUCTION_DATA_WRITES=0
-BLOCKERS=Allowlist_staging_sourcecommit_exactHEAD_Web_provenance_and_release_gates_open
+BLOCKERS=NONE_FOR_SCOPED6B;WHOLE_GOAL_REMAINS_OPEN
 LESSON_CANDIDATE=NONE

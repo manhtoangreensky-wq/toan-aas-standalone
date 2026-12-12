@@ -15,6 +15,7 @@ BASE = "a589008be5d7be371789551ffc11e750db46270b"
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 from copyfast_pages import render_portal
+from tests.helpers.shell_metadata_6c1_controls import expected_shell_control_html_6c1
 
 COPY = {
     "/documents/pdf-to-images": {
@@ -66,4 +67,4 @@ def test_document_conversion_metadata_does_not_change_other_route_first_response
             old = module.render_portal(route, interface_locale=locale)
             current = render_portal(route, interface_locale=locale)
             assert current.status_code == old.status_code
-            assert current.body == old.body, (route, locale)
+            assert current.body == expected_shell_control_html_6c1(old.body, route, locale), (route, locale)

@@ -114,16 +114,16 @@ def test_delivery_lists_localize_fixed_copy_and_keep_canonical_records_escaped()
 def test_delivery_first_paint_is_route_and_locale_specific() -> None:
     expected = {
         "vi": {
-            "/jobs": ("Trung tâm tác vụ · TOAN AAS", "Theo dõi các tác vụ thuộc phiên hiện tại; không hiển thị kết quả giả khi chưa có bàn giao hợp lệ."),
-            "/assets": ("Thư viện tài sản · TOAN AAS", "Tệp hoàn tất chỉ xuất hiện sau khi Core Bridge xác minh quyền sở hữu và cung cấp URL ký tạm thời."),
+            "/jobs": ("Trung tâm tác vụ · TOAN AAS", "Theo dõi tiến độ công việc và xem kết quả khi đã hoàn tất."),
+            "/assets": ("Thư viện tài sản · TOAN AAS", "Xem và tải các tệp đã hoàn tất thuộc tài khoản của bạn."),
         },
         "en": {
-            "/jobs": ("Job Center · TOAN AAS", "Track jobs owned by the current session; do not show a fake output before valid delivery is available."),
-            "/assets": ("Asset library · TOAN AAS", "Completed files appear only after Core Bridge verifies ownership and supplies a temporary signed URL."),
+            "/jobs": ("Job Center · TOAN AAS", "Track work progress and view results when complete."),
+            "/assets": ("Asset library · TOAN AAS", "View and download completed files belonging to your account."),
         },
         "zh": {
-            "/jobs": ("任务中心 · TOAN AAS", "跟踪当前会话拥有的任务；在有效交付可用前不会显示虚假的输出。"),
-            "/assets": ("资源库 · TOAN AAS", "只有在 Core Bridge 验证所有权并提供临时签名 URL 后，完成的文件才会显示。"),
+            "/jobs": ("任务中心 · TOAN AAS", "跟踪工作进度，并在完成后查看结果。"),
+            "/assets": ("资源库 · TOAN AAS", "查看并下载属于您账户的已完成文件。"),
         },
     }
 

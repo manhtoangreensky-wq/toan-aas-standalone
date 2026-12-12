@@ -1,13 +1,36 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## 6B — đối chiếu ứng viên cục bộ ngày12/12/2026
+## 6C1 — đối chiếu nguồn, ứng viên chưa phát hành 12/12/2026
+
+Nguồn gốc cụ thể là bảng `_PORTAL_SHELL_COPY`,
+`_PORTAL_SHELL_TITLES`,`_PORTAL_SHELL_DESCRIPTIONS`,hai hàm metadata
+và `displayPageTitle` tại BASEfb60c059. Không bịa danh sách tính năng
+hoặc coi chữ trong mã là bằng chứng chức năng production đã chạy.
+
+| Cơ chế/giá trị gốc đã đọc | Ứng viên6C1 đã kiểm | Giữ nguyên |
+|---|---|---|
+|“Runtime · TOAN AAS”,“Project Workspace · TOAN AAS”,mô tả có canonical/signed account|90leaf theo authority VI/EN/ZH;current427PASS,nguyên AST ngoài90leaf bằngBASE|Route/guard/payload/auth/API/DB/engine/provider/tiền|
+|Generic Set chỉ có“TOAN AAS”và“TOAN AAS Workspace”|Thêm đúng tên chung VI mới;actualfunction VM giữ tên trang riêng|Precedence/chữ ký/caller vàmọi byte bundle khác|
+|Whole-source/history giữ pin các bản cũ|Fixture55block riêng,Node5/Py5,6BNode6/Py6;pin/assertion cũ giữ|Không đổi golden theo workingtree hoặc dùng inverse làmcurrentproof|
+|Whole HTML sentinel dùng defaulttitle/description cũ|Forward expected đúng3node vàcommentbootstrapxác định;44unit/21legacyPASS|Không normalize/loại node/giảm route haylocale|
+|Bộ kiểm rộng có yêu cầu cũ đã khác nguồn hiện hành|ArchiveBASEvàbranch cùng133P22F/cùng22ID;NEW_FAILURES0 của17selector|Không tự sửa22case hoặcnguồn ngoài90leaf để nhận xanh|
+
+Đây là đối chiếu delta với cơ chế gốc hữu hạn,không nhận toàn bộWebApp
+đã sạch locale/đủUIUX. Nhóm28file có590caseđạt/0fail,18command
+chạytiếpđều exit0;240caseđầu khôngcótổngkếtcommanddo timeout.
+Testerđộclập khôngcóP0/P1/P2;provenance,CI,merge,VPSvà
+LIVE6C1 còn mở;motion vẫn cuối. Tài liệu6B dưới đây là mốc phát hành
+đã có bằng chứng,không được thay bằng kết quả ứng viên này.
+
+## 6B — đối chiếu sau phát hành ngày12/12/2026
 
 Nguồn gốc đối chiếu là renderer `renderLegal`,khối
 `LEGAL_PRIVACY_MESSAGES`,sáu mô tả trang trong`copyfast_pages.py` tại
 BASE`a61bffa647d860b4ee28444ef491a49872e2db48`;không suy từ tênphiếu.
-Đây chưa phải hành vi đã phát hành. Runtimekhách vẫn ở mốc6A dưới.
+PR885/runtime`fb60c059` đã phát hành quaWeb-onlydeploy48930582292;
+PRCI48919656731/mainCI48925312719 đều4/4đạt. Mốc6A bên dưới là lịch sử.
 
-| Cơ chế trước6B | Ứng viên6B đã đo | Ranh giới giữ nguyên |
+| Cơ chế trước6B | Bản6B đã phát hành và đo | Ranh giới giữ nguyên |
 |---|---|---|
 |Hai trang có tiêu đề,giới thiệu,ba khung thông tin và một thông báo chưa có nội dung chính thức|Giữ tiêu đề/giới thiệu,một card/thông báo;không còn panel/action dư;21Node/3Python đạt sauRED|Không tự soạn chính sách,ngày hiệu lực hay cam kết bảo mật/hoàn tiền|
 |17key`legalPrivacy.*`mỗi ngôn ngữ,10keyhàng không còn cần|Giữ7key/mỗi ngôn ngữ,thay5giá trị được giữ;30keyhàng được bỏ đúngrecord đãpin|VI/EN/ZH giữ keyset cân bằng,nội dung khách không đổi|
@@ -17,19 +40,23 @@ BASE`a61bffa647d860b4ee28444ef491a49872e2db48`;không suy từ tênphiếu.
 Tài liệu gốc mô tả “khung hiển thị” và các chi tiết triển khai không
 còn phù hợp với câu chữ khách cần đọc.6B chỉ thu gọn và làm rõ phần
 hiển thị,không biến thông báo chưa xuất bản thành tài liệu pháp lý.
-CI/phát hành/publicLIVE6B vẫn mở;không đóng5bAC7,PWA hoặcmotion.
+PublicLIVE tổng quát84view/7checkpoint/6asset vànotice24view/48node
+đã đạt riêng;48node16px/24–26px/12.352–14.396:1,0unknown/lỗi,
+6PNGnoticegiảimã/hash/mởđủ. CuốilượtVPS5nguồn/6publicasset,
+dịchvụvàhealthđúngrelease. Không nhận đây là văn bản pháp lý chính
+thức;không đóng5bAC7,PWA hoặcmotion.
 Biên bản:
-`docs/reports/public-legal-privacy-clarity-6b-readiness-20261212.md`.
+`docs/reports/public-legal-privacy-clarity-6b-release-20261212.md`.
 
 ## Đối chiếu sau phát hành 6A
 
 Lỗi bỏlang trong hai route công khai đã được sửa bằng đúng hai dòng
 chọn ngôn ngữ,không đổi dữ liệu/quyền/API. PR884/runtimea61b,PRCI4job,
 deploy48822659044 vàpublic84view/7checkpoint/6PNGđãxácminh;mainCI
-48822330815 cũngSUCCESS4job. ReceiptIssue689/comment7625229949 là mốc hiện hành.
+48822330815 cũngSUCCESS4job. ReceiptIssue689/comment7625229949 là mốc6A đã kiểm.
 Không dùng kết quả này để nhậnnội dung pháp lý/copy/contrast,signed
 production hoặcPWAoffline đã hoàn tất. “Ứng viên,chưa phát hành” ở các
-đoạn dưới là lịch sử;ứng viên6B và giới hạn được tách riêng ở trên.
+đoạn dưới là lịch sử;bản6B hiện hành và giới hạn được tách riêng ở trên.
 
 ## Hai trang thông tin công khai `6A` — ứng viên, chưa phát hành
 

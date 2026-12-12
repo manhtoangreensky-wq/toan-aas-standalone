@@ -1,0 +1,456 @@
+{
+  "spec_id": "SHELL-METADATA-NATURAL-COPY-6C1",
+  "base_sha": "fb60c059c42465a2a4f0cc065ad0b70c26697e64",
+  "files": {
+    "copyfast_pages.py": {
+      "before_lf_sha256": "d6d14b517d054a6b27fe1f9a369f3a5c2e22258d125d8f541b60f6b45f99e76b",
+      "after_lf_sha256": "a5d03412a4c72bb4df574b020a15c95e4f6ad7e3c08cf618b6c88192fd10fb38"
+    },
+    "static/portal/portal.js": {
+      "before_lf_sha256": "dc7eb001283c901ceb6556732f3794aa1539fea45788820c74e9bd47f7f74d5d",
+      "after_lf_sha256": "cef345cfe4932e914d8aa488e575475c546964ad63dbb6437ac1aab8e3663602"
+    }
+  },
+  "records": [
+    {
+      "id": "titles-01",
+      "file": "copyfast_pages.py",
+      "before": "        \"noscript\": \"Vui lòng bật JavaScript để dùng ứng dụng TOAN AAS.\",\n        \"workspace_title\": \"TOAN AAS Workspace\",\n    },",
+      "after": "        \"noscript\": \"Vui lòng bật JavaScript để dùng ứng dụng TOAN AAS.\",\n        \"workspace_title\": \"Không gian làm việc · TOAN AAS\",\n    },",
+      "before_sha256": "d87f1ffe30669d4e8bd045739a30c1daf32c17bea7b857fea799aa6dbaa04cbf",
+      "after_sha256": "35313faaa069ec7960224156cdbfa17ee3a7f8d1345da71cf167b7a6bcc3f670"
+    },
+    {
+      "id": "titles-02",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/customers\": {\"vi\": \"Khách hàng Web · TOAN AAS\", \"en\": \"Web Customers · TOAN AAS\", \"zh\": \"Web 客户 · TOAN AAS\"},",
+      "after": "    \"/admin/customers\": {\"vi\": \"Khách hàng · TOAN AAS\", \"en\": \"Web Customers · TOAN AAS\", \"zh\": \"Web 客户 · TOAN AAS\"},",
+      "before_sha256": "e7ccb8f821e7515a82d8a38b3bcdfc96317e19a63333a4a2e28eb8595d043a69",
+      "after_sha256": "88195424111e49344ddcf25aacd5676a0c985181dcb1c29a80bca9133ee00190"
+    },
+    {
+      "id": "titles-03",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/growth/postback-readiness\": {\"vi\": \"Postback Readiness · TOAN AAS\", \"en\": \"Postback Readiness · TOAN AAS\", \"zh\": \"回传准备 · TOAN AAS\"},",
+      "after": "    \"/admin/growth/postback-readiness\": {\"vi\": \"Theo dõi chuyển đổi · TOAN AAS\", \"en\": \"Postback Readiness · TOAN AAS\", \"zh\": \"回传准备 · TOAN AAS\"},",
+      "before_sha256": "decab96aa71934fddc4a85ffa18fe76c5178a55c3aff67b43e8bbeffebe64d7a",
+      "after_sha256": "2a794844979144c4460d20a02e291147d57da47312f9ae0eea640ca5a48b4e97"
+    },
+    {
+      "id": "titles-04",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/job-recovery-guide\": {\"vi\": \"Hướng dẫn xử lý Job-Lock · TOAN AAS\", \"en\": \"Job-Lock Recovery Guide · TOAN AAS\", \"zh\": \"任务锁恢复指南 · TOAN AAS\"},",
+      "after": "    \"/admin/job-recovery-guide\": {\"vi\": \"Hướng dẫn khôi phục công việc · TOAN AAS\", \"en\": \"Job-Lock Recovery Guide · TOAN AAS\", \"zh\": \"任务锁恢复指南 · TOAN AAS\"},",
+      "before_sha256": "ac33a92ab1fda624c55f3be6fc7cddcc44dfdf133d85b1831c19b6f26817720b",
+      "after_sha256": "47320d4d0dc1a5092cf0d53245bfc4df6636f3d1cf7da64093da0e69630a4752"
+    },
+    {
+      "id": "titles-05",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/workers\": {\"vi\": \"Workers · TOAN AAS\", \"en\": \"Workers · TOAN AAS\", \"zh\": \"工作进程 · TOAN AAS\"},",
+      "after": "    \"/admin/workers\": {\"vi\": \"Xử lý công việc · TOAN AAS\", \"en\": \"Workers · TOAN AAS\", \"zh\": \"工作进程 · TOAN AAS\"},",
+      "before_sha256": "6dd6b7c805262fa30e3131532612a1f4f9a720f042857c8fbd03528fc371e74e",
+      "after_sha256": "cbb1dd5ce217d79e7a0696e594bdfdbcf7727259a8c8fccb95c17b034150ee8e"
+    },
+    {
+      "id": "titles-06",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/runtime\": {\"vi\": \"Runtime · TOAN AAS\", \"en\": \"Runtime · TOAN AAS\", \"zh\": \"运行时 · TOAN AAS\"},",
+      "after": "    \"/admin/runtime\": {\"vi\": \"Tình trạng hệ thống · TOAN AAS\", \"en\": \"Runtime · TOAN AAS\", \"zh\": \"运行时 · TOAN AAS\"},",
+      "before_sha256": "ceb784757d3ec1740dcf64d06e7ddc6ca99132152e291e81b8e32e48d17b9f45",
+      "after_sha256": "1de3b607da7db34d8b0ac8cc8faa2f7d7b143a15c4ab622b7f39d2d23052d40f"
+    },
+    {
+      "id": "titles-07",
+      "file": "copyfast_pages.py",
+      "before": "    \"/app\": {\"vi\": \"TOAN AAS Workspace\", \"en\": \"TOAN AAS Workspace\", \"zh\": \"TOAN AAS 工作台\"},",
+      "after": "    \"/app\": {\"vi\": \"Không gian làm việc · TOAN AAS\", \"en\": \"TOAN AAS Workspace\", \"zh\": \"TOAN AAS 工作台\"},",
+      "before_sha256": "5cb52d9bf2f2321bb206d511af4ae289e871fc18ccfe05e04ddc18199bf556e0",
+      "after_sha256": "1b41d1707c81c5c511d6fefcfb39f625939449365d320e3156cca79b2c3c6d36"
+    },
+    {
+      "id": "titles-08",
+      "file": "copyfast_pages.py",
+      "before": "    \"/tools\": {\"vi\": \"Công cụ & models · TOAN AAS\", \"en\": \"Tools & models · TOAN AAS\", \"zh\": \"工具与模型 · TOAN AAS\"},",
+      "after": "    \"/tools\": {\"vi\": \"Công cụ · TOAN AAS\", \"en\": \"Tools & models · TOAN AAS\", \"zh\": \"工具与模型 · TOAN AAS\"},",
+      "before_sha256": "78abb87b85f77684c1b527e36e0eda1717a60fa35ca27b8dbbde7f10697dba0e",
+      "after_sha256": "33886fd217f61a879582693090199034f11cb1fc388faa3fdf0cef5a7f7feea6"
+    },
+    {
+      "id": "titles-09",
+      "file": "copyfast_pages.py",
+      "before": "    \"/growth/ai\": {\"vi\": \"Growth Review · TOAN AAS\", \"en\": \"Growth Review · TOAN AAS\", \"zh\": \"增长复盘 · TOAN AAS\"},",
+      "after": "    \"/growth/ai\": {\"vi\": \"Đánh giá tăng trưởng · TOAN AAS\", \"en\": \"Growth Review · TOAN AAS\", \"zh\": \"增长复盘 · TOAN AAS\"},",
+      "before_sha256": "52e0bd6feb84dba197c73aaa9e59e2c060169cb5ee12cf262d0916e79c7b75ed",
+      "after_sha256": "8fbcdc4038b4891f5430add1e204b3e85c10ad0d24f035ca8b14cd5fc09c684f"
+    },
+    {
+      "id": "titles-10",
+      "file": "copyfast_pages.py",
+      "before": "    \"/campaign/report\": {\"vi\": \"Báo cáo campaign · TOAN AAS\", \"en\": \"Campaign report · TOAN AAS\", \"zh\": \"活动报告 · TOAN AAS\"},",
+      "after": "    \"/campaign/report\": {\"vi\": \"Báo cáo chiến dịch · TOAN AAS\", \"en\": \"Campaign report · TOAN AAS\", \"zh\": \"活动报告 · TOAN AAS\"},",
+      "before_sha256": "6dd32aa351a898e6e5cde3302a6ff6227faa01515085e8feead55e36049add92",
+      "after_sha256": "feba613ffbc5e5cb1a80c2116cf3af1db80953e371d16bbe92a7f7066b35e914"
+    },
+    {
+      "id": "titles-11",
+      "file": "copyfast_pages.py",
+      "before": "    \"/features/content\": {\"vi\": \"Content & Chat · TOAN AAS\", \"en\": \"Content & Chat · TOAN AAS\", \"zh\": \"内容与对话 · TOAN AAS\"},",
+      "after": "    \"/features/content\": {\"vi\": \"Nội dung & trò chuyện · TOAN AAS\", \"en\": \"Content & Chat · TOAN AAS\", \"zh\": \"内容与对话 · TOAN AAS\"},",
+      "before_sha256": "c046d8b72c55effbec9e5cf11a1c3e892517287dce3ed18d623cfb848ff6206a",
+      "after_sha256": "09efeb5126988a1bc4a7c49b7851f1134b898bf0a2631e3fa8828e23bb304cef"
+    },
+    {
+      "id": "titles-12",
+      "file": "copyfast_pages.py",
+      "before": "    \"/features/image\": {\"vi\": \"Image Studio · TOAN AAS\", \"en\": \"Image Studio · TOAN AAS\", \"zh\": \"图像工作室 · TOAN AAS\"},",
+      "after": "    \"/features/image\": {\"vi\": \"Thiết kế ảnh · TOAN AAS\", \"en\": \"Image Studio · TOAN AAS\", \"zh\": \"图像工作室 · TOAN AAS\"},",
+      "before_sha256": "b89d2b7bb3ec6ac99acc5e118029c9814bca43eca0cf361d8951b580ff35a145",
+      "after_sha256": "e4e5ef65f58a77cb6f6de10efdb9546a2d7c009f55d297a9a9b624d0bc6ebc2a"
+    },
+    {
+      "id": "titles-13",
+      "file": "copyfast_pages.py",
+      "before": "    \"/features/video\": {\"vi\": \"Video Studio · TOAN AAS\", \"en\": \"Video Studio · TOAN AAS\", \"zh\": \"视频工作室 · TOAN AAS\"},",
+      "after": "    \"/features/video\": {\"vi\": \"Sáng tạo video · TOAN AAS\", \"en\": \"Video Studio · TOAN AAS\", \"zh\": \"视频工作室 · TOAN AAS\"},",
+      "before_sha256": "003338ce3c281df689b583ed3aed39a59622f3f593269a80f622e31b9441bdab",
+      "after_sha256": "ac0ef1b679d81638d39ab67cbc3fd8e8d3a1eccd5954a195d490944e3d6454f0"
+    },
+    {
+      "id": "titles-14",
+      "file": "copyfast_pages.py",
+      "before": "    \"/features/voice\": {\"vi\": \"Voice Studio · TOAN AAS\", \"en\": \"Voice Studio · TOAN AAS\", \"zh\": \"语音工作室 · TOAN AAS\"},",
+      "after": "    \"/features/voice\": {\"vi\": \"Giọng nói · TOAN AAS\", \"en\": \"Voice Studio · TOAN AAS\", \"zh\": \"语音工作室 · TOAN AAS\"},",
+      "before_sha256": "8dee71636000d3506c5e9cd8ad5c119301bc8b86a69f65bb71909602f8f73b3d",
+      "after_sha256": "959a5da1e06c20eb2a7ba78aadfa08358f2bc95c48f3c2c26f1e2ba1a6f814e1"
+    },
+    {
+      "id": "titles-15",
+      "file": "copyfast_pages.py",
+      "before": "    \"/features/music\": {\"vi\": \"Music & SFX · TOAN AAS\", \"en\": \"Music & SFX · TOAN AAS\", \"zh\": \"音乐与音效 · TOAN AAS\"},",
+      "after": "    \"/features/music\": {\"vi\": \"Âm nhạc & hiệu ứng · TOAN AAS\", \"en\": \"Music & SFX · TOAN AAS\", \"zh\": \"音乐与音效 · TOAN AAS\"},",
+      "before_sha256": "5f1077e5a9de16d2d045e7149251ecfe29db2331d868d37ecf369b6a04fa95bd",
+      "after_sha256": "c7934be6d577ee68d26dab1682c1c66015cf02fdcf4f4081bfa056fab470931e"
+    },
+    {
+      "id": "titles-16",
+      "file": "copyfast_pages.py",
+      "before": "    \"/features/documents\": {\"vi\": \"Documents & PDF · TOAN AAS\", \"en\": \"Documents & PDF · TOAN AAS\", \"zh\": \"文档与 PDF · TOAN AAS\"},",
+      "after": "    \"/features/documents\": {\"vi\": \"Tài liệu & PDF · TOAN AAS\", \"en\": \"Documents & PDF · TOAN AAS\", \"zh\": \"文档与 PDF · TOAN AAS\"},",
+      "before_sha256": "715f01d690802a372ddc756b95ad3e14410e51a30f23a8a8c6f09aa6103d3928",
+      "after_sha256": "925f329fd25b10e45b0c8f315e379097921d4bf136e342b830d02a2794520beb"
+    },
+    {
+      "id": "titles-17",
+      "file": "copyfast_pages.py",
+      "before": "    \"/music/sfx-library\": {\"vi\": \"Thư viện SFX · TOAN AAS\", \"en\": \"SFX Library · TOAN AAS\", \"zh\": \"音效库 · TOAN AAS\"},",
+      "after": "    \"/music/sfx-library\": {\"vi\": \"Thư viện hiệu ứng âm thanh · TOAN AAS\", \"en\": \"SFX Library · TOAN AAS\", \"zh\": \"音效库 · TOAN AAS\"},",
+      "before_sha256": "6bb024406bc7f70e771eaea789ccbb3fa380f583597dbc91d71aca3b1846a957",
+      "after_sha256": "b880b1f089ef115a3dfbbd4f6145bff95684b291ee4edbf0b6c70ce55c4af4cc"
+    },
+    {
+      "id": "titles-18",
+      "file": "copyfast_pages.py",
+      "before": "    \"/image/upscale\": {\"vi\": \"Nâng cấp ảnh (Upscale) · TOAN AAS\", \"en\": \"Image Upscale · TOAN AAS\", \"zh\": \"图像超分辨率 · TOAN AAS\"},",
+      "after": "    \"/image/upscale\": {\"vi\": \"Nâng chất lượng ảnh · TOAN AAS\", \"en\": \"Image Upscale · TOAN AAS\", \"zh\": \"图像超分辨率 · TOAN AAS\"},",
+      "before_sha256": "c1988fd536dd2f5d00ee11752b92b41a2f21be760a2449f66de2e4ff7bcea5bb",
+      "after_sha256": "610720b51072237b730194391a11652536d3a59f6593bfce9af924a05cf966e5"
+    },
+    {
+      "id": "titles-19",
+      "file": "copyfast_pages.py",
+      "before": "    \"/image/transform\": {\"vi\": \"Biến thể ảnh (Image-to-Image) · TOAN AAS\", \"en\": \"Image Transform · TOAN AAS\", \"zh\": \"图像转换 · TOAN AAS\"},",
+      "after": "    \"/image/transform\": {\"vi\": \"Biến đổi ảnh · TOAN AAS\", \"en\": \"Image Transform · TOAN AAS\", \"zh\": \"图像转换 · TOAN AAS\"},",
+      "before_sha256": "b4a11c34202720808c8d5d6f6e4a7e60385264afc2ba8603610a96ee11c1ee1e",
+      "after_sha256": "7bd89349acd105d7a717109d5fde714225912135eebe3a171eb0d1ad809127aa"
+    },
+    {
+      "id": "titles-20",
+      "file": "copyfast_pages.py",
+      "before": "    \"/account/data-controls\": {\"vi\": \"Kiểm soát dữ liệu Web · TOAN AAS\", \"en\": \"Web data controls · TOAN AAS\", \"zh\": \"Web 数据控制 · TOAN AAS\"},",
+      "after": "    \"/account/data-controls\": {\"vi\": \"Quản lý dữ liệu · TOAN AAS\", \"en\": \"Web data controls · TOAN AAS\", \"zh\": \"Web 数据控制 · TOAN AAS\"},",
+      "before_sha256": "1a8269c1e566b70c32c676a2e6b256f240f25b28cec818edda2b2eb0e028ef33",
+      "after_sha256": "72a333eab8f2200d6a55def45b136521bb437cd874a15a15d5bbb88ef4c879ab"
+    },
+    {
+      "id": "titles-21",
+      "file": "copyfast_pages.py",
+      "before": "    \"/workspace/setup\": {\"vi\": \"Thiết lập workspace · TOAN AAS\", \"en\": \"Workspace setup · TOAN AAS\", \"zh\": \"工作台设置 · TOAN AAS\"},",
+      "after": "    \"/workspace/setup\": {\"vi\": \"Thiết lập không gian làm việc · TOAN AAS\", \"en\": \"Workspace setup · TOAN AAS\", \"zh\": \"工作台设置 · TOAN AAS\"},",
+      "before_sha256": "b7f7ef60512743419b1a49af1c5c35201bf8657e5e4f3290c08fb93270428a8b",
+      "after_sha256": "b314217a4c63213c5d619945a819e990ab1e00d9b6a42a2876c82d8201c751d5"
+    },
+    {
+      "id": "titles-22",
+      "file": "copyfast_pages.py",
+      "before": "    \"/workspace-menu\": {\"vi\": \"Chuyển workspace · TOAN AAS\", \"en\": \"Switch workspace · TOAN AAS\", \"zh\": \"切换工作台 · TOAN AAS\"},",
+      "after": "    \"/workspace-menu\": {\"vi\": \"Chuyển không gian làm việc · TOAN AAS\", \"en\": \"Switch workspace · TOAN AAS\", \"zh\": \"切换工作台 · TOAN AAS\"},",
+      "before_sha256": "b0c251552ddebbcd8c7c4d161e009af3f9fb3fed04804ef832a4dcb1bb1ee673",
+      "after_sha256": "3e4de9bd5326d03c72163783d2d06d2c15ae62ff3422da4bccada891fb1b72af"
+    },
+    {
+      "id": "titles-23",
+      "file": "copyfast_pages.py",
+      "before": "    \"/project-packages\": {\"vi\": \"Project Packages · TOAN AAS\", \"en\": \"Project Packages · TOAN AAS\", \"zh\": \"项目套餐 · TOAN AAS\"},",
+      "after": "    \"/project-packages\": {\"vi\": \"Gói dự án · TOAN AAS\", \"en\": \"Project Packages · TOAN AAS\", \"zh\": \"项目套餐 · TOAN AAS\"},",
+      "before_sha256": "d8ac8e06020bfe15ebff6a3e28e2272e96f0726c3ef6ce3afd286adf2c547b51",
+      "after_sha256": "e27b50dd6a6502672d5a90c7bffa48b9e71bc7ce98cfc0d6f8d47d6f0d91d5af"
+    },
+    {
+      "id": "titles-24",
+      "file": "copyfast_pages.py",
+      "before": "    \"/starter-kits\": {\"vi\": \"Starter Kits · TOAN AAS\", \"en\": \"Starter Kits · TOAN AAS\", \"zh\": \"入门套件 · TOAN AAS\"},",
+      "after": "    \"/starter-kits\": {\"vi\": \"Bộ mẫu khởi đầu · TOAN AAS\", \"en\": \"Starter Kits · TOAN AAS\", \"zh\": \"入门套件 · TOAN AAS\"},",
+      "before_sha256": "875fe5ab3c6c153e3d937594cb5aa7c5454164f476bc270514b697a79ff0b514",
+      "after_sha256": "94d6778deb59034c1f88d1cafd2a31fface4f96aa9d3abe35ec6f585d123950f"
+    },
+    {
+      "id": "titles-25",
+      "file": "copyfast_pages.py",
+      "before": "    \"/projects\": {\"vi\": \"Project Operations Board · TOAN AAS\", \"en\": \"Project Operations Board · TOAN AAS\", \"zh\": \"项目运营看板 · TOAN AAS\"},",
+      "after": "    \"/projects\": {\"vi\": \"Dự án · TOAN AAS\", \"en\": \"Project Operations Board · TOAN AAS\", \"zh\": \"项目运营看板 · TOAN AAS\"},",
+      "before_sha256": "f777c8544f2dbd691526c76cf1b069077aa777880c5400b89abed3aed0966e8f",
+      "after_sha256": "1acb87cb865f4e98abf69d53b410a5989ced0bc71de2a55fe46b619dc94ae6f2"
+    },
+    {
+      "id": "titles-26",
+      "file": "copyfast_pages.py",
+      "before": "    PROJECT_CREATE_PATH: {\"vi\": \"Project mới · TOAN AAS\", \"en\": \"New Project · TOAN AAS\", \"zh\": \"新建项目 · TOAN AAS\"},",
+      "after": "    PROJECT_CREATE_PATH: {\"vi\": \"Dự án mới · TOAN AAS\", \"en\": \"New Project · TOAN AAS\", \"zh\": \"新建项目 · TOAN AAS\"},",
+      "before_sha256": "40bca9b921f2f2e41d064209c1c56f81796d8b5dc398f7187c6f68e3f42f39f0",
+      "after_sha256": "51b676329a8fc3fc61c489ff9a99b7dc242ee71eb0ab8564063222dbc06da294"
+    },
+    {
+      "id": "titles-27",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/security\": {\"vi\": \"Security Posture · TOAN AAS\", \"en\": \"Security Posture · TOAN AAS\", \"zh\": \"安全态势 · TOAN AAS\"},",
+      "after": "    \"/admin/security\": {\"vi\": \"Tình trạng bảo mật · TOAN AAS\", \"en\": \"Security Posture · TOAN AAS\", \"zh\": \"安全态势 · TOAN AAS\"},",
+      "before_sha256": "d1fbc0f4d2da812e78c92d6afad6bc4cf4497a2e07f30770bb724ae7bb6ed091",
+      "after_sha256": "838394228896eb2dc46ec8d446f40d2d6dbf4e2b72ded2763f8b6eda7f02ceaf"
+    },
+    {
+      "id": "titles-28",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/access\": {\"vi\": \"Access Posture · TOAN AAS\", \"en\": \"Access Posture · TOAN AAS\", \"zh\": \"访问态势 · TOAN AAS\"},",
+      "after": "    \"/admin/access\": {\"vi\": \"Quyền truy cập · TOAN AAS\", \"en\": \"Access Posture · TOAN AAS\", \"zh\": \"访问态势 · TOAN AAS\"},",
+      "before_sha256": "833c23e046da07e6c8053152c4a58cd36b8a3aeaf25f486a61d5f4b6377d88b0",
+      "after_sha256": "6f67492703ce3a4eeb6fe5d7efee4fc4738eaa089da7fa337f3740e9012e93bd"
+    },
+    {
+      "id": "titles-29",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/automation\": {\"vi\": \"Automation Monitor · TOAN AAS\", \"en\": \"Automation Monitor · TOAN AAS\", \"zh\": \"自动化监控 · TOAN AAS\"},",
+      "after": "    \"/admin/automation\": {\"vi\": \"Theo dõi tự động hóa · TOAN AAS\", \"en\": \"Automation Monitor · TOAN AAS\", \"zh\": \"自动化监控 · TOAN AAS\"},",
+      "before_sha256": "0f96699e9ac70f22609dcfd7a76ee0fbea4799441eed6e464308a9ffbd70c3ea",
+      "after_sha256": "5e9f08c2eee39a5d5d50704d5797800251332c8adae387457eb81d14a0c325c1"
+    },
+    {
+      "id": "titles-30",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/system-stewardship\": {\"vi\": \"System & Data Stewardship · TOAN AAS\", \"en\": \"System & Data Stewardship · TOAN AAS\", \"zh\": \"系统与数据治理 · TOAN AAS\"},",
+      "after": "    \"/admin/system-stewardship\": {\"vi\": \"Quản lý hệ thống và dữ liệu · TOAN AAS\", \"en\": \"System & Data Stewardship · TOAN AAS\", \"zh\": \"系统与数据治理 · TOAN AAS\"},",
+      "before_sha256": "d577f6cadb4d74f3446f182a29efbdb0208a83cfb0d571144c3b48a76e093114",
+      "after_sha256": "70fdb8a137f009cd51257acb64bdfd8f2d9efa6193124e580db35949dfd6dc36"
+    },
+    {
+      "id": "titles-31",
+      "file": "copyfast_pages.py",
+      "before": "    \"/operations\": {\"vi\": \"Operations Autopilot\", \"en\": \"Operations Autopilot\", \"zh\": \"Operations Autopilot\"},",
+      "after": "    \"/operations\": {\"vi\": \"Điều phối công việc · TOAN AAS\", \"en\": \"Work coordination · TOAN AAS\", \"zh\": \"工作协调 · TOAN AAS\"},",
+      "before_sha256": "0691c65a2e32bfeb6a1cd34f7ac60f08ac757c77563c5b4e6a621de7b046632e",
+      "after_sha256": "5e8b720fcca970f37250730aa7ff028fa8424e0fa4a0bc5df1436f01d9ad3a17"
+    },
+    {
+      "id": "titles-32",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/operations\": {\"vi\": \"Operations Autopilot\", \"en\": \"Operations Autopilot\", \"zh\": \"Operations Autopilot\"},",
+      "after": "    \"/admin/operations\": {\"vi\": \"Điều phối công việc · TOAN AAS\", \"en\": \"Work coordination · TOAN AAS\", \"zh\": \"工作协调 · TOAN AAS\"},",
+      "before_sha256": "5f61946eaf65d07255a7660b666e55e39c159f680dd1ec161e4a5d4bf25a6311",
+      "after_sha256": "197321df75831361f4748492163bcabbf1367a23a96878464beaee77a3156240"
+    },
+    {
+      "id": "titles-33",
+      "file": "copyfast_pages.py",
+      "before": "    \"/tools/image\": {\"vi\": \"Image Suite & Tác vụ · TOAN AAS\", \"en\": \"Image Suite · TOAN AAS\", \"zh\": \"图像工作台 · TOAN AAS\"},",
+      "after": "    \"/tools/image\": {\"vi\": \"Công cụ hình ảnh · TOAN AAS\", \"en\": \"Image Suite · TOAN AAS\", \"zh\": \"图像工作台 · TOAN AAS\"},",
+      "before_sha256": "ebba348bc603086b14abbb94e797d8e64541fcd5c2c496c29bda0707e3715154",
+      "after_sha256": "d701051886eb9a824822c43a6b166972af633176f8806db7e7e91313e430b43f"
+    },
+    {
+      "id": "titles-34",
+      "file": "copyfast_pages.py",
+      "before": "    if JOB_DETAIL_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Chi tiết job · TOAN AAS\",\n            \"en\": \"Job details · TOAN AAS\",\n            \"zh\": \"任务详情 · TOAN AAS\",\n        }[locale]",
+      "after": "    if JOB_DETAIL_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Chi tiết công việc · TOAN AAS\",\n            \"en\": \"Job details · TOAN AAS\",\n            \"zh\": \"任务详情 · TOAN AAS\",\n        }[locale]",
+      "before_sha256": "068fa0356a5ca57854b2e963744613125e9f69638ea1c68b796760367950cad0",
+      "after_sha256": "84fc78e98b319f2347ee261a6473b053aad58991174e4e546f6f29365b0f2a95"
+    },
+    {
+      "id": "titles-35",
+      "file": "copyfast_pages.py",
+      "before": "    if PROJECT_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Project Workspace · TOAN AAS\",\n            \"en\": \"Project Workspace · TOAN AAS\",\n            \"zh\": \"项目工作区 · TOAN AAS\",\n        }[locale]",
+      "after": "    if PROJECT_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Chi tiết dự án · TOAN AAS\",\n            \"en\": \"Project Workspace · TOAN AAS\",\n            \"zh\": \"项目工作区 · TOAN AAS\",\n        }[locale]",
+      "before_sha256": "11ba6b8995e91dfbce92a6d1924539dd1426d666e79b077e622339fff7316fd6",
+      "after_sha256": "f683647ea76314064ada9ab9415e628c0d7c1a3e7d0f4486c50f4ef485140a30"
+    },
+    {
+      "id": "descriptions-01",
+      "file": "copyfast_pages.py",
+      "before": "        \"html_lang\": \"vi\",\n        \"description\": \"TOAN AAS Workspace — giao diện Web an toàn.\",",
+      "after": "        \"html_lang\": \"vi\",\n        \"description\": \"Không gian làm việc TOAN AAS.\",",
+      "before_sha256": "5d9645dcc4141149d868db23f1ab904b0888e4ceacd36c91812984dc19e5a2d2",
+      "after_sha256": "8e7e1cf9ba3c9406f17a0ac962d5a05fa847115603b5b7ed699d575a43a05d12"
+    },
+    {
+      "id": "descriptions-02",
+      "file": "copyfast_pages.py",
+      "before": "        \"html_lang\": \"en\",\n        \"description\": \"TOAN AAS Workspace — secure Web interface.\",",
+      "after": "        \"html_lang\": \"en\",\n        \"description\": \"Your TOAN AAS workspace.\",",
+      "before_sha256": "3a4bdea9cbfcbcf4b8a2960a193a4789b78a868114804357155eecd54b0386d9",
+      "after_sha256": "9f5ef0a0e2e09eb306e73994625f45558ac72b0c4d5bdc4e6caaf63a340fbf10"
+    },
+    {
+      "id": "descriptions-03",
+      "file": "copyfast_pages.py",
+      "before": "        \"html_lang\": \"zh-CN\",\n        \"description\": \"TOAN AAS 工作台 — 安全的 Web 界面。\",",
+      "after": "        \"html_lang\": \"zh-CN\",\n        \"description\": \"您的 TOAN AAS 工作台。\",",
+      "before_sha256": "00706a2d5deedff8a3c4376bd05df1d55df401d732e510aa87f518006efe9e7d",
+      "after_sha256": "67675e4c18203438cb79ed7ebe160a6ff66c9e2fd28a7fe428b5dd4bf4931164"
+    },
+    {
+      "id": "descriptions-04",
+      "file": "copyfast_pages.py",
+      "before": "    \"/admin/commercial\": {\n        \"vi\": \"Quản lý tập trung 5 trụ cột thương mại: Sản phẩm, Bảng giá, Gói cước, Khuyến mãi và Gói nạp Xu theo thẩm quyền Bot canonical.\",\n        \"en\": \"Centralized management of 5 commercial pillars: Products, Pricing, Packages, Promotions, and Topup Packages under Bot authority.\",\n        \"zh\": \"在 Bot canonical 授权下集中管理5大商业支柱：产品、价格、套餐、促销与充值包。\",\n    },",
+      "after": "    \"/admin/commercial\": {\n        \"vi\": \"Quản lý sản phẩm, bảng giá, gói dịch vụ, khuyến mãi và gói nạp Xu.\",\n        \"en\": \"Manage products, prices, service packages, promotions and credit top-up packages.\",\n        \"zh\": \"管理产品、价格、服务套餐、优惠和积分充值套餐。\",\n    },",
+      "before_sha256": "025c3ef08dfa5024f927e1a3d05c479d688bef43680990814caff02b79c68f04",
+      "after_sha256": "419287e9aab61f811c4f9eb920ec4206466edd0fa4e988fdba372a28231a158d"
+    },
+    {
+      "id": "descriptions-05",
+      "file": "copyfast_pages.py",
+      "before": "    \"/wallet\": {\n        \"vi\": \"Xem số dư Xu và lịch sử giao dịch từ ledger canonical của bot.\",\n        \"en\": \"Review credit balance and transaction history from canonical bot ledger.\",\n        \"zh\": \"查看由 canonical bot 账本管理的积分余额和交易记录。\",\n    },",
+      "after": "    \"/wallet\": {\n        \"vi\": \"Xem số dư Xu và lịch sử giao dịch của bạn.\",\n        \"en\": \"View your credit balance and transaction history.\",\n        \"zh\": \"查看您的积分余额和交易记录。\",\n    },",
+      "before_sha256": "0db9503dec3f24d21fc7806e92ca311c30aa7a368559cfc8228945d4d7ca1be8",
+      "after_sha256": "2cf46cdbfabb82ed7a9cbad2f196f5439200979088c117e7901a568053e47e4a"
+    },
+    {
+      "id": "descriptions-06",
+      "file": "copyfast_pages.py",
+      "before": "    \"/wallet/topup\": {\n        \"vi\": \"Nạp Xu qua VietQR PayOS hoặc đối soát nạp thủ công theo catalog canonical.\",\n        \"en\": \"Top up credits via VietQR PayOS or manual reconciliation per canonical catalog.\",\n        \"zh\": \"通过 VietQR PayOS 充值积分或按 canonical 套餐人工核对。\",\n    },",
+      "after": "    \"/wallet/topup\": {\n        \"vi\": \"Xem các cách nạp Xu và hướng dẫn thanh toán.\",\n        \"en\": \"View credit top-up options and payment instructions.\",\n        \"zh\": \"查看积分充值方式和付款说明。\",\n    },",
+      "before_sha256": "b0045dc77f57a170f2d70c80d43195d5155c7411d56a49fbcea1f86c9c450cea",
+      "after_sha256": "9d7335856ae8f009ea6bf6b323b87a71a65fddf1055fc4d3d0399cb21eb573a3"
+    },
+    {
+      "id": "descriptions-07",
+      "file": "copyfast_pages.py",
+      "before": "    \"/wallet/history\": {\n        \"vi\": \"Lịch sử biến động số dư và giao dịch nạp Xu thuộc tài khoản Web đã đăng nhập.\",\n        \"en\": \"Transaction and credit history for the authenticated Web account.\",\n        \"zh\": \"已登录 Web 账户的积分流水和充值记录。\",\n    },",
+      "after": "    \"/wallet/history\": {\n        \"vi\": \"Xem lịch sử thay đổi số dư và nạp Xu của bạn.\",\n        \"en\": \"View your balance changes and credit top-up history.\",\n        \"zh\": \"查看您的余额变动和积分充值记录。\",\n    },",
+      "before_sha256": "9103a11f6f65ff6bd6ac10afc0e2e634e6e98b1dbfbf2c9bd1d20afe6c305091",
+      "after_sha256": "0d2a93555045a3db5e42e33257f8e72c839c1591a2f2ac01818e96173bcb79a5"
+    },
+    {
+      "id": "descriptions-08",
+      "file": "copyfast_pages.py",
+      "before": "    \"/history\": {\n        \"vi\": \"Trung tâm điều hướng lịch sử: Công việc tác vụ, biến động số dư Xu ví, hoạt động tài khoản và lịch sử tạo ảnh.\",\n        \"en\": \"Unified history navigation: Task jobs, credit transactions, account activity, and image generation history.\",\n        \"zh\": \"统一历史记录导航：任务作业、积分变动、账户活动与生图历史。\",\n    },",
+      "after": "    \"/history\": {\n        \"vi\": \"Xem lịch sử công việc, giao dịch Xu, hoạt động tài khoản và tạo ảnh.\",\n        \"en\": \"View your work history, credit transactions, account activity and image creation history.\",\n        \"zh\": \"查看您的工作记录、积分交易、账户活动和图像创建记录。\",\n    },",
+      "before_sha256": "1c32cc3b4cb452ca057d2410ef2a2d58bb705d46b769cb2156c58d6bd981a466",
+      "after_sha256": "5f3e3b8f54e42a9f47f1b7ece0a022c022749e1ce22687d5ffabaae53e5ecfd7"
+    },
+    {
+      "id": "descriptions-09",
+      "file": "copyfast_pages.py",
+      "before": "    \"/membership\": {\n        \"vi\": \"Xem quyền lợi và trạng thái gói do nguồn canonical xác minh; Web không tự cấp tier hoặc thay đổi Xu.\",\n        \"en\": \"Review membership benefits and plan status verified by the canonical source; the Web does not grant tiers or change credits.\",\n        \"zh\": \"查看由 canonical 来源验证的会员权益和套餐状态；Web 不会授予等级或更改积分。\",\n    },",
+      "after": "    \"/membership\": {\n        \"vi\": \"Xem quyền lợi và trạng thái gói thành viên của bạn.\",\n        \"en\": \"View your membership benefits and plan status.\",\n        \"zh\": \"查看您的会员权益和方案状态。\",\n    },",
+      "before_sha256": "d2be7fcd9bcaa748846fbd4d683b2517d11b8d465c41a6ec138d8729ada744b4",
+      "after_sha256": "cd5be3aa7a4adf7a246d84df863a30664c5097048f8e9bba599444e38fee9b9a"
+    },
+    {
+      "id": "descriptions-10",
+      "file": "copyfast_pages.py",
+      "before": "    \"/packages\": {\n        \"vi\": \"Duyệt danh mục gói do nguồn canonical công bố; Web không tạo mua hàng, checkout hoặc thay đổi Xu.\",\n        \"en\": \"Browse packages published by the canonical source; the Web does not create a purchase, checkout, or credit change.\",\n        \"zh\": \"浏览 canonical 来源发布的服务套餐；Web 不会创建购买、结账或积分变更。\",\n    },",
+      "after": "    \"/packages\": {\n        \"vi\": \"Xem các gói dịch vụ và thông tin chi tiết. Trang này không thực hiện mua gói.\",\n        \"en\": \"Browse service packages and their details. Purchases are not made on this page.\",\n        \"zh\": \"浏览服务套餐和详情。此页面不办理套餐购买。\",\n    },",
+      "before_sha256": "c2749a90c5ff311024d1bfc5d5ace864813fac05fdc26c444583460ab0f9882a",
+      "after_sha256": "38ccf97a8b70307cb090410c63e81d0c90911f98c0d381c7e66379e6daa446e3"
+    },
+    {
+      "id": "descriptions-11",
+      "file": "copyfast_pages.py",
+      "before": "    \"/pricing\": {\n        \"vi\": \"Xem bảng giá bán công khai do Core Bridge phát hành; Web không suy đoán tỷ lệ, ưu đãi hoặc hạn mức Xu.\",\n        \"en\": \"Review public sale prices published by Core Bridge; the Web does not infer rates, promotions, or credit limits.\",\n        \"zh\": \"查看由 Core Bridge 发布的公开销售价格；Web 不会推测费率、优惠或积分限额。\",\n    },",
+      "after": "    \"/pricing\": {\n        \"vi\": \"Xem bảng giá dịch vụ hiện có.\",\n        \"en\": \"View current service prices.\",\n        \"zh\": \"查看现有服务价格。\",\n    },",
+      "before_sha256": "1f056bc94a2b7fa81937df2c55b092937659242e36a406876f3bd53a22fcadec",
+      "after_sha256": "0a2ff660f1e852cf2f3432ae644da6b6011cfa89a50336330b38955997497b5a"
+    },
+    {
+      "id": "descriptions-12",
+      "file": "copyfast_pages.py",
+      "before": "    \"/jobs\": {\n        \"vi\": \"Theo dõi các tác vụ thuộc phiên hiện tại; không hiển thị kết quả giả khi chưa có bàn giao hợp lệ.\",\n        \"en\": \"Track jobs owned by the current session; do not show a fake output before valid delivery is available.\",\n        \"zh\": \"跟踪当前会话拥有的任务；在有效交付可用前不会显示虚假的输出。\",\n    },",
+      "after": "    \"/jobs\": {\n        \"vi\": \"Theo dõi tiến độ công việc và xem kết quả khi đã hoàn tất.\",\n        \"en\": \"Track work progress and view results when complete.\",\n        \"zh\": \"跟踪工作进度，并在完成后查看结果。\",\n    },",
+      "before_sha256": "b1358a946c678b992a874d393e86eb6b7b47d855025d07daf3129a3166904ff3",
+      "after_sha256": "a384f24acb868ad25668da16317cefe4b36c93bf1348a9e965b90b0fc0080e0d"
+    },
+    {
+      "id": "descriptions-13",
+      "file": "copyfast_pages.py",
+      "before": "    \"/assets\": {\n        \"vi\": \"Tệp hoàn tất chỉ xuất hiện sau khi Core Bridge xác minh quyền sở hữu và cung cấp URL ký tạm thời.\",\n        \"en\": \"Completed files appear only after Core Bridge verifies ownership and supplies a temporary signed URL.\",\n        \"zh\": \"只有在 Core Bridge 验证所有权并提供临时签名 URL 后，完成的文件才会显示。\",\n    },",
+      "after": "    \"/assets\": {\n        \"vi\": \"Xem và tải các tệp đã hoàn tất thuộc tài khoản của bạn.\",\n        \"en\": \"View and download completed files belonging to your account.\",\n        \"zh\": \"查看并下载属于您账户的已完成文件。\",\n    },",
+      "before_sha256": "d5b21c01db9e2d8f698994c6c96874cd4f2d0bffeb96851cd872324819e7756a",
+      "after_sha256": "39925c570738ada70fc3e3bb012a84addc9f618f2cd5c8d06ab71379aa73b96a"
+    },
+    {
+      "id": "descriptions-14",
+      "file": "copyfast_pages.py",
+      "before": "    \"/support\": {\n        \"vi\": \"Tạo và theo dõi yêu cầu Support Desk theo signed Web account; Web không gửi nội dung sang Telegram hoặc provider.\",\n        \"en\": \"Create and track Support Desk requests for the signed Web account; the Web does not send content to Telegram or providers.\",\n        \"zh\": \"为已签名 Web 账户创建和跟踪支持请求；Web 不会将内容发送到 Telegram 或服务商。\",\n    },",
+      "after": "    \"/support\": {\n        \"vi\": \"Gửi và theo dõi yêu cầu hỗ trợ của bạn trong ứng dụng.\",\n        \"en\": \"Send and track your support requests in the app.\",\n        \"zh\": \"在应用中发送并跟踪您的支持请求。\",\n    },",
+      "before_sha256": "4a259e176f359689c4e03c2ae2e82ce7f610b0af27837364013bb3a0cd66f260",
+      "after_sha256": "68e935493f81d1de069e63b9003c5c8b76489989294a63ab1d1dad562d8f9afd"
+    },
+    {
+      "id": "descriptions-15",
+      "file": "copyfast_pages.py",
+      "before": "    \"/tickets\": {\n        \"vi\": \"Theo dõi các yêu cầu Web thuộc signed account hiện tại; case, phản hồi và quyền sở hữu luôn do máy chủ xác minh.\",\n        \"en\": \"Track Web requests owned by the current signed account; cases, replies and ownership are always verified by the server.\",\n        \"zh\": \"跟踪当前已签名账户拥有的 Web 请求；case、回复和所有权始终由服务器验证。\",\n    },",
+      "after": "    \"/tickets\": {\n        \"vi\": \"Xem các yêu cầu hỗ trợ và phản hồi thuộc tài khoản của bạn.\",\n        \"en\": \"View support requests and replies belonging to your account.\",\n        \"zh\": \"查看属于您账户的支持请求和回复。\",\n    },",
+      "before_sha256": "9fc7cadd23c8f1a5f77f9977817b059759e126c3a180e3fd007f2b81212d7959",
+      "after_sha256": "ff1bc74de964315d6d488afbf8df9a2318e1591ef330a340b010d3d81868b1ec"
+    },
+    {
+      "id": "descriptions-16",
+      "file": "copyfast_pages.py",
+      "before": "    \"/onboarding\": {\n        \"vi\": \"Bắt đầu với Workspace Web độc lập hoặc liên kết Telegram bằng mã một lần an toàn khi cần dữ liệu canonical do Bot xác minh.\",\n        \"en\": \"Start with an independent Web Workspace or securely link Telegram with a one-time code when Bot-verified canonical data is needed.\",\n        \"zh\": \"先独立使用 Web 工作台；仅在需要 Bot 验证的权威数据时，使用一次性代码安全关联 Telegram。\",\n    },",
+      "after": "    \"/onboarding\": {\n        \"vi\": \"Bắt đầu sử dụng TOAN AAS. Bạn có thể liên kết Telegram khi cần.\",\n        \"en\": \"Get started with TOAN AAS. You can link Telegram when needed.\",\n        \"zh\": \"开始使用 TOAN AAS。您可以在需要时关联 Telegram。\",\n    },",
+      "before_sha256": "878b74d1898bee8985272e2dda677e383e7a46dfda563264117a0b51cf634a89",
+      "after_sha256": "98a7ec58156d316761c7c520628ebcbcd728853ba31d259abcef9e1b9e0a4c02"
+    },
+    {
+      "id": "descriptions-17",
+      "file": "copyfast_pages.py",
+      "before": "    \"/account/data-controls\": {\n        \"vi\": \"Xuất dữ liệu authoring thuộc Web và tạo yêu cầu review xóa theo phạm vi, không tác động Bot hoặc hệ thống canonical khác.\",\n        \"en\": \"Export Web-owned authoring data and create scope-bound erasure-review requests without affecting the Bot or another canonical system.\",\n        \"zh\": \"导出 Web 拥有的创作数据，并创建范围受限的删除审核请求，不影响 Bot 或其他权威系统。\",\n    },",
+      "after": "    \"/account/data-controls\": {\n        \"vi\": \"Xuất dữ liệu đã tạo trong ứng dụng hoặc gửi yêu cầu xem xét xóa dữ liệu. Tài khoản Telegram và dữ liệu ở các dịch vụ khác không thay đổi.\",\n        \"en\": \"Export data created in the app or request a review for its deletion. Your Telegram account and data in other services stay unchanged.\",\n        \"zh\": \"导出在应用中创建的数据，或申请审核删除这些数据。您的 Telegram 账户和其他服务中的数据保持不变。\",\n    },",
+      "before_sha256": "af890dfe63beb26c020d9914755cb6989f06f9d0f1ca195fb993a1f0af695f70",
+      "after_sha256": "81fab7494429d05da06687ee3293ab4a1da5ad961967a8e588b34338f74f10ef"
+    },
+    {
+      "id": "descriptions-18",
+      "file": "copyfast_pages.py",
+      "before": "    if JOB_DETAIL_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Xem chi tiết job canonical thuộc quyền sở hữu đã xác minh; delivery chỉ mở qua URL ký tạm thời.\",\n            \"en\": \"Review owner-scoped canonical job details; delivery opens only through a temporary signed URL.\",\n            \"zh\": \"查看已验证所有权范围内的 canonical 任务详情；交付仅通过临时签名 URL 打开。\",\n        }[locale]",
+      "after": "    if JOB_DETAIL_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Xem tiến độ và kết quả của công việc thuộc tài khoản của bạn.\",\n            \"en\": \"View progress and results for work belonging to your account.\",\n            \"zh\": \"查看属于您账户的工作进度和结果。\",\n        }[locale]",
+      "before_sha256": "873194753485895132bf48b15ebfc2ff743b5d9b61c35636591c6a30890cbf5f",
+      "after_sha256": "1ad2821ac345c06400ee9c4f47131f719fbb71b9ce63c6468da242fa6b3320d1"
+    },
+    {
+      "id": "descriptions-19",
+      "file": "copyfast_pages.py",
+      "before": "    if TICKET_DETAIL_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Xem case Support Desk owner-scoped; nội dung và trạng thái chỉ mở sau khi máy chủ xác minh phiên hiện tại.\",\n            \"en\": \"Review an owner-scoped Support Desk case; content and state open only after the server verifies the current session.\",\n            \"zh\": \"查看仅限所有者的 Support Desk case；内容和状态仅在服务器验证当前会话后开放。\",\n        }[locale]",
+      "after": "    if TICKET_DETAIL_PATH.fullmatch(normalized):\n        return {\n            \"vi\": \"Xem nội dung, phản hồi và trạng thái yêu cầu hỗ trợ của bạn.\",\n            \"en\": \"View the content, replies and status of your support request.\",\n            \"zh\": \"查看您的支持请求内容、回复和状态。\",\n        }[locale]",
+      "before_sha256": "c0b0135534df6e67513afc7698b7d58699dec577416729264704d22cefea4d82",
+      "after_sha256": "83ad06801175dfda168d84086f977151b77127f24c37210e140975a6c2a09a53"
+    },
+    {
+      "id": "title-consumer-01",
+      "file": "static/portal/portal.js",
+      "before": "const genericServerTitles = new Set([\"TOAN AAS\", \"TOAN AAS Workspace\"]);",
+      "after": "const genericServerTitles = new Set([\"TOAN AAS\", \"TOAN AAS Workspace\", \"Không gian làm việc · TOAN AAS\"]);",
+      "before_sha256": "fab4f58d581f1d25f8c4af25f6d09c1ef5872c80f24fcdd501c775fa8367cb65",
+      "after_sha256": "a25e330a2be7f87b0f514096a5de18cb0d3ac3bc03ef7a42791286a97f7afe7e"
+    }
+  ]
+}

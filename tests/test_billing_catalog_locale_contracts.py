@@ -174,43 +174,43 @@ def test_billing_catalog_first_paint_is_route_and_locale_specific() -> None:
         "vi": {
             "/membership": (
                 "Gói thành viên · TOAN AAS",
-                "Xem quyền lợi và trạng thái gói do nguồn canonical xác minh; Web không tự cấp tier hoặc thay đổi Xu.",
+                "Xem quyền lợi và trạng thái gói thành viên của bạn.",
             ),
             "/packages": (
                 "Gói dịch vụ · TOAN AAS",
-                "Duyệt danh mục gói do nguồn canonical công bố; Web không tạo mua hàng, checkout hoặc thay đổi Xu.",
+                "Xem các gói dịch vụ và thông tin chi tiết. Trang này không thực hiện mua gói.",
             ),
             "/pricing": (
                 "Bảng giá · TOAN AAS",
-                "Xem bảng giá bán công khai do Core Bridge phát hành; Web không suy đoán tỷ lệ, ưu đãi hoặc hạn mức Xu.",
+                "Xem bảng giá dịch vụ hiện có.",
             ),
         },
         "en": {
             "/membership": (
                 "Membership · TOAN AAS",
-                "Review membership benefits and plan status verified by the canonical source; the Web does not grant tiers or change credits.",
+                "View your membership benefits and plan status.",
             ),
             "/packages": (
                 "Service packages · TOAN AAS",
-                "Browse packages published by the canonical source; the Web does not create a purchase, checkout, or credit change.",
+                "Browse service packages and their details. Purchases are not made on this page.",
             ),
             "/pricing": (
                 "Pricing · TOAN AAS",
-                "Review public sale prices published by Core Bridge; the Web does not infer rates, promotions, or credit limits.",
+                "View current service prices.",
             ),
         },
         "zh": {
             "/membership": (
                 "会员方案 · TOAN AAS",
-                "查看由 canonical 来源验证的会员权益和套餐状态；Web 不会授予等级或更改积分。",
+                "查看您的会员权益和方案状态。",
             ),
             "/packages": (
                 "服务套餐 · TOAN AAS",
-                "浏览 canonical 来源发布的服务套餐；Web 不会创建购买、结账或积分变更。",
+                "浏览服务套餐和详情。此页面不办理套餐购买。",
             ),
             "/pricing": (
                 "价格 · TOAN AAS",
-                "查看由 Core Bridge 发布的公开销售价格；Web 不会推测费率、优惠或积分限额。",
+                "查看现有服务价格。",
             ),
         },
     }

@@ -58,7 +58,7 @@ def test_postback_readiness_fixed_copy_uses_reviewed_locale_catalogue_and_route_
     assert 'if (path === "/admin/growth/postback-readiness") return adminPostbackReadinessText("route.title", fallback);' in page_titles
     assert 'if (path === "/admin/growth/postback-readiness") return adminPostbackReadinessText("route.description", fallback);' in page_descriptions
     assert (
-        '"/admin/growth/postback-readiness": {"vi": "Postback Readiness · TOAN AAS", '
+        '"/admin/growth/postback-readiness": {"vi": "Theo dõi chuyển đổi · TOAN AAS", '
         '"en": "Postback Readiness · TOAN AAS", "zh": "回传准备 · TOAN AAS"}'
     ) in pages
 

@@ -10094,7 +10094,7 @@
 
   function displayPageTitle(page, context) {
     const serverTitle = typeof context.title === "string" ? context.title.trim() : "";
-    const genericServerTitles = new Set(["TOAN AAS", "TOAN AAS Workspace"]);
+    const genericServerTitles = new Set(["TOAN AAS", "TOAN AAS Workspace", "Không gian làm việc · TOAN AAS"]);
     // The server intentionally uses the generic product name for unknown and
     // compatibility paths. A resolved portal page has richer metadata, so do
     // not let that generic placeholder erase its title in the UI/tab.

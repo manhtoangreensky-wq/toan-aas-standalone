@@ -14,6 +14,9 @@ from tests.helpers.public_legal_privacy_clarity_6b_historical import (
     FAILURE_MESSAGE,
     public_legal_privacy_clarity_6b_historical_source as invert_6b,
 )
+from tests.helpers.shell_metadata_natural_copy_6c1_historical import (
+    shell_metadata_natural_copy_6c1_historical_source,
+)
 
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "public-legal-privacy-clarity-6b-history.json"
 CSS_FILE = "static/portal/portal-theme.css"
@@ -43,7 +46,7 @@ def _git_show_base(base_sha: str, rel_path: str) -> str:
 
 
 def _physical_raw(rel_path: str) -> str:
-    return (ROOT / rel_path).read_bytes().decode("utf-8")
+    return shell_metadata_natural_copy_6c1_historical_source((ROOT / rel_path).read_bytes().decode("utf-8"), rel_path)
 
 
 def _op_pair(rec: dict) -> tuple[str, str]:

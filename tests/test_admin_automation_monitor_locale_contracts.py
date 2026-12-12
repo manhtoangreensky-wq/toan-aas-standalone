@@ -122,7 +122,7 @@ def test_automation_monitor_fixed_copy_uses_reviewed_locale_catalogue() -> None:
         flags=re.IGNORECASE,
     )
     assert (
-        '"/admin/automation": {"vi": "Automation Monitor · TOAN AAS", '
+        '"/admin/automation": {"vi": "Theo dõi tự động hóa · TOAN AAS", '
         '"en": "Automation Monitor · TOAN AAS", '
         '"zh": "自动化监控 · TOAN AAS"}'
     ) in pages

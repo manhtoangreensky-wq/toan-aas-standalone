@@ -965,7 +965,7 @@ def test_operations_portal_routes_require_signed_session_and_server_side_staff_r
         login(client, "operations-portal@example.com")
         customer = client.get("/operations")
         assert customer.status_code == 200
-        assert "<title>Operations Autopilot</title>" in customer.text
+        assert "<title>Điều phối công việc · TOAN AAS</title>" in customer.text
         forbidden = client.get("/admin/operations")
         assert forbidden.status_code == 403
         with sqlite3.connect(db_path) as conn:
@@ -973,7 +973,7 @@ def test_operations_portal_routes_require_signed_session_and_server_side_staff_r
             conn.commit()
         staff = client.get("/admin/operations")
         assert staff.status_code == 200
-        assert "Operations Autopilot" in staff.text
+        assert "<title>Điều phối công việc · TOAN AAS</title>" in staff.text
         alias = client.get("/admin/autopilot", follow_redirects=False)
         assert alias.status_code == 307
         assert alias.headers["location"] == "/admin/operations"

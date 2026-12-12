@@ -918,7 +918,7 @@ def test_customer_authoring_has_no_untranslated_nested_or_package_surface() -> N
     assert 'path === "/project-packages"' in page_descriptions
 
     titles = _between(PAGES, "_PORTAL_SHELL_TITLES = {", "}\n\n\ndef _safe_portal_build_id")
-    assert '"/project-packages": {"vi": "Project Packages · TOAN AAS", "en": "Project Packages · TOAN AAS", "zh": "项目套餐 · TOAN AAS"}' in titles
+    assert '"/project-packages": {"vi": "Gói dự án · TOAN AAS", "en": "Project Packages · TOAN AAS", "zh": "项目套餐 · TOAN AAS"}' in titles
 
 
 def test_portal_first_mount_keeps_signed_server_locale_until_profile_hydration() -> None:
