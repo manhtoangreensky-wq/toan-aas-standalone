@@ -15,6 +15,7 @@ BASE = "8ba0d0452f86dcc3d72e5087351134902eb4e659"
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 from copyfast_pages import render_portal
+from tests.helpers.shell_metadata_6c1_controls import expected_shell_control_html_6c1
 
 COPY = {
     "/documents/ocr": {
@@ -67,4 +68,6 @@ def test_ocr_first_response_does_not_change_previously_delivered_route_html():
     exec(compile(source, module.__file__, "exec"), module.__dict__)
     for route in ["/documents/pdf-to-images", "/documents/pdf-to-word", "/documents/image-to-pdf", "/documents/compress", "/documents/split", "/image/edit", "/image/history", "/image/resize", "/login"]:
         for locale in ["vi", "en", "zh"]:
-            assert render_portal(route, interface_locale=locale).body == module.render_portal(route, interface_locale=locale).body
+            old = module.render_portal(route, interface_locale=locale)
+            current = render_portal(route, interface_locale=locale)
+            assert current.body == expected_shell_control_html_6c1(old.body, route, locale)

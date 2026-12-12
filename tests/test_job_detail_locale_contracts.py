@@ -84,16 +84,16 @@ def test_job_detail_catalogue_has_equal_reviewed_vi_en_zh_keys() -> None:
 def test_job_detail_first_paint_uses_safe_generic_localized_metadata() -> None:
     expected = {
         "vi": (
-            "Chi tiết job · TOAN AAS",
-            "Xem chi tiết job canonical thuộc quyền sở hữu đã xác minh; delivery chỉ mở qua URL ký tạm thời.",
+            "Chi tiết công việc · TOAN AAS",
+            "Xem tiến độ và kết quả của công việc thuộc tài khoản của bạn.",
         ),
         "en": (
             "Job details · TOAN AAS",
-            "Review owner-scoped canonical job details; delivery opens only through a temporary signed URL.",
+            "View progress and results for work belonging to your account.",
         ),
         "zh": (
             "任务详情 · TOAN AAS",
-            "查看已验证所有权范围内的 canonical 任务详情；交付仅通过临时签名 URL 打开。",
+            "查看属于您账户的工作进度和结果。",
         ),
     }
     opaque_id = b"opaque-123"

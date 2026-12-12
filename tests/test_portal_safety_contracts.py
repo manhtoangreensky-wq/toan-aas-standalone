@@ -440,7 +440,7 @@ def test_feature_family_navigators_only_link_registered_workflows_and_keep_guard
 
 def test_resolved_portal_page_title_beats_the_generic_server_placeholder_for_aliases() -> None:
     assert "function displayPageTitle(page, context)" in PORTAL
-    assert 'const genericServerTitles = new Set(["TOAN AAS", "TOAN AAS Workspace"]);' in PORTAL
+    assert 'const genericServerTitles = new Set(["TOAN AAS", "TOAN AAS Workspace", "Không gian làm việc · TOAN AAS"]);' in PORTAL
     assert "!genericServerTitles.has(serverTitle)" in PORTAL
     assert "displayPageTitle(page, context)" in PORTAL
     assert "function localizedPageTitle(page, context)" in PORTAL

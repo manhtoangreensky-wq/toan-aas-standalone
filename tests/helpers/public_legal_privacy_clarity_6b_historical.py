@@ -3,6 +3,10 @@ import json
 from pathlib import Path
 import re
 
+from tests.helpers.shell_metadata_natural_copy_6c1_historical import (
+    shell_metadata_natural_copy_6c1_historical_source,
+)
+
 FAILURE_MESSAGE = "Unreviewed public legal/privacy clarity 6b history"
 _EXPECTED_FIXTURE_LF_SHA256 = "2d620e2f22ffdd8287c541c85cf91cbec2c399219173a2bc2754a284cf3acfd7"
 _EXPECTED_SPEC_ID = "PUBLIC-LEGAL-PRIVACY-CLARITY-6B"
@@ -220,6 +224,7 @@ def public_legal_privacy_clarity_6b_historical_source(source: str, file: str) ->
     ops = _load_operations()
     if file not in ops or not source:
         return source
+    source = shell_metadata_natural_copy_6c1_historical_source(source, file)
     op_before, op_after = ops[file]
     after_crlf, before_crlf = op_after.replace("\n", "\r\n"), op_before.replace("\n", "\r\n")
     crlf_spans = _find_matches(source, after_crlf)

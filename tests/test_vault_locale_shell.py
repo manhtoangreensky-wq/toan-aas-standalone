@@ -16,6 +16,7 @@ BASE = "5b11e63f178b4ff81c4546462a8cb3ddcdc99fb5"
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 from copyfast_pages import render_portal
+from tests.helpers.shell_metadata_6c1_controls import expected_shell_control_html_6c1
 
 WORDS = {
     "vi": ("Kho tệp", "Lưu, tìm và quản lý các tệp của bạn. Xem thông tin tệp và tải lại khi cần."),
@@ -55,4 +56,6 @@ def test_vault_shell_does_not_change_delivered_routes():
     exec(compile(source, module.__file__, "exec"), module.__dict__)
     for route in ["/documents/ocr", "/documents/pdf-ocr", "/documents/pdf-ocr-to-word", "/documents/pdf-to-images", "/documents/pdf-to-word", "/image/edit", "/image/history", "/image/resize", "/login"]:
         for locale in ["vi", "en", "zh"]:
-            assert render_portal(route, interface_locale=locale).body == module.render_portal(route, interface_locale=locale).body
+            old = module.render_portal(route, interface_locale=locale)
+            current = render_portal(route, interface_locale=locale)
+            assert current.body == expected_shell_control_html_6c1(old.body, route, locale)

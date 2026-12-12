@@ -4,7 +4,7 @@
 
 Phiên nguồn: [PUBLIC-LEGAL-PRIVACY-CLARITY-6B](PHIEN-PUBLIC-LEGAL-PRIVACY-CLARITY-6B-20261212.md).
 BASE`a61bffa6`;specIssue689/comment7635441581;phụlụccomment7637129385.
-Chưapháthành6B;khôngđóngtoànbộgoal.
+PR885/runtimefb60c059đãpháthànhvàPUBLICLIVE6Bđạt;khôngđóngtoànbộgoal.
 
 | Case | Mức | Thao tác/đầu vào | Kết quả cần đạt | Bằng chứng/trạng thái |
 |---|---|---|---|---|
@@ -14,7 +14,8 @@ Chưapháthành6B;khôngđóngtoànbộgoal.
 |PC6B-HISTORY|chặn-bán-hàng|4delta/crossfile/EOL/old5A5B|Giữpins/assertions/erroridentity|Leaf6JS+6Py;old8Node+15PyPASS|
 |PC6B-CI|nặng|Mandatory6B+partitioncũ|172lệnh90/82,bốnjob/dependency/timeoutgiữ|StructurePASS;đủ172/172command,20REDcommandđãkhép1971test;aggregateSHA1a665264|
 |PC6B-NATIVE|nặng|84view/7width;48textsampleở390/1440|16px/4.5:1,0unknown/overflow/lỗi|84/84view,48/48node16px/12.352–14.396:1;6PNGdecode/hash/ảnhVIđãmở;PASS_LOCAL|
-|PC6B-RELEASE|chặn-bán-hàng|ExactCI/artefact/merge/Webdeploy/runtime/publicUI|Bằngchứngtừngcấp,khôngHTTP200thayđầura|OPEN;NO6BDEPLOY|
+|PC6B-LIVE|nặng|Legal/privacy×VI/EN/ZH×sáng/tối×390/1440 trênwebthật|Đúngcopy/mộtcard/notice;48node16px/LH24&26px,contrast≥4.5,0unknown|24/24view48/48nodePASS,12.352–14.396:1;6PNGdecode/hash/mởđủ;reportSHA4091fcfb|
+|PC6B-RELEASE|chặn-bán-hàng|ExactCI/artefact/merge/Webdeploy/runtime/publicUI|Bằngchứngtừngcấp,khôngHTTP200thayđầura|PR885/CI48919656731+48925312719 4/4;570PNG/456record;deploy48930582292/runtimefb60c059;generalLIVE84/7/6,postLIVE5source6asset/healthPASS|
 
 ## Responsive & Accessibility `5a` — cùng Issue689
 
@@ -2762,3 +2763,19 @@ không đổi nội dung pháp lý,auth/quyền/route/API/PWA/ENV/provider/tiề
 |PL6A-CI|nặng|Remove/skip/saiNode/saiPythonstepmới trongRAM|Mỗi biến thểbịtừchối,172lệnhcũ/4jobgiữ|Partition6PASS;4mutantseach5P1F/exit1|
 |PL6A-NATIVE|nặng|2route×3locale×2theme×390/1440,reload/fallback/keyboard|Chữ/heading/title/langđúng,khôngtràn/lỗitrang|R1BsmokePASS→24view/6checkpoint/keyboardPASS;6PNGdecode;0error/overflow;facadekhôngthayfullASGI/signed/offlineproof|
 |PL6A-RELEASE|chặn-bán-hàng|Exactsource/CI/artefact/merge/Webdeploy/runtime/publicUI|Mỗicấpbằngchứngriêng;khôngHTTP/hashthayUI|PR884/PRCI48812412292+mainCI48822330815SUCCESS4job/deploy48822659044/runtimea61b/15hash/REAL84view7checkpoint6PNG;WHOLE_GOAL_OPEN|
+
+## SHELL-METADATA-NATURAL-COPY-6C1 — tiêu đề và mô tả tự nhiên
+
+Phiên nguồn: [TESTER-6C1-20261212](PHIEN-SHELL-METADATA-6C1-20261212.md).
+BASEfb60c059;Issue689. Sửa case ở nguồn này trước;không coi local làLIVE.
+
+| Case | Mức | Thao tác | Điều kiện đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+|SM6C-01|nặng|Rà90leaf/title/meta/bootstrapVI/EN/ZH|Authorityexact,locale/escapingđúng;ngoài90leafASTgiữ|Current427PASSsauRED407F20P|
+|SM6C-02|nặng|Generic title cũ/mới vàtitle riêng|Giữpage.title khigeneric,không che tên trang|ActualNodeVM+BASEone-literalPASS|
+|SM6C-03|nặng|Physical/fallbackvàwholeHTMLcontrols|Chỉmetadata/commentJSONxác định thay;byte khác giữ|44unit+21legacyshellPASS|
+|SM6C-04|chặn-bán-hàng|Historypin/partial/duplicate/outsidebyte/EOL|Oldpin/fixture/assertions nguyên,delta lạ không bị che|NewNode5/Py5;6BNode6/Py6;28file590casePASS0FAIL,18resumecommandexit0;initialtimeoutkhôngfullcommandPASS|
+|SM6C-05|nặng|17selector regressionvớiarchiveBASE|Phânloại đúng từngID,khônggiảfullPASS|BASEvàbranch133P22F/cùng22ID/NEW0|
+|SM6C-06|nặng|CImandatoryvà172command cũ|8tailgate/exactrun,4job/dependency/permissionsgiữ|Partition6/6PASS;remoteCIchưa chạy|
+|SM6C-07|nặng|Tester/provenance/prepushdoc|Nguồn fingerprintđúng,hồsơkhônggiấu gate cònmở|TesterđộclậpNO_NEW_P0_P1_P2;sourceprovenance/prepushcònmở|
+|SM6C-08|chặn-bán-hàng|Merge→deploy→runtime→outputthật|Bằngchứngriêng từngcấp,đúngphiên/quyền|NOT_RUN_FOR_6C1;WHOLE_GOAL_OPEN|

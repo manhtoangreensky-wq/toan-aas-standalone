@@ -93,7 +93,7 @@ def test_job_recovery_guide_fixed_copy_uses_reviewed_locale_catalogue_and_route_
     first_paint = re.search(r'"/admin/job-recovery-guide": \{(?P<titles>.*?)\},', pages, flags=re.DOTALL)
     assert first_paint, "Missing Job Recovery first-paint title mapping"
     for locale, title in (
-        ("vi", "Hướng dẫn xử lý Job-Lock · TOAN AAS"),
+        ("vi", "Hướng dẫn khôi phục công việc · TOAN AAS"),
         ("en", "Job-Lock Recovery Guide · TOAN AAS"),
         ("zh", "任务锁恢复指南 · TOAN AAS"),
     ):

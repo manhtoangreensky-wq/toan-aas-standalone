@@ -1,0 +1,191 @@
+task_id: STEP6-LIVE-RECONCILIATION-6C
+phase: VERIFY
+status: LOCAL_GATES_AND_TESTER_DONE_READY_FOR_REVISION_PROVENANCE
+whole_goal_complete: false
+base_sha: fb60c059c42465a2a4f0cc065ad0b70c26697e64
+branch: codex/step6-live-reconciliation-6c
+repository: manhtoangreensky-wq/toan-aas-standalone
+remote: github
+origin_is_local_bundle_do_not_push: true
+tracker_issue: 689
+contract_publication:
+  comment: 7647273643
+  sha256: 3535bcb03ed65bfe5e77278ce46f63396bcfcc3573b395047c0bfaf5e8205275
+  exact_readback: 8672_CHARACTERS
+  context_and_title_consumer_amendment:
+    comment: 7647394248
+    exact_readback: 2086_CHARACTERS
+    path: _giao-viec/AMENDMENT-6C1-CONTEXT-AND-TITLE-CONSUMER.md
+  expected_copy_and_history:
+    comment: 7647612400
+    exact_readback: 3733_CHARACTERS
+  history_entry_and_CI:
+    comment: 7647924650
+    exact_readback: 2611_CHARACTERS
+  whole_HTML_controls:
+    comment: 7647976514
+    exact_readback: 1680_CHARACTERS
+  CI_contract:
+    comment: 7648029076
+    exact_readback: 1182_CHARACTERS
+  control_comment_and_CI:
+    comment: 7648234130
+    exact_readback: 1948_CHARACTERS
+  public_source_blob: 406a62528843550e0b4d070b688ed99c6ddd0df9
+  public_map_blob: fc52be9bde4d3cdce6a1e014a56c3be264729856
+plan: docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md
+spec: docs/superpowers/specs/2026-12-12-shell-metadata-natural-copy-6c1.md
+authorization: OWNER_CONTINUE_WITHIN_GOAL_NO_REPEATED_PERMISSION
+application_allowed:
+  - copyfast_pages.py_ONLY_ENUMERATED_STRING_LEAVES
+  - static/portal/portal.js_ONLY_ONE_LITERAL_IN_displayPageTitle_genericServerTitles
+new_tests_allowed:
+  - tests/test_shell_metadata_natural_copy_6c1.py
+  - tests/helpers/shell_metadata_6c1.py
+  - tests/fixtures/shell-metadata-natural-copy-6c1.json
+existing_test_changes: EXACT_AMENDMENTS_RECORDED_BEFORE_TRANSFER
+protected:
+  - Bot_SubDub_route_engine_provider_wallet_PayOS_ENV_secrets_production_data
+  - all_unlisted_application_logic_and_copy
+  - ten_preexisting_owner_yaml
+carry_forward:
+  eight_6B_postrelease_ledger_files: PRESERVE_REVIEW_WITH_THIS_BATCH
+  untracked_owner_yaml_count: 10
+  index_at_start: EMPTY
+held_accepted:
+  6B_PR: 885
+  receipt_comment: 7644973813
+  rerun: NO_UNLESS_SOURCE_CHANGES
+workers:
+  model: gemini-4-hydrogen-xhigh
+  effort: xhigh
+  mode: ISOLATED_JSON_PROPOSAL_ONLY
+  shared_checkout_writes: false
+  handoff_round: 1
+  same_ac_application_failures: 0
+  titles:
+    transport: SUCCESS_EXIT0_COLLECTED
+    proposal: PATCH_READY_35_BLOCKS_39_LEAVES_UNIQUE_ANCHORS
+    verification: NOT_RUN
+  descriptions:
+    transport: SUCCESS_EXIT0_COLLECTED
+    proposal: PATCH_READY_19_BLOCKS_51_LEAVES_UNIQUE_ANCHORS
+    verification: NOT_RUN
+  tests:
+    transport: SUCCESS_EXIT0_COLLECTED_SPEC_MISSING_NO_PATCH
+    classification: DISPATCH_CONTEXT_DEFECT_NOT_WORKER_IMPLEMENTATION_FAILURE
+  helper_R1A:
+    transport: SUCCESS_EXIT0_COLLECTED
+    integrated_exact: true
+    verification: 12of12_RENDER_AND_DUPLICATE_GUARD_PASS
+  title_consumer:
+    transport: SUCCESS_EXIT0_COLLECTED
+    integrated_exact: true
+    verification: CURRENT427_VM_AND_BASE_PLUS_ONE_LITERAL_PASS
+  tests_R1B:
+    transport: SUCCESS_EXIT0_COLLECTED
+    integrated_exact: true
+    current_RED: 407FAIL20PASS_EXIT1
+    current_GREEN: 427PASS0FAIL_EXIT0
+  expected_A_B:
+    transport: SUCCESS_EXIT0_COLLECTED_BOTH
+    integrated_exact: 19BLOCKS17FILES
+    AST_review: ONLY50STRINGCONSTANTS_ASSERTION_OPERATORS_UNCHANGED
+    compile: 18of18PASS
+    isolated_QA:
+      status: TERMINAL_COLLECTED
+      branch: 133PASS22FAIL
+      archived_BASE: 133PASS22FAIL_SAME17SELECTORS_RUNTIME
+      same_failed_test_IDs: 22of22
+      new_failures: 0_IN_THIS_GROUP
+      receipt: shell-metadata6c1-baseline-qa/receipt.json
+  history_core:
+    transport: R1_AND_R2_TERMINAL_COLLECTED
+    same_AC_guard_failures: 1_RESOLVED_BY_R2
+    coordinator_transfer_failure: REPAIRED_LITERAL_CALLBACK_NOT_WORKER_FAILURE
+    Python: 5of5PASS
+    Node: 4PASS_PLUS1TEMP_ISOLATED_PASS_SAME_R2_CODE
+    fixture_SHA256: 0a74b0c8a20744bd11ce8292c9c16aca5627e5a55005c1589dfd640a20cf40a0
+  history_entry:
+    transport: SUCCESS_EXIT0_COLLECTED
+    integrated_exact: 4of4FILES
+    6B_downstream: NODE6of6_PYTHON6of6PASS_PINS_VECTORS_UNCHANGED
+  CI_registration:
+    transport: SUCCESS_EXIT0_COLLECTED
+    integrated_exact: ONLY4LINES_IN_WORKFLOW
+  CI_contract:
+    transport: SUCCESS_EXIT0_COLLECTED
+    integrated_exact: CASE5_EXPECTED8_PLUS_CONTROLS_FILEPATH
+    full_partition: 6of6PASS_OUTSIDE_SANDBOX
+  whole_HTML_controls:
+    transport: R1_AND_R1A_TERMINAL_COLLECTED
+    R1: 42PASS1FAIL_ROOT_SPEC_MISSED_INERT_BOOTSTRAP_COMMENT_NOT_WORKER_FAILURE
+    R1A: 44of44PASS
+    legacy_whole_HTML_suites: 21of21PASS_ISOLATED_CHILD_ONLY_QA
+    app_and_template_unchanged_during_repair: true
+  final_local_gate:
+    Node: 5of5PASS_EXIT0
+    Python: 476of476PASS_EXIT0
+    receipt: shell-metadata6c1-final-local-gate-r1/receipt.json
+  downstream_Node:
+    status: FIRST_JOB_TERMINAL_TIMEOUT900S_SIGTERM_COLLECTED
+    suite_files: 28
+    first_partial_evidence: 240PASS0FAIL_THROUGH_FIRST10FILES_NO_FINAL_COMMAND_TOTAL
+    receipt: shell-metadata6c1-downstream-node-r1/receipt.json
+    resume:
+      mode: ONLY_REMAINING18FILES_IN3READONLY_GROUPS6EACH
+      group0_handle: 37917
+      group1_handle: 97979
+      group2_handle: 31886
+      current_status: ALL3GROUPS_TERMINAL_PASS_COLLECTED
+      first7_terminal_files: 193PASS0FAIL_EXIT0
+      latest_terminal_files: 18of18COMMANDS_350PASS0FAIL_EXIT0
+      group0: 6of6COMMANDS96PASS_TERMINAL_COLLECTED
+      group1: 6of6COMMANDS173PASS_TERMINAL_COLLECTED
+      group2: 6of6COMMANDS81PASS_TERMINAL_COLLECTED
+      no_relaunch_first10_completed_files: true
+      aggregate_observed_case_pass: 590
+      aggregate_SHA256: 330a84422cde705aa8ae0d36ab984e314fa05d120b14a358ae05c149015f6f52
+      full172_commands_claimed: false
+  independent_Tester:
+    agent: review_6c_metadata_dependencies
+    status: COMPLETED_READ_ONLY_NO_NEW_P0_P1_P2
+    P3_document_finding: READINESS_PARTITION_SUMMARY_RECONCILED
+    review: docs/reports/shell-metadata-6c1-tester-review-20261212.md
+    project: KIEM-THU/PHIEN-SHELL-METADATA-6C1-20261212.md
+  proposal_candidate_lf_sha256: a5d03412a4c72bb4df574b020a15c95e4f6ad7e3c08cf618b6c88192fd10fb38
+  application_integrated: true_EXACT55WORKERBLOCKS_TWOFILES
+  private_capsule_root: QA_ARTIFACT_ROOT_NOT_FOR_PUBLICATION
+current_gates:
+  prepush: docs/reports/shell-metadata-6c1-prepush-20261212.md
+  prepush_status: BLOCKED_PENDING_REVISION_PROVENANCE_AND_STAGING
+  readiness: docs/reports/shell-metadata-natural-copy-6c1-readiness-20261212.md
+  CI_partition: 6of6PASS_EXACT8GATE_AND_CONTROLS_COMMAND
+  full_regression: LOCAL_DELTA_EVIDENCE_DONE_REMOTE_CI_REQUIRED_NO_EARLY_RELEASE
+  metadata_286:
+    refresh: EXACT5MEASURED_ROWS_IDENTITIES_AND_NONMEASUREMENT_FIELDS_PRESERVED
+    test: 32PASS1FAIL_WINDOWS_MODE0600
+    baseline_exact_failing_case: SAME438_VS384_FAIL_ON_ARCHIVED_BASE
+    new_failure: false_IN_MATCHED_CASE
+  dependency_audit: docs/reports/shell-metadata-6c1-dependency-audit-20261212.md
+  signed_production: BLOCKED_EXISTING_CHROME_REDIRECTED_LOGIN
+  production_offline: FLAG_FALSE_NO_ENV_AUTHORITY_IN_SCOPE
+  motion: LAST_AFTER_STEP6_RECONCILIATION
+scheduled_continuation:
+  old_automation_id: 2960e77b-17cc-4bc6-a74c-4b2512f54f52
+  old_status: DELETED_SUCCESSFULLY_AT_CONTINUATION_START
+  automation_id: 340c78b0-c459-43cb-a81d-56e6681c6e13
+  status: DELETED_SUCCESSFULLY_AT_CONTINUATION_START
+  interval_minutes: 5
+  stop: DELETE_AT_FIRST_INVOCATION
+provider_calls: 0
+wallet_mutations: 0
+production_data_writes: 0
+push: NO
+merge: NO
+deploy: NO
+live_pass: NOT_TESTED_FOR_6C
+next:
+  - EXACT_STAGING_SECRET_PROTECTED_REVIEW_AND_SOURCE_COMMIT
+  - REFRESH_METADATA_OPERATIONS_DOCS_AND_TESTER_PREPUSH_GATE
+  - ONLY_AFTER_GATES_PUSH_CI_MERGE_WEBONLY_DEPLOY_SCOPED_LIVE

@@ -102,5 +102,5 @@ def test_shared_account_settings_nav_has_the_same_scope_on_the_language_page() -
 def test_security_route_keeps_its_resolved_title_when_the_server_shell_is_generic() -> None:
     title_resolver = _section(PORTAL, "function displayPageTitle(page, context)", "const NAVIGATION_I18N_KEYS")
 
-    assert 'const genericServerTitles = new Set(["TOAN AAS", "TOAN AAS Workspace"]);' in title_resolver
+    assert 'const genericServerTitles = new Set(["TOAN AAS", "TOAN AAS Workspace", "Không gian làm việc · TOAN AAS"]);' in title_resolver
     assert "!genericServerTitles.has(serverTitle)" in title_resolver

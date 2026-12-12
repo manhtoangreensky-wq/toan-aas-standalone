@@ -209,14 +209,14 @@ def test_data_controls_has_localized_document_metadata_and_first_paint_title() -
     assert 'if (path === "/account/data-controls") return uiText("page.dataControls.title", fallback);' in title
     assert 'if (path === "/account/data-controls") return uiText("page.dataControls.description", fallback);' in description
     assert '"Kiểm soát dữ liệu Web": "page.dataControls.title"' in navigation
-    assert '"/account/data-controls": {"vi": "Kiểm soát dữ liệu Web · TOAN AAS", "en": "Web data controls · TOAN AAS", "zh": "Web 数据控制 · TOAN AAS"},' in PAGES
+    assert '"/account/data-controls": {"vi": "Quản lý dữ liệu · TOAN AAS", "en": "Web data controls · TOAN AAS", "zh": "Web 数据控制 · TOAN AAS"},' in PAGES
 
 
 def test_data_controls_first_paint_description_is_route_and_locale_specific() -> None:
     expected_descriptions = {
-        "vi": "Xuất dữ liệu authoring thuộc Web và tạo yêu cầu review xóa theo phạm vi, không tác động Bot hoặc hệ thống canonical khác.",
-        "en": "Export Web-owned authoring data and create scope-bound erasure-review requests without affecting the Bot or another canonical system.",
-        "zh": "导出 Web 拥有的创作数据，并创建范围受限的删除审核请求，不影响 Bot 或其他权威系统。",
+        "vi": "Xuất dữ liệu đã tạo trong ứng dụng hoặc gửi yêu cầu xem xét xóa dữ liệu. Tài khoản Telegram và dữ liệu ở các dịch vụ khác không thay đổi.",
+        "en": "Export data created in the app or request a review for its deletion. Your Telegram account and data in other services stay unchanged.",
+        "zh": "导出在应用中创建的数据，或申请审核删除这些数据。您的 Telegram 账户和其他服务中的数据保持不变。",
     }
 
     assert "_PORTAL_SHELL_DESCRIPTIONS" in PAGES

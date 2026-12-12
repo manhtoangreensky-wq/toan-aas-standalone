@@ -91,6 +91,10 @@ jobs:
         run: |
           node --test tests/legal-privacy-clarity-6b.test.mjs tests/public-legal-privacy-clarity-6b-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_legal_privacy_locale_contracts.py tests/test_public_legal_privacy_clarity_6b_historical.py
+      - name: Shell metadata natural copy regressions
+        run: |
+          node --test tests/shell-metadata-natural-copy-6c1-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_shell_metadata_natural_copy_6c1.py tests/test_shell_metadata_natural_copy_6c1_historical.py tests/test_shell_metadata_natural_copy_6c1_controls.py
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

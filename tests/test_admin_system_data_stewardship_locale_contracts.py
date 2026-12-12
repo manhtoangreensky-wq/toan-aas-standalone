@@ -51,7 +51,7 @@ def test_system_stewardship_fixed_copy_uses_reviewed_locale_catalogue() -> None:
     assert 'if (path === "/admin/system-stewardship") return adminSystemStewardshipText("route.title", fallback);' in page_titles
     assert 'if (path === "/admin/system-stewardship") return adminSystemStewardshipText("route.description", fallback);' in page_descriptions
     assert (
-        '"/admin/system-stewardship": {"vi": "System & Data Stewardship · TOAN AAS", '
+        '"/admin/system-stewardship": {"vi": "Quản lý hệ thống và dữ liệu · TOAN AAS", '
         '"en": "System & Data Stewardship · TOAN AAS", '
         '"zh": "系统与数据治理 · TOAN AAS"}'
     ) in pages

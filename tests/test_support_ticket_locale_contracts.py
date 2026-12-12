@@ -335,19 +335,19 @@ def test_customer_support_first_paint_is_localized_and_ticket_detail_is_strict()
     case_id = "1c4f86fe-12e5-4a67-9b92-c9d50309a2e1"
     expected = {
         "vi": {
-            "/support": ("Hỗ trợ · TOAN AAS", "Tạo và theo dõi yêu cầu Support Desk theo signed Web account; Web không gửi nội dung sang Telegram hoặc provider."),
-            "/tickets": ("Yêu cầu của tôi · TOAN AAS", "Theo dõi các yêu cầu Web thuộc signed account hiện tại; case, phản hồi và quyền sở hữu luôn do máy chủ xác minh."),
-            f"/tickets/{case_id}": ("Chi tiết yêu cầu · TOAN AAS", "Xem case Support Desk owner-scoped; nội dung và trạng thái chỉ mở sau khi máy chủ xác minh phiên hiện tại."),
+            "/support": ("Hỗ trợ · TOAN AAS", "Gửi và theo dõi yêu cầu hỗ trợ của bạn trong ứng dụng."),
+            "/tickets": ("Yêu cầu của tôi · TOAN AAS", "Xem các yêu cầu hỗ trợ và phản hồi thuộc tài khoản của bạn."),
+            f"/tickets/{case_id}": ("Chi tiết yêu cầu · TOAN AAS", "Xem nội dung, phản hồi và trạng thái yêu cầu hỗ trợ của bạn."),
         },
         "en": {
-            "/support": ("Support · TOAN AAS", "Create and track Support Desk requests for the signed Web account; the Web does not send content to Telegram or providers."),
-            "/tickets": ("My requests · TOAN AAS", "Track Web requests owned by the current signed account; cases, replies and ownership are always verified by the server."),
-            f"/tickets/{case_id}": ("Request details · TOAN AAS", "Review an owner-scoped Support Desk case; content and state open only after the server verifies the current session."),
+            "/support": ("Support · TOAN AAS", "Send and track your support requests in the app."),
+            "/tickets": ("My requests · TOAN AAS", "View support requests and replies belonging to your account."),
+            f"/tickets/{case_id}": ("Request details · TOAN AAS", "View the content, replies and status of your support request."),
         },
         "zh": {
-            "/support": ("支持 · TOAN AAS", "为已签名 Web 账户创建和跟踪支持请求；Web 不会将内容发送到 Telegram 或服务商。"),
-            "/tickets": ("我的请求 · TOAN AAS", "跟踪当前已签名账户拥有的 Web 请求；case、回复和所有权始终由服务器验证。"),
-            f"/tickets/{case_id}": ("请求详情 · TOAN AAS", "查看仅限所有者的 Support Desk case；内容和状态仅在服务器验证当前会话后开放。"),
+            "/support": ("支持 · TOAN AAS", "在应用中发送并跟踪您的支持请求。"),
+            "/tickets": ("我的请求 · TOAN AAS", "查看属于您账户的支持请求和回复。"),
+            f"/tickets/{case_id}": ("请求详情 · TOAN AAS", "查看您的支持请求内容、回复和状态。"),
         },
     }
 
