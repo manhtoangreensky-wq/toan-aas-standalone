@@ -10469,6 +10469,7 @@
         "KIEM-THU/PHIEN-VOICE-FORM-COPY-20261204.md",
         "KIEM-THU/PHIEN-VOICE-LOGOUT-CURRENTNESS-C05-20261212.md",
         "KIEM-THU/PHIEN-VOICE-STEPS-NATURAL-20261201.md",
+        "KIEM-THU/PHIEN-WORKSPACE-DRAFT-STABLE-RESUME-C06-20261212.md",
         "KIEM-THU/PHIEN-WORKSPACE-READ-FEEDBACK-20261130.md",
         "KIEM-THU/PHIEN-WORKSPACE-SESSION-HANDOFF-20261201.md",
         "README.md",
@@ -10476,10 +10477,9 @@
         "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
         "admin.html",
         "admin_capability_matrix.json",
-        "admin_ops.py",
-        "app.py"
+        "admin_ops.py"
       ],
-      "occurrences": 1301,
+      "occurrences": 1304,
       "provider": "PayOS"
     },
     {
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 884,
-  "source_files_scanned": 884,
-  "source_fingerprint_sha256": "7d738be7ea123655c7c40ba2f899464d5aec56fedba30724d5a4958a4d78706f",
+  "source_files_discovered": 888,
+  "source_files_scanned": 888,
+  "source_fingerprint_sha256": "f43a955998bc9fab799320426b3ffa223f224c86b0d44157a4ff6fd6f5d6c1f1",
   "source_root": "repository-root",
   "ui_path_references": [
     {
