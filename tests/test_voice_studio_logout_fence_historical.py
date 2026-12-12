@@ -15,6 +15,9 @@ from tests.helpers.voice_studio_logout_fence_historical import (
     FILE,
     voice_studio_logout_fence_historical_source,
 )
+from tests.helpers.workspace_draft_stable_resume_historical import (
+    apply_workspace_draft_stable_resume_historical,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = "8940bdab53d43ecb89346f596de1ffcabee64a6b"
@@ -51,7 +54,10 @@ def test_physical_source_matches_base_plus_single_insert_and_inverse_restores_ba
     assert AFTER not in base_lf
 
     expected_current_lf = base_lf.replace(BEFORE, AFTER, 1)
-    physical_raw = (ROOT / FILE).read_bytes().decode("utf-8")
+    physical_raw = apply_workspace_draft_stable_resume_historical(
+        (ROOT / FILE).read_bytes().decode("utf-8"),
+        FILE,
+    )
     physical_lf = physical_raw.replace("\r\n", "\n")
 
     assert physical_lf == expected_current_lf
