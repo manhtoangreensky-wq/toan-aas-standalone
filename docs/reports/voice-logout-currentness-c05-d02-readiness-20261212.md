@@ -80,3 +80,29 @@ DEPLOY=NO_FOR_C05; LIVE_PASS=NOT_TESTED; WHOLE_GOAL_COMPLETE=false.
 C06 single Resume mất form sau hydration vẫn là nativeRED riêng, không
 được đóng bởi bản sửa này. C04/native33, C05race còn lại, C01–C14,
 device/Safari/PWA/locale sweep và motion vẫn giữ trạng thái plan mẹ.
+
+## CI887 — correction hồ sơ metadata
+
+CI48978263319 exactHEAD2f: Presentation A/B đạt. Verify dừng tại
+`test_readiness_json_has_explicit_truth_and_file_metadata`:1failed,
+301passed,2warnings,63.83s; authenticated job skipped. Không có
+browser/authenticated artefact đạt để merge; C05 chưa được phát hành.
+
+Root đo286metadata rows,6row lệch sau C05 source/test/CI/docs thay đổi.
+Local single-assertion RED1failed,1.31s cùng lỗi workflow bytes
+18759khác18906. Đây là thiếu cập nhật hồ sơ điều phối, không tăng app
+failure của Antigravity hoặc bỏ test để né gate.
+
+Phạm vi correction và các hash thực được khóa ở
+`2026-12-12-c05-ci-tester-metadata-amendment.md`. Chỉ cập nhật metadata/
+hồ sơ;13code/test/CI files,474scoped checks và nativeD02 giữ nguyên
+fingerprint và không chạy lại. Whole Tester-workspace test/provenance/
+replacementCI/artefact/merge/deploy/LIVE có gate riêng, chưa suy đạt.
+
+Correction local:286/286row khớp physical lines/bytes/SHA; exact inverse
+6row+hai trường trả nguyên JSON BASE. Whole Tester file candidate
+32passed/1failed,2.03s; baseline metadata replay trên cùng test/script
+31passed/2failed,1.65s. Metadata case đã được sửa,0newfailure.
+Mode-permission case trên Windows còn lỗi438khác384 ở cảhai phía;
+không sửa code/test, không claim wholefilePASS. Replacement Ubuntu CI
+giữ nguyên toàn bộ assertion và là cổng release bắt buộc.
