@@ -10462,6 +10462,7 @@
         "KIEM-THU/PHIEN-MUSIC-SFX-FIXED-RESULT-COPY-20261209.md",
         "KIEM-THU/PHIEN-PDF-COMPRESS-META-20261118.md",
         "KIEM-THU/PHIEN-PDF-SPLIT-META-20261117.md",
+        "KIEM-THU/PHIEN-PUBLIC-LEGAL-PRIVACY-CLARITY-6B-20261212.md",
         "KIEM-THU/PHIEN-RESPONSIVE-A11Y-5A-20261210.md",
         "KIEM-THU/PHIEN-VAULT-PROJECT-OPTIONS-20261120.md",
         "KIEM-THU/PHIEN-VOICE-FORM-COPY-20261204.md",
@@ -10476,10 +10477,9 @@
         "admin_ops.py",
         "app.py",
         "billing.py",
-        "bot_to_web_parity_matrix.json",
-        "config.py"
+        "bot_to_web_parity_matrix.json"
       ],
-      "occurrences": 1297,
+      "occurrences": 1300,
       "provider": "PayOS"
     },
     {
@@ -10732,7 +10732,7 @@
         "copyfast_guide_center.py",
         "copyfast_image_generation_job_bridge.py"
       ],
-      "occurrences": 2571,
+      "occurrences": 2563,
       "provider": "Telegram"
     }
   ],
@@ -18884,39 +18884,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 871,
-  "source_files_scanned": 871,
-  "source_fingerprint_sha256": "1c00a715609e909450cac7207fcb79d31bd89ef6c72240a08fee874c87288432",
+  "source_files_discovered": 874,
+  "source_files_scanned": 874,
+  "source_fingerprint_sha256": "412887f4e3b7ba7b22dec12111f97338f78db77cdc089ad0c2fe0c2e6322361a",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36793,
+      "line": 36783,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37109,
+      "line": 37099,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36457,
+      "line": 36447,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36706,
+      "line": 36696,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36078,
+      "line": 36068,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36370,
+      "line": 36360,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19156,7 +19156,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 38229,
+      "line": 38219,
       "path": "/features"
     },
     {

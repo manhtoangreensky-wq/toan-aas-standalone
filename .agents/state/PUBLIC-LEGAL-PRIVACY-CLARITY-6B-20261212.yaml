@@ -1,10 +1,11 @@
 task_id: PUBLIC-LEGAL-PRIVACY-CLARITY-6B
-phase: REVIEW
-status: LOCAL_GATES_AND_FINAL_SCOPE_PASS_SOURCE_COMMIT_PROVENANCE_PENDING_NOT_RELEASED
+phase: VERIFY
+status: SOURCE_COMMITTED_WEB_PROVENANCE_PASS_EVIDENCE_COMMIT_REQUIRED_NOT_RELEASED
 goal_status: ACTIVE
 whole_goal_complete: false
 base_sha: a61bffa647d860b4ee28444ef491a49872e2db48
-head_sha: a61bffa647d860b4ee28444ef491a49872e2db48_LOCAL_CHANGES_NOT_COMMITTED
+source_sha: 3a09c95fff41489d73accd6b1dfbf087af7df13e
+head_sha: RESOLVE_CURRENT_GIT_HEAD_AFTER_EVIDENCE_COMMIT
 branch: codex/public-legal-privacy-clarity-6b
 repository: manhtoangreensky-wq/toan-aas-standalone
 remote: github_ORIGIN_IS_LOCAL_BUNDLE_DO_NOT_PUSH_ORIGIN
@@ -160,19 +161,23 @@ prepush:
   final_source_hashes: Four_app_and_two_current6Btests_EXACT_CANONICAL_GREEN
   frozen_spec_hash: UNCHANGED
   public_payload_machine_paths: 0
-  web_only_provenance: PENDING_CLEAN_SOURCE_COMMIT_EXACT_HEAD
+  source_commit: 3a09c95fff41489d73accd6b1dfbf087af7df13e_56EXACT_ALLOWLISTED_FILES
+  web_only_provenance: SOURCE_HEAD_REFRESH_AND_VERIFY_PASS_EXPECT_FINAL_EVIDENCE_HEAD_VERIFY
+  web_source_fingerprint_sha256: 412887f4e3b7ba7b22dec12111f97338f78db77cdc089ad0c2fe0c2e6322361a
+  refresh_outputs: ONLY_reports_migration_preflight_json_and_web_inventory_json
+  non_Web_preflight: EXACT_UNCHANGED
+  refreshed_provenance_secret_gate: PASS_2files
   secret_gate_added_payload: PASS_no_findings
-  staged_diff_gate: PENDING_ALLOWLIST_ONLY_STAGE
-  push_gate: NOT_READY_UNTIL_SOURCE_AND_PROVENANCE_COMMIT_VERIFY
+  staged_diff_gate: SOURCE56_EXACT_PASS_OWNER10_HASHES_UNCHANGED
+  push_gate: FINAL_EVIDENCE_HEAD_VERIFY_REQUIRED
 continuation:
   local_only_details: _giao-viec/6B-LOCAL-CONTINUATION.json_NEVER_STAGE
   old_history_archive: _giao-viec/6B-STATE-HISTORY-PRE-CLOSURE.yaml_NEVER_STAGE
   QA_handles: ALL_TERMINAL_COLLECTED
   scheduled_QA_heartbeat: DELETED_AFTER_ALL_TERMINAL_AND_REGRESSION_CLOSURE_SAVED
 next_actions:
-  - Stage56_allowlisted_files_verify_index_and_commit_source
-  - Refresh_only_two_Web_provenance_files_and_verify_source_then_evidence_commit
-  - Final_exact_HEAD_verify_then_push_github_and_one_draftPR
+  - Commit_two_refreshed_Web_provenance_files_and_this_non_source_state
+  - Verify_final_HEAD_and_source_ancestor_then_push_github_and_one_draftPR
   - ExactHEAD_CI_artifacts_merge_Webonlydeploy_runtime_publicLIVE
   - Keep5b_signed_AC7_PWA_flag_limit_and_motion7a_then7b_LAST_open
 provider_calls: 0
