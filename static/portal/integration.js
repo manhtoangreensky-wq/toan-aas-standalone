@@ -28098,6 +28098,64 @@
     }
   }
 
+  async function showDuplicatedVoiceVault(vaultId, sourceRoute, sessionEpoch, message) {
+    const nextId = typeof vaultId === "string" ? vaultId.trim() : "";
+    if (!nextId || nextId !== vaultId || nextId === "." || nextId === ".." || encodeURIComponent(nextId) !== nextId || !validVoiceStudioVaultId(nextId)) {
+      return null;
+    }
+    const targetRoute = `/voice-studio/${encodeURIComponent(nextId)}`;
+    const expectedSource = typeof sourceRoute === "string" ? sourceRoute.split("?")[0] : "";
+    const isCurrent = (expectedPath, portal) => sessionEpoch === voiceStudioSessionEpoch
+      && Boolean(expectedPath)
+      && currentPortalPath() === expectedPath
+      && isNativeVoiceStudioPath(targetRoute)
+      && !isNativeVoiceDirectionComposerPath(targetRoute)
+      && portal.voiceStudioEnabled === true
+      && Boolean(portal.capabilities && portal.capabilities["voice-studio-view"] === true)
+      && Boolean(portal.session && portal.session.authenticated === true)
+      && !(portal.pageStates && (portal.pageStates[expectedPath] === "guarded" || portal.pageStates[expectedPath] === "failed"));
+    if (!isCurrent(expectedSource, base())) return null;
+    try {
+      if (!window.history || typeof window.history.pushState !== "function") {
+        window.location.assign(targetRoute);
+        return null;
+      }
+      window.history.pushState({}, "", targetRoute);
+    } catch (_) {
+      window.location.assign(targetRoute);
+      return null;
+    }
+    merge({
+      path: targetRoute,
+      title: "TOAN AAS",
+      voiceVaultDetail: {},
+      voiceCueSheet: {},
+      voiceStudioReadState: "loading",
+      pageStates: { ...(base().pageStates || {}), [targetRoute]: "loading" }
+    });
+    let hydrated = null;
+    try {
+      hydrated = await hydrateVoiceVault(nextId);
+    } catch (_) {
+      return null;
+    }
+    const after = base();
+    const hv = hydrated && hydrated.vault && typeof hydrated.vault === "object" ? hydrated.vault : null;
+    const pv = after.voiceVaultDetail && after.voiceVaultDetail.vault && typeof after.voiceVaultDetail.vault === "object"
+      ? after.voiceVaultDetail.vault
+      : null;
+    if (
+      !isCurrent(targetRoute, after)
+      || after.voiceStudioReadState !== "ready"
+      || !hv || !validVoiceStudioVaultId(hv.id) || String(hv.id) !== nextId
+      || !pv || !validVoiceStudioVaultId(pv.id) || String(pv.id) !== nextId
+    ) {
+      return null;
+    }
+    toast(voiceStudioActionFeedbackText("voice-vault-duplicate", message || "Đã nhân bản Voice Vault riêng tư."));
+    return hydrated;
+  }
+
   async function voiceStudioMutation({ action, route, scope, path, method, payload, onSuccess }) {
     // Use the same write discipline as the other Web-native workspaces:
     // browser-generated idempotency, CSRF in `api`, no retry after an
@@ -35346,6 +35404,7 @@
           ? `/voice-studio/vaults/${encodeURIComponent(vaultId)}/restore-version`
           : `/voice-studio/vaults/${encodeURIComponent(vaultId)}/${encodeURIComponent(operation)}`;
         const scope = `voice-studio:vault:${vaultId}:${operation}${targetRevision ? `:${targetRevision}` : ""}`;
+        const duplicateSessionEpoch = action === "voice-vault-duplicate" ? voiceStudioSessionEpoch : null;
         await voiceStudioMutation({
           action, route, scope, path, payload,
           onSuccess: async (result) => {
@@ -35355,8 +35414,7 @@
             if (action === "voice-vault-duplicate" && !createdId) throw new Error("Máy chủ chưa trả bản sao Voice Vault hợp lệ.");
             await hydrateVoiceStudio();
             if (createdId) {
-              toast(voiceStudioActionFeedbackText(action, result.message || "Đã nhân bản Voice Vault riêng tư."));
-              window.location.assign(`/voice-studio/${encodeURIComponent(createdId)}`);
+              await showDuplicatedVoiceVault(createdId, route, duplicateSessionEpoch, result.message);
               return;
             }
             await hydrateVoiceVault(vaultId);

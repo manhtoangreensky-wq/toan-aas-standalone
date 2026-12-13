@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { applyVoiceVaultDuplicateDestinationHistorical } from "./helpers/voice-vault-duplicate-destination-historical.mjs";
 import {
   APPLICATION_PROPOSAL_SHA256, BASE_SHA, FAIL, FILE_PINS, FIXTURE_FILE, FIXTURE_SHA256,
   RECORDS, SCHEMA_VERSION, SPEC_ID, applyWorkspaceDraftResumeCopyHistorical,
@@ -77,15 +78,18 @@ test("git BASE forward 7 records reaches physical integration.js & portal-i18n.j
     assert.throws(() => assertPhysicalCandidate(baseLf, pin, candidateLf));
 
     const curRaw = fs.readFileSync(path.join(ROOT, pin.file), "utf8");
-    assertPhysicalCandidate(curRaw, pin, candidateLf);
+    const peeledRaw = applyVoiceVaultDuplicateDestinationHistorical(curRaw, pin.file);
+    if (pin.file === I18N_FILE) assert.strictEqual(peeledRaw, curRaw);
+    assertPhysicalCandidate(peeledRaw, pin, candidateLf);
 
-    const revertedRaw = applyWorkspaceDraftResumeCopyHistorical(curRaw, pin.file);
-    const isCrlfOwned = curRaw.includes(crlf(fileRecs[0].after));
-    let expectedRaw = curRaw;
+    const revertedRaw = applyWorkspaceDraftResumeCopyHistorical(peeledRaw, pin.file);
+    const isCrlfOwned = peeledRaw.includes(crlf(fileRecs[0].after));
+    let expectedRaw = peeledRaw;
     for (const rec of fileRecs) {
       expectedRaw = expectedRaw.split(isCrlfOwned ? crlf(rec.after) : rec.after).join(isCrlfOwned ? crlf(rec.before) : rec.before);
     }
     assert.equal(revertedRaw, expectedRaw);
+    assert.equal(applyWorkspaceDraftResumeCopyHistorical(curRaw, pin.file), expectedRaw);
     assert.equal(lf(revertedRaw), baseLf);
     assert.equal(sha(lf(revertedRaw)), pin.base_source_lf_sha256);
     assert.equal(applyWorkspaceDraftResumeCopyHistorical(revertedRaw, pin.file), revertedRaw);
@@ -93,7 +97,7 @@ test("git BASE forward 7 records reaches physical integration.js & portal-i18n.j
     for (const [input, expected] of [
       [candidateLf, baseLf],
       [crlf(candidateLf), crlf(baseLf)],
-      [crlf(lf(curRaw)), crlf(baseLf)],
+      [crlf(lf(peeledRaw)), crlf(baseLf)],
     ]) {
       const reverted = applyWorkspaceDraftResumeCopyHistorical(input, pin.file);
       assert.equal(reverted, expected);

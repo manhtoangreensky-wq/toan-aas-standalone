@@ -1,6 +1,7 @@
 // Finite historical compatibility adapter for STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY. Never loaded by the app.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { applyVoiceVaultDuplicateDestinationHistorical } from "./voice-vault-duplicate-destination-historical.mjs";
 
 export const SCHEMA_VERSION = "c12-resume-copy-history.v1";
 export const SPEC_ID = "STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY";
@@ -259,6 +260,7 @@ export function applyWorkspaceDraftResumeCopyHistorical(source, file) {
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
   const records = RECORDS_BY_FILE.get(file);
   if (!records || source.length === 0) return source;
+  source = applyVoiceVaultDuplicateDestinationHistorical(source, file);
 
   const hits = [];
   for (const rec of records) {

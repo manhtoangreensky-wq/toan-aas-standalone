@@ -104,6 +104,11 @@ jobs:
         run: |
           node --test tests/workspace-draft-resume-copy.test.mjs tests/workspace-draft-resume-copy-history.test.mjs tests/workspace-draft-resume-copy-consumers.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_workspace_draft_resume_copy_historical.py
+      - name: Voice vault duplicate destination regressions
+        run: |
+          node --check tests/helpers/voice-studio-action-feedback-runtime.mjs
+          node --test tests/voice-vault-duplicate-destination.test.mjs tests/voice-vault-duplicate-destination-history.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_vault_duplicate_destination_historical.py
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

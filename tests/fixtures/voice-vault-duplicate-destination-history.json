@@ -1,0 +1,44 @@
+{
+  "schema_version": "c04-duplicate-destination-history.v1",
+  "spec_id": "STEP6-ISOLATED-DELTA/C04-DUPLICATE-DESTINATION-FEEDBACK",
+  "base_sha": "677f9334055c6166f9a6f056b7be103ff06bb0ee",
+  "application_proposal_sha256": "219417157ffc7a97ce0553a6c6d63ed1a9d88d08dfa12400d35d7471779f99c2",
+  "files": [
+    {
+      "file": "static/portal/integration.js",
+      "base_source_lf_sha256": "756dca6bc2f2c0cbe9552320024c490c7d7b3d5f81a8867f5b252e1a0e0b47fd",
+      "candidate_source_lf_sha256": "73aafafde56d8df0ef137b85dcceda454ec4fc90188ba61c832435b4a181ec49",
+      "record_ids": [
+        "C04-duplicate-helper",
+        "C04-duplicate-snapshot",
+        "C04-duplicate-callsite"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "C04-duplicate-helper",
+      "file": "static/portal/integration.js",
+      "before": "  async function voiceStudioMutation({ action, route, scope, path, method, payload, onSuccess }) {",
+      "after": "  async function showDuplicatedVoiceVault(vaultId, sourceRoute, sessionEpoch, message) {\n    const nextId = typeof vaultId === \"string\" ? vaultId.trim() : \"\";\n    if (!nextId || nextId !== vaultId || nextId === \".\" || nextId === \"..\" || encodeURIComponent(nextId) !== nextId || !validVoiceStudioVaultId(nextId)) {\n      return null;\n    }\n    const targetRoute = `/voice-studio/${encodeURIComponent(nextId)}`;\n    const expectedSource = typeof sourceRoute === \"string\" ? sourceRoute.split(\"?\")[0] : \"\";\n    const isCurrent = (expectedPath, portal) => sessionEpoch === voiceStudioSessionEpoch\n      && Boolean(expectedPath)\n      && currentPortalPath() === expectedPath\n      && isNativeVoiceStudioPath(targetRoute)\n      && !isNativeVoiceDirectionComposerPath(targetRoute)\n      && portal.voiceStudioEnabled === true\n      && Boolean(portal.capabilities && portal.capabilities[\"voice-studio-view\"] === true)\n      && Boolean(portal.session && portal.session.authenticated === true)\n      && !(portal.pageStates && (portal.pageStates[expectedPath] === \"guarded\" || portal.pageStates[expectedPath] === \"failed\"));\n    if (!isCurrent(expectedSource, base())) return null;\n    try {\n      if (!window.history || typeof window.history.pushState !== \"function\") {\n        window.location.assign(targetRoute);\n        return null;\n      }\n      window.history.pushState({}, \"\", targetRoute);\n    } catch (_) {\n      window.location.assign(targetRoute);\n      return null;\n    }\n    merge({\n      path: targetRoute,\n      title: \"TOAN AAS\",\n      voiceVaultDetail: {},\n      voiceCueSheet: {},\n      voiceStudioReadState: \"loading\",\n      pageStates: { ...(base().pageStates || {}), [targetRoute]: \"loading\" }\n    });\n    let hydrated = null;\n    try {\n      hydrated = await hydrateVoiceVault(nextId);\n    } catch (_) {\n      return null;\n    }\n    const after = base();\n    const hv = hydrated && hydrated.vault && typeof hydrated.vault === \"object\" ? hydrated.vault : null;\n    const pv = after.voiceVaultDetail && after.voiceVaultDetail.vault && typeof after.voiceVaultDetail.vault === \"object\"\n      ? after.voiceVaultDetail.vault\n      : null;\n    if (\n      !isCurrent(targetRoute, after)\n      || after.voiceStudioReadState !== \"ready\"\n      || !hv || !validVoiceStudioVaultId(hv.id) || String(hv.id) !== nextId\n      || !pv || !validVoiceStudioVaultId(pv.id) || String(pv.id) !== nextId\n    ) {\n      return null;\n    }\n    toast(voiceStudioActionFeedbackText(\"voice-vault-duplicate\", message || \"Đã nhân bản Voice Vault riêng tư.\"));\n    return hydrated;\n  }\n\n  async function voiceStudioMutation({ action, route, scope, path, method, payload, onSuccess }) {",
+      "before_sha256": "0e39353383a8bea2e9370b4481433ed7b5a3419ebf1010bc6d4758ce46c0f41f",
+      "after_sha256": "49746ea7d167bcb175641715c17486a725ace83111246c547df48c48287c892d"
+    },
+    {
+      "id": "C04-duplicate-snapshot",
+      "file": "static/portal/integration.js",
+      "before": "        const scope = `voice-studio:vault:${vaultId}:${operation}${targetRevision ? `:${targetRevision}` : \"\"}`;\n        await voiceStudioMutation({",
+      "after": "        const scope = `voice-studio:vault:${vaultId}:${operation}${targetRevision ? `:${targetRevision}` : \"\"}`;\n        const duplicateSessionEpoch = action === \"voice-vault-duplicate\" ? voiceStudioSessionEpoch : null;\n        await voiceStudioMutation({",
+      "before_sha256": "8b36b13b022e1b163160515c32bfae5e81c48d43d33271742305938c21f57138",
+      "after_sha256": "5e059c9cbd122c00ddacfb43694f121bb32c3003a91fccff0b5b8ef79da1148d"
+    },
+    {
+      "id": "C04-duplicate-callsite",
+      "file": "static/portal/integration.js",
+      "before": "            await hydrateVoiceStudio();\n            if (createdId) {\n              toast(voiceStudioActionFeedbackText(action, result.message || \"Đã nhân bản Voice Vault riêng tư.\"));\n              window.location.assign(`/voice-studio/${encodeURIComponent(createdId)}`);\n              return;\n            }",
+      "after": "            await hydrateVoiceStudio();\n            if (createdId) {\n              await showDuplicatedVoiceVault(createdId, route, duplicateSessionEpoch, result.message);\n              return;\n            }",
+      "before_sha256": "92b525913a542bc330e915bf8ceb2c61776abbfc907e93dfa8323fa3fe34a3a3",
+      "after_sha256": "0724b3857d4e26f8455933946b608fe27bb1d382ac30f538172ccbd0c0f5c967"
+    }
+  ]
+}

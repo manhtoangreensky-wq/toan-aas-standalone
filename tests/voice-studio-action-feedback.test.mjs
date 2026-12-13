@@ -64,7 +64,7 @@ const scrubKeys = (v, ks) => (typeof v === "string" ? (ks.has(v) ? "<IDEM_KEY>" 
 function nontextTrace(h) {
   const ks = new Set(h.acquires.map((a) => a?.key).filter((k) => typeof k === "string" && k.length > 0));
   if (h.apiCalls.length && h.acquires.length) assert.equal(h.apiCalls[0].body?.idempotency_key, h.acquires[0].key);
-  return { apiCalls: h.apiCalls.map((c) => ({ method: c.method, path: c.path, headers: scrubKeys(normHeaders(c.headers), ks), body: scrubKeys(c.body, ks) })), busy: h.busy, hydrations: h.hydrations, redirects: h.redirects, acquires: scrubKeys(h.acquires, ks), releases: scrubKeys(h.releases, ks), discards: scrubKeys(h.discards, ks), events: h.events, toastKinds: h.toasts.map((t) => t.kind) };
+  return { apiCalls: h.apiCalls.map((c) => ({ method: c.method, path: c.path, headers: scrubKeys(normHeaders(c.headers), ks), body: scrubKeys(c.body, ks) })), busy: h.busy, hydrations: h.hydrations, redirects: h.redirects, pushStates: h.pushStates, merges: h.merges, acquires: scrubKeys(h.acquires, ks), releases: scrubKeys(h.releases, ks), discards: scrubKeys(h.discards, ks), events: h.events, toastKinds: h.toasts.map((t) => t.kind) };
 }
 
 test("1. 13 write actions x 3 locales localize backend literals and preserve || and untrimmed behavior", async () => {
@@ -319,7 +319,34 @@ test("6. git BASE vs physical integration nontext trace parity across 13 writes 
       ]) {
         h.reset(); baseH.reset(); h.setAcquireNull(false); baseH.setAcquireNull(false); setup();
         await h.run(entry.action, entry.detail); await baseH.run(entry.action, entry.detail);
-        assert.deepEqual(nontextTrace(h), nontextTrace(baseH), `${entry.action} ${loc} ${label} trace`);
+        const candTrace = nontextTrace(h), baseTrace = nontextTrace(baseH);
+        if (entry.action === "voice-vault-duplicate" && label === "success") {
+          const targetRoute = `/voice-studio/${NEW_VAULT_UUID}`;
+          for (const k of ["apiCalls", "busy", "acquires", "releases", "discards", "toastKinds"]) {
+            assert.deepEqual(candTrace[k], baseTrace[k], `${entry.action} ${loc} ${label} ${k}`);
+          }
+          assert.deepEqual(candTrace.redirects, [], `${entry.action} ${loc} ${label} no assign`);
+          assert.deepEqual(candTrace.hydrations, [{ fn: "hydrateVoiceStudio", args: [] }, { fn: "hydrateVoiceVault", args: [NEW_VAULT_UUID] }], `${entry.action} ${loc} ${label} hydrations`);
+          assert.deepEqual(candTrace.pushStates, [{ state: {}, title: "", url: targetRoute, path: targetRoute }], `${entry.action} ${loc} ${label} pushStates`);
+          assert.deepEqual(candTrace.merges, [{ path: targetRoute, title: "TOAN AAS", voiceVaultDetail: {}, voiceCueSheet: {}, voiceStudioReadState: "loading", pageStates: { [targetRoute]: "loading" } }], `${entry.action} ${loc} ${label} merges`);
+          assert.deepEqual(candTrace.events, ["api", "hydrateVoiceStudio", "pushState", "merge", "hydrateVoiceVault", "toast"], `${entry.action} ${loc} ${label} events`);
+          const after = h.base();
+          assert.equal(h.window.location.pathname, targetRoute, `${entry.action} ${loc} ${label} pathname`);
+          assert.equal(after.path, targetRoute, `${entry.action} ${loc} ${label} base path`);
+          assert.equal(after.voiceStudioEnabled, true, `${entry.action} ${loc} ${label} voiceStudioEnabled`);
+          assert.equal(after.capabilities?.["voice-studio-view"], true, `${entry.action} ${loc} ${label} view cap`);
+          assert.equal(after.session?.authenticated, true, `${entry.action} ${loc} ${label} signed session`);
+          assert.equal(after.voiceStudioReadState, "ready", `${entry.action} ${loc} ${label} ready`);
+          assert.equal(after.voiceVaultDetail?.vault?.id, NEW_VAULT_UUID, `${entry.action} ${loc} ${label} detail vault id`);
+          assert.equal(after.pageStates?.[targetRoute], "ready", `${entry.action} ${loc} ${label} route ready`);
+          assert.deepEqual(baseTrace.redirects, [targetRoute], `${entry.action} ${loc} ${label} base redirect`);
+          assert.deepEqual(baseTrace.pushStates, [], `${entry.action} ${loc} ${label} base pushStates`);
+          assert.deepEqual(baseTrace.merges, [], `${entry.action} ${loc} ${label} base merges`);
+          assert.ok(baseTrace.events.includes("redirect") && !baseTrace.events.includes("pushState") && !baseTrace.events.includes("merge") && !baseTrace.events.includes("hydrateVoiceVault"), `${entry.action} ${loc} ${label} base events`);
+          assert.notDeepEqual(candTrace.events, baseTrace.events, `${entry.action} ${loc} ${label} old/new distinct`);
+        } else {
+          assert.deepEqual(candTrace, baseTrace, `${entry.action} ${loc} ${label} trace`);
+        }
         assert.equal(h.toasts[0]?.message, expectedMsg, `${entry.action} ${loc} ${label} message`);
       }
       h.setAcquireNull(false); baseH.setAcquireNull(false);

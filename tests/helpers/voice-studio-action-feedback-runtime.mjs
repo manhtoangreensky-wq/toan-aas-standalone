@@ -112,16 +112,34 @@ function makeNoopEl() {
   };
 }
 
+function hasTwoSpaceFn(src, name) {
+  return new RegExp(`(?:^|\\n)  (?:async\\s+)?function\\s+${name}\\s*\\(`).test(src);
+}
+
+function cloneHost(val) {
+  if (val === null || typeof val !== "object") return val;
+  if (Array.isArray(val)) return val.map(cloneHost);
+  const out = {};
+  for (const [k, v] of Object.entries(val)) out[k] = cloneHost(v);
+  return out;
+}
+
 export function createVoiceActionHarness(options = {}) {
   const integrationSrc = (typeof options.integrationSource === "string" ? options.integrationSource : fs.readFileSync(INTEGRATION_PATH, "utf8")).replace(/\r\n/g, "\n");
   const i18nSrc = fs.readFileSync(I18N_PATH, "utf8").replace(/\r\n/g, "\n");
-  let currentLocale = options.locale || "vi", currentPath = options.route || "/voice-studio", seq = 0;
+  const hasNewDuplicateHelper = hasTwoSpaceFn(integrationSrc, "showDuplicatedVoiceVault");
+  const defaultRoute = options.route || "/voice-studio";
+  let currentLocale = options.locale || "vi", currentPath = defaultRoute, seq = 0;
+  const makePortalState = (routePath) => (hasNewDuplicateHelper
+    ? { path: routePath, voiceStudioEnabled: true, capabilities: { "voice-studio-page": true, "voice-studio-view": true, "music-library-view": false }, session: { authenticated: true }, voiceVaultDetail: {}, voiceCueSheet: {}, voiceStudioReadState: "ready", pageStates: {} }
+    : { path: routePath, capabilities: { "voice-studio-page": true, "music-library-view": false }, voiceStudioReadState: "ready" });
+  let portalState = makePortalState(currentPath);
   let acquireNull = Boolean(options.acquireNull), apiConfig = { response: options.apiResponse, handler: options.apiHandler, error: options.apiError }, hydrateError = options.hydrateError || null;
   const storage = new Map(), readStorageKeys = new Set();
-  const toasts = [], apiCalls = [], busy = [], hydrations = [], redirects = [], acquires = [], releases = [], discards = [], events = [], clipboardWrites = [], mapperCalls = [];
+  const toasts = [], apiCalls = [], busy = [], hydrations = [], redirects = [], pushStates = [], merges = [], acquires = [], releases = [], discards = [], events = [], clipboardWrites = [], mapperCalls = [];
   const localStorage = { getItem(k) { readStorageKeys.add(k); return storage.has(k) ? storage.get(k) : null; }, setItem(k, v) { storage.set(k, String(v)); }, removeItem(k) { storage.delete(k); } };
   const location = {
-    get pathname() { return currentPath; }, set pathname(v) { currentPath = v; },
+    get pathname() { return currentPath; }, set pathname(v) { currentPath = v; portalState.path = v; },
     search: "", hash: "", origin: "https://example.test",
     get href() { return `https://example.test${currentPath}`; },
     set href(u) { redirects.push(u); events.push("redirect"); },
@@ -140,7 +158,16 @@ export function createVoiceActionHarness(options = {}) {
     CustomEvent: class { constructor(t, i) { this.type = t; this.detail = i?.detail; } },
     Event: class { constructor(t) { this.type = t; } },
     localStorage, sessionStorage: localStorage, navigator, location, document,
-    history: { replaceState() {}, pushState() {} }, confirm: () => true, alert: () => {},
+    history: {
+      replaceState() {},
+      pushState(state, title, url) {
+        const nextPath = url !== undefined && url !== null && url !== "" ? new URL(String(url), "https://example.test").pathname : currentPath;
+        currentPath = nextPath;
+        portalState.path = nextPath;
+        pushStates.push({ state: cloneHost(state), title: title === undefined ? "" : String(title), url: url === undefined ? undefined : String(url), path: nextPath });
+        events.push("pushState");
+      }
+    }, confirm: () => true, alert: () => {},
     addEventListener() {}, removeEventListener() {}, dispatchEvent: () => true,
     matchMedia: () => ({ matches: false, addEventListener() {} }), setTimeout, clearTimeout, queueMicrotask,
     state: { voiceStudio: { filters: {}, page: 1 }, voiceVault: {} }
@@ -164,7 +191,19 @@ export function createVoiceActionHarness(options = {}) {
   const i18n = ctx.window.TOANAASI18n;
   const catalogue = i18n?.messages || {};
   Object.assign(ctx, {
-    base: () => ({ path: currentPath, capabilities: { "voice-studio-page": true, "music-library-view": false }, voiceStudioReadState: "ready" }),
+    base: () => cloneHost(portalState),
+    ...(hasNewDuplicateHelper ? {
+      voiceStudioSessionEpoch: options.sessionEpoch ?? 1,
+      merge: (patch) => {
+        if (!patch || typeof patch !== "object") return cloneHost(portalState);
+        const snap = cloneHost(patch);
+        Object.assign(portalState, cloneHost(snap));
+        if (typeof snap.path === "string") currentPath = snap.path;
+        merges.push(snap);
+        events.push("merge");
+        return cloneHost(portalState);
+      }
+    } : {}),
     api: async (reqPath, opts = {}) => {
       const o = opts || {}, rawBody = o.body;
       const body = rawBody !== undefined && rawBody !== null && rawBody !== "" ? (typeof rawBody === "string" ? JSON.parse(rawBody) : rawBody) : null;
@@ -177,7 +216,20 @@ export function createVoiceActionHarness(options = {}) {
       return apiConfig.response !== undefined ? apiConfig.response : apiConfig.apiResponse;
     },
     hydrateVoiceStudio: async (...args) => { if (hydrateError) throw hydrateError; hydrations.push({ fn: "hydrateVoiceStudio", args }); events.push("hydrateVoiceStudio"); },
-    hydrateVoiceVault: async (...args) => { if (hydrateError) throw hydrateError; hydrations.push({ fn: "hydrateVoiceVault", args }); events.push("hydrateVoiceVault"); },
+    hydrateVoiceVault: async (...args) => {
+      if (hydrateError) throw hydrateError;
+      hydrations.push({ fn: "hydrateVoiceVault", args });
+      events.push("hydrateVoiceVault");
+      if (!hasNewDuplicateHelper) return undefined;
+      const vaultId = typeof args[0] === "string" && args[0] ? args[0] : null;
+      if (!vaultId) return null;
+      const vault = { id: vaultId };
+      const detailRoute = `/voice-studio/${encodeURIComponent(vaultId)}`;
+      portalState.voiceVaultDetail = { vault };
+      portalState.voiceStudioReadState = "ready";
+      portalState.pageStates = { ...(portalState.pageStates || {}), [detailRoute]: "ready" };
+      return { vault: { ...vault } };
+    },
     acquireSubmission: (scope, fp) => { if (acquireNull) return null; const sub = { key: `idem-${++seq}`, scope, fp }; acquires.push(sub); return sub; },
     releaseSubmission: (sub) => releases.push(sub),
     discardSubmission: (scope, sub) => discards.push({ scope, sub }),
@@ -188,10 +240,14 @@ export function createVoiceActionHarness(options = {}) {
   });
   const musicRolesBlock = extractMusicRolesBlock(integrationSrc);
   const smallFns = SMALL_FN_NAMES.map((name) => extractTwoSpaceFn(integrationSrc, name));
+  const candidateRouteFns = hasNewDuplicateHelper
+    ? ["isNativeVoiceDirectionComposerPath", "isNativeVoiceStudioPath"].map((name) => extractTwoSpaceFn(integrationSrc, name))
+    : [];
   const feedbackBlock = extractFeedbackBlock(integrationSrc);
+  const candidateHelperFns = hasNewDuplicateHelper ? [extractTwoSpaceFn(integrationSrc, "showDuplicatedVoiceVault")] : [];
   const mutationBlock = extractTwoSpaceFn(integrationSrc, "voiceStudioMutation");
   const actionBlock = extractTwoSpaceFn(integrationSrc, "handleAction");
-  for (const snippet of [musicRolesBlock, ...smallFns, feedbackBlock, mutationBlock, actionBlock]) vm.runInContext(snippet, ctx);
+  for (const snippet of [musicRolesBlock, ...smallFns, ...candidateRouteFns, feedbackBlock, ...candidateHelperFns, mutationBlock, actionBlock]) vm.runInContext(snippet, ctx);
   const realMapper = ctx.voiceStudioActionFeedbackText;
   if (typeof realMapper === "function") ctx.voiceStudioActionFeedbackText = (...args) => { mapperCalls.push(args); return realMapper(...args); };
   const withoutNewMapper = /(?:^|\n)  (?:async\s+)?function\s+voiceStudioActionFeedbackText\s*\(/.test(integrationSrc)
@@ -203,14 +259,20 @@ export function createVoiceActionHarness(options = {}) {
       const d = detail || {};
       const vaultRouteId = pickDefined(d.voiceVaultId, d.vaultId, VAULT_UUID);
       currentPath = d.route !== undefined ? d.route : (action === "voice-vault-create" || String(action || "").startsWith("voice-studio-") ? "/voice-studio" : `/voice-studio/${vaultRouteId}`);
+      portalState.path = currentPath;
       return ctx.handleAction({ detail: buildActionDetail(action, currentPath, d) });
     },
     setLocale,
     setApi(next) { apiConfig = next || {}; },
     setAcquireNull(flag) { acquireNull = Boolean(flag); },
     setHydrateError(err) { hydrateError = err || null; },
-    reset() { for (const a of [toasts, apiCalls, busy, hydrations, redirects, acquires, releases, discards, events, clipboardWrites, mapperCalls]) a.length = 0; },
-    toasts, apiCalls, busy, hydrations, redirects, acquires, releases, discards, events, clipboardWrites, mapperCalls,
+    reset() {
+      for (const a of [toasts, apiCalls, busy, hydrations, redirects, pushStates, merges, acquires, releases, discards, events, clipboardWrites, mapperCalls]) a.length = 0;
+      currentPath = defaultRoute;
+      portalState = makePortalState(currentPath);
+      if (hasNewDuplicateHelper) ctx.voiceStudioSessionEpoch = options.sessionEpoch ?? 1;
+    },
+    toasts, apiCalls, busy, hydrations, redirects, pushStates, merges, acquires, releases, discards, events, clipboardWrites, mapperCalls, base: ctx.base,
     window: ctx.window, i18n, catalogue, feedbackCallSites, handleActionSrc: actionBlock,
     voiceStudioFeedbackText: ctx.voiceStudioFeedbackText, voiceStudioActionFeedbackText: realMapper,
     voiceStudioMutation: ctx.voiceStudioMutation, handleAction: ctx.handleAction
