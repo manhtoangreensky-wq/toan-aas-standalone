@@ -5,6 +5,8 @@
 
 ## Cập nhật thủ công 13/12/2026 — C04 và cân bằng kiểm thử
 
+- Mốc14/12AsiaSaigon:PR892CI49133897939terminalB45m14timeout/A29m59SUCCESS,chưaVPS. Exact4fileFourShardR1local21PASS/9negative;172rawcommands/scriptsgiữ,amendment4total→6mandatoryjobs(a1/a2/b1/b2+Verify/Auth),45mingiữ;newCI6/main6/runtimecònmở. Spec2026-12-14-c04-four-shard-execution;nhữngdòng4jobcũlàlịchsử.
+- PR891/C0B3 đãmerge/PRCI4đạt;main49112970654hai lượtB45phúttimeout,chưaVPS. Nhánhcodex/ci-catalog-scan-performance-c04chỉhelper/test/CI:289recordtốiưu,13testmới,host17đạt,latestdistinct283=266held+17current,CI12/Testerđạt;newPR/main/runtimecònmở,applicationkhôngđổi.
 - Bản phát hành đã kiểm: PR889/runtime `5478ebad25378cadfadd85aaaeabd9d12db80ddf`; signed UI production chưa kiểm.
 - Candidate `733476a7`: chỉ `integration.js` thêm helper `showDuplicatedVoiceVault` và snapshot phiên ở action duplicate; +60/-2, giữ API/auth/backend/motion.
 - Helper điều hướng cùng tài liệu, xóa projection cũ, đọc đúng bản sao rồi mới hiện thông báo; phải còn route/session/enabled/view capability.

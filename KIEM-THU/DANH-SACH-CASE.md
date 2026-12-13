@@ -1,5 +1,39 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C04 — bốn nhóm thực thi, 14/12/2026
+
+Cùngphiên `PHIEN-C04-CI-DURATION-BALANCE-20261213.md`,Issue689/PR892;
+BASE95c74e43. Spec:`2026-12-14-c04-four-shard-execution.md`.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng/trạng thái |
+|---|---|---|---|
+|CX01|chặn-bán-hàng|172lệnh/flags/rawA-Bgiữ,45/45/41/41 vàxenlại đúngA90/B82|Actualnewselector/CLI/oldpins trong21PASS|
+|CX02|nặng|Unknown/extraargs bịchặn,--list chỉJSON,importkhôngchạy|ActualCLI/tempfixturekhôngchạy172suite|
+|CX03|chặn-bán-hàng|Bashthật-euo/pipefail,nonzero dừng trướcmarker|ActualrealBashcase/21PASS;3tempcleanupguardđãkiểmrealpath|
+|CX04|chặn-bán-hàng|4presentation+Verify+Auth=6bắtbuộc,13tailstepskhôngskip|12oldcaseđạt;9badworkflowassertionreject,khôngcộngcoverage|
+|CX05|chặn-bán-hàng|Exact4transfer/Tester/docs/metadata/provenance|Actual4hash/inverseđạt;Tester/metadataprovenancecònmở|
+|CX06|chặn-bán-hàng|CùngPR892newHEADCI6→main6→Webdeploy/runtime|OPEN;CIcũB45m14timeoutkhôngrerun|
+
+Các casebốnjob dướiđây giữ lịch sử. Khôngrerun283consumer/benchmark/
+oldartifact chỉ vìđổi tài liệu hoặcHEAD. Motion7a→7bcuối.
+
+## C04 — bổ sung giảm quét kiểm thử sau PR891, 13/12/2026
+
+Cùng phiên `PHIEN-C04-CI-DURATION-BALANCE-20261213.md`,Issue689.
+BASEC0B3,nhánhcodex/ci-catalog-scan-performance-c04.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng/trạng thái |
+|---|---|---|---|
+|CS01|nặng|289record/locale/order/duplicate/lexical/upstream và output giữ|13ca mới actualPASS trong nhóm283;1155optimized+17OLDsample giữ|
+|CS02|chặn-bán-hàng|BASE/tamperphysicalhelper không được đánh giá|2negative từ chối ởLFpin;không cộng coverage|
+|CS03|nặng|VM cũ dùnghelper thật,không sửa kỳ vọng|BASE/candidate cùng5ReferenceError;hostR1 hai record;actual17PASS/2154.3372ms|
+|CS04|chặn-bán-hàng|BướcCI bắt buộc,khôngskip/ignore;172lệnh/4job/45phút giữ|Actual12PASS/950.8985ms;5workflownegative từchối;Testerđạt|
+|CS05|chặn-bán-hàng|Đúngscope/hash/Tester/docs/provenance→PRCI/mainCI/runtime|Localreviewđạt;metadata/provenance/shipgatecònmở|
+
+Latestdistinct283=266held+17current,khôngcộng278+17.
+Benchmark riêng99.468% không là tốc độ toànCI hoặc WebApp.
+Main49112970654 đã terminal45phút lần2; không retry nguyên trạng lần3.
+
 ## C04 — cân bằng kiểm thử trước phát hành, 13/12/2026
 
 Phiên nguồn: [C04 CI](PHIEN-C04-CI-DURATION-BALANCE-20261213.md).

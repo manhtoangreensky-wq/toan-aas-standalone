@@ -22,6 +22,27 @@ function sourceBlock(startMarker, endMarker) {
 const pageTitleSource = sourceBlock("function localizedPageTitle(", "\n  function documentTitle");
 const pageDescriptionSource = sourceBlock("function localizedPageDescription(", "\n  function initials");
 const moduleCardSource = sourceBlock("function moduleCard(", "\n  function fallbackCatalogGroup");
+const missingHelperSources = [
+  "isAdminCustomerDirectoryDetailPath",
+  "portalI18n",
+  "musicPromptComposerUiText",
+  "musicDirectionUiText",
+  "sfxCueSheetUiText",
+  "campaignText",
+  "audioWorkspaceText",
+  "imageComposerText",
+  "imageStudioText",
+  "imageStudioLibraryText",
+  "musicProductText",
+  "musicLibraryText",
+  "contentStudioText",
+  "workboardText",
+  "freePromptGalleryText",
+  "promptLibraryText",
+  "promptStudioText",
+  "publishReviewText",
+  "channelStrategyText",
+].map((name) => `${sourceBlock(`\n  function ${name}(`, "\n  }")}\n  }`).join("\n");
 
 function loadI18n() {
   const document = { title: "", documentElement: { lang: "", setAttribute() {} } };
@@ -183,8 +204,9 @@ function renderModuleCard(locale, route, catalogMode, keyOverride = "") {
     featureFamilyForPath: () => null,
     ADMIN_DATA_VIEW_ROUTE_KEYS: {},
     ADMIN_ERP_ROUTE_I18N: {},
+    window: { TOANAASI18n: i18n },
   });
-  vm.runInContext(`${pageTitleSource}\n${pageDescriptionSource}\n${moduleCardSource}; globalThis.render = moduleCard;`, sandbox);
+  vm.runInContext(`${missingHelperSources}\n${pageTitleSource}\n${pageDescriptionSource}\n${moduleCardSource}; globalThis.render = moduleCard;`, sandbox);
   return sandbox.render({
     key: keyOverride || `catalog_${route.replaceAll("/", "_")}`,
     route,

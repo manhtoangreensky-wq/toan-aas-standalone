@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-13T12:07:49Z",
-  "local_files_refresh_scope": "C04-CI-DURATION-BALANCE: measured all 286 existing local_files rows; no rows added or removed. Exact Antigravity R1 nine records and R2 five raw-reader records, current 12-case checkout PASS, three expected physical EOL rejection cases, independent R2 source review PASS. All 172 command strings/flags, A90/B82/kinds, workflow four jobs/45-minute timeout/needs/permissions/provenance and all application sources remain unchanged except the six approved command-line swaps. Retain PR890 native/artifact evidence; new PR/main CI, Web-only deployment/runtime and signed UI remain separate. Historical remote/status fields retained; PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
+  "local_files_refreshed_at": "2026-12-13T17:46:39Z",
+  "local_files_refresh_scope": "C04-FOUR-SHARD-EXECUTION-R1: measured all290 existing rows plus two explicit runner/test entries, sorted total292. Eight existing rows refreshed; no old row removed. Exact4AGfiles,actual21PASS0FAIL (9new+12old),9expectedworkflowassertionrejections,independentTester scopedPASS noP0P1P2. Explicit amendment old2presentation/4totaljobs to4presentation/6totalmandatoryjobs; canonical172commands/flags/rawA-B,45min,VerifyAuthbodies,needs,permissions,provenance and allapplication unchanged. PR892 run49133897939 terminalB45m14timeout/A29m59SUCCESS;no unchanged retry/deploy. Hold283consumer/oldbenchmark byfingerprint; no context reruns. Currentmetadata/provenance/newPRandmainSIX/runtime gates remain separate; historical remote/status fields not revalidated. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2488,21 +2488,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 380,
-      "bytes": 20186,
-      "sha256": "a39378b4f41f8f4fdf6a6f30f62eec16177ea2f8a5f8a17da25360037939c131"
+      "lines": 388,
+      "bytes": 20630,
+      "sha256": "1ee8a924211f3aebbe520f6883447a5161d96764acb7e9c33324156fd25712eb"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2858,
-      "bytes": 294662,
-      "sha256": "4c0e5eb95b1482cf8a753bcba92cfd524bb4404734aab62801e5f758a3cff145"
+      "lines": 2892,
+      "bytes": 297107,
+      "sha256": "99f4b348b24f2a79756acd4265276710d7941d43081fb92bf01c27a52a4d18cb"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 1085,
-      "bytes": 79161,
-      "sha256": "2c36dd9aa9ee28b469083f4afe4f829c13ac0c0d95fedc6cabacd73808789529"
+      "lines": 1112,
+      "bytes": 80785,
+      "sha256": "9e18abbd29d1623985515c787725cb490f30fe46ee39472b990407ea0f6f2ab5"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5780,
-      "bytes": 432964,
-      "sha256": "4e0c7e45c98fd5a861799a4a4f5be4ab197d7a4eaab1fac35d24a86a0fb0155d"
+      "lines": 5811,
+      "bytes": 434996,
+      "sha256": "c62b0a78410da092c050fae8c09c31da511460f9bbce41e6212ff3da8a5c0259"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4398,
-      "bytes": 385398,
-      "sha256": "f6c11a996200ee058333ca1632941c89318c0e40180cdc4958e559e6f3cfddfc"
+      "lines": 4432,
+      "bytes": 387992,
+      "sha256": "e02b9dc8f3056f01e9dacfa199fb7bc388dd2c671fb4d3c715776f01aa47b5a5"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2752,9 +2752,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 763,
-      "bytes": 61162,
-      "sha256": "771cf6e78f16b50ec816bf89b473ae6702c16f1ad40859721bb273bfe6cac7a3"
+      "lines": 773,
+      "bytes": 61769,
+      "sha256": "64f1a812712bc7309dcc05ceb207e17bed2d55ab51e734c049c7d4bbb004911c"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -3124,9 +3124,9 @@
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 4019,
-      "bytes": 319105,
-      "sha256": "47eea3599fc0906362dcecb2b8c6f0cbd7e07bf1d097e6b32558e6b786f0e615"
+      "lines": 4029,
+      "bytes": 319712,
+      "sha256": "1fb7df7ea8ccb41a1a6f15bd1571f8ffe33f2a67939f5ebab9a1b9e98f0e9c87"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -3309,6 +3309,12 @@
       "sha256": "c52e73e8a773dcfd0e29511c16b6f16c979245bb6efdd9c20896bb25258b23be"
     },
     {
+      "path": "scripts/ci/run-presentation-shard.mjs",
+      "lines": 108,
+      "bytes": 5144,
+      "sha256": "266749a8a6110acba05b7edb1f1251dd4bcf96f502a87d72c1b56d30129205a9"
+    },
+    {
       "path": "scripts/tester_case_sync.py",
       "lines": 212,
       "bytes": 8601,
@@ -3481,6 +3487,18 @@
       "lines": 81,
       "bytes": 4947,
       "sha256": "fd3e438dd8aa8a045e9d0776f575201f97dfad54aa069512c58b3254bfead9e6"
+    },
+    {
+      "path": "tests/feature-catalog-dynamic-card-locale.test.mjs",
+      "lines": 417,
+      "bytes": 21317,
+      "sha256": "a3bddbee3ad6ea8e591dfba2540bc77a2152ba33f31762a0d77c23d371cf7ad1"
+    },
+    {
+      "path": "tests/feature-catalog-full-bundle135-scan-performance.test.mjs",
+      "lines": 298,
+      "bytes": 21762,
+      "sha256": "304a013891a1ef061f372bc2054e1656fce5f415c98bf0e13d7368af3bbdccc3"
     },
     {
       "path": "tests/fixtures/auth-login-error-history.json",
@@ -3729,6 +3747,12 @@
       "sha256": "3f035db93c7836a3e3af6bcf46a8072db31dbd813cc7eab739b5bf6b3c1e1509"
     },
     {
+      "path": "tests/helpers/feature-catalog-full-bundle135-historical.mjs",
+      "lines": 140,
+      "bytes": 9922,
+      "sha256": "d8066da2af52b795442b4507febbc94f2181d802d8de89065647ed76461237e0"
+    },
+    {
       "path": "tests/helpers/gallery-readability-historical.mjs",
       "lines": 59,
       "bytes": 3639,
@@ -3889,6 +3913,12 @@
       "lines": 74,
       "bytes": 4361,
       "sha256": "576e33e12c6bde45e908afe21837fc56729ac7a75dc970ef1fc4cd7cb4b0a491"
+    },
+    {
+      "path": "tests/presentation-shard-routing.test.mjs",
+      "lines": 230,
+      "bytes": 9768,
+      "sha256": "8925324b6fd916419bd403f0710a5e154ce4532c96772f5b973f16dda83568c1"
     },
     {
       "path": "tests/public-auth-brand-subtitle.test.mjs",
@@ -4153,6 +4183,12 @@
       "lines": 206,
       "bytes": 14230,
       "sha256": "ef23f3c6dde86ff462f330dcc0f0da9c9ba1195a42a7b23d0a22d5e9920ab375"
+    },
+    {
+      "path": "tests/webapp-presentation-partition.test.mjs",
+      "lines": 251,
+      "bytes": 23483,
+      "sha256": "8a31bdb66df4531e24570de442b7031601294e469d8882efbcfa8b772b7c1477"
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",

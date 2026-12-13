@@ -1,5 +1,32 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện hành 14/12/2026 — chia thực thi C04
+
+Đọc CX01–CX06 vàspec `2026-12-14-c04-four-shard-execution.md`.
+Đây làtiếp tục cùngPR892/Issue689,khôngtạo tracker/Projectkhác.
+OldCI49133897939 đãterminalB45m14timeout,không phải đangchạy.
+Amendmentcó chủý4job→6jobbắtbuộc;giữ172lệnh/rawscript/45phút và
+Verify/Auth/quyền/provenance. Sourceứngdụng khôngđổi.
+
+Actual21PASS=9new+12old;9inputworkflow sai bịassertion từchối riêng,
+khôngcộngthành30PASS. Đánhgiáđộclập chỉđọc source/receipt,khôngruntoàn
+bộlại. Source4fileđãkhóa;283consumer/benchmark giữtheofingerprint.
+CửaCI/mainhiện hành đều phải đủ6jobSUCCESS,không dùngtoolchỉcheck4.
+Hash/runtime/servicetrạngthái không làsignedUIproof;motioncuối.
+
+## Tiếp tục hiện hành — bổ sung C04 sau PR891, 13/12/2026
+
+Cùng phiên kiểm C04 hiện có, không lập tracker khác. C0B3/PR891 đãgộp
+nhưng mainCI49112970654 hai lượtB quá45phút; chưa đưa lên VPS.
+Nhánhcodex/ci-catalog-scan-performance-c04 chỉ sửa helper/test/CI,
+không sửa tính năng khách. Đọc phụ lục đầu spec cùngngày và CS01–CS05.
+
+Giữ266ca ngoài suite vừa sửa;17ca host hiện hành đã chạy đạt, không
+lặp283ca để làm hồ sơ. CI12 và5negative cũng giữ bằngfingerprint.
+Người kiểm độc lập chỉ đọc đúngdelta/receipt một lần, không tự dùng
+báo cáo worker làm kết quả. Metadata/provenance,CI mới,artifact,merge,
+runtime và signedUI phải ghi riêng; không gọi benchmark làLIVE.
+
 ## Phiên hiện tại — cân bằng kiểm thử C04, 13/12/2026
 
 Đọc `PHIEN-C04-CI-DURATION-BALANCE-20261213.md`. Không đổi giao diện
