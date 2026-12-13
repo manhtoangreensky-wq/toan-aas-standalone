@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tests.helpers import workspace_draft_resume_copy_historical as helper_mod
+from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical as _apply_voice_script_history_historical
 from tests.helpers.workspace_draft_resume_copy_historical import (
     APPLICATION_PROPOSAL_SHA256,
     BASE_SHA,
@@ -115,7 +116,7 @@ def test_git_base_forward_physical_provenance_and_full_source_inverse() -> None:
             cursor = pos + len(rec["after"])
         assert _sha(expected_lf) == pin["candidate_source_lf_sha256"]
 
-        actual_raw = (ROOT / rel_path).read_bytes().decode("utf-8")
+        actual_raw = _apply_voice_script_history_historical((ROOT / rel_path).read_bytes().decode("utf-8"), rel_path)
         physical_raw = apply_voice_vault_duplicate_destination_historical(actual_raw, rel_path)
         if rel_path == I18N_FILE:
             assert physical_raw is actual_raw
@@ -147,7 +148,7 @@ def test_minimal_lf_crlf_outside_mixed_eol_and_cross_file_identity() -> None:
         assert apply_workspace_draft_resume_copy_historical(chain_before, rel_path) is chain_before
         assert apply_workspace_draft_resume_copy_historical(chain_before_c, rel_path) is chain_before_c
 
-    phys = {p: (ROOT / p).read_bytes().decode("utf-8").replace("\r\n", "\n") for p in FILE_PINS}
+    phys = {p: _apply_voice_script_history_historical((ROOT / p).read_bytes().decode("utf-8"), p).replace("\r\n", "\n") for p in FILE_PINS}
     assert apply_workspace_draft_resume_copy_historical(phys[INT_FILE], I18N_FILE) is phys[INT_FILE]
     assert apply_workspace_draft_resume_copy_historical(phys[I18N_FILE], INT_FILE) is phys[I18N_FILE]
     for bad_path in ("static/portal/portal.js", "Static/portal/integration.js", "./static/portal/integration.js", "static\\portal\\integration.js"):

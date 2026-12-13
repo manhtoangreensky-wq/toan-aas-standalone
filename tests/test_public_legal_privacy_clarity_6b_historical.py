@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical as _apply_voice_script_history_historical
 from tests.helpers.public_legal_privacy_clarity_6b_historical import (
     FAILURE_MESSAGE,
     public_legal_privacy_clarity_6b_historical_source as invert_6b,
@@ -51,7 +52,7 @@ def _git_show_base(base_sha: str, rel_path: str) -> str:
 def _physical_raw(rel_path: str) -> str:
     return shell_metadata_natural_copy_6c1_historical_source(
         apply_workspace_draft_resume_copy_historical(
-            (ROOT / rel_path).read_bytes().decode("utf-8"),
+            _apply_voice_script_history_historical((ROOT / rel_path).read_bytes().decode("utf-8"), rel_path),
             rel_path,
         ),
         rel_path,

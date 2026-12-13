@@ -474,6 +474,10 @@
   let voiceStudioListHydrationEpoch = 0;
   let voiceStudioDetailHydrationEpoch = 0;
   let voiceStudioCueSheetHydrationEpoch = 0;
+  let voiceScriptHistoryRequestEpoch = 0;
+  let voiceScriptHistoryLoadedEpoch = 0;
+  let voiceScriptHistoryLoadedSessionEpoch = 0;
+  let voiceScriptHistoryLoadedDetailEpoch = 0;
   // Video Production Studio has owner-private plans/scenes plus private
   // planner references. Do not let a late plan or reference response cross
   // the signed account, a new route or a newer page refresh.
@@ -13726,6 +13730,7 @@
     referenceFormatPlannerComposePendingRequestEpoch = 0;
     referenceFormatPlannerSavePendingRequestEpoch = 0;
     referenceFormatPlannerSaveRecoveryRequestEpoch = 0;
+    invalidateVoiceScriptHistoryState(false);
     const initialContext = base();
     const publicAuthEligible = loginChallengeRoute()
       && !(initialContext.session && initialContext.session.authenticated === true)
@@ -13738,7 +13743,8 @@
     ++canonicalSessionEpoch;
     ++canonicalHydrationEpoch;
     // Hide private Voice data before the first account/session read awaits.
-    merge({ voiceProfiles: [], voiceInventoryReadState: "guarded" });
+    invalidateVoiceScriptHistoryState(false);
+    merge({ voiceProfiles: [], voiceInventoryReadState: "guarded", voiceScriptHistory: emptyVoiceScriptHistoryProjection() });
     invalidateDeliveryReadRefreshState();
     ++canonicalAdminDataHydrationEpoch;
     ++adminManualTopupHydrationEpoch;
@@ -13806,6 +13812,7 @@
     ++sfxCueSheetComposeRequestEpoch;
     sfxCueSheetComposePendingRequestEpoch = 0;
     ++voiceStudioSessionEpoch;
+    ++voiceScriptHistoryRequestEpoch;
     ++videoStudioSessionEpoch;
     ++imageMotionPlannerSessionEpoch;
     ++imageMotionPlannerComposeRequestEpoch;
@@ -14945,6 +14952,7 @@
     ++voiceStudioListHydrationEpoch;
     ++voiceStudioDetailHydrationEpoch;
     ++voiceStudioCueSheetHydrationEpoch;
+    invalidateVoiceScriptHistoryState(false);
     ++videoStudioSessionEpoch;
     ++imageMotionPlannerSessionEpoch;
     ++imageMotionPlannerComposeRequestEpoch;
@@ -15430,6 +15438,7 @@
       voiceStudioEvents: [],
       voiceStudioPolicy: {},
       voiceCueSheet: {},
+      voiceScriptHistory: emptyVoiceScriptHistoryProjection(),
       voiceStudioFilter: { q: "", tag: "", state: "all" },
       voiceStudioListing: voiceStudioListingProjection({ q: "", tag: "", state: "all" }, 0, {}, 0),
       voiceStudioReadState: account && voiceStudioEnabled ? "loading" : "guarded",
@@ -16148,7 +16157,7 @@
       // only its account-scoped metadata/script boundary and fails closed.
       merge({
         voiceStudioSummary: {}, voiceVaults: [], voiceVaultDetail: {}, voiceStudioReferences: {}, voiceStudioEvents: [],
-        voiceStudioPolicy: {}, voiceCueSheet: {}, voiceStudioFilter: { q: "", tag: "", state: "all" },
+        voiceStudioPolicy: {}, voiceCueSheet: {}, voiceScriptHistory: emptyVoiceScriptHistoryProjection(), voiceStudioFilter: { q: "", tag: "", state: "all" },
         voiceStudioListing: voiceStudioListingProjection({ q: "", tag: "", state: "all" }, 0, {}, 0), voiceStudioReadState: "guarded",
         pageStates: { ...(base().pageStates || {}), [currentPath]: "guarded" }
       });
@@ -18938,6 +18947,7 @@
     const requestEpoch = ++voiceStudioListHydrationEpoch;
     const sessionEpoch = voiceStudioSessionEpoch;
     if (!isNativeVoiceStudioPath(path) || isNativeVoiceDirectionComposerPath(path)) return { stale: true };
+    invalidateVoiceScriptHistoryState(true);
     const listView = path === "/voice-studio" || path === "/voice-studio/new";
     const priorListing = base().voiceStudioListing && typeof base().voiceStudioListing === "object"
       ? base().voiceStudioListing
@@ -18975,6 +18985,7 @@
         voiceStudioReferences: referencesResult.data && typeof referencesResult.data === "object" ? referencesResult.data : {},
         voiceVaultDetail: {},
         voiceCueSheet: {},
+        voiceScriptHistory: emptyVoiceScriptHistoryProjection(),
         voiceStudioFilter: filter, voiceStudioListing: listing,
         voiceStudioReadState: "ready",
         pageStates: { ...(base().pageStates || {}), "/voice-studio": "ready", "/voice-studio/new": "ready" }
@@ -18987,7 +18998,7 @@
       const emptyListing = voiceStudioListingProjection(filter, offset, {}, 0);
       merge({
         voiceStudioSummary: {}, voiceStudioPolicy: {}, voiceVaults: [], voiceVaultDetail: {}, voiceStudioReferences: {},
-        voiceStudioEvents: [], voiceCueSheet: {}, voiceStudioFilter: filter, voiceStudioListing: emptyListing, voiceStudioReadState: "failed",
+        voiceStudioEvents: [], voiceCueSheet: {}, voiceScriptHistory: emptyVoiceScriptHistoryProjection(), voiceStudioFilter: filter, voiceStudioListing: emptyListing, voiceStudioReadState: "failed",
         pageStates: { ...(base().pageStates || {}), "/voice-studio": "guarded", "/voice-studio/new": "guarded" }
       });
       return { vaults: [], events: [], listing: emptyListing };
@@ -19000,6 +19011,7 @@
     const requestEpoch = ++voiceStudioDetailHydrationEpoch;
     const sessionEpoch = voiceStudioSessionEpoch;
     if (currentPortalPath() !== route) return null;
+    invalidateVoiceScriptHistoryState(true);
     try {
       const [detailResult, policyResult, referencesResult] = await Promise.all([
         api("/voice-studio/vaults/" + encodeURIComponent(String(vaultId))),
@@ -19032,6 +19044,7 @@
         voiceStudioPolicy: policy,
         voiceStudioReferences: referencesResult.data && typeof referencesResult.data === "object" ? referencesResult.data : {},
         voiceCueSheet: {},
+        voiceScriptHistory: emptyVoiceScriptHistoryProjection(),
         voiceStudioReadState: "ready",
         // The detail itself is owner-scoped and safely hydrated, but an active
         // Voice Vault remains editable. Marking the page read-only here would
@@ -19043,7 +19056,7 @@
       if (!voiceStudioRequestIsCurrent(requestEpoch, voiceStudioDetailHydrationEpoch, sessionEpoch, route)) return null;
       merge({
         voiceStudioSummary: {}, voiceVaults: [], voiceVaultDetail: {}, voiceStudioReferences: {}, voiceStudioEvents: [],
-        voiceStudioPolicy: {}, voiceCueSheet: {}, voiceStudioFilter: { q: "", tag: "", state: "all" },
+        voiceStudioPolicy: {}, voiceCueSheet: {}, voiceScriptHistory: emptyVoiceScriptHistoryProjection(), voiceStudioFilter: { q: "", tag: "", state: "all" },
         voiceStudioListing: voiceStudioListingProjection({ q: "", tag: "", state: "all" }, 0, {}, 0), voiceStudioReadState: "failed",
         pageStates: { ...(base().pageStates || {}), [route]: "guarded" }
       });
@@ -19079,6 +19092,156 @@
       merge({ voiceCueSheet: {} });
       throw error;
     }
+  }
+
+  function emptyVoiceScriptHistoryProjection() {
+    return { vaultId: "", scriptId: "", vaultRevision: 0, scriptRevision: 0, state: "idle", versions: [], offset: 0 };
+  }
+
+  function invalidateVoiceScriptHistoryState(refreshDom) {
+    ++voiceScriptHistoryRequestEpoch;
+    voiceScriptHistoryLoadedEpoch = 0;
+    voiceScriptHistoryLoadedSessionEpoch = 0;
+    voiceScriptHistoryLoadedDetailEpoch = 0;
+    const empty = emptyVoiceScriptHistoryProjection();
+    if (refreshDom && window.TOANAASPortal && typeof window.TOANAASPortal.refreshVoiceScriptHistory === "function") {
+      window.TOANAASPortal.refreshVoiceScriptHistory(empty);
+    } else if (window.__TOAN_AAS_PORTAL__ && typeof window.__TOAN_AAS_PORTAL__ === "object") {
+      window.__TOAN_AAS_PORTAL__ = { ...window.__TOAN_AAS_PORTAL__, voiceScriptHistory: empty };
+    }
+  }
+
+  function voiceScriptHistoryCurrentContext(vaultId, scriptId, vaultRevision, scriptRevision) {
+    if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) return null;
+    const expectedVaultRev = validVoiceStudioRevision(vaultRevision);
+    const expectedScriptRev = validVoiceStudioRevision(scriptRevision);
+    if (!expectedVaultRev || !expectedScriptRev) return null;
+    const expectedRoute = "/voice-studio/" + encodeURIComponent(String(vaultId));
+    const rawWindowPath = typeof window !== "undefined" && window.location && typeof window.location.pathname === "string" ? String(window.location.pathname).split("?")[0].split("#")[0] : "";
+    const windowPath = rawWindowPath.length > 1 ? rawWindowPath.replace(/\/+$/, "") || "/" : rawWindowPath;
+    const portal = base();
+    const contextPath = typeof portal.path === "string" && portal.path ? (String(portal.path).split("?")[0].split("#")[0].replace(/\/+$/, "") || "/") : "";
+    if (
+      windowPath !== expectedRoute || currentPortalPath() !== expectedRoute || (contextPath && contextPath !== expectedRoute) || !isNativeVoiceStudioPath(expectedRoute)
+      || isNativeVoiceDirectionComposerPath(expectedRoute) || portal.voiceStudioEnabled !== true
+      || !(portal.session && portal.session.authenticated === true)
+      || !(portal.capabilities && portal.capabilities["voice-studio-view"] === true)
+      || portal.voiceStudioReadState !== "ready"
+      || (portal.pageStates && ["guarded", "failed", "loading"].includes(portal.pageStates[expectedRoute]))
+    ) return null;
+    const detail = portal.voiceVaultDetail && typeof portal.voiceVaultDetail === "object" ? portal.voiceVaultDetail : null;
+    const vault = detail && detail.vault && typeof detail.vault === "object" ? detail.vault : null;
+    if (!vault || !validVoiceStudioVaultId(vault.id) || String(vault.id) !== String(vaultId) || validVoiceStudioRevision(vault.revision) !== expectedVaultRev) return null;
+    const scripts = Array.isArray(detail.scripts) ? detail.scripts : [];
+    const script = scripts.find((item) => item && validVoiceStudioScriptId(item.id) && String(item.id) === String(scriptId) && String(item.vault_id || "") === String(vaultId));
+    if (!script || validVoiceStudioRevision(script.revision) !== expectedScriptRev) return null;
+    return { portal, vault, script, expectedRoute, expectedVaultRev, expectedScriptRev };
+  }
+
+  function voiceScriptHistoryIsCurrent(requestEpoch, sessionEpoch, detailEpoch, vaultId, scriptId, vaultRevision, scriptRevision, expectedState) {
+    if (requestEpoch !== voiceScriptHistoryRequestEpoch || sessionEpoch !== voiceStudioSessionEpoch || detailEpoch !== voiceStudioDetailHydrationEpoch) return null;
+    const ctx = voiceScriptHistoryCurrentContext(vaultId, scriptId, vaultRevision, scriptRevision);
+    if (!ctx) return null;
+    const history = ctx.portal.voiceScriptHistory && typeof ctx.portal.voiceScriptHistory === "object" ? ctx.portal.voiceScriptHistory : null;
+    if (
+      !history || history.vaultId !== String(vaultId) || history.scriptId !== String(scriptId)
+      || Number(history.vaultRevision) !== ctx.expectedVaultRev || Number(history.scriptRevision) !== ctx.expectedScriptRev
+      || history.state !== expectedState
+    ) return null;
+    return { ...ctx, history };
+  }
+
+  function parseVoiceScriptHistoryPayload(result, vaultId, scriptId, expectedScriptRevision, expectedScriptState) {
+    const data = result && result.data && typeof result.data === "object" && !Array.isArray(result.data) ? result.data : null;
+    const script = data && data.script && typeof data.script === "object" && !Array.isArray(data.script) ? data.script : null;
+    if (
+      !script || !validVoiceStudioScriptId(script.id) || String(script.id) !== String(scriptId)
+      || !validVoiceStudioVaultId(script.vault_id) || String(script.vault_id) !== String(vaultId)
+      || validVoiceStudioRevision(script.revision) !== expectedScriptRevision
+      || typeof script.state !== "string" || !["active", "archived"].includes(script.state) || script.state !== String(expectedScriptState || "")
+      || script.execution !== "authoring_only" || script.provider_called !== false || script.audio_created !== false
+      || !Array.isArray(data.versions) || data.versions.length > 100
+    ) return null;
+    const seen = new Set();
+    const versions = [];
+    for (const item of data.versions) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+      const revision = typeof item.revision === "number" && Number.isInteger(item.revision) ? validVoiceStudioRevision(item.revision) : 0;
+      if (!revision || seen.has(revision)) return null;
+      seen.add(revision);
+      if (
+        typeof item.title !== "string" || typeof item.script_kind !== "string" || !item.script_kind.trim()
+        || typeof item.state !== "string" || !["active", "archived"].includes(item.state)
+        || typeof item.script_excerpt !== "string"
+        || !item.metrics || typeof item.metrics !== "object" || Array.isArray(item.metrics)
+        || typeof item.metrics.words !== "number" || !Number.isFinite(item.metrics.words) || item.metrics.words < 0
+        || typeof item.metrics.estimated_seconds !== "number" || !Number.isFinite(item.metrics.estimated_seconds) || item.metrics.estimated_seconds < 0
+        || typeof item.created_at !== "string" || !item.created_at.trim()
+      ) return null;
+      const metrics = { words: item.metrics.words, estimated_seconds: item.metrics.estimated_seconds };
+      if (typeof item.metrics.sentences === "number" && Number.isFinite(item.metrics.sentences) && item.metrics.sentences >= 0) metrics.sentences = item.metrics.sentences;
+      if (typeof item.metrics.pace_wpm === "number" && Number.isFinite(item.metrics.pace_wpm) && item.metrics.pace_wpm > 0) metrics.pace_wpm = item.metrics.pace_wpm;
+      versions.push({
+        revision, title: item.title.slice(0, 300), script_kind: item.script_kind.slice(0, 64),
+        state: item.state, script_excerpt: item.script_excerpt.slice(0, 360), metrics, created_at: item.created_at.slice(0, 64)
+      });
+    }
+    return versions;
+  }
+
+  async function loadVoiceScriptHistory(vaultId, scriptId, vaultRevision, scriptRevision) {
+    const pre = voiceScriptHistoryCurrentContext(vaultId, scriptId, vaultRevision, scriptRevision);
+    if (!pre || !window.TOANAASPortal || typeof window.TOANAASPortal.refreshVoiceScriptHistory !== "function") return null;
+    const requestEpoch = ++voiceScriptHistoryRequestEpoch;
+    const sessionEpoch = voiceStudioSessionEpoch;
+    const detailEpoch = voiceStudioDetailHydrationEpoch;
+    voiceScriptHistoryLoadedEpoch = 0;
+    voiceScriptHistoryLoadedSessionEpoch = 0;
+    voiceScriptHistoryLoadedDetailEpoch = 0;
+    window.TOANAASPortal.refreshVoiceScriptHistory({
+      vaultId: String(vaultId), scriptId: String(scriptId), vaultRevision: pre.expectedVaultRev,
+      scriptRevision: pre.expectedScriptRev, state: "loading", versions: [], offset: 0
+    });
+    try {
+      const result = await api(`/voice-studio/vaults/${encodeURIComponent(String(vaultId))}/scripts/${encodeURIComponent(String(scriptId))}`);
+      const current = voiceScriptHistoryIsCurrent(requestEpoch, sessionEpoch, detailEpoch, vaultId, scriptId, pre.expectedVaultRev, pre.expectedScriptRev, "loading");
+      if (!current) return null;
+      const versions = parseVoiceScriptHistoryPayload(result, vaultId, scriptId, pre.expectedScriptRev, current.script.state);
+      if (!versions) throw new Error("voice_script_history_invalid");
+      if (!voiceScriptHistoryIsCurrent(requestEpoch, sessionEpoch, detailEpoch, vaultId, scriptId, pre.expectedVaultRev, pre.expectedScriptRev, "loading")) return null;
+      voiceScriptHistoryLoadedEpoch = requestEpoch;
+      voiceScriptHistoryLoadedSessionEpoch = sessionEpoch;
+      voiceScriptHistoryLoadedDetailEpoch = detailEpoch;
+      window.TOANAASPortal.refreshVoiceScriptHistory({
+        vaultId: String(vaultId), scriptId: String(scriptId), vaultRevision: pre.expectedVaultRev,
+        scriptRevision: pre.expectedScriptRev, state: "ready", versions, offset: 0
+      });
+      return versions;
+    } catch (_) {
+      if (!voiceScriptHistoryIsCurrent(requestEpoch, sessionEpoch, detailEpoch, vaultId, scriptId, pre.expectedVaultRev, pre.expectedScriptRev, "loading")) return null;
+      window.TOANAASPortal.refreshVoiceScriptHistory({
+        vaultId: String(vaultId), scriptId: String(scriptId), vaultRevision: pre.expectedVaultRev,
+        scriptRevision: pre.expectedScriptRev, state: "failed", versions: [], offset: 0
+      });
+      return null;
+    }
+  }
+
+  function pageVoiceScriptHistory(vaultId, scriptId, vaultRevision, scriptRevision, rawOffset) {
+    if (rawOffset !== "0" && rawOffset !== "50") return false;
+    const nextOffset = rawOffset === "50" ? 50 : 0;
+    if (!voiceScriptHistoryLoadedEpoch) return false;
+    const current = voiceScriptHistoryIsCurrent(
+      voiceScriptHistoryLoadedEpoch, voiceScriptHistoryLoadedSessionEpoch, voiceScriptHistoryLoadedDetailEpoch,
+      vaultId, scriptId, vaultRevision, scriptRevision, "ready"
+    );
+    if (!current || !window.TOANAASPortal || typeof window.TOANAASPortal.refreshVoiceScriptHistory !== "function") return false;
+    const versions = Array.isArray(current.history.versions) ? current.history.versions : [];
+    if (nextOffset === 50 && versions.length <= 50) return false;
+    return window.TOANAASPortal.refreshVoiceScriptHistory({
+      vaultId: String(vaultId), scriptId: String(scriptId), vaultRevision: current.expectedVaultRev,
+      scriptRevision: current.expectedScriptRev, state: "ready", versions, offset: nextOffset
+    });
   }
 
   function isVideoStudioWorkspacePath(path) {
@@ -35525,6 +35688,22 @@
         }
         return;
       }
+      if (action === "voice-script-history") {
+        const vaultId = String(detail.voiceVaultId || "").trim();
+        const scriptId = String(detail.voiceScriptId || "").trim();
+        const expectedRoute = validVoiceStudioVaultId(vaultId) ? "/voice-studio/" + encodeURIComponent(vaultId) : "";
+        if (!expectedRoute || route !== expectedRoute) return;
+        await loadVoiceScriptHistory(vaultId, scriptId, detail.voiceVaultRevision, detail.voiceScriptRevision);
+        return;
+      }
+      if (action === "voice-script-history-page") {
+        const vaultId = String(detail.voiceVaultId || "").trim();
+        const scriptId = String(detail.voiceScriptId || "").trim();
+        const expectedRoute = validVoiceStudioVaultId(vaultId) ? "/voice-studio/" + encodeURIComponent(vaultId) : "";
+        if (!expectedRoute || route !== expectedRoute) return;
+        pageVoiceScriptHistory(vaultId, scriptId, detail.voiceVaultRevision, detail.voiceScriptRevision, fields.__voiceScriptHistoryOffset);
+        return;
+      }
       if (action === "support-advisor-guide") {
         if (route !== "/support" || currentPortalPath() !== "/support" || !(base().capabilities && base().capabilities["support-advisor-view"] === true)) {
           throw new Error("Cần signed Web session để xem checklist hỗ trợ.");
@@ -38942,6 +39121,7 @@
         clearSessionScopedTransientDrafts();
         ++canonicalSessionEpoch;
         ++voiceStudioSessionEpoch;
+        invalidateVoiceScriptHistoryState(false);
         ++adminManualTopupHydrationEpoch;
         ++adminManualTopupDetailEpoch;
         ++adminManualTopupWriteEpoch;
@@ -38954,7 +39134,8 @@
         merge({
           musicLibraryItems: [], musicLibraryFilter: { q: "" },
           musicLibraryListing: musicLibraryListingProjection("music", { role: "music", q: "" }, 0, {}, 0),
-          musicLibraryReadState: "guarded"
+          musicLibraryReadState: "guarded",
+          voiceScriptHistory: emptyVoiceScriptHistoryProjection()
         });
         const result = await api("/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
         toast(result.message || "Đã đăng xuất.");
@@ -40624,6 +40805,7 @@
     // destination while the next owner-scoped read is pending.
     const route = String(window.location.pathname || "/").split("?")[0] || "/";
     if (route === currentPortalPath()) return;
+    invalidateVoiceScriptHistoryState(false);
     const projectRoute = projectIdFromPath(route) ? route : "";
     // `merge()` remounts synchronously.  Clear only the Project projection
     // for a Project destination; unrelated Back/Forward routes keep their
@@ -40648,6 +40830,7 @@
     merge({
       path: route,
       title: "TOAN AAS",
+      voiceScriptHistory: emptyVoiceScriptHistoryProjection(),
       ...projectState,
       ...imageDetailState
     });
