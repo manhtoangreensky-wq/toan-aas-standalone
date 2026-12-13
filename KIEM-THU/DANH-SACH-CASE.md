@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C04 — bổ sung giảm quét kiểm thử sau PR891, 13/12/2026
+
+Cùng phiên `PHIEN-C04-CI-DURATION-BALANCE-20261213.md`,Issue689.
+BASEC0B3,nhánhcodex/ci-catalog-scan-performance-c04.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng/trạng thái |
+|---|---|---|---|
+|CS01|nặng|289record/locale/order/duplicate/lexical/upstream và output giữ|13ca mới actualPASS trong nhóm283;1155optimized+17OLDsample giữ|
+|CS02|chặn-bán-hàng|BASE/tamperphysicalhelper không được đánh giá|2negative từ chối ởLFpin;không cộng coverage|
+|CS03|nặng|VM cũ dùnghelper thật,không sửa kỳ vọng|BASE/candidate cùng5ReferenceError;hostR1 hai record;actual17PASS/2154.3372ms|
+|CS04|chặn-bán-hàng|BướcCI bắt buộc,khôngskip/ignore;172lệnh/4job/45phút giữ|Actual12PASS/950.8985ms;5workflownegative từchối;Testerđạt|
+|CS05|chặn-bán-hàng|Đúngscope/hash/Tester/docs/provenance→PRCI/mainCI/runtime|Localreviewđạt;metadata/provenance/shipgatecònmở|
+
+Latestdistinct283=266held+17current,khôngcộng278+17.
+Benchmark riêng99.468% không là tốc độ toànCI hoặc WebApp.
+Main49112970654 đã terminal45phút lần2; không retry nguyên trạng lần3.
+
 ## C04 — cân bằng kiểm thử trước phát hành, 13/12/2026
 
 Phiên nguồn: [C04 CI](PHIEN-C04-CI-DURATION-BALANCE-20261213.md).

@@ -109,6 +109,10 @@ jobs:
           node --check tests/helpers/voice-studio-action-feedback-runtime.mjs
           node --test tests/voice-vault-duplicate-destination.test.mjs tests/voice-vault-duplicate-destination-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_vault_duplicate_destination_historical.py
+      - name: Catalog historical scan regression
+        run: |
+          node --check tests/helpers/feature-catalog-full-bundle135-historical.mjs
+          node --test tests/feature-catalog-full-bundle135-scan-performance.test.mjs
       - name: Run presentation partition
         shell: bash
         run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh

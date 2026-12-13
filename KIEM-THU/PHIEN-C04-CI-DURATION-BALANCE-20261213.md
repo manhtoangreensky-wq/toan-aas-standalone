@@ -3,6 +3,20 @@
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 TESTER_PROJECT_ID=TESTER-C04-CI-BALANCE-20261213.
+CURRENT_PHASE=CATALOG_SCAN_PERFORMANCE_AFTER_PR891.
+CURRENT_BASE=c0b3f324f4c2262817f1bed6f2fd8f009ee41a99.
+CURRENT_BRANCH=codex/ci-catalog-scan-performance-c04.
+CURRENT_REVIEWER=ci_balance_independent_tester;STATUS=READY_SCOPED_REVIEW_DONE.
+CurrentcaseCS01–CS05 nằm ở đầu DANH-SACH-CASE.md;giữCB01–CB07 là lịch sử.
+Không có project/issue mới. Source/guard/CI/host review delta đạt;
+actual283latestdistinct=266held+17current;13newtests nằm trong283.
+ActualCI12 và5expectednegative giữ riêng. Không rerun oldnative3/
+original33/diagnostic8/benchmark/artifact để làm hồ sơ.
+PR891main49112970654 terminaltimeout45phút lần2, không retrylần3.
+Docs/metadata/provenance/newPRCI/mainCI/runtime vẫn làgate phải hoàn tất.
+
+## Lịch sử phiên chia lại lệnh trước PR891
+
 BASE634e3699683508fc9d0c404faff0499106421f3e.
 Branchcodex/ci-duration-balance-c04,Issue689.
 

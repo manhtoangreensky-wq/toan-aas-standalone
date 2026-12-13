@@ -4,6 +4,13 @@
 
 ## Mốc hiện hành 13/12 — C04 đã gộp; cân bằng kiểm thử trước đưa lên VPS
 
+Tiếp sau PR891/C0B3: main49112970654 hai lượtB quá45phút, chưaVPS;
+khôngretry3. Nhánhcodex/ci-catalog-scan-performance-c04 sửa riêng helper/
+test/CI theo phụ lục spec13/12. Actual283latestdistinct=266held+17current,
+CI12/5negative/Testerđạt; không đổi application. Metadata/provenance/
+PRCI4/main4/runtimecònmở. Không chạy lại acceptedgroups hoặcbenchmark.
+Các hàng C04 chia3cặp bên dưới giữ mốc lịch sử trước PR891.
+
 C12/PR889 đã phát hành `5478ebad25378cadfadd85aaaeabd9d12db80ddf`,
 mainCI49033065872 đủ4job,Web-onlydeploy49038848753SUCCESS.
 Retained runtime23:15:11Z12/12:6source7asset/Web/nginx/health khớp;

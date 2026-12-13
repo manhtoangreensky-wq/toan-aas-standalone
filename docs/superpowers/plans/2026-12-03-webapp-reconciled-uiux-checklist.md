@@ -4,6 +4,13 @@
 
 ## Mốc hiện hành 13/12/2026
 
+Tiếp sau PR891/C0B3: main49112970654 hai lượtB quá45phút, chưaVPS;
+khôngretry3. Nhánhcodex/ci-catalog-scan-performance-c04 sửa riêng helper/
+test/CI theo phụ lục spec13/12. Actual283latestdistinct=266held+17current,
+CI12/5negative/Testerđạt; không đổi application. Metadata/provenance/
+PRCI4/main4/runtimecònmở. Không chạy lại acceptedgroups hoặcbenchmark.
+Những câu “đang sửa3cặp” dưới đây giữ mốc trước PR891,khônglà task mới.
+
 C12/PR889 đã phát hành runtime5478ebad25378cadfadd85aaaeabd9d12db80ddf;
 mainCI49033065872 đủ4job/Web-onlydeploy49038848753SUCCESS,
 retained6source7asset/services/health khớp. Không dùng hash để nhận signed UI.

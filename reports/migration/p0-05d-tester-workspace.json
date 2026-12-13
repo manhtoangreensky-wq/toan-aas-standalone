@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-13T12:07:49Z",
-  "local_files_refresh_scope": "C04-CI-DURATION-BALANCE: measured all 286 existing local_files rows; no rows added or removed. Exact Antigravity R1 nine records and R2 five raw-reader records, current 12-case checkout PASS, three expected physical EOL rejection cases, independent R2 source review PASS. All 172 command strings/flags, A90/B82/kinds, workflow four jobs/45-minute timeout/needs/permissions/provenance and all application sources remain unchanged except the six approved command-line swaps. Retain PR890 native/artifact evidence; new PR/main CI, Web-only deployment/runtime and signed UI remain separate. Historical remote/status fields retained; PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
+  "local_files_refreshed_at": "2026-12-13T16:16:16Z",
+  "local_files_refresh_scope": "C04-CATALOG-SCAN-PERFORMANCE: measured all 286 existing rows plus four explicit test/helper rows, sorted total290. Seven existing rows refreshed; no old row removed. Actual consumer latestdistinct283PASS=266held+17current; CI12PASS and five expected negatives; independent source/guard/CI/host scoped review PASS. Application, 172 script commands, four jobs,45min,needs,permissions and provenance guards unchanged. PR891 main49112970654 timed out twice; no third unchanged retry or deploy from PR-only CI. New metadata/provenance/PR/main/runtime gates remain separate; historical remote/status fields are not revalidated. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2488,21 +2488,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 380,
-      "bytes": 20186,
-      "sha256": "a39378b4f41f8f4fdf6a6f30f62eec16177ea2f8a5f8a17da25360037939c131"
+      "lines": 384,
+      "bytes": 20418,
+      "sha256": "4179f63f129a4b1b9ee2f2f44e1e1505bd456a9a648ed5e962d935eb05d90d05"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2858,
-      "bytes": 294662,
-      "sha256": "4c0e5eb95b1482cf8a753bcba92cfd524bb4404734aab62801e5f758a3cff145"
+      "lines": 2875,
+      "bytes": 295887,
+      "sha256": "87c1b23e2b9cc650a4e6af9de868edd6df8acca92a0029c15f6985d9acbff4d0"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 1085,
-      "bytes": 79161,
-      "sha256": "2c36dd9aa9ee28b469083f4afe4f829c13ac0c0d95fedc6cabacd73808789529"
+      "lines": 1098,
+      "bytes": 79967,
+      "sha256": "621a8cd67729c98a57ccb27b03b14df391169dc99586badbf65f928832d0af7a"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5780,
-      "bytes": 432964,
-      "sha256": "4e0c7e45c98fd5a861799a4a4f5be4ab197d7a4eaab1fac35d24a86a0fb0155d"
+      "lines": 5796,
+      "bytes": 434019,
+      "sha256": "5185c6fd9a962c81f77b4b6840f91b13d16ca0c9e2c29c1d1cfc098a5cb55efb"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4398,
-      "bytes": 385398,
-      "sha256": "f6c11a996200ee058333ca1632941c89318c0e40180cdc4958e559e6f3cfddfc"
+      "lines": 4415,
+      "bytes": 386707,
+      "sha256": "cfdde6d31f26a4353f366360188aa188287de5b5401b1952424298f8b58d46e5"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2752,9 +2752,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 763,
-      "bytes": 61162,
-      "sha256": "771cf6e78f16b50ec816bf89b473ae6702c16f1ad40859721bb273bfe6cac7a3"
+      "lines": 768,
+      "bytes": 61467,
+      "sha256": "7fa1ae42d017ef254ca9c891b2b50cc8235c00a11e7eec84337490dfec5407b4"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -3124,9 +3124,9 @@
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 4019,
-      "bytes": 319105,
-      "sha256": "47eea3599fc0906362dcecb2b8c6f0cbd7e07bf1d097e6b32558e6b786f0e615"
+      "lines": 4024,
+      "bytes": 319410,
+      "sha256": "b0ea40f537a35aa39a8378ec0860df1187e5d3e40d5a12559aac806673dc35cc"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -3483,6 +3483,18 @@
       "sha256": "fd3e438dd8aa8a045e9d0776f575201f97dfad54aa069512c58b3254bfead9e6"
     },
     {
+      "path": "tests/feature-catalog-dynamic-card-locale.test.mjs",
+      "lines": 417,
+      "bytes": 21317,
+      "sha256": "a3bddbee3ad6ea8e591dfba2540bc77a2152ba33f31762a0d77c23d371cf7ad1"
+    },
+    {
+      "path": "tests/feature-catalog-full-bundle135-scan-performance.test.mjs",
+      "lines": 298,
+      "bytes": 21762,
+      "sha256": "304a013891a1ef061f372bc2054e1656fce5f415c98bf0e13d7368af3bbdccc3"
+    },
+    {
       "path": "tests/fixtures/auth-login-error-history.json",
       "lines": 36,
       "bytes": 2415,
@@ -3727,6 +3739,12 @@
       "lines": 58,
       "bytes": 3379,
       "sha256": "3f035db93c7836a3e3af6bcf46a8072db31dbd813cc7eab739b5bf6b3c1e1509"
+    },
+    {
+      "path": "tests/helpers/feature-catalog-full-bundle135-historical.mjs",
+      "lines": 140,
+      "bytes": 9922,
+      "sha256": "d8066da2af52b795442b4507febbc94f2181d802d8de89065647ed76461237e0"
     },
     {
       "path": "tests/helpers/gallery-readability-historical.mjs",
@@ -4153,6 +4171,12 @@
       "lines": 206,
       "bytes": 14230,
       "sha256": "ef23f3c6dde86ff462f330dcc0f0da9c9ba1195a42a7b23d0a22d5e9920ab375"
+    },
+    {
+      "path": "tests/webapp-presentation-partition.test.mjs",
+      "lines": 251,
+      "bytes": 23215,
+      "sha256": "42c076c2a47defa88a0831a85d2b7e263f5eed02cc0954342061133b25e6bea7"
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",

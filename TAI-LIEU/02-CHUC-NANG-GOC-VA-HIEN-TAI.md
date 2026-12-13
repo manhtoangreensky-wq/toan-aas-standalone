@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Bổ sung hiện hành 13/12/2026 — C04 sau PR891
+
+Tài liệu gốc `docs/migration/VOICE_STUDIO_CONTRACT.md` vẫn là nguồn
+đối chiếu cho cơ chế sao chép nêu dưới đây. PR891 đã gộp C0B3 nhưng
+mainCI hai lượtB quá45phút, chưa phát hành C04 lên VPS.
+
+| Chức năng gốc | Đợt sửa kiểm thử hiện hành | Giới hạn |
+|---|---|---|
+|Tạo/sửa/sao chép/khôi phục hồ sơ|Không thay bất kỳ mã ứng dụng hoặc endpoint nào|Không thêm/bỏ tính năng hoặc tạo âm thanh|
+|Chữ cố định VI/EN/ZH trên thẻ công cụ|Giữ toàn bộ kỳ vọng/route/assertion; thêm19helper thật cho VM cũ|17ca đạt không là toàn bộ locale hoặc signedLIVE|
+|Đối chiếu lịch sử nguồn|Tối ưu helper289record,giữ pin/fixture/upstream/snapshot;13ca mới|Benchmark riêng không chứng minh tốc độ máy chủ|
+|Kiểm tra trước phát hành|Giữ172lệnh/bốnjob/45phút;thêm bước bắt buộc13ca|PR/mainCI/runtime mới còn mở,không bỏ test|
+
+Không kiểm productionDB, không kết luận mã chết/thư viện thừa trong
+đợt hẹp này. Chức năng và hình thức khách nhìn thấy không bị đổi bởi
+bản sửa hạ tầng kiểm thử. Motion vẫn ở cuối checklist tổng.
+
 ## C04 sao chép hồ sơ — đối chiếu 13/12/2026
 
 Tài liệu gốc có thật: `docs/migration/VOICE_STUDIO_CONTRACT.md`,

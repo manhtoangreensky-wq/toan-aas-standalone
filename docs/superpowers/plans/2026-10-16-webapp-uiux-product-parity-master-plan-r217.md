@@ -1,5 +1,10 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> Bổ sung13/12 sauPR891/C0B3: main49112970654hai lượtB45phúttimeout,
+> chưaVPS;khôngretry3. C04catalogscan chỉhelper/test/CI,actual283latestdistinct
+> =266held+17current,CI12/negative5/Testerđạt. Docs/provenance/newPRCI/
+> main4/runtimecònmở;applicationkhôngđổi. Motion7a→7bcuối.
+
 > Mốc hiện hành13/12/2026 xem checklist03/12 và phụ lục6C12/12 trong
 > cùng thư mục. C05/PR887,C06/PR888,C12/PR889 đãpháthành;C04/PR890
 > đãgộp634e nhưng mainCIhai lần timeout, đang cân bằngCI trướcdeploy.
