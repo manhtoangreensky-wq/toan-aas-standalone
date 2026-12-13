@@ -9,11 +9,16 @@ mainCI49033065872 đủ4job/Web-onlydeploy49038848753SUCCESS,
 retained6source7asset/services/health khớp. Không dùng hash để nhận signed UI.
 C05/PR887,C06/PR888 vàC12 không mở lại pipeline chỉ vì tiếp tục chat.
 
-C04 sao chép hồ sơ: source733476a7,15files/app+60-2; các nhóm chức năng/
-tương thích/CI đã đạt. Native3locale3PASS0FAIL0NR,3PNG đã giải mã và xem
-độc lập,3cleanup; Tester SOURCE_REVIEW_PASS + scoped local acceptance PASS.
-Còn provenance/PR/CI/merge/Web-only deploy/runtime. Báo cáo:
-`docs/reports/voice-vault-copy-c04-readiness-20261213.md`.
+C04 sao chép hồ sơ đã gộp PR890 tại `634e3699`, PRCI49057026377 đủ4job;
+provenance/570PNG/474ảnhhiệnhành/456bảnghi đã kiểm. Native3locale/
+3cleanup/3PNG và Tester cục bộ giữ theo source733476a7, không chạy lại.
+Chưa đưa lên VPS: mainCI49061304907 hai lần nhómA chạm45phút, Bđạt.
+Không retrylần3, tăngtimeout hoặc deploytừPRCI. Đang sửa riêng
+`C04-CI-DURATION-BALANCE`: AntigravityR1 đổi đúng3cặp lệnh giữaA/B,
+giữ172command vàworkflow; R1TesterpháthiệnAC03rawreadđãgiaoR2sửa,
+actual12PASS/3physicalnegativeFAILđúngmongđợi/TesterAC03CLOSED.
+CI4/mainCI4/Webdeploy/runtime mới vẫn mở.
+Báo cáo: `docs/reports/c04-ci-duration-balance-readiness-20261213.md`.
 Không đóng toàn C04, C12 hoặc goal. Script-history/VI prerequisite/C06preset/
 hậu tố backend EN/ZH vàC01–C14 còn mở; motion7a→7bcuối.
 Các trạng thái phát hành cũ phía dưới là lịch sử, đọc cùng mốc mới này.
@@ -63,7 +68,11 @@ phần đã deploy. Gate chưa có bằng chứng vẫn mở khi batch kế ti�
 
 ## Hàng đợi triển khai
 
-Mốc mới13/12 sauPR889:CI49021686099 failhaihistoricalconsumer,
+Mốc hiện hành: hoàn tất cân bằng kiểm thử C04 và các cổng phát hành trước
+khi xử lý lịch sử lời thoại/chuẩn bị VI/C06preset. Không tạo plan mẹ mới;
+indexC14 tại Issue689/comment7660649452 giữ14nhóm/25thamchiếu.
+
+Mốc lịch sử13/12 sauPR889:CI49021686099 failhaihistoricalconsumer,
 khôngchấpnhậnrelease.Antigravity4XHighR1Ađãtrả6filetest/CIfix
 theophụlụcIssue6897659582533/7659647964,apphashkhôngđổi.
 14guard/6partitionPASS;26consumerfilebatch1033PASS0FAILexit0;
@@ -77,8 +86,9 @@ C12sourceD07A local21source đãseal, current105Node/history159Node/
 Pythonlatest217/partition6/syntax2đạt. NativeoneaccountVI→EN→ZH
 P0S3/O1ZH1,8fieldPNG/cleanup đạt;Tester/scopeddocs/metadatađạt,
 cònprovenance/prepush/CI/release.
-Ôgợiýtốcđộ0.85× khácnumeric1.1 đãthấy trênảnh, cầnrecheckBASE
-trongC06; CJKsurfacekhác/fullcopy cònmở. Motion7a→7b vẫn cuối.
+Đối chiếu presetC06 đã thực hiện:72mount+12tươngtác,36mount+8tươngtác
+mâu thuẫn nhãn/tốc độ trên cùngBASE. Chưa sửaUI; không đo lại chỉ vì
+tiếp tụcchat. CJKsurfacekhác/fullcopy cònmở. Motion7a→7b vẫn cuối.
 Nguồn: readinessC12/releaseC06 và plan6C evidence reconciliation.
 
 Mốc hiện hành6B ngày12/12/2026: PR885 merged/runtime
@@ -169,7 +179,7 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 6b / `PUBLIC-LEGAL-PRIVACY-CLARITY-6B` | Bốn nguồn exactproposal đãpháthành;chỉ một thông báo trung thựcVI/EN/ZH | PR885/PRCI48919656731/mainCI48925312719 SUCCESS4/4;570PNG/456record;deploy48930582292/runtimefb60c059;local172command/1971corrective/native84/48;PUBLIC84general+24notice/48node16px/12.352–14.396:1/6PNG;postLIVE5source6asset/healthđạt | ACCEPTED_SCOPED_ANONYMOUS_PUBLIC_LIVE; LEGAL_TEXT_UNPUBLISHED; WHOLE_GOAL_OPEN |
 | 6c1 / `SHELL-METADATA-NATURAL-COPY-6C1` |90metadata leaf vàonegenericSet từAntigravity đãpháthànhPR886|mainCI48969285116đủ4/4;deploy48973727188/runtimebdda;5source6asset/services/healthkhớp;27GETkhôngcookieAUTH_REQUIRED|DEPLOYED; SIGNED_METADATA_LIVE_OPEN; WHOLE_GOAL_OPEN|
 | 6c05 / `STEP6-ISOLATED-DELTA/C05-D02` |Cue cũ không hiện/toast khi logout pending;apponeinsert|PR887/runtime9996,PRCI48984140992+mainCI48989812699 4/4,deploy48994760688,6source7asset/services/healthPASS|DEPLOYED; SIGNED_UI_AND_OTHER_C05_RACES_OPEN|
-| 6c06 / `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` |Resume giữ nội dung qua ownhydrate,latestintentthắng|Source8a503e28,actual594checks+sameP0SGREEN+O1nativeGREENVI390;16sourcehash/inverseexact|LOCAL_SCOPED_GREEN; TESTER_METADATA_PROVENANCE_RELEASE_OPEN; OTHER_W3_OPEN|
+| 6c06 / `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` |Resume giữ nội dung qua ownhydrate,latestintentthắng|PR888/mainCI49005371205 đủ4job,Webdeploy49010858996/runtimeD967;594checks/nativeP0S+O1VI390giữ|DEPLOYED_SCOPED; OTHER_W3_AND_SIGNED_UI_OPEN|
 | 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
 | 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
 

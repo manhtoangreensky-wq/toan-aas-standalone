@@ -1,5 +1,11 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> Mốc hiện hành13/12/2026 xem checklist03/12 và phụ lục6C12/12 trong
+> cùng thư mục. C05/PR887,C06/PR888,C12/PR889 đãpháthành;C04/PR890
+> đãgộp634e nhưng mainCIhai lần timeout, đang cân bằngCI trướcdeploy.
+> Bằng chứng C01–C14/locale/signed/device/Safari cònmở;motion7a→7bcuối.
+> Các checkpoint cũ bên dưới là lịch sử, không phải hàng đợi mới.
+
 > **Tiếp tục02/12 — Antigravity hoạt động,05đang nghiệm thu:**
 > Thử lại theo báo hạn mức mới của Owner đã nhận đủ3báo cáo nguồn
 > Giọng nói/Nhạc/thông báo chung bằng4ExtraHigh; không login/account/

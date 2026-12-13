@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-13T02:27:02Z",
-  "local_files_refresh_scope": "STEP6-C04-DUPLICATE-DESTINATION-FEEDBACK at source733476a7: all 286 existing local_files rows measured; six workflow/case/guide/operating-document/application rows refreshed. No rows added or removed; historical remote/status facts retained. Antigravity R2 source and scoped functional/history/runtime/transitive/CI checks retained by fingerprint; new isolated VI/EN/ZH native copy checks 3PASS0FAIL0NOT_REACHABLE with readback/reload and all cleanup verified. Independent source and native Tester scoped acceptance PASS; not full C04 or whole locale/goal. Publication, CI, Web-only deploy/runtime and signed production output are separate gates. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
+  "local_files_refreshed_at": "2026-12-13T12:07:49Z",
+  "local_files_refresh_scope": "C04-CI-DURATION-BALANCE: measured all 286 existing local_files rows; no rows added or removed. Exact Antigravity R1 nine records and R2 five raw-reader records, current 12-case checkout PASS, three expected physical EOL rejection cases, independent R2 source review PASS. All 172 command strings/flags, A90/B82/kinds, workflow four jobs/45-minute timeout/needs/permissions/provenance and all application sources remain unchanged except the six approved command-line swaps. Retain PR890 native/artifact evidence; new PR/main CI, Web-only deployment/runtime and signed UI remain separate. Historical remote/status fields retained; PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,15 +2494,15 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2840,
-      "bytes": 293378,
-      "sha256": "8dc569763d54d5ee2e7e4ff20f37eafdd47cf3e117a93b5562fe7e6be4d5dfaa"
+      "lines": 2858,
+      "bytes": 294662,
+      "sha256": "4c0e5eb95b1482cf8a753bcba92cfd524bb4404734aab62801e5f758a3cff145"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 1074,
-      "bytes": 78466,
-      "sha256": "95c53ba4ce5940499f1deac47481e8ba7472c23f1d06320b686780c1279d5e72"
+      "lines": 1085,
+      "bytes": 79161,
+      "sha256": "2c36dd9aa9ee28b469083f4afe4f829c13ac0c0d95fedc6cabacd73808789529"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5767,
-      "bytes": 432035,
-      "sha256": "0a989bac9ec0b39433905d232ecaf0f4a7e5cf0d783cf6ea39a170f0350fcc0b"
+      "lines": 5780,
+      "bytes": 432964,
+      "sha256": "4e0c7e45c98fd5a861799a4a4f5be4ab197d7a4eaab1fac35d24a86a0fb0155d"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4391,
-      "bytes": 384810,
-      "sha256": "52be5de61818bd29ab35d942317630e76ae85313697ed10692e30f366bc19429"
+      "lines": 4398,
+      "bytes": 385398,
+      "sha256": "f6c11a996200ee058333ca1632941c89318c0e40180cdc4958e559e6f3cfddfc"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2752,9 +2752,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 757,
-      "bytes": 60752,
-      "sha256": "49677710e7835bfe1c149ed63be42cd777556333229ec35ac9bf8150a1dfb94a"
+      "lines": 763,
+      "bytes": 61162,
+      "sha256": "771cf6e78f16b50ec816bf89b473ae6702c16f1ad40859721bb273bfe6cac7a3"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -3124,9 +3124,9 @@
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 4013,
-      "bytes": 318522,
-      "sha256": "9dcbc9a99c678fc78263232f5f4c82020f088027c56f2e475e25135c4a797c6e"
+      "lines": 4019,
+      "bytes": 319105,
+      "sha256": "47eea3599fc0906362dcecb2b8c6f0cbd7e07bf1d097e6b32558e6b786f0e615"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",

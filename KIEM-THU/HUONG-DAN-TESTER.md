@@ -1,5 +1,16 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — cân bằng kiểm thử C04, 13/12/2026
+
+Đọc `PHIEN-C04-CI-DURATION-BALANCE-20261213.md`. Không đổi giao diện
+hoặc chức năng khách; chỉ3cặp lệnh giữaA/B vàđốichiếuhữuhạn trongtest.
+Đủ172lệnh nguyênvăn,bốnnhóm và45phút phải giữ. R1actual12đạt nhưng
+Tester phát hiện readerchuẩnhóaCRLF trướcrawphysicalcheck;R2đãsửađúnglỗi.
+DeltaR2+receiptđãreviewmộtlần,AC03CLOSED,khôngcònfindingmới.
+Không chạy lại old172/native3/artefactPR890.
+Không dùng thời gianước tính đểnhậnCIđạt. PR890đãgộpnhưngchưaVPS;
+CI/mainCI/deploy/runtime/signedUIphải ghi bằngchứngriêng.
+
 ## Phiên hiện tại — sao chép hồ sơ giọng, 13/12/2026
 
 Đọc `PHIEN-VOICE-VAULT-COPY-C04-20261213.md`; nguồn733476a7,

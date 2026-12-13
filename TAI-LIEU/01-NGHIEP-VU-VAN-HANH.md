@@ -1,6 +1,6 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Hiện trạng 13/12/2026 — C12 đã phát hành; sửa thông báo sao chép đang chuẩn bị phát hành
+## Hiện trạng 13/12/2026 — C12 đã phát hành; C04 đã gộp nhưng chưa lên VPS
 
 Mốc phát hành đã kiểm gần nhất là PR889, bản
 `5478ebad25378cadfadd85aaaeabd9d12db80ddf`.
@@ -23,7 +23,20 @@ dọn sạch; ba ảnh đã giải mã và được người kiểm độc lập
 Đánh giá độc lập đạt riêng bản sửa này, không thay kiểm production.
 Nguồn: `docs/reports/voice-vault-copy-c04-readiness-20261213.md` và
 `docs/reports/voice-vault-copy-c04-tester-20261213.md`.
-Chưa push/PR/merge/deploy ứng viên tại mốc tài liệu này.
+PR890 đãgộp634e3699683508fc9d0c404faff0499106421f3e sau PRCI49057026377
+đủbốnnhóm;provenance/artefact570PNG/474ảnhhiệnhành/456recordđãkiểm.
+MainCI49061304907 hai lần nhómA chạm45phút, Bđạt23m43s; chưa deploy.
+Khônglặp lần3, tăngtimeout hay dùngPRCI thaymainCI.
+
+Đợt `C04-CI-DURATION-BALANCE` chỉ đổi vị trí3cặp lệnh giữa hai script
+kiểmtra, không thêm/bớt172lệnh hoặc sửa nghiệpvụ. Giữbốnnhóm,45phút,
+thứtựphụthuộc,quyền vàprovenance. R1actual12PASS,Tester phát hiện
+rawphysicalreadcònchuẩnhóaCRLF;R2đãsửađúng5record,actual12PASS/
+3physicalnegativebịchặn/TesterAC03CLOSED,khôngcònfindingmới.
+Thời gian sauchia lại chỉlàước tính, không phải bằng chứngCIđạt.
+Quytrình còn:Tester/docs/provenance→PRCI4→merge→mainCI4→Web-onlyVPS
+đúngmergeSHA→đốichiếunguồn/tàinguyên/Web/nginx/health. KhôngrestartBot.
+Nguồn: `docs/reports/c04-ci-duration-balance-readiness-20261213.md`.
 
 Các mục còn mở: lịch sử lời thoại C04, kiểm tra chuẩn bị dữ liệu VI,
 nhãn gợi ý tốc độ C06, hậu tố tên bản sao EN/ZH do backend hiện hữu tạo,

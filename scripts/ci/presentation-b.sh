@@ -19,7 +19,7 @@ python -m pytest --noconftest -q tests/test_pdf_split_meta_shell.py
 node --test tests/image-resize-polish.test.mjs
 node --test tests/image-resize-plain-copy.test.mjs
 node --test tests/image-shared-plain-copy.test.mjs
-node --test tests/image-resize-control-height-source.test.mjs
+node --test tests/image-edit-customer-copy.test.mjs tests/image-edit-customer-copy-source.test.mjs
 node --test tests/pdf-compress-meta.test.mjs
 node --test tests/pdf-compress-meta-source.test.mjs
 node --test tests/image-to-pdf-guard.test.mjs tests/image-to-pdf-guard-source.test.mjs
@@ -27,9 +27,9 @@ node --test tests/image-enhance-help.test.mjs tests/image-enhance-help-source.te
 node --test tests/image-to-pdf-meta.test.mjs tests/image-to-pdf-meta-source.test.mjs
 python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_image_to_pdf_meta_shell.py
 node --test tests/image-enhance-meta.test.mjs tests/image-enhance-meta-source.test.mjs
-node --test tests/image-enhance-step-color-source.test.mjs
+node --test tests/document-ocr-customer-copy.test.mjs tests/document-ocr-customer-copy-source.test.mjs
 node --test tests/image-resize-subtitle.test.mjs tests/image-resize-subtitle-source.test.mjs
-node --test tests/image-resize-subtitle-wrap-source.test.mjs
+node --test tests/vault-customer-copy.test.mjs tests/vault-customer-copy-source.test.mjs tests/vault-hint-contrast.test.mjs tests/vault-hint-contrast-history.test.mjs
 node --test tests/image-enhance-headings.test.mjs tests/image-enhance-headings-source.test.mjs tests/documents-product-controls.test.mjs
 node --test tests/image-resize-result-label.test.mjs tests/image-resize-result-label-source.test.mjs
 node --test tests/image-history-state-copy.test.mjs tests/image-history-state-copy-source.test.mjs

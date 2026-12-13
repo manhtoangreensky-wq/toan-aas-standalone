@@ -1,5 +1,11 @@
 # R218 — Checklist UI/UX toàn bộ sản phẩm WebApp
 
+> Trạng thái hiện hành13/12/2026: đọc checklist03/12 và phụ lục6C12/12
+> tại `docs/superpowers/plans/`;indexC14 cùngIssue689/comment7660649452.
+> C05/PR887,C06/PR888,C12/PR889 đãpháthành. C04/PR890merge634e
+> chưaVPS:mainCIhai lần timeout, đang cân bằng3cặpCI;khôngskip/tăngtimeout.
+> Các mục locale/signed/device/AX/CJK chưa có bằng chứng vẫn mở;motioncuối.
+
 ## Mốc mới nhất 01/12/2026 — PR843 đã giao, Library02 đang nghiệm thu
 
 - [x] VNG01/PR843 merge/runtime32ae94bb, CI46569221475 thực18 trang/
@@ -2198,7 +2204,7 @@ từng file sang wave hiện hành; nếu một mục chưa có evidence tương
   máy chủ giữ nguyên; CI/deploy/LIVE chưa mở.
 
 - [x] [REAL_INTERNAL_UIUX_GAP_CLOSED: Q0-01] Inventory B01–B34 → control ledger; unclassified=0 hoặc ghi reason rõ từng mục. (Evidence: `reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md` Step 1 ledger reconciliation, 0 unclassified)
-- [x] [REAL_INTERNAL_UIUX_GAP_CLOSED: Q0-02] VI/EN/ZH sạch; dữ liệu user/tên riêng không bị dịch. (Evidence: `tests/f0-q0-shared-contracts.test.mjs`, `tests/test_portal_i18n_bundle_contracts.py` 19/19 pass, `static/portal/portal-i18n.js`)
+- [x] [SCOPED_SHARED_SOURCE_CONTRACT: Q0-02] Hợp đồng nguồn dùng chung VI/EN/ZH và bảo toàn dữ liệu user/tên riêng đạt trong19ca nêu dưới; không phải nghiệm thu mọi câu chữ/màn hình hoặc signedLIVE. Rà locale toànWebApp giữ mở tại C12/C14. (Evidence: `tests/f0-q0-shared-contracts.test.mjs`, `tests/test_portal_i18n_bundle_contracts.py` 19/19 pass, `static/portal/portal-i18n.js`)
 - [ ] Mobile 375/390/768/1440 × themes; shell/forms thêm 320/414/1024.
 - [ ] Keyboard/focus/label/contrast/touch/overflow/empty/loading/error/recovery.
 - [x] [REAL_INTERNAL_UIUX_GAP_CLOSED: Q0-TOAST-STACK] Toast stack: đã sửa đúng ba entry point `portal.js`, `integration.js`, `portal-auth.js`: bỏ thông báo rỗng, gộp trùng, tối đa 2 node đang hiện, giữ `aria-live` bằng role `status/alert`, bottom-dock non-obscuring layout trên mobile 390px. (Evidence: `tests/portal-toast-stack.test.mjs` 3/3 pass, `docs/superpowers/specs/2026-10-22-r218-toast-stack.md`, `tests/q0-l0-shared-contracts.test.mjs`, `scripts/ci/run_authenticated_qa_matrix.py` status/alert nodes).
