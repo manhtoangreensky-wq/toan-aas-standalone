@@ -2,6 +2,36 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Mốc hiện hành 14/12/2026 — bốn nhóm thực thi, sáu job bắt buộc
+
+PR892/CI49133897939 đã terminalcancelled:ASUCCESS29m59,B45m14timeout,
+Verify/Authskipped. Sourcehelper ngữ nghĩa/benchmark riêng vẫn đạt,
+không suy fullCIperformancePASS. Không retry nguyên trạng hoặc deploy.
+Spec tiếp:`2026-12-14-c04-four-shard-execution.md`,cùngPR892/Issue689,
+BASE95c74e43. Giữ nguyên172lệnh vàrawA/B;runner mới chia odd/even
+45/45/41/41,workflow4presentation+sauđóVerify/Auth=SIXjob bắtbuộc.
+Đây làamendment sốjob,cácinvariantbốnjob ởlịchsử phía dưới không áp dụng
+cho package mới. 45phút/strictfailure/quyền/provenance/VerifyAuthbody giữ.
+
+Exact4file Antigravity đã chuyển bằngapply_patch. Actualgroup21PASS/
+0FAIL0SKIP0CANCELexit0,TAP3268.3862ms;9new+12old. Chínworkflowbadinput
+bịassertion từchối,khôngrerun21positive hoặc283consumer/benchmark.
+Testermớiđộc lập đãreview4source/21receipt/9negative,noP0/P1/P2;
+projecthiệncóREADY,khôngreruntest. Provenance/newHEADCI6/main6/runtime
+cònmở;metadata hoànthành ở mốc bên dưới.
+Chưa cómã ứngdụng thayđổi,Rootimplementationrepairs0.
+
+Metadata tiếp theo đã đo292row=290cũ+2runner/test mới;8rowcũ được
+cập nhật,khôngxóarow. Wholeinverse8row/2addition/2field trả nguyên95BASE.
+Targetedpytestexit0,1PASS/0.98s;receiptc04-four-shards-metadata-r1,
+metadataLFsha9ca30d484847a88afa5f06899dbcf066a21edeb03610071c770761ef3529ac92.
+Khôngnhận lại remotehistoricalfacts hoặcglobalgoal từ bài metadata.
+
+PUSH_GATE_CURRENT=LOCAL_TESTER_METADATA_READY_WEB_PROVENANCE_FINAL_SEAL_PENDING.
+DEPLOY=NO;LIVE_PASS=NOT_TESTED;WHOLE_GOAL=OPEN.
+
+## Hồ sơ package catalogue trước amendment
+
 TASK=C04-CI-DURATION-BALANCE/CATALOG-SCAN-PERFORMANCE.
 BASE_SHA=c0b3f324f4c2262817f1bed6f2fd8f009ee41a99.
 BRANCH=codex/ci-catalog-scan-performance-c04.

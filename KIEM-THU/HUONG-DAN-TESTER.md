@@ -1,5 +1,19 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện hành 14/12/2026 — chia thực thi C04
+
+Đọc CX01–CX06 vàspec `2026-12-14-c04-four-shard-execution.md`.
+Đây làtiếp tục cùngPR892/Issue689,khôngtạo tracker/Projectkhác.
+OldCI49133897939 đãterminalB45m14timeout,không phải đangchạy.
+Amendmentcó chủý4job→6jobbắtbuộc;giữ172lệnh/rawscript/45phút và
+Verify/Auth/quyền/provenance. Sourceứngdụng khôngđổi.
+
+Actual21PASS=9new+12old;9inputworkflow sai bịassertion từchối riêng,
+khôngcộngthành30PASS. Đánhgiáđộclập chỉđọc source/receipt,khôngruntoàn
+bộlại. Source4fileđãkhóa;283consumer/benchmark giữtheofingerprint.
+CửaCI/mainhiện hành đều phải đủ6jobSUCCESS,không dùngtoolchỉcheck4.
+Hash/runtime/servicetrạngthái không làsignedUIproof;motioncuối.
+
 ## Tiếp tục hiện hành — bổ sung C04 sau PR891, 13/12/2026
 
 Cùng phiên kiểm C04 hiện có, không lập tracker khác. C0B3/PR891 đãgộp

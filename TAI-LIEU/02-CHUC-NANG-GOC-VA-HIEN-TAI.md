@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Mốc 14/12/2026 — đối chiếu C04 chia thực thi kiểm thử
+
+Nguồngốc `docs/migration/VOICE_STUDIO_CONTRACT.md` vàcơchếsaochép nêu
+dưới đây không thayđổi. Package mới không thêm/bỏ sản phẩm hoặc hànhvi
+khách;chỉ xử lýBtimeout củaPR892 màkhôngbỏ kiểm thử.
+
+| Phần đã có | Hiện trạng đã đo | Giới hạn |
+|---|---|---|
+|172lệnh kiểm tra gốc,hai script chuẩn|Giữ từngrawbyte/flag;chia lẻ-chẵn45/45/41/41,xenlại trảđúngA90/B82|Không thaybài hoặcđánhPASScho phần chưa chạy|
+|Chuỗi kiểm tra trước phát hành|Amendment4tổngjob→6bắtbuộc;45phút/VerifyAuth/quyền/provenance giữ|Actual21PASS/9negative không thaycloudCI6|
+|Chức năng/giao diện/quyền/dữ liệu|Không cómãứngdụng nàođổi trong package chia nhóm|Không nhậnUIproductiontừ unit/HTTP/hash|
+|VPS đang dùng|Chỉđọc16:55:01Z13/12:5478ebad,Web/nginxactive|Khôngtriểnkhai/restart/đọcdữliệu/kiểmUI đăngnhập|
+
+Không kếtluận mãchết/thưviệnthừa hoặc sốaccount/dữliệu thật trong scope
+hẹp này. Nguồnhiệnhành:`2026-12-14-c04-four-shard-execution.md`;
+những câu “giữbốnjob” vàCIpending bên dưới là lịch sử package cũ.
+
 ## Bổ sung hiện hành 13/12/2026 — C04 sau PR891
 
 Tài liệu gốc `docs/migration/VOICE_STUDIO_CONTRACT.md` vẫn là nguồn

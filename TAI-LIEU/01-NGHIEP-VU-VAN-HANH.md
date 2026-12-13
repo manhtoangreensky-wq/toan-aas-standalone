@@ -1,5 +1,20 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hiện trạng 14/12/2026 — tiếp tục cửa phát hành C04
+
+CI củaPR892 đã kết thúc:nhómA đạt29m59,nhómB vượt45phút,hai nhóm sau
+không chạy. Không đưa bản này lên Web. KiểmchỉđọcVPS16:55:01Z13/12:
+Web/nginxactive,runtime5478ebad25378cadfadd85aaaeabd9d12db80ddf;
+khôngkhởiđộnglại,khôngđọcdata hoặcnhậnUI LIVE từtrạngtháidịchvụ.
+
+Package tiếp chỉ đổi cách thực thi kiểm thử:giữ172lệnh/flags/hai script
+chuẩn rawbyte,chia thành45/45/41/41lệnh. Tổngchuỗi tăng rõ từ4lên6job
+bắtbuộc,giữ45phút mỗi presentation vàmọi chốt Verify/Auth/provenance.
+Khôngđổi chức năng/giao diện/API/quyền/dữ liệu của khách.
+Actual21case đạt và9cấuhìnhsai bịchặn;Tester/metadata/provenance/CI6/
+main6/runtimecònmở. Nguồn:`2026-12-14-c04-four-shard-execution.md`.
+Các trạng thái bốnjob/CIđangchạy bên dưới là lịch sử trước mốc này.
+
 ## Bổ sung hiện hành 13/12/2026 — kiểm thử trước phát hành C04
 
 PR891/C0B3 đã gộp, PRCI49108269281 đủ bốn nhóm đạt; main49112970654

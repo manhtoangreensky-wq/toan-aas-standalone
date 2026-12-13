@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [a, b]
+        group: [a1, a2, b1, b2]
 
     steps:
       - name: Check out source
@@ -113,9 +113,13 @@ jobs:
         run: |
           node --check tests/helpers/feature-catalog-full-bundle135-historical.mjs
           node --test tests/feature-catalog-full-bundle135-scan-performance.test.mjs
+      - name: Presentation shard routing regression
+        run: |
+          node --check scripts/ci/run-presentation-shard.mjs
+          node --test tests/presentation-shard-routing.test.mjs
       - name: Run presentation partition
         shell: bash
-        run: bash -x scripts/ci/presentation-${{ matrix.group }}.sh
+        run: node scripts/ci/run-presentation-shard.mjs "${{ matrix.group }}"
 
   verify:
     name: Verify Web App

@@ -2,6 +2,18 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Mốc tiếp tục 14/12/2026 Asia/Saigon — amendment sáu job
+
+PR892/run49133897939 đã terminalB45m14s/A29m59SUCCESS,Verify/Authskipped;
+không retry nguyên trạng,không deploy. Phụ lục hiện hành:
+`2026-12-14-c04-four-shard-execution.md`. Hai worker độc lập đã trả
+runner/test vàworkflow/contract;exact4file đãtíchhợp,actual21PASS/9negative
+đúngmongđợi. Chuyển rõ từ2presentation/4tổngjob sang4presentation/6tổngjob
+bắtbuộc;172lệnh/rawA/B/45phút/VerifyAuth/quyền/provenance giữ.
+Các câu “giữbốnjob” dưới đây là lịch sử của package trước amendment,
+không phải acceptance hiện hành. Tester/docs/provenance/CI6/main6/
+runtime vàfullgoal còn mở;motioncuối.
+
 ## Phụ lục hiện hành 13/12/2026 — giảm quét lặp trong kiểm thử
 
 Mốc dưới đây thay trạng thái hàng đợi, không xóa lịch sử ba cặp đổi chỗ.
