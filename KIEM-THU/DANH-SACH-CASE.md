@@ -1,5 +1,23 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C04 — cân bằng kiểm thử trước phát hành, 13/12/2026
+
+Phiên nguồn: [C04 CI](PHIEN-C04-CI-DURATION-BALANCE-20261213.md).
+BASE634e/nhánhcodex/ci-duration-balance-c04; cùngIssue689,khôngtrackertrùng.
+PR890đãmerge/PRCI4đạt nhưngmainCI49061304907timeoutA2lần;chưadeploy.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng/trạng thái |
+|---|---|---|---|
+|CB01|nặng|Đúng3cặpA47/B19,A50/B27,A52/B29,sáudòng;ngoàiđógiữ|Exact9record/hash/inverseđạt|
+|CB02|chặn-bán-hàng|172uniquecommand/flags,A90/B82,kinds64/26+64/18|Actual12PASS,khôngbỏlệnh|
+|CB03|nặng|Rawphysicalpostimage/wholeinverse vềorderedBASE,oldpinsgiữ|R1P2đãR2sửa5record;TesterAC03CLOSED|
+|CB04|nặng|BASE/partial/foreign/flag/duplicate/drop/bytechangebịtừchối|R2actual12PASS;A/BphysicalCRLF+AnofinalLFmỗi1FAILđúng|
+|CB05|chặn-bán-hàng|Bốnjob/45timeout/needs/permissions/provenance/strictBashgiữ|WorkflowSHAa39378b4nguyênbyte,realBashcase6đạt|
+|CB06|chặn-bán-hàng|Tester/docs/provenance/PRCI4/mainCI4/Webdeploy/runtime|OPEN;estimatekhônglàPASS,signedUINOT_TESTED|
+
+Copyfixnative3/PR890artefactđãkiểm giữtheofingerprint,khôngruntoànbộ
+lại vìđợtCI. Actual12vàprojected12 làcùng12case,khôngcộngthành24.
+
 ## C04 — thông báo sao chép hồ sơ tại trang bản sao, 13/12/2026
 
 Phiên nguồn: [C04 sao chép](PHIEN-VOICE-VAULT-COPY-C04-20261213.md).

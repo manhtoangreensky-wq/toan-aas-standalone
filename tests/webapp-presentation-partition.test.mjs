@@ -88,7 +88,28 @@ function spec() {
   return (spec.c = { base, baseVerify, oldIdx, nextIdx, cmds, partA: cmds.slice(0, 90), partB: cmds.slice(90), cur });
 }
 
-const readScript = (rel) => { const p = path.join(ROOT, rel); assert.ok(fs.existsSync(p), `Missing partition script: ${rel}`); return norm(fs.readFileSync(p, 'utf8')); };
+const readScriptRaw = (rel) => { const p = path.join(ROOT, rel); assert.ok(fs.existsSync(p), `Missing partition script: ${rel}`); return fs.readFileSync(p, 'utf8'); };
+const readScript = (rel) => norm(readScriptRaw(rel));
+
+const APPROVED_SWAPS = Object.freeze([
+  Object.freeze({ aSlot: 46, bSlot: 18, aCmd: 'node --test tests/image-edit-customer-copy.test.mjs tests/image-edit-customer-copy-source.test.mjs', bCmd: 'node --test tests/image-resize-control-height-source.test.mjs' }),
+  Object.freeze({ aSlot: 49, bSlot: 26, aCmd: 'node --test tests/document-ocr-customer-copy.test.mjs tests/document-ocr-customer-copy-source.test.mjs', bCmd: 'node --test tests/image-enhance-step-color-source.test.mjs' }),
+  Object.freeze({ aSlot: 51, bSlot: 28, aCmd: 'node --test tests/vault-customer-copy.test.mjs tests/vault-customer-copy-source.test.mjs tests/vault-hint-contrast.test.mjs tests/vault-hint-contrast-history.test.mjs', bCmd: 'node --test tests/image-resize-subtitle-wrap-source.test.mjs' }),
+]);
+function invertApprovedSwaps(rawA, rawB, base) {
+  assert.ok(typeof rawA === 'string' && typeof rawB === 'string', 'Scripts must be strings');
+  for (const [i, raw] of [rawA, rawB].entries()) assert.ok(raw.startsWith(SCRIPT_HDR), `${SCRIPTS[i]} bad header`);
+  const [bodyA, bodyB] = [rawA, rawB].map((r) => r.slice(SCRIPT_HDR.length)); assert.ok(bodyA.endsWith('\n') && bodyB.endsWith('\n') && !bodyA.includes('\r') && !bodyB.includes('\r'), 'Bad endings');
+  const linesA = bodyA.slice(0, -1).split('\n'), linesB = bodyB.slice(0, -1).split('\n'); assert.ok(linesA.length === 90 && linesB.length === 82, 'Bad count');
+  for (const l of [...linesA, ...linesB]) assert.match(l, /^\S(?:.*\S)?$/);
+  assert.deepEqual(countKinds(linesA), { node: 64, python: 26, total: 90 }); assert.deepEqual(countKinds(linesB), { node: 64, python: 18, total: 82 });
+  assert.equal(new Set([...linesA, ...linesB]).size, 172);
+  for (const { aSlot, bSlot, aCmd, bCmd } of APPROVED_SWAPS) { assert.equal(linesA[aSlot], bCmd); assert.equal(linesB[bSlot], aCmd); }
+  const invA = [...linesA], invB = [...linesB]; for (const { aSlot, bSlot, aCmd, bCmd } of APPROVED_SWAPS) { invA[aSlot] = aCmd; invB[bSlot] = bCmd; }
+  const out = [`${invA.join('\n')}\n`, `${invB.join('\n')}\n`];
+  if (base) { assert.equal(out[0], `${base.partA.join('\n')}\n`); assert.equal(out[1], `${base.partB.join('\n')}\n`); assert.equal(out[0] + out[1], `${base.cmds.join('\n')}\n`); }
+  return out;
+}
 
 function presGroups(pres) {
   const strat = subBlock(pres.header.split('\n'), /^    strategy:\s*(?:#.*)?$/, /^    [^\s#]/);
@@ -100,7 +121,7 @@ function presGroups(pres) {
 
 test('1. partition scripts match baseline 172 commands split 90/82 with exact counts', () => {
   const { cmds, partA, partB } = spec();
-  const [bodyA, bodyB] = SCRIPTS.map((rel) => { const raw = readScript(rel); assert.ok(raw.startsWith(SCRIPT_HDR), `${rel} bad header`); return raw.slice(SCRIPT_HDR.length); });
+  const [bodyA, bodyB] = invertApprovedSwaps(...SCRIPTS.map(readScriptRaw));
   assert.equal(bodyA, `${partA.join('\n')}\n`);
   assert.equal(bodyB, `${partB.join('\n')}\n`);
   assert.equal(bodyA + bodyB, `${cmds.join('\n')}\n`);
@@ -181,4 +202,50 @@ test('6. actual script headers fail fast on false and failing pipeline without s
     }
     assert.equal(prefix, SCRIPT_HDR);
   }
+});
+
+const cmdsOf = (r) => r.slice(SCRIPT_HDR.length, -1).split('\n'), edit = (raw, fn) => { const l = cmdsOf(raw); fn(l); return `${SCRIPT_HDR}${l.join('\n')}\n`; };
+const rejectAll = (fn) => { const s = spec(), [rawA, rawB] = SCRIPTS.map(readScriptRaw); for (const [a, b] of fn(s, rawA, rawB)) assert.throws(() => invertApprovedSwaps(a, b, s)); };
+test('7. exact finite candidate/postimages/whole inverse and original pins', () => {
+  const s = spec(), [rawA, rawB] = SCRIPTS.map(readScriptRaw), [physA, physB] = [rawA, rawB].map(cmdsOf);
+  assert.equal(APPROVED_SWAPS.length, 3); assert.equal(BASE_SHA, 'eebc8bbe3f39c90604b7b8496d7d0e4c44d4057f'); assert.equal(s.partA[89], SPLIT_CMD);
+  for (const { aSlot, bSlot, aCmd, bCmd } of APPROVED_SWAPS) { assert.equal(s.partA[aSlot], aCmd); assert.equal(s.partB[bSlot], bCmd); assert.equal(physA[aSlot], bCmd); assert.equal(physB[bSlot], aCmd); }
+  assert.deepEqual(invertApprovedSwaps(rawA, rawB, s), [`${s.partA.join('\n')}\n`, `${s.partB.join('\n')}\n`]);
+});
+test('8. BASE-as-candidate and any one-sided/partial swap reject', () => rejectAll((s, rawA, rawB) => {
+  const [baseA, baseB] = [s.partA, s.partB].map((p) => `${SCRIPT_HDR}${p.join('\n')}\n`), p0 = APPROVED_SWAPS[0];
+  assert.throws(() => invertApprovedSwaps(baseA, baseB));
+  return [[baseA, baseB], [edit(baseA, (l) => { l[p0.aSlot] = p0.bCmd; }), edit(baseB, (l) => { l[p0.bSlot] = p0.aCmd; })],
+    ...APPROVED_SWAPS.flatMap(({ aSlot, bSlot, aCmd, bCmd }) => [[edit(rawA, (l) => { l[aSlot] = aCmd; }), rawB], [rawA, edit(rawB, (l) => { l[bSlot] = bCmd; })], [edit(rawA, (l) => { l[aSlot] = aCmd; }), edit(rawB, (l) => { l[bSlot] = bCmd; })]])];
+}));
+test('9. changed flag/command/unrelated script byte reject', () => rejectAll((_s, rawA, rawB) => {
+  assert.throws(() => invertApprovedSwaps(edit(rawA, (l) => { l[46] += ' --bail'; }), rawB));
+  return [[edit(rawA, (l) => { l[46] += ' --bail'; }), rawB], [rawA, edit(rawB, (l) => { l[18] += ' --bail'; })],
+    [edit(rawA, (l) => { l[0] += ' --bail'; }), rawB], [rawA, edit(rawB, (l) => { l[0] += ' --bail'; })],
+    [edit(rawA, (l) => { l[46] = 'node --test tests/foreign.test.mjs'; }), rawB], [edit(rawA, (l) => { l[0] = 'node --test tests/foreign.test.mjs'; }), rawB],
+    [edit(rawA, (l) => { l[0] = l[0].replace('.mjs', '.cjs'); }), rawB], [edit(rawA, (l) => { l[0] += '\r'; }), rawB],
+    [rawA.replace('pipefail', 'pipefaiX'), rawB], [`${rawA}# note\n`, rawB], [rawA.replace(/\n/g, '\r\n'), rawB], [rawA.slice(0, -1), rawB]];
+}));
+test('10. duplicate/drop/extra command reject', () => rejectAll((s, rawA, rawB) => [
+  [edit(rawA, (l) => { l[0] = l[1]; }), rawB], [rawA, edit(rawB, (l) => { l[0] = l[1]; })], [edit(rawA, (l) => { l[2] = l[3]; }), rawB],
+  [rawA, edit(rawB, (l) => { l[0] = s.partA[0]; })], [edit(rawA, (l) => { l[0] = APPROVED_SWAPS[0].bCmd; }), rawB],
+  [edit(rawA, (l) => { l.splice(0, 1); }), rawB], [rawA, edit(rawB, (l) => { l.splice(0, 1); })], [edit(rawA, (l) => { l.splice(46, 1); }), rawB],
+  [edit(rawA, (l) => { l.push('node --test tests/extra.test.mjs'); }), rawB], [rawA, edit(rawB, (l) => { l.push('node --test tests/extra.test.mjs'); })],
+  [edit(rawA, (l) => { l.splice(46, 0, 'node --test tests/extra.test.mjs'); }), rawB],
+]));
+test('11. invalid type/empty/wrong-lane/order reject', () => rejectAll((s, rawA, rawB) => [
+  [null, rawB], [rawA, undefined], [123, rawB], [['x'], rawB], ['', rawB], [rawA, ''], ['\n', rawB], [SCRIPT_HDR, rawB], [`${SCRIPT_HDR}\n`, rawB],
+  [rawB, rawA], [edit(rawA, (l) => { l[0] = s.partB[0]; }), edit(rawB, (l) => { l[0] = s.partA[0]; })],
+  [edit(rawA, (l) => { [l[2], l[3]] = [l[3], l[2]]; }), rawB], [rawA, edit(rawB, (l) => { [l[7], l[8]] = [l[8], l[7]]; })],
+  [edit(rawA, (l) => { [l[46], l[49]] = [l[49], l[46]]; }), rawB],
+]));
+test('12. repeat-call determinism/input immutability and exact 172 multiset', () => {
+  const s = spec(), [rawA, rawB] = SCRIPTS.map(readScriptRaw), snapCmds = [...s.cmds], snapA = [...s.partA], snapB = [...s.partB];
+  assert.ok(Object.isFrozen(APPROVED_SWAPS) && APPROVED_SWAPS.every(Object.isFrozen));
+  const r1 = invertApprovedSwaps(rawA, rawB, s), r2 = invertApprovedSwaps(rawA, rawB, s);
+  assert.deepEqual(r1, r2); r1[0] = 'tampered'; assert.deepEqual(invertApprovedSwaps(rawA, rawB, s), r2);
+  assert.deepEqual(s.cmds, snapCmds); assert.deepEqual(s.partA, snapA); assert.deepEqual(s.partB, snapB);
+  const [physA, physB] = [rawA, rawB].map(cmdsOf);
+  assert.equal(new Set([...physA, ...physB]).size, 172); assert.deepEqual([...physA, ...physB].sort(), [...s.cmds].sort());
+  assert.deepEqual(physA.flatMap((l, i) => (l === s.partA[i] ? [] : [i])), [46, 49, 51]); assert.deepEqual(physB.flatMap((l, i) => (l === s.partB[i] ? [] : [i])), [18, 26, 28]);
 });

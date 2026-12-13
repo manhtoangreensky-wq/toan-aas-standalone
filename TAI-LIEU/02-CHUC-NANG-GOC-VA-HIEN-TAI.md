@@ -21,7 +21,14 @@ Không kết luận mã chết/thư viện thừa trong đợt sửa hẹp này;
 
 PR889/C12 đã phát hành ở `5478ebad25378cadfadd85aaaeabd9d12db80ddf`;
 những dòng C12 “chưa merge/deploy” phía dưới là lịch sử trước phát hành.
-Ứng viên C04 `733476a7` mới đạt local, còn cổng công bố/CI/phát hành.
+C04 `733476a7` đãgộp PR890/634e sauPRCI4 vàartefactđạt, nhưngmainCI
+hai lần nhómA vượt45phút, chưa đưaVPS. Đợt cân bằngCI khôngthaybấtkỳ
+chức nănggốc:đúng3cặp lệnh đổi vịtrí,172lệnh/flags/counts giữ,khôngsửa
+ứngdụng haycácbodytest sảnphẩm. Partitiontest chỉ finitepostimage/
+inversegiữoldBASE;R2actual12PASS/3physicalnegative/TesterAC03CLOSED.
+Tài liệu gốc mô tả duplicate, không cam kết cáchchiaCI hayhiệunăngrunner.
+KhôngmởproductionDBđểbổsungsốliệu, khôngkếtluậncodechết/thưviệnthừa
+trongđợtCIhẹp. Bằng chứngpháthành vàsignedUIvẫn làcácgate riêng.
 
 ## Lịch sử C12 trước khi PR889 phát hành — câu chữ mở lại nháp
 

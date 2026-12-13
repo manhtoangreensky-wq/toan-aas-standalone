@@ -47,12 +47,12 @@ node --test tests/auth-return-html-targets.test.mjs tests/auth-return-historical
 python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_auth_return_historical.py
 node --test tests/pdf-customer-cleanup.test.mjs
 node --test tests/pdf-utilities-customer-copy.test.mjs tests/pdf-utilities-customer-copy-source.test.mjs
-node --test tests/image-edit-customer-copy.test.mjs tests/image-edit-customer-copy-source.test.mjs
+node --test tests/image-resize-control-height-source.test.mjs
 node --test tests/document-convert-customer-copy.test.mjs tests/document-convert-customer-copy-source.test.mjs
 python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_document_convert_locale_shell.py tests/test_document_convert_historical_static.py tests/test_document_operation_portal_contracts.py
-node --test tests/document-ocr-customer-copy.test.mjs tests/document-ocr-customer-copy-source.test.mjs
+node --test tests/image-enhance-step-color-source.test.mjs
 python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_document_ocr_locale_shell.py
-node --test tests/vault-customer-copy.test.mjs tests/vault-customer-copy-source.test.mjs tests/vault-hint-contrast.test.mjs tests/vault-hint-contrast-history.test.mjs
+node --test tests/image-resize-subtitle-wrap-source.test.mjs
 node --test tests/vault-action-*.test.mjs
 node --test tests/shared-select-labels.test.mjs tests/shared-select-labels-source.test.mjs tests/shared-select-reminder-title.test.mjs tests/shared-select-reminder-title-source.test.mjs
 node --test tests/vault-project-options.test.mjs tests/vault-project-options-source.test.mjs

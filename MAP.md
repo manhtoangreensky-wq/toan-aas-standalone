@@ -3,12 +3,13 @@
 > Bản đồ được đính kèm nguyên văn vào phiếu Builder; không thay việc đọc source.
 > Bổ sung27/11: GSC đã giao PR819/runtime5f316f29; AGC text-only đang local, khối máy sinh20/11 giữ mốc.
 
-## Cập nhật thủ công 13/12/2026 — C04 sao chép hồ sơ
+## Cập nhật thủ công 13/12/2026 — C04 và cân bằng kiểm thử
 
 - Bản phát hành đã kiểm: PR889/runtime `5478ebad25378cadfadd85aaaeabd9d12db80ddf`; signed UI production chưa kiểm.
 - Candidate `733476a7`: chỉ `integration.js` thêm helper `showDuplicatedVoiceVault` và snapshot phiên ở action duplicate; +60/-2, giữ API/auth/backend/motion.
 - Helper điều hướng cùng tài liệu, xóa projection cũ, đọc đúng bản sao rồi mới hiện thông báo; phải còn route/session/enabled/view capability.
-- Native localhost VI/EN/ZH ba lượt đạt, ba PNG/đọc lại/tải lại/cleanup đã kiểm; Tester độc lập đạt đúng bản sửa. Chưa nhận toàn C04 hoặc LIVE.
+- Native localhost VI/EN/ZH ba lượt đạt, ba PNG/đọc lại/tải lại/cleanup đã kiểm; Tester độc lập đạt đúng bản sửa. PR890 đãmerge634e/PRCI4;mainCIhai lần45phúttimeout nên chưadeploy,khôngnhậnLIVE.
+- CIbalance chỉ3cặp đổi chỗ trongpresentation-a/b vàfinitepartitiontest;172lệnh/4job/45phút/workflow/application giữ. R2actual12PASS/3physicalnegative/Testerđạt;CI/releasecònmở,spec `2026-12-13-c04-ci-duration-balance.md`.
 - Spec/readiness/Tester: `docs/superpowers/specs/2026-12-13-voice-vault-copy-feedback-c04.md`, `docs/reports/voice-vault-copy-c04-readiness-20261213.md`, `docs/reports/voice-vault-copy-c04-tester-20261213.md`.
 - Lịch sử lời thoại, nhãn gợi ý tốc độ, hậu tố tên bản sao EN/ZH và C01–C14 còn mở; motion 7a→7b cuối. Khối máy sinh bên dưới giữ nguyên.
 

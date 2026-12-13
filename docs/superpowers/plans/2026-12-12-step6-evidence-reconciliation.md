@@ -2,7 +2,7 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
-## Mốc hiện hành 13/12 — C04 sao chép đang chuẩn bị phát hành
+## Mốc hiện hành 13/12 — C04 đã gộp; cân bằng kiểm thử trước đưa lên VPS
 
 C12/PR889 đã phát hành `5478ebad25378cadfadd85aaaeabd9d12db80ddf`,
 mainCI49033065872 đủ4job,Web-onlydeploy49038848753SUCCESS.
@@ -14,8 +14,14 @@ C04 copy candidate733476a7: Antigravity R2 đã sửa thông báo mất khi chuy
 trang; source15files/app+60-2, local7functional+5cap/14JS/47Py/10runtime/
 154Node+273Py/6CI đạt. Native localhost VI/EN/ZH3PASS0FAIL0NR,3PNG
 fullydecoded/Root+Tester đã mở,3cleanup. Tester scoped local PASS.
-Readiness/spec/phiênTester cùng ngày đã có; còn provenance/công bố/CI/
-Web-onlypháthành/runtime. Không nhận toàn C04 hoặc signed LIVE.
+PR890 đã gộp `634e3699` sau PRCI49057026377 đủ4job, provenance và
+570PNG/474ảnhhiệnhành/456bảnghi đã kiểm. MainCI49061304907 hai lần
+nhómA vượt45phút; Bđạt23m43s. Chưa deploy; khôngretrylần3/tăngtimeout.
+CIbalanceR1 đổi3cặpA47/B19,A50/B27,A52/B29,172lệnh nguyênvăn;
+actual12PASS. Tester tìm AC03 rawphysicalread còn chuẩn hóaCRLF:
+R2đãsửa đúng5record,actual12PASS/3physicalnegativeFAILđúng/TesterCLOSED,
+khôngđổiapp. CònCI4/mainCI4/Webdeploy/runtime.
+Không nhận toàn C04 hoặc signed LIVE; không chạy lại native3/artefactcũ.
 
 Thứ tự tiếp: copy release → lịch sử script C04 → prerequisite VI →
 nhãn preset C06 và các AC còn mở theo ma trận. Hậu tố backend “(bản sao)”
@@ -28,8 +34,10 @@ Checklist riêng copy:
 - [x] C04-copy source/currentness/catalogue/compatibility/mandatoryCI đạt.
 - [x] Native3locale/readback/reload/3cleanup/ảnh và Tester độc lập đạt.
 - [x] Tài liệu vận hành/chức năng gốc/cases/spec/Tester cập nhật.
-- [ ] Web-only provenance/prepush seal và GitHub PR/CI.
-- [ ] Merge/Web-only deploy/runtime; signed UI LIVE là gate riêng.
+- [x] Copy: Web-onlyprovenance/prepushseal/PR890/PRCI4/artefact/merge634e.
+- [x] Cân bằngCI: rawreadR2/actual12/3physicalnegative/Testerđạt.
+- [ ] Cân bằngCI: docs/provenance/PRCI4/mainCI4.
+- [ ] Web-onlydeploy/runtime mới; signed UI LIVE là gate riêng.
 
 Mục tiêu: tiếp tục checklist ngày 03/12, không tạo tiêu chuẩn hoàn thành
 mới và không chạy lại các batch đã nghiệm thu khi nguồn không đổi.
@@ -42,7 +50,7 @@ spec khác; spec đơn giản độc lập có thể chạy song song, spec ph�
 chạy tuần tự. Antigravity chỉ trả đề xuất trong gói riêng; Codex tích
 hợp và kiểm tuần tự. Không đăng nhập lại hoặc đổi cài đặt CLI.
 
-Mốc mới13/12 sauPR889:CI49021686099 haihistoricaldictionaryconsumer
+Mốc lịch sử13/12 sauPR889:CI49021686099 haihistoricaldictionaryconsumer
 FAIL;exactBASE/currentDocument1P→1F vàChat12P→1F.
 AG4XHighR1Ađãtrả đúngsáutệp test/CI,khôngsửaapp;
 guard14P/actualpartition6P,finite26filebatch1033P0Fexit0;
@@ -58,7 +66,8 @@ history159/Pythonlatest217/partition6/syntax2 đạt; nativeactual
 VI→EN→ZH P0S3/O1ZH1,8fieldPNG/cleanup/sourceheld đạt.
 C12chưa push/deploy; Tester/scopeddocs/metadatađạt,
 provenance/prepush/CIrelease cònmở.
-Findingpreset0.85× kháctốcđộ1.1 giữC06recheckBASE; khôngsửa ké.
+Đối chiếu presetC06 đã đo72mount+12tươngtác,36+8mismatch cùngBASE;
+sửaUI vẫn mở, khôngreprobe hoặc sửa ké. Receipt giữSHA842ec01a...
 
 ## Các mốc được giữ nguyên
 
@@ -89,13 +98,13 @@ Findingpreset0.85× kháctốcđộ1.1 giữC06recheckBASE; khôngsửa ké.
 | C03 | Voice validation / lane EN/ZH | Đã phát hành; local 12 tổ hợp | Chỉ kiểm các nhánh chưa có bằng chứng; locale thật của phiên, không dùng query để giả locale |
 | C04 | Voice action feedback | 13 nhánh handler; native chỉ một phần | Gom các thao tác còn thiếu vào DB QA tạm, không ghi production |
 | C05 | Cue delayed read / route-session race | PR887/runtime9996;D02nativeGREEN/CI/deploy/runtimeexact | SignedUIvàracekhácOPEN,khôngnhậnfullC05 |
-| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | PR888/runtimeD967 đãdelivery;C12nativeP0S3locale/O1ZH1scoped | O2/S1/S2/R1/H1/H2/E1/editedUpdateassociationOPEN;presetdisplay0.85vs1.1cầnrecheckBASE |
+| C06 | W3 lifecycle / saved draft / thứ tự phản hồi | PR888/runtimeD967 đãdelivery;C12nativeP0S3locale/O1ZH1scoped;presetaudit72mount+12interaction,36+8mismatchsameBASE | O2/S1/S2/R1/H1/H2/E1/editedUpdateassociation vàpresetUIFIXOPEN;khôngreprobe |
 | C07 | Grouped signed/product LIVE | Music/generic bundle đã phát hành | Ánh xạ từng AC sang read-only LIVE hoặc QA tương tác; không suy rộng từ hash hoặc redirect |
 | C08 | Admin5b AC7 | Merge/CI/deploy đã đạt | List có dữ liệu → detail → mở/focus/đóng dialog, không submit; không thu dữ liệu khách |
 | C09 | Responsive / contrast / accessibility rộng | Năm finding 5a đã đóng | Chỉ đo surface/state còn thiếu ở 320/375/390/414/768/1024/1440; PNG không thay full AX |
 | C10 | Thiết bị thật / Safari / screen reader | Chưa có bằng chứng tương ứng | Dùng thiết bị/công cụ thực có; nếu không có ghi NOT_TESTED, không nhận emulation là thiết bị thật |
 | C11 | PWA production offline | Thông báo public đạt; flag đã đo false | Giữ giới hạn; không bật ENV, bỏ guard hay giả worker để đóng gate |
-| C12 | Rà VI/EN/ZH cuối | C12D07Alocal12leaf/4nativecase/8fieldPNG/Tester/scopeddocs/metadatađạt | Khépprovenance/releaseC12;fullcopy/CJKsurfacekhác/signedLIVEcònmở |
+| C12 | Rà VI/EN/ZH cuối | PR889/runtime5478;mainCI49033065872 đủ4job,deploy49038848753,6source7asset/services/healthđạt;local12leaf/4nativecase/8PNGgiữ | C12scopedreleaseđãgiao;fullcopy/CJKsurfacekhác/signedLIVEcònmở |
 | C13 | Music nghi vấn | Chưa tái hiện `state.song` / membership / failed label | Chỉ mở sửa khi chứng minh đúng caller/runtime; không coi nghi vấn là lỗi |
 | C14 | Đối chiếu toàn bộ AC gốc | R217-11 isolated456 và R217-12 scoped đã có closure | Nối receipt/disposition; giữ Bot/SubDub/provider/wallet/PayOS ngoài phạm vi |
 
@@ -113,7 +122,8 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 | `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` | Resume giữ form qua ownedhydrate,latestintentthắng | C05deliveryđãđạt | PR888DEPLOYED_RUNTIME_D967;signedUIvàotherC06OPEN |
 | `STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY` | BốnmessageResumeVI/EN/ZH tựnhiên | C06deliveryđãđạt | PR889/runtime5478 delivered; mainCI49033065872 đủ4job, deploy49038848753; signed/fullcopy/CJKOPEN |
 | `STEP6-ISOLATED-DELTA/C04` | 11action×3locale native | Adapter/fixturelocalrole | Original33 giữ22P5F6NR; diagnostic8 giữ3P3F2NR; copyfix native3 vàTesterPASS riêng, không cộng gộp; script-history/VIearlyOPEN |
-| `STEP6-ISOLATED-DELTA/C04-DUPLICATE-DESTINATION-FEEDBACK` | Thông báo nhìn thấy tại đúng bản sao | Source733476a7/native3/Tester đã đạt | LOCAL_SCOPED_PASS; docs/provenance/PR/CI/Web-only release đang chốt |
+| `STEP6-ISOLATED-DELTA/C04-DUPLICATE-DESTINATION-FEEDBACK` | Thông báo nhìn thấy tại đúng bản sao | Source733476a7/native3/Tester đã đạt | MERGED_PR890_634E;PRCI4_AND_ARTEFACT_PASS;MAINCI_TIMEOUT_TWICE;DEPLOY_OPEN |
+| `C04-CI-DURATION-BALANCE` | Giữ nguyên172lệnh, chia thời lượng3cặp giữaA/B | MainCItimeout2lần;khôngretrycũ | R2actual12PASS/physicalnegative/TesterAC03CLOSED;newCI/mainCI/deploy/runtimeOPEN |
 | `STEP6-SIGNED-READONLY` | C02/C03/C07/C08 đúng phiên và dữ liệu sẵn có | Phiên có quyền, đúng locale, dữ liệu hiện hữu | BLOCKED_SESSION: Chrome chuyển về login ở lần kiểm hiện hành |
 | `STEP6-FINAL-LOCALE-AX` | C09/C10/C12/C14 có evidence/disposition từng mục | Các delta được kiểm | OPEN; không tick gộp |
 | `MOTION-7A` | Tái hiện rồi khóa navigation/focus/scroll | Bước6 được hòa giải | LAST; chưa BUILD |
@@ -135,8 +145,8 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
   inventory,khôngnhậnfunctional/nativecoveragehoànthành.
 - [x] C05-D02:PR887/mainCI/deploy/runtimeexact9996đạt;signedUIcònmở.
 - [x] C06-P0S/O1: PR888/mainCI/deploy/runtimeD967đãdelivery;khôngfullW3claim.
-- [x] C12: sourceD07Alocalgroups vànativeVI/EN/ZH3P0S+O1ZH1/8PNGđạt,
-  R1capturefail/R2fixminh bạch;chưarelease,fullcopy/CJKcònmở.
+- [x] C12: PR889/runtime5478 đãdelivery,mainCI49033065872 đủ4job,
+  Webdeploy49038848753/services/healthđạt;fullcopy/CJK/signed vẫn mở.
 - [ ] Signed LIVE và các giới hạn C01–C14 có bằng chứng/disposition thật.
 - [ ] Báo cáo trước push, Tester, CI, merge, Web-only deploy và LIVE
   được ghi riêng; chưa đủ thì không ghi goal hoàn thành.
