@@ -1,5 +1,20 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện tại — sao chép hồ sơ giọng, 13/12/2026
+
+Đọc `PHIEN-VOICE-VAULT-COPY-C04-20261213.md`; nguồn733476a7,
+BASE5478, dùng Issue689 và mẫu/nhãn đang có. Chỉ tài khoản, SQLite và
+tài nguyên tạm ở localhost; không ghi dữ liệu production hoặc gọi dịch vụ
+tạo âm thanh. Kiểm thông báo có nhìn thấy ở trang bản sao, đọc lại và tải
+lại đúng bản sao; không dùng HTTP200 hay thông báo ở trang sắp rời đi.
+
+Ba lượt VI/EN/ZH đã đạt, ba ảnh đã mở và kiểm độc lập, ba lượt dọn sạch.
+Không chạy lại các nhóm đã đạt khi source hash không đổi, không cộng ba
+lượt này vào ma trận33 hoặc chẩn đoán8 cũ. Không dịch nội dung người dùng;
+hậu tố “(bản sao)” EN/ZH hiện hữu giữ trong backlog locale riêng.
+Tester local scoped PASS không thay signed production; phiên production,
+thiết bị/Safari/accessibility rộng và motion vẫn còn mở.
+
 ## Hủy Start SubDub đang chờ — 04/12/2026
 
 Đọc `PHIEN-RT-CAPTURE-CANCEL-20261204.md`; dùng Issue675, không tracker/

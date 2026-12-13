@@ -1,6 +1,37 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Hiện trạng 13/12/2026 — C06 đã phát hành, C12 đã kiểm ba ngôn ngữ cục bộ
+## Hiện trạng 13/12/2026 — C12 đã phát hành; sửa thông báo sao chép đang chuẩn bị phát hành
+
+Mốc phát hành đã kiểm gần nhất là PR889, bản
+`5478ebad25378cadfadd85aaaeabd9d12db80ddf`.
+Main CI `49033065872` đủ bốn nhóm đạt; lần đưa riêng Web lên VPS
+`49038848753` thành công. Bằng chứng giữ từ `2026-12-12T23:15:11.872Z`
+xác nhận sáu tệp nguồn, bảy tài nguyên công khai, Web/nginx và health.
+Đây là bằng chứng đã lưu, không phải lần kiểm VPS mới khi viết tài liệu.
+Không khởi động lại Bot; giao diện có đăng nhập trên production chưa kiểm.
+
+Ứng viên `733476a73504d099b8d38c3c732a155c5febd0df` sửa đúng việc
+sao chép hồ sơ giọng thành công nhưng thông báo mất trước khi khách thấy.
+Trang chuyển tới bản sao trong cùng tài liệu, xóa phần chi tiết/cue cũ,
+đọc đúng bản sao rồi mới báo thành công; quyền xem, phiên và đường dẫn
+phải còn hợp lệ. Không đổi endpoint, payload, CSRF, idempotency, revision,
+dữ liệu hồ sơ hoặc cơ chế tạo âm thanh.
+
+Đã kiểm cục bộ ba ngôn ngữ VI/EN/ZH trên ba tài khoản thử trong SQLite/
+tài nguyên tạm: ba lượt đạt, đọc lại và tải lại đúng bản sao, ba lượt
+dọn sạch; ba ảnh đã giải mã và được người kiểm độc lập xem.
+Đánh giá độc lập đạt riêng bản sửa này, không thay kiểm production.
+Nguồn: `docs/reports/voice-vault-copy-c04-readiness-20261213.md` và
+`docs/reports/voice-vault-copy-c04-tester-20261213.md`.
+Chưa push/PR/merge/deploy ứng viên tại mốc tài liệu này.
+
+Các mục còn mở: lịch sử lời thoại C04, kiểm tra chuẩn bị dữ liệu VI,
+nhãn gợi ý tốc độ C06, hậu tố tên bản sao EN/ZH do backend hiện hữu tạo,
+các mục C01–C14 chưa đủ bằng chứng. Không tự dịch nội dung khách nhập.
+Hiệu ứng 7a rồi 7b vẫn để cuối. Không đọc/đếm dữ liệu production để bổ sung
+tài liệu; số tài khoản/bản ghi thật chưa đo trong phạm vi này.
+
+## Lịch sử trước khi PR889 phát hành — C06 đã phát hành, C12 kiểm cục bộ
 
 Cập nhật sau khi công bốPR889:HEAD07bb đã push,CI49021686099
 phát hiện hai bộ đối chiếu từ điển cũ thiếu bốn khóa C12.

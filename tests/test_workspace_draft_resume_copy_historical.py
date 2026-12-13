@@ -27,6 +27,9 @@ from tests.helpers.workspace_draft_resume_copy_historical import (
     SPEC_ID,
     apply_workspace_draft_resume_copy_historical,
 )
+from tests.helpers.voice_vault_duplicate_destination_historical import (
+    apply_voice_vault_duplicate_destination_historical,
+)
 
 INT_FILE = "static/portal/integration.js"
 I18N_FILE = "static/portal/portal-i18n.js"
@@ -112,7 +115,10 @@ def test_git_base_forward_physical_provenance_and_full_source_inverse() -> None:
             cursor = pos + len(rec["after"])
         assert _sha(expected_lf) == pin["candidate_source_lf_sha256"]
 
-        physical_raw = (ROOT / rel_path).read_bytes().decode("utf-8")
+        actual_raw = (ROOT / rel_path).read_bytes().decode("utf-8")
+        physical_raw = apply_voice_vault_duplicate_destination_historical(actual_raw, rel_path)
+        if rel_path == I18N_FILE:
+            assert physical_raw is actual_raw
         physical_lf = physical_raw.replace("\r\n", "\n")
         assert physical_lf != base_lf and _sha(physical_lf) != pin["base_source_lf_sha256"]
         assert physical_lf == expected_lf and _sha(physical_lf) == pin["candidate_source_lf_sha256"]
@@ -120,6 +126,7 @@ def test_git_base_forward_physical_provenance_and_full_source_inverse() -> None:
         restored_raw = apply_workspace_draft_resume_copy_historical(physical_raw, rel_path)
         assert restored_raw.replace("\r\n", "\n") == base_lf
         assert _sha(restored_raw.replace("\r\n", "\n")) == pin["base_source_lf_sha256"]
+        assert apply_workspace_draft_resume_copy_historical(actual_raw, rel_path) == restored_raw
         restored_lf = apply_workspace_draft_resume_copy_historical(physical_lf, rel_path)
         assert restored_lf == base_lf and _sha(restored_lf) == pin["base_source_lf_sha256"]
         assert apply_workspace_draft_resume_copy_historical(physical_lf.replace("\n", "\r\n"), rel_path) == base_lf.replace("\n", "\r\n")

@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-12T21:10:14Z",
-  "local_files_refresh_scope": "STEP6-C12-RESUME-COPY corrective historical dictionary consumers after PR889 CI49021686099: all 286 existing local_files rows measured; four registered workflow/case/operating-document rows refreshed against previous HEAD07bb. No rows added or removed, historical remote/status facts retained. Exact Antigravity six-file delta, 14 guard/history checks, 6 real partition checks and 1033 checks over 26 consumer files passed with zero failure/skip/cancel. Independent delta source review found no new P0/P1/P2; application hashes and prior scoped native evidence unchanged. Corrective PR CI, merge, Web-only deploy, runtime and signed LIVE remain separate. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.",
+  "local_files_refreshed_at": "2026-12-13T02:27:02Z",
+  "local_files_refresh_scope": "STEP6-C04-DUPLICATE-DESTINATION-FEEDBACK at source733476a7: all 286 existing local_files rows measured; six workflow/case/guide/operating-document/application rows refreshed. No rows added or removed; historical remote/status facts retained. Antigravity R2 source and scoped functional/history/runtime/transitive/CI checks retained by fingerprint; new isolated VI/EN/ZH native copy checks 3PASS0FAIL0NOT_REACHABLE with readback/reload and all cleanup verified. Independent source and native Tester scoped acceptance PASS; not full C04 or whole locale/goal. Publication, CI, Web-only deploy/runtime and signed production output are separate gates. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2488,21 +2488,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 375,
-      "bytes": 19771,
-      "sha256": "da14fae71b3b36294e9d51e8ed29506980e4d54b255bea24b17a4c5862077b89"
+      "lines": 380,
+      "bytes": 20186,
+      "sha256": "a39378b4f41f8f4fdf6a6f30f62eec16177ea2f8a5f8a17da25360037939c131"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2821,
-      "bytes": 291533,
-      "sha256": "f98645ac061b384680a4c2412b2533afb8746aff2a1d5b34d7c1ba037590db2d"
+      "lines": 2840,
+      "bytes": 293378,
+      "sha256": "8dc569763d54d5ee2e7e4ff20f37eafdd47cf3e117a93b5562fe7e6be4d5dfaa"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 1059,
-      "bytes": 77452,
-      "sha256": "f6484435955404783a54c38f253a23c0d605440e051382d5560e803e61228b94"
+      "lines": 1074,
+      "bytes": 78466,
+      "sha256": "95c53ba4ce5940499f1deac47481e8ba7472c23f1d06320b686780c1279d5e72"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5736,
-      "bytes": 429863,
-      "sha256": "9bbfbe332dec51451e347ec30482af2a87251889fffc430cd2969881619438ff"
+      "lines": 5767,
+      "bytes": 432035,
+      "sha256": "0a989bac9ec0b39433905d232ecaf0f4a7e5cf0d783cf6ea39a170f0350fcc0b"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4368,
-      "bytes": 382724,
-      "sha256": "e5e2099d46a9515c59ad7af9db93a957cc5037f708b71657217ea5ada3e081f3"
+      "lines": 4391,
+      "bytes": 384810,
+      "sha256": "52be5de61818bd29ab35d942317630e76ae85313697ed10692e30f366bc19429"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3316,9 +3316,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40631,
-      "bytes": 2558251,
-      "sha256": "756dca6bc2f2c0cbe9552320024c490c7d7b3d5f81a8867f5b252e1a0e0b47fd"
+      "lines": 40689,
+      "bytes": 2560820,
+      "sha256": "73aafafde56d8df0ef137b85dcceda454ec4fc90188ba61c832435b4a181ec49"
     },
     {
       "path": "static/portal/portal-auth.js",

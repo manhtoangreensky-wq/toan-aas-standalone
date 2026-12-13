@@ -2,6 +2,22 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Mốc hiện hành 13/12/2026
+
+C12/PR889 đã phát hành runtime5478ebad25378cadfadd85aaaeabd9d12db80ddf;
+mainCI49033065872 đủ4job/Web-onlydeploy49038848753SUCCESS,
+retained6source7asset/services/health khớp. Không dùng hash để nhận signed UI.
+C05/PR887,C06/PR888 vàC12 không mở lại pipeline chỉ vì tiếp tục chat.
+
+C04 sao chép hồ sơ: source733476a7,15files/app+60-2; các nhóm chức năng/
+tương thích/CI đã đạt. Native3locale3PASS0FAIL0NR,3PNG đã giải mã và xem
+độc lập,3cleanup; Tester SOURCE_REVIEW_PASS + scoped local acceptance PASS.
+Còn provenance/PR/CI/merge/Web-only deploy/runtime. Báo cáo:
+`docs/reports/voice-vault-copy-c04-readiness-20261213.md`.
+Không đóng toàn C04, C12 hoặc goal. Script-history/VI prerequisite/C06preset/
+hậu tố backend EN/ZH vàC01–C14 còn mở; motion7a→7bcuối.
+Các trạng thái phát hành cũ phía dưới là lịch sử, đọc cùng mốc mới này.
+
 ## Mục tiêu và nguồn hiện hành
 
 Hoàn thiện UI/UX và các chức năng WebApp còn lại; ngôn ngữ VI/EN/ZH tự
