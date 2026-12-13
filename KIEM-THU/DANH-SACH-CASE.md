@@ -1,5 +1,24 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C04 — thông báo sao chép hồ sơ tại trang bản sao, 13/12/2026
+
+Phiên nguồn: [C04 sao chép](PHIEN-VOICE-VAULT-COPY-C04-20261213.md).
+BASE5478/source733476a7; cùng Issue689, không tracker cạnh tranh.
+Chỉ trạng thái cục bộ đã đủ; chưa nhận phát hành hoặc signed LIVE.
+
+| Case | Mức | Thao tác | Kết quả cần đạt | Bằng chứng/trạng thái |
+|---|---|---|---|---|
+|C04-COPY-CURRENT|nặng|Sao chép khi phiên/route/quyền còn hiệu lực|Đúng trang bản sao, xóa chi tiết cũ, đọc đúng ID rồi mới báo|Functional7 + capability5 đạt; view guard R1 thiếu, R2 đã sửa|
+|C04-COPY-STALE|chặn-bán-hàng|Đổi phiên/route/quyền trước hoặc trong await|Không điều hướng/toast cũ; không thêm request ghi|Currentness controls đạt trong nhóm trên|
+|C04-COPY-COMPAT|nặng|Physical source/inverse/trace/CI|Giữ API/payload/12 action khác/pins/172 lệnh/bốn job|JS14/Py47/runtime10/transitive154+273/CI6 đạt; negative JS/Py mỗi một FAIL đúng mong đợi|
+|C04-COPY-NATIVE|chặn-bán-hàng|Native sao chép VI/EN/ZH rồi đọc lại/tải lại|Thông báo nhìn thấy tại bản sao, dữ liệu còn, cleanup đủ|3PASS0FAIL0NOT_REACHABLE; 3 PNG giải mã/xem độc lập; không chạy lại old33/8|
+|C04-COPY-RELEASE|chặn-bán-hàng|Tester/docs/provenance/PR/CI/merge/Web deploy/runtime|Bằng chứng riêng từng cấp|Tester local scoped PASS; công bố/CI/phát hành đang chuẩn bị; signed production NOT_TESTED|
+
+Mốc mới nhất C12: PR889 đã merge/runtime5478, mainCI49033065872 đủ4job,
+deploy49038848753SUCCESS; retained runtime6source7asset/services/health đạt.
+Ô C12-RELEASE “OPEN/chưa merge” bên dưới là lịch sử trước phát hành;
+signed production và toàn goal vẫn mở.
+
 ## C12 — thông báo mở lại nháp đúng ngôn ngữ, cùng Issue689
 
 Phiên nguồn: [C12](PHIEN-WORKSPACE-DRAFT-RESUME-COPY-C12-20261213.md).

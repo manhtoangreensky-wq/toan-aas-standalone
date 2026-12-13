@@ -2,6 +2,35 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Mốc hiện hành 13/12 — C04 sao chép đang chuẩn bị phát hành
+
+C12/PR889 đã phát hành `5478ebad25378cadfadd85aaaeabd9d12db80ddf`,
+mainCI49033065872 đủ4job,Web-onlydeploy49038848753SUCCESS.
+Retained runtime23:15:11Z12/12:6source7asset/Web/nginx/health khớp;
+signed UI production vẫn NOT_TESTED. Các đoạn “C12 chưa phát hành”
+bên dưới giữ lịch sử, không phải trạng thái mới nhất.
+
+C04 copy candidate733476a7: Antigravity R2 đã sửa thông báo mất khi chuyển
+trang; source15files/app+60-2, local7functional+5cap/14JS/47Py/10runtime/
+154Node+273Py/6CI đạt. Native localhost VI/EN/ZH3PASS0FAIL0NR,3PNG
+fullydecoded/Root+Tester đã mở,3cleanup. Tester scoped local PASS.
+Readiness/spec/phiênTester cùng ngày đã có; còn provenance/công bố/CI/
+Web-onlypháthành/runtime. Không nhận toàn C04 hoặc signed LIVE.
+
+Thứ tự tiếp: copy release → lịch sử script C04 → prerequisite VI →
+nhãn preset C06 và các AC còn mở theo ma trận. Hậu tố backend “(bản sao)”
+EN/ZH giữ backlog locale riêng; không dịch nội dung khách. Motion7a→7b cuối.
+Không rerun original33(22P5F6NR)/diagnostic8(3P3F2NR)/old22 hoặc native3
+vì docs/HEAD. Giữ bằng chứng theo source fingerprint.
+
+Checklist riêng copy:
+
+- [x] C04-copy source/currentness/catalogue/compatibility/mandatoryCI đạt.
+- [x] Native3locale/readback/reload/3cleanup/ảnh và Tester độc lập đạt.
+- [x] Tài liệu vận hành/chức năng gốc/cases/spec/Tester cập nhật.
+- [ ] Web-only provenance/prepush seal và GitHub PR/CI.
+- [ ] Merge/Web-only deploy/runtime; signed UI LIVE là gate riêng.
+
 Mục tiêu: tiếp tục checklist ngày 03/12, không tạo tiêu chuẩn hoàn thành
 mới và không chạy lại các batch đã nghiệm thu khi nguồn không đổi.
 Repo `manhtoangreensky-wq/toan-aas-standalone`, Issue #689,
@@ -82,8 +111,9 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 | `SHELL-METADATA-NATURAL-COPY-6C1` | Tiêu đề/mô tả ban đầu tự nhiên, đúng VI/EN/ZH | 6B giữ nguyên | PR886/runtimebddaDEPLOYED;main4/4;5source6assetPASS;27AUTH_REQUIRED;SIGNED_LIVE_OPEN |
 | `STEP6-ISOLATED-DELTA/C05-D02` | Không cue/toast cũ khi logout pending | NativeRED vàdepreserveđãcó | PR887DEPLOYED_RUNTIME9996;signedUIvàotherC05OPEN |
 | `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` | Resume giữ form qua ownedhydrate,latestintentthắng | C05deliveryđãđạt | PR888DEPLOYED_RUNTIME_D967;signedUIvàotherC06OPEN |
-| `STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY` | BốnmessageResumeVI/EN/ZH tựnhiên | C06deliveryđãđạt | D07Alocalgroups/native4case8PNG/Tester/scopeddocs/metadatađạt;provenance/releaseOPEN |
-| `STEP6-ISOLATED-DELTA/C04` | 11action×3locale native | Adapter/fixturelocalrole | Workeroracleguardsđạt;33nativeNOT_RUN |
+| `STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY` | BốnmessageResumeVI/EN/ZH tựnhiên | C06deliveryđãđạt | PR889/runtime5478 delivered; mainCI49033065872 đủ4job, deploy49038848753; signed/fullcopy/CJKOPEN |
+| `STEP6-ISOLATED-DELTA/C04` | 11action×3locale native | Adapter/fixturelocalrole | Original33 giữ22P5F6NR; diagnostic8 giữ3P3F2NR; copyfix native3 vàTesterPASS riêng, không cộng gộp; script-history/VIearlyOPEN |
+| `STEP6-ISOLATED-DELTA/C04-DUPLICATE-DESTINATION-FEEDBACK` | Thông báo nhìn thấy tại đúng bản sao | Source733476a7/native3/Tester đã đạt | LOCAL_SCOPED_PASS; docs/provenance/PR/CI/Web-only release đang chốt |
 | `STEP6-SIGNED-READONLY` | C02/C03/C07/C08 đúng phiên và dữ liệu sẵn có | Phiên có quyền, đúng locale, dữ liệu hiện hữu | BLOCKED_SESSION: Chrome chuyển về login ở lần kiểm hiện hành |
 | `STEP6-FINAL-LOCALE-AX` | C09/C10/C12/C14 có evidence/disposition từng mục | Các delta được kiểm | OPEN; không tick gộp |
 | `MOTION-7A` | Tái hiện rồi khóa navigation/focus/scroll | Bước6 được hòa giải | LAST; chưa BUILD |

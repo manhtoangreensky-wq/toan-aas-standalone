@@ -1,6 +1,29 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## C12 — câu chữ mở lại nháp, đối chiếu13/12/2026
+## C04 sao chép hồ sơ — đối chiếu 13/12/2026
+
+Tài liệu gốc có thật: `docs/migration/VOICE_STUDIO_CONTRACT.md`,
+mục “Scope đã có”, nguyên văn:
+“Tạo, sửa, archive, restore, duplicate và restore-version cho voice direction vault.”
+
+| Chức năng gốc | Hiện trạng đã đo | Khác biệt và giới hạn |
+|---|---|---|
+| Duplicate hồ sơ giọng | Cơ chế API/quyền/revision/idempotency giữ; ứng viên 733476a7 chỉ sửa đường đi tới bản sao và lúc hiện thông báo | Không phải sao chép âm thanh, script con hay sản phẩm Bot |
+| Phản hồi sau thao tác | Trước sửa, ba ngôn ngữ tạo toast khi opacity còn 0 rồi tải tài liệu khác; sau sửa đọc đúng trang bản sao mới báo | Native cục bộ VI/EN/ZH: 3 đạt, đọc lại/tải lại/dọn sạch; chưa signed production |
+| Dữ liệu riêng theo tài khoản | Giữ guard phiên/route/enabled/view capability trước và sau await | Không đổi backend, quyền sở hữu, CSRF hoặc lưu tạm qua storage |
+| Kiểm tra lịch sử nguồn và CI | 15 tệp nguồn/test/CI đã khóa; app chỉ +60/-2; inverse hữu hạn và raw physical source đối chứng giữ | Không thay pin cũ, bỏ assertion hoặc giả full-suite bằng kết quả dự kiến |
+
+Tài liệu gốc mô tả cơ chế sao chép, không chứng minh thông báo đã nhìn thấy.
+Không được dùng việc có endpoint hoặc HTTP 200 để nhận toàn bộ chức năng
+đã hoạt động đúng cho khách. Bản sao hiện hữu vẫn có hậu tố “(bản sao)”
+trên EN/ZH; giữ là việc locale riêng, không dịch nội dung khách nhập.
+Không kết luận mã chết/thư viện thừa trong đợt sửa hẹp này; chưa đo.
+
+PR889/C12 đã phát hành ở `5478ebad25378cadfadd85aaaeabd9d12db80ddf`;
+những dòng C12 “chưa merge/deploy” phía dưới là lịch sử trước phát hành.
+Ứng viên C04 `733476a7` mới đạt local, còn cổng công bố/CI/phát hành.
+
+## Lịch sử C12 trước khi PR889 phát hành — câu chữ mở lại nháp
 
 SauPR889HEAD07bb,CI49021686099 phát hiện haiconsumer lịch sử thiếu
 mốc từ điển C12. Đợt sửa theoIssue6897659582533/7659647964 chỉ
