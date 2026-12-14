@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {documentConvertCustomerHistoricalSource} from "./helpers/document-convert-customer-copy-snapshot.mjs";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),BASE="f8932643c1408d6565a0f1574f9bdd47ffac267b";
 const hash=x=>createHash("sha256").update(x).digest("hex"),count=(s,p)=>s.split(p).length-1;
 const authorityRaw=fs.readFileSync(path.join(R,"tests/fixtures/image-edit-customer-copy-reviewed.json"));
@@ -90,7 +91,7 @@ for(const locale of ["vi","en","zh"]){
   for(const view of [true,false,"true"])for(const run of [true,false,"true"])for(const refresh of [true,false])for(const state of ["ready","loading","failed"])for(const size of [0,1]){
    const settings={view,run,refresh,state,size},now=render(actual,locale,settings),old=render(prior,locale,settings);
    assert.deepEqual(tags(now.html),tags(old.html));assert.equal(now.title,old.title);assert.equal(now.attributes,old.attributes);
-   assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));assert.equal(count(now.html,'class="portal-state-meta"'),0);
+   assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));assert.equal(count(now.html,'class="portal-state-meta"'),0);
    assert.equal(now.qa.renderImageEnhanceOperationCards([],now.context),old.qa.renderImageEnhanceOperationCards([],old.context));
    if(view!==true||state!=="ready"){assert.ok(!now.html.includes("<form"));continue;}
    const submit=now.html.match(/<button\b[^>]*type="submit"[^>]*>/)[0];assert.equal(submit.includes(" disabled"),run!==true||size===0);
@@ -102,7 +103,7 @@ test("full physical source outside22edits and unrelated route HTML remain protec
  assert.deepEqual(digests(restored),digests(beforeSource));
  for(const locale of ["vi","en","zh"])for(const route of ["/documents/compress","/documents/image-to-pdf","/image/resize","/image/history"]){
   const now=render(actual,locale,{},route),old=render(prior,locale,{},route);
-  assert.equal(now.html,old.html);assert.equal(now.title,old.title);assert.equal(now.attributes,old.attributes);assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));
+  assert.equal(now.html,old.html);assert.equal(now.title,old.title);assert.equal(now.attributes,old.attributes);assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));
  }
 });
 test("mobile navigation uses exact scoped max700px CSS while HTML destinations and desktop bytes stay held",()=>{

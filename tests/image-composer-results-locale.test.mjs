@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {pageMetaSources} from "./helpers/chat-page-meta-runtime.mjs";
 import {imageComposerRuntime} from "./helpers/image-composer-native-runtime.mjs";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 
 const read = name => JSON.parse(fs.readFileSync(new URL("./fixtures/" + name, import.meta.url), "utf8"));
 const contract = read("image-composer-native-locale-contract.json"), fixture = read("image-composer-native-text-results.json");
@@ -48,7 +49,7 @@ for (const row of fixture.rows) {
       const before = render(old, locale, raw), after = render(current, locale, raw);
       assert.deepEqual(controls(after.html), controls(before.html));
       assert.match(after.html, /name="custom_goal"[^>]*aria-required="false"/);
-      assert.deepEqual(JSON.parse(JSON.stringify(after.state)), JSON.parse(JSON.stringify(before.state)));
+      assert.deepEqual(JSON.parse(JSON.stringify(after.state)), JSON.parse(JSON.stringify(withExpectedC04History(before.state))));
       assert.equal(after.state.imagePromptComposerResult.composer.language, row.source.language);
       for (const key of ["title", "goal_label", "style", "short_prompt", "detailed_prompt", "negative_prompt"]) {
         assert(after.html.includes(escape(row.result.composer[key])), `Preserve selected-language ${key}`);

@@ -112,5 +112,65 @@ locale6records,103lines. R1A target2PASS+haiPASSgiữ,locale9PASS.
 Scope/metadata/provenance/Tester/CI6 mới theođúngcùngPR893;
 khôngrerun11native hoặcnhậnfullgoal/LIVEtừtestpatch.
 
+## Phụ lục CI lần hai — kỳ vọng đầy đủ cho dữ liệu kiểm thử lịch sử
+
+CI `49198295874` trên `68a7a12b` đã kết thúc thất bại; không chạy lại
+nguyên trạng. Nhóm Voiceform đã đạt 79 Node + 50 Python. Nhóm Admin có
+35 ca: 34 đạt, một lỗi do phép so sánh toàn bộ bootstrap lịch sử chưa
+khai báo trường `voiceScriptHistory` rỗng vừa được chấp nhận.
+Ba lần tái hiện cục bộ hữu hạn ở Admin, document-workspace và
+customer-language đều thất bại đúng nguyên nhân này.
+
+Rà soát phụ thuộc xác định 20 tệp đang được gọi trong CI và 37 phép so
+sánh toàn bộ dữ liệu; đây là danh sách ảnh hưởng từ source, không phải
+37 lỗi đã thực thi. Không đưa 13 consumer cùng portal hiện tại hoặc
+năm bài lịch sử ngoài CI vào đợt sửa.
+
+Allowlist bổ sung: một helper mới
+`tests/helpers/voice-script-history-expected-bootstrap.mjs` và 20 test
+được liệt kê trong contract C04-HISTORY-BOOTSTRAP-CONSUMERS-R1 đã công
+bố ở Issue #689, comment `7685134777`. Ba capsule Antigravity 4 XHigh
+chỉ trả đề xuất độc lập; thực thi B/C chỉ sau khi A được nghiệm thu.
+
+Helper `withExpectedC04History(previousNormalized)` chỉ thêm vào phía
+MONG ĐỢI đúng bảy trường rỗng, sau `voiceCueSheet`; giữ tham chiếu/thứ tự
+mọi trường cũ, không sửa đối tượng đầu vào, không nhận dữ liệu đã có
+history. Cấm lọc phía thực tế, đổi BASE, đảo source ứng dụng hoặc nới
+phép so sánh. A thêm đúng một guard test; B/C chỉ thêm import và bọc
+đúng 15/19 toán hạng mong đợi. Không thay đổi ứng dụng.
+
+- [x] A chuyển nguyên đề xuất, helper 42 dòng, hoàn nguyên đúng nguồn.
+- [x] A hai ca mục tiêu đạt 2/2, exit 0; ca Admin thứ hai giữ bằng chứng cũ.
+- [x] B: thực thi mười tệp đúng một lần: 593 = 443 đạt, 150 lỗi.
+- [x] C: thực thi chín tệp đúng một lần: 439 = 106 đạt, 333 lỗi.
+- [ ] Tester độc lập → metadata → provenance → cùng PR #893 → CI mới.
+
+### Phụ lục provenance thay thế phạm vi R1 quá rộng
+
+Hai audit độc lập đã lần theo lời gọi source-loader: 11 trong 20 tệp
+cố ý hoàn nguyên C04 trước khi chạy phía actual. Không được thêm
+history vào expected của chúng. Đây là lỗi phạm vi phiếu của điều
+phối, không tính worker sai; 358 kiểm tra trước chỉ chứng minh chuyển
+đúng patch, không chứng minh giả định provenance đúng.
+
+Antigravity đã trả riêng B-R1A/C-R1A: 33 inverse records hoàn lại đúng
+11 tệp về nguyên nguồn trước R1, không sửa actual hoặc source loader.
+B: bảy records/ba tệp; C: 26 records/tám tệp. Không dùng conditional
+dựa trên actual/history để che lỗi.
+
+Phạm vi cuối chỉ còn chín test và một helper: Admin, bảy B current
+consumer và customer-language-cleanup. B giữ 11 expected callsites,
+C giữ một; Admin giữ một projection cho ba comparator. Tổng 15
+comparator hữu ích, không phải 37 comparator cần sửa như giả định R1.
+
+- [x] B-R1A: đúng 150 danh tính lỗi đạt 150/150, exit 0; 443 ca đạt
+  trước đó giữ bằng chứng, không rerun toàn 593.
+- [x] C-R1A: đúng 333 danh tính lỗi đạt 333/333, exit 0; 106 ca đạt giữ
+  bằng chứng, không rerun toàn 439.
+- [ ] Nghiệm thu delta cuối, metadata/provenance và PR CI mới.
+
+Không cộng các ca bổ sung vào 278/194/11 native đã giữ; không chạy lại
+các nhóm đó chỉ vì đổi tài liệu hoặc HEAD. Chưa merge/deploy/LIVE.
+
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0;
 ENV_MUTATIONS=0;LIVE_PASS=NOT_TESTED;WHOLE_GOAL_COMPLETE=false.

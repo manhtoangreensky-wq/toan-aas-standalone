@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-14T02:19:45Z",
-  "local_files_refresh_scope": "C04-HISTORY-CI-LOGOUT-CONSUMERS: measured all314 existing rows plus currentness test explicit addition, total315. Two actual tests only receive physical source history helpers/epoch context, preserve original assertions/handler/API/locale; currentness hostArray.from corrects coordinator realm omission. Locale9PASS0FAILexit0;currentness targets3/4=2PASS0FAILexit0 with cases1/2held. Application24/11native/278/194 unchanged and not rerun. PR893 CI49194506878failure retained79=77P2F;no unchanged retry or merge. All historical remote fields preserved;newCI6/main6/Web-onlydeploy/runtime/signedUI remain gates.",
+  "local_files_refreshed_at": "2026-12-14T03:16:31Z",
+  "local_files_refresh_scope": "C04-HISTORY-EXPECTED-BOOTSTRAP: final exact Antigravity delta9tests+one expected-only helper; actual application context/strict assertions/BASE unchanged. Initial20file spec was overbroad:33inverse records restored11intentional historical tests;not workerfail. A targeted2PASS with original second held. B R1=443PASS150FAIL, correction150PASS and443held;C R1=106PASS333FAIL, correction333PASS and106held;no fullgroup reruns or relabeling old failures. Independent358checks proved initial exacttransfer only;final inverse/source review separate. Existing315rows measured plus explicit missing final owned paths. CI49198295874 failure retained;no unchanged retry. Application24/native11/278/194 held. PR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain gates. Historical remote fields preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2746,15 +2746,15 @@
     },
     {
       "path": "docs/reports/voice-script-history-c04-readiness-20261214.md",
-      "lines": 81,
-      "bytes": 4552,
-      "sha256": "1e9ce14a93b160ea8205860a1979a7cb279a32a2facec18386e1e63f7ab78cdc"
+      "lines": 116,
+      "bytes": 6935,
+      "sha256": "812ee5b72f41395c5ad02664644641ee88bc1af28edf16d2e5cf172b1cb4f08f"
     },
     {
       "path": "docs/reports/voice-script-history-c04-tester-20261214.md",
-      "lines": 61,
-      "bytes": 3318,
-      "sha256": "a13e7baccfa7cc011738c035b9cf08d8f6c51e8cfd6239b96176d702138af150"
+      "lines": 119,
+      "bytes": 6902,
+      "sha256": "7d5f6f460a82683c03577a91024a8947524110480bb2cb4b1a6422b421e6e33a"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3136,9 +3136,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-14-voice-script-history-c04.md",
-      "lines": 116,
-      "bytes": 6779,
-      "sha256": "bc4f7163ca7089adfad80c93b0bbda81f1bcee70aabdebbd16d6a61987648fad"
+      "lines": 176,
+      "bytes": 10557,
+      "sha256": "15cc7ae1d100136760fca301a72a348cb149dba51652d5952c766470967f6c80"
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
@@ -3387,6 +3387,12 @@
       "sha256": "97517c80a97e9a679ad09ce2cff9b47ecfb47c553f0b10690b5a269e3030eb1c"
     },
     {
+      "path": "tests/admin-customer-bootstrap-scope-5b.test.mjs",
+      "lines": 189,
+      "bytes": 8160,
+      "sha256": "1498e443e72f66351f9573c825ff63b85af992b962d000a05be85f728eac676b"
+    },
+    {
       "path": "tests/auth-login-error-history.test.mjs",
       "lines": 54,
       "bytes": 3247,
@@ -3478,9 +3484,9 @@
     },
     {
       "path": "tests/customer-language-cleanup.test.mjs",
-      "lines": 78,
-      "bytes": 7285,
-      "sha256": "ee796f1a4a102f229220395d3d28f8c63732840fef820706f85ca6aa8b7b215e"
+      "lines": 79,
+      "bytes": 7403,
+      "sha256": "41729c813b7620f961d34011b2c983b759796cb1217e030a6a60099a9ddf6017"
     },
     {
       "path": "tests/customer-natural-followup-copy.test.mjs",
@@ -3495,6 +3501,18 @@
       "sha256": "97bde1b18330cb5e2ebaae86fdbcaf3126ce1aa99e007f4941ff05338a06ae19"
     },
     {
+      "path": "tests/document-convert-customer-copy.test.mjs",
+      "lines": 167,
+      "bytes": 16240,
+      "sha256": "08b87db8bfe653b30151529b444dfb97a0de788edddb38a82fd580dfd97a587c"
+    },
+    {
+      "path": "tests/document-ocr-customer-copy.test.mjs",
+      "lines": 109,
+      "bytes": 12479,
+      "sha256": "750711819f4b272745bcff0d13a68398b6a9a8981f464567738c77b8fae65d80"
+    },
+    {
       "path": "tests/document-translation-customer-wording.test.mjs",
       "lines": 135,
       "bytes": 9361,
@@ -3505,6 +3523,12 @@
       "lines": 81,
       "bytes": 4947,
       "sha256": "fd3e438dd8aa8a045e9d0776f575201f97dfad54aa069512c58b3254bfead9e6"
+    },
+    {
+      "path": "tests/document-workspace-natural-copy.test.mjs",
+      "lines": 182,
+      "bytes": 15255,
+      "sha256": "d8b8faf728406147f30560525e2cad63cdc096e992a45472d69f4c354c1b195b"
     },
     {
       "path": "tests/feature-catalog-dynamic-card-locale.test.mjs",
@@ -3843,6 +3867,12 @@
       "sha256": "39d26ab54568f38b310bb9f535fd011ce5c396014638669ddc697f8226db0d54"
     },
     {
+      "path": "tests/helpers/voice-script-history-expected-bootstrap.mjs",
+      "lines": 42,
+      "bytes": 1285,
+      "sha256": "84138c77c08da76bf92a89605f3908e571c96c05ef6adb0f17bf6a9c288b3788"
+    },
+    {
       "path": "tests/helpers/voice-script-history-historical.mjs",
       "lines": 297,
       "bytes": 14742,
@@ -3981,6 +4011,18 @@
       "sha256": "baeb7eee14b089cebadde36af1d148339d1b08f62d09155cef7d9d7bedc95559"
     },
     {
+      "path": "tests/image-composer-results-locale.test.mjs",
+      "lines": 95,
+      "bytes": 6500,
+      "sha256": "ebf026a3637eaf94c46d965412ae0c179d9f95544a5a9c474436738d09573b08"
+    },
+    {
+      "path": "tests/image-edit-customer-copy.test.mjs",
+      "lines": 118,
+      "bytes": 10676,
+      "sha256": "90fcc120eeb0db9d9956986cc3317c3e7feaaf51598b4e02732cdad669b9d3d6"
+    },
+    {
       "path": "tests/logout-locale-historical.test.mjs",
       "lines": 71,
       "bytes": 3379,
@@ -3991,6 +4033,12 @@
       "lines": 103,
       "bytes": 6158,
       "sha256": "affdee3767747ec9fca6a0a49808b824716258db58f7b4cff2aab6ab3e2316e0"
+    },
+    {
+      "path": "tests/pdf-utilities-customer-copy.test.mjs",
+      "lines": 139,
+      "bytes": 12030,
+      "sha256": "a3e676c96f8c4aa4a10b381f26dc3d915dca40fdf9f6c82e2258e3cb56ada992"
     },
     {
       "path": "tests/presentation-shard-routing.test.mjs",
@@ -4195,6 +4243,12 @@
       "lines": 292,
       "bytes": 14663,
       "sha256": "6b7dd3f7fc4d326df2da65ef0228f728d9144e458aaea12cfae55b1f98541973"
+    },
+    {
+      "path": "tests/vault-customer-copy.test.mjs",
+      "lines": 130,
+      "bytes": 21960,
+      "sha256": "e681896e72e3a7468d2c0b86ca365cab7d096c9201dbbd17c0e618326c2705c4"
     },
     {
       "path": "tests/voice-flow-natural-guidance-history.test.mjs",

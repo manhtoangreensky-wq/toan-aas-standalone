@@ -8,7 +8,42 @@ SOURCE_HEAD=d83a59d1e7562003a3b0606780d4c8e318d7c4af.
 BRANCH=codex/voice-script-history-c04;TRACKER=Issue689.
 TESTER_SESSION=TESTER-C04-HISTORY-20261214,trong phiên/projectC04 hiện có.
 
-## Cập nhật sau PR893 — sửa ngữ cảnh hai bài kiểm tra, không đổi ứng dụng
+## Trạng thái hiện tại — PR #893, CI lần hai
+
+HEAD đã push `68a7a12b66ddb991f82d43f7d9b39ad7a0666347`; PR #893 vẫn
+draft, chưa merge/deploy. CI `49198295874` kết thúc thất bại: Voiceform
+79 Node + 50 Python đạt; Admin 35 ca có 34 đạt, một lỗi kỳ vọng dữ liệu
+lịch sử thiếu trường history mới. Verify/Auth chưa chạy ở lần này.
+
+Contract cùng Issue #689/comment `7685134777` khóa 20 test/37 phép so
+sánh; số này là ảnh hưởng từ source, không phải 37 lỗi đã chạy. Ba
+capsule Antigravity 4 XHigh trả đề xuất độc lập. A chuyển chính xác,
+hoàn nguyên đúng; helper 42 dòng. Hai ca mục tiêu A đạt 2/2, exit 0,
+1856.1118 ms; ca Admin thứ hai đã đạt được giữ nguyên, không chạy lại.
+B/C đã chuyển đúng 25/28 records. B kết thúc 593 ca, 443 đạt,
+150 lỗi; C kết thúc 439 ca, 106 đạt, 333 lỗi.
+
+Lượt chạy B phát hiện phiếu điều phối đã bao gồm cả ca cố ý sử dụng
+portal lịch sử ở phía actual: document-translation 105 lỗi,
+feature-family 42 lỗi, resize 3 lỗi. Không được bổ sung trường mới vào
+kỳ vọng của các ca lịch sử đó. Đây là thiếu phân loại provenance trong
+spec, không tính worker làm sai. C có cùng lỗi phân loại tại tám tệp
+lịch sử. Giữ nguyên kết quả R1 và 443/106 ca đã đạt.
+
+Hai audit độc lập đã khóa nguồn từng callsite. Antigravity trả phụ lục
+B/C-R1A: đúng 33 inverse records hoàn lại 11 tệp lịch sử về nguyên
+nguồn trước R1. Phạm vi cuối còn chín test và một helper, 15 comparator
+cần kỳ vọng mới. Không thêm conditional nhìn vào actual để che lỗi.
+
+Nghiệm thu delta cuối chỉ đọc: 112 kiểm tra, 0 sai lệch, exit 0; mọi
+assertion/BASE/source-loader giữ nguyên. B kiểm lại đúng 150 danh tính
+lỗi: 150 đạt, 0 lỗi, exit 0; 443 ca đạt trước được giữ. C kiểm đúng
+333 danh tính lỗi: 333 đạt, 0 lỗi, exit 0; 106 ca đạt giữ, không rerun
+toàn nhóm. Tài liệu chốt kết quả nguồn trước commit. Metadata/provenance
+và seal mới là điều kiện bắt buộc trước push cùng PR; receipt Issue #689
+ghi mốc thực thi kế tiếp. Các mốc dưới đây giữ làm lịch sử.
+
+## Mốc trước — sửa ngữ cảnh hai bài kiểm tra, không đổi ứng dụng
 
 HEAD302ea9a4 đãpush vàmởdraftPR893. CI49194506878kếtthúcfailure:
 nhómVoiceform79=77PASS2FAIL,hai bài3/4tronglogout-currentnessVMthiếu
@@ -29,7 +64,7 @@ PhiếuIssue689comments7685134777/7685215799,khôngtrackertrùng.
 
 Ba bundle UI và21tệp test/helper/fixture/CI,gói24tệp được giữ bằng raw/
 LF fingerprints vàinverse. Không đổi backend/API/auth/tiền/provider.
-Nguồn d83a59d1 đã commit cục bộ;chưa push/PR/merge/deploy ứng viên này.
+Nguồn d83a59d1 đã nằm trong PR #893; chưa merge/deploy ứng viên này.
 
 | Bằng chứng | Kết quả thực tế | Giới hạn |
 |---|---|---|
@@ -72,7 +107,7 @@ Không nhận toàn ứng dụng hoạt động từ mộtHTTP200 hoặc mộtha
 - [ ] Metadata measured-fileLF + targetedassertion.
 - [ ] Source/docscommit→Web-onlyprovenance→sealedfinalsource.
 
-PUSH_GATE=BLOCKED_PENDING_METADATA_AND_PROVENANCE.
+PUSH_GATE=REQUIRES_FRESH_METADATA_AND_PROVENANCE_SEAL_FOR_COMMIT.
 PRCI6/mainCI6/Web-onlydeploy/runtime/signedUI còn riêng.
 PR892/runtime563 là bản đãdelivered trước,khôngrerun pipeline của nó.
 Original33=22P5F6NR/diagnostic8=3P3F2NR không đổi hồi tố.

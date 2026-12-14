@@ -7,7 +7,65 @@ BASE563187503e15939f6353d73aa172cde4db20f335.
 SOURCE_HEADd83a59d1e7562003a3b0606780d4c8e318d7c4af.
 PhiênTESTER-C04-HISTORY-20261214,cùngIssue689/projectC04 hiện có.
 
-## Delta CI hai test logout sau PR893
+## Kết luận delta cuối — phân loại đúng nguồn actual
+
+R1 đã sửa đúng phiếu nhưng phạm vi phiếu quá rộng: một số consumer cố ý
+hoàn nguyên C04 trước khi dựng actual. Hai audit riêng đã xác nhận
+đường gọi hàm thật, không chỉ import graph. Không tính đây là worker
+failed handoff; không dùng guard dựa trên actual/history để né lỗi.
+
+Antigravity B/C-R1A trả đúng 33 inverse records: B bảy records/ba tệp,
+C 26 records/tám tệp. Nghiệm thu cuối chỉ đọc **112 kiểm tra, 0 sai
+lệch, exit 0**:
+
+- 11 tệp về đúng SHA của capsule pre-R1 và HEAD68; không còn import
+  hoặc wrapper dư.
+- Tám B/C test còn sửa khớp SHA đề xuất ban đầu đã nghiệm thu. Admin
+  `1498e443...` và helper `84138c77...` giữ nguyên.
+- Phạm vi cuối là chín test và một helper. B/C giữ 12 expected wraps;
+  một projection Admin phục vụ ba comparator cũ: tổng 15 comparator.
+- Actual, BASE, source-loader, controls và assertion được bảo toàn
+  bằng inverse chính xác; không viết ứng dụng hoặc chạy lại native.
+
+Thực thi R1 giữ nguyên lịch sử: B593=443P150F, C439=106P333F.
+Sau sửa, B chạy đúng 150 ca lỗi đạt 150/150, exit 0 (105/42/3);
+443 ca đạt trước đó không rerun. Root đã thu kết quả C: đúng 333 ca
+lỗi đạt 333/333, exit 0; giữ 106 ca đã đạt, không chạy lại toàn 439.
+Reviewer nghiệm thu source riêng; Root chịu trách nhiệm output thực
+thi. Không biến kết quả R1 lỗi thành một full-suite PASS mới.
+
+## Mốc R1 — 358 đối chiếu chỉ chứng minh chuyển đúng phiếu
+
+Reviewer độc lập `four_shard_independent_tester` đã kiểm chỉ đọc:
+exit 0, **358 kiểm tra đối chiếu, 0 sai lệch**, không finding P0/P1/P2.
+Đây chỉ là nghiệm thu khớp patch/phiếu, không chứng minh giả định
+provenance của phiếu đúng, không thay kết quả thực thi B/C hoặc CI.
+
+- 20 tệp kiểm thử khớp nguyên đề xuất Antigravity; hoàn nguyên từng tệp
+  thu lại đúng capsule gốc và mã băm.
+- B: 25 records = 10 import + 15 toán hạng mong đợi.
+- C: 28 records = 9 import + 19 toán hạng mong đợi.
+- A: bốn records; giữ nguyên thân ca valid-customer thứ hai, thêm đúng
+  một guard, số danh tính 2 → 3. Một expected projection vẫn được so
+  sánh bởi ba comparator cũ: keys, JSON và parsed JSON.
+- Tổng danh sách: 34 vị trí expected B/C + ba comparator Admin = 37.
+  Actual, BASE, nguồn tải, phép so sánh strict, thông báo assertion,
+  controls, điều kiện quyền và kiểm tra input-immutability được giữ.
+
+Helper 42 dòng, SHA
+`84138c77c08da76bf92a89605f3908e571c96c05ef6adb0f17bf6a9c288b3788`.
+Chỉ một named export và import `node:assert/strict`; từ chối đầu vào
+sai/đã có history/thiếu anchor; chèn đúng bảy trường rỗng sau cue-sheet,
+giữ thứ tự và tham chiếu cũ, không sửa đầu vào, history/versions mới
+mỗi lần gọi. Guard dùng đầu vào đóng băng để kiểm các nghĩa vụ này.
+
+Receipt A: actual 2 PASS / 0 FAIL, exit 0, 1856.1118 ms; đúng SHA helper
+và Admin `1498e443e72f66351f9573c825ff63b85af992b962d000a05be85f728eac676b`.
+Ca thứ hai giữ bằng chứng cũ, không ghi thành vừa chạy lại. B/C đang
+thực thi riêng một lượt; reviewer không chạy lại test/native, không
+đọc app24 hoặc nội dung Owner state.
+
+## Mốc trước — delta CI hai test logout sau PR893
 
 Reviewđộclập chỉđọcđúnghaitest:15/15scopechecks/exit0,khôngP0/P1/P2mới.
 Host253SHAca9dad632251768fee6bef7ecdacb460d8254823bac716a8f8d894275ea6737a;
