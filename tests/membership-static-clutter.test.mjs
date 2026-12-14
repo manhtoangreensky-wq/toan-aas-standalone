@@ -5,6 +5,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL, fileURLToPath} from 'node:url';
 import {withoutMembershipStaticNotes} from './helpers/membership-static-notes.mjs';
+import {withExpectedC04History} from './helpers/voice-script-history-expected-bootstrap.mjs';
 
 // Catches leaving the static placeholder visible or deleting any real membership
 // field, state, approved offer, action, or input while removing that placeholder.
@@ -201,7 +202,7 @@ for (const locale of ['vi', 'en', 'zh']) {
       const actualRemainder = removeOnlyStaticTierSection(current.html, false);
       assert.equal(withoutLaterFixedCopy(actualRemainder.html), withoutLaterFixedCopy(expected.html), 'every remaining markup byte must equal BASE except separately verified fixed copy');
       assert.deepEqual(controls(current.html), controls(expected.html), 'all real control and link tags must remain identical');
-      assert.equal(JSON.stringify(current.context), JSON.stringify(baseline.context), 'normalized actual customer values and read/status data must stay identical');
+      assert.equal(JSON.stringify(current.context), JSON.stringify(process.env.MEMBERSHIP_BASELINE === '1' ? baseline.context : withExpectedC04History(baseline.context)), 'normalized actual customer values and read/status data must stay identical');
       assert.equal(actualRemainder.count, 0, 'unwanted static commercial-tier unavailable section is still rendered');
       assert.equal(withoutLaterFixedCopy(current.html), withoutLaterFixedCopy(expected.html), 'no replacement blank card or unreviewed layout change');
       assert.equal(current.html.includes('Danh mục cấp bậc hội viên thương mại:'), false, 'unavailable placeholder text must be absent');

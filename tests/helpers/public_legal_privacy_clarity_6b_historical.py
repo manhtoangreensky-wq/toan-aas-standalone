@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical as _apply_voice_script_history_historical
 
 from tests.helpers.shell_metadata_natural_copy_6c1_historical import (
     shell_metadata_natural_copy_6c1_historical_source,
@@ -224,6 +225,8 @@ def public_legal_privacy_clarity_6b_historical_source(source: str, file: str) ->
     ops = _load_operations()
     if file not in ops or not source:
         return source
+    if type(source) is str and type(file) is str:
+        source = _apply_voice_script_history_historical(source, file)
     source = shell_metadata_natural_copy_6c1_historical_source(source, file)
     op_before, op_after = ops[file]
     after_crlf, before_crlf = op_after.replace("\n", "\r\n"), op_before.replace("\n", "\r\n")

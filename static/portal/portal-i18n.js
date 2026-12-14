@@ -18002,6 +18002,15 @@
     ,["script.field.deliveryPlaceholder","Khoảng nghỉ, điểm nhấn và cách nói rõ ràng…","Pauses, emphasis and clarity notes…","停顿、重点和清晰度说明…"]
     ,["script.field.pronunciation","Ghi chú phát âm","Pronunciation notes","发音说明"]
     ,["script.field.pronunciationPlaceholder","Tên sản phẩm hoặc thuật ngữ cần kiểm tra…","Product names or terms to verify…","需要核对的产品名称或术语…"]
+    ,["script.history.view","Xem các phiên bản","View versions","查看版本"]
+    ,["script.history.loading","Đang tải các phiên bản…","Loading versions…","正在加载版本…"]
+    ,["script.history.failed","Chưa tải được các phiên bản. Hãy thử lại.","Couldn't load versions. Please try again.","暂时无法加载版本，请重试。"]
+    ,["script.history.retry","Thử lại","Try again","重试"]
+    ,["script.history.empty","Chưa có phiên bản đã lưu.","No saved versions yet.","暂无已保存的版本。"]
+    ,["script.history.previous","Trước","Previous","上一页"]
+    ,["script.history.next","Sau","Next","下一页"]
+    ,["script.history.range","{start}–{end} trong {total} phiên bản","{start}–{end} of {total} versions","第 {start}–{end} 个，共 {total} 个版本"]
+    ,["script.history.region","Các phiên bản đã lưu","Saved versions","已保存的版本"]
   ];
   ["vi", "en", "zh"].forEach((locale, index) => {
     VOICE_STUDIO_UI_COPY_ROWS.forEach((row) => { MESSAGES[locale][`customerVoiceStudio.${row[0]}`] = row[index + 1]; });

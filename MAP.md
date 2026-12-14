@@ -3,7 +3,14 @@
 > Bản đồ được đính kèm nguyên văn vào phiếu Builder; không thay việc đọc source.
 > Bổ sung27/11: GSC đã giao PR819/runtime5f316f29; AGC text-only đang local, khối máy sinh20/11 giữ mốc.
 
-## Cập nhật thủ công 13/12/2026 — C04 và cân bằng kiểm thử
+## Cập nhật thủ công 14/12/2026 — lịch sử lời thoại C04
+
+- Nguồn ứng viên d83a59d1/BASE563: `integration.js` tải/kiểm lịch sử riêng; `portal.js` cập nhật history slot không mount editor; `portal-i18n.js` thêm9nhãn×3locale. Backend/API/auth/motion không đổi.
+- GET script-detail hiện hữu → validate identity/revision/summary≤100 → RAM selected-script → slot50/trang; đổi trang không GET. Clear trước hydrate/route/logout; stale response im lặng.
+- Actual278/affected194 giữ;11native riêng (restore3/read3/paging3/currentnessVI1/rightsVI1),11PNGdecoded/Rootviewed; fixture100 chỉ clientcapacity. Candidate chưa push/deploy/signedLIVE; spec14/12history/phiênTesterC04 hiện có.
+- PR892 đã delivered runtime563 qua PR/mainSIX và Web-onlydeploy49152136828; không chạy lại pipeline. Các dòng “chưaVPS” ngay dưới là lịch sử. FullC01–C14/motioncuối giữ.
+
+### Mốc lịch sử 13/12 — C04 và cân bằng kiểm thử
 
 - Mốc14/12AsiaSaigon:PR892CI49133897939terminalB45m14timeout/A29m59SUCCESS,chưaVPS. Exact4fileFourShardR1local21PASS/9negative;172rawcommands/scriptsgiữ,amendment4total→6mandatoryjobs(a1/a2/b1/b2+Verify/Auth),45mingiữ;newCI6/main6/runtimecònmở. Spec2026-12-14-c04-four-shard-execution;nhữngdòng4jobcũlàlịchsử.
 - PR891/C0B3 đãmerge/PRCI4đạt;main49112970654hai lượtB45phúttimeout,chưaVPS. Nhánhcodex/ci-catalog-scan-performance-c04chỉhelper/test/CI:289recordtốiưu,13testmới,host17đạt,latestdistinct283=266held+17current,CI12/Testerđạt;newPR/main/runtimecònmở,applicationkhôngđổi.

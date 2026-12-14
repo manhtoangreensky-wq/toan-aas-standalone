@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {documentOcrCustomerHistoricalSource} from "./helpers/document-ocr-customer-copy-snapshot.mjs";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 Error.stackTraceLimit=0;
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const BASE="a589008be5d7be371789551ffc11e750db46270b",count=(s,p)=>s.split(p).length-1;
@@ -100,7 +101,7 @@ for(const locale of ["vi","en","zh"]){
   for(const cfg of routes)for(const[id,settings]of cases){
    const now=render(actual,locale,cfg.route,settings),old=render(before,locale,cfg.route,settings),label=cfg.name+"/"+id+"/"+locale;
    assert.deepEqual(openingTags(now.html),openingTags(old.html),label+" control attributes");
-   assert.equal(JSON.stringify(now.context),JSON.stringify(old.context),label+" normalized context");
+   assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)),label+" normalized context");
    if(Object.hasOwn(settings,"view")&&settings.view!==true){
     assert.ok(!now.html.includes("<form"),label);contains(now.html,words(cfg.prefix+"GuardTitle",locale));contains(now.html,words(cfg.prefix+"GuardBody",locale));assert.ok(now.html.includes('data-state="guarded"'));
     assert.doesNotMatch(now.html,/portal-state-meta/);continue;
@@ -148,7 +149,7 @@ test("whole physical sources differ only by declared finite fragments and exact 
 });
 test("seven protected routes render byte-identically from full physical bundles in every locale",()=>{
  for(const route of ["/documents/compress","/documents/image-to-pdf","/documents/split","/documents/merge","/image/edit","/image/history","/image/resize"])for(const locale of ["vi","en","zh"]){
-  const now=render(actual,locale,route),old=render(before,locale,route);assert.equal(now.html,old.html,route+"/"+locale);assert.equal(now.title,old.title);assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));
+  const now=render(actual,locale,route),old=render(before,locale,route);assert.equal(now.html,old.html,route+"/"+locale);assert.equal(now.title,old.title);assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));
  }
 });
 test("new locale entries initialize together before immutable dictionaries and equal keysets",()=>{

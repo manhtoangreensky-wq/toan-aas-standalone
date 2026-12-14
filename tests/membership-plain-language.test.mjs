@@ -7,6 +7,7 @@ import {pathToFileURL,fileURLToPath} from 'node:url';
 import {membershipPlainLanguageHistoricalSnapshot} from './helpers/membership-plain-language-snapshot.mjs';
 import {withoutMembershipStaticNotes} from './helpers/membership-static-notes.mjs';
 import {chatDocAccessHistoricalSnapshot} from './helpers/chat-doc-access-snapshot.mjs';
+import {withExpectedC04History} from './helpers/voice-script-history-expected-bootstrap.mjs';
 
 // Catches fixed-copy leaks while preserving technical words in customer data,
 // truthful missing information, real offers, controls, and every unrelated byte.
@@ -88,7 +89,7 @@ function assertData(result,state,raw){
 for(const locale of ['vi','en','zh'])for(const [state,fixture]of Object.entries(fixtures))test(`${locale}/${state}: customer-language membership copy preserves exact real values and finite markup`,()=>{
   const raw={...structuredClone(fixture),profile:{locale,displayName:'SYNTHETIC_MEMBER',accountType:'telegram'},capabilities:{'wallet-view':true,'package-catalog-view':true}};
   const currentRaw=structuredClone(raw),baseRaw=structuredClone(raw),old=renderBase(locale,'/membership',baseRaw),current=renderCurrent(locale,'/membership',currentRaw);
-  assert.deepEqual(currentRaw,raw);assert.deepEqual(baseRaw,raw);assert.equal(JSON.stringify(current.context),JSON.stringify(old.context),'normalization/data remain exact');
+  assert.deepEqual(currentRaw,raw);assert.deepEqual(baseRaw,raw);assert.equal(JSON.stringify(current.context),JSON.stringify(withExpectedC04History(old.context)),'normalization/data remain exact');
   assertData(old,state,raw);assertData(current,state,raw);
   const previous=old.messages[locale],messages=current.messages[locale];
   assert.deepEqual(controls(current.html),controls(old.html),'all actual control/href tags unchanged');

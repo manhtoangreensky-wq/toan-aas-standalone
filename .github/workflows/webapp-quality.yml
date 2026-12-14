@@ -109,6 +109,14 @@ jobs:
           node --check tests/helpers/voice-studio-action-feedback-runtime.mjs
           node --test tests/voice-vault-duplicate-destination.test.mjs tests/voice-vault-duplicate-destination-history.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_vault_duplicate_destination_historical.py
+      - name: Voice script history regressions
+        run: |
+          node --check tests/helpers/voice-script-history-source.mjs
+          node --check tests/helpers/voice-script-history-loader-runtime.mjs
+          node --check tests/helpers/voice-script-history-render-runtime.mjs
+          node --check tests/helpers/voice-script-history-historical.mjs
+          node --test tests/voice-script-history-loader.test.mjs tests/voice-script-history-render.test.mjs tests/voice-script-history-source.test.mjs tests/voice-script-history-historical.test.mjs
+          python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_script_history_historical.py
       - name: Catalog historical scan regression
         run: |
           node --check tests/helpers/feature-catalog-full-bundle135-historical.mjs

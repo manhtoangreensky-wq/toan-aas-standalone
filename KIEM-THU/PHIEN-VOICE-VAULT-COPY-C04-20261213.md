@@ -2,6 +2,42 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Tiếp tục cùng phiên 14/12 — lịch sử lời thoại
+
+TESTER_SESSION=TESTER-C04-HISTORY-20261214; cùng Issue689/project hiện có,
+không tạo Project hoặc tracker khác. BASE563187503e15939f6353d73aa172cde4db20f335;
+source d83a59d1e7562003a3b0606780d4c8e318d7c4af,
+nhánh codex/voice-script-history-c04.
+Spec `docs/superpowers/specs/2026-12-14-voice-script-history-c04.md`.
+
+- [x] CH01 xem đúng lời thoại/GET và locale; restore3×18checks.
+- [x] CH02 client100/50+50/keyboard/escaping; paging3×16checks.
+- [x] CH03 lỗi hiện tại/thử lại/giữ hai editor; read3×18checks.
+- [x] CH04 phản hồi success/error cũ, route clear trước release,
+      logout chờ cùng tài liệu, login thật: currentnessVI1×21checks.
+- [x] CH05 archived-script/revoked-consent/archived-vault: ba vùng thật
+      có ít nhất một nút khôi phục cũ, tất cả disabled;0restorePOST,
+      rightsVI1×14checks.
+- [x] 11PNG parse/fullDecode/Rootview;24source/QA pins/Owner10names,
+      STOP/serverexit0/no forcedcleanup/pageconsole/unexpected/blocked0.
+- [x] Đánh giá độc lập delta cuối:115assertions0mismatch,khôngP0/P1/P2mới.
+- [ ] Metadata/provenance và seal trước push;docs/featurecomparison đã cập nhật.
+- [ ] PRCI6/mainCI6/Web-onlydeploy/runtime; signed production UI riêng.
+
+Các lệnh chạy thật mới, mỗi family đúng một lần:
+`node <QA>/run-c04-history-remaining-native-r1.cjs currentness|rights
+--run-reviewed-isolated-native` → cả hai exit0.
+Artifact verifier retained-only cho từng family → exit0.
+Currentness summary SHA2fb286ed7adaee4e2306bc726cab57dfa4daf02ae9b506d62e80ffe70322d2ce;
+rights SHAafb0393314874862622bc5ed850252da8634a0bda403351dbe817acabbd28bbd.
+Artifact final SHA0088dae2c8bf0716f99e5b5f52670aeaafe30abad38c4c0b72885dbdc4bc30a1
+và13085a158e3061d76039dbc896305352f13affe12684174c84553180cb7ccc91.
+Không chạy lại278/194 hoặc9native trước khi hoàn tất hai family này.
+Giữ original33/diagnostic8 bên dưới,không đổi kết quả cũ hồi tố.
+FullC01–C14/signed/device/Safari/motion vẫn mở.
+
+## Lịch sử phiên sao chép 13/12 — giữ nguyên bằng chứng
+
 TESTER_PROJECT_ID=TESTER-C04-COPY-20261213.
 Ngày 13/12/2026; standalone; Issue689, không tạo Project/tracker trùng.
 BASE `5478ebad25378cadfadd85aaaeabd9d12db80ddf`.

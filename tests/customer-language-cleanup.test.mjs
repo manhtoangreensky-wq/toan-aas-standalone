@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {renderChild as current} from "./helpers/publishing-child-render.mjs";
 import {renderPlainLanguage} from "./helpers/account-plain-language-render.mjs";
 import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const BASE="2817dd9d221e04aa45945165ae60d5838cf9d920";
 let helper=fs.readFileSync(path.join(ROOT,"tests/helpers/publishing-child-render.mjs"),"utf8");
@@ -31,7 +32,7 @@ const technical=/\b(?:Web|QA|metadata|catalogue|catalog|CSRF|signed session|revi
 for(const locale of ["vi","en","zh"])for(const item of cases)test(`${locale}/${item.name}: ordinary words, same real controls and data`,()=>{
  const raw={...structuredClone(item.raw),profile:{locale,displayName:CUSTOMER,...structuredClone(item.raw.profile||{})}};
  const previous=old(locale,item.route,structuredClone(raw)),next=current(locale,item.route,structuredClone(raw));
- assert.equal(JSON.stringify(next.context),JSON.stringify(previous.context));
+ assert.equal(JSON.stringify(next.context),JSON.stringify(withExpectedC04History(previous.context)));
  assert.deepEqual(controls(next.html),controls(previous.html),"No field, action, value, permission, selected state or destination change");
  assert(!next.html.includes("<img src=x"));
  if(previous.html.includes(escaped(CUSTOMER)))assert(next.html.includes(escaped(CUSTOMER)));

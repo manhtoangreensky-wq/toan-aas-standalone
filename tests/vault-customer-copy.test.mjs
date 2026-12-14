@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {vaultHintContrastHistoricalCss} from './helpers/vault-hint-contrast-snapshot.mjs';
 import {vaultActionFeedbackHistoricalSource} from './helpers/vault-action-feedback-snapshot.mjs';
+import {withExpectedC04History} from './helpers/voice-script-history-expected-bootstrap.mjs';
 Error.stackTraceLimit=0;
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='5b11e63f178b4ff81c4546462a8cb3ddcdc99fb5',rawDesign=fs.readFileSync(new URL('./fixtures/vault-customer-copy-reviewed.json',import.meta.url));
@@ -118,7 +119,7 @@ for(const locale of ['vi','en','zh']){
  });
 }
 test('nine prior OCR/PDF/Image routes remain whole physical HTML/title/context identical to delivered BASE',()=>{
- for(const route of ['/documents/ocr','/documents/pdf-ocr','/documents/pdf-ocr-to-word','/documents/pdf-to-images','/documents/pdf-to-word','/documents/compress','/image/edit','/image/history','/image/resize'])for(const locale of ['vi','en','zh']){const now=render(actual,locale,{},route),old=render(before,locale,{},route);assert.equal(now.html,old.html,route+'/'+locale);assert.equal(now.title,old.title);assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));}
+ for(const route of ['/documents/ocr','/documents/pdf-ocr','/documents/pdf-ocr-to-word','/documents/pdf-to-images','/documents/pdf-to-word','/documents/compress','/image/edit','/image/history','/image/resize'])for(const locale of ['vi','en','zh']){const now=render(actual,locale,{},route),old=render(before,locale,{},route);assert.equal(now.html,old.html,route+'/'+locale);assert.equal(now.title,old.title);assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));}
 });
 test('render-only Vault flows complete behind the existing throwing network guard without any action submission',()=>{
  for(const locale of ['vi','en','zh'])for(const assetVaultReadState of ['loading','failed','ready'])assert.doesNotThrow(()=>render(actual,locale,{assetVaultReadState}));

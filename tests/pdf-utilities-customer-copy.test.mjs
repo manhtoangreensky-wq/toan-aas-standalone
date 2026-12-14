@@ -8,6 +8,7 @@ import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {imageEditCustomerHistoricalSource} from "./helpers/image-edit-customer-copy-snapshot.mjs";
 import {documentConvertCustomerHistoricalSource} from "./helpers/document-convert-customer-copy-snapshot.mjs";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const BASE="513557a9ece0f8fe049884868dc5fb3a1ac2339c",hash=x=>createHash("sha256").update(x).digest("hex"),count=(s,p)=>s.split(p).length-1;
 const fixtureRaw=fs.readFileSync(path.join(ROOT,"tests/fixtures/pdf-utilities-customer-copy-reviewed.json"));
@@ -113,7 +114,7 @@ for(const locale of ["vi","en","zh"]){
         assert.equal(count(now.attributes,a),1);assert.equal(count(old.attributes,b),1);
         assert.equal(now.attributes.replace(a,"DECLARED_CONFIRM"),old.attributes.replace(b,"DECLARED_CONFIRM"));
       }else assert.equal(now.attributes,old.attributes);
-      assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));
+      assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));
       const cards=now.qa.renderDocumentOperationCards([],now.context);
       assert.equal(cards,old.qa.renderDocumentOperationCards([],old.context),"Shared history-card renderer unchanged");
     }
@@ -123,7 +124,7 @@ test("physical source scope is exact and no unrelated routes/catalog bytes chang
   assert.equal(phases.length,4);assert.deepEqual(sourceDigests(restored),sourceDigests(baseline));
   for(const route of ["/documents/split","/documents/merge","/image/resize","/image/history"])for(const locale of ["vi","en","zh"]){
     const now=result(actual,locale,route),old=result(before,locale,route);
-    assert.equal(now.html,old.html);assert.equal(now.title,old.title);assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));
+    assert.equal(now.html,old.html);assert.equal(now.title,old.title);assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));
   }
 });
 test("new messages initialize before catalog freeze with equal keysets and immutable dictionaries",()=>{

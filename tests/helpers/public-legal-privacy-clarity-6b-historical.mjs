@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { shellMetadataNaturalCopy6c1HistoricalSource } from "./shell-metadata-natural-copy-6c1-historical.mjs";
 import { applyWorkspaceDraftResumeCopyHistorical } from "./workspace-draft-resume-copy-historical.mjs";
+import { applyVoiceScriptHistoryHistorical } from "./voice-script-history-historical.mjs";
 
 const FAILURE_IDENTITY = "Unreviewed public legal/privacy clarity 6b history";
 const EXPECTED_FIXTURE_SHA256 = "2d620e2f22ffdd8287c541c85cf91cbec2c399219173a2bc2754a284cf3acfd7";
@@ -201,6 +202,7 @@ export function publicLegalPrivacyClarity6bHistoricalSource(source, file) {
   if (source.length === 0) return source;
   const op = OPERATIONS.get(file);
   if (!op) return source;
+  source = applyVoiceScriptHistoryHistorical(source, file);
   source = applyWorkspaceDraftResumeCopyHistorical(source, file);
   source = shellMetadataNaturalCopy6c1HistoricalSource(source, file);
 

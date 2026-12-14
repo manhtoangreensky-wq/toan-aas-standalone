@@ -8,6 +8,7 @@ import {fileURLToPath} from "node:url";
 import {webcrypto} from "node:crypto";
 import {customerNaturalHistoricalSnapshot} from "./helpers/customer-natural-followup-historical.mjs";
 import {publicLegalPrivacyClarity6bHistoricalSource} from "./helpers/public-legal-privacy-clarity-6b-historical.mjs";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 
 // Catches leaked implementation wording while preserving the actual controls,
 // authored text, input rules and machine values in the document preparation UI.
@@ -103,7 +104,7 @@ for (const locale of ["vi","en","zh"]) {
     test(`${locale}/${name}: real page uses natural wording without changing customer content or controls`, () => {
       const nowApp=runtime(locale,route), oldApp=runtime(locale,route,historical);
       const now=nowApp.render(raw), old=oldApp.render(structuredClone(raw));
-      assert.deepEqual(now.context,old.context);
+      assert.deepEqual(now.context,withExpectedC04History(old.context));
       assert.deepEqual(controls(now.html),controls(old.html),"Form identities, values, routes and permissions stay exact");
       const customer=escape(CUSTOMER), fixed=now.html.split(customer).join("CUSTOMER");
       assertNatural(plain(fixed)+" "+[...fixed.matchAll(/\b(?:placeholder|aria-label|title|data-portal-confirm)="([^"]*)"/g)].map(m=>m[1]).join(" "),locale);

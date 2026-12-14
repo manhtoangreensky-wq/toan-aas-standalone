@@ -6,6 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { applyVoiceVaultDuplicateDestinationHistorical } from "./helpers/voice-vault-duplicate-destination-historical.mjs";
+import { applyVoiceScriptHistoryHistorical } from "./helpers/voice-script-history-historical.mjs";
 import {
   APPLICATION_PROPOSAL_SHA256, BASE_SHA, FAIL, FILE_PINS, FIXTURE_FILE, FIXTURE_SHA256,
   RECORDS, SCHEMA_VERSION, SPEC_ID, applyWorkspaceDraftResumeCopyHistorical,
@@ -77,7 +78,7 @@ test("git BASE forward 7 records reaches physical integration.js & portal-i18n.j
     assert.throws(() => assertPhysicalCandidate(baseRaw, pin, candidateLf));
     assert.throws(() => assertPhysicalCandidate(baseLf, pin, candidateLf));
 
-    const curRaw = fs.readFileSync(path.join(ROOT, pin.file), "utf8");
+    const curRaw = applyVoiceScriptHistoryHistorical(fs.readFileSync(path.join(ROOT, pin.file), "utf8"), pin.file);
     const peeledRaw = applyVoiceVaultDuplicateDestinationHistorical(curRaw, pin.file);
     if (pin.file === I18N_FILE) assert.strictEqual(peeledRaw, curRaw);
     assertPhysicalCandidate(peeledRaw, pin, candidateLf);

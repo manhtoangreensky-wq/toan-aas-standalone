@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageMetaRenderer, pageMetaSources } from './helpers/chat-page-meta-runtime.mjs';
+import { withExpectedC04History } from './helpers/voice-script-history-expected-bootstrap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGINAL_BASE = 'bf23f517bf8010f868a49b5581174c6be7c9ec68';
@@ -33,7 +34,7 @@ function getQas() {
   return qasPromise;
 }
 
-test('non-customer, invalid-detail, and missing-path inputs match original BASE exactly and omit customer keys', async () => {
+test('non-customer, invalid-detail, and missing-path inputs match original BASE plus expected C04 history and omit customer keys', async () => {
   const { currentQa, baseQa } = await getQas();
   const cases = [
     ['image-composer', { path: '/image/prompt-composer' }],
@@ -55,7 +56,7 @@ test('non-customer, invalid-detail, and missing-path inputs match original BASE 
     for (const [variant, raw] of [['clean', structuredClone(baseRaw)], ['injected', injected]]) {
       const rawSnap = structuredClone(raw);
       const actual = currentQa.normalizeBootstrap(raw);
-      const expected = baseQa.normalizeBootstrap(structuredClone(raw));
+      const expected = withExpectedC04History(baseQa.normalizeBootstrap(structuredClone(raw)));
       assert.deepStrictEqual(raw, rawSnap, `${label} (${variant}) mutated input`);
       for (const key of CUSTOMER_KEYS) {
         assert.equal(Object.hasOwn(actual, key), false, `${label} (${variant}) leaked own key ${key}`);
@@ -116,4 +117,73 @@ test('valid admin customer list and detail routes retain scoped fields without m
   assert.equal(outDetailQuery.adminCustomerDirectory, null);
   assert.equal(outDetailQuery.adminCustomerCreateOpen, false);
   assert.equal(outDetailQuery.adminCustomerSafetyModal, null);
+});
+
+test('history expected schema guard adds fresh empty voiceScriptHistory after voiceCueSheet and fails closed', () => {
+  const beforeRef = Object.freeze({ route: '/dashboard' });
+  const cueRef = Object.freeze({ state: 'idle', items: Object.freeze([]) });
+  const afterRef = Object.freeze({ enabled: true });
+  const previous = Object.freeze({
+    path: '/dashboard',
+    beforeRef,
+    voiceCueSheet: cueRef,
+    afterRef,
+  });
+  const prevJson = JSON.stringify(previous);
+  const prevKeys = Object.keys(previous);
+
+  const first = withExpectedC04History(previous);
+  const second = withExpectedC04History(previous);
+
+  assert.notEqual(first, previous);
+  assert.notEqual(second, previous);
+  assert.notEqual(first, second);
+  assert.deepStrictEqual(Object.keys(first), ['path', 'beforeRef', 'voiceCueSheet', 'voiceScriptHistory', 'afterRef']);
+  for (const key of prevKeys) {
+    assert.equal(first[key], previous[key]);
+  }
+  assert.deepStrictEqual(Object.keys(first.voiceScriptHistory), [
+    'vaultId',
+    'scriptId',
+    'vaultRevision',
+    'scriptRevision',
+    'state',
+    'versions',
+    'offset',
+  ]);
+  assert.deepStrictEqual(first.voiceScriptHistory, {
+    vaultId: '',
+    scriptId: '',
+    vaultRevision: 0,
+    scriptRevision: 0,
+    state: 'idle',
+    versions: [],
+    offset: 0,
+  });
+  assert.notEqual(first.voiceScriptHistory, second.voiceScriptHistory);
+  assert.notEqual(first.voiceScriptHistory.versions, second.voiceScriptHistory.versions);
+  assert.equal(JSON.stringify(previous), prevJson);
+  assert.equal(Object.hasOwn(previous, 'voiceScriptHistory'), false);
+
+  for (const invalid of [
+    null,
+    undefined,
+    [],
+    { path: '/dashboard' },
+    { voiceCueSheet: cueRef, voiceScriptHistory: null },
+    {
+      voiceCueSheet: cueRef,
+      voiceScriptHistory: {
+        vaultId: '',
+        scriptId: '',
+        vaultRevision: 0,
+        scriptRevision: 0,
+        state: 'idle',
+        versions: [],
+        offset: 0,
+      },
+    },
+  ]) {
+    assert.throws(() => withExpectedC04History(invalid), /C04_HISTORY_EXPECTED_BOOTSTRAP_/);
+  }
 });

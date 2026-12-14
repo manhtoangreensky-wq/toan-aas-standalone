@@ -8366,6 +8366,52 @@
       error: typeof source.error === "string" ? source.error.slice(0, 500) : ""
     };
   }
+  function validVoiceHistoryRevision(value) {
+    if (typeof value === "number") return Number.isSafeInteger(value) && value > 0 ? value : 0;
+    const text = typeof value === "string" ? value.trim() : "";
+    return /^\d+$/.test(text) && Number.isSafeInteger(Number(text)) && Number(text) > 0 ? Number(text) : 0;
+  }
+
+  function normalizeVoiceScriptHistory(raw) {
+    const empty = { vaultId: "", scriptId: "", vaultRevision: 0, scriptRevision: 0, state: "idle", versions: [], offset: 0 };
+    const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+    if (!source) return empty;
+    const state = ["idle", "loading", "ready", "failed"].includes(String(source.state || "")) ? String(source.state) : "idle";
+    const vaultId = validVoiceVaultId(source.vaultId) ? String(source.vaultId) : "";
+    const scriptId = validVoiceVaultId(source.scriptId) ? String(source.scriptId) : "";
+    const vaultRevision = validVoiceHistoryRevision(source.vaultRevision);
+    const scriptRevision = validVoiceHistoryRevision(source.scriptRevision);
+    if (state === "idle" || !vaultId || !scriptId || !vaultRevision || !scriptRevision) return empty;
+    const seen = new Set();
+    const versions = state === "ready" && Array.isArray(source.versions)
+      ? source.versions.reduce((acc, item) => {
+          if (acc.length >= 100 || !item || typeof item !== "object" || Array.isArray(item)) return acc;
+          const revision = validVoiceHistoryRevision(item.revision);
+          if (!revision || seen.has(revision)) return acc;
+          seen.add(revision);
+          const rawMetrics = item.metrics && typeof item.metrics === "object" && !Array.isArray(item.metrics) ? item.metrics : {};
+          const metrics = {
+            words: Number.isFinite(Number(rawMetrics.words)) && Number(rawMetrics.words) >= 0 ? Number(rawMetrics.words) : 0,
+            estimated_seconds: Number.isFinite(Number(rawMetrics.estimated_seconds)) && Number(rawMetrics.estimated_seconds) >= 0 ? Number(rawMetrics.estimated_seconds) : 0
+          };
+          if (Number.isFinite(Number(rawMetrics.sentences)) && Number(rawMetrics.sentences) >= 0) metrics.sentences = Number(rawMetrics.sentences);
+          if (Number.isFinite(Number(rawMetrics.pace_wpm)) && Number(rawMetrics.pace_wpm) > 0) metrics.pace_wpm = Number(rawMetrics.pace_wpm);
+          acc.push({
+            revision,
+            title: typeof item.title === "string" ? item.title.slice(0, 300) : "",
+            script_kind: typeof item.script_kind === "string" ? item.script_kind.slice(0, 64) : "narration",
+            state: ["active", "archived"].includes(String(item.state || "")) ? String(item.state) : "active",
+            script_excerpt: typeof item.script_excerpt === "string" ? item.script_excerpt.slice(0, 360) : "",
+            metrics,
+            created_at: typeof item.created_at === "string" ? item.created_at.slice(0, 64) : ""
+          });
+          return acc;
+        }, [])
+      : [];
+    const offset = state === "ready" && Number(source.offset) === 50 && versions.length > 50 ? 50 : 0;
+    return { vaultId, scriptId, vaultRevision, scriptRevision, state, versions, offset };
+  }
+
   function normalizeBootstrap(raw) {
     const source = raw && typeof raw === "object" ? raw : {};
     const session = source.session && typeof source.session === "object" ? source.session : {};
@@ -8955,6 +9001,7 @@
       voiceStudioEvents: Array.isArray(source.voiceStudioEvents) ? source.voiceStudioEvents.slice(0, 50) : [],
       voiceStudioPolicy: source.voiceStudioPolicy && typeof source.voiceStudioPolicy === "object" ? source.voiceStudioPolicy : {},
       voiceCueSheet: source.voiceCueSheet && typeof source.voiceCueSheet === "object" ? source.voiceCueSheet : {},
+      voiceScriptHistory: normalizeVoiceScriptHistory(source.voiceScriptHistory),
       voiceStudioFilter: {
         q: source.voiceStudioFilter && typeof source.voiceStudioFilter.q === "string" ? source.voiceStudioFilter.q.replace(/\s+/g, " ").trim().slice(0, 100) : "",
         tag: source.voiceStudioFilter && typeof source.voiceStudioFilter.tag === "string" ? source.voiceStudioFilter.tag.replace(/\s+/g, " ").trim().slice(0, 48) : "",
@@ -19039,6 +19086,111 @@ function renderAutoPostHub(page, context) {
     const timing = (value) => Number.isFinite(Number(value)) ? `${Number(value).toFixed(2)}s` : "—";
     return `<section class="portal-voice-cue-sheet"><div class="portal-card-header"><div><span class="portal-section-kicker">${safeText(t("cue.title", ""))}</span><h4>${safeText(t("cue.title", ""))}</h4><p>${safeText(t("cue.description", ""))}</p></div>${badge("read_only")}</div><div class="portal-voice-cue-metrics"><span>${safeText(String(metrics.words || 0))} ${safeText(t("cue.words", ""))}</span><span>${safeText(String(metrics.sentences || 0))} ${safeText(t("cue.sentences", ""))}</span><span>~${safeText(String(metrics.estimated_seconds || 0))} ${safeText(t("cue.seconds", ""))}</span><span>${safeText(String(metrics.pace_wpm || "—"))} ${safeText(t("cue.pace", ""))}</span></div>${entries.length ? `<ol>${entries.map((item) => `<li><span>${safeText(String(item.index || "•"))}</span><time>${safeText(timing(item.start_seconds))}–${safeText(timing(item.end_seconds))}</time><p>${safeText(String(item.text || ""))}</p><small>${safeText(String(item.word_count || 0))} ${safeText(t("cue.words", ""))}</small></li>`).join("")}</ol>` : `<p class="portal-form-note">${safeText(t("cue.empty", ""))}</p>`}</section>`;
   }
+  function renderVoiceScriptHistorySlotInner(script, vault, context, route) {
+    const scriptId = String(script && script.id || ""), vaultId = String(vault && vault.id || ""),
+      vaultRevision = String(vault && vault.revision || ""), scriptRevision = String(script && script.revision || ""), t = voiceStudioText,
+      canView = Boolean(context && context.capabilities && context.capabilities["voice-studio-view"] === true),
+      active = String(script && script.state || "active") === "active", vaultActive = String(vault && vault.state || "active") === "active",
+      consentRevoked = String(vault && vault.vault_kind || "") === "consented_reference" && String(vault && vault.consent_status || "") === "revoked",
+      canRestoreVersion = Boolean(context && context.capabilities && context.capabilities["voice-script-restore-version"] === true && active && vaultActive && !consentRevoked),
+      history = context && context.voiceScriptHistory && typeof context.voiceScriptHistory === "object" ? context.voiceScriptHistory : {};
+    const isSelected = Boolean(
+      history.state && history.state !== "idle"
+      && String(history.vaultId || "") === vaultId
+      && String(history.scriptId || "") === scriptId
+      && Number(history.vaultRevision) === Number(vault && vault.revision)
+      && Number(history.scriptRevision) === Number(script && script.revision)
+    );
+    const attrs = `data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(vaultId)}" data-voice-vault-revision="${safeText(vaultRevision)}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(scriptRevision)}"`;
+    if (!isSelected) {
+      return `<div class="portal-voice-script-history-actions"><button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-history" ${attrs}${canView ? "" : " disabled"}>${safeText(t("script.history.view", "Xem các phiên bản"))}</button></div>`;
+    }
+    const regionLabel = safeText(t("script.history.region", "Các phiên bản đã lưu")), heading = `<strong>${safeText(t("detail.sections.history", "Lịch sử phiên bản"))}</strong>`;
+    if (history.state === "loading") {
+      return `<section class="portal-voice-script-history" aria-label="${regionLabel}" aria-busy="true">${heading}<p class="portal-form-note" role="status">${safeText(t("script.history.loading", "Đang tải các phiên bản…"))}</p></section>`;
+    }
+    if (history.state === "failed") {
+      return `<section class="portal-voice-script-history" aria-label="${regionLabel}">${heading}<p class="portal-form-note" role="status">${safeText(t("script.history.failed", "Chưa tải được các phiên bản. Hãy thử lại."))}</p><div class="portal-inline-actions"><button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-history" ${attrs}${canView ? "" : " disabled"}>${safeText(t("script.history.retry", "Thử lại"))}</button></div></section>`;
+    }
+    const versions = Array.isArray(history.versions) ? history.versions : [];
+    if (!versions.length) {
+      return `<section class="portal-voice-script-history" aria-label="${regionLabel}">${heading}<p class="portal-form-note">${safeText(t("script.history.empty", "Chưa có phiên bản đã lưu."))}</p></section>`;
+    }
+    const total = versions.length, offset = Number(history.offset) === 50 && total > 50 ? 50 : 0, pageVersions = versions.slice(offset, offset + 50);
+    const rangeText = safeText(t("script.history.range", `${offset + 1}–${offset + pageVersions.length} trong ${total} phiên bản`, { start: offset + 1, end: offset + pageVersions.length, total }));
+    const paging = total > 50
+      ? `<div class="portal-inline-actions"><button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-history-page" ${attrs} data-voice-script-history-offset="0"${offset === 0 ? " disabled" : ""}>${safeText(t("script.history.previous", "Trước"))}</button><button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-history-page" ${attrs} data-voice-script-history-offset="50"${offset >= 50 ? " disabled" : ""}>${safeText(t("script.history.next", "Sau"))}</button></div>`
+      : "";
+    const rows = pageVersions.map((version) => {
+      const rev = String(version.revision), isCurrent = Number(version.revision) === Number(script.revision),
+        title = safeText(String(version.title || t("script.field.title", ""))), kind = safeText(voiceStudioScriptKindLabel(version.script_kind)),
+        stateLabel = safeText(version.state === "archived" ? t("detail.status.archived", "") : t("detail.status.active", "")),
+        excerpt = version.script_excerpt ? `<p class="portal-form-note">${safeText(String(version.script_excerpt))}</p>` : "",
+        words = safeText(String(version.metrics && version.metrics.words || 0)), seconds = safeText(String(version.metrics && version.metrics.estimated_seconds || 0));
+      const actionMarkup = isCurrent
+        ? `<em>${safeText(t("detail.status.active", ""))}</em>`
+        : `<button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-restore-version" ${attrs} data-voice-script-version="${safeText(rev)}" data-portal-confirm="${safeText(t("script.confirm.restoreVersion", ""))}"${canRestoreVersion ? "" : " disabled"}>${safeText(t("script.action.restoreVersion", ""))} v${safeText(rev)}</button>`;
+      return `<div><span>v${safeText(rev)} · ${title} · ${kind} · ${stateLabel} · ${words} ${safeText(t("cue.words", ""))} · ~${seconds} ${safeText(t("cue.seconds", ""))} · ${safeText(String(version.created_at || "—"))}</span>${excerpt}${actionMarkup}</div>`;
+    }).join("");
+    return `<section class="portal-voice-script-history" aria-label="${regionLabel}">${heading}<p class="portal-form-note">${rangeText}</p>${rows}${paging}</section>`;
+  }
+  function renderVoiceScriptHistorySlot(script, vault, context, route) {
+    const scriptId = String(script && script.id || ""), vaultId = String(vault && vault.id || "");
+    return `<div class="portal-voice-script-history-slot" data-voice-script-history-slot="${safeText(scriptId)}" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(vaultId)}" data-voice-script-id="${safeText(scriptId)}">${renderVoiceScriptHistorySlotInner(script, vault, context, route)}</div>`;
+  }
+  function refreshVoiceScriptHistory(nextHistory) {
+    const normalized = normalizeVoiceScriptHistory(nextHistory);
+    if (nextHistory && typeof nextHistory === "object" && nextHistory.state && nextHistory.state !== "idle" && normalized.state === "idle") return false;
+    const rawPortal = window.__TOAN_AAS_PORTAL__ && typeof window.__TOAN_AAS_PORTAL__ === "object" ? window.__TOAN_AAS_PORTAL__ : {};
+    if (normalized.state === "idle") window.__TOAN_AAS_PORTAL__ = { ...rawPortal, voiceScriptHistory: normalized };
+    const context = getBootstrap(), rawWindowPath = typeof window !== "undefined" && window.location && typeof window.location.pathname === "string" ? window.location.pathname : "",
+      actualPath = rawWindowPath ? normalizePath(rawWindowPath) : "", contextPath = context && typeof context.path === "string" && context.path ? normalizePath(context.path) : "",
+      page = actualPath ? resolvePage(actualPath) : { path: "", routePath: "", recordId: "" }, detail = context.voiceVaultDetail && typeof context.voiceVaultDetail === "object" ? context.voiceVaultDetail : {},
+      vault = detail.vault && typeof detail.vault === "object" && validVoiceVaultId(detail.vault.id) && String(detail.vault.id) === String(page.recordId || "") ? detail.vault : null,
+      canView = Boolean(context.capabilities && context.capabilities["voice-studio-view"] === true), route = page.routePath || page.path || actualPath,
+      expectedVaultRoute = vault ? `/voice-studio/${encodeURIComponent(String(vault.id))}` : "";
+    const isCurrentDetail = Boolean(
+      vault && canView && context.voiceStudioEnabled === true
+      && context.session && context.session.authenticated === true
+      && actualPath === expectedVaultRoute && normalizePath(route) === expectedVaultRoute
+      && (!contextPath || contextPath === expectedVaultRoute)
+    );
+    if (normalized.state !== "idle") {
+      if (!isCurrentDetail || normalized.vaultId !== String(vault.id) || normalized.vaultRevision !== Number(vault.revision)) return false;
+      const scriptsList = Array.isArray(detail.scripts) ? detail.scripts : [], selected = scriptsList.find((item) => item && validVoiceVaultId(item.id) && String(item.id) === normalized.scriptId);
+      if (!selected || (selected.vault_id != null && String(selected.vault_id) !== String(vault.id)) || Number(selected.revision) !== normalized.scriptRevision) return false;
+      window.__TOAN_AAS_PORTAL__ = { ...rawPortal, voiceScriptHistory: normalized };
+    }
+    const updatedContext = normalized.state === "idle" ? context : getBootstrap(), main = typeof document !== "undefined" ? document.querySelector("[data-portal-main]") : null;
+    if (!main || !isCurrentDetail) return normalized.state === "idle";
+    const scripts = Array.isArray(detail.scripts) ? detail.scripts.filter((item) => item && validVoiceVaultId(item.id)).slice(0, 250) : [], scriptsById = new Map(scripts.map((item) => [String(item.id), item]));
+    let updated = false;
+    main.querySelectorAll("[data-voice-script-history-slot]").forEach((slot) => {
+      const slotRoute = normalizePath(slot.getAttribute("data-portal-route") || ""), slotVaultId = String(slot.getAttribute("data-voice-vault-id") || ""),
+        slotScriptId = String(slot.getAttribute("data-voice-script-id") || "");
+      if (slotRoute !== actualPath || slotVaultId !== String(vault.id) || slot.getAttribute("data-voice-script-history-slot") !== slotScriptId) return;
+      const script = scriptsById.get(slotScriptId);
+      if (!script) return;
+      const nextMarkup = renderVoiceScriptHistorySlotInner(script, vault, updatedContext, route), template = document.createElement("template");
+      template.innerHTML = nextMarkup;
+      if (slot.innerHTML === template.innerHTML) return;
+      const activeEl = document.activeElement, slotHadFocus = Boolean(activeEl && slot.contains(activeEl)),
+        focusedAction = slotHadFocus ? (activeEl.getAttribute("data-portal-action") || "") : "",
+        rawOffset = slotHadFocus ? (activeEl.getAttribute("data-voice-script-history-offset") || "") : "", focusedOffset = rawOffset === "0" || rawOffset === "50" ? rawOffset : "";
+      slot.innerHTML = nextMarkup;
+      updated = true;
+      if (slotHadFocus) {
+        const target = focusedAction === "voice-script-history-page" && focusedOffset
+          ? (slot.querySelector(`button[data-portal-action="voice-script-history-page"][data-voice-script-history-offset="${focusedOffset}"]:not([disabled])`)
+            || slot.querySelector('button[data-portal-action="voice-script-history-page"]:not([disabled])'))
+          : (slot.querySelector('button[data-portal-action="voice-script-history"]:not([disabled])') || slot.querySelector("button:not([disabled])"));
+        if (target && typeof target.focus === "function") {
+          try { target.focus({ preventScroll: true }); } catch (_) {}
+        }
+      }
+    });
+    return updated || normalized.state === "idle";
+  }
   function renderVoiceScriptCard(script, vault, context, route) {
     const scriptId = String(script.id || "");
     const active = String(script.state || "active") === "active";
@@ -19050,13 +19202,12 @@ function renderAutoPostHub(page, context) {
     const canDuplicate = Boolean(context.capabilities && context.capabilities["voice-script-duplicate"] === true && active && vaultActive && !consentRevoked);
     const canRestoreVersion = Boolean(context.capabilities && context.capabilities["voice-script-restore-version"] === true && active && vaultActive && !consentRevoked);
     const canCueSheet = Boolean(context.capabilities && context.capabilities["voice-script-cue-sheet"] === true && active && vaultActive && !consentRevoked);
-    const scriptVersions = Array.isArray(script.versions) ? script.versions.filter((item) => item && Number.isInteger(Number(item.revision))).slice(0, 50) : [];
     const policy = script.policy && typeof script.policy === "object" ? script.policy : {};
     const t = voiceStudioText;
     const stateAction = active
       ? `<button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-archive" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(String(vault.id))}" data-voice-vault-revision="${safeText(String(vault.revision))}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(String(script.revision))}" data-portal-confirm="${safeText(t("script.confirm.archive", ""))}"${canArchive ? "" : " disabled"}>${safeText(t("script.action.archive", ""))}</button>`
       : `<button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-restore" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(String(vault.id))}" data-voice-vault-revision="${safeText(String(vault.revision))}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(String(script.revision))}"${canRestore ? "" : " disabled"}>${safeText(t("script.action.restore", ""))}</button>`;
-    const versionMarkup = scriptVersions.length ? `<div class="portal-voice-script-history"><strong>${safeText(t("detail.sections.history", ""))}</strong>${scriptVersions.map((version) => `<div><span>v${safeText(String(version.revision))} · ${safeText(String(version.created_at || "—"))}</span>${Number(version.revision) === Number(script.revision) ? `<em>${safeText(t("detail.status.active", ""))}</em>` : `<button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-restore-version" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(String(vault.id))}" data-voice-vault-revision="${safeText(String(vault.revision))}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(String(script.revision))}" data-voice-script-version="${safeText(String(version.revision))}" data-portal-confirm="${safeText(t("script.confirm.restoreVersion", ""))}"${canRestoreVersion ? "" : " disabled"}>${safeText(t("script.action.restoreVersion", ""))} v${safeText(String(version.revision))}</button>`}</div>`).join("")}</div>` : "";
+    const versionMarkup = renderVoiceScriptHistorySlot(script, vault, context, route);
     const guard = policy.status === "guarded" ? `<div class="portal-notice portal-notice--warning"><span class="portal-notice-icon" aria-hidden="true">!</span><div><strong>${safeText(t("script.guard.title", ""))}</strong><p>${safeText(t("script.guard.description", ""))}</p></div></div>` : "";
     return `<article class="portal-voice-script-card"><div class="portal-card-header"><div><span class="portal-section-kicker">${safeText(voiceStudioScriptKindLabel(script.script_kind))} · ${safeText(voiceStudioScriptSourceLabel(script.source_kind))}</span><h3 class="portal-card-title">${safeText(String(script.title || t("script.field.title", "")))}</h3><p class="portal-card-subtitle">${safeText(String(script.script_excerpt || ""))}</p></div>${badge(active ? "ready" : "read_only")}</div><div class="portal-voice-script-meta"><span>${safeText(String(script.language || "vi"))}</span><span>${safeText(String(script.metrics && script.metrics.words || 0))} ${safeText(t("cue.words", ""))}</span><span>~${safeText(String(script.metrics && script.metrics.estimated_seconds || 0))} ${safeText(t("cue.seconds", ""))}</span><span>v${safeText(String(script.revision || 1))}</span></div>${renderVoiceStudioTags(script.tags)}${guard}<div class="portal-inline-actions"><button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-cue-sheet" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(String(vault.id))}" data-voice-vault-revision="${safeText(String(vault.revision))}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(String(script.revision))}"${canCueSheet ? "" : " disabled"}>${safeText(t("script.action.cue", ""))}</button>${stateAction}<button class="portal-button portal-button--quiet" type="button" data-portal-action="voice-script-duplicate" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(String(vault.id))}" data-voice-vault-revision="${safeText(String(vault.revision))}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(String(script.revision))}"${canDuplicate ? "" : " disabled"}>${safeText(t("script.action.duplicate", ""))}</button></div><form class="portal-form portal-voice-script-form" data-portal-form data-portal-action="voice-script-update" data-portal-route="${safeText(route)}" data-voice-vault-id="${safeText(String(vault.id))}" data-voice-vault-revision="${safeText(String(vault.revision))}" data-voice-script-id="${safeText(scriptId)}" data-voice-script-revision="${safeText(String(script.revision))}" novalidate>${renderFields(voiceStudioScriptFields(), canUpdate, context, voiceStudioScriptValues(script), "voice-script-" + scriptId)}<div class="portal-form-footer"><span class="portal-form-note">${safeText(t("script.form.note", ""))}</span><button class="portal-button portal-button--primary" type="submit"${canUpdate ? "" : " disabled"}>${safeText(t("script.action.save", ""))}</button></div></form>${renderVoiceCueSheet(context.voiceCueSheet, scriptId)}${versionMarkup}</article>`;
   }
@@ -41418,6 +41569,11 @@ function renderAutoPostHub(page, context) {
         __imagePromptComposerSelectedVariantIndex: source.getAttribute("data-image-prompt-variant-index") || ""
       });
     }
+    if (action === "voice-script-history-page") {
+      Object.assign(fields, {
+        __voiceScriptHistoryOffset: source.getAttribute("data-voice-script-history-offset") || ""
+      });
+    }
     const event = new CustomEvent(ACTION_EVENT, {
       detail: Object.freeze({ action, route, fields, jobFilter: source.getAttribute("data-job-filter") || "", assetFilter: source.getAttribute("data-asset-filter") || "", ticketFilter: source.getAttribute("data-ticket-filter") || "", paymentId: source.getAttribute("data-payment-id") || "", workspaceDraftId: source.getAttribute("data-workspace-draft-id") || "", projectId: source.getAttribute("data-project-id") || "", studioDocumentId: source.getAttribute("data-studio-document-id") || "", studioDocumentRevision: source.getAttribute("data-studio-document-revision") || "", studioDocumentVersion: source.getAttribute("data-studio-document-version") || "", vaultAssetId: source.getAttribute("data-vault-asset-id") || "", memoryNoteId: source.getAttribute("data-memory-note-id") || "", memoryNoteRevision: source.getAttribute("data-memory-note-revision") || "", memoryNoteVersion: source.getAttribute("data-memory-note-version") || "", memoryReminderId: source.getAttribute("data-memory-reminder-id") || "", memoryReminderRevision: source.getAttribute("data-memory-reminder-revision") || "", memoryReminderVersion: source.getAttribute("data-memory-reminder-version") || "", promptTemplateId: source.getAttribute("data-prompt-template-id") || "", promptTemplateRevision: source.getAttribute("data-prompt-template-revision") || "", promptTemplateVersion: source.getAttribute("data-prompt-template-version") || "", mediaCollectionId: source.getAttribute("data-media-collection-id") || "", mediaCollectionRevision: source.getAttribute("data-media-collection-revision") || "", mediaCollectionVersion: source.getAttribute("data-media-collection-version") || "", mediaItemId: source.getAttribute("data-media-item-id") || "", contentBriefId: source.getAttribute("data-content-brief-id") || "", contentBriefRevision: source.getAttribute("data-content-brief-revision") || "", contentBriefVersion: source.getAttribute("data-content-brief-version") || "", contentVariantId: source.getAttribute("data-content-variant-id") || "", contentVariantRevision: source.getAttribute("data-content-variant-revision") || "", imageArtboardId: source.getAttribute("data-image-artboard-id") || "", imageArtboardRevision: source.getAttribute("data-image-artboard-revision") || "", imageArtboardVersion: source.getAttribute("data-image-artboard-version") || "", imageArtboardState: source.getAttribute("data-image-artboard-state") || "", imageDirectionId: source.getAttribute("data-image-direction-id") || "", imageDirectionRevision: source.getAttribute("data-image-direction-revision") || "", imageDirectionVersion: source.getAttribute("data-image-direction-version") || "", videoPlanId: source.getAttribute("data-video-plan-id") || "", videoPlanRevision: source.getAttribute("data-video-plan-revision") || "", videoPlanVersion: source.getAttribute("data-video-plan-version") || "", videoPlanState: source.getAttribute("data-video-plan-state") || "", videoSceneId: source.getAttribute("data-video-scene-id") || "", videoSceneRevision: source.getAttribute("data-video-scene-revision") || "", videoSceneVersion: source.getAttribute("data-video-scene-version") || "", videoSceneDirection: source.getAttribute("data-video-scene-direction") || "", subtitleProjectId: source.getAttribute("data-subtitle-project-id") || "", subtitleProjectRevision: source.getAttribute("data-subtitle-project-revision") || "", subtitleProjectVersion: source.getAttribute("data-subtitle-project-version") || "", subtitleProjectState: source.getAttribute("data-subtitle-project-state") || "", subtitleCueId: source.getAttribute("data-subtitle-cue-id") || "", subtitleCueRevision: source.getAttribute("data-subtitle-cue-revision") || "", subtitleCueVersion: source.getAttribute("data-subtitle-cue-version") || "", subtitleCueDirection: source.getAttribute("data-subtitle-cue-direction") || "", subtitleExportFormat: source.getAttribute("data-subtitle-export-format") || "", voiceVaultId: source.getAttribute("data-voice-vault-id") || "", voiceVaultRevision: source.getAttribute("data-voice-vault-revision") || "", voiceVaultVersion: source.getAttribute("data-voice-vault-version") || "", voiceScriptId: source.getAttribute("data-voice-script-id") || "", voiceScriptRevision: source.getAttribute("data-voice-script-revision") || "", voiceScriptVersion: source.getAttribute("data-voice-script-version") || "", supportCaseId: source.getAttribute("data-support-case-id") || "", supportCaseRevision: source.getAttribute("data-support-case-revision") || "", adminJobId: source.getAttribute("data-admin-job-id") || "", adminFeature: source.getAttribute("data-admin-feature") || "", adminFrozen: source.getAttribute("data-admin-frozen") || "", copyText: source.getAttribute("data-copy-text") || "", creativeMotionGuideChoice: source.getAttribute("data-creative-motion-guide-choice") || "", apiBase: context.apiBase || null }),
       bubbles: false,
@@ -44033,6 +44189,7 @@ function renderAutoPostHub(page, context) {
     clearAllTransientFormDrafts,
     restoreImageOperationContinuation,
     restoreWorkspaceDraft,
+    refreshVoiceScriptHistory,
     states: Object.freeze({ ...STATE_LABELS })
   });
 

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { applyVoiceVaultDuplicateDestinationHistorical } from "./voice-vault-duplicate-destination-historical.mjs";
-
+import { applyVoiceScriptHistoryHistorical } from "./voice-script-history-historical.mjs";
 export const SCHEMA_VERSION = "c12-resume-copy-history.v1";
 export const SPEC_ID = "STEP6-FINAL-LOCALE-AX/C12-RESUME-COPY";
 export const BASE_SHA = "d9675fdf93977195a7caecf765d4cec6de1c8975";
@@ -254,12 +254,12 @@ export function parsePinnedWorkspaceDraftResumeCopyFixture(raw) {
   }
   return RECORDS;
 }
-
 export function applyWorkspaceDraftResumeCopyHistorical(source, file) {
   if (typeof source !== "string") throw new TypeError(`${FAIL}: source must be a string`);
   if (typeof file !== "string") throw new TypeError(`${FAIL}: file must be a string`);
   const records = RECORDS_BY_FILE.get(file);
   if (!records || source.length === 0) return source;
+  source = applyVoiceScriptHistoryHistorical(source, file);
   source = applyVoiceVaultDuplicateDestinationHistorical(source, file);
 
   const hits = [];

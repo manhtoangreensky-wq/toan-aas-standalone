@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tests.helpers import voice_vault_duplicate_destination_historical as helper_mod
+from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical
 from tests.helpers.voice_vault_duplicate_destination_historical import (
     APPLICATION_PROPOSAL_SHA256,
     BASE_SHA,
@@ -102,7 +103,7 @@ def test_git_base_forward_physical_provenance_and_full_source_inverse() -> None:
         cursor = pos + len(rec["after"])
     assert _sha(expected_lf) == pin["candidate_source_lf_sha256"]
 
-    physical_raw = (ROOT / INT_FILE).read_bytes().decode("utf-8")
+    physical_raw = apply_voice_script_history_historical((ROOT / INT_FILE).read_bytes().decode("utf-8"), INT_FILE)
     physical_lf = physical_raw.replace("\r\n", "\n")
     assert physical_lf != base_lf and _sha(physical_lf) != pin["base_source_lf_sha256"]
     assert physical_lf == expected_lf and _sha(physical_lf) == pin["candidate_source_lf_sha256"]

@@ -5,6 +5,7 @@ import hashlib as _hashlib
 import json as _json
 from pathlib import Path as _Path
 from types import MappingProxyType as _MappingProxyType
+from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical as _apply_voice_script_history_historical
 
 from tests.helpers.voice_vault_duplicate_destination_historical import (
     apply_voice_vault_duplicate_destination_historical as _apply_voice_vault_duplicate_destination_historical,
@@ -250,6 +251,8 @@ def apply_workspace_draft_resume_copy_historical(source: str, file: str) -> str:
         raise TypeError(f"{FAIL}: file must be str")
     if file not in FILE_PINS or not source:
         return source
+    if type(source) is str and type(file) is str:
+        source = _apply_voice_script_history_historical(source, file)
     source = _apply_voice_vault_duplicate_destination_historical(source, file)
     records = _RECORDS_BY_FILE[file]
     matches: list[tuple[int, int, str]] = []

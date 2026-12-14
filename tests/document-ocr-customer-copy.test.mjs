@@ -6,6 +6,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
+import {withExpectedC04History} from "./helpers/voice-script-history-expected-bootstrap.mjs";
 Error.stackTraceLimit=0;
 const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),BASE="8ba0d0452f86dcc3d72e5087351134902eb4e659";
 const authorityRaw=fs.readFileSync(new URL("./fixtures/document-ocr-customer-copy-reviewed.json",import.meta.url));
@@ -74,7 +75,7 @@ for(const locale of ["vi","en","zh"])for(const cfg of design.configs){
  });
  test(locale+"/"+cfg.name+": strict flags/rights, source thresholds, draft default and retained controls remain BASE-equivalent",()=>{
   for(const settings of [{},{size:0},{view:false},{view:"true"},{enabled:false},{enabled:"true"},{run:false},{run:"true"},{refresh:false},{refresh:"true"}]){
-   const now=render(actual,locale,cfg,settings),old=render(before,locale,cfg,settings);assert.deepEqual(tags(now.html),tags(old.html));assert.equal(JSON.stringify(now.context),JSON.stringify(old.context));
+   const now=render(actual,locale,cfg,settings),old=render(before,locale,cfg,settings);assert.deepEqual(tags(now.html),tags(old.html));assert.equal(JSON.stringify(now.context),JSON.stringify(withExpectedC04History(old.context)));
    const allowed=(!Object.hasOwn(settings,"view")||settings.view===true)&&(!Object.hasOwn(settings,"enabled")||settings.enabled===true);
    if(!allowed){assert.ok(!now.html.includes("<form"));continue;}
    const submit=now.html.match(/<button\b[^>]*type="submit"[^>]*>/)?.[0];assert.ok(submit);
@@ -86,7 +87,7 @@ for(const locale of ["vi","en","zh"])for(const cfg of design.configs){
 }
 test("all previously accepted PDF conversion/edit/history/resize routes remain whole-HTML/title/context exact in every locale",()=>{
  for(const route of ["/documents/pdf-to-images","/documents/pdf-to-word","/documents/compress","/documents/image-to-pdf","/documents/split","/documents/merge","/image/edit","/image/history","/image/resize"])for(const locale of ["vi","en","zh"]){
-  const cfg={route,action:"document-operation-pdf-to-images",flag:"pdfToImagesEnabled"},a=render(actual,locale,cfg),b=render(before,locale,cfg);assert.equal(a.html,b.html);assert.equal(a.title,b.title);assert.equal(JSON.stringify(a.context),JSON.stringify(b.context));
+  const cfg={route,action:"document-operation-pdf-to-images",flag:"pdfToImagesEnabled"},a=render(actual,locale,cfg),b=render(before,locale,cfg);assert.equal(a.html,b.html);assert.equal(a.title,b.title);assert.equal(JSON.stringify(a.context),JSON.stringify(withExpectedC04History(b.context)));
  }
 });
 for(const cfg of design.configs)test(cfg.name+": completed/guarded history retains exact cards, downloads and operation-kind filtering in every locale",()=>{

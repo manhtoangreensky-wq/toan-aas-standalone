@@ -11,6 +11,7 @@ import {
   SCHEMA_VERSION, SPEC_ID, applyVoiceVaultDuplicateDestinationHistorical,
   parsePinnedVoiceVaultDuplicateDestinationFixture,
 } from "./helpers/voice-vault-duplicate-destination-historical.mjs";
+import { applyVoiceScriptHistoryHistorical } from "./helpers/voice-script-history-historical.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const HELPER_FILE = "tests/helpers/voice-vault-duplicate-destination-historical.mjs";
@@ -73,7 +74,7 @@ test("git BASE forward 3 records reaches physical integration.js before inverse;
   assert.throws(() => assertPhysicalCandidate(baseLf, FILE_PIN, candidateLf));
   assert.throws(() => assertPhysicalCandidate(`${candidateLf}\n/* stray */\n`, FILE_PIN, candidateLf));
 
-  const curRaw = fs.readFileSync(path.join(ROOT, FILE), "utf8");
+  const curRaw = applyVoiceScriptHistoryHistorical(fs.readFileSync(path.join(ROOT, FILE), "utf8"), FILE);
   assertPhysicalCandidate(curRaw, FILE_PIN, candidateLf);
 
   const revertedRaw = applyVoiceVaultDuplicateDestinationHistorical(curRaw, FILE);

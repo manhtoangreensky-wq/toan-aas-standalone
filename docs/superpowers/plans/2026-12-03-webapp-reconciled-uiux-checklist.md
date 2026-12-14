@@ -2,6 +2,25 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Hiện hành 14/12/2026 — lịch sử lời thoại đủ bằng chứng cục bộ
+
+Source d83a59d1/BASE563:278actual và194affected đã giữ;11native riêng
+(restore3/read3/paging3/currentnessVI1/rightsVI1),11PNGdecoded/Rootviewed.
+Hai obligation cuối đạt21/14checks,source24/QA12/Owner10names/cleanup
+giữ,0pageconsole/unexpected/hostblocked/restorePOSTbịcấm. Review độc lập
+delta cuối không P0/P1/P2 mới;đóng riêng nativeAC03/05/06rightsLOCAL,
+không đóng toànAC08/C04 hoặc goal. Spec14/12history và phiênTesterC04.
+PR892 đãdelivered runtime563 quaPR/main6/Webdeploy49152136828;không
+rerun pipeline. Dòng pendingPR892 bên dưới là lịch sử.
+
+- [x] C04 history: View/100clientpaging/errorretry/editor/locale/
+      keyboard/restore/currentness/archived-revoked bằng chứngLOCAL.
+- [ ] C04 history: tài liệu/metadata/provenance/PRCI6/main6/
+      Web-onlydeploy/runtime/signedUI theo từnggate.
+- [ ] C06preset và các mụcC01–C14 còn mở theoindexC14 hiện có;
+      không lặp probe đã đo hoặc kéo Bot/SubDub vào scope.
+- [ ] Motion7a→7b cuối,không mở trước các việc trọng tâm trên.
+
 ## Mốc hiện hành 13/12/2026
 
 Mốc tiếp14/12:PR892CI49133897939 đãterminalB45m14timeout/A29m59SUCCESS.

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {withExpectedC04History} from './helpers/voice-script-history-expected-bootstrap.mjs';
 
 // Missing-note provenance is independent of display text. Real customer notes
 // identical to a historical fallback must remain intact and safely escaped.
@@ -54,7 +55,7 @@ const controlTags=html=>[...html.matchAll(/<(?:a|button|input|form|select|textar
 for(const locale of ['vi','en','zh'])for(const scenario of cases)test(locale+'/'+scenario.name+': origin-aware note/category changes preserve every unrelated value and control',()=>{
  const raw={wallet:{balance_xu:0,total_spent_xu:0,is_vip:false,plan:{plan_name:'CUSTOMER_PLAN',plan_status:'CUSTOMER_STATUS'}},packageCatalog:{available:true,monthly:structuredClone(scenario.monthly),combos:structuredClone(scenario.combos||[])},pricingCatalog:{available:true,image_tiers:[],video_tiers:[],video_combos:[],public_sale_catalog:{available:true,approval_status:'owner_approved',catalog_version:'synthetic_origin_v1',items:[{code:'synthetic_origin',family:'service',label:'SYNTHETIC_LABEL',sale_price_xu:425}]}}};
  const before=structuredClone(raw),current=renderChild(locale,'/membership',raw),baseline=renderBase(locale,'/membership',structuredClone(raw));
- assert.deepEqual(raw,before);assert.equal(JSON.stringify(current.context),JSON.stringify(baseline.context));
+ assert.deepEqual(raw,before);assert.equal(JSON.stringify(current.context),JSON.stringify(withExpectedC04History(baseline.context)));
  assert.deepEqual(controlTags(current.html),controlTags(baseline.html));
  assert.equal(finiteMarkup(current.html),finiteMarkup(baseline.html),'every unrelated HTML byte stays unchanged');
  assert.ok(current.html.includes('CUSTOMER_PLAN')&&current.html.includes('CUSTOMER_STATUS')&&current.html.includes('0 Xu'));

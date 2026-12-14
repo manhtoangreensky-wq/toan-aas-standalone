@@ -1,5 +1,27 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Hiện hành 14/12/2026 — đối chiếu lịch sử lời thoại C04
+
+Nguồn gốc có thật `docs/migration/VOICE_STUDIO_CONTRACT.md`, nguyên văn:
+“Tạo, sửa, archive, restore, duplicate và restore-version cho script riêng tư;
+có tag, pace, chỉ dẫn thể hiện và ghi chú phát âm.”
+
+| Chức năng gốc | Hiện trạng nguồn d83a59d1 đã đo | Giới hạn |
+|---|---|---|
+| Lịch sử và khôi phục lời thoại riêng tư | Nút xem tải GET hiện hữu cho đúng lời thoại; khôi phục thật/readback/reload VI/EN/ZH đạt | Không đổi server, quyền, payload hay tạo âm thanh |
+| Xem đầy đủ lịch sử máy chủ cho phép | Giữ trần 100; chia 50/50 phía trình duyệt, không GET khi chuyển trang | Kiểm sức chứa dùng fixture100, không phải100 bản đã lưu thật |
+| Giữ phần đang soạn | Chỉ cập nhật vùng lịch sử; hai ô thật giữ DOM/nội dung/chọn chữ/cuộn qua loading/error/retry/paging | Không hứa giữ ô qua thao tác điều hướng hoặc đăng xuất có chủ ý |
+| Phiên riêng và trạng thái được phép | Đổi lời thoại/route/logout không nhận phản hồi cũ; archived/revoked có nút khôi phục bị khóa và0POSTkhôi phục | Một lượtVI cho thứ tự và một lượtVI cho quyền, không phải mọi tổ hợp |
+| Chữ cố định theo ngôn ngữ | VI/EN/ZH có xem/tải/lỗi/thử lại/phân trang/ARIA; nội dung khách giữ nguyên | Không coi dữ liệu giả tiếngAnh trong ảnh là chữ giao diện cần dịch |
+
+Tài liệu gốc mô tả khả năng khôi phục nhưng không chứng minh dữ liệu
+lịch sử đã được tải tới nút đó. Bản sửa này đóng đúng khoảng thiếu ở
+giao diện bằng tải khi bấm, không thêm sản phẩm hoặc dịch vụ âm thanh.
+278/194 kiểm nguồn và11 lượt trình duyệt đã có bằng chứng riêng,
+không cộng chồng các nhóm. Chưa phát hành ứng viên d83a59d1; signed
+production UI, toàn C04 và toàn goal vẫn mở. Không đo productionDB,
+không kết luận mã chết/thư viện thừa ngoài phạm vi này.
+
 ## Mốc 14/12/2026 — đối chiếu C04 chia thực thi kiểm thử
 
 Nguồngốc `docs/migration/VOICE_STUDIO_CONTRACT.md` vàcơchếsaochép nêu

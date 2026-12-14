@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 
 from tests.helpers.shell_metadata_6c1 import ROOT, BASE_SHA, load_source, parse_source, build_namespace, render
+from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical
 
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "shell-metadata-natural-copy-6c1.json"
 FIXTURE_SHA256 = "ab4dd258f1c26418d55e25992fb09fbdf102eea81cae4b5b636a1ed2ce6f13a8"
@@ -302,4 +303,4 @@ def test_portal_frozen_base_diff_and_new_vi_rejected_on_base() -> None:
     base_portal = subprocess.run(["git", "show", f"{BASE_SHA}:static/portal/portal.js"], cwd=ROOT, check=True, capture_output=True, text=True, encoding="utf-8").stdout
     assert _run_display_page_title(_extract_display_page_title(base_portal), [{"page": {"title": "Specific page"}, "context": {"title": "Không gian làm việc · TOAN AAS"}}]) == ["Không gian làm việc · TOAN AAS"]
     assert base_portal.count(OLD_SET_LINE) == 1 and NEW_SET_LINE not in base_portal and current_portal.count(NEW_SET_LINE) == 1 and OLD_SET_LINE not in current_portal
-    assert base_portal.replace(OLD_SET_LINE, NEW_SET_LINE, 1) == current_portal
+    assert base_portal.replace(OLD_SET_LINE, NEW_SET_LINE, 1) == apply_voice_script_history_historical(current_portal, "static/portal/portal.js")
