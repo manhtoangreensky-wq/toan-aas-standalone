@@ -172,5 +172,39 @@ comparator hữu ích, không phải 37 comparator cần sửa như giả địn
 Không cộng các ca bổ sung vào 278/194/11 native đã giữ; không chạy lại
 các nhóm đó chỉ vì đổi tài liệu hoặc HEAD. Chưa merge/deploy/LIVE.
 
+## Phụ lục CI lần ba — exact inverse tại bốn frozen-source comparator
+
+CI49204851219 trên c597 kết thúc thất bại tại legal6B group27=26P1F;
+Voiceform/Admin/offline/legal6A đã qua. Tệp legal6B có21danh tính,
+companionhistory6; không mô tả sai27/file. Ba omission sau đó được audit
+và đo RED riêng, không gọi là ba lỗi CI đã quan sát.
+
+Bốn phiếu độc lập, hai records mỗi phiếu, chỉ được sửa:
+
+1. tests/legal-privacy-clarity-6b.test.mjs: import existing JS inverse,
+   compose C04 trước shell inverse trong đúng curNorm ngoài renderLegal.
+2. tests/test_shell_metadata_natural_copy_6c1.py: import existing Python
+   inverse, chỉ RHS whole-source assertion; raw consumer/sentinels giữ.
+3. tests/voice-vault-duplicate-destination-history.test.mjs: import JS
+   inverse, chỉ curRaw intake của forward-provenance target.
+4. tests/test_voice_vault_duplicate_destination_historical.py: import
+   Python inverse, chỉ physical_raw intake; foreign-path phys_lf giữ raw.
+
+Không thay helper/pins/fixture/BASE/assertions/testnames hoặc application.
+Hash-pinned inverse chỉ bỏ đúng C04 đã duyệt trước chứng minh lịch sử;
+thay đổi lạ khác vẫn phải bị comparator strict từ chối.
+
+- [x] Tám worker records chuyển chính xác, whole inverse khớp.
+- [x] Mỗi target 1PASS0FAILexit0; không gộp thành fullsuite PASS.
+- [x] Independent source-delta75/75checks,0 mismatch/finding.
+- [x] Bounded source-inventory435directtests/251helperclosure,
+  23 nhóm comparator đã phân loại, không thêm omission rõ ràng; chỉ
+  audit tĩnh, không nhận tất cả test đạt.
+- [ ] Metadata/provenance/source seal → cùngPR893 → CI6 mới.
+
+Source24/native11/278/194 và bootstrapA2/B150+443held/C333+106held
+giữ nguyên, không rerun vì ngữ cảnh/HEAD/tài liệu. C04release và toàn
+C01–C14 vẫn mở; motion7a→7bcuối, không nhận LIVE từ test/hashes.
+
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0;
 ENV_MUTATIONS=0;LIVE_PASS=NOT_TESTED;WHOLE_GOAL_COMPLETE=false.

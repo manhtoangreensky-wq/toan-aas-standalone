@@ -8,7 +8,38 @@ SOURCE_HEAD=d83a59d1e7562003a3b0606780d4c8e318d7c4af.
 BRANCH=codex/voice-script-history-c04;TRACKER=Issue689.
 TESTER_SESSION=TESTER-C04-HISTORY-20261214,trong phiên/projectC04 hiện có.
 
-## Trạng thái hiện tại — PR #893, CI lần hai
+## Trạng thái hiện tại — CI lần ba và bốn consumer so sánh nguồn
+
+HEAD đã push `c597b6f090e3e3eb5afb2ca5ad89a83d5c0109c4`; PR #893 vẫn
+draft, chưa merge/deploy. CI `49204851219` đã kết thúc thất bại:
+Voiceform/Admin/offline/legal6A đã qua; legal6B Node group có 27 ca,
+26 đạt và một lỗi tại `portal.js outside renderLegal...`.
+Legal6B riêng tệp hiện tại có 21 danh tính, group 27 gồm sáu ca helper.
+Không chạy lại CI nguyên trạng; nhật ký failed step đã được lưu một lần.
+
+Audit phát hiện thêm ba raw-source comparator cùng dạng ở các nhóm
+phía sau. Từng ca được tái hiện riêng rồi giao bốn phiếu Antigravity
+4 XHigh độc lập, mỗi phiếu đúng một tệp/hai records. Kết quả thực:
+
+| Consumer | Target sau sửa | Giới hạn |
+|---|---|---|
+| Legal6B ngoài renderLegal | 1 đạt / 0 lỗi, exit 0, 537.4804 ms | Giữ 26 ca đã đạt trong group, không nhận full group vừa chạy lại |
+| Shell6C1 whole portal | 1 đạt / 0 lỗi, exit 0, 1.723 s | Raw title consumer/sentinel vẫn nguyên |
+| Duplicate JS physical provenance | 1 đạt / 0 lỗi, exit 0, 794.5825 ms | Giữ pins, ba records, mutants, LF/CRLF |
+| Duplicate Python provenance | 1 đạt / 0 lỗi, exit 0, 1.195 s | Foreign-path raw intake không thay |
+
+Chỉ dùng existing hash-pinned C04 inverse tại đúng comparator/intake
+lịch sử. Không đổi actual renderer, helper, fixture, BASE hay assertions.
+Ứng dụng và các bằng chứng source24/native11/278/194 giữ nguyên.
+Review độc lập delta75/75checks,0 sai lệch, không finding mới; helper
+nguyên byte, targetreceipt/log/JUnit khớp. Inventory lớp raw-source từ
+435 tệp test được lệnh CI gọi trực tiếp và 251 helper trong closure:
+23 nhóm comparator được phân loại bằng lời gọi hàm thật; không còn
+omission rõ ràng ngoài bốn leaf. Đây là audit tĩnh, không phải435 test
+PASS hay toàn CI PASS. Metadata/provenance phải chốt trước push;
+receipt Issue #689 ghi mốc thực thi tiếp theo.
+
+## Mốc trước — PR #893, CI lần hai
 
 HEAD đã push `68a7a12b66ddb991f82d43f7d9b39ad7a0666347`; PR #893 vẫn
 draft, chưa merge/deploy. CI `49198295874` kết thúc thất bại: Voiceform

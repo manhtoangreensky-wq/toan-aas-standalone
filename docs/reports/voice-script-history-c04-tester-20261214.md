@@ -7,7 +7,38 @@ BASE563187503e15939f6353d73aa172cde4db20f335.
 SOURCE_HEADd83a59d1e7562003a3b0606780d4c8e318d7c4af.
 PhiênTESTER-C04-HISTORY-20261214,cùngIssue689/projectC04 hiện có.
 
-## Kết luận delta cuối — phân loại đúng nguồn actual
+## Bốn source-consumer sau CI lần ba — kết quả Root đã đo
+
+CI `49204851219` legal6B group27=26PASS1FAIL được giữ là lỗi lịch sử.
+Audit cùng lớp tìm thêm Shell6C1/Python và duplicate JS/Python:
+ba trường hợp được đo RED riêng, không gọi là ba lỗi CI đã quan sát.
+Antigravity 4 XHigh trả hai records/tệp, tổng tám records/bốn tệp;
+Root chuyển nguyên đề xuất và xác minh forward/inverse khớp capsule.
+
+Root đã chạy đúng một target mỗi tệp: cả bốn đều 1PASS/0FAIL/exit0,
+thời gian tương ứng legal537.4804ms, shell1.723s, duplicateJS794.5825ms,
+duplicatePython1.195s. Không chạy lại nhóm đã đạt.
+Legal file21 danh tính; group27 gồm companion6, không ghi27/file.
+
+Mọi actual renderer/source, BASE, fixtures, pins và assertions giữ.
+Chỉ comparator hoặc intake lịch sử dùng existing exact C04 inverse;
+Shell raw title consumer và Python duplicate foreign-path raw control
+không đổi. Reviewer `c04_source_leaf_final_review` đã kiểm độc lập:
+75 đối chiếu/75 đạt/0 sai lệch, không source finding mới. 68 đối chiếu
+cơ học (17 mỗi tệp), bốn scope checks, ba helper-byte comparators.
+Đã đọc toàn bộ proposal/source/receipts/logs/JUnit, xác nhận đúng bốn
+named targets đạt, không chạy thêm test. Mọi byte ngoài tám span cho
+phép và mọi dòng đăng ký test được giữ nguyên.
+
+Audit tĩnh riêng `c04_remaining_raw_source_audit` đã chốt lớp whole-current
+source equality/hash/outside-source trong luồng CI còn lại: 435 tệp
+test được gọi trực tiếp, closure251helper, 23 nhóm comparator có vị trí
+và call-chain thật. Không phát hiện consumer thiếu rõ ràng nào ngoài
+bốn leaf đã sửa. Fixture hashes/CSS/backend/synthetic BASE/extracted
+function/HTML-bootstrap comparisons được phân loại loại trừ. Không
+chạy test; không nhận435tệp hoặc toànCI/LIVE là PASS.
+
+## Mốc trước — delta bootstrap cuối, phân loại đúng nguồn actual
 
 R1 đã sửa đúng phiếu nhưng phạm vi phiếu quá rộng: một số consumer cố ý
 hoàn nguyên C04 trước khi dựng actual. Hai audit riêng đã xác nhận

@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-14T03:16:31Z",
-  "local_files_refresh_scope": "C04-HISTORY-EXPECTED-BOOTSTRAP: final exact Antigravity delta9tests+one expected-only helper; actual application context/strict assertions/BASE unchanged. Initial20file spec was overbroad:33inverse records restored11intentional historical tests;not workerfail. A targeted2PASS with original second held. B R1=443PASS150FAIL, correction150PASS and443held;C R1=106PASS333FAIL, correction333PASS and106held;no fullgroup reruns or relabeling old failures. Independent358checks proved initial exacttransfer only;final inverse/source review separate. Existing315rows measured plus explicit missing final owned paths. CI49198295874 failure retained;no unchanged retry. Application24/native11/278/194 held. PR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain gates. Historical remote fields preserved.",
+  "local_files_refreshed_at": "2026-12-14T10:16:14Z",
+  "local_files_refresh_scope": "C04-HISTORY-LEGACY-SOURCE-COMPARATORS: exact Antigravity2records each in4tests only; existing C04inverse staged only at named historical source seam, runtime source/BASE/pins/helpers/fixtures/strictassertions remain. Fourtargeted1PASS0FAILexit0 receipts,75independentsourcechecks0mismatch. CI49204851219legal6B27=26PASS1FAIL retained,no unchangedretry;three downstream omissions localRED thenGREEN not additionalCIerrors. Bounded raw-source inventory complete with no unresolved missing consumers;not fullsuitePASS. Existing324rows remeasured plus4explicit testrows=328;3docsrows refreshed. Priorbootstrap/source24/native11/278/194held no rerun. Historical remote fields preserved;PR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain separate gates.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2746,15 +2746,15 @@
     },
     {
       "path": "docs/reports/voice-script-history-c04-readiness-20261214.md",
-      "lines": 116,
-      "bytes": 6935,
-      "sha256": "812ee5b72f41395c5ad02664644641ee88bc1af28edf16d2e5cf172b1cb4f08f"
+      "lines": 147,
+      "bytes": 9057,
+      "sha256": "18d1bdd70102f3dde14bf5c1901917a2c909a2fca8db195f2171959967dd0498"
     },
     {
       "path": "docs/reports/voice-script-history-c04-tester-20261214.md",
-      "lines": 119,
-      "bytes": 6902,
-      "sha256": "7d5f6f460a82683c03577a91024a8947524110480bb2cb4b1a6422b421e6e33a"
+      "lines": 150,
+      "bytes": 8931,
+      "sha256": "1259f81f4acc962aad570f3486f627b83d983ba92aef5e4ac6315f7abb9b7dd1"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3136,9 +3136,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-14-voice-script-history-c04.md",
-      "lines": 176,
-      "bytes": 10557,
-      "sha256": "15cc7ae1d100136760fca301a72a348cb149dba51652d5952c766470967f6c80"
+      "lines": 210,
+      "bytes": 12547,
+      "sha256": "5bc745b4a6be241fca661aa34d02738e4175b7836f8e1dddf946938391f7724b"
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
@@ -4023,6 +4023,12 @@
       "sha256": "90fcc120eeb0db9d9956986cc3317c3e7feaaf51598b4e02732cdad669b9d3d6"
     },
     {
+      "path": "tests/legal-privacy-clarity-6b.test.mjs",
+      "lines": 259,
+      "bytes": 11787,
+      "sha256": "9d3a93c4ff3829d1a5819d6cda57662ac4d641497512837d23b5d953ea70df8b"
+    },
+    {
       "path": "tests/logout-locale-historical.test.mjs",
       "lines": 71,
       "bytes": 3379,
@@ -4173,6 +4179,12 @@
       "sha256": "70ca9ba03d22f7e4a3920aa5cf195d8b8dfb1c652758079b60fc61000e47f657"
     },
     {
+      "path": "tests/test_shell_metadata_natural_copy_6c1.py",
+      "lines": 306,
+      "bytes": 22573,
+      "sha256": "a864c3b7bc2fb35d1c3373b61bd2b74d7e0d2aa9162332866046b1dcc5c8cb04"
+    },
+    {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
       "lines": 359,
       "bytes": 24550,
@@ -4219,6 +4231,12 @@
       "lines": 219,
       "bytes": 15340,
       "sha256": "391a1d24a296f15f4e9d5a28ce836802b032784c96d831828ac0f5a07cdf5db3"
+    },
+    {
+      "path": "tests/test_voice_vault_duplicate_destination_historical.py",
+      "lines": 266,
+      "bytes": 13537,
+      "sha256": "2bcaa85bb8959f48040117bd0bb828eae91dcd3c337b51a28dcf8b38e5069b00"
     },
     {
       "path": "tests/test_workspace_current401_historical.py",
@@ -4369,6 +4387,12 @@
       "lines": 206,
       "bytes": 14230,
       "sha256": "ef23f3c6dde86ff462f330dcc0f0da9c9ba1195a42a7b23d0a22d5e9920ab375"
+    },
+    {
+      "path": "tests/voice-vault-duplicate-destination-history.test.mjs",
+      "lines": 284,
+      "bytes": 16058,
+      "sha256": "2d989791451c44caa7667d46ce2a5e0e80189c3fd741f077a6da7ef320af3b55"
     },
     {
       "path": "tests/webapp-presentation-partition.test.mjs",

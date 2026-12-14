@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { renderPlainLanguage } from './helpers/account-plain-language-render.mjs';
 import { shellMetadataNaturalCopy6c1HistoricalSource } from './helpers/shell-metadata-natural-copy-6c1-historical.mjs';
+import { applyVoiceScriptHistoryHistorical } from './helpers/voice-script-history-historical.mjs';
 
 const BASE_SHA = 'a61bffa647d860b4ee28444ef491a49872e2db48';
 const ROUTES = ['/legal', '/privacy'];
@@ -245,7 +246,7 @@ test('portal-theme.css matches frozen BASE plus exact scoped 6B append only', ()
 test('portal.js outside renderLegal is identical to frozen BASE', () => {
   const startMarker = 'function renderLegal(page, context)';
   const endMarker = 'function safeTelegramLink';
-  const curNorm = shellMetadataNaturalCopy6c1HistoricalSource(currentPortal, 'static/portal/portal.js').replace(/\r\n/g, '\n');
+  const curNorm = shellMetadataNaturalCopy6c1HistoricalSource(applyVoiceScriptHistoryHistorical(currentPortal, 'static/portal/portal.js'), 'static/portal/portal.js').replace(/\r\n/g, '\n');
   const baseNorm = basePortal.replace(/\r\n/g, '\n');
   const curStart = curNorm.indexOf(startMarker);
   const curEnd = curNorm.indexOf(endMarker, curStart + startMarker.length);
