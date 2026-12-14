@@ -206,5 +206,31 @@ Source24/native11/278/194 và bootstrapA2/B150+443held/C333+106held
 giữ nguyên, không rerun vì ngữ cảnh/HEAD/tài liệu. C04release và toàn
 C01–C14 vẫn mở; motion7a→7bcuối, không nhận LIVE từ test/hashes.
 
+## Phụ lục CI lần bốn — hai extracted VM cần phụ thuộc thật
+
+CI49263836128 duplicategroup14=10P4F, các nhóm legal/shell/drafttrước
+đã qua; khôngretryunchanged. Localduplicate4RED vàImage6RED chứng
+minh VM thiếu actualempty/invalidatehelpers và bốn historyepochs.
+Đây là thiếuhost của điều phối, khôngworker/appfailure đã chứng minh.
+
+Allowlist:
+tests/voice-vault-duplicate-destination.test.mjs (exact6records,299lines);
+tests/image-studio-detail-loading.test.mjs (exact4records,84lines).
+Nạp haihelpertrích thật,seed4epochs dương và kiểm clear/reset; không
+no-op/helperstub/sourceinverse. Giữ actualfunctions/app/source24.
+7/13testidentities vàcontrols/assertions cũ nguyên, chỉ thêmchecks.
+
+- [x] Antigravity4XHigh trả exact6+4records,Rootchuyển nguyên/inverse.
+- [x] Duplicate target4PASS0FAILexit0,threeoldPASS+history7giữ.
+- [x] Image target6PASS0FAILexit0,không nhậnfull13PASS.
+- [x] Narrowdependency audit:2missing sites,nạpfullintegration hoặc
+  boundaryhydrationstubs/twofixedlogouthosts được phân loại riêng.
+- [x] Independentdelta127checks/0mismatch,original67/21assertion
+  sites giữ,chỉ thêm2/4checks; khôngreruntargets.
+- [ ] Metadata/provenance/cùngPR893→freshCI6.
+
+Không rerun source24/native11/278/194 hoặc targetcũ đểlấyngữcảnh.
+Release/fullgoal mở,motioncuối;không nhậnLIVE từlocal/hashes/HTTP200.
+
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0;
 ENV_MUTATIONS=0;LIVE_PASS=NOT_TESTED;WHOLE_GOAL_COMPLETE=false.

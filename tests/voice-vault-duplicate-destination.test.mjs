@@ -28,6 +28,7 @@ function extractBetween(source, startMarker, endMarker, label) {
 }
 
 const integrationSource = fs.readFileSync(new URL("../static/portal/integration.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const HISTORY_SOURCE = extractBetween(integrationSource, "  function emptyVoiceScriptHistoryProjection() {", '      window.__TOAN_AAS_PORTAL__ = { ...window.__TOAN_AAS_PORTAL__, voiceScriptHistory: empty };\n    }\n  }', "voiceScriptHistory invalidation");
 const GUARD_SOURCE = extractBetween(integrationSource, "  function voiceStudioRequestIsCurrent(requestEpoch, currentEpoch, sessionEpoch, expectedPath) {", "      && Boolean(base().session && base().session.authenticated === true);\n  }", "voiceStudioRequestIsCurrent");
 const HYDRATE_SOURCE = extractBetween(integrationSource, "  async function hydrateVoiceVault(vaultId) {", '        pageStates: { ...(base().pageStates || {}), [route]: "guarded" }\n      });\n      return null;\n    }\n  }', "hydrateVoiceVault");
 const HELPER_SOURCE = extractBetween(integrationSource, "  async function showDuplicatedVoiceVault(vaultId, sourceRoute, sessionEpoch, message) {", '    toast(voiceStudioActionFeedbackText("voice-vault-duplicate", message || "Đã nhân bản Voice Vault riêng tư."));\n    return hydrated;\n  }', "showDuplicatedVoiceVault");
@@ -59,7 +60,7 @@ function createHarness(opts = {}) {
     voiceVaultDetail: { vault: { id: SRC_ID, revision: 1 } }, voiceCueSheet: { old: true }, pageStates: { [initialPath]: "ready" }
   };
   const locale = opts.locale === undefined ? "vi" : opts.locale;
-  const events = [], mergeCalls = [], toasts = [], pushStates = [], assigns = [], busyEvents = [], apiCalls = [];
+  const events = [], mergeCalls = [], toasts = [], pushStates = [], assigns = [], busyEvents = [], apiCalls = [], historyClears = [];
   let storageCalls = 0, activeSubmission = null, discardedCount = 0, releasedCount = 0, deferredDetail = null;
   const policySafe = opts.policySafe ?? true;
   const windowObj = {
@@ -81,6 +82,7 @@ function createHarness(opts = {}) {
   windowObj.self = windowObj;
   const context = vm.createContext(Object.assign(windowObj, {
     base: () => portalState,
+    TOANAASPortal: { refreshVoiceScriptHistory: (state) => { historyClears.push(JSON.parse(JSON.stringify(state))); } },
     currentPortalPath: () => (portalState.path || windowObj.location.pathname || "/").split("?")[0],
     isNativeVoiceStudioPath: (p) => typeof p === "string" && p.startsWith("/voice-studio/"),
     isNativeVoiceDirectionComposerPath: (p) => typeof p === "string" && p.endsWith("/composer"),
@@ -126,13 +128,15 @@ function createHarness(opts = {}) {
   storageCalls = 0;
   vm.runInContext([
     "let voiceStudioSessionEpoch = 0, voiceStudioDetailHydrationEpoch = 0;",
-    FEEDBACK_SOURCE, GUARD_SOURCE, HYDRATE_SOURCE, HELPER_SOURCE, MUTATION_SOURCE,
+    "let voiceScriptHistoryRequestEpoch = 5, voiceScriptHistoryLoadedEpoch = 6, voiceScriptHistoryLoadedSessionEpoch = 7, voiceScriptHistoryLoadedDetailEpoch = 8;",
+    FEEDBACK_SOURCE, HISTORY_SOURCE, GUARD_SOURCE, HYDRATE_SOURCE, HELPER_SOURCE, MUTATION_SOURCE,
     "async function runAction(action, route, detail) {", CALLSITE_SOURCE, '  throw new Error("Unsupported: " + action);', "}",
     "function bumpSessionEpoch() { return ++voiceStudioSessionEpoch; }"
   ].join("\n"), context);
 
   const h = {
-    context, portalState, events, mergeCalls, toasts, pushStates, assigns, busyEvents, apiCalls,
+    context, portalState, events, mergeCalls, toasts, pushStates, assigns, busyEvents, apiCalls, historyClears,
+    historyEpochs: () => Array.from(vm.runInContext("[voiceScriptHistoryRequestEpoch, voiceScriptHistoryLoadedEpoch, voiceScriptHistoryLoadedSessionEpoch, voiceScriptHistoryLoadedDetailEpoch]", context)),
     storageCalls: () => storageCalls, discardedCount: () => discardedCount, releasedCount: () => releasedCount,
     getDeferredDetail: () => deferredDetail, bumpEpoch: () => context.bumpSessionEpoch(),
     runDuplicate: (route = initialPath) => context.runAction("voice-vault-duplicate", route, { voiceVaultId: SRC_ID, voiceVaultRevision: 1 }),
@@ -167,6 +171,7 @@ test("2. VI/EN/ZH, fallback, list-route origin, and custom user message follow p
     assert.deepEqual(h.pushStates, [COPY_ROUTE]);
     assert.deepEqual(h.assigns, []);
     assert.deepEqual(h.toasts, [expected]);
+    assert.deepEqual(h.historyClears, [{ vaultId: "", scriptId: "", vaultRevision: 0, scriptRevision: 0, state: "idle", versions: [], offset: 0 }]); assert.deepEqual(h.historyEpochs(), [6, 0, 0, 0]);
     assert.equal(h.portalState.path, COPY_ROUTE);
     assert.equal(h.portalState.title, "TOAN AAS");
     assert.equal(h.portalState.voiceVaultDetail.vault.id, COPY_ID);

@@ -8,7 +8,35 @@ SOURCE_HEAD=d83a59d1e7562003a3b0606780d4c8e318d7c4af.
 BRANCH=codex/voice-script-history-c04;TRACKER=Issue689.
 TESTER_SESSION=TESTER-C04-HISTORY-20261214,trong phiên/projectC04 hiện có.
 
-## Trạng thái hiện tại — CI lần ba và bốn consumer so sánh nguồn
+## Trạng thái hiện tại — CI lần bốn và hai VM thiếu phụ thuộc
+
+HEAD đã push `7fe343103bb01a6233f192a4e915fe8688e5888a`; PR #893 vẫn
+draft, chưa merge/deploy. CI `49263836128` kết thúc thất bại:
+legal6B/Shell6C1/stable-resume/resume-copy đã qua. Duplicate group14
+có10PASS4FAIL: companionhistory7PASS, runtimefile7=3PASS4FAIL.
+Watch hữu hạn đã kết thúc exit1; không retry nguyên trạng.
+
+Runtime VM trích hydrateVoiceVault hiện tại nhưng thiếu actual
+emptyVoiceScriptHistoryProjection/invalidateVoiceScriptHistoryState
+và bốn historyepoch. Independent dependency audit xác định thêm đúng
+một VM điều hướng Image cùng thiếu hụt; full-integration loaders,
+boundary-stub hydrators và hai logout hosts đã đủ hoặc ngoài lớp lỗi.
+Image có localRED6FAIL, không mô tả thành sáu lỗi CI đã quan sát.
+
+Antigravity4XHigh trả hai proposal độc lập, 6+4records, Root chuyển
+nguyên: duplicate299dòng và Image84dòng. Target thực tế:
+duplicate4PASS0FAILexit0/1297.563ms, Image6PASS0FAILexit0/2757.4871ms.
+Nạp đúng hai helper thật/bốn epoch, seed dương rồi kiểm reset/clear
+thật; khôngno-op, không đảo nguồn actual. Giữ7/13testidentities và mọi
+assertion/control cũ ngoài thêm checks. Đợt này không đổi ứng dụng.
+
+Independent delta127checks/0mismatch: original7/13identities và67/21
+assertion sites giữ; chỉ thêm2/4checks. Fullforward/inverse/candidate
+SHA khớp, actualtwohelper capsulebytes đồng nhất. Không rerun test.
+Metadata/provenance mới là cổng trước push. Giữ source24,
+native11,278/194 và các target đã đạt, không rerun vì ngữ cảnh/HEAD.
+
+## Mốc trước — CI lần ba và bốn consumer so sánh nguồn
 
 HEAD đã push `c597b6f090e3e3eb5afb2ca5ad89a83d5c0109c4`; PR #893 vẫn
 draft, chưa merge/deploy. CI `49204851219` đã kết thúc thất bại:

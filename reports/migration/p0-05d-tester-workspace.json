@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-14T10:16:14Z",
-  "local_files_refresh_scope": "C04-HISTORY-LEGACY-SOURCE-COMPARATORS: exact Antigravity2records each in4tests only; existing C04inverse staged only at named historical source seam, runtime source/BASE/pins/helpers/fixtures/strictassertions remain. Fourtargeted1PASS0FAILexit0 receipts,75independentsourcechecks0mismatch. CI49204851219legal6B27=26PASS1FAIL retained,no unchangedretry;three downstream omissions localRED thenGREEN not additionalCIerrors. Bounded raw-source inventory complete with no unresolved missing consumers;not fullsuitePASS. Existing324rows remeasured plus4explicit testrows=328;3docsrows refreshed. Priorbootstrap/source24/native11/278/194held no rerun. Historical remote fields preserved;PR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain separate gates.",
+  "local_files_refreshed_at": "2026-12-14T10:38:05Z",
+  "local_files_refresh_scope": "C04-HISTORY-EXTRACTED-VM-CONTEXT: exact Antigravity6+4records in duplicate VM299lines/Image navigationVM84lines; actualtwohistoryhelperbodies+4epochs loaded,seedpositiveandassertclear/reset,original7/13identities/guards/assertions preserved. Duplicate4targetPASS+threeoldruntime/sevenhistoryPASSheld;Image6targetPASS,notfull13claim. CI49263836128FAIL14=10P4F retained;Image6REDlocalnotCIerrors. Dependency-audit two missing execution sites fixed;fullintegration/boundarystubs/oldlogouthosts classified. Independentdelta accepted;328rows remeasured+2explicitrows=330/3docsupdated. Historicalremote fields/app24/native11/278/194/bootstrap/sourceleavesheld,norerun. SamePR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain gates.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2746,15 +2746,15 @@
     },
     {
       "path": "docs/reports/voice-script-history-c04-readiness-20261214.md",
-      "lines": 147,
-      "bytes": 9057,
-      "sha256": "18d1bdd70102f3dde14bf5c1901917a2c909a2fca8db195f2171959967dd0498"
+      "lines": 175,
+      "bytes": 10774,
+      "sha256": "7f685c679558bc0162e7175819da6042ed156a8ab760f122ec63b0fdc5c53167"
     },
     {
       "path": "docs/reports/voice-script-history-c04-tester-20261214.md",
-      "lines": 150,
-      "bytes": 8931,
-      "sha256": "1259f81f4acc962aad570f3486f627b83d983ba92aef5e4ac6315f7abb9b7dd1"
+      "lines": 172,
+      "bytes": 10327,
+      "sha256": "3ae8e2a79cf0a2a70d605e3534dc272e8e65a2e2f95aa7372870c6d3fa49d8ec"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3136,9 +3136,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-14-voice-script-history-c04.md",
-      "lines": 210,
-      "bytes": 12547,
-      "sha256": "5bc745b4a6be241fca661aa34d02738e4175b7836f8e1dddf946938391f7724b"
+      "lines": 236,
+      "bytes": 13987,
+      "sha256": "fed03663cc42b98031a796f1635125fa327fa1bd51540f65ac9317cbf137afd8"
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
@@ -4023,6 +4023,12 @@
       "sha256": "90fcc120eeb0db9d9956986cc3317c3e7feaaf51598b4e02732cdad669b9d3d6"
     },
     {
+      "path": "tests/image-studio-detail-loading.test.mjs",
+      "lines": 84,
+      "bytes": 7099,
+      "sha256": "b7690eab4002b1c6ad29085f25a0943398aaf6744216f2e1b525616f21a179b5"
+    },
+    {
       "path": "tests/legal-privacy-clarity-6b.test.mjs",
       "lines": 259,
       "bytes": 11787,
@@ -4393,6 +4399,12 @@
       "lines": 284,
       "bytes": 16058,
       "sha256": "2d989791451c44caa7667d46ce2a5e0e80189c3fd741f077a6da7ef320af3b55"
+    },
+    {
+      "path": "tests/voice-vault-duplicate-destination.test.mjs",
+      "lines": 299,
+      "bytes": 18688,
+      "sha256": "5c6a8dc6f20bc655c6030b3aeb98622aefe94d3f61b1797da409a515639ff49b"
     },
     {
       "path": "tests/webapp-presentation-partition.test.mjs",

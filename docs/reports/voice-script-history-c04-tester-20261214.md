@@ -7,7 +7,29 @@ BASE563187503e15939f6353d73aa172cde4db20f335.
 SOURCE_HEADd83a59d1e7562003a3b0606780d4c8e318d7c4af.
 PhiênTESTER-C04-HISTORY-20261214,cùngIssue689/projectC04 hiện có.
 
-## Bốn source-consumer sau CI lần ba — kết quả Root đã đo
+## Hai extracted VM sau CI lần bốn
+
+CI49263836128 giữFAILURE duplicategroup14=10P4F. Bốn lỗi ở runtime
+testidentities2/3/4/6; companionhistory7đạt. LocalREDduplicate4FAIL;
+Image navigation6FAIL là localmeasurement trước shard, khôngCIerrors.
+Dependency audit riêng xác định đúng hai thiếu-helper callsites:
+actualhydrateVoiceVault và actualsynchronizePortalHistoryNavigation.
+Các fullintegration hosts giữ helper trong closure; hydrationstub
+không bị gán lỗi missingactualhelper. Hai logout host đã đủ phụ thuộc.
+
+Root đọc/copy đúng Antigravity proposals6+4records. Các target đã đo:
+duplicate4PASS0FAILexit0/1297.563ms, Image6PASS0FAILexit0/2757.4871ms.
+Seedepochs5/6/7/8, kiểm request6 và ba loadedepochs0; Image kiểm cả
+windowhistory và mergedprojection rỗng. Khôngno-op hoặc hoàn nguyên
+actualfunction. Các helper lấy verbatim từ source hiện tại.
+Giữ7/13testidentities/controls/assertions, chỉ thêm checks trong ca cũ.
+Independent source-delta receipt:127checks/0mismatch. Forward/current
+vàinverse/original đầy đủ khớp; original67/21assertion sites giữ,
+chỉ thêm2/4sites. Hai helpercapsulebytes cùngSHA3a14188a... và extraction
+thật được kiểm; không đọc lạiapp24 hoặc chạy lại10targets. Kết luận
+chỉsource-delta vàbằngchứng4/6namedtargets,khôngfullfile/fullCI/LIVE.
+
+## Mốc trước — bốn source-consumer sau CI lần ba
 
 CI `49204851219` legal6B group27=26PASS1FAIL được giữ là lỗi lịch sử.
 Audit cùng lớp tìm thêm Shell6C1/Python và duplicate JS/Python:
