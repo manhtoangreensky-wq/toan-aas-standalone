@@ -43,6 +43,35 @@ và lỗi comparator của bộ kiểm thử được ghi riêng,không tính wo
 7. Restore giữ confirm/expectedrevision/targetrevision/idempotency cũ;
    archived/revoked/view-only không nới quyền. Mọi text qua safeText.
 
+## Phụ lục kiểm thử sau CI lần năm — không đổi hành vi ứng dụng
+
+CI49267581934/HEADdf30 kết thúc FAILURE, A1/A2 SUCCESS,
+B1group58=57P1F/B2group369=285P84F; không retry chưa sửa.
+Hai phiếu R1 cùngIssue689comment7697018337, cùngPR893:
+
+- C04-HISTORY-CI-MEMBERSHIP-EXPECTED: đúng3testfiles/6records,
+  expected-only helper history cho static12/fallback60/plain12.
+  Giữ explicit MEMBERSHIP_BASELINE==='1' nhánhBASE, không actualguard.
+- C04-HISTORY-CI-VAULT-META-SOURCE: đúng1testfile/1record, chỉ
+  inverse2acceptedC04spans tại physicalPath sau exactcountasserts;
+  frozen fullsource hashes/BASE/V07/CSS/original assertions giữ.
+
+- [x] R5-AC01 unique7records/fullforward/current/fullinverse/original,
+  helper pin giữ, chỉ4tests, không applicationwrites.
+- [x] R5-AC02 actual84membershipPASSexit0/28992.5646ms và
+  1vaultPASSexit0/1265.9112ms, mỗi target package chạy một lần.
+- [x] R5-AC03 old285/57CI PASS giữ, originaltests/assertions/inputs
+  nguyên; reviewer delta không rerun test/native.
+- [x] R5-AC04 transitive/meta inventory468direct/740reachable/
+  1028edges/16additional không additionalfinding ngoài4, không
+  diễn giải static inventory thành468runtimePASS.
+- [ ] R5-AC05 metadata334/targetpytest/provenance/seal → cùngPR893
+  newCI6 → exactartifacts → mainCI6 → Web-onlyVPS/runtime/signedUI.
+
+Ứng dụng/native24/11 và278/194 giữ theo fingerprints. Chưa nhận
+localCI/deploy/LIVE hay toànC04/wholegoal từ85targetPASS này.
+Bot/SubDub/route-engine/provider/wallet/PayOS/ENV/data không đổi.
+
 ## Chữ cố định
 
 | Key | VI | EN | ZH |

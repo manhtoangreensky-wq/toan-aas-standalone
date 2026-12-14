@@ -23,6 +23,13 @@ const importLine="import {vaultHintContrastHistoricalCss} from './helpers/vault-
 const physicalPath='tests/vault-customer-copy.test.mjs',sourcePath='tests/vault-customer-copy-source.test.mjs';
 const read=file=>{
  let source=vaultActionFeedbackHistoricalSource(lf(fs.readFileSync(path.join(ROOT,file),'utf8')),file);
+ if(file===physicalPath){
+  const c04Import="import {withExpectedC04History} from './helpers/voice-script-history-expected-bootstrap.mjs';\n";
+  const c04Expected="JSON.stringify(withExpectedC04History(old.context))";
+  assert.equal(count(source,c04Import),1,'Exact accepted C04 expected-bootstrap import');
+  assert.equal(count(source,c04Expected),1,'Exact accepted C04 expected-bootstrap operand');
+  source=source.replace(c04Import,'').replace(c04Expected,'JSON.stringify(old.context)');
+ }
  if(file===physicalPath||file===sourcePath){
   const approved=[
    ["","import {vaultActionFeedbackHistoricalSource} from './helpers/vault-action-feedback-snapshot.mjs';\n"],

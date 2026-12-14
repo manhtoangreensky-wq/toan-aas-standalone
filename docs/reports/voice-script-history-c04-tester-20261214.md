@@ -7,7 +7,40 @@ BASE563187503e15939f6353d73aa172cde4db20f335.
 SOURCE_HEADd83a59d1e7562003a3b0606780d4c8e318d7c4af.
 PhiênTESTER-C04-HISTORY-20261214,cùngIssue689/projectC04 hiện có.
 
-## Hai extracted VM sau CI lần bốn
+## Delta sau CI lần năm — expected-only và frozen test-source
+
+CI49267581934 giữ FAILURE: A1/A2 SUCCESS, B1 58=57P1F,
+B2 369=285P84F; Verify/Auth skipped. Không rerun nguyên trạng.
+Membership3 test được import gián tiếp cần expected-only C04; Vault
+meta-source cần inverse đúng hai accepted test-only spans, không đổi pin.
+Thiếu transitive/meta dependency là thiếu phạm vi phiếu của điều phối,
+không tính worker failed handoff và không sửa ứng dụng cho test xanh.
+
+Antigravity Gemini4XHigh hai R1 kết thúc exit0, trả đúng6+1records;
+Codex chuyển nguyên vào bốn test, không đổi helper. Reviewer kiểm
+fullforward=current,fullinverse=original,original=HEADdf30,all15capsule
+inputpins và candidatehashes khớp. MỗiOLD/NEW xuất hiện đúng một lần.
+ToànBASE/currentactual/rendererinputs/strictassertions giữ; static
+MEMBERSHIP_BASELINE branch explicit không bị đổi thành guard theo actual.
+Vault chỉ đảo tại physicalPath, giữ sourcePath và frozen originalhashes.
+
+Original assertion sites static33/fallback12/plain40 giữ nguyên;
+Vault74→76 chỉ thêm hai exact-count guards. Các điểm đăng ký1/1/1/10
+giữ nguyên; không gọi assertion hoặc các loop registration là ca mới.
+Actual measured identities: membership84PASS0FAIL0SKIPexit0,
+28992.5646ms; vault1PASS0FAIL0SKIPexit0,1265.9112ms. Reviewer chỉ đọc
+receipt/TAP, không chạy lại test. Giữ285/57oldCI PASS riêng, không cộng
+thành tuyên bố fullgroups vừa chạy lại.
+
+Evidence: c04-r5-expectation-independent-review-r1.json;
+c04-r5-membership-r1/actual-verification.json;
+c04-r5-vault-r1/actual-verification.json.
+Audit c04-transitive-meta-audit-r1.json:468direct/740reachable/
+1028edges/16additionaltests,không additionalfinding ngoài known4.
+Chỉ là static inventory, không468PASS. Source24/native11/278/194 giữ
+theo fingerprint, không rerun; chưa fullCI/deploy/LIVE/wholegoal.
+
+## Mốc trước — hai extracted VM sau CI lần bốn
 
 CI49263836128 giữFAILURE duplicategroup14=10P4F. Bốn lỗi ở runtime
 testidentities2/3/4/6; companionhistory7đạt. LocalREDduplicate4FAIL;

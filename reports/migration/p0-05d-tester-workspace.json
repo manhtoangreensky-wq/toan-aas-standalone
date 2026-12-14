@@ -45,7 +45,7 @@
   },
   "partial_remote_revalidated_at": "2026-09-12",
   "local_files_refreshed_at": "2026-12-14T10:38:05Z",
-  "local_files_refresh_scope": "C04-HISTORY-EXTRACTED-VM-CONTEXT: exact Antigravity6+4records in duplicate VM299lines/Image navigationVM84lines; actualtwohistoryhelperbodies+4epochs loaded,seedpositiveandassertclear/reset,original7/13identities/guards/assertions preserved. Duplicate4targetPASS+threeoldruntime/sevenhistoryPASSheld;Image6targetPASS,notfull13claim. CI49263836128FAIL14=10P4F retained;Image6REDlocalnotCIerrors. Dependency-audit two missing execution sites fixed;fullintegration/boundarystubs/oldlogouthosts classified. Independentdelta accepted;328rows remeasured+2explicitrows=330/3docsupdated. Historicalremote fields/app24/native11/278/194/bootstrap/sourceleavesheld,norerun. SamePR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain gates.",
+  "local_files_refresh_scope": "C04-R5-TRANSITIVE-EXPECTED-AND-META-SOURCE: Antigravity4XHigh exact6+1records/4tests. Membership currentportal expected-only history helper, static explicit MEMBERSHIP_BASELINE branch retained; vault physical-test-source inverse exactly2acceptedC04spans withcountguards, frozenBASE/hashes/assertions held. Actual84membershipPASS28992.5646ms+1vaultPASS1265.9112ms exit0/0fail/0skip once,285/57oldCIpasses heldnotrerun. CI49267581934terminalFAIL retained, no unchangedretry. Independent source-delta and finite transitiveaudit468direct/740reachable/1028edges/16additionaltests no additionalfinding outsideknown4; not468runtimePASS. 330rowsremeasured+4explicitrows=334,3docsupdated. Allothermetadatafields/Owner10names/source24/native11/278/194/oldtargets held. SamePR893/newCI6/mainCI6/Web-onlydeploy/runtime/signedUI remain separate gates.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2746,15 +2746,15 @@
     },
     {
       "path": "docs/reports/voice-script-history-c04-readiness-20261214.md",
-      "lines": 175,
-      "bytes": 10774,
-      "sha256": "7f685c679558bc0162e7175819da6042ed156a8ab760f122ec63b0fdc5c53167"
+      "lines": 215,
+      "bytes": 13280,
+      "sha256": "3866d23aa2f7ca6bb1dd96a6122d864fb541f28c0e0d7328dcb35ee23096dc46"
     },
     {
       "path": "docs/reports/voice-script-history-c04-tester-20261214.md",
-      "lines": 172,
-      "bytes": 10327,
-      "sha256": "3ae8e2a79cf0a2a70d605e3534dc272e8e65a2e2f95aa7372870c6d3fa49d8ec"
+      "lines": 205,
+      "bytes": 12334,
+      "sha256": "a981f0a526470d15c1a59512214435aabc9cb31caa6777c2fc07135eafa4fdc2"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3136,9 +3136,9 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-14-voice-script-history-c04.md",
-      "lines": 236,
-      "bytes": 13987,
-      "sha256": "fed03663cc42b98031a796f1635125fa327fa1bd51540f65ac9317cbf137afd8"
+      "lines": 265,
+      "bytes": 15586,
+      "sha256": "6f1c4ef78571543be330bdf7d11608cb204c034a3774c3933f1e3d54091ae119"
     },
     {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
@@ -4047,6 +4047,24 @@
       "sha256": "affdee3767747ec9fca6a0a49808b824716258db58f7b4cff2aab6ab3e2316e0"
     },
     {
+      "path": "tests/membership-fallback-origin.test.mjs",
+      "lines": 71,
+      "bytes": 6259,
+      "sha256": "a74b8bb47158dac9d3cd108e134185a55bfeba7ca44c92a31e362d13baa000aa"
+    },
+    {
+      "path": "tests/membership-plain-language.test.mjs",
+      "lines": 118,
+      "bytes": 12763,
+      "sha256": "2704937eebf61c33b14b77a3cc2358c2729eb8c5a54ea198c51902faa83c8d1c"
+    },
+    {
+      "path": "tests/membership-static-clutter.test.mjs",
+      "lines": 211,
+      "bytes": 11860,
+      "sha256": "96e62e72d2fc9b6285b3462607264d7da5e9cc3d9957a2593675b01cf6c62264"
+    },
+    {
       "path": "tests/pdf-utilities-customer-copy.test.mjs",
       "lines": 139,
       "bytes": 12030,
@@ -4273,6 +4291,12 @@
       "lines": 130,
       "bytes": 21960,
       "sha256": "e681896e72e3a7468d2c0b86ca365cab7d096c9201dbbd17c0e618326c2705c4"
+    },
+    {
+      "path": "tests/vault-hint-contrast.test.mjs",
+      "lines": 99,
+      "bytes": 13130,
+      "sha256": "806b06bf9c4ea9cc4bf2e7030cb05a81d47f881c5de928fc2cb03ee1c702b069"
     },
     {
       "path": "tests/voice-flow-natural-guidance-history.test.mjs",

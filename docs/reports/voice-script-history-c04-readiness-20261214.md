@@ -8,7 +8,47 @@ SOURCE_HEAD=d83a59d1e7562003a3b0606780d4c8e318d7c4af.
 BRANCH=codex/voice-script-history-c04;TRACKER=Issue689.
 TESTER_SESSION=TESTER-C04-HISTORY-20261214,trong phiên/projectC04 hiện có.
 
-## Trạng thái hiện tại — CI lần bốn và hai VM thiếu phụ thuộc
+## Trạng thái hiện tại — CI lần năm, ba kỳ vọng và một meta-source
+
+HEAD đã push `df30bcd715272373a087497ef19107fef2e6b292`; PR #893 còn
+draft, chưa merge/deploy. CI `49267581934` kết thúc FAILURE:
+A1/A2 SUCCESS; B1 group58=57PASS1FAIL, B2 group369=285PASS84FAIL;
+Verify/Auth skipped. Watch đã kết thúc exit1, không retry nguyên trạng.
+Hai failed-step log được giữ, không tải lại hoặc dump actual/context.
+
+Membership84 là ba test được parent account-product-emphasis import
+gián tiếp: static12/fallback60/plain12. Actual của cả ba vẫn dùng portal
+hiện tại; helper customer-natural chỉ inverse i18n. Antigravity4XHigh
+trả đúng6records/3files: ba import và ba toán hạng EXPECTED dùng helper
+history đã accepted. Static giữ nhánh MEMBERSHIP_BASELINE==='1' nguyên
+BASE; không nhìn actual/history để suy kỳ vọng hoặc inverse actual.
+
+Vault1 là meta-test đọc toàn source của vault-customer-copy.test.mjs.
+Một record chỉ ở read(file===physicalPath) đảo đúng accepted C04 import
+và expected wrap, mỗi span được assert count1 trước khi đảo. Hash gốc
+physical1eec8eed.../sourcee5e64467..., BASE, V07/CSS normalization và
+tất cả assertions cũ giữ. Không rebaseline hoặc đổi renderer/input.
+
+Codex chuyển nguyên7records. Một lượt target thực tế:
+membership84PASS0FAIL0SKIPexit0/28992.5646ms; vault1PASS0FAIL0SKIP
+exit0/1265.9112ms. Giữ285/57CI PASS trước; không gọi tổng nhóm369/58
+là vừa chạy lại. Các capsule đọc đầy đủ, unique/whole-forward/inverse
+và candidate hashes khớp. Review độc lập giữ original assertion sites
+33/12/40 và Vault74; chỉ thêm hai exact-count assertions của Vault.
+Giữ các điểm đăng ký test1/1/1/10, không nhân số ca bằng assertion.
+
+Audit tĩnh mở rộng bao phủ468direct tests/740reachable files/
+1028import edges,16test imports bổ sung; không finding rõ ràng nào
+ngoài bốn điểm trên. Nav/legacy đã thực sự inverse portal C04 nên
+không thêm expected wrapper tại đó. Đây không phải468tests PASS.
+
+Hai phiếu và checklist công bố cùngIssue689comment7697018337.
+Ứng dụng/helper/source24/native11/278/194/targets cũ không đổi và
+không rerun. Metadata334 và Web-only provenance/finalseal phải chốt
+trước push cùngPR893; CI6/mainCI6/deploy/runtime/signedUI còn riêng.
+Không nhận wholegoal hay LIVE từ85targetPASS tại chỗ.
+
+## Mốc trước — CI lần bốn và hai VM thiếu phụ thuộc
 
 HEAD đã push `7fe343103bb01a6233f192a4e915fe8688e5888a`; PR #893 vẫn
 draft, chưa merge/deploy. CI `49263836128` kết thúc thất bại:
