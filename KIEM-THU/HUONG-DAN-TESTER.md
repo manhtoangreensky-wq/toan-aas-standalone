@@ -1,5 +1,22 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện hành 14/12 — xem và khôi phục phiên bản lời thoại
+
+Đọc CH01–CH06, spec `2026-12-14-voice-script-history-c04.md` và phần
+tiếp tục trong phiên C04 đã có; dùng cùng Issue689,không tạo tracker mới.
+Khách bấm xem phiên bản của đúng lời thoại, thử lại khi lỗi, chuyển
+nhóm phiên bản bằng bàn phím và giữ nguyên phần đang viết.
+Phản hồi cũ sau đổi lời thoại/rời trang/đăng xuất không được xuất hiện.
+Hồ sơ/lời thoại đã lưu trữ hoặc thu hồi sự đồng ý không cho khôi phục.
+
+Cục bộ đã có11lượt/11ảnh được kiểm:restore3/read3/paging3/currentness1/
+rights1. Chỉ kiểm delta vừa hoàn tất một lần,không chạy lại278/194 hoặc
+9lượt cũ để lấy ngữ cảnh. Fixture100 kiểm sức chứa giao diện,không phải
+100bản đã lưu máy chủ. Nội dung tiếngAnh/QA do tài khoản giả tự nhập
+không phải nhãn sản phẩm và không được tự dịch.
+PR/main phải đủ6job;merge/deploy/hash không thay signed productionUI.
+Không gọi provider,ghi tiền,đổiENV hoặc dữ liệu khách để lấp cổng.
+
 ## Phiên hiện hành 14/12/2026 — chia thực thi C04
 
 Đọc CX01–CX06 vàspec `2026-12-14-c04-four-shard-execution.md`.

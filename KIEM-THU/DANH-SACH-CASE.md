@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C04 — lịch sử lời thoại, 14/12/2026
+
+Cùng phiên `PHIEN-VOICE-VAULT-COPY-C04-20261213.md` vàIssue689.
+Source d83a59d1/BASE563;spec `2026-12-14-voice-script-history-c04.md`.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng/trạng thái |
+|---|---|---|---|
+|CH01|chặn-bán-hàng|View đúngGET/restore thật/confirm/revision/readback/reload|RestoreVI/EN/ZH3×18checksPASS|
+|CH02|nặng|100summary/50+50/keyboard/escape/noGETpaging|ClientfixtureVI/EN/ZH3×16PASS;khôngserver100|
+|CH03|nặng|Lỗi/thử lại đúnglocale/giữhaieditorDOMvaluefocusselectionscroll|ReadVI/EN/ZH3×18PASS|
+|CH04|chặn-bán-hàng|Oldsuccess/error không đèS2;route/logoutclearBEFORErelease;returnlazy/login thật|NativeVI21checksPASS/actualFULFILLED_STALE|
+|CH05|chặn-bán-hàng|Archived/revoked:≥1oldrestorebutton,ALLdisabled/0restorePOST|NativeVI14checksPASS/ba trạng thái server thật|
+|CH06|chặn-bán-hàng|Sourcepins/11PNGdecodeview/cleanup/Tester/docs/metadata/provenance/CI6/main6/deploy/runtime|Local11nativePASS;phát hành vàsignedLIVE còn mở|
+
+278/194 và các family giữ riêng,không cộng coverage giao nhau.
+Original33=22P5F6NR/diagnostic8=3P3F2NR không đổi. Không rerun vìdocs/HEAD.
+
 ## C04 — bốn nhóm thực thi, 14/12/2026
 
 Cùngphiên `PHIEN-C04-CI-DURATION-BALANCE-20261213.md`,Issue689/PR892;

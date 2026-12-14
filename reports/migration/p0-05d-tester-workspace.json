@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-13T17:46:39Z",
-  "local_files_refresh_scope": "C04-FOUR-SHARD-EXECUTION-R1: measured all290 existing rows plus two explicit runner/test entries, sorted total292. Eight existing rows refreshed; no old row removed. Exact4AGfiles,actual21PASS0FAIL (9new+12old),9expectedworkflowassertionrejections,independentTester scopedPASS noP0P1P2. Explicit amendment old2presentation/4totaljobs to4presentation/6totalmandatoryjobs; canonical172commands/flags/rawA-B,45min,VerifyAuthbodies,needs,permissions,provenance and allapplication unchanged. PR892 run49133897939 terminalB45m14timeout/A29m59SUCCESS;no unchanged retry/deploy. Hold283consumer/oldbenchmark byfingerprint; no context reruns. Currentmetadata/provenance/newPRandmainSIX/runtime gates remain separate; historical remote/status fields not revalidated. PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0; ENV_MUTATIONS=0.",
+  "local_files_refreshed_at": "2026-12-14T01:41:51Z",
+  "local_files_refresh_scope": "C04-SCRIPT-RESTORE-VERSION-UI: source d83a59d1/BASE563; measured all292 existing rows plus explicit source/test/CI and spec/readiness/Tester additions, no old row removed. Actual278 and affected194 held separately;11native identities/11decodedPNGRootViewed (restore3/read3/paging3/currentnessVI21checks/rightsVI14checks), independentdelta115assertions0mismatch/noP0P1P2. Client100 fixture is not server100. Rights nativeQAsetup3PATCH+2archivePOST;0restorePOST there;production/provider/wallet/ENV untouched. Historical remote/status fields preserved, no revalidation claim. Candidate PRCI6/main6/Web-onlydeploy/runtime/signedUI remain separate;do not rerun held groups for docs/HEAD.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2488,21 +2488,21 @@
     },
     {
       "path": ".github/workflows/webapp-quality.yml",
-      "lines": 388,
-      "bytes": 20630,
-      "sha256": "1ee8a924211f3aebbe520f6883447a5161d96764acb7e9c33324156fd25712eb"
+      "lines": 396,
+      "bytes": 21307,
+      "sha256": "b3d52569c688c8730b17962ad70439015bd3f2996e252f7e240446c8ad8e272a"
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2892,
-      "bytes": 297107,
-      "sha256": "99f4b348b24f2a79756acd4265276710d7941d43081fb92bf01c27a52a4d18cb"
+      "lines": 2909,
+      "bytes": 298344,
+      "sha256": "af745169d0045141a6b838924849d823c7722130aabceb6c94df05e7590e646b"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
-      "lines": 1112,
-      "bytes": 80785,
-      "sha256": "9e18abbd29d1623985515c787725cb490f30fe46ee39472b990407ea0f6f2ab5"
+      "lines": 1129,
+      "bytes": 81996,
+      "sha256": "bb2326494b953becf41ee5e50caaaec18f4277fad7e322fa03cc54421d3a0242"
     },
     {
       "path": "KIEM-THU/PHIEN-ADMIN-GUARD-CUSTOMER-COPY-20261127.md",
@@ -2680,15 +2680,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5811,
-      "bytes": 434996,
-      "sha256": "c62b0a78410da092c050fae8c09c31da511460f9bbce41e6212ff3da8a5c0259"
+      "lines": 5843,
+      "bytes": 437368,
+      "sha256": "4f7cb859b0e71e9b139b1f4ee4f2c71c5a54bb23f4a09cc3b8c7ea6b9eb211e3"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4432,
-      "bytes": 387992,
-      "sha256": "e02b9dc8f3056f01e9dacfa199fb7bc388dd2c671fb4d3c715776f01aa47b5a5"
+      "lines": 4454,
+      "bytes": 390205,
+      "sha256": "c204d07eb74b3cb441d4f643fbfc31e7ad6446372a97fde18ef5b6d68bccbf60"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2745,6 +2745,18 @@
       "sha256": "2bdffeb4bbd3af3fa9b5b709caf249b7ab90321c58471d5c8627f52f591c0c12"
     },
     {
+      "path": "docs/reports/voice-script-history-c04-readiness-20261214.md",
+      "lines": 64,
+      "bytes": 3524,
+      "sha256": "2f6d8a35fb392b0a10c9e342e62b85c788b6393da48abdf87e2fb71c01c9741c"
+    },
+    {
+      "path": "docs/reports/voice-script-history-c04-tester-20261214.md",
+      "lines": 49,
+      "bytes": 2619,
+      "sha256": "0b9b1152858f89c3e9691d04e3358f62650f0c93c0d598ad85b711e2ea475be7"
+    },
+    {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
       "lines": 123,
       "bytes": 7222,
@@ -2752,9 +2764,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
-      "lines": 773,
-      "bytes": 61769,
-      "sha256": "64f1a812712bc7309dcc05ceb207e17bed2d55ab51e734c049c7d4bbb004911c"
+      "lines": 780,
+      "bytes": 62198,
+      "sha256": "ef4ae4acc279d84ec0f36e9e0dd7c303a1d2ab4f6600062f13190baa4d3021cc"
     },
     {
       "path": "docs/superpowers/plans/2026-11-26-feature-catalog-descriptions108.md",
@@ -3123,10 +3135,16 @@
       "sha256": "4841fdc7298050f2e559f91546f06efc01fed9719c8c7128a04577744313b209"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-14-voice-script-history-c04.md",
+      "lines": 100,
+      "bytes": 5933,
+      "sha256": "ab4dbfb4834e5bc644f1785b0db42b0e13f651ff88845db588c4dee0fbb83a30"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
-      "lines": 4029,
-      "bytes": 319712,
-      "sha256": "1fb7df7ea8ccb41a1a6f15bd1571f8ffe33f2a67939f5ebab9a1b9e98f0e9c87"
+      "lines": 4036,
+      "bytes": 320150,
+      "sha256": "183c95b77e3a556edfd2ad2e7e24194e98eb623885a71a8df6ba2334ddd60325"
     },
     {
       "path": "reports/prepush/AUTH-DRAFT-SUBDUB-20261129.md",
@@ -3322,9 +3340,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40689,
-      "bytes": 2560820,
-      "sha256": "73aafafde56d8df0ef137b85dcceda454ec4fc90188ba61c832435b4a181ec49"
+      "lines": 40872,
+      "bytes": 2573465,
+      "sha256": "1ea1a21fb91b960e6f87ba34751f7f016f05ef6b06be3ce7639a0173881c99d6"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -3334,9 +3352,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26908,
-      "bytes": 2891087,
-      "sha256": "5255288ce281581c7d246efb8a8912913a25dac37d6b25622eaa300ff5b35197"
+      "lines": 26917,
+      "bytes": 2892030,
+      "sha256": "5ae8a0dc4a3054f025d6f43b2800a4560ba129870bbd5591565825095e9272dd"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3346,9 +3364,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 44052,
-      "bytes": 4598428,
-      "sha256": "cef345cfe4932e914d8aa488e575475c546964ad63dbb6437ac1aab8e3663602"
+      "lines": 44209,
+      "bytes": 4612097,
+      "sha256": "b3c940bcd2ed7ad4329e7935dc5a8db8432e08234c7b18bc106326e9e2b697b6"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3585,6 +3603,12 @@
       "sha256": "ed14bf4c73401932c9125be0a123f7958709bdc759086de6d839be9479e982c3"
     },
     {
+      "path": "tests/fixtures/voice-script-history-panel-source.json",
+      "lines": 188,
+      "bytes": 45935,
+      "sha256": "f5078cd146765b4c432e65ec9400a0aa59cf6de4ab997cd9127f9d5c96f1d93b"
+    },
+    {
       "path": "tests/fixtures/voice-speed-preset-locale-history.json",
       "lines": 11,
       "bytes": 1198,
@@ -3777,10 +3801,22 @@
       "sha256": "bee6edd4345485ba911f4263d7c40e4f36170a86be6d12ffbfda449fbf55e6be"
     },
     {
+      "path": "tests/helpers/public-legal-privacy-clarity-6b-historical.mjs",
+      "lines": 227,
+      "bytes": 9862,
+      "sha256": "22b2d4e987edd1e862fe62d45187b14d77a7405f1cb7bec4d6574727274c7799"
+    },
+    {
       "path": "tests/helpers/public_auth_natural_historical.py",
       "lines": 36,
       "bytes": 1802,
       "sha256": "309665e9743861ad86826c6781409818195fe19e0168c9456c42dfbb63446b4e"
+    },
+    {
+      "path": "tests/helpers/public_legal_privacy_clarity_6b_historical.py",
+      "lines": 246,
+      "bytes": 11615,
+      "sha256": "aa8a66b2f2b878a6dda5458b205455bbaf670f6bc355e2ab28ca542c178b5c06"
     },
     {
       "path": "tests/helpers/voice-flow-natural-guidance-historical.mjs",
@@ -3805,6 +3841,30 @@
       "lines": 127,
       "bytes": 6431,
       "sha256": "39d26ab54568f38b310bb9f535fd011ce5c396014638669ddc697f8226db0d54"
+    },
+    {
+      "path": "tests/helpers/voice-script-history-historical.mjs",
+      "lines": 297,
+      "bytes": 14742,
+      "sha256": "2ea853306aa49f07f1ab3474a0769e2228e77efca29e94a72109e4acb30ad59f"
+    },
+    {
+      "path": "tests/helpers/voice-script-history-loader-runtime.mjs",
+      "lines": 183,
+      "bytes": 7791,
+      "sha256": "aa646bfe6b3644c632ba8aa3c5b757bdcdc51f1aef7869b33840e38d0660228c"
+    },
+    {
+      "path": "tests/helpers/voice-script-history-render-runtime.mjs",
+      "lines": 284,
+      "bytes": 11593,
+      "sha256": "b5041c3eb19fdf3be40beed4e8e1af1e645788766f864a980bfff546c2553d5a"
+    },
+    {
+      "path": "tests/helpers/voice-script-history-source.mjs",
+      "lines": 288,
+      "bytes": 11336,
+      "sha256": "89e520772c543e5017ac9b12c68d6d603ff2af0ce3dd1373b950a1fdbc30e913"
     },
     {
       "path": "tests/helpers/voice-speed-preset-locale-historical.mjs",
@@ -3843,6 +3903,12 @@
       "sha256": "0dc6b5c303ea5ab0e46206c7f0d610c1cc96f9bd3d32bbab8c20ffeb39d7d77c"
     },
     {
+      "path": "tests/helpers/voice_script_history_historical.py",
+      "lines": 279,
+      "bytes": 14302,
+      "sha256": "1583ab136c62c1e53429eecacc5aef53756c179fb369290adbb32df47c00e862"
+    },
+    {
       "path": "tests/helpers/voice_speed_preset_locale_historical.py",
       "lines": 91,
       "bytes": 3690,
@@ -3879,6 +3945,12 @@
       "sha256": "f59ac875db51a57cfadc33051aa6234bd6566ea8def0afb5efb108ad06ba7130"
     },
     {
+      "path": "tests/helpers/workspace-draft-resume-copy-historical.mjs",
+      "lines": 300,
+      "bytes": 14714,
+      "sha256": "d5d702851bf7f8a726ecf43503cea6c9fcbe2b64d4a82311762d91241f61d554"
+    },
+    {
       "path": "tests/helpers/workspace-draft-stale-session-harness.mjs",
       "lines": 259,
       "bytes": 12648,
@@ -3901,6 +3973,12 @@
       "lines": 72,
       "bytes": 3090,
       "sha256": "db11510c1064b1c1f37aeda7356c4ee8b0789e68ab67f46947e55811f2af1439"
+    },
+    {
+      "path": "tests/helpers/workspace_draft_resume_copy_historical.py",
+      "lines": 296,
+      "bytes": 13146,
+      "sha256": "baeb7eee14b089cebadde36af1d148339d1b08f62d09155cef7d9d7bedc95559"
     },
     {
       "path": "tests/logout-locale-historical.test.mjs",
@@ -3937,6 +4015,12 @@
       "lines": 62,
       "bytes": 3627,
       "sha256": "ab70eb6af118c2d3563e829466866827449ec5665b848575ff203c2031fd69c9"
+    },
+    {
+      "path": "tests/public-legal-privacy-clarity-6b-history.test.mjs",
+      "lines": 188,
+      "bytes": 8618,
+      "sha256": "745c439a11e88dfd751faef5bd08c91e6dae5d2400850c29a3176a51c873ef2a"
     },
     {
       "path": "tests/test_account_center_locale_contracts.py",
@@ -4029,6 +4113,12 @@
       "sha256": "333673d43cbe92f969bf8df62223b9089301bd2e6da84d18d7fbda6f7986d4a8"
     },
     {
+      "path": "tests/test_public_legal_privacy_clarity_6b_historical.py",
+      "lines": 205,
+      "bytes": 8376,
+      "sha256": "8ce0ef6a08996b0ea13644a1de9618362b7a050bc8448e9440a61ba8d75069ac"
+    },
+    {
       "path": "tests/test_shared_select_historical_static.py",
       "lines": 59,
       "bytes": 2813,
@@ -4051,6 +4141,12 @@
       "lines": 286,
       "bytes": 11367,
       "sha256": "53df09470f6fb074a4e7a8346b432a5af07ce339b2dee28b966bed84b8d26f0b"
+    },
+    {
+      "path": "tests/test_voice_script_history_historical.py",
+      "lines": 296,
+      "bytes": 20653,
+      "sha256": "77007ccc0cb8e6483f2b02d63180802ed7453bcd1163ca60a6c58a5e0fd8e9be"
     },
     {
       "path": "tests/test_voice_speed_preset_locale_historical.py",
@@ -4093,6 +4189,12 @@
       "lines": 188,
       "bytes": 8304,
       "sha256": "5ceb2ba945fd5168fe65a7704de5bf9127900ff999fd485af49b7dcf31baf3cc"
+    },
+    {
+      "path": "tests/test_workspace_draft_resume_copy_historical.py",
+      "lines": 292,
+      "bytes": 14663,
+      "sha256": "6b7dd3f7fc4d326df2da65ef0228f728d9144e458aaea12cfae55b1f98541973"
     },
     {
       "path": "tests/voice-flow-natural-guidance-history.test.mjs",
@@ -4143,6 +4245,30 @@
       "sha256": "2e816b4f322010cf4eeee800b6181ab3beadfa26df473e23f33e2387c48e0e9d"
     },
     {
+      "path": "tests/voice-script-history-historical.test.mjs",
+      "lines": 300,
+      "bytes": 18096,
+      "sha256": "6bf88cd3babaf76638b2182ecbacb85ca51867f76ea0b5cdba091ea68d74be0a"
+    },
+    {
+      "path": "tests/voice-script-history-loader.test.mjs",
+      "lines": 300,
+      "bytes": 17968,
+      "sha256": "9a402d9a8d664cb9897b47126f6a856ec12b3b6ad1c4387a86943fc66b1bcbb6"
+    },
+    {
+      "path": "tests/voice-script-history-render.test.mjs",
+      "lines": 242,
+      "bytes": 15575,
+      "sha256": "10935d86a378fada7d48a3028b16b796e4dda75d5396fd2f6ccbf5f50a4f2c81"
+    },
+    {
+      "path": "tests/voice-script-history-source.test.mjs",
+      "lines": 184,
+      "bytes": 11950,
+      "sha256": "6baeb675c45570e50665002b2eaa80215485be56e8e42447d45b8431635a8be3"
+    },
+    {
       "path": "tests/voice-speed-preset-locale-history.test.mjs",
       "lines": 117,
       "bytes": 5832,
@@ -4186,9 +4312,9 @@
     },
     {
       "path": "tests/webapp-presentation-partition.test.mjs",
-      "lines": 251,
-      "bytes": 23483,
-      "sha256": "8a31bdb66df4531e24570de442b7031601294e469d8882efbcfa8b772b7c1477"
+      "lines": 252,
+      "bytes": 24242,
+      "sha256": "877e2f1953287ba3a2462c1643450a1f179a1bbbacc420bb6d1f5446888ef56b"
     },
     {
       "path": "tests/workspace-current401-history.test.mjs",
@@ -4219,6 +4345,12 @@
       "lines": 333,
       "bytes": 15997,
       "sha256": "e888439933db8c318f181ac369d903891debdb3a00ba910eb2e4d0d5d44888cc"
+    },
+    {
+      "path": "tests/workspace-draft-resume-copy-history.test.mjs",
+      "lines": 300,
+      "bytes": 17802,
+      "sha256": "4e6c7b4e35421994b0faa138467115baa7309ce344f6ea6677fdfb496f86b428"
     },
     {
       "path": "tests/workspace-draft-stale-session.test.mjs",

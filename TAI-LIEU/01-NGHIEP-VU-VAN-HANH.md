@@ -1,5 +1,37 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hiện hành 14/12/2026 — lịch sử lời thoại đã kiểm cục bộ, chờ phát hành
+
+Ứng viên nguồn `d83a59d1e7562003a3b0606780d4c8e318d7c4af`, BASE
+`563187503e15939f6353d73aa172cde4db20f335`, chỉ sửa giao diện và kiểm thử
+Web. Khách bấm “Xem các phiên bản” trong chi tiết hồ sơ giọng để tải lịch
+sử của đúng lời thoại. Mỗi lần chỉ mở một lời thoại; tối đa 100 bản tóm tắt,
+50 bản mỗi trang. Chuyển trang không đọc lại mạng. Lỗi có nút thử lại,
+chữ cố định đúng VI/EN/ZH; nội dung khách viết không bị dịch.
+
+Tải lịch sử không thay ô đang viết, vùng chọn chữ, vị trí cuộn hoặc nội
+dung chưa lưu. Rời trang, tải lại hồ sơ và đăng xuất xóa phần lịch sử
+đang mở; phản hồi đến muộn không hiện lại hoặc báo lỗi nhầm. Nút khôi
+phục vẫn tuân theo quyền, trạng thái hồ sơ/lời thoại và sự đồng ý đã có.
+Không đổi API, CSRF, revision, idempotency hoặc cơ chế tạo âm thanh.
+
+Nguồn hiện hành đã đạt 278 kiểm tra trực tiếp và nhóm liên quan 194 kiểm
+tra; hai nhóm có phần giao nhau, không cộng thành tổng độ phủ. Trình
+duyệt cục bộ có 11 lượt riêng: khôi phục 3 ngôn ngữ, thử lại/giữ hai ô
+soạn 3 ngôn ngữ, phân trang/bàn phím 3 ngôn ngữ, phản hồi cũ/đăng xuất
+1 lượt VI (21 điều kiện) và quyền lưu trữ/thu hồi 1 lượt VI (14 điều kiện).
+11 ảnh đã kiểm định, giải mã và Root mở xem; không lỗi trang, console,
+yêu cầu ngoài phạm vi hoặc dọn tiến trình không sạch trong các lượt này.
+100 bản dùng để kiểm phân trang là dữ liệu giả phía trình duyệt, không
+phải tuyên bố máy chủ đã lưu 100 phiên bản.
+
+Bằng chứng phát hành PR892/runtime563 đã được giữ riêng; những câu
+“PR892 chưa VPS” bên dưới là lịch sử. Ứng viên lịch sử lời thoại hiện
+chưa push/merge/deploy, chưa kiểm giao diện production có đăng nhập.
+Không đọc dữ liệu production để bổ sung số tài khoản/bản ghi; chưa đo.
+Xem spec `2026-12-14-voice-script-history-c04.md` và phiên
+`KIEM-THU/PHIEN-VOICE-VAULT-COPY-C04-20261213.md`.
+
 ## Hiện trạng 14/12/2026 — tiếp tục cửa phát hành C04
 
 CI củaPR892 đã kết thúc:nhómA đạt29m59,nhómB vượt45phút,hai nhóm sau

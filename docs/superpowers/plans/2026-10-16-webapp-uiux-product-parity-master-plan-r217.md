@@ -1,5 +1,12 @@
 # Kế hoạch tổng WebApp standalone — UI/UX, parity sản phẩm, locale và motion
 
+> Hiện hành14/12:historysource d83a59d1/BASE563;278/194held,
+> 11native/11PNGdecoded/Rootviewed (3restore+3read+3paging+currentnessVI1
+> +rightsVI1). NativeAC03/05/06rightsLOCALđãđủ;Testerreviewdelta không
+> P0/P1/P2mới. Candidatechưapush/deploy,signedUI/AC08pháthànhcònmở.
+> PR892runtime563đãdelivered;khôngrerunpipeline. Đọc checklist03/12/
+> spec14/12history,giữfullC01–C14 vàmotion7a→7bcuối.
+
 > Mốc14/12:PR892B45m14timeout/A29m59SUCCESS,chưaVPS. FourShardR1
 > local21PASS/9negative;172rawcommands giữ,amendment4total→6mandatoryjobs,
 > 45mingiữ. Spec2026-12-14-c04-four-shard-execution;Tester/metadata/
