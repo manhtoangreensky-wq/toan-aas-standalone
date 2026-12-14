@@ -8,6 +8,23 @@ SOURCE_HEAD=d83a59d1e7562003a3b0606780d4c8e318d7c4af.
 BRANCH=codex/voice-script-history-c04;TRACKER=Issue689.
 TESTER_SESSION=TESTER-C04-HISTORY-20261214,trong phiên/projectC04 hiện có.
 
+## Cập nhật sau PR893 — sửa ngữ cảnh hai bài kiểm tra, không đổi ứng dụng
+
+HEAD302ea9a4 đãpush vàmởdraftPR893. CI49194506878kếtthúcfailure:
+nhómVoiceform79=77PASS2FAIL,hai bài3/4tronglogout-currentnessVMthiếu
+helperlịchsửthật;Verify/Authskipped. Khôngretrynguyêntrạng hoặcmerge.
+Ràđúngconsumercùnglogout tìmthêmlocaleAsyncFunction thiếuhelper;
+localRED9=0PASS9FAIL,khônggánthành9CIerrors.
+
+Antigravity4XHigh bổsung actualhelperextraction/bốn epoch vàasserts
+trongđúnghai test. TestcurrentnessR1 thiếuchuẩnhóamảngVM củahelper
+cũ,phụlụcR1Ađổiđúngv.map→hostArray.from,khôngnớideepEqual.
+Kếtquảtarget3/4=2PASS0FAILexit0/146.0249ms,haiPASS1/2giữ.
+Locale9PASS0FAILexit0/142.3073ms;mọitest/assertion/POST/locale cũgiữ.
+Source24/11native/278/194 khôngđổi/khôngrerun. ChờTester/metadata/
+provenance mới vàpushcùngPR893→newCI6,khôngnhậnCIgreen từlocal.
+PhiếuIssue689comments7685134777/7685215799,khôngtrackertrùng.
+
 ## Phạm vi đã kiểm
 
 Ba bundle UI và21tệp test/helper/fixture/CI,gói24tệp được giữ bằng raw/

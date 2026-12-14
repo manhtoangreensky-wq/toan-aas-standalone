@@ -46,6 +46,18 @@ const LOGOUT_SOURCE = extractBetween(
   '        toast(result.message || "Đã đăng xuất.");\n        window.location.assign(`/login?lang=${logoutLocale}`);\n        return;\n      }',
   "auth-logout"
 );
+const EMPTY_HISTORY_PROJECTION_SOURCE = extractBetween(
+  integrationSource,
+  "  function emptyVoiceScriptHistoryProjection() {",
+  '    return { vaultId: "", scriptId: "", vaultRevision: 0, scriptRevision: 0, state: "idle", versions: [], offset: 0 };\n  }',
+  "emptyVoiceScriptHistoryProjection"
+);
+const INVALIDATE_HISTORY_STATE_SOURCE = extractBetween(
+  integrationSource,
+  "  function invalidateVoiceScriptHistoryState(refreshDom) {",
+  "      window.__TOAN_AAS_PORTAL__ = { ...window.__TOAN_AAS_PORTAL__, voiceScriptHistory: empty };\n    }\n  }",
+  "invalidateVoiceScriptHistoryState"
+);
 
 function createDeferred() {
   let resolve, reject;
@@ -54,7 +66,7 @@ function createDeferred() {
 }
 
 const toHostValue = (v) => Array.isArray(v)
-  ? v.map(toHostValue)
+  ? Array.from(v, toHostValue)
   : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, toHostValue(x)])) : v;
 
 const validCueReceipt = () => ({
@@ -94,6 +106,10 @@ function createHarness(initialCueSheet = undefined) {
     "let mediaWorkspaceSessionEpoch = 0, musicLibraryHydrationEpoch = 0;",
     "let adminManualTopupHydrationEpoch = 0, adminManualTopupDetailEpoch = 0, adminManualTopupWriteEpoch = 0;",
     'let adminManualTopupState = emptyAdminManualTopupState("initial");',
+    "let voiceScriptHistoryRequestEpoch = 0, voiceScriptHistoryLoadedEpoch = 7;",
+    "let voiceScriptHistoryLoadedSessionEpoch = 8, voiceScriptHistoryLoadedDetailEpoch = 9;",
+    EMPTY_HISTORY_PROJECTION_SOURCE,
+    INVALIDATE_HISTORY_STATE_SOURCE,
     GUARD_SOURCE,
     LOADER_SOURCE,
     "async function runAction(action, route, detail) {",
@@ -101,7 +117,7 @@ function createHarness(initialCueSheet = undefined) {
     LOGOUT_SOURCE,
     '  throw new Error("Unsupported action: " + action);',
     "}",
-    "function getState() { return { voiceStudioSessionEpoch, voiceStudioCueSheetHydrationEpoch, canonicalSessionEpoch, mediaWorkspaceSessionEpoch, musicLibraryHydrationEpoch, adminManualTopupHydrationEpoch, adminManualTopupState }; }"
+    "function getState() { return { voiceStudioSessionEpoch, voiceStudioCueSheetHydrationEpoch, canonicalSessionEpoch, mediaWorkspaceSessionEpoch, musicLibraryHydrationEpoch, adminManualTopupHydrationEpoch, adminManualTopupState, voiceScriptHistoryRequestEpoch, voiceScriptHistoryLoadedEpoch, voiceScriptHistoryLoadedSessionEpoch, voiceScriptHistoryLoadedDetailEpoch }; }"
   ].join("\n"), context);
 
   return {
@@ -148,6 +164,20 @@ function assertLogoutCompletedCleanly(h) {
   assert.deepEqual(h.toasts, [LOGOUT_TOAST]);
   assert.deepEqual(h.assigns, ["/login?lang=vi"]);
   assert.equal(h.cueMerges().length, 0);
+  const state = h.getState();
+  assert.equal(state.voiceScriptHistoryRequestEpoch, 1);
+  assert.equal(state.voiceScriptHistoryLoadedEpoch, 0);
+  assert.equal(state.voiceScriptHistoryLoadedSessionEpoch, 0);
+  assert.equal(state.voiceScriptHistoryLoadedDetailEpoch, 0);
+  assert.deepEqual(h.projection.voiceScriptHistory, {
+    vaultId: "",
+    scriptId: "",
+    vaultRevision: 0,
+    scriptRevision: 0,
+    state: "idle",
+    versions: [],
+    offset: 0
+  });
 }
 
 test("1. current cue valid success with no logout merges cue, shows success toast, and cleans busy", async () => {

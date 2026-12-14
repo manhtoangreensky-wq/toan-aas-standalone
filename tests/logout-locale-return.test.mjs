@@ -9,6 +9,24 @@ const start = source.indexOf('      if (action === "auth-logout") {');
 const end = source.indexOf('      if (action === "start-telegram-link") {', start);
 assert(helperStart >= 0 && helperEnd > helperStart && start >= 0 && end > start);
 const helper = source.slice(helperStart, helperEnd), handler = source.slice(start, end);
+function extractHistoryFunction(startMarker, endMarker, label) {
+  const a = source.indexOf(startMarker);
+  assert.notEqual(a, -1, `Missing history helper: ${label}`);
+  assert.equal(source.indexOf(startMarker, a + startMarker.length), -1, `Ambiguous history helper: ${label}`);
+  const b = source.indexOf(endMarker, a + startMarker.length);
+  assert.notEqual(b, -1, `Missing history helper end: ${label}`);
+  return source.slice(a, b + endMarker.length);
+}
+const historyEmpty = extractHistoryFunction(
+  "  function emptyVoiceScriptHistoryProjection() {",
+  '    return { vaultId: "", scriptId: "", vaultRevision: 0, scriptRevision: 0, state: "idle", versions: [], offset: 0 };\n  }',
+  "emptyVoiceScriptHistoryProjection"
+);
+const historyInvalidate = extractHistoryFunction(
+  "  function invalidateVoiceScriptHistoryState(refreshDom) {",
+  "      window.__TOAN_AAS_PORTAL__ = { ...window.__TOAN_AAS_PORTAL__, voiceScriptHistory: empty };\n    }\n  }",
+  "invalidateVoiceScriptHistoryState"
+);
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
 // Catches losing the chosen UI language at the actual logout handler boundary.
@@ -21,14 +39,20 @@ async function logout(locale, {duringReply, reject = false, destinations = []} =
       let canonicalSessionEpoch=7,adminManualTopupHydrationEpoch=8,adminManualTopupDetailEpoch=9,
         adminManualTopupWriteEpoch=10,mediaWorkspaceSessionEpoch=11,musicLibraryHydrationEpoch=12,
         voiceStudioSessionEpoch=40;
+      let voiceScriptHistoryRequestEpoch=0,voiceScriptHistoryLoadedEpoch=7,
+        voiceScriptHistoryLoadedSessionEpoch=8,voiceScriptHistoryLoadedDetailEpoch=9;
       let adminManualTopupState={private:"CUSTOMER"};
       ${helper}
+      ${historyEmpty}
+      ${historyInvalidate}
       await (async()=>{const action="auth-logout";${handler}})();
-      return {canonicalSessionEpoch,adminManualTopupHydrationEpoch,adminManualTopupDetailEpoch,
+      return {value:{canonicalSessionEpoch,adminManualTopupHydrationEpoch,adminManualTopupDetailEpoch,
         adminManualTopupWriteEpoch,mediaWorkspaceSessionEpoch,musicLibraryHydrationEpoch,
-        voiceStudioSessionEpoch,adminManualTopupState};
+        voiceStudioSessionEpoch,adminManualTopupState},
+        historyState:{voiceScriptHistoryRequestEpoch,voiceScriptHistoryLoadedEpoch,
+          voiceScriptHistoryLoadedSessionEpoch,voiceScriptHistoryLoadedDetailEpoch}};
     `);
-  const value = await execute(() => state, new Set(["vi", "en", "zh"]),
+  const {value, historyState} = await execute(() => state, new Set(["vi", "en", "zh"]),
     () => calls.push("clear"),
     status => ({status}),
     (...args) => ({args}),
@@ -41,7 +65,7 @@ async function logout(locale, {duringReply, reject = false, destinations = []} =
     },
     message => calls.push({toast: message}),
     {location: {assign: value => destinations.push(value)}});
-  return {value, calls, destinations, state, snapshot};
+  return {value, historyState, calls, destinations, state, snapshot};
 }
 for (const [input, expected] of [["vi", "vi"], ["en", "en"], ["zh", "zh"], ["", "vi"], ["unknown", "vi"], [" EN ", "en"]]) {
   test(`logout ${JSON.stringify(input)} preserves only the reviewed locale and every cleanup/POST effect`, async () => {
@@ -58,6 +82,11 @@ for (const [input, expected] of [["vi", "vi"], ["en", "en"], ["zh", "zh"], ["", 
     assert.deepEqual(actual.calls[1].merge.musicLibraryItems, []);
     assert.deepEqual(actual.calls[1].merge.musicLibraryFilter, {q: ""});
     assert.equal(actual.calls[1].merge.musicLibraryReadState, "guarded");
+    assert.deepEqual(actual.historyState, {voiceScriptHistoryRequestEpoch: 1,
+      voiceScriptHistoryLoadedEpoch: 0, voiceScriptHistoryLoadedSessionEpoch: 0,
+      voiceScriptHistoryLoadedDetailEpoch: 0});
+    assert.deepEqual(actual.calls[1].merge.voiceScriptHistory, {vaultId: "", scriptId: "",
+      vaultRevision: 0, scriptRevision: 0, state: "idle", versions: [], offset: 0});
     assert.deepEqual(actual.state, actual.snapshot, "Logout presentation must not rewrite profile or locale");
   });
 }

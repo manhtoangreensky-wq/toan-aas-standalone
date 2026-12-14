@@ -96,5 +96,21 @@ Khôngrerun các nhóm ổn định chỉ vìdocs/HEAD thay đổi.
 
 SignedproductionUI,fullC04/C01–C14/device/Safari/PWA/motion không được
 nhận đãđạt từhash/HTTP200/CI/localhost. Motion7a→7b vẫn cuối.
+
+## Phụ lục CI sau PR893 — hai consumer kiểm thử logout
+
+CI49194506878 trênHEAD302ea9a4 dừngởVoiceform79=77P2F;VMtrích
+actionlogout thiếuhaihelperlịchsử/bốn epochmới. LocalRED4=2P2F,
+consumerlocaleAsyncFunctionRED9=0P9F. Đây làthiếungữcảnhkiểmthử
+củađiềuphối,khônglỗiappđãtáihiện. Khônggỡinvalidator khỏiluồngapp.
+
+Allowlist bổsung đúngtests/voice-studio-logout-currentness.test.mjs và
+tests/logout-locale-return.test.mjs;actualhelper lấynguyênnguồn,
+khôngno-opstub/importfullbundlepin/đổihandler/bỏassertions.
+Currentness4records+R1A1lineArray.from sửaarrayrealm,253lines;
+locale6records,103lines. R1A target2PASS+haiPASSgiữ,locale9PASS.
+Scope/metadata/provenance/Tester/CI6 mới theođúngcùngPR893;
+khôngrerun11native hoặcnhậnfullgoal/LIVEtừtestpatch.
+
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PRODUCTION_DATA_WRITES=0;
 ENV_MUTATIONS=0;LIVE_PASS=NOT_TESTED;WHOLE_GOAL_COMPLETE=false.

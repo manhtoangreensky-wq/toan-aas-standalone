@@ -7,6 +7,18 @@ BASE563187503e15939f6353d73aa172cde4db20f335.
 SOURCE_HEADd83a59d1e7562003a3b0606780d4c8e318d7c4af.
 PhiênTESTER-C04-HISTORY-20261214,cùngIssue689/projectC04 hiện có.
 
+## Delta CI hai test logout sau PR893
+
+Reviewđộclập chỉđọcđúnghaitest:15/15scopechecks/exit0,khôngP0/P1/P2mới.
+Host253SHAca9dad632251768fee6bef7ecdacb460d8254823bac716a8f8d894275ea6737a;
+locale103SHAaffdee3767747ec9fca6a0a49808b824716258db58f7b4cff2aab6ab3e2316e0.
+InversehostR1A→R1→original223vàlocale6records→original74đúngbyte;
+forwardroundtripsđạt,original4hosttestbodiesgiữ. Helperactualsource/
+bốnepoch/strictassertionsđúng,khôngno-op hoặcđổilogoutaction.
+Rootactualhosttarget2PASS+haiPASSgiữ/locale9PASSđãđọc.
+Khôngtest/native/global115rerun,khôngmetadata/OwnerYAMLread.
+Chấpnhậnsource-deltađểtiếpcùngPR893freshCI;khôngfullCI/LIVE.
+
 ## Kết luận
 
 Không phát hiện P0/P1/P2 mới trong hai ca bổ sung. Đủ bằng chứng đóng
