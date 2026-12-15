@@ -201,9 +201,10 @@ export function publicLegalPrivacyClarity6bHistoricalSource(source, file) {
     throw new TypeError("source and file must be strings");
   }
   if (source.length === 0) return source;
-  source = applyStep6ClosureHistorical(source, file);
+  if (file === "static/portal/portal-motion.js") return applyStep6ClosureHistorical(source, file);
   const op = OPERATIONS.get(file);
   if (!op) return source;
+  source = applyStep6ClosureHistorical(source, file);
   source = applyVoiceScriptHistoryHistorical(source, file);
   source = applyWorkspaceDraftResumeCopyHistorical(source, file);
   source = shellMetadataNaturalCopy6c1HistoricalSource(source, file);

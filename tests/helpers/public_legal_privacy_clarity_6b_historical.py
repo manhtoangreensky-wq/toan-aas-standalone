@@ -225,11 +225,13 @@ def public_legal_privacy_clarity_6b_historical_source(source: str, file: str) ->
         raise TypeError("source and file must be str")
     if not source:
         return source
-    if type(source) is str and type(file) is str:
-        source = _apply_step6_closure_historical(source, file)
+    if type(source) is str and file == "static/portal/portal-motion.js":
+        return _apply_step6_closure_historical(source, file)
     ops = _load_operations()
     if file not in ops:
         return source
+    if type(source) is str and type(file) is str:
+        source = _apply_step6_closure_historical(source, file)
     if type(source) is str and type(file) is str:
         source = _apply_voice_script_history_historical(source, file)
     source = shell_metadata_natural_copy_6c1_historical_source(source, file)
