@@ -117,6 +117,12 @@ jobs:
           node --check tests/helpers/voice-script-history-historical.mjs
           node --test tests/voice-script-history-loader.test.mjs tests/voice-script-history-render.test.mjs tests/voice-script-history-source.test.mjs tests/voice-script-history-historical.test.mjs
           python -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_script_history_historical.py
+      - name: Voice speed preset display regressions
+        run: |
+          node --check tests/helpers/voice-speed-display-subject.mjs
+          node --check tests/helpers/voice-speed-preset-display-historical.mjs
+          node --test tests/voice-speed-display-c06.test.mjs tests/voice-speed-preset-locale.test.mjs tests/voice-speed-preset-display-history.test.mjs
+          python -B -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_speed_preset_display_historical.py
       - name: Catalog historical scan regression
         run: |
           node --check tests/helpers/feature-catalog-full-bundle135-historical.mjs

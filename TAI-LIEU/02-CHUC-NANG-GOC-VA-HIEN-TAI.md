@@ -1,5 +1,17 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu hiện hành 15/12/2026 — nhãn tốc độ C06
+
+INITIAL_FEATURE_DOC=NOT_FOUND trong giới hạn10tài liệu đã mở;948đường dẫn liệt kê không là948tài liệu đã đọc. Không tạo lại danh sách tính năng ban đầu. Contract18/10/2026 tại mụcR218 phía dưới có thật nhưng là contract cũ,không được gọi làtài liệu khởi tạo. PlanVoiceStudio31/07 ghi khôngTTS nên không dùng làm nguồn gốcTTS.
+
+|Phần đã có trong contract18/10|C06 đã đo cục bộ|Giới hạn|
+|---|---|---|
+|speed số0.1–2,mặc định1,tts/saved chungfield|Giữ min/max/step/một namedfield;nhãn phản ánh mức có sẵn/tùy chỉnh/trung tính|Không đổi quyền/API/collector hoặc tự sửa số|
+|Ba mứcChậm/Chuẩn/Nhanh|Chọn mức→số;gõ số→lựa chọn;RAMremount/hai route giữ riêng|Chrome390×844,syntheticclientdraft,không lưu backend|
+|ChữVI/EN/ZH vàgiá trị gửi dạng số|6mount/30valid/12pairedform;12invalid/recovery chỉVI|Không dịch nội dung khách,khôngSafari/visual/motion/signedUIclaim|
+
+Renderer53/history126Node87Py/partition12/broader157Node478Py được giữ theo fingerprint,không cộng thành tổng. Xemspec `2026-12-15-voice-speed-preset-display-c06.md`,readiness/evidence/phiênTester cùng mã. C06 chưa commit/merge/deploy ởmốc này;C04PR893 đãgiao runtime95a78c83 theo evidence giữ,không kiểmVPS mới. Những đoạn14/12 vàVSP30/11 phía dưới giữ nguyên lịch sử;không suy rằngC01–C14 hoặc toànmotion đã xong. Không đoDBproduction hoặc kết luận mãchết/thưviệnthừa ngoài phạmvi.
+
 ## Hiện hành 14/12/2026 — đối chiếu lịch sử lời thoại C04
 
 Nguồn gốc có thật `docs/migration/VOICE_STUDIO_CONTRACT.md`, nguyên văn:

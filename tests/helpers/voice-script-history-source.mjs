@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-
+import { applyVoiceSpeedPresetDisplayHistorical, verifyVoiceSpeedPresetPhysicalSource } from "./voice-speed-preset-display-historical.mjs";
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FIXTURE_REL_PATH = "tests/fixtures/voice-script-history-panel-source.json";
 const REGEX_PREFIX_WORDS = new Set([
@@ -74,7 +74,9 @@ export function verifyCandidateSources(sourcesByFile) {
 export function readAndVerifyPhysicalCandidateSources() {
   const rawByFile = {};
   for (const entry of FROZEN_FIXTURE.files) {
-    rawByFile[entry.file] = fs.readFileSync(path.resolve(REPO_ROOT, entry.file), "utf8");
+    const raw = fs.readFileSync(path.resolve(REPO_ROOT, entry.file), "utf8");
+    const verified = verifyVoiceSpeedPresetPhysicalSource(raw, entry.file);
+    rawByFile[entry.file] = applyVoiceSpeedPresetDisplayHistorical(verified, entry.file);
   }
   return verifyCandidateSources(rawByFile);
 }

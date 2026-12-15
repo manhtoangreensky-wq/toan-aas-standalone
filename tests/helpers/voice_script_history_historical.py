@@ -7,6 +7,10 @@ from pathlib import Path
 import re
 from types import MappingProxyType
 
+from tests.helpers.voice_speed_preset_display_historical import (
+    apply_voice_speed_preset_display_historical as _apply_voice_speed_preset_display_historical,
+)
+
 VOICE_SCRIPT_HISTORY_FAILURE_PREFIX = "FAIL:"
 VOICE_SCRIPT_HISTORY_SCHEMA = "voice-script-history-panel-source.v1"
 VOICE_SCRIPT_HISTORY_BASE_SHA = "c0b3f324f4c2262817f1bed6f2fd8f009ee41a99"
@@ -276,4 +280,5 @@ def apply_voice_script_history_historical(source: str, file: str) -> str:
         raise TypeError(f"{VOICE_SCRIPT_HISTORY_FAILURE_PREFIX} source and file must be primitive strings")
     if file not in _KNOWN_FILES or source == "":
         return source
+    source = _apply_voice_speed_preset_display_historical(source, file)
     return _invert_known_file_source(source, _load_compiled_fixture()[file])

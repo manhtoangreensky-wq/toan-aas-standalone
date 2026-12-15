@@ -1,5 +1,20 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C06 — nhãn tốc độ, 15/12/2026
+
+Phiên `C06-PRESET-DISPLAY-TESTER`,Issue#689;BASE95a78c83,16filefingerprints cùngevidence. Spec/phiên15/12voice-speed-preset-display-c06.
+
+|Case|Mức|Kết quả bắt buộc|Bằng chứng/trạng thái|
+|---|---|---|---|
+|C06-AC01|nặng|Số tương đương1 chọnchuẩn1.0 màgiữraw;ba mức giữ|Renderer53;6mount/30valid cục bộ|
+|C06-AC02|nặng|Tùychỉnh1.1/2.0;invalid trungtính,khôngclamp|12UAinvalid/recoveryVI,hairoute|
+|C06-AC03|nặng|Originalinput/change/submit→fields→RAMremount|30valid cóimmediate/action/remount|
+|C06-AC04|nặng|VI/EN/ZH vàhairoute khôngchéotrạngthái|12pairedform bổsung;khônglayoutproduction|
+|C06-AC05|chặn-bán-hàng|16file/protectedpins/validation/collector/quyềnkhôngđổi|History126Node87Py/partition12/broader157Node478Pygiữ|
+|C06-AC06|chặn-bán-hàng|Tester/docs/provenance→PRCI6/main6/Webdeploy/runtime/signedUI|Còn cửa phát hành;khôngnhậnwholegoal hoànthành|
+
+6/30/12/12 không60test;nhómđãgiữkhôngcộngcoverage vàkhôngrerun vìdocs/HEAD. RegressionVUI-QUOTE-01..03 giữtheoevidence nguồncũ,khôngnhậnChromechứngminhquote/integration/backend. Motion7a→7bcuối.
+
 ## C04 — lịch sử lời thoại, 14/12/2026
 
 Cùng phiên `PHIEN-VOICE-VAULT-COPY-C04-20261213.md` vàIssue689.

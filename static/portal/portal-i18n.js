@@ -18233,6 +18233,8 @@
     ["field.voice_profile_id.help","Chỉ hiện những giọng bạn được dùng.","Only voices available for you to use are shown.","只显示你可以使用的声音。"],
     ["field.speed.label","Tốc độ đọc","Reading speed","语速"],
     ["field.speed.presetLabel","Tốc độ đọc gợi ý","Suggested reading speed","建议语速"],
+    ["field.speed.presetCustomLabel","Tùy chỉnh: {value}×","Custom: {value}×","自定义：{value}×"],
+    ["field.speed.presetInvalidLabel","Nhập tốc độ hợp lệ","Enter a valid speed","请输入有效语速"],
     ["field.speed.help","Chọn tốc độ nghe thoải mái, phù hợp với bạn.","Choose a comfortable listening pace.","选择听起来舒适的语速。"],
     ["option.speed.1.0","1,0× — mức chuẩn","1.0× — standard","1.0× — 标准"],
     ["option.speed.0.85","0,85× — chậm hơn","0.85× — slower","0.85× — 较慢"],
