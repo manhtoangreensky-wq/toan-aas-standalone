@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { renderPlainLanguage } from './helpers/account-plain-language-render.mjs';
 import { shellMetadataNaturalCopy6c1HistoricalSource } from './helpers/shell-metadata-natural-copy-6c1-historical.mjs';
 import { applyVoiceScriptHistoryHistorical } from './helpers/voice-script-history-historical.mjs';
+import { applyStep6ClosureHistorical } from './helpers/step6-closure-historical.mjs';
 
 const BASE_SHA = 'a61bffa647d860b4ee28444ef491a49872e2db48';
 const ROUTES = ['/legal', '/privacy'];
@@ -236,7 +237,7 @@ test('catalogue has exact 7 active legalPrivacy keys in VI/EN/ZH with no row.* o
 });
 
 test('portal-theme.css matches frozen BASE plus exact scoped 6B append only', () => {
-  const physicalCss = fs.readFileSync('static/portal/portal-theme.css', 'utf8').replace(/\r\n/g, '\n');
+  const physicalCss = applyStep6ClosureHistorical(fs.readFileSync('static/portal/portal-theme.css', 'utf8'), 'static/portal/portal-theme.css').replace(/\r\n/g, '\n');
   const baseCss = gitShowBase('static/portal/portal-theme.css').replace(/\r\n/g, '\n');
   assert.ok(!EXACT_REQUIRED_CSS_APPEND.includes('!important'));
   assert.ok(!EXACT_REQUIRED_CSS_APPEND.includes('#'));

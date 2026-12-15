@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { applyStep6ClosureHistorical } from "./step6-closure-historical.mjs";
 import { applyVoiceSpeedPresetDisplayHistorical } from "./voice-speed-preset-display-historical.mjs";
 export const VOICE_SCRIPT_HISTORY_FAILURE_PREFIX = "FAIL:";
 export const VOICE_SCRIPT_HISTORY_SCHEMA = "voice-script-history-panel-source.v1";
@@ -293,6 +294,6 @@ export function applyVoiceScriptHistoryHistorical(source, file) {
     throw new TypeError(`${VOICE_SCRIPT_HISTORY_FAILURE_PREFIX} source and file must be primitive strings`);
   }
   if (!KNOWN_FILES.has(file) || source === "") return source;
-  const baseSource = applyVoiceSpeedPresetDisplayHistorical(source, file);
+  const baseSource = applyVoiceSpeedPresetDisplayHistorical(applyStep6ClosureHistorical(source, file), file);
   return invertKnownFileSource(baseSource, loadCompiledFixture()[file]);
 }

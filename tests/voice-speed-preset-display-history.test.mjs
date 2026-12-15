@@ -20,6 +20,7 @@ import {
   VOICE_SCRIPT_HISTORY_SCHEMA, applyVoiceScriptHistoryHistorical,
 } from "./helpers/voice-script-history-historical.mjs";
 import { verifyCandidateSources } from "./helpers/voice-script-history-source.mjs";
+import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_PATH = path.join(REPO_ROOT, "tests", "fixtures", "voice-speed-preset-display-source.json");
@@ -262,9 +263,9 @@ test("H16: dependency/import/linecap/no-cycle, C04 seam metadata, and runtime ge
   const skipRe = new RegExp("\\b(?:test|it|describe)\\.(?:sk" + "ip|on" + "ly|to" + "do)\\b|\\{\\s*(?:sk" + "ip|on" + "ly|to" + "do)\\s*:");
   const policy = [
     [NEW_HELPER_PATH, new Set()],
-    [NEW_TEST_PATH, new Set(["./helpers/voice-speed-preset-display-historical.mjs", "./helpers/voice-script-history-historical.mjs", "./helpers/voice-script-history-source.mjs"])],
-    [C04_HELPER_PATH, new Set(["./voice-speed-preset-display-historical.mjs"])],
-    [C04_TEST_PATH, new Set(["./helpers/voice-script-history-historical.mjs", "./helpers/voice-speed-preset-display-historical.mjs"])],
+    [NEW_TEST_PATH, new Set(["./helpers/voice-speed-preset-display-historical.mjs", "./helpers/voice-script-history-historical.mjs", "./helpers/voice-script-history-source.mjs", "./helpers/step6-closure-historical.mjs"])],
+    [C04_HELPER_PATH, new Set(["./voice-speed-preset-display-historical.mjs", "./step6-closure-historical.mjs"])],
+    [C04_TEST_PATH, new Set(["./helpers/voice-script-history-historical.mjs", "./helpers/voice-speed-preset-display-historical.mjs", "./helpers/step6-closure-historical.mjs"])],
   ];
   for (const [filePath, allowed] of policy) {
     const src = fs.readFileSync(filePath, "utf8");
@@ -282,7 +283,7 @@ test("H16: dependency/import/linecap/no-cycle, C04 seam metadata, and runtime ge
   assert.equal(VOICE_SCRIPT_HISTORY_FIXTURE_SHA256, "f5078cd146765b4c432e65ec9400a0aa59cf6de4ab997cd9127f9d5c96f1d93b");
   const rawByFile = Object.fromEntries(VOICE_SCRIPT_HISTORY_FILE_PINS.map((pin) => [pin.file, fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8")]));
   assert.throws(() => verifyCandidateSources(rawByFile), /Rejected non-candidate source/);
-  const c04ByFile = Object.fromEntries(Object.entries(rawByFile).map(([file, raw]) => [file, applyVoiceSpeedPresetDisplayHistorical(verifyVoiceSpeedPresetPhysicalSource(raw, file), file)]));
+  const c04ByFile = Object.fromEntries(Object.entries(rawByFile).map(([file, raw]) => [file, applyVoiceSpeedPresetDisplayHistorical(verifyVoiceSpeedPresetPhysicalSource(applyStep6ClosureHistorical(raw, file), file), file)]));
   assert.equal(verifyCandidateSources(c04ByFile).hashes["static/portal/portal.js"], VOICE_SCRIPT_HISTORY_FILE_PINS[0].candidate_sha256_lf);
   assert.throws(() => verifyCandidateSources({ "static/portal/portal.js": c04ByFile["static/portal/portal.js"] }), /Expected exact 3 candidate files/);
   assert.throws(() => verifyCandidateSources({ ...c04ByFile, "static/portal/portal.js": mutateOneByte(c04ByFile["static/portal/portal.js"], 0) }), /Rejected non-candidate source/);

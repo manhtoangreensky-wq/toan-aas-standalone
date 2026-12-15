@@ -359,6 +359,7 @@
     };
 
     if (pendingTargets.length && typeof window.IntersectionObserver === "function") {
+      const workspaceScroller = root && typeof root.closest === "function" ? root.closest(".portal-workspace") : null;
       observer = new window.IntersectionObserver((entries) => {
         if (!isCurrentMount()) return;
         entries.forEach((entry) => {
@@ -372,9 +373,14 @@
       if (typeof window.addEventListener === "function" && typeof window.removeEventListener === "function") {
         window.addEventListener("scroll", scheduleViewportFallback, { passive: true });
         window.addEventListener("resize", scheduleViewportFallback);
+        const hasScroller = workspaceScroller && workspaceScroller !== window
+          && typeof workspaceScroller.addEventListener === "function"
+          && typeof workspaceScroller.removeEventListener === "function";
+        if (hasScroller) workspaceScroller.addEventListener("scroll", scheduleViewportFallback, { passive: true });
         removeViewportFallbackListeners = () => {
           window.removeEventListener("scroll", scheduleViewportFallback);
           window.removeEventListener("resize", scheduleViewportFallback);
+          if (hasScroller) workspaceScroller.removeEventListener("scroll", scheduleViewportFallback);
         };
       }
     } else {
@@ -393,7 +399,7 @@
     if (pendingTargets.length && timerHost) {
       revealFallbackTimer = timerHost.setTimeout(() => {
         if (!isCurrentMount()) return;
-        revealReadablePendingTargets();
+        pendingTargets.forEach(revealTarget);
       }, WORKSPACE_REVEAL_FALLBACK_MS);
     } else {
       targets.forEach(revealTarget);

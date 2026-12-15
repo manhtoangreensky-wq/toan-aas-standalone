@@ -1,6 +1,15 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
-## Hiện hành 15/12/2026 — nhãn tốc độ đã kiểm cục bộ, chưa lên web
+## Hiện hành 15/12/2026 — Step 6 Closure (C05/C06-S2/WCAG Light-Dark/CJK & Motion 7a/7b) đã kiểm cục bộ
+
+Bản `codex/step6-closure-20261215` trên BASE `e03b9989` (PR `#894` đã giao C06 tốc độ) khóa trọn các phần giao diện/motion còn mở trong Batch 1 & Batch 2 mà không chạm Bot/SubDub/ví/PayOS/ENV/dữ liệu production:
+- **C05 Cue-sheet race & overlap (`integration.js`)**: khóa stale `voiceStudioCueSheetActionEpoch` khi rehydrate/chuyển route/phiên và giữ `aria-busy` theo độ sâu khi click chồng `voice-script-cue-sheet`.
+- **C06-S2 Workspace draft write ownership (`integration.js`)**: gắn `workspaceDraftWriteEpoch` + `beginWorkspaceDraftWriteOwnership` / `workspaceDraftWriteIsCurrent` / `pushedProjectRoute` cho save, update, archive, attach để hủy toast/refresh/navigation muộn khi đổi route hoặc phiên, giữ nguyên `acknowledged`/`discardSubmission`.
+- **C09/C12/C02 Light & Dark WCAG + CJK (`portal-theme.css`)**: bổ sung fallback CJK (`"Noto Sans SC"`, `"PingFang SC"`, `"Microsoft YaHei"`, `"Hiragino Sans GB"`) và vá tương phản Light/Dark đạt `0` vi phạm WCAG AA, `0` tràn ngang qua `390/700/701/1440px`.
+- **Motion 7a/7b (`portal-motion.js`)**: gắn scroll fallback cho container `.portal-workspace` trong `mountWorkspace` và hoàn tất `pendingTargets` tại `WORKSPACE_REVEAL_FALLBACK_MS` (`900ms`). Chrome CDP đo thật: `dimCount=0`, `pendingAfterScroll=0`, toggle `prefers-reduced-motion` dọn sạch `leftover=0`, `CLS=0.0001/0`, `LCP=1096ms/328ms`, `INP=34ms`, `FPS=62`, `longtasks=1/0`, micro `160ms`/`220ms`, `0` lỗi runtime.
+- Giới hạn giữ nguyên: `C08` signed Admin live AC7, `C10` Safari/iPhone/screenreader phần cứng thật, `C11` offline production (`WEBAPP_PWA_ENABLED=false`), `C06-E1` 24h idle VPS; chờ CI 6/6, merge, deploy Web-only và xác minh LIVE.
+
+### Mốc trước đó 15/12/2026 — nhãn tốc độ C06 (đã gộp vào `e03b9989`)
 
 Trên Tạo giọng đọc và Giọng đã lưu, lựa chọn gợi ý phản ánh số khách đang dùng: mức có sẵn được chọn đúng,1.1/2.0 hiện tùy chỉnh,giá trị trống/sai hiện lời nhắc mà không tự sửa số. Chọn một mức cập nhật ô số;gõ số cập nhật lựa chọn. Chỉ ô số được thu vào bản nháp;hai biểu mẫu giữ riêng trạng thái. Chữ cố định cóVI/EN/ZH,nội dung khách không bị dịch.
 

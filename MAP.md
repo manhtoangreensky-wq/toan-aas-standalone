@@ -1,6 +1,13 @@
 # MAP — TOAN AAS standalone WebApp
 
-## Hiện hành 15/12/2026 — C06 đã kiểm cục bộ, chưa phát hành
+## Hiện hành 15/12/2026 — Step 6 Closure (Batch 1 C05/C06-S2/WCAG/CJK + Batch 2 Motion 7a/7b) đã kiểm cục bộ
+
+- Nhánh `codex/step6-closure-20261215` trên BASE `e03b9989` (PR `#894` đã tích hợp C06 speed display). Sửa 3 file ứng dụng: `static/portal/integration.js` (C05 cue-sheet stale epoch + overlapping `voiceScriptCueBusyDepth`; C06-S2 `workspaceDraftWriteEpoch`/`beginWorkspaceDraftWriteOwnership`/`workspaceDraftWriteIsCurrent`/`pushedProjectRoute`), `static/portal/portal-theme.css` (Light/Dark WCAG contrast + CJK fallback fonts), và `static/portal/portal-motion.js` (Motion 7a `.portal-workspace` scroll fallback listener + bounded reveal fallback).
+- Spec & Tests mới: `docs/superpowers/specs/2026-12-15-step6-closure-c05-c06-visual.md`, `tests/step6-closure-historical.test.mjs`, `tests/test_step6_closure_historical.py`, `tests/step6-closure-c05-c06-races.test.mjs`, `tests/test_step6_closure_chrome_gates.py`, `tests/test_step6_motion_7a_7b.py`; adapter lịch sử `tests/fixtures/step6-closure-history.json` (`18` hunks, BASE `e03b9989`).
+- Kết quả đo cục bộ: Chrome E2E `test_step6_closure_chrome_gates.py` PASS (`0` runtime errors, `C06 P0/O2/S2` + `C05` stale rehydrate, Light/Dark `0` low-contrast/overflow ở `390/700/701/1440px`, CJK font fallback); Chrome Motion `7a/7b` `test_step6_motion_7a_7b.py` PASS (`CLS 0.0001/0`, `LCP 1096ms/328ms`, `INP 34ms`, `FPS 62`, `longtasks 1/0`, micro `160ms`/`220ms`, reduced-motion clean); `648 Node / 822 Py` explicit presentation + `29 Node / 35 Py` motion PASS.
+- Blocker giữ ranh giới (không giả lập): `C08` signed Admin live AC7, `C10` hardware Safari/iPhone/screenreader, `C11` `pwa_enabled=false`, `C06-E1` idle 24h VPS; chờ CI 6/6, merge, Web deploy & live verification.
+
+### Mốc lịch sử trước đó 15/12/2026 — C06 nhãn tốc độ (đã hợp nhất vào `e03b9989`)
 
 - BASE95a78c83/nhánhcodex/voice-speed-preset-display-c06;16tệp nguồn/test/CI khớp đề xuấtAntigravity4XHigh. Nhãn tốc độ trênTTS/Giọng đã lưu phản ánh số có sẵn/tùy chỉnh/trung tính;input/change/submit thật vàRAMremount đã kiểmChrome cô lập.
 - Giữ renderer53/history126Node87Py/partition12/broader157Node478Py;157=145giữ+1+11,không cộngcoverage. Chrome6mount/30valid/12isolation/12invalid,0unexpected/page/console;khôngsignedauth/backend/visual/motionclaim.

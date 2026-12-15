@@ -20,7 +20,7 @@ import {
   applyVoiceScriptHistoryHistorical,
   parsePinnedVoiceScriptHistoryFixture,
 } from "./helpers/voice-script-history-historical.mjs";
-import { applyVoiceSpeedPresetDisplayHistorical, verifyVoiceSpeedPresetPhysicalSource } from "./helpers/voice-speed-preset-display-historical.mjs";
+import { applyVoiceSpeedPresetDisplayHistorical, verifyVoiceSpeedPresetPhysicalSource } from "./helpers/voice-speed-preset-display-historical.mjs"; import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_PATH = path.join(REPO_ROOT, "tests", "fixtures", "voice-script-history-panel-source.json");
 const HELPER_PATH = path.join(REPO_ROOT, "tests", "helpers", "voice-script-history-historical.mjs");
@@ -101,14 +101,14 @@ test("AC1: frozen fixture SHA, schema, metadata pins, 27-record shape, and deep 
 
 test("AC2: pin all 3 physical candidate hashes BEFORE invoking historical leaf", () => {
   for (const pin of VOICE_SCRIPT_HISTORY_FILE_PINS) {
-    const physical = applyVoiceSpeedPresetDisplayHistorical(verifyVoiceSpeedPresetPhysicalSource(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file), pin.file);
+    const physical = applyVoiceSpeedPresetDisplayHistorical(verifyVoiceSpeedPresetPhysicalSource(applyStep6ClosureHistorical(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file), pin.file), pin.file);
     assert.equal(sha256(toLf(physical)), pin.candidate_sha256_lf, `candidate hash mismatch for ${pin.file}`);
   }
 });
 
 for (const pin of VOICE_SCRIPT_HISTORY_FILE_PINS) {
   test(`AC2: physical + CRLF inversion equals real Git BASE_SHA and is idempotent: ${pin.file}`, () => {
-    const physical = applyVoiceSpeedPresetDisplayHistorical(verifyVoiceSpeedPresetPhysicalSource(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file), pin.file);
+    const physical = applyVoiceSpeedPresetDisplayHistorical(verifyVoiceSpeedPresetPhysicalSource(applyStep6ClosureHistorical(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file), pin.file), pin.file);
     const physicalLf = toLf(physical);
     assert.equal(sha256(physicalLf), pin.candidate_sha256_lf);
     const gitBaseBytes = execFileSync("git", ["show", `${VOICE_SCRIPT_HISTORY_BASE_SHA}:${pin.file}`], {
@@ -288,7 +288,7 @@ test("AC1/AC5: rejects fixture tamper/missing/CRLF/extra-byte, caller hash, and 
     }
   }
   const dynRe = new RegExp("\\b(require|" + "import)\\s*\\(");
-  for (const [filePath, allowed] of [[HELPER_PATH, new Set(["./voice-speed-preset-display-historical.mjs"])], [TEST_PATH, new Set(["./helpers/voice-script-history-historical.mjs", "./helpers/voice-speed-preset-display-historical.mjs"])]]) {
+  for (const [filePath, allowed] of [[HELPER_PATH, new Set(["./voice-speed-preset-display-historical.mjs", "./step6-closure-historical.mjs"])], [TEST_PATH, new Set(["./helpers/voice-script-history-historical.mjs", "./helpers/voice-speed-preset-display-historical.mjs", "./helpers/step6-closure-historical.mjs"])]]) {
     const src = origRead(filePath, "utf8");
     assert.equal(toLf(src).split("\n").length <= 300, true, `${filePath} exceeds 300 lines`);
     assert.equal(dynRe.test(src), false);

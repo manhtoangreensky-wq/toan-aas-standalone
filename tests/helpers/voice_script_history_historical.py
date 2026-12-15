@@ -10,6 +10,7 @@ from types import MappingProxyType
 from tests.helpers.voice_speed_preset_display_historical import (
     apply_voice_speed_preset_display_historical as _apply_voice_speed_preset_display_historical,
 )
+from tests.helpers.step6_closure_historical import apply_step6_closure_historical as _apply_step6_closure_historical
 
 VOICE_SCRIPT_HISTORY_FAILURE_PREFIX = "FAIL:"
 VOICE_SCRIPT_HISTORY_SCHEMA = "voice-script-history-panel-source.v1"
@@ -280,5 +281,5 @@ def apply_voice_script_history_historical(source: str, file: str) -> str:
         raise TypeError(f"{VOICE_SCRIPT_HISTORY_FAILURE_PREFIX} source and file must be primitive strings")
     if file not in _KNOWN_FILES or source == "":
         return source
-    source = _apply_voice_speed_preset_display_historical(source, file)
+    source = _apply_step6_closure_historical(_apply_voice_speed_preset_display_historical(source, file), file)
     return _invert_known_file_source(source, _load_compiled_fixture()[file])

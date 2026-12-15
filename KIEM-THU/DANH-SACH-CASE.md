@@ -1,6 +1,19 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
-## C06 — nhãn tốc độ, 15/12/2026
+## Step 6 Closure — C05, C06-S2, WCAG Light/Dark, CJK & Motion 7a/7b (15/12/2026)
+
+Nhánh `codex/step6-closure-20261215`, BASE `e03b9989`, spec `docs/superpowers/specs/2026-12-15-step6-closure-c05-c06-visual.md`, báo cáo `docs/reports/step6-closure-readiness-20261215.md`.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng / Trạng thái |
+|---|---|---|---|
+| S6-C05 | chặn-bán-hàng | Cue-sheet sau rehydrate/route-change rỗng cueCount=0, 0 toast rò; overlap giữ busy | `step6-closure-c05-c06-races.test.mjs` + Chrome E2E `test_step6_closure_chrome_gates.py` PASS |
+| S6-C06-S2 | chặn-bán-hàng | Save/update/archive/attach lỗi/xong muộn khi đổi route/phiên hoặc trùng write bị chặn, giữ `discardSubmission` | `step6-closure-c05-c06-races.test.mjs` + Chrome E2E `P0/O2/S2` PASS |
+| S6-VISUAL | nặng | Light/Dark `0` low-contrast WCAG AA, CJK font fallback (`Noto Sans SC`), `0` overflow ở `390/700/701/1440px` | Chrome E2E `test_step6_closure_chrome_gates.py` PASS + PNG inspected |
+| S6-M7A | chặn-bán-hàng | Scroll `.portal-workspace` và settled `>=900ms` đạt `dimCount=0`, toggle `prefers-reduced-motion` `leftover=0` | `tests/test_step6_motion_7a_7b.py` + `29 Node / 35 Py` PASS |
+| S6-M7B | nặng | `CLS<0.10` (`0.0001/0`), `LCP<=2.5s` (`1096ms/328ms`), `INP<=200ms` (`34ms`), `FPS=62`, `longtasks 1/0`, micro `160ms`/`220ms` | `tests/test_step6_motion_7a_7b.py` Chrome telemetry PASS |
+| S6-BLOCKERS | ranh-giới | Không giả lập `C08` admin live AC7, `C10` Safari/iPhone/SR hardware, `C11` `pwa_enabled=false`, `C06-E1` idle 24h | Giữ nguyên trạng thái `BLOCKED` / `NOT_TESTED_HARDWARE` / `UNVERIFIED` trong `step6-closure-readiness-20261215.md` |
+
+### Mốc trước đó 15/12/2026 — C06 nhãn tốc độ (đã hợp nhất `e03b9989`)
 
 Phiên `C06-PRESET-DISPLAY-TESTER`,Issue#689;BASE95a78c83,16filefingerprints cùngevidence. Spec/phiên15/12voice-speed-preset-display-c06.
 
