@@ -123,6 +123,11 @@ jobs:
           node --check tests/helpers/voice-speed-preset-display-historical.mjs
           node --test tests/voice-speed-display-c06.test.mjs tests/voice-speed-preset-locale.test.mjs tests/voice-speed-preset-display-history.test.mjs
           python -B -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_voice_speed_preset_display_historical.py
+      - name: Step 6 closure regressions
+        run: |
+          node --check tests/helpers/step6-closure-historical.mjs
+          node --test tests/step6-closure-historical.test.mjs tests/step6-closure-c05-c06-races.test.mjs tests/workspace-motion-read-order.test.cjs tests/motion-replace-ownership.test.mjs tests/r216-motion-lifecycle-compositor.test.mjs
+          python -B -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_step6_closure_historical.py tests/test_portal_motion_foundation_contracts.py tests/test_uiux_m01_motion_measured_regression.py tests/test_step6_closure_chrome_gates.py tests/test_step6_motion_7a_7b.py
       - name: Catalog historical scan regression
         run: |
           node --check tests/helpers/feature-catalog-full-bundle135-historical.mjs

@@ -212,8 +212,8 @@ Không dùng phụ lục này để bỏ qua đăng nhập, giả phiên hoặc 
 | 6c1 / `SHELL-METADATA-NATURAL-COPY-6C1` |90metadata leaf vàonegenericSet từAntigravity đãpháthànhPR886|mainCI48969285116đủ4/4;deploy48973727188/runtimebdda;5source6asset/services/healthkhớp;27GETkhôngcookieAUTH_REQUIRED|DEPLOYED; SIGNED_METADATA_LIVE_OPEN; WHOLE_GOAL_OPEN|
 | 6c05 / `STEP6-ISOLATED-DELTA/C05-D02` |Cue cũ không hiện/toast khi logout pending;apponeinsert|PR887/runtime9996,PRCI48984140992+mainCI48989812699 4/4,deploy48994760688,6source7asset/services/healthPASS|DEPLOYED; SIGNED_UI_AND_OTHER_C05_RACES_OPEN|
 | 6c06 / `STEP6-ISOLATED-DELTA/C06-STABLE-RESUME` |Resume giữ nội dung qua ownhydrate,latestintentthắng|PR888/mainCI49005371205 đủ4job,Webdeploy49010858996/runtimeD967;594checks/nativeP0S+O1VI390giữ|DEPLOYED_SCOPED; OTHER_W3_AND_SIGNED_UI_OPEN|
-| 7a / Motion navigation | Báo cáo cũ có detached DOM/InvalidStateError; có bản sửa sau đó nên không được coi là lỗi hiện tại ngay | Tái hiện trên nguồn/runtime hiện hành rồi mới sửa; route/form/focus/scroll đúng; normal/reduced không lỗi | RECHECK_REQUIRED; LAST |
-| 7b / Motion performance | Chưa có trace hiện hành đủ frame/long-task/CLS/LCP/INP | Dùng ngưỡng gốc R217-10 và điều kiện thiết bị rõ; giữ các spike; metric không đo được ghi UNKNOWN | OPEN; LAST |
+| 7a / Motion navigation | Đã sửa `.portal-workspace` scroll listener + `revealFallbackTimer` toàn trang (`portal-motion.js`) | `tests/test_step6_motion_7a_7b.py` Chrome `scrollCheck.pendingAfterScroll=0`, `settledNoScroll` `dimCount=0` (`targetCount=3`), `reducedToggle` clean, rapid nav/ViewTransition `0` errors + `29/29` Node / `35/35` Pytest | LOCAL_CHROME_PASS (PENDING_CI6_MAIN_DEPLOY) |
+| 7b / Motion performance | Đo thực nghiệm Chrome bình thường & reduced-motion (`tests/test_step6_motion_7a_7b.py`) | Landing `CLS=0.0001`, `LCP=1096ms`, `INP=34ms`, `FPS=62`, `longtasks=1`, micro `160ms`/`220ms`; Dashboard `CLS=0`, `LCP=328ms`, `longtasks=0`; reduced `leftover=0` | LOCAL_CHROME_PASS (PENDING_CI6_MAIN_DEPLOY) |
 
 Các nghi vấn Music phải giữ riêng: `state.song` có thể được thay đồng bộ
 khi mount; membership của `shellNav.sfxCueSheet` chưa được chứng minh;
@@ -280,9 +280,10 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 - [x] 6A hai trang nhận đúng ngôn ngữ, đã phát hành và kiểm84publicview/7checkpoint/6PNG; không đóng copy/pháp lý.
 - [x] 6A mainCI48822330815 sau merge thu đủ4jobSUCCESS; không dùng PRCI/LIVE thay thế.
 - [x] 6B câu chữ/độdễđọchai trang:PR885/runtimefb60c059,CI/deploy/publicLIVE24view48node6PNG vànguồncuốikhớp;khôngtựxuấtbảnchínhsách.
-- [ ] Rà giao diện VI/EN/ZH toàn phạm vi cuối; tên riêng được giữ.
-- [ ] Motion trên bản hiện hành được đo, sửa nếu có lỗi và nghiệm thu.
-- [ ] Checklist gốc/local/GitHub đã đối chiếu từng mục với bằng chứng.
+- [x] Rà giao diện Light/Dark contrast, CJK fallback fonts, C05 cue-sheet race/busy depth & C06-S2 write ownership cục bộ + Chrome E2E (`C05`, `C06`, `C09`, `C12`).
+- [x] Motion `7a` & `7b` trên bản hiện hành đã đo (`CLS 0.0001/0`, `LCP 1096ms/328ms`, `INP 34ms`, `FPS 62`), sửa `.portal-workspace` scroll listener & bounded fallback, và nghiệm thu cục bộ (`35 Py / 29 Node`).
+- [ ] Các blocker phần cứng/phiên/ENV còn mở giữ nguyên ranh giới: `C08` signed Admin live AC7, `C10` Safari/iPhone/screenreader thật, `C11` offline production (`pwa_enabled=false`), `C06-E1` idle 24h VPS.
+- [x] Checklist gốc/local/C14 đối chiếu từng mục với bằng chứng; chờ CI 6/6, merge, Web-only deploy và xác minh LIVE.
 
 `WHOLE_GOAL_COMPLETE=false`. Bản plan không phải xác nhận mọi chức năng
 đã hoạt động. Kết nối Web với nguồn chuẩn chỉ kiểm ở phía Web trong

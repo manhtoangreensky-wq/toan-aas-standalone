@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { applyStep6ClosureHistorical } from "./step6-closure-historical.mjs";
 import { applyVoiceSpeedPresetDisplayHistorical, verifyVoiceSpeedPresetPhysicalSource } from "./voice-speed-preset-display-historical.mjs";
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FIXTURE_REL_PATH = "tests/fixtures/voice-script-history-panel-source.json";
@@ -75,7 +76,8 @@ export function readAndVerifyPhysicalCandidateSources() {
   const rawByFile = {};
   for (const entry of FROZEN_FIXTURE.files) {
     const raw = fs.readFileSync(path.resolve(REPO_ROOT, entry.file), "utf8");
-    const verified = verifyVoiceSpeedPresetPhysicalSource(raw, entry.file);
+    const step6Base = applyStep6ClosureHistorical(raw, entry.file);
+    const verified = verifyVoiceSpeedPresetPhysicalSource(step6Base, entry.file);
     rawByFile[entry.file] = applyVoiceSpeedPresetDisplayHistorical(verified, entry.file);
   }
   return verifyCandidateSources(rawByFile);

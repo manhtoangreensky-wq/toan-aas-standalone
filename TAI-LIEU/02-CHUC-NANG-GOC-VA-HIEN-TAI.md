@@ -1,6 +1,17 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Đối chiếu hiện hành 15/12/2026 — nhãn tốc độ C06
+## Đối chiếu hiện hành 15/12/2026 — Step 6 Closure (C05, C06-S2, WCAG Light/Dark & CJK, Motion 7a/7b)
+
+| Hạng mục / Phạm vi | Hiện trạng nguồn Batch 1 + Batch 2 đã đo cục bộ | Ranh giới & Blocker giữ nguyên |
+|---|---|---|
+| `C05` Cue-sheet stale/overlap (`integration.js`) | Drop merge/toast muộn khi rehydrate/đổi route/phiên; `voiceScriptCueBusyDepth` giữ busy khi trùng request; `5/5` Node + `test_step6_closure_chrome_gates.py` PASS | Không đổi API/auth/tạo âm thanh; không chạm Bot |
+| `C06-S2` Draft write ownership (`integration.js`) | `beginWorkspaceDraftWriteOwnership`/`workspaceDraftWriteIsCurrent`/`pushedProjectRoute` chặn save/update/archive/attach lỗi/xong muộn tràn route/phiên; giữ `discardSubmission` | `C06-E1` idle 24h VPS chưa kiểm trực tiếp do không sửa đồng hồ server |
+| `C09/C12/C02` Light/Dark WCAG + CJK (`portal-theme.css`) | Stack CJK + override Light/Dark đạt `0` low-contrast & `0` overflow tại `390/700/701/1440px` trên 9 tuyến Chrome (`login?lang=zh`, `voice-studio/{id}`, `dashboard`, `music/song`, `workspace`) | `C10` Safari/iOS/screenreader phần cứng thật `NOT_TESTED_HARDWARE` |
+| `Motion 7a/7b` (`portal-motion.js`) | Container `.portal-workspace` scroll listener + settled `900ms` (`dimCount=0`, `CLS=0.0001/0`, `LCP=1096ms/328ms`, `INP=34ms`, `FPS=62`, `longtasks=1/0`, micro `160ms`/`220ms`, reduced-motion clean) | Chờ CI 6/6, merge, Web deploy & LIVE verification; `C08` admin live & `C11` `pwa_enabled=false` giữ nguyên |
+
+Chi tiết tài liệu đối chiếu: `docs/superpowers/specs/2026-12-15-step6-closure-c05-c06-visual.md` và `docs/reports/step6-closure-readiness-20261215.md`.
+
+### Đối chiếu trước đó 15/12/2026 — nhãn tốc độ C06 (đã hợp nhất `e03b9989`)
 
 INITIAL_FEATURE_DOC=NOT_FOUND trong giới hạn10tài liệu đã mở;948đường dẫn liệt kê không là948tài liệu đã đọc. Không tạo lại danh sách tính năng ban đầu. Contract18/10/2026 tại mụcR218 phía dưới có thật nhưng là contract cũ,không được gọi làtài liệu khởi tạo. PlanVoiceStudio31/07 ghi khôngTTS nên không dùng làm nguồn gốcTTS.
 

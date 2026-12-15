@@ -474,6 +474,7 @@
   let voiceStudioListHydrationEpoch = 0;
   let voiceStudioDetailHydrationEpoch = 0;
   let voiceStudioCueSheetHydrationEpoch = 0;
+  let voiceStudioCueSheetActionEpoch = 0;
   let voiceScriptHistoryRequestEpoch = 0;
   let voiceScriptHistoryLoadedEpoch = 0;
   let voiceScriptHistoryLoadedSessionEpoch = 0;
@@ -636,6 +637,7 @@
   let workspaceDraftSessionEpoch = 0;
   let workspaceDraftHydrationEpoch = 0;
   let workspaceDraftResumeRequestEpoch = 0;
+  let workspaceDraftWriteEpoch = 0;
   // Telegram linking and the PayOS entry metadata are signed account state.
   // Their reads are still Web-only projections and must not survive a route
   // change, sign-out or account switch.
@@ -1445,7 +1447,22 @@
     if (entry && submissions.get(scope) === entry) submissions.delete(scope);
   }
 
+  const voiceScriptCueBusyDepth = new Map();
+  const OVERLAPPING_BUSY_ACTIONS = new Set(["voice-script-cue-sheet"]);
   function setActionBusy(action, route, busy) {
+    if (OVERLAPPING_BUSY_ACTIONS.has(action)) {
+      const busyRoute = String(route || "");
+      if (busy) {
+        voiceScriptCueBusyDepth.set(busyRoute, (voiceScriptCueBusyDepth.get(busyRoute) || 0) + 1);
+      } else {
+        const remaining = (voiceScriptCueBusyDepth.get(busyRoute) || 0) - 1;
+        if (remaining > 0) {
+          voiceScriptCueBusyDepth.set(busyRoute, remaining);
+          return;
+        }
+        voiceScriptCueBusyDepth.delete(busyRoute);
+      }
+    }
     document.querySelectorAll("[data-portal-action]").forEach((control) => {
       const matches = control.getAttribute("data-portal-action") === action && (control.getAttribute("data-portal-route") || window.location.pathname) === route;
       if (!matches) return;
@@ -13375,6 +13392,36 @@
     return [];
   }
 
+  function beginWorkspaceDraftWriteOwnership(expectedRoute) {
+    const current = base();
+    const session = current.session && typeof current.session === "object" ? current.session : {};
+    return {
+      requestEpoch: ++workspaceDraftWriteEpoch,
+      hydrationEpoch: portalHydrationEpoch,
+      sessionEpoch: workspaceDraftSessionEpoch,
+      canonicalEpoch: canonicalSessionEpoch,
+      expectedRoute: String(expectedRoute || ""),
+      email: typeof session.email === "string" ? session.email : ""
+    };
+  }
+
+  function workspaceDraftWriteIsCurrent(snapshot, allowRouteChange = false) {
+    if (!snapshot) return true;
+    const current = base();
+    const session = current.session && typeof current.session === "object" ? current.session : {};
+    const routeMatch = allowRouteChange || currentPortalPath() === snapshot.expectedRoute;
+    const hydrationMatch = allowRouteChange || portalHydrationEpoch === snapshot.hydrationEpoch;
+    return (
+      snapshot.requestEpoch === workspaceDraftWriteEpoch
+      && hydrationMatch
+      && workspaceDraftSessionEpoch === snapshot.sessionEpoch
+      && canonicalSessionEpoch === snapshot.canonicalEpoch
+      && session.authenticated === true
+      && (typeof session.email === "string" ? session.email : "") === snapshot.email
+      && routeMatch
+    );
+  }
+
   function campaignPlanIdFromPath(path) {
     const match = /^\/campaigns\/([^/]+)$/.exec(String(path || "").split("?")[0]);
     const id = match ? String(match[1] || "") : "";
@@ -18948,6 +18995,7 @@
     const sessionEpoch = voiceStudioSessionEpoch;
     if (!isNativeVoiceStudioPath(path) || isNativeVoiceDirectionComposerPath(path)) return { stale: true };
     invalidateVoiceScriptHistoryState(true);
+    if (typeof voiceStudioCueSheetHydrationEpoch === "number") voiceStudioCueSheetHydrationEpoch += 1;
     const listView = path === "/voice-studio" || path === "/voice-studio/new";
     const priorListing = base().voiceStudioListing && typeof base().voiceStudioListing === "object"
       ? base().voiceStudioListing
@@ -19012,6 +19060,7 @@
     const sessionEpoch = voiceStudioSessionEpoch;
     if (currentPortalPath() !== route) return null;
     invalidateVoiceScriptHistoryState(true);
+    if (typeof voiceStudioCueSheetHydrationEpoch === "number") voiceStudioCueSheetHydrationEpoch += 1;
     try {
       const [detailResult, policyResult, referencesResult] = await Promise.all([
         api("/voice-studio/vaults/" + encodeURIComponent(String(vaultId))),
@@ -35678,10 +35727,19 @@
         const vaultId = String(detail.voiceVaultId || "").trim();
         const scriptId = String(detail.voiceScriptId || "").trim();
         if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText("cueSelectionInvalid", "Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang."));
+        const cueActionEpoch = typeof voiceStudioCueSheetActionEpoch === "number" ? ++voiceStudioCueSheetActionEpoch : null;
+        const cueDetailEpoch = typeof voiceStudioDetailHydrationEpoch === "number" ? voiceStudioDetailHydrationEpoch : null;
+        const cueSessionEpoch = typeof voiceStudioSessionEpoch === "number" ? voiceStudioSessionEpoch : null;
         setActionBusy(action, route, true);
         try {
           const result = await hydrateVoiceCueSheet(vaultId, scriptId);
-          if (!result) return;
+          const cueStillCurrent = (
+            (cueActionEpoch === null || cueActionEpoch === voiceStudioCueSheetActionEpoch)
+            && (cueDetailEpoch === null || cueDetailEpoch === voiceStudioDetailHydrationEpoch)
+            && (cueSessionEpoch === null || cueSessionEpoch === voiceStudioSessionEpoch)
+            && (typeof currentPortalPath !== "function" || currentPortalPath() === route)
+          );
+          if (!result || !cueStillCurrent) return;
           toast(voiceStudioFeedbackText("cueReady", "Đã hiển thị bảng nhịp đọc."));
         } finally {
           setActionBusy(action, route, false);
@@ -38550,6 +38608,8 @@
           toast(updating ? workspaceDraftText("updating", "Đang cập nhật bản nháp. Vui lòng chờ.") : workspaceDraftText("saving", "Đang lưu bản nháp. Vui lòng chờ."), "error");
           return;
         }
+        const writeSnapshot = typeof beginWorkspaceDraftWriteOwnership === "function" ? beginWorkspaceDraftWriteOwnership(route) : null;
+        const isCurrentWrite = () => (typeof workspaceDraftWriteIsCurrent === "function" ? workspaceDraftWriteIsCurrent(writeSnapshot, false) : true);
         setActionBusy(action, route, true);
         try {
           await api(updating ? `/workspace/drafts/${encodeURIComponent(draftId)}` : "/workspace/drafts", {
@@ -38559,15 +38619,18 @@
               ? { title, input, idempotency_key: submission.key }
               : { feature_key: feature.key, title, input, idempotency_key: submission.key })
           });
+          if (!isCurrentWrite()) return;
           await refreshWorkspaceDraftLibraryAfterMutation();
+          if (!isCurrentWrite()) return;
           toast(updating ? workspaceDraftText("updated", "Đã cập nhật bản nháp. Chưa bắt đầu xử lý.") : workspaceDraftText("saved", "Đã lưu bản nháp. Chưa bắt đầu xử lý."));
         } catch (error) {
+          if (!isCurrentWrite()) return;
           throw new Error(error && error.status === 413
             ? workspaceDraftText("tooLarge", "Bản nháp vượt quá dung lượng cho phép. Nội dung vẫn được giữ nguyên; hãy rút gọn trước khi lưu.")
             : workspaceDraftText("failed", "Chưa lưu được bản nháp. Nội dung vẫn được giữ nguyên; hãy kiểm tra lại và thử lại."));
         } finally {
           releaseSubmission(submission);
-          setActionBusy(action, route, false);
+          if (isCurrentWrite()) setActionBusy(action, route, false);
         }
         return;
       }
@@ -38821,6 +38884,10 @@
           return;
         }
         let acknowledged = false;
+        let pushedProjectRoute = false;
+        const writeSnapshot = typeof beginWorkspaceDraftWriteOwnership === "function" ? beginWorkspaceDraftWriteOwnership(route) : null;
+        const isCurrentOriginWrite = () => (typeof workspaceDraftWriteIsCurrent === "function" ? workspaceDraftWriteIsCurrent(writeSnapshot, false) : true);
+        const isCurrentSessionWrite = () => (typeof workspaceDraftWriteIsCurrent === "function" ? workspaceDraftWriteIsCurrent(writeSnapshot, true) : true);
         setActionBusy(action, route, true);
         try {
           const result = await api(`/projects/${encodeURIComponent(projectId)}/workspace-drafts/${encodeURIComponent(draftId)}/attach`, {
@@ -38829,6 +38896,7 @@
             body: JSON.stringify({ confirmed: true, idempotency_key: submission.key })
           });
           acknowledged = true;
+          if (!isCurrentOriginWrite()) return;
           const receipt = result.data && typeof result.data === "object" ? result.data : {};
           const returnedProjectId = String(receipt.project && receipt.project.id || "").trim();
           const documentId = String(receipt.document && receipt.document.id || "").trim();
@@ -38836,9 +38904,12 @@
             throw new Error("Web Workspace chưa trả receipt Studio hợp lệ.");
           }
           await refreshWorkspaceDraftLibraryAfterMutation();
+          if (!isCurrentOriginWrite()) return;
           await hydrateProjects();
+          if (!isCurrentOriginWrite()) return;
           const projectRoute = `/projects/${encodeURIComponent(projectId)}`;
           window.history.pushState({}, "", projectRoute);
+          pushedProjectRoute = true;
           merge({
             path: projectRoute,
             title: "TOAN AAS",
@@ -38849,6 +38920,7 @@
           });
           await hydrateProjectDetail(projectRoute);
           await hydrateStudioDocument(documentId);
+          if (!isCurrentSessionWrite() || currentPortalPath() !== projectRoute) return;
           toast(result.message || "Đã tạo Studio Document từ bản nháp Web.");
         } catch (error) {
           // A valid receipt already proves the server accepted this handoff.
@@ -38856,11 +38928,12 @@
           // acknowledgement back into an ambiguous retry that replays stale
           // browser state instead of starting a fresh deliberate action.
           acknowledged = acknowledged || Boolean(error && Number.isInteger(error.status) && error.status > 0);
+          if (!isCurrentSessionWrite() || currentPortalPath() !== (pushedProjectRoute ? projectRoute : route)) return;
           throw error;
         } finally {
           releaseSubmission(submission);
           if (acknowledged) discardSubmission(scope, submission);
-          setActionBusy(action, route, false);
+          if (isCurrentOriginWrite()) setActionBusy(action, route, false);
         }
         return;
       }
@@ -38873,6 +38946,8 @@
           toast("Bản nháp đang được lưu trữ. Vui lòng chờ phản hồi từ máy chủ.", "error");
           return;
         }
+        const writeSnapshot = typeof beginWorkspaceDraftWriteOwnership === "function" ? beginWorkspaceDraftWriteOwnership(route) : null;
+        const isCurrentWrite = () => (typeof workspaceDraftWriteIsCurrent === "function" ? workspaceDraftWriteIsCurrent(writeSnapshot, false) : true);
         setActionBusy(action, route, true);
         try {
           const result = await api(`/workspace/drafts/${encodeURIComponent(draftId)}/archive`, {
@@ -38880,11 +38955,16 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ idempotency_key: submission.key })
           });
+          if (!isCurrentWrite()) return;
           await refreshWorkspaceDraftLibraryAfterMutation();
+          if (!isCurrentWrite()) return;
           toast(result.message || "Đã lưu trữ bản nháp Web.");
+        } catch (error) {
+          if (!isCurrentWrite()) return;
+          throw error;
         } finally {
           releaseSubmission(submission);
-          setActionBusy(action, route, false);
+          if (isCurrentWrite()) setActionBusy(action, route, false);
         }
         return;
       }

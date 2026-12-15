@@ -1,0 +1,190 @@
+{
+  "schema": "step6-closure-history.v1",
+  "spec_id": "STEP6-CLOSURE-BATCH1",
+  "base_sha": "e03b99899ad895900444c907151c996910c1aca2",
+  "normalization": "CRLF_TO_LF_ONLY",
+  "files": {
+    "static/portal/integration.js": {
+      "before_lf_sha256": "1ea1a21fb91b960e6f87ba34751f7f016f05ef6b06be3ce7639a0173881c99d6",
+      "after_lf_sha256": "8ed33868bc3e0b70298a803e2e58f874749148dbbe6aa67ba1959eddfad87a83"
+    },
+    "static/portal/portal-theme.css": {
+      "before_lf_sha256": "197b86150dce6ccec5c572c301d13cabd85094240feecb6b9891c747d2899291",
+      "after_lf_sha256": "4c438e77e4dfb4c941b0036488ce463c571a533a3e655d520b2a47b78d836172"
+    },
+    "static/portal/portal-motion.js": {
+      "before_lf_sha256": "2bd037f2b06e3a98196e4c5776497298953dbddb4ec38fcf275a19457238db90",
+      "after_lf_sha256": "6515549fd67e085a01dd6d604b49a588d56e1dee55fcba2ab1f8c563691ce43d"
+    }
+  },
+  "records": [
+    {
+      "id": "step6-b1-01",
+      "file": "static/portal/integration.js",
+      "before": "  let voiceStudioDetailHydrationEpoch = 0;\n  let voiceStudioCueSheetHydrationEpoch = 0;\n  let voiceScriptHistoryRequestEpoch = 0;\n  let voiceScriptHistoryLoadedEpoch = 0;",
+      "after": "  let voiceStudioDetailHydrationEpoch = 0;\n  let voiceStudioCueSheetHydrationEpoch = 0;\n  let voiceStudioCueSheetActionEpoch = 0;\n  let voiceScriptHistoryRequestEpoch = 0;\n  let voiceScriptHistoryLoadedEpoch = 0;",
+      "before_sha256": "7241917676f9dcafab7666e738cc9fa8ba79dc11ea729f3ea5b993d435bb27e3",
+      "after_sha256": "7c66962dd1f6d2fc4ee074526b9407978218e5211f1c1c06a7b5a15398885029"
+    },
+    {
+      "id": "step6-b1-02",
+      "file": "static/portal/integration.js",
+      "before": "  let workspaceDraftHydrationEpoch = 0;\n  let workspaceDraftResumeRequestEpoch = 0;\n  // Telegram linking and the PayOS entry metadata are signed account state.\n  // Their reads are still Web-only projections and must not survive a route",
+      "after": "  let workspaceDraftHydrationEpoch = 0;\n  let workspaceDraftResumeRequestEpoch = 0;\n  let workspaceDraftWriteEpoch = 0;\n  // Telegram linking and the PayOS entry metadata are signed account state.\n  // Their reads are still Web-only projections and must not survive a route",
+      "before_sha256": "8350c56ff001604f44ead4185c3e1602cd721090c2e886ae7a291700dc87a259",
+      "after_sha256": "f6e2943a44d670d86aa257854b8c86a66238967c6e8852c6141e82a6d0a24d49"
+    },
+    {
+      "id": "step6-b1-03",
+      "file": "static/portal/integration.js",
+      "before": "  }\n\n  function setActionBusy(action, route, busy) {\n    document.querySelectorAll(\"[data-portal-action]\").forEach((control) => {\n      const matches = control.getAttribute(\"data-portal-action\") === action && (control.getAttribute(\"data-portal-route\") || window.location.pathname) === route;",
+      "after": "  }\n\n  const voiceScriptCueBusyDepth = new Map();\n  const OVERLAPPING_BUSY_ACTIONS = new Set([\"voice-script-cue-sheet\"]);\n  function setActionBusy(action, route, busy) {\n    if (OVERLAPPING_BUSY_ACTIONS.has(action)) {\n      const busyRoute = String(route || \"\");\n      if (busy) {\n        voiceScriptCueBusyDepth.set(busyRoute, (voiceScriptCueBusyDepth.get(busyRoute) || 0) + 1);\n      } else {\n        const remaining = (voiceScriptCueBusyDepth.get(busyRoute) || 0) - 1;\n        if (remaining > 0) {\n          voiceScriptCueBusyDepth.set(busyRoute, remaining);\n          return;\n        }\n        voiceScriptCueBusyDepth.delete(busyRoute);\n      }\n    }\n    document.querySelectorAll(\"[data-portal-action]\").forEach((control) => {\n      const matches = control.getAttribute(\"data-portal-action\") === action && (control.getAttribute(\"data-portal-route\") || window.location.pathname) === route;",
+      "before_sha256": "b27211c1b734d781f4cfe208d6b104f0e162baaf9fcd13c8acdc96b433616fd2",
+      "after_sha256": "fa984642016b1be75d26eb84e17eb773047a3b1cec77dd61d990eb45e355a0ae"
+    },
+    {
+      "id": "step6-b1-04",
+      "file": "static/portal/integration.js",
+      "before": "  }\n\n  function campaignPlanIdFromPath(path) {\n    const match = /^\\/campaigns\\/([^/]+)$/.exec(String(path || \"\").split(\"?\")[0]);",
+      "after": "  }\n\n  function beginWorkspaceDraftWriteOwnership(expectedRoute) {\n    const current = base();\n    const session = current.session && typeof current.session === \"object\" ? current.session : {};\n    return {\n      requestEpoch: ++workspaceDraftWriteEpoch,\n      hydrationEpoch: portalHydrationEpoch,\n      sessionEpoch: workspaceDraftSessionEpoch,\n      canonicalEpoch: canonicalSessionEpoch,\n      expectedRoute: String(expectedRoute || \"\"),\n      email: typeof session.email === \"string\" ? session.email : \"\"\n    };\n  }\n\n  function workspaceDraftWriteIsCurrent(snapshot, allowRouteChange = false) {\n    if (!snapshot) return true;\n    const current = base();\n    const session = current.session && typeof current.session === \"object\" ? current.session : {};\n    const routeMatch = allowRouteChange || currentPortalPath() === snapshot.expectedRoute;\n    const hydrationMatch = allowRouteChange || portalHydrationEpoch === snapshot.hydrationEpoch;\n    return (\n      snapshot.requestEpoch === workspaceDraftWriteEpoch\n      && hydrationMatch\n      && workspaceDraftSessionEpoch === snapshot.sessionEpoch\n      && canonicalSessionEpoch === snapshot.canonicalEpoch\n      && session.authenticated === true\n      && (typeof session.email === \"string\" ? session.email : \"\") === snapshot.email\n      && routeMatch\n    );\n  }\n\n  function campaignPlanIdFromPath(path) {\n    const match = /^\\/campaigns\\/([^/]+)$/.exec(String(path || \"\").split(\"?\")[0]);",
+      "before_sha256": "a4dc3438c4faefec98c31c468eee857342298c5c528cee939ec1dae5d6bc5713",
+      "after_sha256": "965555a50059f63e9420e0dd0006990e122b9e524f364460d6b66ab2d8c513fb"
+    },
+    {
+      "id": "step6-b1-05",
+      "file": "static/portal/integration.js",
+      "before": "    if (!isNativeVoiceStudioPath(path) || isNativeVoiceDirectionComposerPath(path)) return { stale: true };\n    invalidateVoiceScriptHistoryState(true);\n    const listView = path === \"/voice-studio\" || path === \"/voice-studio/new\";\n    const priorListing = base().voiceStudioListing && typeof base().voiceStudioListing === \"object\"",
+      "after": "    if (!isNativeVoiceStudioPath(path) || isNativeVoiceDirectionComposerPath(path)) return { stale: true };\n    invalidateVoiceScriptHistoryState(true);\n    if (typeof voiceStudioCueSheetHydrationEpoch === \"number\") voiceStudioCueSheetHydrationEpoch += 1;\n    const listView = path === \"/voice-studio\" || path === \"/voice-studio/new\";\n    const priorListing = base().voiceStudioListing && typeof base().voiceStudioListing === \"object\"",
+      "before_sha256": "f30f3dc73bc1880c9bc4309b8e9ea6926c064537621d9e49d49f7485ed9c851e",
+      "after_sha256": "4dded63fad05ca3af05cbebbb7d2e0983a7036a3ff12e60d44d9131174c3eca4"
+    },
+    {
+      "id": "step6-b1-06",
+      "file": "static/portal/integration.js",
+      "before": "    if (currentPortalPath() !== route) return null;\n    invalidateVoiceScriptHistoryState(true);\n    try {\n      const [detailResult, policyResult, referencesResult] = await Promise.all([",
+      "after": "    if (currentPortalPath() !== route) return null;\n    invalidateVoiceScriptHistoryState(true);\n    if (typeof voiceStudioCueSheetHydrationEpoch === \"number\") voiceStudioCueSheetHydrationEpoch += 1;\n    try {\n      const [detailResult, policyResult, referencesResult] = await Promise.all([",
+      "before_sha256": "640b78baa36db893714b5f5ae94e3b44ef14d396b839f57e91aec561f8b028c0",
+      "after_sha256": "7a91a46c4318a10993c1d097bd86903f878b8605daff29fbd367d160faaabd30"
+    },
+    {
+      "id": "step6-b1-07",
+      "file": "static/portal/integration.js",
+      "before": "        const scriptId = String(detail.voiceScriptId || \"\").trim();\n        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText(\"cueSelectionInvalid\", \"Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang.\"));\n        setActionBusy(action, route, true);\n        try {\n          const result = await hydrateVoiceCueSheet(vaultId, scriptId);\n          if (!result) return;\n          toast(voiceStudioFeedbackText(\"cueReady\", \"Đã hiển thị bảng nhịp đọc.\"));\n        } finally {",
+      "after": "        const scriptId = String(detail.voiceScriptId || \"\").trim();\n        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText(\"cueSelectionInvalid\", \"Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang.\"));\n        const cueActionEpoch = typeof voiceStudioCueSheetActionEpoch === \"number\" ? ++voiceStudioCueSheetActionEpoch : null;\n        const cueDetailEpoch = typeof voiceStudioDetailHydrationEpoch === \"number\" ? voiceStudioDetailHydrationEpoch : null;\n        const cueSessionEpoch = typeof voiceStudioSessionEpoch === \"number\" ? voiceStudioSessionEpoch : null;\n        setActionBusy(action, route, true);\n        try {\n          const result = await hydrateVoiceCueSheet(vaultId, scriptId);\n          const cueStillCurrent = (\n            (cueActionEpoch === null || cueActionEpoch === voiceStudioCueSheetActionEpoch)\n            && (cueDetailEpoch === null || cueDetailEpoch === voiceStudioDetailHydrationEpoch)\n            && (cueSessionEpoch === null || cueSessionEpoch === voiceStudioSessionEpoch)\n            && (typeof currentPortalPath !== \"function\" || currentPortalPath() === route)\n          );\n          if (!result || !cueStillCurrent) return;\n          toast(voiceStudioFeedbackText(\"cueReady\", \"Đã hiển thị bảng nhịp đọc.\"));\n        } finally {",
+      "before_sha256": "73ac45d9ef96c4f2e99e47e9f9430fb0c793a6b54663263dc9eff232604e41a0",
+      "after_sha256": "c2ca7cfa1b267ac815e931ced4e222bd9e3bcb44748d665f9affd446c1c78f63"
+    },
+    {
+      "id": "step6-b1-08",
+      "file": "static/portal/integration.js",
+      "before": "          toast(updating ? workspaceDraftText(\"updating\", \"Đang cập nhật bản nháp. Vui lòng chờ.\") : workspaceDraftText(\"saving\", \"Đang lưu bản nháp. Vui lòng chờ.\"), \"error\");\n          return;\n        }\n        setActionBusy(action, route, true);\n        try {",
+      "after": "          toast(updating ? workspaceDraftText(\"updating\", \"Đang cập nhật bản nháp. Vui lòng chờ.\") : workspaceDraftText(\"saving\", \"Đang lưu bản nháp. Vui lòng chờ.\"), \"error\");\n          return;\n        }\n        const writeSnapshot = typeof beginWorkspaceDraftWriteOwnership === \"function\" ? beginWorkspaceDraftWriteOwnership(route) : null;\n        const isCurrentWrite = () => (typeof workspaceDraftWriteIsCurrent === \"function\" ? workspaceDraftWriteIsCurrent(writeSnapshot, false) : true);\n        setActionBusy(action, route, true);\n        try {",
+      "before_sha256": "8e547c4790f3bf1481e8d20314089b2b7bc35badf65d230688c025eee5ab29cf",
+      "after_sha256": "eb8885dd9b724d8967e96777567e21ad6ed38d16ea7a804effac0ce881ebcb60"
+    },
+    {
+      "id": "step6-b1-09",
+      "file": "static/portal/integration.js",
+      "before": "              : { feature_key: feature.key, title, input, idempotency_key: submission.key })\n          });\n          await refreshWorkspaceDraftLibraryAfterMutation();\n          toast(updating ? workspaceDraftText(\"updated\", \"Đã cập nhật bản nháp. Chưa bắt đầu xử lý.\") : workspaceDraftText(\"saved\", \"Đã lưu bản nháp. Chưa bắt đầu xử lý.\"));\n        } catch (error) {\n          throw new Error(error && error.status === 413\n            ? workspaceDraftText(\"tooLarge\", \"Bản nháp vượt quá dung lượng cho phép. Nội dung vẫn được giữ nguyên; hãy rút gọn trước khi lưu.\")",
+      "after": "              : { feature_key: feature.key, title, input, idempotency_key: submission.key })\n          });\n          if (!isCurrentWrite()) return;\n          await refreshWorkspaceDraftLibraryAfterMutation();\n          if (!isCurrentWrite()) return;\n          toast(updating ? workspaceDraftText(\"updated\", \"Đã cập nhật bản nháp. Chưa bắt đầu xử lý.\") : workspaceDraftText(\"saved\", \"Đã lưu bản nháp. Chưa bắt đầu xử lý.\"));\n        } catch (error) {\n          if (!isCurrentWrite()) return;\n          throw new Error(error && error.status === 413\n            ? workspaceDraftText(\"tooLarge\", \"Bản nháp vượt quá dung lượng cho phép. Nội dung vẫn được giữ nguyên; hãy rút gọn trước khi lưu.\")",
+      "before_sha256": "17b88c296901ac542037077e368f5f74f12002f70ca97a1e2e61f4f620d189cb",
+      "after_sha256": "ca51f4857dbe653fb5f890638724a1098bbb24635da4bf3d579d44e9c13344fa"
+    },
+    {
+      "id": "step6-b1-10",
+      "file": "static/portal/integration.js",
+      "before": "            : workspaceDraftText(\"failed\", \"Chưa lưu được bản nháp. Nội dung vẫn được giữ nguyên; hãy kiểm tra lại và thử lại.\"));\n        } finally {\n          releaseSubmission(submission);\n          setActionBusy(action, route, false);\n        }\n        return;",
+      "after": "            : workspaceDraftText(\"failed\", \"Chưa lưu được bản nháp. Nội dung vẫn được giữ nguyên; hãy kiểm tra lại và thử lại.\"));\n        } finally {\n          releaseSubmission(submission);\n          if (isCurrentWrite()) setActionBusy(action, route, false);\n        }\n        return;",
+      "before_sha256": "d09b897fafcaa7eb5399c51eaa9218efdd9e006f2a3b576af2fc4d740e94c1c6",
+      "after_sha256": "fc5b3227e016c4c85d6910a007f5af23c8762a1ff1ef6085f3ee8144dcf6b707"
+    },
+    {
+      "id": "step6-b1-11",
+      "file": "static/portal/integration.js",
+      "before": "          toast(\"Bản nháp đang được đưa vào Project. Vui lòng chờ receipt từ Web Workspace.\", \"error\");\n          return;\n        }\n        let acknowledged = false;\n        setActionBusy(action, route, true);\n        try {",
+      "after": "          toast(\"Bản nháp đang được đưa vào Project. Vui lòng chờ receipt từ Web Workspace.\", \"error\");\n          return;\n        }\n        let acknowledged = false;\n        let pushedProjectRoute = false;\n        const writeSnapshot = typeof beginWorkspaceDraftWriteOwnership === \"function\" ? beginWorkspaceDraftWriteOwnership(route) : null;\n        const isCurrentOriginWrite = () => (typeof workspaceDraftWriteIsCurrent === \"function\" ? workspaceDraftWriteIsCurrent(writeSnapshot, false) : true);\n        const isCurrentSessionWrite = () => (typeof workspaceDraftWriteIsCurrent === \"function\" ? workspaceDraftWriteIsCurrent(writeSnapshot, true) : true);\n        setActionBusy(action, route, true);\n        try {",
+      "before_sha256": "66e90f75b4b093b228d01a3ab5a05ee1698975d9e880bf28f89799a98362d8b8",
+      "after_sha256": "0db3b5c1b91b28dd07293d3a9e19a928b601375688f8125e3ab60aec430f85bb"
+    },
+    {
+      "id": "step6-b1-12",
+      "file": "static/portal/integration.js",
+      "before": "          });\n          acknowledged = true;\n          const receipt = result.data && typeof result.data === \"object\" ? result.data : {};\n          const returnedProjectId = String(receipt.project && receipt.project.id || \"\").trim();",
+      "after": "          });\n          acknowledged = true;\n          if (!isCurrentOriginWrite()) return;\n          const receipt = result.data && typeof result.data === \"object\" ? result.data : {};\n          const returnedProjectId = String(receipt.project && receipt.project.id || \"\").trim();",
+      "before_sha256": "86b7ed800287b289bd312c2fcf4e3970bbdc177117dbb5417a1c781406c671c8",
+      "after_sha256": "518dc6aef48d93bf2ce6ace61d005a8a072211a0e58dc465e8f982e00127ba92"
+    },
+    {
+      "id": "step6-b1-13",
+      "file": "static/portal/integration.js",
+      "before": "          }\n          await refreshWorkspaceDraftLibraryAfterMutation();\n          await hydrateProjects();\n          const projectRoute = `/projects/${encodeURIComponent(projectId)}`;\n          window.history.pushState({}, \"\", projectRoute);\n          merge({\n            path: projectRoute,",
+      "after": "          }\n          await refreshWorkspaceDraftLibraryAfterMutation();\n          if (!isCurrentOriginWrite()) return;\n          await hydrateProjects();\n          if (!isCurrentOriginWrite()) return;\n          const projectRoute = `/projects/${encodeURIComponent(projectId)}`;\n          window.history.pushState({}, \"\", projectRoute);\n          pushedProjectRoute = true;\n          merge({\n            path: projectRoute,",
+      "before_sha256": "3c5126228596a3e674c5c0227e68680d987ba5aa154574e076dbadb82178669a",
+      "after_sha256": "1214f1dac5fef52f4d8f8d3319a117e91933717220118fb5d0ad3a3a9a62d5bc"
+    },
+    {
+      "id": "step6-b1-14",
+      "file": "static/portal/integration.js",
+      "before": "          await hydrateProjectDetail(projectRoute);\n          await hydrateStudioDocument(documentId);\n          toast(result.message || \"Đã tạo Studio Document từ bản nháp Web.\");\n        } catch (error) {",
+      "after": "          await hydrateProjectDetail(projectRoute);\n          await hydrateStudioDocument(documentId);\n          if (!isCurrentSessionWrite() || currentPortalPath() !== projectRoute) return;\n          toast(result.message || \"Đã tạo Studio Document từ bản nháp Web.\");\n        } catch (error) {",
+      "before_sha256": "339f0b845c39ee1ce58757ffe843a5777e05d1bc276e3e61c75d214656b0bcfc",
+      "after_sha256": "f5f8c58478d13f266b3eb27e4e5b75ae40919fb634993d6cdeacc77c126edebe"
+    },
+    {
+      "id": "step6-b1-15",
+      "file": "static/portal/integration.js",
+      "before": "          // browser state instead of starting a fresh deliberate action.\n          acknowledged = acknowledged || Boolean(error && Number.isInteger(error.status) && error.status > 0);\n          throw error;\n        } finally {\n          releaseSubmission(submission);\n          if (acknowledged) discardSubmission(scope, submission);\n          setActionBusy(action, route, false);\n        }\n        return;",
+      "after": "          // browser state instead of starting a fresh deliberate action.\n          acknowledged = acknowledged || Boolean(error && Number.isInteger(error.status) && error.status > 0);\n          if (!isCurrentSessionWrite() || currentPortalPath() !== (pushedProjectRoute ? projectRoute : route)) return;\n          throw error;\n        } finally {\n          releaseSubmission(submission);\n          if (acknowledged) discardSubmission(scope, submission);\n          if (isCurrentOriginWrite()) setActionBusy(action, route, false);\n        }\n        return;",
+      "before_sha256": "4a8baed9b0a390012eec334eb2b81b368c72610f86c8645d999302e6a4d022bf",
+      "after_sha256": "da5db7cfc4970d95e8dc937b496324b8853bf67910d5f0ae6f96b6e8566cc49b"
+    },
+    {
+      "id": "step6-b1-16",
+      "file": "static/portal/integration.js",
+      "before": "          toast(\"Bản nháp đang được lưu trữ. Vui lòng chờ phản hồi từ máy chủ.\", \"error\");\n          return;\n        }\n        setActionBusy(action, route, true);\n        try {",
+      "after": "          toast(\"Bản nháp đang được lưu trữ. Vui lòng chờ phản hồi từ máy chủ.\", \"error\");\n          return;\n        }\n        const writeSnapshot = typeof beginWorkspaceDraftWriteOwnership === \"function\" ? beginWorkspaceDraftWriteOwnership(route) : null;\n        const isCurrentWrite = () => (typeof workspaceDraftWriteIsCurrent === \"function\" ? workspaceDraftWriteIsCurrent(writeSnapshot, false) : true);\n        setActionBusy(action, route, true);\n        try {",
+      "before_sha256": "918a35f335dbd9001cb7eca699df9ea4e9e07a80375aa3e9320af7ff09c6fc21",
+      "after_sha256": "baee5d678a34f31346f6a0f69470d4c2d1f60c0643dcbf6c9787e1bfb4f2c2d9"
+    },
+    {
+      "id": "step6-b1-17",
+      "file": "static/portal/integration.js",
+      "before": "            body: JSON.stringify({ idempotency_key: submission.key })\n          });\n          await refreshWorkspaceDraftLibraryAfterMutation();\n          toast(result.message || \"Đã lưu trữ bản nháp Web.\");\n        } finally {\n          releaseSubmission(submission);\n          setActionBusy(action, route, false);\n        }\n        return;",
+      "after": "            body: JSON.stringify({ idempotency_key: submission.key })\n          });\n          if (!isCurrentWrite()) return;\n          await refreshWorkspaceDraftLibraryAfterMutation();\n          if (!isCurrentWrite()) return;\n          toast(result.message || \"Đã lưu trữ bản nháp Web.\");\n        } catch (error) {\n          if (!isCurrentWrite()) return;\n          throw error;\n        } finally {\n          releaseSubmission(submission);\n          if (isCurrentWrite()) setActionBusy(action, route, false);\n        }\n        return;",
+      "before_sha256": "31f02e6067e557bd375e8d6a937dbcaaf95f2176c159300408313a0307e36f72",
+      "after_sha256": "2fd4415e3bf92cbea122f0b36535915a16a4aa94ca88cf5cef4ef5ffb7b9df36"
+    },
+    {
+      "id": "step6-b1-18",
+      "file": "static/portal/portal-theme.css",
+      "before": "  color: var(--portal-ink);\n  font-size: 16px;\n  line-height: 1.625;\n}",
+      "after": "  color: var(--portal-ink);\n  font-size: 16px;\n  line-height: 1.625;\n}\n\n/* STEP6-CLOSURE-20261215: verified light/dark contrast and CJK font fallbacks. */\n:root,\nbody {\n  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", \"Hiragino Sans GB\", sans-serif;\n}\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) :is(.portal-header, .portal-sidebar, .portal-landing, .portal-card, .portal-auth-page--access) {\n  --portal-muted: var(--portal-dark-muted);\n}\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-sidebar-create {\n  border-color: var(--portal-dark-action);\n  background: var(--portal-dark-action);\n  color: var(--portal-dark-on-action);\n}\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-sidebar-create:hover,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-sidebar-create:focus-visible {\n  border-color: var(--portal-dark-action-hover);\n  background: var(--portal-dark-action-hover);\n  color: var(--portal-dark-on-action);\n}\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-sidebar-create > b {\n  color: var(--portal-dark-on-action);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell[data-portal-app-kind=\"customer\"] .portal-sidebar .portal-nav-group .portal-nav-group-count,\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell[data-portal-app-kind=\"customer\"] .portal-sidebar .portal-nav-count {\n  color: var(--portal-muted-strong);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell[data-portal-app-kind=\"customer\"] .portal-sidebar .portal-nav-group--current .portal-nav-group-count {\n  color: var(--portal-action);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-button--primary,\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-button--primary {\n  background: var(--portal-action) !important;\n  background-image: none !important;\n  border-color: var(--portal-action) !important;\n  color: var(--portal-on-action) !important;\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-button--primary:hover:not(:disabled),\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-button--primary:focus-visible:not(:disabled) {\n  background: var(--portal-action-hover) !important;\n  background-image: none !important;\n  border-color: var(--portal-action-hover) !important;\n  color: var(--portal-on-action) !important;\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-dashboard-product-hero .portal-product-launcher-arrow,\nhtml:not([data-portal-theme=\"dark\"]) .portal-voice-workspace-tab > span:last-child {\n  color: var(--portal-action);\n}\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-section-kicker,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-dashboard-product-hero :is(.portal-section-kicker, p),\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-voice-workspace-tab small,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-start-guide-head p,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-start-guide-copy p,\nhtml[data-portal-theme=\"dark\"] .portal-dashboard-app .portal-dashboard-overview-copy :is(.portal-section-kicker, p),\nhtml[data-portal-theme=\"dark\"] .portal-dashboard-app .portal-command-center-lane--account .portal-command-center-lane-heading :is(.portal-section-kicker, p),\nhtml[data-portal-theme=\"dark\"] .portal-dashboard-app .portal-command-center-lane--account .portal-command-center-lane-note,\nhtml[data-portal-theme=\"dark\"] .portal-dashboard-app .portal-command-center-canonical .portal-command-center-state :is(.portal-section-kicker, p) {\n  color: var(--portal-dark-muted) !important;\n}\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-product-launcher-arrow,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-voice-workspace-tab > span:last-child,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-start-guide-note,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-start-guide-number,\nhtml[data-portal-theme=\"dark\"] .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-start-guide-copy :is(small, em) {\n  color: var(--portal-dark-brand-hover);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page :is(.portal-card-subtitle, .portal-form-note, .portal-field-help) {\n  color: var(--portal-muted);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-empty {\n  background: var(--portal-surface-soft);\n  border-color: var(--portal-border);\n  color: var(--portal-ink);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-empty p {\n  color: var(--portal-muted);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-workspace-drafts .portal-workspace-draft-filter {\n  background: var(--portal-surface-soft);\n  border-color: var(--portal-border);\n  color: var(--portal-ink);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-workspace-drafts .portal-workspace-draft-filter :is(label, .portal-field > span) {\n  color: var(--portal-ink);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-workspace-drafts .portal-workspace-draft-filter .portal-form-note,\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-workspace-drafts .portal-workspace-draft-pagination {\n  border-top-color: var(--portal-border);\n  color: var(--portal-muted);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-voice-studio .portal-voice-lane-rail .portal-voice-lane-heading .portal-section-kicker {\n  color: var(--portal-context);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-voice-studio .portal-voice-lane-heading h2 {\n  color: var(--portal-ink);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-page.portal-voice-studio .portal-voice-lane-heading p {\n  color: var(--portal-muted);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-checkbox {\n  background: var(--portal-surface-soft);\n  border-color: var(--portal-border);\n  color: var(--portal-ink);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-checkbox > span {\n  color: var(--portal-ink);\n}\nhtml:not([data-portal-theme=\"dark\"]) .portal-shell:not([data-portal-app-kind=\"admin\"]) .portal-page .portal-notice--info :is(p, strong, span) {\n  color: var(--portal-ink);\n}",
+      "before_sha256": "f1a94e1e7327f878c96415c63b39c42a43f6bc086589d02b10d111fd25583a8d",
+      "after_sha256": "bf4ae7cdb13f8d2a4937e72fc8ba61d738c634550a8a1c550cc310d08b9def96"
+    },
+    {
+      "id": "step6-b1-19",
+      "file": "static/portal/portal-motion.js",
+      "before": "    if (pendingTargets.length && typeof window.IntersectionObserver === \"function\") {\n      observer = new window.IntersectionObserver((entries) => {\n        if (!isCurrentMount()) return;",
+      "after": "    if (pendingTargets.length && typeof window.IntersectionObserver === \"function\") {\n      const workspaceScroller = root && typeof root.closest === \"function\" ? root.closest(\".portal-workspace\") : null;\n      observer = new window.IntersectionObserver((entries) => {\n        if (!isCurrentMount()) return;",
+      "before_sha256": "4fb6ab42ec02f46be9ce965f66697ae80c04f944e6ffe422a057e37c7d734c7f",
+      "after_sha256": "4c5304a0f8adcf2704abf9f4962074dd7689d91aad40327d02195d14b21ac54e"
+    },
+    {
+      "id": "step6-b1-20",
+      "file": "static/portal/portal-motion.js",
+      "before": "        window.addEventListener(\"scroll\", scheduleViewportFallback, { passive: true });\n        window.addEventListener(\"resize\", scheduleViewportFallback);\n        removeViewportFallbackListeners = () => {\n          window.removeEventListener(\"scroll\", scheduleViewportFallback);\n          window.removeEventListener(\"resize\", scheduleViewportFallback);\n        };\n      }",
+      "after": "        window.addEventListener(\"scroll\", scheduleViewportFallback, { passive: true });\n        window.addEventListener(\"resize\", scheduleViewportFallback);\n        const hasScroller = workspaceScroller && workspaceScroller !== window\n          && typeof workspaceScroller.addEventListener === \"function\"\n          && typeof workspaceScroller.removeEventListener === \"function\";\n        if (hasScroller) workspaceScroller.addEventListener(\"scroll\", scheduleViewportFallback, { passive: true });\n        removeViewportFallbackListeners = () => {\n          window.removeEventListener(\"scroll\", scheduleViewportFallback);\n          window.removeEventListener(\"resize\", scheduleViewportFallback);\n          if (hasScroller) workspaceScroller.removeEventListener(\"scroll\", scheduleViewportFallback);\n        };\n      }",
+      "before_sha256": "df97e1ad050ea703e76f523ec7350d392cd37a70a529924d01e9c15d618090aa",
+      "after_sha256": "78ff714c680c1d97ea447cf670d0f328dfdb27447c1c82118556b33d505b7636"
+    },
+    {
+      "id": "step6-b1-21",
+      "file": "static/portal/portal-motion.js",
+      "before": "      revealFallbackTimer = timerHost.setTimeout(() => {\n        if (!isCurrentMount()) return;\n        revealReadablePendingTargets();\n      }, WORKSPACE_REVEAL_FALLBACK_MS);\n    } else {",
+      "after": "      revealFallbackTimer = timerHost.setTimeout(() => {\n        if (!isCurrentMount()) return;\n        pendingTargets.forEach(revealTarget);\n      }, WORKSPACE_REVEAL_FALLBACK_MS);\n    } else {",
+      "before_sha256": "22a684e921e9f8cfcf1bccc0bd2b78bfc29cdbdca022b9b52333ad69c3113293",
+      "after_sha256": "ba042617767f706c2c69ead78d26b33a26b8267053db2d7c2990ae4b703357a3"
+    }
+  ]
+}

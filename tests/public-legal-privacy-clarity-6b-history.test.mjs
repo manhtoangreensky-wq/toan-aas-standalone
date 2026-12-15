@@ -9,6 +9,7 @@ import { publicLegalPrivacyClarity6bHistoricalSource as invert } from "./helpers
 import { shellMetadataNaturalCopy6c1HistoricalSource } from "./helpers/shell-metadata-natural-copy-6c1-historical.mjs";
 import { applyWorkspaceDraftResumeCopyHistorical } from "./helpers/workspace-draft-resume-copy-historical.mjs";
 import { applyVoiceScriptHistoryHistorical } from "./helpers/voice-script-history-historical.mjs";
+import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_PATH = path.join(REPO_ROOT, "tests/fixtures/public-legal-privacy-clarity-6b-history.json");
@@ -29,7 +30,7 @@ const gitShow = (file) =>
 const physicalRawByFile = new Map(FILES.map((f) => [
   f,
   shellMetadataNaturalCopy6c1HistoricalSource(
-    applyWorkspaceDraftResumeCopyHistorical(applyVoiceScriptHistoryHistorical(fs.readFileSync(path.join(REPO_ROOT, f), "utf8"), f), f),
+    applyWorkspaceDraftResumeCopyHistorical(applyVoiceScriptHistoryHistorical(applyStep6ClosureHistorical(fs.readFileSync(path.join(REPO_ROOT, f), "utf8"), f), f), f),
     f,
   ),
 ]));

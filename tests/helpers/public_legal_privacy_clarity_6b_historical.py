@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 from tests.helpers.voice_script_history_historical import apply_voice_script_history_historical as _apply_voice_script_history_historical
+from tests.helpers.step6_closure_historical import apply_step6_closure_historical as _apply_step6_closure_historical
 
 from tests.helpers.shell_metadata_natural_copy_6c1_historical import (
     shell_metadata_natural_copy_6c1_historical_source,
@@ -222,8 +223,12 @@ def public_legal_privacy_clarity_6b_historical_source(source: str, file: str) ->
     """Invert approved PUBLIC-LEGAL-PRIVACY-CLARITY-6B deltas for known files."""
     if not isinstance(source, str) or not isinstance(file, str):
         raise TypeError("source and file must be str")
+    if not source:
+        return source
+    if type(source) is str and type(file) is str:
+        source = _apply_step6_closure_historical(source, file)
     ops = _load_operations()
-    if file not in ops or not source:
+    if file not in ops:
         return source
     if type(source) is str and type(file) is str:
         source = _apply_voice_script_history_historical(source, file)
