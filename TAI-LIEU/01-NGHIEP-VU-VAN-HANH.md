@@ -1,5 +1,13 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hiện hành 15/12/2026 — nhãn tốc độ đã kiểm cục bộ, chưa lên web
+
+Trên Tạo giọng đọc và Giọng đã lưu, lựa chọn gợi ý phản ánh số khách đang dùng: mức có sẵn được chọn đúng,1.1/2.0 hiện tùy chỉnh,giá trị trống/sai hiện lời nhắc mà không tự sửa số. Chọn một mức cập nhật ô số;gõ số cập nhật lựa chọn. Chỉ ô số được thu vào bản nháp;hai biểu mẫu giữ riêng trạng thái. Chữ cố định cóVI/EN/ZH,nội dung khách không bị dịch.
+
+Nguồn C06 trên BASE `95a78c83fe4fc681850cc7f3882cf73a403360ee` chưa commit/phát hành tại mốc này. Giữ bằng chứng renderer53,history126Node/87Python,partition12 vàbroader157Node/478Python;không cộng các nhóm. Chrome cô lập390×844 đã đo6màn/30bước hợp lệ/12bước táchbiểu mẫu/12bước nhập sai-khôi phục;0lỗi trang/console/yêu cầu ngoài phạm vi,dọn sạch. Không chứng minh đăng nhập,lưu máy chủ,tạo âm thanh,ảnh/màu hoặc hiệu ứng.
+
+Spec `docs/superpowers/specs/2026-12-15-voice-speed-preset-display-c06.md`;phiên `KIEM-THU/PHIEN-VOICE-SPEED-PRESET-DISPLAY-C06-20261215.md`;readiness vàsource-evidence cùng ngày. MốcC04 đãgiao được giữ riêng:PR893/runtime95a78c83,CI trước/sau merge đủ6nhóm,Webdeploy49292571906SUCCESS;không làlần kiểmVPS mới. Những câu C04chưaphát hành14/12 bên dưới giữ lịch sử. SignedUIproduction vẫnNOT_TESTED do phiên thật cần đăngnhập;không tạo phiên giả. ToànC01–C14 còn mở,hiệu ứng7a→7bcuối. Không đọc dữ liệu production để bổ sung số tài khoản/bản ghi.
+
 ## Hiện hành 14/12/2026 — lịch sử lời thoại đã kiểm cục bộ, chờ phát hành
 
 Ứng viên nguồn `d83a59d1e7562003a3b0606780d4c8e318d7c4af`, BASE

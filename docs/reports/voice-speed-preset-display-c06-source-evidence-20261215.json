@@ -1,0 +1,243 @@
+{
+  "task": "C06-PRESET-DISPLAY",
+  "at": "2026-12-15T00:43:07.384Z",
+  "baseSha": "95a78c83fe4fc681850cc7f3882cf73a403360ee",
+  "branch": "codex/voice-speed-preset-display-c06",
+  "sourceState": "UNCOMMITTED_EXACT_ANTIGRAVITY16_SOURCE_TEST_CI_FILES",
+  "sourceFiles": [
+    {
+      "file": "static/portal/portal.js",
+      "rawSha256": "ebfb9491b0a06621bea59d638cee5c076a8d242dde9315c5be3a5254656820c1",
+      "lfSha256": "b231a00e1e2a6818f49a3b71a741e5db85dd527dad27a5e311ab7df4ce5d05a6",
+      "gitBlob": "d323599de3ee83c9e1a067699f0efd6f8af74971"
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "rawSha256": "872bed75bea7ae749dfa2fd5a6d28dfa93a967c6c67e40b87452aefb7b089b5e",
+      "lfSha256": "633412997efa12444eabf42fc4d2ee984595a76d15efaff18b73f0b3575db09d",
+      "gitBlob": "e8da76357ca155de016da53a99266a0b3896c8c0"
+    },
+    {
+      "file": "tests/helpers/voice-speed-display-subject.mjs",
+      "rawSha256": "e2318249073ea12791033cb03c27f13eda6212b84d8008cb035c7bef5d6890b2",
+      "lfSha256": "e2318249073ea12791033cb03c27f13eda6212b84d8008cb035c7bef5d6890b2",
+      "gitBlob": "67ebae7ad969f719e4cc82eae5805588f8fa469b"
+    },
+    {
+      "file": "tests/voice-speed-display-c06.test.mjs",
+      "rawSha256": "f03ffba097635af339d8b1fa13ceaec426164eb06f060c017473a4b436c94900",
+      "lfSha256": "f03ffba097635af339d8b1fa13ceaec426164eb06f060c017473a4b436c94900",
+      "gitBlob": "ba73f03032344ce795ec77ccd058f18661e79095"
+    },
+    {
+      "file": "tests/helpers/voice-script-history-historical.mjs",
+      "rawSha256": "f14443e12e917f14c22a265340f53052986b41cbc3af11a4e54a9a0b2a227e60",
+      "lfSha256": "ee5e175fc7958fce7d9b3b3c3664d0c49eaf75def293d307bcab410c3f4848c4",
+      "gitBlob": "6a25670c66c00aaf67bec9df9c9bc32dbde539d1"
+    },
+    {
+      "file": "tests/helpers/voice-script-history-source.mjs",
+      "rawSha256": "30680812819bc6be64487c85537ec4dcb985593f917ed9d5d2b754146f7b0efc",
+      "lfSha256": "4fe4abc1c18787298db71e9df15c297b7e7ec223c3e01457aa0974ab1fa1b904",
+      "gitBlob": "f904e89e8ecc52d5e61cc4260e7a4c72dd4e0501"
+    },
+    {
+      "file": "tests/voice-script-history-historical.test.mjs",
+      "rawSha256": "1a815ab5d31cecda2d17bd19a13eaaa18bde1b9a63ce2c348878a23a6f9a2d87",
+      "lfSha256": "8983be453f8f4694006286d0db34155e758ef978de8e618e2201731f51fd949a",
+      "gitBlob": "d27a2bd768308b686534c5a3c9dbef1c88718815"
+    },
+    {
+      "file": "tests/helpers/voice-speed-preset-display-historical.mjs",
+      "rawSha256": "4040d5c98d575547f2201402da69e3f916d19e0a717c75dcc0c342bf29b17620",
+      "lfSha256": "4040d5c98d575547f2201402da69e3f916d19e0a717c75dcc0c342bf29b17620",
+      "gitBlob": "4def099f4a1687001f86ff754d404d871c3b0d0d"
+    },
+    {
+      "file": "tests/voice-speed-preset-display-history.test.mjs",
+      "rawSha256": "ba159b9b75b386b3690266b03a34dff7f1ff59d34044137c7f82f0c4bae52506",
+      "lfSha256": "ba159b9b75b386b3690266b03a34dff7f1ff59d34044137c7f82f0c4bae52506",
+      "gitBlob": "e8ef81aa5585fdea8711132a0c2475250f015696"
+    },
+    {
+      "file": "tests/helpers/voice_script_history_historical.py",
+      "rawSha256": "7435a786a75b64c97f79c653b208892f0878a1dce7d6fdc6b2c05fb9b7f5c753",
+      "lfSha256": "4f364eac43a867b36d82b5d417cdaa9b06775350d4f40f32845f5c504ae9e966",
+      "gitBlob": "8684f89d5c2fd02244d518b3e82f70f9da81352c"
+    },
+    {
+      "file": "tests/test_voice_script_history_historical.py",
+      "rawSha256": "5e5688cd9a9773093e209dca9441f911fefa12f24181ec636d0945ffdfc39263",
+      "lfSha256": "b6c848fb803c39e05b2b39bec82f67d4a9b29c93f250a7275a9259198d7600dd",
+      "gitBlob": "e2d72bbdacd9e29b6548de7542ebc0ddeefa4d2c"
+    },
+    {
+      "file": "tests/helpers/voice_speed_preset_display_historical.py",
+      "rawSha256": "185f05abf096f5a921fcf2896b969125317d8cbdad786aee172632a01e06c2d2",
+      "lfSha256": "185f05abf096f5a921fcf2896b969125317d8cbdad786aee172632a01e06c2d2",
+      "gitBlob": "1f914a1b8a84b7adcd7fc9c26a39a0638d1f91d8"
+    },
+    {
+      "file": "tests/test_voice_speed_preset_display_historical.py",
+      "rawSha256": "b304bd156893d9a6c490e0d4c76718f61edad57748efefcc9145f8ea2547033a",
+      "lfSha256": "b304bd156893d9a6c490e0d4c76718f61edad57748efefcc9145f8ea2547033a",
+      "gitBlob": "3ac2b814ee5a3f620450cd295890de40807bc93e"
+    },
+    {
+      "file": "tests/fixtures/voice-speed-preset-display-source.json",
+      "rawSha256": "fcc1b9a05446d06bd566559d51a88af9ab223dfd4fa396433365aa7e7653b18c",
+      "lfSha256": "fcc1b9a05446d06bd566559d51a88af9ab223dfd4fa396433365aa7e7653b18c",
+      "gitBlob": "ae8d74e4b95924d051ab2066a161156c6f9d8ce1"
+    },
+    {
+      "file": ".github/workflows/webapp-quality.yml",
+      "rawSha256": "02035f2bfa4f6ded5ff804f29862516a122f70cb8d05ca55f3c95edc2088214d",
+      "lfSha256": "308b646546ba6f3b19931655fcbf2b33662a029063d57c7577ce66c12b24185b",
+      "gitBlob": "a81e0c5ed9a890f6ba5bcfe15a4b94dd57049d5d"
+    },
+    {
+      "file": "tests/webapp-presentation-partition.test.mjs",
+      "rawSha256": "9e85612a3284c38eb7af69023111ecc0c0844554a9d928ebf267360066519c3b",
+      "lfSha256": "f8c68b975c53419008b07ccd4f47e918a97965f48b7f4bf1cd0cc0205018e296",
+      "gitBlob": "47b2199550cd04f5a57c1f6ee891dafbe8d8eff7"
+    }
+  ],
+  "canonicalInputs": [
+    {
+      "file": "tests/fixtures/workspace-draft-resume-copy-history.json",
+      "sha256": "0ffb3ef45219c838cb523a3a2757e00dde00e90637fa4f49edb009e4478850ef",
+      "workingBlob": "801412cf958c835118569b6a3a43ab5d4b28c1e4",
+      "indexBlob": "801412cf958c835118569b6a3a43ab5d4b28c1e4",
+      "headBlob": "801412cf958c835118569b6a3a43ab5d4b28c1e4",
+      "realDiffEmpty": true
+    },
+    {
+      "file": "tests/fixtures/voice-vault-duplicate-destination-history.json",
+      "sha256": "966202288aa3898dd06286aa138d4357cd28a17bfad0d91287e614516e229e3b",
+      "workingBlob": "354f4990aca463a30e1cfac0f8b83b0cb3840470",
+      "indexBlob": "354f4990aca463a30e1cfac0f8b83b0cb3840470",
+      "headBlob": "354f4990aca463a30e1cfac0f8b83b0cb3840470",
+      "realDiffEmpty": true
+    },
+    {
+      "file": "tests/fixtures/shell-metadata-natural-copy-6c1.json",
+      "sha256": "ab4dd258f1c26418d55e25992fb09fbdf102eea81cae4b5b636a1ed2ce6f13a8",
+      "workingBlob": "0af70bbbcc44ad5a3271b9cac65f75749168d1ba",
+      "indexBlob": "0af70bbbcc44ad5a3271b9cac65f75749168d1ba",
+      "headBlob": "0af70bbbcc44ad5a3271b9cac65f75749168d1ba",
+      "realDiffEmpty": true
+    },
+    {
+      "file": "scripts/ci/presentation-a.sh",
+      "sha256": "81aeb6b1ca71441942f7efd4cdea7caa8d7b3dac170597886d542dfee131bc04",
+      "workingBlob": "69794c6733450656f400adf2581a6c4926c57dc3",
+      "indexBlob": "69794c6733450656f400adf2581a6c4926c57dc3",
+      "headBlob": "69794c6733450656f400adf2581a6c4926c57dc3",
+      "realDiffEmpty": true
+    },
+    {
+      "file": "scripts/ci/presentation-b.sh",
+      "sha256": "0188cdc74c25021f4793cecf52cb57ad89a41618b9874fedbc950620756ebba5",
+      "workingBlob": "3e44195a626c7453d448493ad478a45527a12489",
+      "indexBlob": "3e44195a626c7453d448493ad478a45527a12489",
+      "headBlob": "3e44195a626c7453d448493ad478a45527a12489",
+      "realDiffEmpty": true
+    },
+    {
+      "file": "tests/fixtures/workspace-draft-stable-resume-history.json",
+      "sha256": "a999e532410cd0791e289a9c4cb67a4b3c6bfbba4323a80bff4a24abb1aef5a8",
+      "workingBlob": "548fae5a929083db84701cfc4ae018aaa52b47be",
+      "indexBlob": "548fae5a929083db84701cfc4ae018aaa52b47be",
+      "headBlob": "548fae5a929083db84701cfc4ae018aaa52b47be",
+      "realDiffEmpty": true
+    },
+    {
+      "file": "tests/fixtures/voice-script-history-panel-source.json",
+      "sha256": "f5078cd146765b4c432e65ec9400a0aa59cf6de4ab997cd9127f9d5c96f1d93b",
+      "workingBlob": "63631859984f5fbad58e933f77cb2fc9fa00957d",
+      "indexBlob": "63631859984f5fbad58e933f77cb2fc9fa00957d",
+      "headBlob": "63631859984f5fbad58e933f77cb2fc9fa00957d",
+      "realDiffEmpty": true
+    }
+  ],
+  "sourceManifestSha256": "b1fc8c49744183915b6fca78b7d3a97ab799cb8db3702183c1379e09c80f2792",
+  "receipts": [
+    {
+      "file": "c06-speed-display-target53-r2.json",
+      "sha256": "639d771b86e385f2e72acdd386af764461e77983e7dd2e5df213047e7ff05998"
+    },
+    {
+      "file": "c06-speed-display-history-grouped-target-r3.json",
+      "sha256": "d8512c9934ed6ade3caad037fc4c82c9852c3d40ac1a7b385eb61e699e886080"
+    },
+    {
+      "file": "c06-ci-partition12-r1.json",
+      "sha256": "9114b2fb18997f749502949ff78614a2afb04296f68ea2e749d9504eb20ff8af"
+    },
+    {
+      "file": "c06-broader-callers-target-r1.json",
+      "sha256": "3fbc727608d0fb734e3e96f2193ea43910139c7bd82848ce6da599773f8a25ea"
+    },
+    {
+      "file": "c06-broader-callers-remaining-r2.json",
+      "sha256": "4a95402e34d8ae345ef04c4ec7d541505a61a438cb7bfa553c6d455547385897"
+    },
+    {
+      "file": "c06-native-full-bundle-runtime-r1.json",
+      "sha256": "1a52a51673dfa1ff1a69a263f12d43d8dc60d19c3e5d3781ae278c49c2cbce8f"
+    },
+    {
+      "file": "c06-native-full-bundle-root-evidence-review-r1.json",
+      "sha256": "3242f3192275a588aaf186797350aeb07e1dd209b08be27c49537cfebba2c3c1"
+    },
+    {
+      "file": "c06-independent-tester-r1.json",
+      "sha256": "1443aa39562c76905b03fee7c1e1e89185487543c5920551933d6dfb92289879"
+    }
+  ],
+  "localResults": {
+    "renderer": 53,
+    "historyNode": 126,
+    "historyPython": 87,
+    "partition": 12,
+    "broaderNode": 157,
+    "broaderNodeRule": "145_HELD_PLUS1_PLUS11",
+    "broaderPython": 478,
+    "overlapsNotUniqueAggregate": true,
+    "native": {
+      "exit": 0,
+      "terminalHandle54599Collected": true,
+      "mounts": 6,
+      "valid": 30,
+      "isolation": 12,
+      "uaInvalidRecovery": 12,
+      "countsNot60Tests": true,
+      "events": 129,
+      "localDraftActions": 54,
+      "virtualRequests": 22,
+      "unexpected": 0,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "contextsClosed": true,
+      "browserDisconnected": true
+    }
+  },
+  "tester": {
+    "id": "C06-PRESET-DISPLAY-TESTER",
+    "status": "SCOPED_LOCAL_EVIDENCE_ACCEPTABLE_RELEASE_GATES_OPEN",
+    "blockingFindings": 0,
+    "evidenceMismatches": 0,
+    "mode": "READ_ONLY10RECEIPTS_NO_TEST_RERUN",
+    "source16NotIndependentlyReread": true
+  },
+  "initialFeatureDoc": "NOT_FOUND_WITHIN10DOC_SCOPE_NOT_GLOBAL_CLAIM",
+  "providerCalls": 0,
+  "walletMutations": 0,
+  "envPersistentMutations": 0,
+  "productionDataWrites": 0,
+  "release": "NOT_YET_COMMITTED_PUSHED_PR_MERGED_DEPLOYED",
+  "signedLive": "NOT_TESTED",
+  "visualMotionSafariBackend": "NOT_TESTED",
+  "wholeGoalComplete": false,
+  "motionLast": "7a_THEN7b"
+}

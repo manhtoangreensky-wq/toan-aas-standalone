@@ -1,5 +1,9 @@
 # Hướng dẫn Tester TOAN AAS Web App
 
+## Phiên hiện hành 15/12 — nhãn tốc độ C06
+
+Dùng `C06-PRESET-DISPLAY-TESTER`,cùngIssue#689;đọc sáuAC tại `PHIEN-VOICE-SPEED-PRESET-DISPLAY-C06-20261215.md` vàspec cùngngày. Khách gõsố/chọn mức phải khớp,hai trang không lấy nhầm trạng thái,chữ đúngVI/EN/ZH. Đối chiếu16filefingerprints vàevidence đã có;không chạy lại53/history213/partition12/broader157Node478Py chỉ vì đổiHEAD/tài liệu. Chrome6/30/12/12 làcác lớp bản ghi,không60test. Lượtkiểmkhôngnạp integration/auth/motion,khôngbackend hoặc đăngnhập thật;khôngảnh nênkhông nhậnmàu/hiệuứng đãđạt. Báo cáođộc lập cùngmã nêu phần đãđo vàphầnsignedUI/CI6/main6/deploy/runtimecòn mở. Không tạoIssue/Project mới,không gọi tạoâm thanh/tiền/ENV/dữliệuthật.
+
 ## Phiên hiện hành 14/12 — xem và khôi phục phiên bản lời thoại
 
 Đọc CH01–CH06, spec `2026-12-14-voice-script-history-c04.md` và phần

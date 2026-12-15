@@ -23,6 +23,7 @@ from tests.helpers.voice_script_history_historical import (
     VOICE_SCRIPT_HISTORY_OWNED_SIGNALS, VOICE_SCRIPT_HISTORY_PUBLIC_PROOF_SHA, VOICE_SCRIPT_HISTORY_RECORD_COUNT,
     VOICE_SCRIPT_HISTORY_SCHEMA, VOICE_SCRIPT_HISTORY_TREE_SHA, apply_voice_script_history_historical, parse_pinned_voice_script_history_fixture,
 )
+from tests.helpers.voice_speed_preset_display_historical import apply_voice_speed_preset_display_historical as _apply_c06_historical, verify_voice_speed_preset_physical_source as _verify_c06_physical_source
 
 FIXTURE_PATH = REPO_ROOT / "tests" / "fixtures" / "voice-script-history-panel-source.json"
 HELPER_PATH = REPO_ROOT / "tests" / "helpers" / "voice_script_history_historical.py"
@@ -117,13 +118,14 @@ def test_py1_fixture_sha_envelope_pins_27_records_and_immutability() -> None:
 def test_py2_pin_all_three_physical_candidate_hashes_before_leaf() -> None:
     """Pin all 3 actual physical candidate file LF SHA-256 hashes before invoking the leaf."""
     for pin in VOICE_SCRIPT_HISTORY_FILE_PINS:
-        assert _sha256(_to_lf(_read_utf8_preserve_eol(REPO_ROOT / pin["file"]))) == pin["candidate_sha256_lf"], f"candidate hash mismatch for {pin['file']}"
+        raw = _verify_c06_physical_source(_read_utf8_preserve_eol(REPO_ROOT / pin["file"]), pin["file"])
+        assert _sha256(_to_lf(_apply_c06_historical(raw, pin["file"]))) == pin["candidate_sha256_lf"], f"candidate hash mismatch for {pin['file']}"
 
 
 @pytest.mark.parametrize("pin", VOICE_SCRIPT_HISTORY_FILE_PINS, ids=[p["file"] for p in VOICE_SCRIPT_HISTORY_FILE_PINS])
 def test_py2_py3_physical_and_crlf_inversion_matches_real_git_base(pin: MappingProxyType[str, str]) -> None:
     """Verify physical candidate pin, real Git C0B3 BASE equality, CRLF parity, and idempotence."""
-    physical = _read_utf8_preserve_eol(REPO_ROOT / pin["file"])
+    physical = _apply_c06_historical(_verify_c06_physical_source(_read_utf8_preserve_eol(REPO_ROOT / pin["file"]), pin["file"]), pin["file"])
     physical_lf = _to_lf(physical)
     assert _sha256(physical_lf) == pin["candidate_sha256_lf"]
     git_base_bytes = subprocess.check_output(["git", "show", f"{VOICE_SCRIPT_HISTORY_BASE_SHA}:{pin['file']}"], cwd=REPO_ROOT)
@@ -279,8 +281,8 @@ def test_py1_py5_rejects_fixture_tamper_caller_hash_and_checks_source_scope() ->
             return orig_open(*args, **kwargs)
         with patch("builtins.open", side_effect=fake_open):
             _assert_fail_error(ValueError, apply_voice_script_history_historical, "unrelated", "static/portal/portal.js")
-    helper_allowed = {"__future__", "dataclasses", "hashlib", "json", "pathlib", "re", "types"}
-    test_allowed = {"__future__", "ast", "builtins", "hashlib", "inspect", "io", "pathlib", "subprocess", "sys", "types", "unittest.mock", "pytest", "tests.helpers.voice_script_history_historical"}
+    helper_allowed = {"__future__", "dataclasses", "hashlib", "json", "pathlib", "re", "types", "tests.helpers.voice_speed_preset_display_historical"}
+    test_allowed = {"__future__", "ast", "builtins", "hashlib", "inspect", "io", "pathlib", "subprocess", "sys", "types", "unittest.mock", "pytest", "tests.helpers.voice_script_history_historical", "tests.helpers.voice_speed_preset_display_historical"}
     for file_path, allowed in ((HELPER_PATH, helper_allowed), (TEST_PATH, test_allowed)):
         src = _read_utf8_preserve_eol(file_path)
         assert len(_to_lf(src).split("\n")) <= 300 and len(src.splitlines()) <= 300, f"{file_path} exceeds 300 lines"

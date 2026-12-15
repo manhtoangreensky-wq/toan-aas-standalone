@@ -1,4 +1,12 @@
 # MAP — TOAN AAS standalone WebApp
+
+## Hiện hành 15/12/2026 — C06 đã kiểm cục bộ, chưa phát hành
+
+- BASE95a78c83/nhánhcodex/voice-speed-preset-display-c06;16tệp nguồn/test/CI khớp đề xuấtAntigravity4XHigh. Nhãn tốc độ trênTTS/Giọng đã lưu phản ánh số có sẵn/tùy chỉnh/trung tính;input/change/submit thật vàRAMremount đã kiểmChrome cô lập.
+- Giữ renderer53/history126Node87Py/partition12/broader157Node478Py;157=145giữ+1+11,không cộngcoverage. Chrome6mount/30valid/12isolation/12invalid,0unexpected/page/console;khôngsignedauth/backend/visual/motionclaim.
+- Spec `2026-12-15-voice-speed-preset-display-c06.md`,phiên `PHIEN-VOICE-SPEED-PRESET-DISPLAY-C06-20261215.md`;readiness/evidence cùngngày. Commit/PRCI6/main6/Webdeploy/runtime/signedUIcònriêng.
+- MốcC04 đãgiao giữ từbằngchứng cũ:PR893/runtime95a78c83,PRCI49277200267/main49285381351 đủ6nhóm,Webdeploy49292571906SUCCESS. Không kiểm lạiVPS để viết đoạnnày. Các đoạnpending14/12 phía dưới là lịch sử.
+- FullC01–C14ACTIVE,motion7a→7bcuối;khôngđổiBot/SubDub/engine/auth/ví/ENV. Khối máy sinh giữ nguyên.
 > Rà lại 20/11/2026 trên BASE `e49427e5` và thay đổi UI V07 đang nghiệm thu. FastAPI/Python + vanilla JS/CSS. Gốc: `_webapp-r218-voice`.
 > Bản đồ được đính kèm nguyên văn vào phiếu Builder; không thay việc đọc source.
 > Bổ sung27/11: GSC đã giao PR819/runtime5f316f29; AGC text-only đang local, khối máy sinh20/11 giữ mốc.

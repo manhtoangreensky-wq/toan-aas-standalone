@@ -11779,15 +11779,66 @@
           const rangeOutput = `<output class="portal-range-output" data-portal-range-output="${safeText(field.name)}" aria-live="polite">${safeText(value)}</output>`;
           control = `<div class="portal-range-number"><div class="portal-range-number__track">${rangeInput}${rangeOutput}</div>${input}</div>`;
         } else if (type === "number" && Array.isArray(field.presets) && field.presets.length) {
-          const presetOptions = field.presets.map((preset) => {
+          const optIn = Boolean(typeof field.presetCustomLabelKey === "string" && field.presetCustomLabelKey && typeof field.presetInvalidLabelKey === "string" && field.presetInvalidLabelKey);
+          const customTemplate = optIn ? String(uiText(field.presetCustomLabelKey, "Tùy chỉnh: {value}×") ?? "") : "";
+          const invalidCaption = optIn ? String(uiText(field.presetInvalidLabelKey, "Nhập tốc độ hợp lệ") ?? "") : "";
+          const parseBound = (raw, positiveOnly) => {
+            if (raw === undefined || raw === null) return null;
+            const text = String(raw).trim();
+            const num = text ? Number(text) : NaN;
+            return Number.isFinite(num) && (!positiveOnly || num > 0) ? num : null;
+          };
+          const trimmedValue = value.trim();
+          const numericValue = trimmedValue ? Number(trimmedValue) : NaN;
+          let isValidValue = optIn && Boolean(trimmedValue) && Number.isFinite(numericValue);
+          if (isValidValue) {
+            const minNum = parseBound(field.min, false);
+            const maxNum = parseBound(field.max, false);
+            const stepNum = parseBound(field.step, true);
+            if ((minNum !== null && numericValue < minNum) || (maxNum !== null && numericValue > maxNum)) {
+              isValidValue = false;
+            } else if (stepNum !== null) {
+              const stepBase = minNum !== null ? minNum : 0;
+              const ratio = (numericValue - stepBase) / stepNum;
+              const nearest = Number.isFinite(ratio) ? Math.round(ratio) : NaN;
+              const diff = Number.isFinite(nearest) ? Math.abs((numericValue - stepBase) - nearest * stepNum) : Infinity;
+              const tolerance = Math.max(stepNum * 1e-9, Math.max(Math.abs(numericValue), Math.abs(stepBase), stepNum) * 1e-11);
+              if (diff > tolerance) isValidValue = false;
+            }
+          }
+          let matchedFixed = false;
+          let presetOptions = field.presets.map((preset) => {
             const presetValue = Array.isArray(preset) ? preset[0] : preset && typeof preset === "object" ? preset.value : preset;
             const presetLabel = Array.isArray(preset) ? preset[1] : preset && typeof preset === "object" ? preset.label : preset;
             const localizedPresetLabel = preset && typeof preset === "object" && preset.labelKey ? uiText(preset.labelKey, presetLabel) : presetLabel;
-            const selected = String(presetValue) === String(value) ? " selected" : "";
+            let selected = "";
+            if (optIn) {
+              if (isValidValue && !matchedFixed) {
+                const presetTrimmed = presetValue === undefined || presetValue === null ? "" : String(presetValue).trim();
+                const presetNum = presetTrimmed ? Number(presetTrimmed) : NaN;
+                if (Number.isFinite(presetNum) && presetNum === numericValue) {
+                  selected = " selected";
+                  matchedFixed = true;
+                }
+              }
+            } else if (String(presetValue) === String(value)) {
+              selected = " selected";
+            }
             return `<option value="${safeText(String(presetValue))}"${selected}>${safeText(String(localizedPresetLabel))}</option>`;
           }).join("");
+          if (optIn) {
+            if (!isValidValue) {
+              presetOptions += `<option value="" data-portal-preset-dynamic="invalid" selected disabled>${safeText(invalidCaption)}</option>`;
+            } else if (!matchedFixed) {
+              const customLabel = customTemplate.replace("{value}", () => value);
+              presetOptions += `<option value="${safeText(value)}" data-portal-preset-dynamic="custom" selected>${safeText(customLabel)}</option>`;
+            }
+          }
           const presetAriaLabel = field.presetAriaLabelKey ? uiText(field.presetAriaLabelKey, `${fieldLabel} gợi ý`) : `${fieldLabel} gợi ý`;
-          const presetSelect = `<select class="portal-select portal-field-preset" data-portal-field-preset="${safeText(field.name)}" aria-label="${safeText(presetAriaLabel)}"${disabled}>${presetOptions}</select>`;
+          const presetOptInAttrs = optIn
+            ? ` data-portal-preset-custom-label="${safeText(customTemplate)}" data-portal-preset-invalid-label="${safeText(invalidCaption)}"`
+            : "";
+          const presetSelect = `<select class="portal-select portal-field-preset" data-portal-field-preset="${safeText(field.name)}" aria-label="${safeText(presetAriaLabel)}"${presetOptInAttrs}${disabled}>${presetOptions}</select>`;
           control = `<div class="portal-field-control-stack">${input}${presetSelect}</div>`;
         }
         // Password visibility is a local, tab-only affordance.  It never
@@ -12332,6 +12383,12 @@
         stagedHelpKey: field.type === "file" ? "voiceUi.form.staged" : undefined,
         checkboxLabelKey: field.type === "checkbox" ? "voiceUi.field.consent.confirm" : undefined,
         presetAriaLabelKey: field.presets ? "voiceUi.field.speed.presetLabel" : undefined,
+        ...(field.name === "speed" && Array.isArray(field.presets)
+          ? {
+            presetCustomLabelKey: "voiceUi.field.speed.presetCustomLabel",
+            presetInvalidLabelKey: "voiceUi.field.speed.presetInvalidLabel",
+          }
+          : {}),
         presets: field.name === "speed" && Array.isArray(field.presets)
           ? field.presets.map((preset) => (preset && typeof preset === "object" && !Array.isArray(preset)
             && (preset.labelKey === "option.speed.0.85" || preset.labelKey === "option.speed.1.0" || preset.labelKey === "option.speed.1.2")
@@ -39868,6 +39925,81 @@ function renderAutoPostHub(page, context) {
       if (rangeInput) rangeInput.value = input.value;
     }
     const currentValue = numberInput.value;
+    const presetSelect = Array.from(form.querySelectorAll("[data-portal-field-preset]")).find((candidate) => candidate.getAttribute("data-portal-field-preset") === name);
+    if (presetSelect) {
+      const customTemplate = presetSelect.getAttribute("data-portal-preset-custom-label");
+      const invalidCaption = presetSelect.getAttribute("data-portal-preset-invalid-label");
+      if (customTemplate && invalidCaption) {
+        const parseBound = (attrName, positiveOnly) => {
+          const attrValue = typeof numberInput.getAttribute === "function" ? numberInput.getAttribute(attrName) : null;
+          const raw = attrValue !== null && attrValue !== undefined && String(attrValue).trim() !== "" ? attrValue : numberInput[attrName];
+          if (raw === undefined || raw === null) return null;
+          const text = String(raw).trim();
+          const num = text ? Number(text) : NaN;
+          return Number.isFinite(num) && (!positiveOnly || num > 0) ? num : null;
+        };
+        const rawValue = currentValue === undefined || currentValue === null ? "" : String(currentValue);
+        const trimmedValue = rawValue.trim();
+        const numericValue = trimmedValue ? Number(trimmedValue) : NaN;
+        let isValidValue = Boolean(trimmedValue) && Number.isFinite(numericValue);
+        if (isValidValue) {
+          const minNum = parseBound("min", false);
+          const maxNum = parseBound("max", false);
+          const stepNum = parseBound("step", true);
+          if ((minNum !== null && numericValue < minNum) || (maxNum !== null && numericValue > maxNum)) { isValidValue = false; }
+          else if (stepNum !== null) {
+            const stepBase = minNum !== null ? minNum : 0;
+            const ratio = (numericValue - stepBase) / stepNum;
+            const nearest = Number.isFinite(ratio) ? Math.round(ratio) : NaN;
+            const diff = Number.isFinite(nearest) ? Math.abs((numericValue - stepBase) - nearest * stepNum) : Infinity;
+            const tolerance = Math.max(stepNum * 1e-9, Math.max(Math.abs(numericValue), Math.abs(stepBase), stepNum) * 1e-11);
+            if (diff > tolerance) isValidValue = false;
+          }
+        }
+        const existingOptions = Array.from(typeof presetSelect.querySelectorAll === "function" ? presetSelect.querySelectorAll("option") : (presetSelect.options || []));
+        const fixedOptions = [];
+        for (const option of existingOptions) {
+          const isDynamic = typeof option.getAttribute === "function" ? option.getAttribute("data-portal-preset-dynamic") !== null : Boolean(option.dataset && option.dataset.portalPresetDynamic !== undefined);
+          if (isDynamic) {
+            if (typeof option.remove === "function") option.remove();
+            else if (option.parentNode && typeof option.parentNode.removeChild === "function") option.parentNode.removeChild(option);
+            else if (typeof presetSelect.removeChild === "function") presetSelect.removeChild(option);
+          } else { fixedOptions.push(option); }
+        }
+        let matchedOption = null;
+        if (isValidValue) {
+          matchedOption = fixedOptions.find((option) => {
+            const optTrimmed = option.value === undefined || option.value === null ? "" : String(option.value).trim();
+            const optNum = optTrimmed ? Number(optTrimmed) : NaN;
+            return Number.isFinite(optNum) && optNum === numericValue;
+          }) || null;
+        }
+        for (const option of fixedOptions) {
+          const isMatch = option === matchedOption;
+          option.selected = isMatch;
+          if (typeof option.setAttribute === "function" && typeof option.removeAttribute === "function") {
+            if (isMatch) option.setAttribute("selected", ""); else option.removeAttribute("selected");
+          }
+        }
+        if (matchedOption) { matchedOption.selected = true; } else {
+          const doc = presetSelect.ownerDocument || (typeof document !== "undefined" ? document : null);
+          if (doc && typeof doc.createElement === "function") {
+            const dynamicOption = doc.createElement("option");
+            if (!isValidValue) {
+              dynamicOption.value = ""; dynamicOption.disabled = true; dynamicOption.setAttribute("disabled", "");
+              dynamicOption.setAttribute("data-portal-preset-dynamic", "invalid"); dynamicOption.textContent = invalidCaption;
+            } else {
+              dynamicOption.value = rawValue; dynamicOption.setAttribute("data-portal-preset-dynamic", "custom");
+              dynamicOption.textContent = customTemplate.replace("{value}", () => rawValue);
+            }
+            dynamicOption.selected = true; dynamicOption.setAttribute("selected", "");
+            presetSelect.appendChild(dynamicOption);
+            for (const option of fixedOptions) option.selected = false;
+            dynamicOption.selected = true;
+          }
+        }
+      }
+    }
     const output = Array.from(form.querySelectorAll("[data-portal-range-output]"))
       .find((candidate) => candidate.getAttribute("data-portal-range-output") === name);
     if (output) output.textContent = currentValue;
