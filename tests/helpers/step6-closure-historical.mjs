@@ -5,7 +5,7 @@ export const STEP6_CLOSURE_FAILURE_PREFIX = "FAIL:";
 export const STEP6_CLOSURE_SCHEMA = "step6-closure-history.v1";
 export const STEP6_CLOSURE_SPEC_ID = "STEP6-CLOSURE-BATCH1";
 export const STEP6_CLOSURE_BASE_SHA = "e03b99899ad895900444c907151c996910c1aca2";
-export const STEP6_CLOSURE_FIXTURE_SHA256 = "e10bcf8ca6cbc1fd041096a6d524f8449d4ea4905a39675b077fe5e64380b946";
+export const STEP6_CLOSURE_FIXTURE_SHA256 = "ba36caea7c2c193d243fd529152a1aec4bcf40443135c703c43e54994bc26271";
 export const STEP6_CLOSURE_OWNED_SIGNALS = Object.freeze([
   "voiceStudioCueSheetActionEpoch",
   "voiceScriptCueBusyDepth",

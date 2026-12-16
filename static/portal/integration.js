@@ -35738,12 +35738,12 @@
         );
         setActionBusy(action, route, true);
         try {
-          const result = await hydrateVoiceCueSheet(vaultId, scriptId);
+          const result = await hydrateVoiceCueSheet(vaultId, scriptId).catch((error) => {
+            if (!cueStillCurrent()) return null;
+            throw error;
+          });
           if (!result || !cueStillCurrent()) return;
           toast(voiceStudioFeedbackText("cueReady", "Đã hiển thị bảng nhịp đọc."));
-        } catch (error) {
-          if (!cueStillCurrent()) return;
-          throw error;
         } finally {
           setActionBusy(action, route, false);
         }

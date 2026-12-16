@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-16T08:28:05Z",
+  "local_files_refreshed_at": "2026-12-16T08:52:34Z",
   "local_files_refresh_scope": "STEP6-C01-C14-20261216: updated lines/bytes/sha256 for modified source/CI/docs/test files; all other fields preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
@@ -3341,8 +3341,8 @@
     {
       "path": "static/portal/integration.js",
       "lines": 40955,
-      "bytes": 2578365,
-      "sha256": "b4d95cf03618fd220f5f289f1845d422a3912e2aaa8e9adc05f1be47ed160761"
+      "bytes": 2578380,
+      "sha256": "bcd9af34377c44374fd74784966f265df0d835514eda178f9a699354ece72ea5"
     },
     {
       "path": "static/portal/portal-auth.js",
