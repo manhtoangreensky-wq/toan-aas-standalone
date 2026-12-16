@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-16T08:52:34Z",
+  "local_files_refreshed_at": "2026-12-16T12:47:04Z",
   "local_files_refresh_scope": "STEP6-C01-C14-20261216: updated lines/bytes/sha256 for modified source/CI/docs/test files; all other fields preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2948,
-      "bytes": 302677,
-      "sha256": "a4e982d3b97decc92fa8cf3ec7d495d7b3dc4a1a22ea0371983056e4ac8f0e00"
+      "lines": 2959,
+      "bytes": 304467,
+      "sha256": "4a383191a583d324cf5bdaa6735fc7573f52399e0674b29fac6cad243dc2c40f"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2686,9 +2686,9 @@
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4487,
-      "bytes": 394883,
-      "sha256": "d28130260e1f9b82cadcc5f5ecdb78ab142ad10c65151ebe80aa4ba714795df7"
+      "lines": 4495,
+      "bytes": 396419,
+      "sha256": "e328fc389e5a3003ab7b1d444b0db33f2d84046e8923492395f011881d9f510b"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3358,9 +3358,9 @@
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24431,
-      "bytes": 877855,
-      "sha256": "4c438e77e4dfb4c941b0036488ce463c571a533a3e655d520b2a47b78d836172"
+      "lines": 24606,
+      "bytes": 890815,
+      "sha256": "a15009992d79e7ba83146975a88671fd3e4678af18b3631eaec576a8e9090171"
     },
     {
       "path": "static/portal/portal.js",
