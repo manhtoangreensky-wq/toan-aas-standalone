@@ -132,6 +132,16 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                     assert "exceptionDetails" not in res, f"JS exception: {res.get('exceptionDetails')}"
                     return (res.get("result") or {}).get("value")
 
+                async def wait_sel(sel: str, timeout: float = 12.0) -> None:
+                    deadline = asyncio.get_running_loop().time() + timeout
+                    js_sel = json.dumps(sel)
+                    while True:
+                        if await ev(f"Boolean(document.querySelector({js_sel}))"):
+                            return
+                        if asyncio.get_running_loop().time() >= deadline:
+                            raise AssertionError(f"Timed out waiting for selector {sel} on {await ev('location.pathname')}")
+                        await asyncio.sleep(0.05)
+
                 async def snap(name: str) -> None:
                     b64 = (await c("Page.captureScreenshot", {"format": "png"}, sid)).get("data", "")
                     if b64:
@@ -140,15 +150,17 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                         out["shots"].append(str(p))
 
                 # C09/C02 public routes WCAG Light/Dark (1440 & 390) before login
-                await goto(f"{origin}/login?lang=vi", 0.45)
+                await goto(f"{origin}/login?lang=vi", 0.2)
+                await wait_sel(".portal-auth-page")
                 for pub_route in ("/login?lang=vi", "/register?lang=vi", "/password-recovery?lang=vi", "/legal", "/privacy"):
                     for th in ("light", "dark"):
                         for vw in (1440, 390):
                             await c("Emulation.setDeviceMetricsOverride", {"width": vw, "height": 900, "deviceScaleFactor": 1, "mobile": vw <= 430}, sid)
                             await ev(f"localStorage.setItem('toan-aas-portal-theme','{th}'); window.TOANAASTheme?.setTheme?.('{th}');")
-                            await goto(f"{origin}{pub_route}", 0.45)
+                            await goto(f"{origin}{pub_route}", 0.2)
+                            await wait_sel(".portal-auth-page, .portal-page h1")
                             await ev(f"window.TOANAASTheme?.setTheme?.('{th}');")
-                            await asyncio.sleep(0.1)
+                            await asyncio.sleep(0.15)
                             vis = await ev("({attr:document.documentElement.getAttribute('data-portal-theme'), audit:" + JS_VISUAL_AUDIT + "})")
                             out["wcagRoutes"].append({"route": pub_route, "theme": th, "vw": vw, "attr": vis["attr"], "overflow": vis["audit"]["overflow"], "lowCount": vis["audit"]["lowCount"], "low": vis["audit"]["lowContrast"]})
                             if pub_route == "/login?lang=vi" and th == "dark" and vw == 1440:
@@ -156,14 +168,16 @@ async def _run_c01_c13_chrome_e2e() -> dict:
 
                 await ev(f"localStorage.setItem('toan-aas-portal-theme','light'); window.TOANAASTheme?.setTheme?.('light');")
                 await c("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False}, sid)
-                await goto(f"{origin}/login?lang=vi", 0.45)
+                await goto(f"{origin}/login?lang=vi", 0.2)
+                await wait_sel(".portal-auth-page")
                 await ev("""(async () => {
                   for (const [email, name] of [['actor_a@example.com','ActorA'],['actor_b@example.com','ActorB']]) {
                     await fetch('/api/v1/auth/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, password:'QaPassword!2026', display_name:name})});
                   }
                   await fetch('/api/v1/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:'actor_a@example.com', password:'QaPassword!2026'})});
                 })()""")
-                await goto(f"{origin}/dashboard", 0.6)
+                await goto(f"{origin}/dashboard", 0.25)
+                await wait_sel(".portal-page h1")
 
                 # C01 + C03 + C13 across real profile interface-locale API
                 for loc in ("en", "zh", "vi"):
@@ -177,7 +191,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                       return r.status;
                     }})()""")
                     await c("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True}, sid)
-                    await goto(f"{origin}/music/song", 0.6)
+                    await goto(f"{origin}/music/song", 0.2)
+                    await wait_sel("[data-music-product-state]")
                     song = await ev("""(() => ({
                       lang: document.documentElement.lang,
                       state: document.querySelector('[data-music-product-state]')?.textContent?.trim() || '',
@@ -185,7 +200,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                     }))()""")
                     if loc == "zh":
                         await snap("c13_music_song_zh_390.png")
-                    await goto(f"{origin}/voice-studio", 0.6)
+                    await goto(f"{origin}/voice-studio", 0.2)
+                    await wait_sel('[data-portal-form][data-portal-action="voice-vault-create"]')
                     vs_err = await ev("""(async () => {
                       document.querySelectorAll('.portal-toast').forEach(n => n.remove());
                       const f = document.querySelector('[data-portal-form][data-portal-action="voice-vault-create"]');
@@ -195,7 +211,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                       await new Promise(r => setTimeout(r, 200));
                       return [...document.querySelectorAll('.portal-toast')].map(n => n.textContent.trim());
                     })()""")
-                    await goto(f"{origin}/voice/clone", 0.6)
+                    await goto(f"{origin}/voice/clone", 0.2)
+                    await wait_sel("[data-voice-clone-steps] ol li")
                     clone = await ev("""(() => ({
                       steps: document.querySelectorAll('[data-voice-clone-steps] ol li').length,
                       summary: document.querySelector('[data-voice-clone-steps] summary')?.textContent?.trim() || '',
@@ -241,7 +258,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                 vid, sid1 = c04["vid"], c04["sid1"]
 
                 # C02/C09/C12 viewport matrix 320..1440 including 700/701 breakpoint
-                await goto(f"{origin}/voice-studio/{vid}", 0.7)
+                await goto(f"{origin}/voice-studio/{vid}", 0.25)
+                await wait_sel(f'[data-portal-action="voice-script-cue-sheet"][data-voice-script-id="{sid1}"]')
                 c12_text = await ev("document.body.innerText.includes('YouTube') && document.body.innerText.includes('Facebook')")
                 out["c04"]["c12Preserved"] = c12_text
                 await snap("c04_voicestudio_dom_1440.png")
@@ -258,7 +276,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
 
                 # C05-D01/D06 busy -> SPA nav -> delayed release
                 await c("Emulation.setDeviceMetricsOverride", {"width": 1280, "height": 900, "deviceScaleFactor": 1, "mobile": False}, sid)
-                await goto(f"{origin}/voice-studio/{vid}", 0.7)
+                await goto(f"{origin}/voice-studio/{vid}", 0.25)
+                await wait_sel(f'[data-portal-action="voice-script-cue-sheet"][data-voice-script-id="{sid1}"]')
                 paused.clear()
                 pause_pats[:] = [f"/voice-studio/vaults/{vid}/scripts/{sid1}/cue-sheet"]
                 busy_mid = await ev(f"""(() => {{
@@ -282,7 +301,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
 
                 # Seed 2 drafts for C06-O1, editedUpdateAssociation, R1, H2, H1, S1
                 for txt in ("DRAFT_A_HOLD", "DRAFT_B_FAST"):
-                    await goto(f"{origin}/voice/tts", 0.6)
+                    await goto(f"{origin}/voice/tts", 0.2)
+                    await wait_sel('form[data-portal-form][data-portal-route="/voice/tts"] textarea[name="script"]')
                     await ev(f"""(async () => {{
                       const f = document.querySelector('form[data-portal-form][data-portal-route="/voice/tts"]');
                       const ta = f.querySelector('textarea[name="script"]');
@@ -290,7 +310,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                       f.querySelector('button[type="submit"], button[data-portal-action="workspace-draft-save"]').click();
                       await new Promise(r => setTimeout(r, 600));
                     }})()""")
-                await goto(f"{origin}/workspace", 0.7)
+                await goto(f"{origin}/workspace", 0.25)
+                await wait_sel('[data-portal-action="workspace-draft-resume"][data-workspace-draft-id]')
                 draft_ids = await ev("[...document.querySelectorAll('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id]')].map(b => b.getAttribute('data-workspace-draft-id'))")
                 id_b, id_a = draft_ids[0], draft_ids[1]
 
@@ -324,15 +345,18 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                   btn?.click();
                   await new Promise(r => setTimeout(r, 700));
                 })()""")
-                await goto(f"{origin}/workspace", 0.7)
+                await goto(f"{origin}/workspace", 0.25)
+                await wait_sel(f'[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_b}"]')
                 await ev(f"""(async () => {{
                   document.querySelector('[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_b}"]')?.click();
                   await new Promise(r => setTimeout(r, 700));
                 }})()""")
+                await wait_sel('textarea[name="script"]')
                 out["c06"]["editedReload"] = await ev("document.querySelector('textarea[name=\"script\"]')?.value || ''")
 
                 # C06-R1: workspace refresh held -> SPA nav /dashboard -> release
-                await goto(f"{origin}/workspace", 0.7)
+                await goto(f"{origin}/workspace", 0.25)
+                await wait_sel('[data-portal-action="workspace-drafts-refresh"]')
                 paused.clear()
                 pause_pats[:] = ["/api/v1/workspace/drafts?"]
                 await ev("document.querySelectorAll('.portal-toast').forEach(n => n.remove()); document.querySelector('[data-portal-action=\"workspace-drafts-refresh\"]')?.click();")
@@ -350,7 +374,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                 out["c06"]["R1"] = await ev("(() => ({path:location.pathname, toasts:[...document.querySelectorAll('.portal-toast')].map(n=>n.textContent.trim())}))()")
 
                 # C06-H2 (403 on draft detail) & H1 (stale 401 on /auth/me after nav)
-                await goto(f"{origin}/workspace", 0.7)
+                await goto(f"{origin}/workspace", 0.25)
+                await wait_sel(f'[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_a}"]')
                 paused.clear()
                 pause_pats[:] = [f"/api/v1/workspace/drafts/{id_a}"]
                 await ev(f"document.querySelector('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id=\"{id_a}\"]')?.click()")
@@ -397,7 +422,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
 
                 # C06-H1: stale 401 /api/v1/auth/me triggered before nav -> fulfill after SPA nav -> stays on /dashboard
                 await ev("localStorage.setItem('toan-aas-portal-theme','light'); window.TOANAASTheme?.setTheme?.('light');")
-                await goto(f"{origin}/workspace", 0.55)
+                await goto(f"{origin}/workspace", 0.25)
+                await wait_sel('a[href="/dashboard"]')
                 paused.clear()
                 pause_pats[:] = ["/api/v1/auth/me"]
                 await ev("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));")
@@ -420,7 +446,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
 
                 # C01 sample/audio file upload guards on /voice/clone and /music/upload
                 for fi_route, fi_name in (("/voice/clone", "sample"), ("/music/upload", "audio")):
-                    await goto(f"{origin}{fi_route}", 0.5)
+                    await goto(f"{origin}{fi_route}", 0.2)
+                    await wait_sel(f'input[type="file"][name="{fi_name}"]')
                     out["c01Inputs"][fi_route] = await ev(f"(() => {{ const el = document.querySelector('input[type=\"file\"][name=\"{fi_name}\"]'); return el ? {{name: el.name, disabled: el.disabled, accept: el.accept}} : null; }})()")
 
                 # Extended C09/C02 Light/Dark WCAG sweep across customer routes (desktop & mobile)
@@ -429,9 +456,10 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                         for vw in (1440, 390):
                             await c("Emulation.setDeviceMetricsOverride", {"width": vw, "height": 900, "deviceScaleFactor": 1, "mobile": vw <= 430}, sid)
                             await ev(f"localStorage.setItem('toan-aas-portal-theme','{th}'); window.TOANAASTheme?.setTheme?.('{th}');")
-                            await goto(f"{origin}{cust_route}", 0.45)
+                            await goto(f"{origin}{cust_route}", 0.2)
+                            await wait_sel(".portal-page h1")
                             await ev(f"window.TOANAASTheme?.setTheme?.('{th}');")
-                            await asyncio.sleep(0.1)
+                            await asyncio.sleep(0.2)
                             vis = await ev("({attr:document.documentElement.getAttribute('data-portal-theme'), eyebrowOk:(()=>{const eb=document.querySelector('.portal-hero .portal-eyebrow'); if(!eb) return true; const m=/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/.exec(getComputedStyle(eb).color||''); return !m || (document.documentElement.getAttribute('data-portal-theme')==='dark' ? Number(m[1])+Number(m[2])>=200 : Number(m[2])<140);})(), audit:" + JS_VISUAL_AUDIT + "})")
                             out["wcagRoutes"].append({"route": cust_route, "theme": th, "vw": vw, "attr": vis["attr"], "eyebrowOk": vis["eyebrowOk"], "overflow": vis["audit"]["overflow"], "lowCount": vis["audit"]["lowCount"], "low": vis["audit"]["lowContrast"]})
                             if th == "light" and vw == 1440 and cust_route in ("/pricing", "/tools", "/account"):
