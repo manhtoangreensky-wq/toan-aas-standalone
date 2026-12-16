@@ -63,7 +63,7 @@ async def _run_c01_c13_chrome_e2e() -> dict:
         [sys.executable, "-m", "uvicorn", "app:app", "--host", "127.0.0.1", "--port", str(port), "--log-level", "warning"],
         env=env, cwd=str(ROOT), stdout=log_file, stderr=log_file,
     )
-    out: dict = {"errors": [], "locales": {}, "c04": {}, "c05": {}, "c06": {}, "viewports": [], "shots": []}
+    out: dict = {"errors": [], "locales": {}, "c04": {}, "c05": {}, "c06": {}, "viewports": [], "wcagRoutes": [], "c01Inputs": {}, "shots": []}
     try:
         for _ in range(60):
             try:
@@ -139,7 +139,24 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                         p.write_bytes(base64.b64decode(b64))
                         out["shots"].append(str(p))
 
-                await goto(f"{origin}/login?lang=vi", 0.5)
+                # C09/C02 public routes WCAG Light/Dark (1440 & 390) before login
+                await goto(f"{origin}/login?lang=vi", 0.45)
+                for pub_route in ("/login?lang=vi", "/register?lang=vi", "/password-recovery?lang=vi", "/legal", "/privacy"):
+                    for th in ("light", "dark"):
+                        for vw in (1440, 390):
+                            await c("Emulation.setDeviceMetricsOverride", {"width": vw, "height": 900, "deviceScaleFactor": 1, "mobile": vw <= 430}, sid)
+                            await ev(f"localStorage.setItem('toan-aas-portal-theme','{th}'); window.TOANAASTheme?.setTheme?.('{th}');")
+                            await goto(f"{origin}{pub_route}", 0.45)
+                            await ev(f"window.TOANAASTheme?.setTheme?.('{th}');")
+                            await asyncio.sleep(0.1)
+                            vis = await ev("({attr:document.documentElement.getAttribute('data-portal-theme'), audit:" + JS_VISUAL_AUDIT + "})")
+                            out["wcagRoutes"].append({"route": pub_route, "theme": th, "vw": vw, "attr": vis["attr"], "overflow": vis["audit"]["overflow"], "lowCount": vis["audit"]["lowCount"], "low": vis["audit"]["lowContrast"]})
+                            if pub_route == "/login?lang=vi" and th == "dark" and vw == 1440:
+                                await snap("c09_login_dark_1440.png")
+
+                await ev(f"localStorage.setItem('toan-aas-portal-theme','light'); window.TOANAASTheme?.setTheme?.('light');")
+                await c("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False}, sid)
+                await goto(f"{origin}/login?lang=vi", 0.45)
                 await ev("""(async () => {
                   for (const [email, name] of [['actor_a@example.com','ActorA'],['actor_b@example.com','ActorB']]) {
                     await fetch('/api/v1/auth/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, password:'QaPassword!2026', display_name:name})});
@@ -378,6 +395,48 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                 await asyncio.sleep(0.5)
                 out["c06"]["S1"] = await ev("(() => ({hasSecret:document.body.innerText.includes('SECRET_ACTOR_A_ONLY'), taVal:document.querySelector('textarea[name=\"script\"]')?.value || null, toasts:[...document.querySelectorAll('.portal-toast')].map(n=>n.textContent.trim())}))()")
 
+                # C06-H1: stale 401 /api/v1/auth/me triggered before nav -> fulfill after SPA nav -> stays on /dashboard
+                await ev("localStorage.setItem('toan-aas-portal-theme','light'); window.TOANAASTheme?.setTheme?.('light');")
+                await goto(f"{origin}/workspace", 0.55)
+                paused.clear()
+                pause_pats[:] = ["/api/v1/auth/me"]
+                await ev("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));")
+                for _ in range(40):
+                    if paused:
+                        break
+                    await asyncio.sleep(0.05)
+                await ev("document.querySelector('a[href=\"/dashboard\"]')?.click()")
+                await asyncio.sleep(0.35)
+                pause_pats.clear()
+                for pr in list(paused):
+                    await c("Fetch.fulfillRequest", {
+                        "requestId": pr["requestId"], "responseCode": 401,
+                        "responseHeaders": [{"name": "Content-Type", "value": "application/json"}],
+                        "body": base64.b64encode(b'{"detail":"expired"}').decode(),
+                    }, pr["sid"])
+                paused.clear()
+                await asyncio.sleep(0.5)
+                out["c06"]["H1"] = {"fulfilled": True, "path": await ev("location.pathname")}
+
+                # C01 sample/audio file upload guards on /voice/clone and /music/upload
+                for fi_route, fi_name in (("/voice/clone", "sample"), ("/music/upload", "audio")):
+                    await goto(f"{origin}{fi_route}", 0.5)
+                    out["c01Inputs"][fi_route] = await ev(f"(() => {{ const el = document.querySelector('input[type=\"file\"][name=\"{fi_name}\"]'); return el ? {{name: el.name, disabled: el.disabled, accept: el.accept}} : null; }})()")
+
+                # Extended C09/C02 Light/Dark WCAG sweep across customer routes (desktop & mobile)
+                for cust_route in ("/music", "/music/upload", "/video/product", "/pricing", "/wallet", "/wallet/topup", "/account", "/account?oauth=error", "/account/security", "/account/activity", "/account/data-controls", "/tools", "/support"):
+                    for th in ("light", "dark"):
+                        for vw in (1440, 390):
+                            await c("Emulation.setDeviceMetricsOverride", {"width": vw, "height": 900, "deviceScaleFactor": 1, "mobile": vw <= 430}, sid)
+                            await ev(f"localStorage.setItem('toan-aas-portal-theme','{th}'); window.TOANAASTheme?.setTheme?.('{th}');")
+                            await goto(f"{origin}{cust_route}", 0.45)
+                            await ev(f"window.TOANAASTheme?.setTheme?.('{th}');")
+                            await asyncio.sleep(0.1)
+                            vis = await ev("({attr:document.documentElement.getAttribute('data-portal-theme'), eyebrowOk:(()=>{const eb=document.querySelector('.portal-hero .portal-eyebrow'); if(!eb) return true; const m=/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/.exec(getComputedStyle(eb).color||''); return !m || (document.documentElement.getAttribute('data-portal-theme')==='dark' ? Number(m[1])+Number(m[2])>=200 : Number(m[2])<140);})(), audit:" + JS_VISUAL_AUDIT + "})")
+                            out["wcagRoutes"].append({"route": cust_route, "theme": th, "vw": vw, "attr": vis["attr"], "eyebrowOk": vis["eyebrowOk"], "overflow": vis["audit"]["overflow"], "lowCount": vis["audit"]["lowCount"], "low": vis["audit"]["lowContrast"]})
+                            if th == "light" and vw == 1440 and cust_route in ("/pricing", "/tools", "/account"):
+                                await snap(f"c09_{cust_route.strip('/').replace('/', '_')}_light_1440.png")
+
                 rt.cancel()
                 await asyncio.gather(rt, return_exceptions=True)
         finally:
@@ -435,4 +494,12 @@ def test_step6_c01_c13_closure_chrome_e2e() -> None:
     assert res["c06"]["H2"] == "/workspace"
     assert res["c06"]["S1"]["hasSecret"] is False
     assert res["c06"]["S1"]["taVal"] != "SECRET_ACTOR_A_ONLY"
+    assert res["c06"]["H1"]["path"] == "/dashboard", res["c06"]
+    assert res["c01Inputs"]["/voice/clone"]["disabled"] is True
+    assert res["c01Inputs"]["/music/upload"]["disabled"] is True
+    for wcag in res["wcagRoutes"]:
+        assert wcag["attr"] == wcag["theme"], wcag
+        assert wcag.get("eyebrowOk", True) is True, wcag
+        assert wcag["overflow"] is False, wcag
+        assert wcag["lowCount"] == 0, wcag
     assert res["c06"]["S1"]["toasts"] == []

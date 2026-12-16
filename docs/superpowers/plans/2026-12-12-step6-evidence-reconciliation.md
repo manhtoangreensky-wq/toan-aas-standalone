@@ -160,9 +160,9 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 - [x] C06-P0S/O1: PR888/mainCI/deploy/runtimeD967đãdelivery;khôngfullW3claim.
 - [x] C12: PR889/runtime5478 đãdelivery,mainCI49033065872 đủ4job,
   Webdeploy49038848753/services/healthđạt; cập nhật thêm Chrome E2E Light/Dark + CJK + user text preservation ở PR #895 & nhánh `codex/step6-c01-c14-closure-20261216`.
-- [x] Step 6 Continuation (16/12/2026): vá `portal.js` (`C13` `state.songLyrics`/`state.songMelody`) và `integration.js` (`C05` cue-sheet `catch` fence); chạy đạt `test_step6_c01_c13_closure_chrome_e2e.py` (`C01–C06`, `C09/C12/C13`), `57/57` Node races/speed, `161/161` Node & `96/96` Py chuỗi lịch sử; giữ ranh giới blocker thật (`C08`, `C10`, `C11`, `C06-E1`).
-- [ ] Signed LIVE (`#896` sau merge/deploy) và các giới hạn phần cứng/ENV `C08`/`C10`/`C11`/`C06-E1` giữ nguyên disposition thật.
-- [ ] Báo cáo trước push, CI 6/6, merge, Web-only deploy và LIVE
+- [x] Step 6 Continuation PR `#896` (`63f1a3a2`, 16/12/2026): vá `portal.js` (`C13` `state.songLyrics`/`state.songMelody`) và `integration.js` (`C05` cue-sheet `catch` fence); CI 6/6 (`49759372047`) + Main CI 6/6 (`49768475079`) + Web VPS deploy (`49778648597`) `SUCCESS`.
+- [x] Step 6 Continuation Round 2 (16/12/2026, `codex/step6-wcag-c01-h1-closure-20261216`): vá triệt để `C09` WCAG AA Light/Dark + `.portal-hero .portal-eyebrow` trong `portal-theme.css` (`0` literal `#hex` ngoài `:root`, 31 tuyến `ALL_WCAG_ISSUES_COUNT=0`), cập nhật fixture lịch sử `a8a3ae67...`, mở rộng `test_step6_c01_c13_closure_chrome_e2e.py` (`C01` upload-disabled + `C06-H1` stale `401 /auth/me` + 18 tuyến Light/Dark `1440/390px`); đo sau sửa cuối đạt `747/747` Node, `958/958` Pytest, `run_browser_verification.py` `18/18` PNG + `4` PNG WCAG inspected.
+- [ ] Round 2 PR CI `6/6`, merge `main`, Web-only VPS deploy & xác minh live `https://app.toanaas.vn`; giữ nguyên disposition thật `C08` admin live AC7 / `C10` Safari+iOS+SR phần cứng / `C11` `pwa_enabled=false` / `C06-E1` idle 24h VPS.
   được ghi riêng; chưa đủ thì không ghi goal hoàn thành.
 
 Testerproject `KIEM-THU/PHIEN-SHELL-METADATA-6C1-20261212.md` đã READY

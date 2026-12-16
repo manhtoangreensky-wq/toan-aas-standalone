@@ -2,7 +2,14 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
-## Hiện hành 14/12/2026 — lịch sử lời thoại đủ bằng chứng cục bộ
+## Hiện hành 16/12/2026 — Step 6 Closure Continuation Round 2 (`C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1`)
+
+- [x] PR `#896` (`63f1a3a2`) đã merge, CI 6/6 + Main CI 6/6, Web VPS deploy `49778648597` (`active (running)`), parity `https://app.toanaas.vn` + Issue `#689` ghi nhận đầy đủ; audit live phát hiện thêm `.portal-auth-context-kicker` (`3.41/3.72 < 4.5`).
+- [x] Vá dứt điểm `static/portal/portal-theme.css` (`STEP6-CLOSURE`, dùng token `:root` + `color-mix`, `0` literal `#hex` ngoài `:root`) đưa kết quả quét 31 tuyến Light/Dark (`1440/390px`) từ `28` -> `22` -> `0` lỗi WCAG + sửa `.portal-hero .portal-eyebrow` sáng `#5eead4`.
+- [x] Gia cố `tests/fixtures/step6-closure-history.json` (`a8a3ae67...`) + `tests/test_step6_c01_c13_closure_chrome_e2e.py` (`C01` input `disabled=true`, `C06-H1` stale `401 /api/v1/auth/me`, 18 tuyến Light/Dark WCAG + `.portal-eyebrow`); đo cục bộ đạt `747/747` Node (`BOT_ROOT`), `958/958` Pytest, `run_browser_verification.py` `18/18` PNG + `6/6` focusable.
+- [ ] PR mới từ `codex/step6-wcag-c01-h1-closure-20261216`: CI `6/6`, merge `main`, Web VPS deploy & xác minh live `https://app.toanaas.vn`; giữ nguyên disposition thật `C08`/`C10`/`C11`/`C06-E1`.
+
+### Mốc lịch sử trước đó 14/12/2026 — lịch sử lời thoại đủ bằng chứng cục bộ
 
 Source d83a59d1/BASE563:278actual và194affected đã giữ;11native riêng
 (restore3/read3/paging3/currentnessVI1/rightsVI1),11PNGdecoded/Rootviewed.
