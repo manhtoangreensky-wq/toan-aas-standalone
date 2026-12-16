@@ -309,7 +309,8 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                 out["c05"] = {"busyMid": busy_mid, **(await ev("(() => ({path:location.pathname, cueCount:document.querySelectorAll('.portal-voice-cue-sheet').length, toasts:[...document.querySelectorAll('.portal-toast')].map(n=>n.textContent.trim())}))()"))}
 
                 # Seed 2 drafts for C06-O1, editedUpdateAssociation, R1, H2, H1, S1
-                for seed_idx, txt in enumerate(("DRAFT_A_HOLD", "DRAFT_B_FAST"), start=1):
+                seeded_ids: list[str] = []
+                for txt in ("DRAFT_A_HOLD", "DRAFT_B_FAST"):
                     await goto(f"{origin}/voice/tts", 0.2)
                     await wait_sel('form[data-portal-form][data-portal-route="/voice/tts"] textarea[name="script"]')
                     await ev(f"""(() => {{
@@ -318,11 +319,13 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                       ta.value = {json.dumps(txt)}; ta.dispatchEvent(new Event('input', {{bubbles:true}}));
                       f.querySelector('button[type="submit"], button[data-portal-action="workspace-draft-save"]').click();
                     }})()""")
-                    await wait_cond(f"(async () => {{ const r = await fetch('/api/v1/workspace/drafts?limit=10', {{credentials:'same-origin'}}); const d = await r.json(); return ((d && d.data && d.data.items) || []).length >= {seed_idx}; }})()", f"seeded draft {seed_idx}")
+                    await wait_cond(f"(async () => {{ const r = await fetch('/api/v1/workspace/drafts?limit=10', {{credentials:'same-origin'}}); const d = await r.json(); const ids = ((d && d.data && d.data.items) || []).map(x => x.id); return ids.some(id => !{json.dumps(seeded_ids)}.includes(id)); }})()", f"seeded draft {txt}")
+                    new_id = await ev(f"(async () => {{ const r = await fetch('/api/v1/workspace/drafts?limit=10', {{credentials:'same-origin'}}); const d = await r.json(); const ids = ((d && d.data && d.data.items) || []).map(x => x.id); return ids.find(id => !{json.dumps(seeded_ids)}.includes(id)) || ''; }})()")
+                    seeded_ids.append(new_id)
+                id_a, id_b = seeded_ids[0], seeded_ids[1]
                 await goto(f"{origin}/workspace", 0.25)
-                await wait_cond("document.querySelectorAll('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id]').length >= 2", "2 seeded drafts rendered")
-                draft_ids = await ev("[...document.querySelectorAll('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id]')].map(b => b.getAttribute('data-workspace-draft-id'))")
-                id_b, id_a = draft_ids[0], draft_ids[1]
+                await wait_sel(f'[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_a}"]')
+                await wait_sel(f'[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_b}"]')
 
                 # C06-O1: Resume A held, Resume B fast, release A -> B stays + 1 toast
                 paused.clear()
@@ -330,12 +333,12 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                 await ev(f"""(() => {{
                   document.querySelectorAll('.portal-toast').forEach(n => n.remove());
                   document.querySelector('[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_a}"]')?.click();
-                  document.querySelector('[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_b}"]')?.click();
                 }})()""")
                 for _ in range(80):
                     if paused:
                         break
                     await asyncio.sleep(0.05)
+                await ev(f"document.querySelector('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id=\"{id_b}\"]')?.click()")
                 await wait_cond("location.pathname === '/voice/tts' && document.querySelector('textarea[name=\"script\"]')?.value === 'DRAFT_B_FAST'", "C06-O1 fast resume B hydrated")
                 pause_pats.clear()
                 for pr in list(paused):

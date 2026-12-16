@@ -44,7 +44,7 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-16T14:44:21Z",
+  "local_files_refreshed_at": "2026-12-16T16:10:46Z",
   "local_files_refresh_scope": "STEP6-C01-C14-20261216: updated lines/bytes/sha256 for modified source/CI/docs/test files; all other fields preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
