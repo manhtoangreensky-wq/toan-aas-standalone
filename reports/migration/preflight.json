@@ -35,9 +35,9 @@
   "webapp": {
     "entrypoint_present": true,
     "revision": {
-      "checkout_sha": "7add2b7d1189a6a93a1a6723886a26f0c013f93b",
+      "checkout_sha": "c855b8cc0ebc24d3bc070c9663a14c90a4975538",
       "requested_relation": "exact",
-      "requested_sha": "7add2b7d1189a6a93a1a6723886a26f0c013f93b",
+      "requested_sha": "c855b8cc0ebc24d3bc070c9663a14c90a4975538",
       "source_fingerprint_sha256": "9c97cac4d17fe15dc72cbb18bdd0822bfa05b3c25d73c47e224e2c608a15ee14",
       "working_tree_state": "clean"
     },
