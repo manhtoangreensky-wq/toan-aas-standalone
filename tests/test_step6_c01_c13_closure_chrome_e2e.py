@@ -142,6 +142,15 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                             raise AssertionError(f"Timed out waiting for selector {sel} on {await ev('location.pathname')}")
                         await asyncio.sleep(0.05)
 
+                async def wait_cond(js_expr: str, desc: str, timeout: float = 12.0) -> None:
+                    deadline = asyncio.get_running_loop().time() + timeout
+                    while True:
+                        if await ev(js_expr):
+                            return
+                        if asyncio.get_running_loop().time() >= deadline:
+                            raise AssertionError(f"Timed out waiting for {desc} on {await ev('location.pathname')}")
+                        await asyncio.sleep(0.05)
+
                 async def snap(name: str) -> None:
                     b64 = (await c("Page.captureScreenshot", {"format": "png"}, sid)).get("data", "")
                     if b64:
@@ -291,7 +300,7 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                         break
                     await asyncio.sleep(0.05)
                 await ev("document.querySelector('a[href=\"/voice\"]')?.click()")
-                await asyncio.sleep(0.4)
+                await wait_cond("location.pathname === '/voice'", "C05 nav to /voice")
                 pause_pats.clear()
                 for pr in list(paused):
                     await c("Fetch.continueRequest", {"requestId": pr["requestId"]}, pr["sid"])
@@ -300,18 +309,18 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                 out["c05"] = {"busyMid": busy_mid, **(await ev("(() => ({path:location.pathname, cueCount:document.querySelectorAll('.portal-voice-cue-sheet').length, toasts:[...document.querySelectorAll('.portal-toast')].map(n=>n.textContent.trim())}))()"))}
 
                 # Seed 2 drafts for C06-O1, editedUpdateAssociation, R1, H2, H1, S1
-                for txt in ("DRAFT_A_HOLD", "DRAFT_B_FAST"):
+                for seed_idx, txt in enumerate(("DRAFT_A_HOLD", "DRAFT_B_FAST"), start=1):
                     await goto(f"{origin}/voice/tts", 0.2)
                     await wait_sel('form[data-portal-form][data-portal-route="/voice/tts"] textarea[name="script"]')
-                    await ev(f"""(async () => {{
+                    await ev(f"""(() => {{
                       const f = document.querySelector('form[data-portal-form][data-portal-route="/voice/tts"]');
                       const ta = f.querySelector('textarea[name="script"]');
                       ta.value = {json.dumps(txt)}; ta.dispatchEvent(new Event('input', {{bubbles:true}}));
                       f.querySelector('button[type="submit"], button[data-portal-action="workspace-draft-save"]').click();
-                      await new Promise(r => setTimeout(r, 600));
                     }})()""")
+                    await wait_cond(f"(async () => {{ const r = await fetch('/api/v1/workspace/drafts?limit=10', {{credentials:'same-origin'}}); const d = await r.json(); return ((d && d.data && d.data.items) || []).length >= {seed_idx}; }})()", f"seeded draft {seed_idx}")
                 await goto(f"{origin}/workspace", 0.25)
-                await wait_sel('[data-portal-action="workspace-draft-resume"][data-workspace-draft-id]')
+                await wait_cond("document.querySelectorAll('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id]').length >= 2", "2 seeded drafts rendered")
                 draft_ids = await ev("[...document.querySelectorAll('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id]')].map(b => b.getAttribute('data-workspace-draft-id'))")
                 id_b, id_a = draft_ids[0], draft_ids[1]
 
@@ -327,31 +336,28 @@ async def _run_c01_c13_chrome_e2e() -> dict:
                     if paused:
                         break
                     await asyncio.sleep(0.05)
-                await asyncio.sleep(0.6)
+                await wait_cond("location.pathname === '/voice/tts' && document.querySelector('textarea[name=\"script\"]')?.value === 'DRAFT_B_FAST'", "C06-O1 fast resume B hydrated")
                 pause_pats.clear()
                 for pr in list(paused):
                     await c("Fetch.continueRequest", {"requestId": pr["requestId"]}, pr["sid"])
                 paused.clear()
-                await asyncio.sleep(0.6)
+                await asyncio.sleep(0.5)
                 o1_state = await ev("(() => ({path:location.pathname, script:document.querySelector('textarea[name=\"script\"]')?.value || '', toasts:[...document.querySelectorAll('.portal-toast')].map(n=>n.textContent.trim())}))()")
                 out["c06"]["O1"] = o1_state
 
                 # C06 editedUpdateAssociation -> update -> reload /workspace -> resume id_b -> persisted
-                await ev("""(async () => {
+                await ev("""(() => {
                   const f = document.querySelector('form[data-portal-form][data-portal-route="/voice/tts"]');
                   const ta = f.querySelector('textarea[name="script"]');
                   ta.value = 'EDITED_ASSOC_V2'; ta.dispatchEvent(new Event('input', {bubbles:true}));
                   const btn = document.querySelector('button[data-portal-action="workspace-draft-update"]') || f.querySelector('button[type="submit"]');
                   btn?.click();
-                  await new Promise(r => setTimeout(r, 700));
                 })()""")
+                await wait_cond(f"(async () => {{ const r = await fetch('/api/v1/workspace/drafts/{id_b}', {{credentials:'same-origin'}}); const d = await r.json(); return d?.data?.item?.input?.script === 'EDITED_ASSOC_V2' || d?.data?.draft?.input?.script === 'EDITED_ASSOC_V2'; }})()", "draft update persisted")
                 await goto(f"{origin}/workspace", 0.25)
                 await wait_sel(f'[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_b}"]')
-                await ev(f"""(async () => {{
-                  document.querySelector('[data-portal-action="workspace-draft-resume"][data-workspace-draft-id="{id_b}"]')?.click();
-                  await new Promise(r => setTimeout(r, 700));
-                }})()""")
-                await wait_sel('textarea[name="script"]')
+                await ev(f"document.querySelector('[data-portal-action=\"workspace-draft-resume\"][data-workspace-draft-id=\"{id_b}\"]')?.click()")
+                await wait_cond("location.pathname === '/voice/tts' && document.querySelector('textarea[name=\"script\"]')?.value === 'EDITED_ASSOC_V2'", "C06 editedReload hydrated")
                 out["c06"]["editedReload"] = await ev("document.querySelector('textarea[name=\"script\"]')?.value || ''")
 
                 # C06-R1: workspace refresh held -> SPA nav /dashboard -> release
