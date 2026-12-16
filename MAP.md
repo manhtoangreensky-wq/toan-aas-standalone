@@ -1,6 +1,11 @@
 # MAP — TOAN AAS standalone WebApp
 
-## Hiện hành 15/12/2026 — Step 6 Closure (Batch 1 C05/C06-S2/WCAG/CJK + Batch 2 Motion 7a/7b) đã kiểm cục bộ
+## Hiện hành 16/12/2026 — Step 6 Closure Continuation (`C01–C13` Chrome E2E, `C13` `state.song` & `C05` stale `catch`)
+
+- Nhánh `codex/step6-c01-c14-closure-20261216` trên BASE `0b3e068f` (PR `#895` đã live). Sửa đúng trọng tâm `static/portal/portal.js` (`renderFormCard()` đổi `"state.song"` chưa tồn tại sang `"state.songLyrics"` / `"state.songMelody"` đồng bộ `synchronizeMusicProductForm()`), `static/portal/integration.js` (bổ sung `catch (error) { if (!cueStillCurrent()) return; throw error; }` cho `voice-script-cue-sheet`), mở rộng `tests/fixtures/step6-closure-history.json` (`22` records, `BASE e03b9989`), và gắn Chrome E2E `tests/test_step6_c01_c13_closure_chrome_e2e.py` vào `tests/test_step6_closure_chrome_gates.py` (chạy trong `Step 6 closure regressions`, giữ nguyên `.github/workflows/webapp-quality.yml`).
+- Đo cục bộ trước CI: `57/57` Node (`step6-closure-c05-c06-races`, `voice-speed-display-c06`, `voice-speed-preset-locale`), `161/161` Node & `96/96` Py chuỗi lịch sử, `test_step6_c01_c13_closure_chrome_e2e.py` **PASS (34.73s)** (`C01` 7 bước, `C02` 9 viewport `320..1440px` gồm `700/701`, `C03` locale `en/zh/vi` thật + validation, `C04` `14/14` endpoint `200`, `C05` `aria-busy` & nav-away drop, `C06 O1/R1/H2/S1/editedReload`, `4` PNG inspected). Blocker thật giữ nguyên (`C08`, `C10`, `C11`, `C06-E1`).
+
+### Mốc trước đó 15/12/2026 — Step 6 Closure (Batch 1 C05/C06-S2/WCAG/CJK + Batch 2 Motion 7a/7b) đã hợp nhất PR #895 (`0b3e068f`)
 
 - Nhánh `codex/step6-closure-20261215` trên BASE `e03b9989` (PR `#894` đã tích hợp C06 speed display). Sửa 3 file ứng dụng: `static/portal/integration.js` (C05 cue-sheet stale epoch + overlapping `voiceScriptCueBusyDepth`; C06-S2 `workspaceDraftWriteEpoch`/`beginWorkspaceDraftWriteOwnership`/`workspaceDraftWriteIsCurrent`/`pushedProjectRoute`), `static/portal/portal-theme.css` (Light/Dark WCAG contrast + CJK fallback fonts), và `static/portal/portal-motion.js` (Motion 7a `.portal-workspace` scroll fallback listener + bounded reveal fallback).
 - Spec & Tests mới: `docs/superpowers/specs/2026-12-15-step6-closure-c05-c06-visual.md`, `tests/step6-closure-historical.test.mjs`, `tests/test_step6_closure_historical.py`, `tests/step6-closure-c05-c06-races.test.mjs`, `tests/test_step6_closure_chrome_gates.py`, `tests/test_step6_motion_7a_7b.py`; adapter lịch sử `tests/fixtures/step6-closure-history.json` (`18` hunks, BASE `e03b9989`).

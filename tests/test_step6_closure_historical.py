@@ -11,7 +11,7 @@ from tests.helpers import step6_closure_historical as helper
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "step6-closure-history.json"
-FILES = ("static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js")
+FILES = ("static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js", "static/portal/portal.js")
 
 
 def _sha256(data: bytes) -> str:
@@ -55,7 +55,7 @@ class Step6ClosureHistoricalTests(unittest.TestCase):
 
         self.assertEqual(helper.apply_step6_closure_historical("", FILES[0]), "")
         sig = helper.STEP6_CLOSURE_OWNED_SIGNALS[0]
-        self.assertEqual(helper.apply_step6_closure_historical(sig, "static/portal/portal.js"), sig)
+        self.assertEqual(helper.apply_step6_closure_historical(sig, "static/portal/portal-auth.js"), sig)
 
         parsed = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
         css_rec = next(r for r in parsed["records"] if r["file"] == FILES[1])

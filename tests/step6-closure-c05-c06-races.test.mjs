@@ -196,3 +196,73 @@ test("C06 S2: draft save/update/archive/attach fence stale route, session, and c
   h.apiQueue[5].reject(new Error("attach stale err"));
   await attErrP;
 });
+
+test("C05 catch fence suppresses stale cue-sheet errors while preserving current failure & busy balance", async () => {
+  const h = createHarness("/voice-studio/v1");
+  const pStale = h.run("voice-script-cue-sheet", "/voice-studio/v1", {}, { voiceVaultId: "v1", voiceScriptId: "s1" });
+  h.bumpDetailHydration();
+  h.apiQueue[0].reject(new Error("late cue failure"));
+  await pStale;
+  assert.equal(h.toasts.length, 0);
+  assert.equal(h.control.disabled, false);
+  assert.equal(h.control.attrs.get("aria-busy"), "false");
+
+  const pDrifted = h.run("voice-script-cue-sheet", "/voice-studio/v1", {}, { voiceVaultId: "v1", voiceScriptId: "s1" });
+  h.state.path = "/voice";
+  h.apiQueue[1].reject(new Error("drifted route cue failure"));
+  await pDrifted;
+  assert.equal(h.control.disabled, false);
+
+  h.state.path = "/voice-studio/v1";
+  const pCur = h.run("voice-script-cue-sheet", "/voice-studio/v1", {}, { voiceVaultId: "v1", voiceScriptId: "s2" });
+  h.apiQueue[2].reject(new Error("active cue failure"));
+  await assert.rejects(pCur, /active cue failure/);
+  assert.equal(h.control.disabled, false);
+  assert.equal(h.control.attrs.get("aria-busy"), "false");
+});
+
+test("C13 initial music render resolves state.songLyrics/state.songMelody (never state.song) and C13 keys in VI/EN/ZH", () => {
+  const portalSrc = fs.readFileSync(new URL("../static/portal/portal.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const i18nSrc = fs.readFileSync(new URL("../static/portal/portal-i18n.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.equal(portalSrc.includes('"state.song"'), false, 'portal.js must not reference missing "state.song" key');
+  const start = portalSrc.indexOf('    const musicMode = musicTask ? musicProductRouteMode(route) : "";');
+  const end = portalSrc.indexOf("    const musicCopy = (key, fallback) => musicProductText(key, fallback);", start);
+  assert.ok(start !== -1 && end > start);
+  const musicSnippet = portalSrc.slice(start, end);
+
+  const i18nBox = { console };
+  Object.assign(i18nBox, { window: i18nBox, globalThis: i18nBox, self: i18nBox });
+  vm.runInNewContext(i18nSrc, i18nBox);
+  const i18n = i18nBox.TOANAASI18n;
+
+  for (const locale of ["vi", "en", "zh"]) {
+    i18n.setLocale(locale, { emit: false });
+    assert.ok(i18n.t("shellNav.sfxCueSheet") && i18n.t("shellNav.sfxCueSheet") !== "shellNav.sfxCueSheet");
+    assert.ok(i18n.t("states.failedNoCharge") && i18n.t("states.failedNoCharge") !== "states.failedNoCharge");
+    for (const [mode, fieldValues, expectedKey] of [
+      ["song", {}, "state.songLyrics"],
+      ["song", { mode: "lyrics" }, "state.songLyrics"],
+      ["song", { mode: "melody" }, "state.songMelody"],
+      ["background", {}, "state.background"],
+    ]) {
+      const seenKeys = [];
+      const res = vm.runInNewContext(
+        `(() => { const musicTask = true, route = "/music/${mode}", fieldValues = ${JSON.stringify(fieldValues)}; ${musicSnippet}; return { musicStateKey, musicStatus }; })()`,
+        {
+          String,
+          safeText: (s) => String(s),
+          musicProductRouteMode: () => mode,
+          musicProductText: (k, fb) => {
+            seenKeys.push(k);
+            const fullKey = `musicProduct.${k}`;
+            const val = i18n.t(fullKey);
+            return val && val !== fullKey ? val : fb;
+          },
+        }
+      );
+      assert.deepEqual(seenKeys, [expectedKey]);
+      assert.equal(res.musicStateKey, expectedKey);
+      assert.equal(res.musicStatus.includes("Các lựa chọn chỉ nằm trong bản nháp"), false);
+    }
+  }
+});

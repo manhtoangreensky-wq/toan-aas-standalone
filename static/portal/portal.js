@@ -12492,7 +12492,8 @@
           })
           : page.fields;
     const musicMode = musicTask ? musicProductRouteMode(route) : "";
-    const musicStatus = musicTask ? `<p class="portal-form-note portal-music-product-state" data-music-product-state role="status" aria-live="polite">${safeText(musicProductText(musicMode === "song" ? "state.song" : "state.background", "Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ."))}</p>` : "";
+    const musicStateKey = musicMode === "song" ? (String((fieldValues && fieldValues.mode) || "").trim().toLowerCase() === "melody" ? "state.songMelody" : "state.songLyrics") : "state.background";
+    const musicStatus = musicTask ? `<p class="portal-form-note portal-music-product-state" data-music-product-state role="status" aria-live="polite">${safeText(musicProductText(musicStateKey, "Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ."))}</p>` : "";
     const musicCopy = (key, fallback) => musicProductText(key, fallback);
     const musicRequestReview = (() => {
       const hasOwn = (obj, prop) => Boolean(obj && Object.prototype.hasOwnProperty.call(obj, prop));

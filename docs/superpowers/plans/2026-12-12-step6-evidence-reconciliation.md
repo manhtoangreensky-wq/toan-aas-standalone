@@ -159,9 +159,10 @@ mới hơn được nối ở bảng này, không xóa lịch sử hoặc mở B
 - [x] C05-D02:PR887/mainCI/deploy/runtimeexact9996đạt;signedUIcònmở.
 - [x] C06-P0S/O1: PR888/mainCI/deploy/runtimeD967đãdelivery;khôngfullW3claim.
 - [x] C12: PR889/runtime5478 đãdelivery,mainCI49033065872 đủ4job,
-  Webdeploy49038848753/services/healthđạt;fullcopy/CJK/signed vẫn mở.
-- [ ] Signed LIVE và các giới hạn C01–C14 có bằng chứng/disposition thật.
-- [ ] Báo cáo trước push, Tester, CI, merge, Web-only deploy và LIVE
+  Webdeploy49038848753/services/healthđạt; cập nhật thêm Chrome E2E Light/Dark + CJK + user text preservation ở PR #895 & nhánh `codex/step6-c01-c14-closure-20261216`.
+- [x] Step 6 Continuation (16/12/2026): vá `portal.js` (`C13` `state.songLyrics`/`state.songMelody`) và `integration.js` (`C05` cue-sheet `catch` fence); chạy đạt `test_step6_c01_c13_closure_chrome_e2e.py` (`C01–C06`, `C09/C12/C13`), `57/57` Node races/speed, `161/161` Node & `96/96` Py chuỗi lịch sử; giữ ranh giới blocker thật (`C08`, `C10`, `C11`, `C06-E1`).
+- [ ] Signed LIVE (`#896` sau merge/deploy) và các giới hạn phần cứng/ENV `C08`/`C10`/`C11`/`C06-E1` giữ nguyên disposition thật.
+- [ ] Báo cáo trước push, CI 6/6, merge, Web-only deploy và LIVE
   được ghi riêng; chưa đủ thì không ghi goal hoàn thành.
 
 Testerproject `KIEM-THU/PHIEN-SHELL-METADATA-6C1-20261212.md` đã READY

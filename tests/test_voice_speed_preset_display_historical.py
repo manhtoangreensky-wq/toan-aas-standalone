@@ -17,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from tests.helpers.step6_closure_historical import apply_step6_closure_historical as _apply_step6
 from tests.helpers.voice_speed_preset_display_historical import (
     VOICE_SPEED_PRESET_BASE_SHA, VOICE_SPEED_PRESET_BASE_TREE, VOICE_SPEED_PRESET_CANDIDATE_FILE_PINS, VOICE_SPEED_PRESET_CANONICAL_ORDER,
     VOICE_SPEED_PRESET_FAILURE_PREFIX, VOICE_SPEED_PRESET_FIXTURE_SHA256, VOICE_SPEED_PRESET_NORMALIZATION, VOICE_SPEED_PRESET_OWNED_SIGNALS,
@@ -108,7 +109,7 @@ def test_h01_fixture_raw_sha_envelope_four_records_and_immutability() -> None:
 def test_h02_physical_candidate_verified_before_inverse_matches_real_git_base() -> None:
     """H02: read real physical files, verify candidate SHA before inverse, and match Git95 BASE."""
     for pin in VOICE_SPEED_PRESET_CANDIDATE_FILE_PINS:
-        physical = _read_utf8_preserve_eol(REPO_ROOT / pin["file"])
+        physical = _apply_step6(_read_utf8_preserve_eol(REPO_ROOT / pin["file"]), pin["file"])
         verified = verify_voice_speed_preset_physical_source(physical, pin["file"])
         assert verified == physical and _sha256(_to_lf(verified)) == pin["candidate_sha256_lf"]
         git_base_bytes = subprocess.check_output(["git", "show", f"{VOICE_SPEED_PRESET_BASE_SHA}:{pin['file']}"], cwd=REPO_ROOT)
@@ -123,7 +124,7 @@ def test_h02_physical_candidate_verified_before_inverse_matches_real_git_base() 
 def test_h03_physical_verifier_rejects_git_base_and_one_byte_mutations() -> None:
     """H03: physical verifier rejects Git95 BASE, empty known input, and one-byte/EOL mutations."""
     for pin in VOICE_SPEED_PRESET_CANDIDATE_FILE_PINS:
-        physical_lf = _to_lf(_read_utf8_preserve_eol(REPO_ROOT / pin["file"]))
+        physical_lf = _to_lf(_apply_step6(_read_utf8_preserve_eol(REPO_ROOT / pin["file"]), pin["file"]))
         git_base = subprocess.check_output(["git", "show", f"{VOICE_SPEED_PRESET_BASE_SHA}:{pin['file']}"], cwd=REPO_ROOT).decode("utf-8", errors="strict")
         mid = len(physical_lf) // 2
         flipped = physical_lf[:mid] + ("!" if physical_lf[mid] != "!" else "?") + physical_lf[mid + 1 :]
@@ -274,7 +275,7 @@ def test_h15_rejects_fixture_tamper_and_caller_hash_without_cache_bypass() -> No
 
 def test_h16_dependency_import_linecap_no_cycle_and_c04_seam_metadata() -> None:
     """H16: verify leaf/test imports, line caps, 16 test identities, no cycle, and C04 seam metadata."""
-    for fp, allowed in ((HELPER_PATH, {"__future__", "dataclasses", "hashlib", "json", "pathlib", "re", "types"}), (TEST_PATH, {"__future__", "ast", "builtins", "hashlib", "inspect", "io", "pathlib", "subprocess", "sys", "types", "unittest.mock", "pytest", "tests.helpers.voice_speed_preset_display_historical"})):
+    for fp, allowed in ((HELPER_PATH, {"__future__", "dataclasses", "hashlib", "json", "pathlib", "re", "types"}), (TEST_PATH, {"__future__", "ast", "builtins", "hashlib", "inspect", "io", "pathlib", "subprocess", "sys", "types", "unittest.mock", "pytest", "tests.helpers.step6_closure_historical", "tests.helpers.voice_speed_preset_display_historical"})):
         src = _read_utf8_preserve_eol(fp)
         assert len(_to_lf(src).split("\n")) <= 300 and len(src.splitlines()) <= 300 and src.endswith("\n")
         for node in ast.walk(ast.parse(src, filename=str(fp))):

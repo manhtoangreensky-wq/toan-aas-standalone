@@ -35730,17 +35730,20 @@
         const cueActionEpoch = typeof voiceStudioCueSheetActionEpoch === "number" ? ++voiceStudioCueSheetActionEpoch : null;
         const cueDetailEpoch = typeof voiceStudioDetailHydrationEpoch === "number" ? voiceStudioDetailHydrationEpoch : null;
         const cueSessionEpoch = typeof voiceStudioSessionEpoch === "number" ? voiceStudioSessionEpoch : null;
+        const cueStillCurrent = () => (
+          (cueActionEpoch === null || cueActionEpoch === voiceStudioCueSheetActionEpoch)
+          && (cueDetailEpoch === null || cueDetailEpoch === voiceStudioDetailHydrationEpoch)
+          && (cueSessionEpoch === null || cueSessionEpoch === voiceStudioSessionEpoch)
+          && (typeof currentPortalPath !== "function" || currentPortalPath() === route)
+        );
         setActionBusy(action, route, true);
         try {
           const result = await hydrateVoiceCueSheet(vaultId, scriptId);
-          const cueStillCurrent = (
-            (cueActionEpoch === null || cueActionEpoch === voiceStudioCueSheetActionEpoch)
-            && (cueDetailEpoch === null || cueDetailEpoch === voiceStudioDetailHydrationEpoch)
-            && (cueSessionEpoch === null || cueSessionEpoch === voiceStudioSessionEpoch)
-            && (typeof currentPortalPath !== "function" || currentPortalPath() === route)
-          );
-          if (!result || !cueStillCurrent) return;
+          if (!result || !cueStillCurrent()) return;
           toast(voiceStudioFeedbackText("cueReady", "Đã hiển thị bảng nhịp đọc."));
+        } catch (error) {
+          if (!cueStillCurrent()) return;
+          throw error;
         } finally {
           setActionBusy(action, route, false);
         }
