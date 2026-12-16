@@ -1,6 +1,17 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
-## Step 6 Closure Continuation — C01–C13 E2E, `C13` `state.song` & `C05` catch fence (16/12/2026)
+## Step 6 Closure Continuation Round 2 — `C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1` (16/12/2026)
+
+Nhánh `codex/step6-wcag-c01-h1-closure-20261216`, BASE `63f1a3a2` (PR `#896`), báo cáo `docs/reports/step6-closure-readiness-20261216.md`.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng / Trạng thái |
+|---|---|---|---|
+| S6-C09-WCAG-WIDE | nặng | Sửa WCAG AA Light/Dark (0 literal `#hex` ngoài `:root`) cho public auth kicker/eyebrow, `.portal-field`, `.portal-panel-row`, `.portal-notice*`, `.portal-callout--info`, `.portal-account-page` banner/avatar, `.portal-billing-nav`/`.portal-settings-nav` dark active, `.portal-pricing-membership`/`.portal-pricing-xu-explainer`, `.portal-feature-count`/`.portal-capability-hub*`, `.portal-data-table-scroll-hint`, `.portal-project-steps`, `.portal-required-mark`, `.portal-badge` | Quét 31 tuyến `ALL_WCAG_ISSUES_COUNT=0` + `test_teal_cyan_ui_foundation_contracts.py` & `test_step6_c01_c13_closure_chrome_e2e.py` PASS (`958/958` Py) + `4` PNG inspected |
+| S6-C01-UPLOAD-GUARD | nặng | Input tệp `/voice/clone` (`sample`) và `/music/upload` (`audio`) giữ `disabled=true` đúng biên an toàn + `7` bước mẫu | `tests/test_step6_c01_c13_closure_chrome_e2e.py` PASS |
+| S6-C06-H1-AUTHME | chặn-bán-hàng | Stale `401 /api/v1/auth/me` kích hoạt từ `/workspace` trước SPA nav tới `/dashboard` không đẩy phiên ra ngoài | `tests/test_step6_c01_c13_closure_chrome_e2e.py` (`C06.H1`) PASS |
+| S6-HISTORY-NODECSS | nặng | `step6-closure-history.json` (`step6-b1-18`, SHA `a8a3ae67...`) + `54` tệp Node + `28` tệp Py + `run_browser_verification.py` | **`747/747` Node**, **`958/958` Py**, **`18/18` PNG hub** PASS |
+
+### Mốc trước đó — Step 6 Closure Continuation (`C01–C13` E2E, `C13` `state.song` & `C05` catch fence, PR `#896` `63f1a3a2`) (16/12/2026)
 
 Nhánh `codex/step6-c01-c14-closure-20261216`, BASE `0b3e068f`, báo cáo `docs/reports/step6-closure-readiness-20261216.md`.
 

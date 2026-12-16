@@ -24325,7 +24325,7 @@ html[data-portal-theme="dark"] .portal-landing-locale-link:is(:hover, :focus-vis
 body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
 }
-html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) :is(.portal-header, .portal-sidebar, .portal-landing, .portal-card, .portal-auth-page--access) {
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) :is(.portal-header, .portal-sidebar, .portal-landing, .portal-page, .portal-card, .portal-auth-page--access) {
   --portal-muted: var(--portal-dark-muted);
 }
 html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-sidebar-create {
@@ -24428,4 +24428,179 @@ html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="ad
 }
 html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--info :is(p, strong, span) {
   color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-auth-page--access .portal-auth-context-kicker,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-eyebrow, .portal-section-kicker) {
+  color: var(--portal-action-hover);
+}
+html[data-portal-theme="dark"] .portal-auth-page--access .portal-auth-context-kicker,
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-eyebrow, .portal-section-kicker),
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-music-hub-journey-list li > span,
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-feature-family-explorer-open,
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-billing-journey-lanes li > span,
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-panel-row-icon, .portal-password-toggle, .portal-state-icon) {
+  color: var(--portal-dark-brand-hover);
+}
+html[data-portal-theme="dark"] .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-billing-nav, .portal-settings-nav) a[aria-current="page"] {
+  border-color: var(--portal-dark-border-strong);
+  background: var(--portal-dark-surface-strong);
+  color: var(--portal-dark-brand-hover);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-field label, .portal-field > span:not(.portal-field-help):not(.portal-field-staged)) {
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-required-mark {
+  color: color-mix(in srgb, var(--portal-warning) 65%, var(--portal-ink));
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-panel-row {
+  border-color: var(--portal-border);
+  background: var(--portal-surface-soft);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-panel-row strong,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-project-steps strong,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-wallet-secondary, .portal-wallet-assurance) > summary {
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-panel-row > div > span:not(.portal-badge),
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-project-steps span {
+  color: var(--portal-muted);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-data-table-scroll-hint {
+  border-bottom-color: var(--portal-border);
+  color: var(--portal-muted);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-badge:is([data-status="ready"], [data-status="completed"], [data-status="approved"], [data-status="scheduled"], [data-status="resolved"], [data-status="closed"], [data-status="done"], [data-status="refunded"]) {
+  border-color: var(--portal-border-strong);
+  background: var(--portal-surface-soft);
+  color: var(--portal-action-hover);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-section-kicker, a[href*="t.me/"])[style*="0d9488"],
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-wallet-secondary, .portal-wallet-assurance) > summary::after {
+  color: var(--portal-action-hover) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page div[style*="091a28"] {
+  border-color: var(--portal-border) !important;
+  background: var(--portal-surface-soft) !important;
+  color: var(--portal-ink) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page div[style*="091a28"] :is(p, strong, span) {
+  color: var(--portal-ink) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-pricing-membership, .portal-pricing-xu-explainer) :is(p[style], div[style*="8fa3b7"]) {
+  color: var(--portal-muted) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page div[style*="091a28"] :is(strong, span)[style*="00f2fe"] {
+  color: var(--portal-action-hover) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page div[style*="091a28"] strong[style*="00d26a"] {
+  color: color-mix(in srgb, var(--portal-success) 80%, var(--portal-ink)) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page div[style*="091a28"] strong[style*="fbbf24"] {
+  color: color-mix(in srgb, var(--portal-warning) 65%, var(--portal-ink)) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page div[style*="242, 254"] {
+  border-color: color-mix(in srgb, var(--portal-context) 32%, var(--portal-border)) !important;
+  background: color-mix(in srgb, var(--portal-context) 8%, var(--portal-surface-light)) !important;
+  color: var(--portal-ink) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-empty p {
+  color: var(--portal-muted) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page.portal-account-page .portal-card :is(strong[style], span[style]) {
+  color: var(--portal-ink) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice {
+  border-color: color-mix(in srgb, var(--portal-warning) 35%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-warning) 10%, var(--portal-surface-light));
+  color: color-mix(in srgb, var(--portal-warning) 65%, var(--portal-ink));
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice :is(p, strong, span, .portal-notice-icon) {
+  color: color-mix(in srgb, var(--portal-warning) 65%, var(--portal-ink));
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--info,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--boundary[data-ux-boundary="web_planning"] {
+  border-color: color-mix(in srgb, var(--portal-context) 32%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-context) 8%, var(--portal-surface-light));
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--info :is(p, strong, span, .portal-notice-icon),
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--boundary[data-ux-boundary="web_planning"] :is(p, strong, span, .portal-notice-icon) {
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--boundary[data-ux-boundary="canonical_bridge"] {
+  border-color: color-mix(in srgb, var(--portal-success) 34%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-success) 8%, var(--portal-surface-light));
+  color: color-mix(in srgb, var(--portal-success) 68%, var(--portal-ink));
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-notice--boundary[data-ux-boundary="canonical_bridge"] :is(p, strong, span, .portal-notice-icon) {
+  color: color-mix(in srgb, var(--portal-success) 68%, var(--portal-ink));
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-callout--info {
+  border-color: color-mix(in srgb, var(--portal-context) 32%, var(--portal-border)) !important;
+  background: color-mix(in srgb, var(--portal-context) 8%, var(--portal-surface-light)) !important;
+  color: var(--portal-ink) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-callout--info :is(p, strong, span) {
+  color: var(--portal-ink) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-callout--info a:not(.portal-button) {
+  color: var(--portal-action-hover) !important;
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-feature-count {
+  border-color: var(--portal-border);
+  background: var(--portal-surface-soft);
+  color: var(--portal-action-hover);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-hub--pending {
+  border-color: var(--portal-border-strong);
+  background: var(--portal-surface-soft);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub, .portal-capability-hub--pending, .portal-capability-hub-head) h2 {
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub, .portal-capability-hub--pending, .portal-capability-hub-head) p,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-hub-note,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family-summary-body > p,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family > p,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family-metrics dd {
+  color: var(--portal-muted);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-hub-badge,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family-state {
+  border-color: var(--portal-border-strong);
+  background: var(--portal-surface-soft);
+  color: var(--portal-action-hover);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family {
+  border-color: var(--portal-border);
+  background: var(--portal-surface-light);
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family:is(:hover, :focus-visible) {
+  border-color: var(--portal-border-strong);
+  background: var(--portal-light-hover-surface);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family-top,
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family-metrics dt {
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-family-top b, .portal-capability-family-link, .portal-capability-family-summary > span) {
+  color: var(--portal-action-hover);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page .portal-capability-family-metrics > div {
+  border: 1px solid var(--portal-border);
+  background: var(--portal-surface-soft);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub-audit, .portal-capability-family-summary) {
+  border-color: var(--portal-border);
+  background: var(--portal-surface-light);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub-audit, .portal-capability-family-summary) > summary {
+  color: var(--portal-ink);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub-audit, .portal-capability-family-summary) > summary::after {
+  color: var(--portal-action-hover);
+}
+html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub-audit, .portal-capability-family-summary)[open] > summary {
+  border-bottom-color: var(--portal-border);
 }

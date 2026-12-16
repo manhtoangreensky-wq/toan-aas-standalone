@@ -1,6 +1,14 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Đối chiếu hiện hành 16/12/2026 — Step 6 Closure Continuation (`C01–C13` & `C14`)
+## Đối chiếu hiện hành 16/12/2026 — Step 6 Closure Continuation Round 2 (`C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1`)
+
+| Hạng mục / Phạm vi | Hiện trạng nguồn nhánh `codex/step6-wcag-c01-h1-closure-20261216` đã đo cục bộ | Ranh giới & Blocker giữ nguyên |
+|---|---|---|
+| `C09` Light/Dark WCAG AA + `.portal-eyebrow` (`portal-theme.css`) | Đóng toàn bộ `28` -> `22` -> `0` lỗi tương phản trên public (`/login`, `/register`, `/password-recovery`, `/legal`, `/privacy`) và customer (`/music*`, `/video/product`, `/pricing`, `/wallet*`, `/account*`, `/tools`, `/support`) dùng chỉ token `:root` + `color-mix` (`0` `#hex` ngoài `:root`); `test_teal_cyan_ui_foundation_contracts.py` + `test_step6_c01_c13_closure_chrome_e2e.py` PASS + PNG inspected | Không đổi Bot/SubDub/auth/PayOS/ENV |
+| `C01` & `C06-H1` Chrome E2E (`test_step6_c01_c13_closure_chrome_e2e.py`) | Khóa `C01` input tệp `disabled=true` (`/voice/clone`, `/music/upload`), `C06-H1` stale `401 /api/v1/auth/me` sau nav `/dashboard`, và quét Light/Dark `1440/390px` | `C08` admin live AC7, `C10` Safari/iPhone/SR phần cứng, `C11` `pwa_enabled=false`, `C06-E1` idle 24h VPS |
+| Full Node/Py/Browser gates cục bộ | `747/747` Node (`54` tệp), `958/958` Pytest (`28` tệp gồm Chrome E2E & Motion `7a/7b`), `run_browser_verification.py` `18/18` PNG + `6/6` focusable | Đợi PR CI `6/6`, merge, Web VPS deploy & live parity trên `https://app.toanaas.vn` |
+
+### Đối chiếu trước đó 16/12/2026 — Step 6 Closure Continuation (`C01–C13` & `C14`, PR `#896` `63f1a3a2`)
 
 | Hạng mục / Phạm vi | Hiện trạng nguồn nhánh `codex/step6-c01-c14-closure-20261216` đã đo cục bộ | Ranh giới & Blocker giữ nguyên |
 |---|---|---|
