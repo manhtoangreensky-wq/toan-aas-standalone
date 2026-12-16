@@ -17,7 +17,7 @@ import {
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_PATH = path.join(REPO_ROOT, "tests", "fixtures", "step6-closure-history.json");
-const FILES = ["static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js"];
+const FILES = ["static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js", "static/portal/portal.js"];
 const FAIL_RE = new RegExp(`^${STEP6_CLOSURE_FAILURE_PREFIX}`);
 const isFail = (e) => e instanceof Error && FAIL_RE.test(e.message);
 const sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
@@ -64,7 +64,7 @@ test("Step6 historical preserves foreign files, empty strings, mixed outer EOL, 
     assert.throws(() => applyStep6ClosureHistorical("x", bad), TypeError);
   }
   assert.equal(applyStep6ClosureHistorical("", FILES[0]), "");
-  assert.equal(applyStep6ClosureHistorical(STEP6_CLOSURE_OWNED_SIGNALS[0], "static/portal/portal.js"), STEP6_CLOSURE_OWNED_SIGNALS[0]);
+  assert.equal(applyStep6ClosureHistorical(STEP6_CLOSURE_OWNED_SIGNALS[0], "static/portal/portal-auth.js"), STEP6_CLOSURE_OWNED_SIGNALS[0]);
 
   const parsed = readFixture();
   const cssRec = parsed.records.find((r) => r.file === FILES[1]);

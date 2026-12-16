@@ -5,7 +5,7 @@ export const STEP6_CLOSURE_FAILURE_PREFIX = "FAIL:";
 export const STEP6_CLOSURE_SCHEMA = "step6-closure-history.v1";
 export const STEP6_CLOSURE_SPEC_ID = "STEP6-CLOSURE-BATCH1";
 export const STEP6_CLOSURE_BASE_SHA = "e03b99899ad895900444c907151c996910c1aca2";
-export const STEP6_CLOSURE_FIXTURE_SHA256 = "f957dbc0723ac2d92566a8328c78439198e83ffbab3e466062f2e0612d05536a";
+export const STEP6_CLOSURE_FIXTURE_SHA256 = "ba36caea7c2c193d243fd529152a1aec4bcf40443135c703c43e54994bc26271";
 export const STEP6_CLOSURE_OWNED_SIGNALS = Object.freeze([
   "voiceStudioCueSheetActionEpoch",
   "voiceScriptCueBusyDepth",
@@ -14,10 +14,11 @@ export const STEP6_CLOSURE_OWNED_SIGNALS = Object.freeze([
   "workspaceDraftWriteEpoch",
   "workspaceScroller",
   "/* STEP6-CLOSURE-20261215:",
+  "musicStateKey",
 ]);
 
 const FIXTURE_URL = new URL("../fixtures/step6-closure-history.json", import.meta.url);
-const KNOWN_FILES = new Set(["static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js"]);
+const KNOWN_FILES = new Set(["static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js", "static/portal/portal.js"]);
 const fail = (reason) => new Error(`${STEP6_CLOSURE_FAILURE_PREFIX} ${reason}`);
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const hasOwnedSignal = (text) => STEP6_CLOSURE_OWNED_SIGNALS.some((sig) => text.includes(sig));
@@ -35,7 +36,7 @@ function loadCompiled() {
   if (data.schema !== STEP6_CLOSURE_SCHEMA || data.spec_id !== STEP6_CLOSURE_SPEC_ID || data.base_sha !== STEP6_CLOSURE_BASE_SHA) {
     throw fail("step6 closure fixture envelope mismatch");
   }
-  const byFile = { "static/portal/integration.js": [], "static/portal/portal-theme.css": [], "static/portal/portal-motion.js": [] };
+  const byFile = { "static/portal/integration.js": [], "static/portal/portal-theme.css": [], "static/portal/portal-motion.js": [], "static/portal/portal.js": [] };
   for (const rec of data.records) {
     const hasNewNl = rec.after.includes("\n");
     const pattern = hasNewNl

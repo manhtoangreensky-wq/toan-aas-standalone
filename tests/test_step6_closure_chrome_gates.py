@@ -353,6 +353,9 @@ def test_step6_closure_batch1_chrome_e2e() -> None:
         assert "Noto Sans SC" in entry["fontFamily"], f"Missing CJK fallback on {entry}"
 
 
+from tests.test_step6_c01_c13_closure_chrome_e2e import test_step6_c01_c13_closure_chrome_e2e  # noqa: E402,F401
+
+
 if __name__ == "__main__":
     data = asyncio.run(_run_batch1_chrome_suite())
     print(json.dumps(data, ensure_ascii=False, indent=2))

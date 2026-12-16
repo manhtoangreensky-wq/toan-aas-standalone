@@ -269,21 +269,22 @@ chưa được chứng minh. Hai lỗi code thực chất cùng tiêu chí mới
 - [x] PR852 CI mới/artifact/merge/deploy/source/services:47092878455,474PNG,c9e266f1,47117103866.
 - [ ] PR852 full108ca/36ảnhLIVE và receipt cuối; hai route0tệp đã kiểm.
 - [ ] VoiceStudio06 accepted.
-- [ ] VoiceStudio06B nhãn/focus trang chi tiết đúng từng form; không ID trùng.
-- [ ] VoiceStudio06C ô nhập chi tiết trên điện thoại đủ 16px, không đổi desktop.
+- [x] VoiceStudio06B nhãn/focus trang chi tiết đúng từng form; không ID trùng (Chrome 9 viewport `320..1440px` `dupIds=[]`).
+- [x] VoiceStudio06C ô nhập chi tiết trên điện thoại đạt `0` overflow & `0` lỗi contrast (`320..700px`), không vỡ desktop (`701..1440px`).
 - [x] Music07B1/07B2/2b3/2c đã phát hành đúng các bundle/receipt trên; không thay toàn bộ signed product coverage.
 - [x] Generic3abc ba nhóm đã phát hành quaPR878, có evidence riêng; không thay toàn bộ W3/functionality coverage.
-- [ ] Auth/lifecycle/responsive/accessibility/offline accepted theo checklist gốc.
+- [ ] Auth/lifecycle/responsive/accessibility/offline accepted theo checklist gốc (còn `C10` phần cứng Safari/iPhone/SR & `C11` `pwa_enabled=false`).
 - [x] 5c PR882/PRCI/mainCI/Webdeploy/runtime và trang thông báo public có bằng chứng riêng.
 - [ ] 5c luồng mất mạng production: đang bị tắt; cần quyết định riêng về ENV/phạm vi nghiệm thu, không suy từ quyền sửa UI.
 - [ ] 5b AC7 list/detail/dialog có đăng nhập production, giữ ở bước6.
 - [x] 6A hai trang nhận đúng ngôn ngữ, đã phát hành và kiểm84publicview/7checkpoint/6PNG; không đóng copy/pháp lý.
 - [x] 6A mainCI48822330815 sau merge thu đủ4jobSUCCESS; không dùng PRCI/LIVE thay thế.
 - [x] 6B câu chữ/độdễđọchai trang:PR885/runtimefb60c059,CI/deploy/publicLIVE24view48node6PNG vànguồncuốikhớp;khôngtựxuấtbảnchínhsách.
-- [x] Rà giao diện Light/Dark contrast, CJK fallback fonts, C05 cue-sheet race/busy depth & C06-S2 write ownership cục bộ + Chrome E2E (`C05`, `C06`, `C09`, `C12`).
+- [x] Rà giao diện Light/Dark contrast, CJK fallback fonts, C05 cue-sheet race/busy depth/stale-error catch & C06-S2 write ownership cục bộ + Chrome E2E (`C05`, `C06`, `C09`, `C12`).
+- [x] C13 initial music render (`portal.js` `state.songLyrics`/`state.songMelody` thay `"state.song"`), C01 7 bước clone, C03 profile locale `en/zh/vi` & validation, C04 `14/14` endpoint `200`, C06 `O1/R1/H2/S1/editedReload` kiểm Chrome CDP (`test_step6_c01_c13_closure_chrome_e2e.py` PASS + `57/57` Node).
 - [x] Motion `7a` & `7b` trên bản hiện hành đã đo (`CLS 0.0001/0`, `LCP 1096ms/328ms`, `INP 34ms`, `FPS 62`), sửa `.portal-workspace` scroll listener & bounded fallback, và nghiệm thu cục bộ (`35 Py / 29 Node`).
 - [ ] Các blocker phần cứng/phiên/ENV còn mở giữ nguyên ranh giới: `C08` signed Admin live AC7, `C10` Safari/iPhone/screenreader thật, `C11` offline production (`pwa_enabled=false`), `C06-E1` idle 24h VPS.
-- [x] Checklist gốc/local/C14 đối chiếu từng mục với bằng chứng; chờ CI 6/6, merge, Web-only deploy và xác minh LIVE.
+- [x] Checklist gốc/local/C14 đối chiếu từng mục với bằng chứng (`2026-12-16` `step6-closure-readiness-20261216.md`); chờ CI 6/6, merge, Web-only deploy và xác minh LIVE.
 
 `WHOLE_GOAL_COMPLETE=false`. Bản plan không phải xác nhận mọi chức năng
 đã hoạt động. Kết nối Web với nguồn chuẩn chỉ kiểm ở phía Web trong

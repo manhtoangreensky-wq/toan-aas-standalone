@@ -6,7 +6,7 @@
   "files": {
     "static/portal/integration.js": {
       "before_lf_sha256": "1ea1a21fb91b960e6f87ba34751f7f016f05ef6b06be3ce7639a0173881c99d6",
-      "after_lf_sha256": "8ed33868bc3e0b70298a803e2e58f874749148dbbe6aa67ba1959eddfad87a83"
+      "after_lf_sha256": "bcd9af34377c44374fd74784966f265df0d835514eda178f9a699354ece72ea5"
     },
     "static/portal/portal-theme.css": {
       "before_lf_sha256": "197b86150dce6ccec5c572c301d13cabd85094240feecb6b9891c747d2899291",
@@ -15,6 +15,10 @@
     "static/portal/portal-motion.js": {
       "before_lf_sha256": "2bd037f2b06e3a98196e4c5776497298953dbddb4ec38fcf275a19457238db90",
       "after_lf_sha256": "6515549fd67e085a01dd6d604b49a588d56e1dee55fcba2ab1f8c563691ce43d"
+    },
+    "static/portal/portal.js": {
+      "before_lf_sha256": "b231a00e1e2a6818f49a3b71a741e5db85dd527dad27a5e311ab7df4ce5d05a6",
+      "after_lf_sha256": "7dfdb35d3454470799d6ed447c34287c141b4563f0d81ecec886ee7ebb09a4b9"
     }
   },
   "records": [
@@ -70,9 +74,9 @@
       "id": "step6-b1-07",
       "file": "static/portal/integration.js",
       "before": "        const scriptId = String(detail.voiceScriptId || \"\").trim();\n        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText(\"cueSelectionInvalid\", \"Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang.\"));\n        setActionBusy(action, route, true);\n        try {\n          const result = await hydrateVoiceCueSheet(vaultId, scriptId);\n          if (!result) return;\n          toast(voiceStudioFeedbackText(\"cueReady\", \"Đã hiển thị bảng nhịp đọc.\"));\n        } finally {",
-      "after": "        const scriptId = String(detail.voiceScriptId || \"\").trim();\n        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText(\"cueSelectionInvalid\", \"Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang.\"));\n        const cueActionEpoch = typeof voiceStudioCueSheetActionEpoch === \"number\" ? ++voiceStudioCueSheetActionEpoch : null;\n        const cueDetailEpoch = typeof voiceStudioDetailHydrationEpoch === \"number\" ? voiceStudioDetailHydrationEpoch : null;\n        const cueSessionEpoch = typeof voiceStudioSessionEpoch === \"number\" ? voiceStudioSessionEpoch : null;\n        setActionBusy(action, route, true);\n        try {\n          const result = await hydrateVoiceCueSheet(vaultId, scriptId);\n          const cueStillCurrent = (\n            (cueActionEpoch === null || cueActionEpoch === voiceStudioCueSheetActionEpoch)\n            && (cueDetailEpoch === null || cueDetailEpoch === voiceStudioDetailHydrationEpoch)\n            && (cueSessionEpoch === null || cueSessionEpoch === voiceStudioSessionEpoch)\n            && (typeof currentPortalPath !== \"function\" || currentPortalPath() === route)\n          );\n          if (!result || !cueStillCurrent) return;\n          toast(voiceStudioFeedbackText(\"cueReady\", \"Đã hiển thị bảng nhịp đọc.\"));\n        } finally {",
+      "after": "        const scriptId = String(detail.voiceScriptId || \"\").trim();\n        if (!validVoiceStudioVaultId(vaultId) || !validVoiceStudioScriptId(scriptId)) throw new Error(voiceStudioFeedbackText(\"cueSelectionInvalid\", \"Hồ sơ hoặc lời thoại không hợp lệ. Hãy tải lại trang.\"));\n        const cueActionEpoch = typeof voiceStudioCueSheetActionEpoch === \"number\" ? ++voiceStudioCueSheetActionEpoch : null;\n        const cueDetailEpoch = typeof voiceStudioDetailHydrationEpoch === \"number\" ? voiceStudioDetailHydrationEpoch : null;\n        const cueSessionEpoch = typeof voiceStudioSessionEpoch === \"number\" ? voiceStudioSessionEpoch : null;\n        const cueStillCurrent = () => (\n          (cueActionEpoch === null || cueActionEpoch === voiceStudioCueSheetActionEpoch)\n          && (cueDetailEpoch === null || cueDetailEpoch === voiceStudioDetailHydrationEpoch)\n          && (cueSessionEpoch === null || cueSessionEpoch === voiceStudioSessionEpoch)\n          && (typeof currentPortalPath !== \"function\" || currentPortalPath() === route)\n        );\n        setActionBusy(action, route, true);\n        try {\n          const result = await hydrateVoiceCueSheet(vaultId, scriptId).catch((error) => {\n            if (!cueStillCurrent()) return null;\n            throw error;\n          });\n          if (!result || !cueStillCurrent()) return;\n          toast(voiceStudioFeedbackText(\"cueReady\", \"Đã hiển thị bảng nhịp đọc.\"));\n        } finally {",
       "before_sha256": "73ac45d9ef96c4f2e99e47e9f9430fb0c793a6b54663263dc9eff232604e41a0",
-      "after_sha256": "c2ca7cfa1b267ac815e931ced4e222bd9e3bcb44748d665f9affd446c1c78f63"
+      "after_sha256": "8dcdc6a7d47d92b8bdd85a116d8fd56d4965343e2927240c7c2fa0a493089c8f"
     },
     {
       "id": "step6-b1-08",
@@ -185,6 +189,14 @@
       "after": "      revealFallbackTimer = timerHost.setTimeout(() => {\n        if (!isCurrentMount()) return;\n        pendingTargets.forEach(revealTarget);\n      }, WORKSPACE_REVEAL_FALLBACK_MS);\n    } else {",
       "before_sha256": "22a684e921e9f8cfcf1bccc0bd2b78bfc29cdbdca022b9b52333ad69c3113293",
       "after_sha256": "ba042617767f706c2c69ead78d26b33a26b8267053db2d7c2990ae4b703357a3"
+    },
+    {
+      "id": "step6-b2-01",
+      "file": "static/portal/portal.js",
+      "before": "    const musicMode = musicTask ? musicProductRouteMode(route) : \"\";\n    const musicStatus = musicTask ? `<p class=\"portal-form-note portal-music-product-state\" data-music-product-state role=\"status\" aria-live=\"polite\">${safeText(musicProductText(musicMode === \"song\" ? \"state.song\" : \"state.background\", \"Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ.\"))}</p>` : \"\";\n    const musicCopy = (key, fallback) => musicProductText(key, fallback);",
+      "after": "    const musicMode = musicTask ? musicProductRouteMode(route) : \"\";\n    const musicStateKey = musicMode === \"song\" ? (String((fieldValues && fieldValues.mode) || \"\").trim().toLowerCase() === \"melody\" ? \"state.songMelody\" : \"state.songLyrics\") : \"state.background\";\n    const musicStatus = musicTask ? `<p class=\"portal-form-note portal-music-product-state\" data-music-product-state role=\"status\" aria-live=\"polite\">${safeText(musicProductText(musicStateKey, \"Các lựa chọn chỉ nằm trong bản nháp; xử lý thật cần capability và báo giá từ máy chủ.\"))}</p>` : \"\";\n    const musicCopy = (key, fallback) => musicProductText(key, fallback);",
+      "before_sha256": "5f370f934e0135c5a9c6454ae946fc11faae34476fb6af16d20ee57ab508d163",
+      "after_sha256": "f26c2abe9af61d020f0d9b7d0c98108319003d495fcb7e7d110c5f1e8c6fe2ea"
     }
   ]
 }

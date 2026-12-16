@@ -1,6 +1,17 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
-## Step 6 Closure — C05, C06-S2, WCAG Light/Dark, CJK & Motion 7a/7b (15/12/2026)
+## Step 6 Closure Continuation — C01–C13 E2E, `C13` `state.song` & `C05` catch fence (16/12/2026)
+
+Nhánh `codex/step6-c01-c14-closure-20261216`, BASE `0b3e068f`, báo cáo `docs/reports/step6-closure-readiness-20261216.md`.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng / Trạng thái |
+|---|---|---|---|
+| S6-C13-SONG | nặng | `renderFormCard()` dùng `state.songLyrics`/`state.songMelody` (bỏ `"state.song"` rò VI ở EN/ZH) | `step6-closure-c05-c06-races.test.mjs` (`57/57` Node) + `test_step6_c01_c13_closure_chrome_e2e.py` PASS |
+| S6-C05-CATCH | chặn-bán-hàng | Lỗi trễ từ `hydrateVoiceCueSheet` bị drop khi lệch epoch/route; vẫn rethrow khi current & nhả `aria-busy` | `step6-closure-c05-c06-races.test.mjs` + `C05` Chrome E2E `busyMid=true|true` / `cueCount=0` PASS |
+| S6-C01..C06-E2E | chặn-bán-hàng | `C01` 7 bước, `C02` `320..1440px` (`700/701` `0` overflow/`0` dupIds/`0` contrast lỗi), `C03` `en/zh/vi` thật + validation, `C04` `14/14` `200`, `C06 O1/R1/H2/S1/editedReload` | `tests/test_step6_c01_c13_closure_chrome_e2e.py` **PASS (`34.73s`)** + `4` PNG inspected |
+| S6-HISTORY | nặng | `step6-closure-history.json` (`22` records + `portal.js`) & `voice-speed-preset-display` qua toàn chuỗi | `161/161` Node + `96/96` Py PASS |
+
+### Mốc trước đó — Step 6 Closure (C05, C06-S2, WCAG Light/Dark, CJK & Motion 7a/7b) (15/12/2026, PR #895)
 
 Nhánh `codex/step6-closure-20261215`, BASE `e03b9989`, spec `docs/superpowers/specs/2026-12-15-step6-closure-c05-c06-visual.md`, báo cáo `docs/reports/step6-closure-readiness-20261215.md`.
 

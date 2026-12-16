@@ -11,7 +11,7 @@ STEP6_CLOSURE_FAILURE_PREFIX = "FAIL:"
 STEP6_CLOSURE_SCHEMA = "step6-closure-history.v1"
 STEP6_CLOSURE_SPEC_ID = "STEP6-CLOSURE-BATCH1"
 STEP6_CLOSURE_BASE_SHA = "e03b99899ad895900444c907151c996910c1aca2"
-STEP6_CLOSURE_FIXTURE_SHA256 = "f957dbc0723ac2d92566a8328c78439198e83ffbab3e466062f2e0612d05536a"
+STEP6_CLOSURE_FIXTURE_SHA256 = "ba36caea7c2c193d243fd529152a1aec4bcf40443135c703c43e54994bc26271"
 STEP6_CLOSURE_OWNED_SIGNALS = (
     "voiceStudioCueSheetActionEpoch",
     "voiceScriptCueBusyDepth",
@@ -20,10 +20,11 @@ STEP6_CLOSURE_OWNED_SIGNALS = (
     "workspaceDraftWriteEpoch",
     "workspaceScroller",
     "/* STEP6-CLOSURE-20261215:",
+    "musicStateKey",
 )
 
 _FIXTURE_PATH = Path(__file__).resolve().parents[1] / "fixtures" / "step6-closure-history.json"
-_KNOWN_FILES = frozenset(("static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js"))
+_KNOWN_FILES = frozenset(("static/portal/integration.js", "static/portal/portal-theme.css", "static/portal/portal-motion.js", "static/portal/portal.js"))
 _cached_raw_bytes: bytes | None = None
 _cached_by_file: dict[str, tuple[_CompiledRecord, ...]] | None = None
 

@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-15T13:05:00Z",
-  "local_files_refresh_scope": "STEP6-CLOSURE-20261215: updated lines/bytes/sha256 for 17 modified source/CI/docs/test files; all other fields preserved.",
+  "local_files_refreshed_at": "2026-12-16T08:52:34Z",
+  "local_files_refresh_scope": "STEP6-C01-C14-20261216: updated lines/bytes/sha256 for modified source/CI/docs/test files; all other fields preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2937,
-      "bytes": 301341,
-      "sha256": "cbecbeea50f77407379c5d81a70a0a0a60920f880c56525ce1c752d8f1625852"
+      "lines": 2948,
+      "bytes": 302677,
+      "sha256": "a4e982d3b97decc92fa8cf3ec7d495d7b3dc4a1a22ea0371983056e4ac8f0e00"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2686,9 +2686,9 @@
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4477,
-      "bytes": 393645,
-      "sha256": "108251eaa08e36775e92a19ffe185e22006b9081e583f015da9a2382ab2dbf56"
+      "lines": 4487,
+      "bytes": 394883,
+      "sha256": "d28130260e1f9b82cadcc5f5ecdb78ab142ad10c65151ebe80aa4ba714795df7"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -3340,9 +3340,9 @@
     },
     {
       "path": "static/portal/integration.js",
-      "lines": 40952,
-      "bytes": 2578278,
-      "sha256": "8ed33868bc3e0b70298a803e2e58f874749148dbbe6aa67ba1959eddfad87a83"
+      "lines": 40955,
+      "bytes": 2578380,
+      "sha256": "bcd9af34377c44374fd74784966f265df0d835514eda178f9a699354ece72ea5"
     },
     {
       "path": "static/portal/portal-auth.js",
@@ -3364,9 +3364,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 44341,
-      "bytes": 4620448,
-      "sha256": "b231a00e1e2a6818f49a3b71a741e5db85dd527dad27a5e311ab7df4ce5d05a6"
+      "lines": 44342,
+      "bytes": 4620602,
+      "sha256": "7dfdb35d3454470799d6ed447c34287c141b4563f0d81ecec886ee7ebb09a4b9"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",

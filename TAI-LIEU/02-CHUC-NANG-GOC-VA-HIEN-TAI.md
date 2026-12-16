@@ -1,6 +1,16 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
-## Đối chiếu hiện hành 15/12/2026 — Step 6 Closure (C05, C06-S2, WCAG Light/Dark & CJK, Motion 7a/7b)
+## Đối chiếu hiện hành 16/12/2026 — Step 6 Closure Continuation (`C01–C13` & `C14`)
+
+| Hạng mục / Phạm vi | Hiện trạng nguồn nhánh `codex/step6-c01-c14-closure-20261216` đã đo cục bộ | Ranh giới & Blocker giữ nguyên |
+|---|---|---|
+| `C13` Music song initial key (`portal.js`) | `renderFormCard()` resolve `"state.songLyrics"` / `"state.songMelody"` (loại `"state.song"` chưa tồn tại trong `portal-i18n.js`); `57/57` Node + Chrome ZH `/music/song` PASS | Không đổi API/tạo âm thanh/pricing |
+| `C05` Cue-sheet stale error (`integration.js`) | Bổ sung `catch (error) { if (!cueStillCurrent()) return; throw error; }`; `C05` Chrome `aria-busy=true|true` + `0` cue/`0` toast sau nav away | Không đổi Bot/SubDub/auth |
+| `C01–C06`, `C07/C09/C12` Chrome E2E | `test_step6_c01_c13_closure_chrome_e2e.py` PASS (`34.73s`): `C01` 7 bước, `C02` 9 viewport (`700/701px`), `C03` `en/zh/vi` thật + validation, `C04` `14/14` `200`, `C06 O1/R1/H2/S1/editedReload`, `4` PNG inspected | `C08` admin live AC7, `C10` Safari/iPhone/SR phần cứng, `C11` `pwa_enabled=false`, `C06-E1` idle 24h VPS |
+
+Xem chi tiết báo cáo sẵn sàng: `docs/reports/step6-closure-readiness-20261216.md`.
+
+### Đối chiếu trước đó 15/12/2026 — Step 6 Closure Batch 1+2 (đã phát hành PR #895 / `0b3e068f`)
 
 | Hạng mục / Phạm vi | Hiện trạng nguồn Batch 1 + Batch 2 đã đo cục bộ | Ranh giới & Blocker giữ nguyên |
 |---|---|---|

@@ -80,7 +80,7 @@ test("H01: frozen fixture SHA, schema, metadata pins, 4-record shape, and deep i
 
 test("H02: physical candidate SHA verified BEFORE inverse and equals real Git BASE95 LF", () => {
   for (const pin of VOICE_SPEED_PRESET_DISPLAY_FILE_PINS) {
-    const physical = fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8");
+    const physical = applyStep6ClosureHistorical(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file);
     const verified = verifyVoiceSpeedPresetPhysicalSource(physical, pin.file);
     assert.equal(verified, physical);
     assert.equal(sha256(toLf(verified)), pin.candidate_sha256_lf);
@@ -97,7 +97,7 @@ test("H02: physical candidate SHA verified BEFORE inverse and equals real Git BA
 test("H03: physical verifier rejects Git95 BASE, empty, partial, and one-byte mutations", () => {
   const parsed = loadParsed();
   for (const pin of VOICE_SPEED_PRESET_DISPLAY_FILE_PINS) {
-    const physical = fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8");
+    const physical = applyStep6ClosureHistorical(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file);
     const gitBase = readGitFile(VOICE_SPEED_PRESET_DISPLAY_BASE_SHA, pin.file).toString("utf8");
     for (const bad of [gitBase, toCrlf(gitBase), mutateOneByte(physical, 0), mutateOneByte(physical, Math.floor(physical.length / 2)), "", buildBundle(parsed.byFile[pin.file])]) {
       assert.throws(() => verifyVoiceSpeedPresetPhysicalSource(bad, pin.file), isFailError);
@@ -166,7 +166,7 @@ test("H07: LF/CRLF inversion and idempotence on synthetic and physical sources f
       assert.equal(actual, expected);
       assert.equal(applyVoiceSpeedPresetDisplayHistorical(actual, pin.file), expected);
     }
-    const physical = fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8");
+    const physical = applyStep6ClosureHistorical(fs.readFileSync(path.join(REPO_ROOT, pin.file), "utf8"), pin.file);
     const gitBase = readGitFile(VOICE_SPEED_PRESET_DISPLAY_BASE_SHA, pin.file).toString("utf8");
     const inv = applyVoiceSpeedPresetDisplayHistorical(physical, pin.file);
     assert.equal(applyVoiceSpeedPresetDisplayHistorical(inv, pin.file), inv);
