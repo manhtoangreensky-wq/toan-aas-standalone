@@ -1,5 +1,18 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## RECOVERY-NATURAL-COPY — 18/12/2026
+
+BASE `bd2cddbd9c02577a63a77140c3992cf935c6e9c2`; spec recovery18/12; phiên PHIEN-RECOVERY-NATURAL-COPY-20261218.md.
+
+| Case | Mức | Kết quả bắt buộc | Bằng chứng/trạng thái |
+|---|---|---|---|
+| RN-COPY | vừa | Năm câu/nhãn×VI/EN/ZH và VI fallback tự nhiên; catalogue chỉ15giátrị cho phép | Raw/VM/catalogue/delta gates PASS |
+| RN-GUARDS | nặng | Recovery form/label/NoTransient/action/route/disabled giữ; non-recovery BASE parity | Literal action/path/Telegram permutations PASS; không signed/live claim |
+| RN-HISTORY | nặng | Finite13hunk, fixture validation warmhit, ≤2successpairs, EOL/outsidebytes/type/negative reject | Node/Py controlsPASS; hai focusedoldphysicalrerunPASS, oldpins/assertionsheld |
+| RN-BASELINE | nặng | Consumer giữ và không lỗi mới soBASE | Node153/Py93PASS; static5P1Funchanged, sameID/cause |
+| RN-BROWSER | vừa | Public recovery5fragments VI/EN/ZH, light/dark, mobile/desktop, focus/type/clear không submit | OPEN; priorC09geometry không phải acceptancecopynew |
+| RN-DELIVERY | nặng | Tester/docs/provenance/PR6/main6/Webdeploy/runtime/LIVE riêng | OPEN; chưa commit/push/PR/deploy |
+
 ## LANDING-CUSTOMER-NATURAL-COPY — 17/12/2026
 
 BASE `41166e08aec971593246eb57baab662e437c28c2`;

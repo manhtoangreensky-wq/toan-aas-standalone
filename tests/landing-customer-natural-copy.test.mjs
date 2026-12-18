@@ -18,6 +18,7 @@ import {
   applyLandingCustomerNaturalHistorical,
   validateLandingNaturalFixture,
 } from "./helpers/landing-customer-natural-historical.mjs";
+import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
 import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
 import "./landing-customer-natural-history-pressure.test.mjs";
 
@@ -30,7 +31,11 @@ const gitBaseLf = execFileSync("git", ["show", `${LANDING_NATURAL_BASE_SHA}:${LA
   encoding: "utf8",
   maxBuffer: 12e6,
 }).replace(/\r\n/g, "\n");
-const physicalRaw = fs.readFileSync(path.join(root, "static", "portal", "portal-i18n.js"), "utf8");
+// LNC historical-after input after peeling the later RECOVERY-NATURAL-COPY stage.
+const physicalRaw = recoveryNaturalHistoricalSource(
+  fs.readFileSync(path.join(root, "static", "portal", "portal-i18n.js"), "utf8"),
+  LANDING_NATURAL_TARGET_FILE
+);
 const physicalLf = physicalRaw.replace(/\r\n/g, "\n");
 
 const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");

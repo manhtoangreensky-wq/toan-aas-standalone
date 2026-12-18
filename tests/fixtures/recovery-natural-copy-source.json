@@ -1,0 +1,90 @@
+{
+  "schema": "recovery-natural-copy-source.v1",
+  "spec_id": "RECOVERY-NATURAL-COPY",
+  "base_sha": "bd2cddbd9c02577a63a77140c3992cf935c6e9c2",
+  "files": [
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before_lf_sha256": "25fdd0a2501e3a928b60b51e52519d140045f3179a45465b819b46260296f4a1",
+      "after_lf_sha256": "9ae7b436d42a05d4514e7f0d0df474d7da15e6f7b6706fb0560c4676ccc60e96",
+      "before_bytes": 2890910,
+      "after_bytes": 2891379,
+      "record_count": 9
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before_lf_sha256": "7dfdb35d3454470799d6ed447c34287c141b4563f0d81ecec886ee7ebb09a4b9",
+      "after_lf_sha256": "3b0fb181867bf42ec87daac154fc3683bed6b08143fd0f0a2cefc91b1ba6cc2b",
+      "before_bytes": 4620602,
+      "after_bytes": 4620844,
+      "record_count": 4
+    }
+  ],
+  "records": [
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.primary.recoveryDescription\": \"Nhập email để nhận hướng dẫn an toàn.\",\n      \"access.primary.unavailable\": \"Đang kiểm tra phiên bảo mật trước khi cho phép thao tác.\",",
+      "after": "      \"access.primary.recoveryDescription\": \"Nhập địa chỉ thư điện tử đã dùng để tạo tài khoản.\",\n      \"access.primary.unavailable\": \"Đang kiểm tra phiên bảo mật trước khi cho phép thao tác.\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.field.recoveryEmail\": \"Email tài khoản\",\n      \"access.field.password\": \"Mật khẩu\",",
+      "after": "      \"access.field.recoveryEmail\": \"Địa chỉ thư điện tử\",\n      \"access.field.password\": \"Mật khẩu\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.help.recoveryEmail\": \"Phản hồi luôn giống nhau để không tiết lộ tài khoản có tồn tại hay không.\",\n      \"access.notice.registrationHandoffTitle\": \"Tiếp tục bằng đăng nhập\",",
+      "after": "      \"access.help.recoveryEmail\": \"Sau khi gửi yêu cầu, hãy kiểm tra hộp thư đến và mục thư rác.\",\n      \"access.recoveryTelegramTitle\": \"Mở Telegram @toanaasbot để đăng nhập\",\n      \"access.recoveryTelegramLabel\": \"Đăng nhập bằng Telegram\",\n      \"access.notice.registrationHandoffTitle\": \"Tiếp tục bằng đăng nhập\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.primary.recoveryDescription\": \"Enter your email to receive safe instructions.\",\n      \"access.primary.unavailable\": \"A secure session is being checked before this action can be enabled.\",",
+      "after": "      \"access.primary.recoveryDescription\": \"Enter the email address you used to create your account.\",\n      \"access.primary.unavailable\": \"A secure session is being checked before this action can be enabled.\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.field.recoveryEmail\": \"Account email\",\n      \"access.field.password\": \"Password\",",
+      "after": "      \"access.field.recoveryEmail\": \"Email address\",\n      \"access.field.password\": \"Password\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.help.recoveryEmail\": \"The response is always the same and does not reveal whether an account exists.\",\n      \"access.notice.registrationHandoffTitle\": \"Continue by signing in\",",
+      "after": "      \"access.help.recoveryEmail\": \"After sending your request, check your inbox and spam folder.\",\n      \"access.recoveryTelegramTitle\": \"Open Telegram @toanaasbot to sign in\",\n      \"access.recoveryTelegramLabel\": \"Sign in with Telegram\",\n      \"access.notice.registrationHandoffTitle\": \"Continue by signing in\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.primary.recoveryDescription\": \"输入邮箱以接收安全说明。\",\n      \"access.primary.unavailable\": \"正在检查安全会话，验证完成后才能启用此操作。\",",
+      "after": "      \"access.primary.recoveryDescription\": \"请输入创建账户时使用的邮箱地址。\",\n      \"access.primary.unavailable\": \"正在检查安全会话，验证完成后才能启用此操作。\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.field.recoveryEmail\": \"账户邮箱\",\n      \"access.field.password\": \"密码\",",
+      "after": "      \"access.field.recoveryEmail\": \"邮箱地址\",\n      \"access.field.password\": \"密码\","
+    },
+    {
+      "file": "static/portal/portal-i18n.js",
+      "before": "      \"access.help.recoveryEmail\": \"响应始终相同，不会透露该账户是否存在。\",\n      \"access.notice.registrationHandoffTitle\": \"请继续登录\",",
+      "after": "      \"access.help.recoveryEmail\": \"提交请求后，请查看收件箱和垃圾邮件文件夹。\",\n      \"access.recoveryTelegramTitle\": \"打开 Telegram @toanaasbot 登录\",\n      \"access.recoveryTelegramLabel\": \"使用 Telegram 登录\",\n      \"access.notice.registrationHandoffTitle\": \"请继续登录\","
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "      { name: \"email\", label: \"Email tài khoản\", labelKey: \"access.field.recoveryEmail\", type: \"email\", placeholder: \"you@example.com\", placeholderKey: \"access.placeholder.email\", autocomplete: \"email\", required: true, maxLength: 254, help: \"Hệ thống sẽ gửi hướng dẫn khôi phục mật khẩu về email của bạn.\", helpKey: \"access.help.recoveryEmail\" }",
+      "after": "      { name: \"email\", label: \"Địa chỉ thư điện tử\", labelKey: \"access.field.recoveryEmail\", type: \"email\", placeholder: \"you@example.com\", placeholderKey: \"access.placeholder.email\", autocomplete: \"email\", required: true, maxLength: 254, help: \"Sau khi gửi yêu cầu, hãy kiểm tra hộp thư đến và mục thư rác.\", helpKey: \"access.help.recoveryEmail\" }"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const recoveryGuidance = isRecovery\n      ? `<div class=\"portal-card-header portal-auth-card-header\"><div><h2 class=\"portal-card-title\">${safeText(accessText(\"primary.recovery\", \"Khôi phục mật khẩu\"))}</h2><p class=\"portal-card-subtitle\">${safeText(accessText(\"primary.recoveryDescription\", \"Nhập email để nhận hướng dẫn an toàn.\"))}</p></div></div>`",
+      "after": "    const recoveryGuidance = isRecovery\n      ? `<div class=\"portal-card-header portal-auth-card-header\"><div><h2 class=\"portal-card-title\">${safeText(accessText(\"primary.recovery\", \"Khôi phục mật khẩu\"))}</h2><p class=\"portal-card-subtitle\">${safeText(accessText(\"primary.recoveryDescription\", \"Nhập địa chỉ thư điện tử đã dùng để tạo tài khoản.\"))}</p></div></div>`"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "    const directSocialLogin = (mfaLoginPending || isAdminLogin) ? \"\" : `\n      <div class=\"portal-direct-social-auth\">\n        <button type=\"button\" class=\"portal-btn-direct-social telegram\" data-portal-action=\"start-telegram-login\" data-portal-route=\"/login\" title=\"Tạo mã bảo mật và mở Bot Telegram @toanaasbot\"${directBotDisabled}>",
+      "after": "    const directSocialLogin = (mfaLoginPending || isAdminLogin) ? \"\" : `\n      <div class=\"portal-direct-social-auth\">\n        <button type=\"button\" class=\"portal-btn-direct-social telegram\" data-portal-action=\"start-telegram-login\" data-portal-route=\"/login\" title=\"${safeText(isRecovery ? accessText(\"recoveryTelegramTitle\", \"Mở Telegram @toanaasbot để đăng nhập\") : \"Tạo mã bảo mật và mở Bot Telegram @toanaasbot\")}\"${directBotDisabled}>"
+    },
+    {
+      "file": "static/portal/portal.js",
+      "before": "          <span>Đăng nhập với Telegram Bot</span>\n        </button>${socialAnchors}",
+      "after": "          <span>${safeText(isRecovery ? accessText(\"recoveryTelegramLabel\", \"Đăng nhập bằng Telegram\") : \"Đăng nhập với Telegram Bot\")}</span>\n        </button>${socialAnchors}"
+    }
+  ]
+}

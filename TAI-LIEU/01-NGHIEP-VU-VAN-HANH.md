@@ -1,5 +1,13 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc 18/12/2026 — khôi phục mật khẩu: sửa chữ cục bộ, chưa phát hành
+
+Bản trang giới thiệu PR900 đã giao tại `bd2cddbd9c02577a63a77140c3992cf935c6e9c2` theo receipt đã giữ; không chạy lại CI/VPS/live chỉ để viết tài liệu. Nhánh recovery mới trên BASE đó chỉ thay15giátrị VI/EN/ZH và4recordfallback/render, không đổi chức năng gửi thư hay quyền.
+
+Trên /password-recovery, khách đọc địa chỉ thư điện tử đã dùng tạo tài khoản, lời nhắc xem hộp thư/thư rác và nhãn đăng nhập Telegram tự nhiên. Không hứa gửi thư thành công hoặc xác nhận tài khoản tồn tại. Cơ chế phản hồi đồng nhất, auth/CSRF, disabled/action/route và lightweight login/register giữ nguyên.
+
+Local: mọi7testNode recovery/3testPy recovery đạt; hai oldphysicalinputseams được bổ sung, chỉ rerun1Node/1Py và đạt. Giữ28/9kết quả cũ theo đúngsource; không gọi fresh29/29 hoặc10/10. ConsumerNode153/Py93đạt; staticBASE5P1F->candidate5P1F, không lỗi mới. Chưa có browser sau sửa/CI/deploy/LIVE recovery. Xem spec/report recovery18/12 và phiên Tester riêng; C01-C14/motionlast vẫn mở.
+
 ## Mốc 17/12/2026 — bản phát hành #899 và nhánh sửa lời trang giới thiệu
 
 GitHub main được đọc trực tiếp tại `41166e08aec971593246eb57baab662e437c28c2`;
