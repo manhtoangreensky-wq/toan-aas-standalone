@@ -1,5 +1,18 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## C09 public placeholder — 18/12/2026
+
+Current candidate from BASE e896afbb (recoveryPR901 held delivered):
+only one public light-theme placeholder rule, existing muted token,
+238addedbytes. Before actual4.44677687795311<4.5; native candidate
+RGB69,107,119/white >=4.5. Dark/admin/non-public/normal input preserved.
+Local Node32/Python14 PASS, consumers153Node PASS; Python191P3F with
+same3BASEfailures and no new failures. No auth/function/backend change.
+Candidate not yet pushed/deployed/LIVE; source-bound spec/report/project
+public-auth-placeholder18/12 govern this entry. Full goal remains ACTIVE.
+
+INITIAL_FEATURE_DOC=NOT_FOUND inherited10-doc scope; no new search claim.
+
 ## Đối chiếu 18/12/2026 — recovery, không đổi khả năng tài khoản
 
 | Yêu cầu/chức năng hiện hữu | Ứng viên đã đo | Giới hạn |

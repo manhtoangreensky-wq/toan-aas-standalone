@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import './landing-workflow-plain-language.test.mjs';
 import './landing-customer-natural-copy.test.mjs';
 import './recovery-natural-copy.test.mjs';
+import './public-auth-placeholder-history.test.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";

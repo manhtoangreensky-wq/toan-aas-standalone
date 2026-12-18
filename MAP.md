@@ -1,5 +1,16 @@
 # MAP — TOAN AAS standalone WebApp
 
+## C09 public placeholder — 18/12/2026
+
+Current candidate from BASE e896afbb (recoveryPR901 held delivered):
+only one public light-theme placeholder rule, existing muted token,
+238addedbytes. Before actual4.44677687795311<4.5; native candidate
+RGB69,107,119/white >=4.5. Dark/admin/non-public/normal input preserved.
+Local Node32/Python14 PASS, consumers153Node PASS; Python191P3F with
+same3BASEfailures and no new failures. No auth/function/backend change.
+Candidate not yet pushed/deployed/LIVE; source-bound spec/report/project
+public-auth-placeholder18/12 govern this entry. Full goal remains ACTIVE.
+
 ## Mốc 17/12/2026 — follow-up từ main41166e08, chưa phát hành
 
 - Nhánh `codex/webapp-live-followup-20261217`: chỉ26landingkeys×3locale trong `portal-i18n.js` đổi lời khách hàng, không đổi kiến trúc/renderer/route/auth/backend/motion.

@@ -881,6 +881,10 @@ body {
   color: var(--portal-light-placeholder);
 }
 
+html:not([data-portal-theme="dark"]) .portal-auth-page--access form:is([data-portal-route="/login"], [data-portal-route="/register"], [data-portal-route="/password-recovery"]) .portal-input::placeholder {
+  color: var(--portal-muted);
+}
+
 .portal-auth-page--access .portal-input:focus,
 .portal-auth-page--access .portal-select:focus,
 .portal-auth-page--access .portal-textarea:focus {

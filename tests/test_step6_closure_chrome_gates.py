@@ -354,6 +354,7 @@ def test_step6_closure_batch1_chrome_e2e() -> None:
 
 
 from tests.test_step6_c01_c13_closure_chrome_e2e import test_step6_c01_c13_closure_chrome_e2e  # noqa: E402,F401
+from tests.test_public_auth_placeholder_contrast import test_public_auth_placeholder_contrast_matrix  # noqa: E402,F401
 
 
 if __name__ == "__main__":

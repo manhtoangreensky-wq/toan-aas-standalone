@@ -1,5 +1,19 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## C09 public placeholder — 18/12/2026
+
+- [x] Hold recoveryPR901 runtimee896afbb delivered evidence; no repeated pipeline.
+- [x] Actual light placeholder defect measured, seven fields/three public routes.
+- [x] Tests-first raw/nativeRED -> exact AG oneCSSrecord -> Node32/Python14GREEN.
+- [x] Finite consumers153Node; Python191P3F matches3BASEfailures, no newfailure.
+- [ ] Independent Tester, docs/provenance and prepushseal.
+- [ ] PR6/main6/oneWebdeploy/runtime/targetedactualpublicLIVE.
+- [ ] C01-C14 whole-goal follow-up retained; motion7a->7b last.
+
+Spec docs/superpowers/specs/2026-12-18-public-auth-placeholder-contrast.md; source-bound report docs/reports/public-auth-placeholder-prepush-20261218.md.
+Do not treat native28observations as28tests/fullWCAG/signedUI or LIVE.
+Older pending900/901 paragraphs below are historical, not current release state.
+
 ## Hiện hành 18/12/2026 — recovery sau bản trang giới thiệu #900 đã giao
 
 - [x] Giữ PR900/releasebd2c và bằng chứng pipeline/runtime/public landing cũ; không chạy lại để nối ngữ cảnh.
