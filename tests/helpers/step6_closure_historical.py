@@ -8,6 +8,7 @@ import re
 from types import MappingProxyType
 
 from .landing_customer_natural_historical import apply_landing_customer_natural_historical
+from .recovery_natural_historical import recovery_natural_historical_source
 
 STEP6_CLOSURE_FAILURE_PREFIX = "FAIL:"
 STEP6_CLOSURE_SCHEMA = "step6-closure-history.v1"
@@ -115,6 +116,7 @@ def apply_step6_closure_historical(source: str, file: str) -> str:
     """Revert approved STEP6-CLOSURE-BATCH1 changes back to BASE."""
     if type(source) is not str or type(file) is not str:
         raise TypeError(f"{STEP6_CLOSURE_FAILURE_PREFIX} source and file must be primitive strings")
+    source = recovery_natural_historical_source(source, file)
     source = apply_landing_customer_natural_historical(source, file)
     if file not in _KNOWN_FILES or source == "":
         return source

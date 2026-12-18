@@ -1,5 +1,19 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## Hiện hành 18/12/2026 — recovery sau bản trang giới thiệu #900 đã giao
+
+- [x] Giữ PR900/releasebd2c và bằng chứng pipeline/runtime/public landing cũ; không chạy lại để nối ngữ cảnh.
+- [x] C01/C04 đối soát nguồn và mẫu cũ; giữ108derived/36groups, 33lượt gốc22P5F6NR và diagnostic8=3P3F2NR. Không đổi thành fullsignedPASS; C01 IAB thiếu phiên trên đúngsurface đã kiểm.
+- [x] Publicauth C09 trước sửa24VIstates có geometry/focus proof, màu293measured0low/193UNKNOWN. Không fullWCAG hoặc postchangeproof.
+- [x] Recovery15giátrị/2appfiles từ Antigravity4XHigh, meaningfulRED -> exacttransfer -> current VM/raw/finite checksPASS; hai historicalreadseams sau scopeamendment được focusedrerunPASS.
+- [x] Affectedconsumer153Node/93PyPASS; static5P1Fsamebaseline/NEWFAIL0, không sửa hoặc skip.
+- [x] IndependentTester source review ACCEPTABLE_SOURCE_FOR_PREPUSH_CI, 0findings; project READY, sourcebytesheld.
+- [ ] Sourcecommit/docs/provenance/prepush; browser/delivery vẫn OPEN.
+- [ ] DraftPR6/main6/oneWebdeploy/runtime và publicrecovery actualbrowser/live.
+- [ ] C01-C14 đầy đủ vẫn ACTIVE; signedUI thiếu phiên không fakeauth/đổi profile. Motion7a->7b cuối, giữ hai rapid-navigation observations cho đúng bước.
+
+Spec/phiên/report recovery18/12 là nguồn hiện hành cho phần này. Mốc pending17/12 bên dưới là lịch sử; không nhận whole-goalcomplete, không đổi Bot/SubDub/engine/provider/ví/PayOS/ENV/data.
+
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 ## Hiện hành 17/12/2026 — tiếp tục từ bản đã phát hành #899

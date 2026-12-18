@@ -1,5 +1,16 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu 18/12/2026 — recovery, không đổi khả năng tài khoản
+
+| Yêu cầu/chức năng hiện hữu | Ứng viên đã đo | Giới hạn |
+|---|---|---|
+| Form khôi phục public và phản hồi đồng nhất | Chỉ copy15giátrị/3locale và4recordrendererfallback; form/NoTransient/action/route/disabled giữ | Không thử gửi email hoặc đổi mật khẩu |
+| VI/EN/ZH và tên riêng | Năm targetfragments/locale, VI fallback, fullcatalogue/current raw pins đạt | Browser mới sau deploy còn mở |
+| Login/register/adminlogin | HTML fullrenderer giống BASE ở literal capability/Telegram permutations | Không nhận lightweightbundle/signedproduction đã test mới |
+| Các lịch sử kiểm thử cũ | Chỉ finiteinputpeel13hunk; pins/assertions/fixture cũ giữ; consumer153Node/93Py đạt | Không cộng các lần chạy thành coverage mới |
+
+INITIAL_FEATURE_DOC=NOT_FOUND kế thừa phạm vi10tài liệu đã ghi; đợt recovery không tìm mới hoặc tự bịa tài liệu khởi tạo. Đây là đối chiếu contract/chức năng hiện hữu, không phải tài liệu gốc mới. Source/readiness/Tester/release xem các hồ sơ recovery18/12; chưa phát hành.
+
 ## Đối chiếu 17/12/2026 — lời trang giới thiệu, không đổi chức năng
 
 | Nguồn yêu cầu được giữ | Hiện trạng ứng viên | Chưa được suy ra |

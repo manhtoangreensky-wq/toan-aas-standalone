@@ -3,10 +3,15 @@
 from pathlib import Path
 
 from copyfast_pages import render_portal
+from tests.helpers.recovery_natural_historical import recovery_natural_historical_source
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PORTAL = (ROOT / "static" / "portal" / "portal.js").read_text(encoding="utf-8")
+# Historical-after input for earlier public-auth contract after peeling RECOVERY-NATURAL-COPY.
+PORTAL = recovery_natural_historical_source(
+    (ROOT / "static" / "portal" / "portal.js").read_text(encoding="utf-8"),
+    "static/portal/portal.js",
+)
 I18N = (ROOT / "static" / "portal" / "portal-i18n.js").read_text(encoding="utf-8")
 PAGES = (ROOT / "copyfast_pages.py").read_text(encoding="utf-8")
 INTEGRATION = (ROOT / "static" / "portal" / "integration.js").read_text(encoding="utf-8")

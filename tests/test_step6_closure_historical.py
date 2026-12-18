@@ -7,8 +7,10 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
+from tests.helpers.recovery_natural_historical import recovery_natural_historical_source
 from tests.helpers import step6_closure_historical as helper
 from tests.test_landing_customer_natural_copy import TestLandingCustomerNaturalCopyHistorical
+from tests.test_recovery_natural_history import TestRecoveryNaturalHistory
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "step6-closure-history.json"
@@ -29,7 +31,11 @@ class Step6ClosureHistoricalTests(unittest.TestCase):
         self.assertEqual(parsed["base_sha"], helper.STEP6_CLOSURE_BASE_SHA)
 
         for rel in FILES:
-            physical_lf = (ROOT / rel).read_bytes().decode("utf-8").replace("\r\n", "\n")
+            # Historical Batch1-after input after peeling only the later RECOVERY-NATURAL-COPY delta; the new suite checks raw current source independently.
+            physical_lf = recovery_natural_historical_source(
+                (ROOT / rel).read_bytes().decode("utf-8"),
+                rel,
+            ).replace("\r\n", "\n")
             git_base_lf = subprocess.check_output(
                 ["git", "show", f"{helper.STEP6_CLOSURE_BASE_SHA}:{rel}"],
                 cwd=ROOT,

@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from tests.helpers import landing_customer_natural_historical as helper
+from tests.helpers import recovery_natural_historical as recovery_helper
 from tests.helpers import step6_closure_historical as step6_helper
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +67,11 @@ class TestLandingCustomerNaturalCopyHistorical(unittest.TestCase):
             ["git", "show", f"{helper.LANDING_NATURAL_BASE_SHA}:{TARGET_FILE}"],
             cwd=ROOT,
         ).decode("utf-8").replace("\r\n", "\n")
-        cls.physical_raw = (ROOT / TARGET_FILE).read_bytes().decode("utf-8")
+        # LNC historical-after input after peeling the later RECOVERY-NATURAL-COPY stage.
+        cls.physical_raw = recovery_helper.recovery_natural_historical_source(
+            (ROOT / TARGET_FILE).read_bytes().decode("utf-8"),
+            TARGET_FILE,
+        )
         cls.physical_lf = cls.physical_raw.replace("\r\n", "\n")
 
     def test_current_source_all_78_values_92_keys_and_protected_copy(self) -> None:

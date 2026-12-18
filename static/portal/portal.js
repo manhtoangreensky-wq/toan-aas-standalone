@@ -915,7 +915,7 @@
       { name: "confirm_password", label: "Xác nhận mật khẩu", labelKey: "access.field.passwordConfirm", type: "password", placeholder: "Nhập lại mật khẩu", placeholderKey: "access.placeholder.passwordConfirm", autocomplete: "new-password", required: true, minLength: 12, maxLength: 256 }
     ],
     passwordRecovery: [
-      { name: "email", label: "Email tài khoản", labelKey: "access.field.recoveryEmail", type: "email", placeholder: "you@example.com", placeholderKey: "access.placeholder.email", autocomplete: "email", required: true, maxLength: 254, help: "Hệ thống sẽ gửi hướng dẫn khôi phục mật khẩu về email của bạn.", helpKey: "access.help.recoveryEmail" }
+      { name: "email", label: "Địa chỉ thư điện tử", labelKey: "access.field.recoveryEmail", type: "email", placeholder: "you@example.com", placeholderKey: "access.placeholder.email", autocomplete: "email", required: true, maxLength: 254, help: "Sau khi gửi yêu cầu, hãy kiểm tra hộp thư đến và mục thư rác.", helpKey: "access.help.recoveryEmail" }
     ],
     telegramAccountUpgrade: [
       { name: "email", label: "Email đăng nhập", labelKey: "accountCenter.profile.upgradeEmailLabel", type: "email", placeholder: "you@example.com", placeholderKey: "accountCenter.profile.upgradeEmailPlaceholder", autocomplete: "email", required: true, maxLength: 254, help: "Thêm Email và mật khẩu để đăng nhập thuận tiện trên mọi thiết bị.", helpKey: "accountCenter.profile.upgradeEmailHelp" },
@@ -33880,7 +33880,7 @@ function renderAutoPostHub(page, context) {
           : (isRecovery ? accessText("intro.recovery", "Yêu cầu liên kết đặt lại mật khẩu một cách riêng tư.") : safeText(page.description))));
 
     const recoveryGuidance = isRecovery
-      ? `<div class="portal-card-header portal-auth-card-header"><div><h2 class="portal-card-title">${safeText(accessText("primary.recovery", "Khôi phục mật khẩu"))}</h2><p class="portal-card-subtitle">${safeText(accessText("primary.recoveryDescription", "Nhập email để nhận hướng dẫn an toàn."))}</p></div></div>`
+      ? `<div class="portal-card-header portal-auth-card-header"><div><h2 class="portal-card-title">${safeText(accessText("primary.recovery", "Khôi phục mật khẩu"))}</h2><p class="portal-card-subtitle">${safeText(accessText("primary.recoveryDescription", "Nhập địa chỉ thư điện tử đã dùng để tạo tài khoản."))}</p></div></div>`
       : "";
 
     // Sleek glass highlight box on left
@@ -33948,9 +33948,9 @@ function renderAutoPostHub(page, context) {
     // Direct, Prominent 1-Click Social & Bot Login
     const directSocialLogin = (mfaLoginPending || isAdminLogin) ? "" : `
       <div class="portal-direct-social-auth">
-        <button type="button" class="portal-btn-direct-social telegram" data-portal-action="start-telegram-login" data-portal-route="/login" title="Tạo mã bảo mật và mở Bot Telegram @toanaasbot"${directBotDisabled}>
+        <button type="button" class="portal-btn-direct-social telegram" data-portal-action="start-telegram-login" data-portal-route="/login" title="${safeText(isRecovery ? accessText("recoveryTelegramTitle", "Mở Telegram @toanaasbot để đăng nhập") : "Tạo mã bảo mật và mở Bot Telegram @toanaasbot")}"${directBotDisabled}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l-.313 4.674c.458 0 .66-.21.916-.458l2.199-2.138 4.573 3.378c.843.464 1.448.225 1.658-.783l3-14.137c.308-1.234-.471-1.794-1.289-1.423z"/></svg>
-          <span>Đăng nhập với Telegram Bot</span>
+          <span>${safeText(isRecovery ? accessText("recoveryTelegramLabel", "Đăng nhập bằng Telegram") : "Đăng nhập với Telegram Bot")}</span>
         </button>${socialAnchors}
       </div>
     `;
