@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-18T07:46:36.357Z",
-  "local_files_refresh_scope": "RECOVERY-NATURAL-COPY finalize: portable LF metadata for 362 paths; recovery source/tester/provenance session only; all historical snapshots preserved.",
+  "local_files_refreshed_at": "2026-12-18T11:52:38.468Z",
+  "local_files_refresh_scope": "C09 public placeholder finalize: portable LF metadata for372paths; only new scoped session and measured localfiles; historical snapshots preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2988,
-      "bytes": 307490,
-      "sha256": "402962c09a869ab688aa0669ca49e32731990cf16752b3e3a4212e162ca6aff7"
+      "lines": 3001,
+      "bytes": 308238,
+      "sha256": "d56d14876b57c7f1f74c424b9e1b5a43b7e77100c7dba1eedbd1145923c4b41a"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2631,6 +2631,12 @@
       "sha256": "6ac1e5e1d165e788e1139b984ec12a55daab5e44d75bcd4947cd64a3656f9c1b"
     },
     {
+      "path": "KIEM-THU/PHIEN-PUBLIC-AUTH-PLACEHOLDER-20261218.md",
+      "lines": 29,
+      "bytes": 1845,
+      "sha256": "7b20cd6afb22f052401f787b7068f2ccdbab48c490dc4628283d3e8f1d37cc87"
+    },
+    {
       "path": "KIEM-THU/PHIEN-RECOVERY-NATURAL-COPY-20261218.md",
       "lines": 33,
       "bytes": 3180,
@@ -2692,21 +2698,21 @@
     },
     {
       "path": "MAP.md",
-      "lines": 125,
-      "bytes": 15558,
-      "sha256": "07fbbc6b86f50aaa108169270184fff4bc38ae48cc0d45df1450d497170d604d"
+      "lines": 136,
+      "bytes": 16166,
+      "sha256": "a2c025dabf1c527dbd40c9deaf6f72505fea37d0330e7650826e8350851ccbde"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5900,
-      "bytes": 444451,
-      "sha256": "badb38798a672ce471e6d6ee4887c2a0e64eef7fd25997cafd33ba7074d8b218"
+      "lines": 5911,
+      "bytes": 445059,
+      "sha256": "b73d0ed227efeb3b62c0dfc16c10d5d93fd98fe0501873b227c40605ccc04dfc"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4529,
-      "bytes": 399758,
-      "sha256": "891f9e0fe35365f52ca98ff2fa18946e229427394a1d58f9d537d2ce3ed192bb"
+      "lines": 4542,
+      "bytes": 400441,
+      "sha256": "666c160f0bc25d83a4b4c6ca67729fc40fa312cd804930fbd818cac9848652d1"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2761,6 +2767,18 @@
       "lines": 94,
       "bytes": 5236,
       "sha256": "963e23e6763c286e0e121b1fc190c5dfb8fd66aa463579f8aaa4accf1f7341e2"
+    },
+    {
+      "path": "docs/reports/public-auth-placeholder-prepush-20261218.md",
+      "lines": 61,
+      "bytes": 3471,
+      "sha256": "3159268c15c394f11ea557fc0e57531cff0757b0d645c8795a539430e3b27958"
+    },
+    {
+      "path": "docs/reports/public-auth-placeholder-tester-20261218.md",
+      "lines": 87,
+      "bytes": 9563,
+      "sha256": "9722f35c32de146c168e788182df6a4eaf09392ee9e83f4a14cf18e7cb95d126"
     },
     {
       "path": "docs/reports/recovery-natural-copy-prepush-20261218.md",
@@ -2956,9 +2974,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 355,
-      "bytes": 36205,
-      "sha256": "ad1fb78871079b9dbe5dbb277601a4b7d443020fbcbe800456bdde1f678eb3fa"
+      "lines": 369,
+      "bytes": 37069,
+      "sha256": "1d82de356dec0edb613bc5c75e8a5fdbde533177840ff54ed649d775065b7489"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3207,6 +3225,12 @@
       "sha256": "7c65a5e2988db57c2334d64e1b455db38bebff1adcf19a767999d708a8998ddf"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-18-public-auth-placeholder-contrast.md",
+      "lines": 52,
+      "bytes": 2931,
+      "sha256": "ad1abf888edba1cb10128f14f6bb362b9efee3c790ba4d46b0e3946e7d0109b6"
+    },
+    {
       "path": "docs/superpowers/specs/2026-12-18-recovery-natural-copy.md",
       "lines": 52,
       "bytes": 5219,
@@ -3430,9 +3454,9 @@
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24606,
-      "bytes": 890815,
-      "sha256": "a15009992d79e7ba83146975a88671fd3e4678af18b3631eaec576a8e9090171"
+      "lines": 24610,
+      "bytes": 891053,
+      "sha256": "178c43c9d4c52e23c3ea9767c8f2b34cb874ec4901859d058faf993e84ff27a5"
     },
     {
       "path": "static/portal/portal.js",
@@ -3687,6 +3711,12 @@
       "sha256": "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe"
     },
     {
+      "path": "tests/fixtures/public-auth-placeholder-source.json",
+      "lines": 16,
+      "bytes": 1073,
+      "sha256": "5adff7c6daa9e882d849dc7a802bf9a38cff91b4481db486796d62407c681b57"
+    },
+    {
       "path": "tests/fixtures/recovery-natural-copy-source.json",
       "lines": 90,
       "bytes": 8375,
@@ -3921,6 +3951,12 @@
       "sha256": "bee6edd4345485ba911f4263d7c40e4f36170a86be6d12ffbfda449fbf55e6be"
     },
     {
+      "path": "tests/helpers/public-auth-placeholder-historical.mjs",
+      "lines": 157,
+      "bytes": 6604,
+      "sha256": "fb13569cfa682f48c08ce8bc35e798c7e2bbfa7a9925184718cf43a5512b246a"
+    },
+    {
       "path": "tests/helpers/public-legal-privacy-clarity-6b-historical.mjs",
       "lines": 230,
       "bytes": 10093,
@@ -3931,6 +3967,12 @@
       "lines": 36,
       "bytes": 1802,
       "sha256": "309665e9743861ad86826c6781409818195fe19e0168c9456c42dfbb63446b4e"
+    },
+    {
+      "path": "tests/helpers/public_auth_placeholder_historical.py",
+      "lines": 170,
+      "bytes": 7142,
+      "sha256": "4fab743bec31f466dcaec16784237faa475fe6318f93b8210da1d2c367fc4334"
     },
     {
       "path": "tests/helpers/public_legal_privacy_clarity_6b_historical.py",
@@ -3952,15 +3994,15 @@
     },
     {
       "path": "tests/helpers/step6-closure-historical.mjs",
-      "lines": 126,
-      "bytes": 5489,
-      "sha256": "22bff29039754a59745c5154a725cf287441090c582ab1bc46f5dd8611347ea5"
+      "lines": 128,
+      "bytes": 5651,
+      "sha256": "447565b0856e77b145b1079fa2fba8b3dfca70223a44c8187c87bf207640ea2c"
     },
     {
       "path": "tests/helpers/step6_closure_historical.py",
-      "lines": 145,
-      "bytes": 6022,
-      "sha256": "9c16e60a6e5f13786138c6a75c5b43ea168dc81f24287241ba83eb51929ee6ac"
+      "lines": 147,
+      "bytes": 6181,
+      "sha256": "909ea1d00cc3d8b162834b4cd7cff85e38a8297b3939798a348f4ca923347b0b"
     },
     {
       "path": "tests/helpers/voice-flow-natural-guidance-historical.mjs",
@@ -4162,9 +4204,9 @@
     },
     {
       "path": "tests/landing-hero-emphasis-locale.test.mjs",
-      "lines": 162,
-      "bytes": 9520,
-      "sha256": "2e60461ccdfedce9de55f8e4ab1cb15c5712b0d2159dc17702a13bbf7b9ad021"
+      "lines": 163,
+      "bytes": 9573,
+      "sha256": "a070895a0be3e4c57a04b50c569c61d8998688635cccad7d34cb1295a27d7f9a"
     },
     {
       "path": "tests/landing-workflow-plain-language.test.mjs",
@@ -4237,6 +4279,12 @@
       "lines": 62,
       "bytes": 3627,
       "sha256": "ab70eb6af118c2d3563e829466866827449ec5665b848575ff203c2031fd69c9"
+    },
+    {
+      "path": "tests/public-auth-placeholder-history.test.mjs",
+      "lines": 203,
+      "bytes": 9598,
+      "sha256": "a091ca88eaae7b5a5f04307181d1dbad9aa9c1e08144cf22fa15f9448daa985e"
     },
     {
       "path": "tests/public-legal-privacy-clarity-6b-history.test.mjs",
@@ -4347,6 +4395,18 @@
       "sha256": "333673d43cbe92f969bf8df62223b9089301bd2e6da84d18d7fbda6f7986d4a8"
     },
     {
+      "path": "tests/test_public_auth_placeholder_contrast.py",
+      "lines": 263,
+      "bytes": 14950,
+      "sha256": "e2412cb2ab3a26dfa8acf73d573fde4018fe7796e70f4865d2bcf220f10d3c28"
+    },
+    {
+      "path": "tests/test_public_auth_placeholder_history.py",
+      "lines": 174,
+      "bytes": 8849,
+      "sha256": "b6853a043588e3a014586df1f4eba9aaf1a50df2413c8eb69f772ae70712ffa6"
+    },
+    {
       "path": "tests/test_public_legal_privacy_clarity_6b_historical.py",
       "lines": 206,
       "bytes": 8536,
@@ -4372,9 +4432,9 @@
     },
     {
       "path": "tests/test_step6_closure_historical.py",
-      "lines": 103,
-      "bytes": 5475,
-      "sha256": "f1853bdeef851d1e20dd60572b245fa551f297f1778aa80a053c2ba69a4f6f16"
+      "lines": 108,
+      "bytes": 5784,
+      "sha256": "bc4aae71e069ee95f36128bb4a60e30a93588859910802d276b3af7505a3d3d0"
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
@@ -7518,6 +7578,145 @@
       "productionPermissionsChanged": false,
       "requiredNextEvidence": "Ubuntu PR/main CI must pass the unchanged mode assertion; do not claim local whole-module PASS.",
       "finishedAt": "2026-12-18T07:44:07.288Z"
+    }
+  },
+  "latest_public_auth_placeholder_session": {
+    "id": "C09-PUBLIC-AUTH-PLACEHOLDER-CONTRAST",
+    "project_id": "PUBLIC-AUTH-PLACEHOLDER-TESTER-20261218",
+    "base_sha": "e896afbb0a5a90edef75f96564a49f4de42e8eaf",
+    "source_checkpoint": "d8ef977993965d97fd78a6d7f1deca7503e87c16",
+    "source_tree": "6a9a805bc98846b9669f763608861971d4f7b464",
+    "branch": "codex/public-auth-placeholder-20261218",
+    "tracker_issue": 689,
+    "tracker_comment": 7809959498,
+    "manifest": "KIEM-THU/PHIEN-PUBLIC-AUTH-PLACEHOLDER-20261218.md",
+    "spec": "docs/superpowers/specs/2026-12-18-public-auth-placeholder-contrast.md",
+    "prepush_report": "docs/reports/public-auth-placeholder-prepush-20261218.md",
+    "tester_report": "docs/reports/public-auth-placeholder-tester-20261218.md",
+    "status": "PREPUSH_SOURCE_READY_CI_PENDING",
+    "push_gate": "READY",
+    "case_ids": [
+      "PPH-01",
+      "PPH-02",
+      "PPH-03",
+      "PPH-04",
+      "PPH-05",
+      "PPH-06"
+    ],
+    "application_files": 1,
+    "application_records": 1,
+    "application_added_bytes": 238,
+    "application_pin": {
+      "file": "static/portal/portal-theme.css",
+      "lf_sha256": "178c43c9d4c52e23c3ea9767c8f2b34cb874ec4901859d058faf993e84ff27a5",
+      "bytes": 891053
+    },
+    "application_author": "ANTIGRAVITY",
+    "root_functional_repairs": 0,
+    "new_test_fixture_files": 6,
+    "existing_test_files": 6,
+    "existing_test_records": 10,
+    "worker_test_correction": {
+      "genuine_failures": 1,
+      "round": 2,
+      "records": 2,
+      "scope": "new tests: inserted-suffix !important checks only"
+    },
+    "old_pins_assertions_fixtures_held": true,
+    "independent_source_review": {
+      "status": "ACCEPTABLE_SOURCE_FOR_PREPUSH_CI",
+      "blocking": 0,
+      "important": 0,
+      "minor": 1,
+      "minor_closed": 1,
+      "unresolved_findings": 0,
+      "verification": "NOT_RUN_BY_TESTER",
+      "result_sha256": "fc1d06ed6dba4bf7f6f005fdd7e5406ad43a99399bf76f386f38dea28863017a",
+      "minor_closure": {
+        "spec": "C09-PUBLIC-AUTH-PLACEHOLDER-CONTRAST",
+        "criterion": "PPH-02-CRLF-SETUP",
+        "closed": true,
+        "originalReview": "ACCEPTABLE_SOURCE_FOR_PREPUSH_CI; 0 blocking / 0 important / 1 minor",
+        "records": 1,
+        "author": "ANTIGRAVITY",
+        "rootFunctionalRepair": 0,
+        "before": "804d6c8269f0596a845b065b3cafc6d97cb3dbab62beaa278884d607fa6caa15",
+        "after": "b6853a043588e3a014586df1f4eba9aaf1a50df2413c8eb69f772ae70712ffa6",
+        "controlledRed": "One test ERROR at real helper lone-CR guard under virtual CRLF fixture reads",
+        "lfPass": 1,
+        "lfCommandExit": 0,
+        "lfSeconds": 0.81,
+        "virtualCrlfPass": 1,
+        "virtualCrlfCommandExit": 0,
+        "virtualCrlfSeconds": 0.018,
+        "realFixtureUnchanged": true,
+        "applicationAndHelpersUnchanged": true,
+        "wholeTestRerun": false,
+        "rootHarnessCorrection": "Initial outer autospec mock collision fixed only in QA driver, not worker/app error"
+      }
+    },
+    "root_terminal_evidence": {
+      "red": {
+        "node": "31P/1F",
+        "python": "12P/2F",
+        "application_writes": 0
+      },
+      "green": {
+        "node": "32P/0F",
+        "python": "14P/0F held before one-line test setup correction; focused1LF/1virtualCRLF after",
+        "target_stdout": "collected in Root terminal/chat; summarized receipt, no raw file captured"
+      },
+      "consumers": {
+        "node": "153P/0F",
+        "python": "191P/3F",
+        "baseline_focused": "same3IDs/causes failed on clean same-tree BASE",
+        "new_failures": 0,
+        "skips": 0
+      },
+      "native_css": {
+        "public_candidate_observations": 28,
+        "comparator_candidate_observations": 16,
+        "viewports": [
+          390,
+          1440
+        ],
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "tests": 1,
+        "external_requests": 0,
+        "full_app": false
+      }
+    },
+    "metadata_files_measured": 372,
+    "postdeploy_public_browser": "NOT_TESTED",
+    "pr": null,
+    "ci": null,
+    "deploy": "NO",
+    "live_pass": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "final_head_verifier_required": true,
+    "final_head_policy": "Final metadata HEAD recorded externally in PR/Issue receipt; source_checkpoint is audited ancestor with identical eligible source.",
+    "provenance": {
+      "status": "VERIFIED_SOURCE_CHECKPOINT",
+      "expected_sha": "d8ef977993965d97fd78a6d7f1deca7503e87c16",
+      "recorded_audit_sha": "d8ef977993965d97fd78a6d7f1deca7503e87c16",
+      "recorded_revision_relation": "ancestor",
+      "source_fingerprint_sha256": "609d0192f5ae54066b025284f7b0530b93c08f87d704a9284880fa5bdcd56d73"
+    },
+    "metadata_checks": {
+      "command": "python -B -m pytest --noconftest -o addopts= -p no:cacheprovider -q tests/test_p0_05d_tester_workspace.py::test_readiness_json_has_explicit_truth_and_file_metadata tests/test_p0_05d_tester_workspace.py::test_source_has_exact_sequential_48_cases tests/test_p0_05d_tester_workspace.py::test_original_case_semantics_and_risk_are_preserved",
+      "exit": 0,
+      "pass": 3,
+      "fail": 0,
+      "seconds": 1.66,
+      "scope": "New 372-path measured metadata and unchanged original 48 case semantics only",
+      "fullMetadataModuleRerun": false,
+      "permissionWorkaroundOrSkipAdded": false
     }
   }
 }

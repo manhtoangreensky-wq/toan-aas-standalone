@@ -1,0 +1,16 @@
+{
+  "schema": "public-auth-placeholder-source.v1",
+  "spec_id": "C09-PUBLIC-AUTH-PLACEHOLDER-CONTRAST",
+  "base_sha": "e896afbb0a5a90edef75f96564a49f4de42e8eaf",
+  "file": "static/portal/portal-theme.css",
+  "before_lf_sha256": "a15009992d79e7ba83146975a88671fd3e4678af18b3631eaec576a8e9090171",
+  "after_lf_sha256": "178c43c9d4c52e23c3ea9767c8f2b34cb874ec4901859d058faf993e84ff27a5",
+  "before_bytes": 890815,
+  "after_bytes": 891053,
+  "records": [
+    {
+      "before": ".portal-auth-page--access .portal-input::placeholder,\n.portal-auth-page--access .portal-textarea::placeholder {\n  color: var(--portal-light-placeholder);\n}",
+      "after": ".portal-auth-page--access .portal-input::placeholder,\n.portal-auth-page--access .portal-textarea::placeholder {\n  color: var(--portal-light-placeholder);\n}\n\nhtml:not([data-portal-theme=\"dark\"]) .portal-auth-page--access form:is([data-portal-route=\"/login\"], [data-portal-route=\"/register\"], [data-portal-route=\"/password-recovery\"]) .portal-input::placeholder {\n  color: var(--portal-muted);\n}"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import {
   STEP6_CLOSURE_SPEC_ID,
   applyStep6ClosureHistorical,
 } from "./helpers/step6-closure-historical.mjs";
+import { publicAuthPlaceholderHistoricalSource } from "./helpers/public-auth-placeholder-historical.mjs";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -38,9 +39,12 @@ function readFixture() {
 test("Step6 historical fixture matches git BASE and physical Batch 1 hashes + LF/CRLF roundtrip", () => {
   const parsed = readFixture();
   for (const rel of FILES) {
-    // Historical Batch1-after input after peeling only the later RECOVERY-NATURAL-COPY delta; the new suite checks raw current source independently.
+    // historical Batch1-after after peeling placeholder stage and the later RECOVERY-NATURAL-COPY delta; the new suite checks raw current source independently.
     const physicalRaw = recoveryNaturalHistoricalSource(
-      fs.readFileSync(path.join(REPO_ROOT, rel), "utf8"),
+      publicAuthPlaceholderHistoricalSource(
+        fs.readFileSync(path.join(REPO_ROOT, rel), "utf8"),
+        rel
+      ),
       rel
     );
     const physicalLf = toLf(physicalRaw);

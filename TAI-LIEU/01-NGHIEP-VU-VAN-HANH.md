@@ -1,5 +1,16 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## C09 public placeholder — 18/12/2026
+
+Current candidate from BASE e896afbb (recoveryPR901 held delivered):
+only one public light-theme placeholder rule, existing muted token,
+238addedbytes. Before actual4.44677687795311<4.5; native candidate
+RGB69,107,119/white >=4.5. Dark/admin/non-public/normal input preserved.
+Local Node32/Python14 PASS, consumers153Node PASS; Python191P3F with
+same3BASEfailures and no new failures. No auth/function/backend change.
+Candidate not yet pushed/deployed/LIVE; source-bound spec/report/project
+public-auth-placeholder18/12 govern this entry. Full goal remains ACTIVE.
+
 ## Mốc 18/12/2026 — khôi phục mật khẩu: sửa chữ cục bộ, chưa phát hành
 
 Bản trang giới thiệu PR900 đã giao tại `bd2cddbd9c02577a63a77140c3992cf935c6e9c2` theo receipt đã giữ; không chạy lại CI/VPS/live chỉ để viết tài liệu. Nhánh recovery mới trên BASE đó chỉ thay15giátrị VI/EN/ZH và4recordfallback/render, không đổi chức năng gửi thư hay quyền.

@@ -1,5 +1,18 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C09 public placeholder — 18/12/2026
+
+Project KIEM-THU/PHIEN-PUBLIC-AUTH-PLACEHOLDER-20261218.md; BASE e896afbb; sameIssue689/comment7809959498.
+
+| Case | Result required | Current evidence |
+|---|---|---|
+| PPH-01 | one public/non-dark CSS record only | raw/forward/inverse PASS |
+| PPH-02 | strict finite history, independent raw gate | Node/Py PASS, oldpins held |
+| PPH-03 | real CSS light contrast and protected comparisons | nativePASS;28public/16comparator observations, not28tests |
+| PPH-04 | no new finite consumer failures | Node153PASS, Python191P3F sameBASE3F |
+| PPH-05 | independent review/current docs/provenance | READY, not yetaccepted |
+| PPH-06 | CI/main/deploy/runtime/actualpublicLIVE | OPEN, no production submissions |
+
 ## RECOVERY-NATURAL-COPY — 18/12/2026
 
 BASE `bd2cddbd9c02577a63a77140c3992cf935c6e9c2`; spec recovery18/12; phiên PHIEN-RECOVERY-NATURAL-COPY-20261218.md.
