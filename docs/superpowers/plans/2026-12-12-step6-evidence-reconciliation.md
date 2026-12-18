@@ -2,6 +2,27 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Mốc nối 17/12 — #899 đã giao; acceptance rộng chưa đóng
+
+GitHub main trực tiếp là `41166e08aec971593246eb57baab662e437c28c2`;
+PR #895–#899 đã merged, main CI `49853374256` và Web deploy
+`49864385536` SUCCESS. Receipt Issue689/comment7780442625 được giữ,
+không dispatch lại hoặc chạy lại suite chỉ để nối ngữ cảnh.
+
+Đã kiểm trực tiếp login VI/EN/ZH, mobile390 và auth continuation
+`/content-studio` qua login/register/đổi EN. Chưa có signed session.
+Trang giới thiệu vẫn còn implementation prose: spec
+`LANDING-CUSTOMER-NATURAL-COPY` đã exact transfer78giátrị; targetNode19,
+Node109phụ thuộc/Python9liên quan và nativepubliclocal12tổhợp đạt.
+Tester/prepush/CI/release còn mở; không suy local thành production.
+
+Xem `docs/reports/webapp-live-followup-20261217.md` cho ma trận C01–C14
+và Motion đã hòa giải. Các test endpoint/layout/font-stack/proxy timing
+chỉ chứng minh đúng phạm vi quan sát; không đóng full UI/output/AX/CJK/INP.
+C01 full108/36, C04 full11×3, C07/C12 signed coverage, C09 broader AX
+và Motion original matrix còn cần mapping/bằng chứng; không được viết
+“chỉ còn bốn blocker”. C08/C10/C11/C06-E1 vẫn giữ giới hạn thực tế.
+
 ## Mốc hiện hành 13/12 — C04 đã gộp; cân bằng kiểm thử trước đưa lên VPS
 
 Mốc tiếp14/12:PR892CI49133897939 đãterminalB45m14timeout/A29m59SUCCESS.

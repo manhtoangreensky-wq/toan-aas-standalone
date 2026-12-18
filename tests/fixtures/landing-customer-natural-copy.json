@@ -1,0 +1,478 @@
+{
+  "schema": "landing-customer-natural-copy.v1",
+  "spec_id": "LANDING-CUSTOMER-NATURAL-COPY",
+  "base_sha": "41166e08aec971593246eb57baab662e437c28c2",
+  "file": "static/portal/portal-i18n.js",
+  "before_lf_sha256": "633412997efa12444eabf42fc4d2ee984595a76d15efaff18b73f0b3575db09d",
+  "after_lf_sha256": "25fdd0a2501e3a928b60b51e52519d140045f3179a45465b819b46260296f4a1",
+  "rows": [
+    {
+      "key": "landing.hero.body",
+      "locale": "vi",
+      "new": "Sắp xếp ý tưởng, chuẩn bị nội dung và quản lý dự án tại một nơi.",
+      "old": "TOAN AAS là ứng dụng độc lập để sắp xếp yêu cầu, dự án và tài liệu sáng tạo. Bot hoặc hệ thống xử lý chỉ kết nối khi chức năng tương ứng đã sẵn sàng."
+    },
+    {
+      "key": "landing.hero.productBody",
+      "locale": "vi",
+      "new": "Tập hợp yêu cầu, lên kế hoạch và xem lại nội dung trước khi tiếp tục.",
+      "old": "Bắt đầu từ yêu cầu, giữ hướng đi rõ ràng và chỉ tiếp tục khi từng chức năng thật sự sẵn sàng."
+    },
+    {
+      "key": "landing.motion.replay",
+      "locale": "vi",
+      "new": "Xem lại giới thiệu",
+      "old": "Xem lại chuyển cảnh"
+    },
+    {
+      "key": "landing.proof.webOwned",
+      "locale": "vi",
+      "new": "Dự án và tài liệu được sắp xếp tại một nơi",
+      "old": "Dự án và tài liệu sáng tạo do ứng dụng quản lý"
+    },
+    {
+      "key": "landing.proof.noFakeOutput",
+      "locale": "vi",
+      "new": "Theo dõi tiến độ rõ ràng ở từng bước",
+      "old": "Không hiển thị kết quả hoặc trạng thái hoàn tất giả"
+    },
+    {
+      "key": "landing.preview.guardedTitle",
+      "locale": "vi",
+      "new": "Chủ động ở từng bước",
+      "old": "Kết nối có kiểm soát"
+    },
+    {
+      "key": "landing.preview.guardedBody",
+      "locale": "vi",
+      "new": "Xem lại nội dung và các lựa chọn hiện có trước khi bắt đầu.",
+      "old": "Chỉ hiển thị tác vụ và bàn giao sau khi chức năng đã được kiểm tra."
+    },
+    {
+      "key": "landing.featureStrip.security.title",
+      "locale": "vi",
+      "new": "Nội dung riêng tư",
+      "old": "Quyền riêng tư theo phiên"
+    },
+    {
+      "key": "landing.featureStrip.security.body",
+      "locale": "vi",
+      "new": "Dự án và tài liệu riêng tư gắn với tài khoản của bạn.",
+      "old": "Mỗi thao tác dùng phiên đăng nhập đã xác thực và kiểm tra quyền sở hữu."
+    },
+    {
+      "key": "landing.featureStrip.delivery.title",
+      "locale": "vi",
+      "new": "Dễ dàng theo dõi tiến độ",
+      "old": "Tiếp tục theo trạng thái thật"
+    },
+    {
+      "key": "landing.featureStrip.delivery.body",
+      "locale": "vi",
+      "new": "Biết việc đang ở bước nào và khi nào cần bạn tiếp tục.",
+      "old": "Trình duyệt không dựng giả kết quả hoặc trạng thái bàn giao."
+    },
+    {
+      "key": "landing.spotlight.audio.body",
+      "locale": "vi",
+      "new": "Sắp xếp giọng đọc, bộ sưu tập nhạc và các gợi ý hiệu ứng âm thanh.",
+      "old": "Sắp xếp bộ sưu tập âm thanh, định hướng và bảng gợi ý vị trí tại một nơi; chức năng xử lý chỉ xuất hiện khi đã được kiểm tra."
+    },
+    {
+      "key": "landing.studios.body",
+      "locale": "vi",
+      "new": "Chọn nhóm công cụ phù hợp rồi chuẩn bị nội dung theo hướng dẫn.",
+      "old": "Mỗi nhóm có khu vực soạn thảo riêng; trạng thái xử lý và Bot luôn hiển thị tách biệt."
+    },
+    {
+      "key": "landing.studio.image.body",
+      "locale": "vi",
+      "new": "Chuẩn bị mô tả, phương án và nội dung cho hình ảnh bạn muốn tạo.",
+      "old": "Chuẩn bị mô tả, phương án và nội dung đầu vào trước khi chọn hệ thống xử lý phù hợp."
+    },
+    {
+      "key": "landing.studio.audio.body",
+      "locale": "vi",
+      "new": "Chuẩn bị lời thoại, âm nhạc và hiệu ứng âm thanh theo từng bước.",
+      "old": "Chuẩn bị lời thoại, âm nhạc và hiệu ứng âm thanh theo từng bước có kiểm soát."
+    },
+    {
+      "key": "landing.workflow.title",
+      "locale": "vi",
+      "new": "Từ ý tưởng đến nội dung, theo từng bước rõ ràng.",
+      "old": "Chỉ báo hoàn tất khi kết quả hợp lệ và quyền sở hữu đã được kiểm tra."
+    },
+    {
+      "key": "landing.workflow.plan.body",
+      "locale": "vi",
+      "new": "Chọn công cụ phù hợp với nội dung bạn muốn làm.",
+      "old": "Chọn quy trình và chức năng đã được công bố."
+    },
+    {
+      "key": "landing.workflow.confirm.body",
+      "locale": "vi",
+      "new": "Xem lại nội dung, chi phí và các lựa chọn trước khi xác nhận.",
+      "old": "Chỉ xác nhận khi báo giá, chính sách và khả năng xử lý đã sẵn sàng."
+    },
+    {
+      "key": "landing.workflow.delivery.body",
+      "locale": "vi",
+      "new": "Xem và tải kết quả của bạn khi đã sẵn sàng.",
+      "old": "Tác vụ và tệp riêng tư chỉ được bàn giao sau khi kiểm tra quyền sở hữu."
+    },
+    {
+      "key": "landing.trust.title",
+      "locale": "vi",
+      "new": "Rõ ràng khi sử dụng, riêng tư cho nội dung của bạn.",
+      "old": "Rõ ràng cho khách hàng, có kiểm soát trong vận hành."
+    },
+    {
+      "key": "landing.trust.body",
+      "locale": "vi",
+      "new": "Dự án và tài liệu gắn với tài khoản của bạn. Chỉ liên kết Telegram khi bạn muốn.",
+      "old": "Đăng nhập dùng phiên đã xác thực; Bot đồng hành chỉ liên kết khi bạn chọn; tài sản riêng tư chỉ được tải sau khi kiểm tra quyền sở hữu."
+    },
+    {
+      "key": "landing.trust.workspace.title",
+      "locale": "vi",
+      "new": "Mọi việc tại một nơi",
+      "old": "Không gian làm việc do ứng dụng quản lý"
+    },
+    {
+      "key": "landing.trust.workspace.body",
+      "locale": "vi",
+      "new": "Sắp xếp dự án, tài liệu và tiến độ mà không cần dùng Telegram.",
+      "old": "Dự án, tài liệu và nhật ký của ứng dụng hoạt động độc lập với Telegram."
+    },
+    {
+      "key": "landing.trust.guarded.title",
+      "locale": "vi",
+      "new": "Bạn luôn chủ động",
+      "old": "Kết nối có kiểm soát"
+    },
+    {
+      "key": "landing.trust.guarded.body",
+      "locale": "vi",
+      "new": "Chọn công cụ, xem lại nội dung và quyết định khi nào tiếp tục.",
+      "old": "Trình duyệt không lưu sổ ghi Xu, thông tin gọi lại từ PayOS hay khóa truy cập của nhà cung cấp dịch vụ."
+    },
+    {
+      "key": "landing.trust.private.body",
+      "locale": "vi",
+      "new": "Đăng nhập để xem và tải kết quả thuộc tài khoản của bạn.",
+      "old": "Kết quả được bàn giao đúng chủ tài khoản qua đường dẫn tạm thời đã ký."
+    },
+    {
+      "key": "landing.hero.body",
+      "locale": "en",
+      "new": "Organize ideas, prepare content, and manage projects in one place.",
+      "old": "TOAN AAS is an independent Web App for organizing briefs, projects, and studio documents. An engine or companion connects only when its capability is ready."
+    },
+    {
+      "key": "landing.hero.productBody",
+      "locale": "en",
+      "new": "Gather briefs, plan your steps, and review content before continuing.",
+      "old": "Start with a brief, keep the direction clear, and continue only when each real capability is ready."
+    },
+    {
+      "key": "landing.motion.replay",
+      "locale": "en",
+      "new": "Replay intro",
+      "old": "Replay motion"
+    },
+    {
+      "key": "landing.proof.webOwned",
+      "locale": "en",
+      "new": "Projects and documents organized in one place",
+      "old": "Projects and Studio documents belong to the Web App"
+    },
+    {
+      "key": "landing.proof.noFakeOutput",
+      "locale": "en",
+      "new": "Clear progress tracking at every step",
+      "old": "No fabricated output or completion state"
+    },
+    {
+      "key": "landing.preview.guardedTitle",
+      "locale": "en",
+      "new": "In control at every step",
+      "old": "Guarded connection"
+    },
+    {
+      "key": "landing.preview.guardedBody",
+      "locale": "en",
+      "new": "Review your content and available options before you begin.",
+      "old": "An engine, job, and delivery appear only after the capability is verified."
+    },
+    {
+      "key": "landing.featureStrip.security.title",
+      "locale": "en",
+      "new": "Private content",
+      "old": "Session-scoped privacy"
+    },
+    {
+      "key": "landing.featureStrip.security.body",
+      "locale": "en",
+      "new": "Private projects and documents stay tied to your account.",
+      "old": "Each workspace continues through a signed session and ownership check."
+    },
+    {
+      "key": "landing.featureStrip.delivery.title",
+      "locale": "en",
+      "new": "Easy progress tracking",
+      "old": "Continue through real states"
+    },
+    {
+      "key": "landing.featureStrip.delivery.body",
+      "locale": "en",
+      "new": "Know which step your work is on and when you need to continue.",
+      "old": "The browser never fabricates a result or delivery state."
+    },
+    {
+      "key": "landing.spotlight.audio.body",
+      "locale": "en",
+      "new": "Organize voiceovers, music collections, and sound effect suggestions.",
+      "old": "Organize Audio Collections, directions, and cue sheets in the Web App; an engine appears only for a verified capability."
+    },
+    {
+      "key": "landing.studios.body",
+      "locale": "en",
+      "new": "Choose the right tool group and follow the guide to prepare your content.",
+      "old": "Each studio has its own Web authoring; engine and companion states are always shown separately."
+    },
+    {
+      "key": "landing.studio.image.body",
+      "locale": "en",
+      "new": "Prepare descriptions, options, and content for the images you want to create.",
+      "old": "Prepare prompts, variations, and inputs before choosing the right engine."
+    },
+    {
+      "key": "landing.studio.audio.body",
+      "locale": "en",
+      "new": "Prepare narration, music, and sound effects step by step.",
+      "old": "Prepare narration, music, and SFX in a controlled workflow."
+    },
+    {
+      "key": "landing.workflow.title",
+      "locale": "en",
+      "new": "From idea to content, in clear steps.",
+      "old": "Work completes only when the output is valid and ownership is verified."
+    },
+    {
+      "key": "landing.workflow.plan.body",
+      "locale": "en",
+      "new": "Choose the tool that fits the content you want to create.",
+      "old": "Choose a published workflow and capability."
+    },
+    {
+      "key": "landing.workflow.confirm.body",
+      "locale": "en",
+      "new": "Review your content, cost, and options before confirming.",
+      "old": "Confirm only when quote, policy, and adapter are ready."
+    },
+    {
+      "key": "landing.workflow.delivery.body",
+      "locale": "en",
+      "new": "View and download your results when they are ready.",
+      "old": "Jobs and private files must pass an ownership check."
+    },
+    {
+      "key": "landing.trust.title",
+      "locale": "en",
+      "new": "Clear to use, private for your content.",
+      "old": "Clear for customers, controlled for operations."
+    },
+    {
+      "key": "landing.trust.body",
+      "locale": "en",
+      "new": "Projects and documents stay tied to your account. Link Telegram only when you want.",
+      "old": "Sign-in uses a signed session; a companion links only when you choose it; private assets download only after an ownership check."
+    },
+    {
+      "key": "landing.trust.workspace.title",
+      "locale": "en",
+      "new": "Everything in one place",
+      "old": "Web-App-owned workspace"
+    },
+    {
+      "key": "landing.trust.workspace.body",
+      "locale": "en",
+      "new": "Organize projects, documents, and progress without needing Telegram.",
+      "old": "Projects, Studio documents, and Web audit work independently of Telegram."
+    },
+    {
+      "key": "landing.trust.guarded.title",
+      "locale": "en",
+      "new": "You are always in control",
+      "old": "Guarded connections"
+    },
+    {
+      "key": "landing.trust.guarded.body",
+      "locale": "en",
+      "new": "Choose a tool, review your content, and decide when to continue.",
+      "old": "The browser does not hold Xu ledgers, PayOS webhooks, or provider secrets."
+    },
+    {
+      "key": "landing.trust.private.body",
+      "locale": "en",
+      "new": "Sign in to view and download results belonging to your account.",
+      "old": "Output must belong to its owner and uses a temporary signed URL."
+    },
+    {
+      "key": "landing.hero.body",
+      "locale": "zh",
+      "new": "在一个地方整理创意、准备内容并管理项目。",
+      "old": "TOAN AAS 是一款独立应用，用于整理需求、项目和创作资料。处理服务或 Telegram 机器人只会在相应功能准备就绪后连接。"
+    },
+    {
+      "key": "landing.hero.productBody",
+      "locale": "zh",
+      "new": "汇集需求、制定计划，并在继续前检查内容。",
+      "old": "从需求开始，保持方向清晰，并且仅在各项功能准备就绪后继续。"
+    },
+    {
+      "key": "landing.motion.replay",
+      "locale": "zh",
+      "new": "重播介绍",
+      "old": "重播动效"
+    },
+    {
+      "key": "landing.proof.webOwned",
+      "locale": "zh",
+      "new": "项目和资料集中整理在一处",
+      "old": "项目和创作资料由应用独立管理"
+    },
+    {
+      "key": "landing.proof.noFakeOutput",
+      "locale": "zh",
+      "new": "清晰追踪每一步进度",
+      "old": "不会伪造结果或完成状态"
+    },
+    {
+      "key": "landing.preview.guardedTitle",
+      "locale": "zh",
+      "new": "每一步都由您掌控",
+      "old": "受保护的连接"
+    },
+    {
+      "key": "landing.preview.guardedBody",
+      "locale": "zh",
+      "new": "在开始前先查看您的内容和可用选项。",
+      "old": "只有在功能经过检查后，才会显示处理任务和交付状态。"
+    },
+    {
+      "key": "landing.featureStrip.security.title",
+      "locale": "zh",
+      "new": "私密内容",
+      "old": "按登录账号保护隐私"
+    },
+    {
+      "key": "landing.featureStrip.security.body",
+      "locale": "zh",
+      "new": "私密项目和资料关联到您的账户。",
+      "old": "每次操作都使用已验证的登录会话并检查所有权。"
+    },
+    {
+      "key": "landing.featureStrip.delivery.title",
+      "locale": "zh",
+      "new": "轻松跟踪进度",
+      "old": "按真实状态继续"
+    },
+    {
+      "key": "landing.featureStrip.delivery.body",
+      "locale": "zh",
+      "new": "随时了解当前所处步骤，以及何时需要您继续操作。",
+      "old": "浏览器不会伪造结果或交付状态。"
+    },
+    {
+      "key": "landing.spotlight.audio.body",
+      "locale": "zh",
+      "new": "整理配音、音乐合集和音效建议。",
+      "old": "在应用中整理音频合集、创作方向和提示单；只有经过验证的处理功能才会启用。"
+    },
+    {
+      "key": "landing.studios.body",
+      "locale": "zh",
+      "new": "选择合适的工具组，然后按指引准备您的内容。",
+      "old": "每个工具组都有独立的编辑区，处理状态与 Telegram 机器人状态分开显示。"
+    },
+    {
+      "key": "landing.studio.image.body",
+      "locale": "zh",
+      "new": "为您想生成的图像准备描述、方案和内容。",
+      "old": "在选择合适的处理方式前，先准备描述、方案和输入内容。"
+    },
+    {
+      "key": "landing.studio.audio.body",
+      "locale": "zh",
+      "new": "逐步准备旁白、音乐和音效。",
+      "old": "在受控流程中准备旁白、音乐和音效。"
+    },
+    {
+      "key": "landing.workflow.title",
+      "locale": "zh",
+      "new": "从创意到内容，每一步都清晰明了。",
+      "old": "只有在结果有效且所有权经过验证后，工作才算完成。"
+    },
+    {
+      "key": "landing.workflow.plan.body",
+      "locale": "zh",
+      "new": "选择适合您所需内容的工具。",
+      "old": "选择已公布的流程和可用功能。"
+    },
+    {
+      "key": "landing.workflow.confirm.body",
+      "locale": "zh",
+      "new": "确认前先查看内容、费用和各项选项。",
+      "old": "仅当报价、政策和处理连接准备就绪时确认。"
+    },
+    {
+      "key": "landing.workflow.delivery.body",
+      "locale": "zh",
+      "new": "结果就绪后即可查看并下载。",
+      "old": "任务和私有文件必须通过所有权检查。"
+    },
+    {
+      "key": "landing.trust.title",
+      "locale": "zh",
+      "new": "使用清晰明了，您的内容保持私密。",
+      "old": "对客户清晰，对运营可控。"
+    },
+    {
+      "key": "landing.trust.body",
+      "locale": "zh",
+      "new": "项目和资料关联到您的账户。仅在您需要时关联 Telegram。",
+      "old": "登录使用已验证会话；仅在您选择时关联 Telegram 机器人；私有资料仅在所有权核验后下载。"
+    },
+    {
+      "key": "landing.trust.workspace.title",
+      "locale": "zh",
+      "new": "一切尽在一处",
+      "old": "由应用管理的工作区"
+    },
+    {
+      "key": "landing.trust.workspace.body",
+      "locale": "zh",
+      "new": "无需使用 Telegram 即可整理项目、资料并跟踪进度。",
+      "old": "项目、创作资料和应用操作记录独立于 Telegram。"
+    },
+    {
+      "key": "landing.trust.guarded.title",
+      "locale": "zh",
+      "new": "始终由您掌控",
+      "old": "受保护的连接"
+    },
+    {
+      "key": "landing.trust.guarded.body",
+      "locale": "zh",
+      "new": "选择工具、检查内容，并自行决定何时继续。",
+      "old": "浏览器不会保存 Xu 账本、PayOS 回调通知或服务商密钥。"
+    },
+    {
+      "key": "landing.trust.private.body",
+      "locale": "zh",
+      "new": "登录后即可查看并下载属于您账户的结果。",
+      "old": "结果必须属于正确账户，并通过限时安全链接交付。"
+    }
+  ]
+}

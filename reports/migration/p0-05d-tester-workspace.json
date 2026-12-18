@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-16T16:10:46Z",
-  "local_files_refresh_scope": "STEP6-C01-C14-20261216: updated lines/bytes/sha256 for modified source/CI/docs/test files; all other fields preserved.",
+  "local_files_refreshed_at": "2026-12-18T01:22:51Z",
+  "local_files_refresh_scope": "LANDING-CUSTOMER-NATURAL-COPY-20261217: refreshed portable LF metadata and registered scoped test/docs additions; all historical/remote fields preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2959,
-      "bytes": 304467,
-      "sha256": "4a383191a583d324cf5bdaa6735fc7573f52399e0674b29fac6cad243dc2c40f"
+      "lines": 2974,
+      "bytes": 306005,
+      "sha256": "5a88d43764e37e9f0a68216b2d9973e3a329b2a05fcb6f5f355c837ef95ac665"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2625,6 +2625,12 @@
       "sha256": "2561057ec05379c742b2cf295394b1c57c13e34e4f5a3d674d810474a5fd451e"
     },
     {
+      "path": "KIEM-THU/PHIEN-LANDING-CUSTOMER-NATURAL-COPY-20261217.md",
+      "lines": 61,
+      "bytes": 3430,
+      "sha256": "9673300e4fa261c8bbfe37096d5b4d80f02ea198cb89f82751023dcf269612bd"
+    },
+    {
       "path": "KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md",
       "lines": 69,
       "bytes": 4683,
@@ -2679,16 +2685,22 @@
       "sha256": "87c85b725eda41e7ec542d88f525eb97feac63b6f9fef2f71ac50d1c1abe36b3"
     },
     {
+      "path": "MAP.md",
+      "lines": 124,
+      "bytes": 15304,
+      "sha256": "529d9888abf46e3985dc901950aa3162e89316bb27e7beb64d2d2afd07646b13"
+    },
+    {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5860,
-      "bytes": 440990,
-      "sha256": "0591a5022311941fc984ed825f360424630c19c4c19ce11a2480df02e07eef3b"
+      "lines": 5887,
+      "bytes": 442858,
+      "sha256": "083764d1dd0ea6d6ae3748922df054323c6c8f2fa1984d98a3607490ae021584"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4495,
-      "bytes": 396419,
-      "sha256": "e328fc389e5a3003ab7b1d444b0db33f2d84046e8923492395f011881d9f510b"
+      "lines": 4513,
+      "bytes": 398188,
+      "sha256": "f0875948a150f7db59c497fca3d74ce5b51d5bc051566d6a66b08b016c4f87e7"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2739,6 +2751,12 @@
       "sha256": "f304dafb20d5e9ae2139f84881db2c599216f3c4c8537cd5e8009f3fbd18945e"
     },
     {
+      "path": "docs/reports/landing-customer-natural-copy-tester-20261218.md",
+      "lines": 80,
+      "bytes": 4345,
+      "sha256": "99a20522b59df57c2a434283c10afbe7db3a2e2586d687b8fbd878c562707bd5"
+    },
+    {
       "path": "docs/reports/voice-flow-natural-guidance-prepush-20261202.md",
       "lines": 82,
       "bytes": 4910,
@@ -2761,6 +2779,12 @@
       "lines": 123,
       "bytes": 7222,
       "sha256": "2ad309123fbae8732f0a1db5acb5842ddf6507c9a087e4c3c0f26217c127695b"
+    },
+    {
+      "path": "docs/reports/webapp-live-followup-20261217.md",
+      "lines": 164,
+      "bytes": 12179,
+      "sha256": "548cac9a488de9d9969005e7bf8c5767e23f87348e75b23b2fd48abce23aefec"
     },
     {
       "path": "docs/superpowers/plans/2026-10-16-webapp-uiux-product-parity-master-plan-r217.md",
@@ -2911,6 +2935,18 @@
       "lines": 63,
       "bytes": 3273,
       "sha256": "a8780934d116e18e3bba3b7d46f6e69e40f9d5f3765b18c1c44aa3adac01df14"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
+      "lines": 336,
+      "bytes": 34297,
+      "sha256": "d840cc92a735f75110d95abcd42929c1de8a2bff7db8d4440a7deb480250df4a"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
+      "lines": 199,
+      "bytes": 16094,
+      "sha256": "cf9ae8676aa9d367fa78f582fc829db5f0627e7723f489076cf83b3f7ce7f362"
     },
     {
       "path": "docs/superpowers/specs/2026-10-16-r217-03-auth-accessibility.md",
@@ -3141,6 +3177,12 @@
       "sha256": "6f1c4ef78571543be330bdf7d11608cb204c034a3774c3933f1e3d54091ae119"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-17-landing-customer-natural-copy.md",
+      "lines": 116,
+      "bytes": 7342,
+      "sha256": "efc48d338c2f4ab7d899be4530016f3679b65b5d0b6f7c16ddc106bef591bc96"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
       "lines": 4036,
       "bytes": 320150,
@@ -3353,8 +3395,8 @@
     {
       "path": "static/portal/portal-i18n.js",
       "lines": 26919,
-      "bytes": 2892257,
-      "sha256": "633412997efa12444eabf42fc4d2ee984595a76d15efaff18b73f0b3575db09d"
+      "bytes": 2890910,
+      "sha256": "25fdd0a2501e3a928b60b51e52519d140045f3179a45465b819b46260296f4a1"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3597,6 +3639,12 @@
       "sha256": "fe434bfbbad60524f1474eb453dfae5fd56072eae0e1692095c7b959eca70c03"
     },
     {
+      "path": "tests/fixtures/landing-customer-natural-copy.json",
+      "lines": 478,
+      "bytes": 18750,
+      "sha256": "614df7a77772c500a6c7f77b15c41bdf7b58da959f84d4efd07a71069be3c79c"
+    },
+    {
       "path": "tests/fixtures/logout-locale-history.json",
       "lines": 19,
       "bytes": 1140,
@@ -3807,6 +3855,18 @@
       "sha256": "022867d6dc50996219bc37d4f34c93be73b23ea6a3bc6b2e79399c49ea3989aa"
     },
     {
+      "path": "tests/helpers/landing-customer-natural-historical.mjs",
+      "lines": 209,
+      "bytes": 10910,
+      "sha256": "4d7d402aaba174368ca9169d2c7ddb290fc9847c7dc84ebac802d66266909ef2"
+    },
+    {
+      "path": "tests/helpers/landing_customer_natural_historical.py",
+      "lines": 245,
+      "bytes": 11480,
+      "sha256": "efda850f343940fef3b9d3790694736ffc61ebfb2cbe9b630ac3223a170e65f1"
+    },
+    {
       "path": "tests/helpers/logout-locale-historical.mjs",
       "lines": 31,
       "bytes": 1836,
@@ -3841,6 +3901,18 @@
       "lines": 253,
       "bytes": 12006,
       "sha256": "184dd060f1adf1632b03caaab837837c1eb59a3f909ac70ce7001350c1b33bfe"
+    },
+    {
+      "path": "tests/helpers/step6-closure-historical.mjs",
+      "lines": 124,
+      "bytes": 5346,
+      "sha256": "099867a3863c6f7ac631bc01aad72b919dc3c7e9174986fd0c6672792be786e7"
+    },
+    {
+      "path": "tests/helpers/step6_closure_historical.py",
+      "lines": 143,
+      "bytes": 5884,
+      "sha256": "125104561a305076a6d26f7c37ba6955cc52c221cfd46f7301614f74fc05d4d5"
     },
     {
       "path": "tests/helpers/voice-flow-natural-guidance-historical.mjs",
@@ -4029,6 +4101,24 @@
       "sha256": "b7690eab4002b1c6ad29085f25a0943398aaf6744216f2e1b525616f21a179b5"
     },
     {
+      "path": "tests/landing-customer-natural-copy.test.mjs",
+      "lines": 281,
+      "bytes": 16740,
+      "sha256": "807ec5be601571b79f70f764b2d344bf3eca2ca629faa3015cc5accabb767847"
+    },
+    {
+      "path": "tests/landing-hero-emphasis-locale.test.mjs",
+      "lines": 161,
+      "bytes": 9477,
+      "sha256": "f6b8ea153915f8274d0f4faef67db0b757756e2c4d43ed9567331d251b346a2a"
+    },
+    {
+      "path": "tests/landing-workflow-plain-language.test.mjs",
+      "lines": 53,
+      "bytes": 5091,
+      "sha256": "2bcc79da4acbd303353c785f735164788d4c5df991b0e8e0189a89439f2b8adf"
+    },
+    {
       "path": "tests/legal-privacy-clarity-6b.test.mjs",
       "lines": 260,
       "bytes": 11936,
@@ -4173,6 +4263,12 @@
       "sha256": "c403c15a0417754cc1aa5393f3d97e5e71a07c27022c7daa8d708e4c4a997acc"
     },
     {
+      "path": "tests/test_landing_customer_natural_copy.py",
+      "lines": 273,
+      "bytes": 17446,
+      "sha256": "51fbf80930912fa0075c0893e06acbef6077dad458ed0c8e844c5e30fb089f7d"
+    },
+    {
       "path": "tests/test_logout_locale_historical.py",
       "lines": 59,
       "bytes": 2718,
@@ -4207,6 +4303,12 @@
       "lines": 306,
       "bytes": 22573,
       "sha256": "a864c3b7bc2fb35d1c3373b61bd2b74d7e0d2aa9162332866046b1dcc5c8cb04"
+    },
+    {
+      "path": "tests/test_step6_closure_historical.py",
+      "lines": 97,
+      "bytes": 5066,
+      "sha256": "7e21465ca2f50df79203ea8963ecc100d32910e1f61ac50ccc7539298cf7e317"
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
