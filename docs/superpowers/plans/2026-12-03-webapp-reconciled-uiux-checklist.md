@@ -2,6 +2,43 @@
 
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
+## Hiện hành 17/12/2026 — tiếp tục từ bản đã phát hành #899
+
+- [x] Đọc GitHub main trực tiếp: `41166e08aec971593246eb57baab662e437c28c2`;
+  PR #895–#899 đã merged, main CI `49853374256` và Web-only deploy
+  `49864385536` đều terminal SUCCESS. Không chạy lại pipeline cũ.
+- [x] Kiểm trình duyệt thật: login VI/EN/ZH; 390px không tràn ngang,
+  input 16px; công cụ nội dung → login → register → EN giữ đúng `next`.
+  Không đăng nhập, tạo tài khoản hoặc ghi production.
+- [x] Tái hiện câu chữ kỹ thuật trên trang giới thiệu; khóa spec
+  `2026-12-17-landing-customer-natural-copy.md`, 26 khóa × 3 locale.
+- [x] Exact transfer78giátrị trên nhánh riêng; ngoài delta raw-byte không
+  đổi. Node19/Python7 mục tiêu và Node109 phụ thuộc đạt; native public
+  local12tổhợp đúng locale/theme, không tràn ngang.
+- [x] Hai regression boundary helper đã sửa bởi Antigravity; trên mã
+  cuối target Node19, Node109 phụ thuộc và Python9 liên quan đều đạt.
+  Giữ163ca Python cũ theo phạm vi report, không gọi là full165mới.
+- [x] Tester nguồn gốc/prepush đã đạt, hai commit lên PR #900 draft.
+  CI50201469869 bị hủy do b1vượt45phút, Verify/Auth chưa chạy.
+- [x] Cùng spec bổ sung memoJShelper từ Antigravity4XHighR1, giữ
+  fixture/oldassertions/app/CIcommands; RED đúng trướchelper,
+  targetNode22/consumer109/Python9sauđạt, Rootdelta-review hoàn tất.
+- [ ] Metadata/provenance mới, newCI6/release/live còn mở. Chưa đưa
+  bản sửa lên web; không nhận microbenchmark là CIbudgetđãđạt.
+- [ ] Đối chiếu đầy đủ C01/C04/C07/C09/C12 và Motion: bốn blocker
+  phần cứng/phiên/cấu hình/idle không phải mọi acceptance còn thiếu.
+  Không thay 108 trạng thái/36 ảnh bằng 7 bước hoặc 11 action×3 locale
+  bằng 14 HTTP200.
+- [ ] Motion cuối: số `34ms` cũ là synthetic-hover/two-frame proxy,
+  không phải INP; cần phương pháp và ma trận/trace đúng yêu cầu gốc.
+
+Hàng đợi và giới hạn bằng chứng chi tiết:
+`docs/reports/webapp-live-followup-20261217.md`. Các mốc “pending” bên
+dưới giữ lịch sử; mốc này thay trạng thái release cũ, không xóa kết quả
+RED hoặc biến public smoke thành signed/product LIVE.
+`WHOLE_GOAL_COMPLETE=false`; giữ nguyên Bot/SubDub/engine/provider/
+wallet/PayOS/ENV/data ngoài phạm vi.
+
 ## Hiện hành 16/12/2026 — Step 6 Closure Continuation Round 2 (`C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1`)
 
 - [x] PR `#896` (`63f1a3a2`) đã merge, CI 6/6 + Main CI 6/6, Web VPS deploy `49778648597` (`active (running)`), parity `https://app.toanaas.vn` + Issue `#689` ghi nhận đầy đủ; audit live phát hiện thêm `.portal-auth-context-kicker` (`3.41/3.72 < 4.5`).

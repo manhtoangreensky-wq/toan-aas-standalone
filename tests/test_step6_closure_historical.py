@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from tests.helpers import step6_closure_historical as helper
+from tests.test_landing_customer_natural_copy import TestLandingCustomerNaturalCopyHistorical
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "step6-closure-history.json"

@@ -1,5 +1,37 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Mốc 17/12/2026 — bản phát hành #899 và nhánh sửa lời trang giới thiệu
+
+GitHub main được đọc trực tiếp tại `41166e08aec971593246eb57baab662e437c28c2`;
+main CI `49853374256` và Web deploy `49864385536` SUCCESS. Receipt
+Issue689/comment7780442625 là bằng chứng runtime cũ được giữ; lượt này
+không kiểm SSH lại. Trình duyệt thật xác nhận login VI/EN/ZH và giữ
+`next=/content-studio` qua login/register/đổi EN; chưa có phiên tài khoản.
+
+Nhánh `codex/webapp-live-followup-20261217` chỉ sửa78giátrị hiển thị
+trên trang giới thiệu,26khóa mỗi locale. Câu chữ chuyển sang hướng dẫn
+khách: sắp xếp ý tưởng/nội dung/dự án, xem tiến độ và giữ tệp riêng tư;
+không giải thích phiên xác thực, kiểm quyền, khóa dịch vụ hoặc URL đã ký.
+Không đổi chức năng, URL, handler, replay, auth/API hay khả năng xử lý.
+
+Ứng viên đã exact transfer, raw inverse khớp BASE; target Node19,
+Node109 phụ thuộc và Python9 liên quan đạt trên mã helper cuối.
+Native localhost12tổhợp VI/EN/ZH × sáng/tối ×390/1440 không tràn ngang,
+đúng nhãn/ngôn ngữ; chỉ dùng DB/secret giả QA. Chưa commit/push/deploy
+bản câu chữ mới; trạng thái production không được suy từ local PASS.
+Chi tiết: `docs/reports/webapp-live-followup-20261217.md`.
+
+Mốc tiếp18/12: PR #900 đã mở nhưng CI đầu b1vượt45phút; chưa merge/
+deploy. Bổ sung tối ưu giới hạn chi phí kiểm lịch sử bằng memoJShelper,
+không đổi hành vi khách hàng hoặc ứng dụng. Target22/consumer109/
+Python9đạt; cần CI mới đủ6nhóm và kiểm live riêng trước nhận đã giao.
+
+Hiệu chỉnh bằng chứng cũ: “INP34ms” bên dưới là synthetic-hover/two-frame
+proxy, không phải phép đo INP. `lowCount=0` chỉ thuộc tập màu/phần tử mà
+parser kiểm được, không phải full WCAG. C01/C04/C07/C09/C12/Motion vẫn
+cần crosswalk acceptance; không chỉ còn bốn blocker được liệt kê trước.
+Không đọc DB production để bổ sung số tài khoản/bản ghi trong đợt này.
+
 ## Hiện hành 15/12/2026 — Step 6 Closure (C05/C06-S2/WCAG Light-Dark/CJK & Motion 7a/7b) đã kiểm cục bộ
 
 Bản `codex/step6-closure-20261215` trên BASE `e03b9989` (PR `#894` đã giao C06 tốc độ) khóa trọn các phần giao diện/motion còn mở trong Batch 1 & Batch 2 mà không chạm Bot/SubDub/ví/PayOS/ENV/dữ liệu production:

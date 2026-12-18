@@ -1,5 +1,14 @@
 # MAP — TOAN AAS standalone WebApp
 
+## Mốc 17/12/2026 — follow-up từ main41166e08, chưa phát hành
+
+- Nhánh `codex/webapp-live-followup-20261217`: chỉ26landingkeys×3locale trong `portal-i18n.js` đổi lời khách hàng, không đổi kiến trúc/renderer/route/auth/backend/motion.
+- Helper JS/Py mới đảo hữu hạn78giátrị trong đúngLANDING_MESSAGES cho test lịch sử, giữ byte ngoài khối và các stage cũ; fixture/pin cũ không đổi.
+- Target Node19, Node109 phụ thuộc và Python9 liên quan đạt trên helper cuối; native public localhost12tổhợp VI/EN/ZH sáng/tối390/1440 đúng chữ/ngôn ngữ, không tràn ngang. Chưa push/deploy/LIVE bản sửa.
+- Review độc lập18/12 chấp nhận scoped prepush/CI,0blocking findings; AC06 vẫnPARTIAL, AC07release/live cònmở. Báo cáo `docs/reports/landing-customer-natural-copy-tester-20261218.md`.
+- PR900/CI50201469869:3presentationPASS,b1timeout45min,Verify/Authskip. Cùngspec bổsungmemoJShelper2exactsuccesspairs từAG4XHighR1;target22/consumer109/Python9PASS,khôngđổiapp/CIcommands. CầnnewCI6,khôngcoimicrobenchmarklàđãhếtCIbudget.
+- MainCI49853374256/Webdeploy49864385536 của #899 đã SUCCESS. Report17/12 hòa giảiC01–C14/Motion; số34ms cũ là hover/two-frame proxy, không phảiINP; không đóng goal.
+
 ## Hiện hành 16/12/2026 — Step 6 Closure Continuation Round 2 (`C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1`)
 
 - Nhánh `codex/step6-wcag-c01-h1-closure-20261216` trên BASE `63f1a3a2` (PR `#896` đã live; đối chiếu trực tiếp `https://app.toanaas.vn` phát hiện `.portal-auth-context-kicker` `3.41/3.72 < 4.5` và quét Chrome 31 tuyến Light/Dark phát hiện tương phản thấp trên `/login`, `/register`, `/password-recovery`, `/music`, `/music/upload`, `/video/product`, `/pricing`, `/wallet`, `/wallet/topup`, `/account*`, `/tools`, `/support` + `.portal-hero .portal-eyebrow` `#5eead4`).

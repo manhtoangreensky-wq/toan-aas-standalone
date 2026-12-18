@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { applyLandingCustomerNaturalHistorical } from "./landing-customer-natural-historical.mjs";
 
 export const STEP6_CLOSURE_FAILURE_PREFIX = "FAIL:";
 export const STEP6_CLOSURE_SCHEMA = "step6-closure-history.v1";
@@ -91,6 +92,7 @@ export function applyStep6ClosureHistorical(source, file) {
   if (typeof source !== "string" || typeof file !== "string") {
     throw new TypeError(`${STEP6_CLOSURE_FAILURE_PREFIX} source and file must be primitive strings`);
   }
+  source = applyLandingCustomerNaturalHistorical(source, file);
   if (!KNOWN_FILES.has(file) || source === "") return source;
   const records = loadCompiled()[file];
   const recordHits = records.map((rec) => findMatches(source, rec));

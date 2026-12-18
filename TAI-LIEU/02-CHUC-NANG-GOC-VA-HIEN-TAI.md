@@ -1,5 +1,28 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Đối chiếu 17/12/2026 — lời trang giới thiệu, không đổi chức năng
+
+| Nguồn yêu cầu được giữ | Hiện trạng ứng viên | Chưa được suy ra |
+|---|---|---|
+| Landing có VI/EN/ZH, định tuyến thật, theme/replay và CTA | Giữ đủ92landingkeys/locale và renderer/URL/handler; chỉ78giátrị thuộc26khóa thay lời hiển thị | Không nhận mọi dịch vụ xử lý đã sẵn sàng |
+| Chữ khách hàng tự nhiên, không lộ chi tiết triển khai | Bỏ mô tả phiên/kiểm quyền/provider-key/signed-URL ở đúng78giátrị; test physical source và complete-dictionary diff đạt | Không dịch nội dung khách hoặc đổi auth |
+| Ngôn ngữ/layout trên máy tính và điện thoại | 12lượt localhost VI/EN/ZH × sáng/tối ×390/1440 đúng locale/theme, không tràn ngang | Không phải signed production/Safari/screenreader/fullWCAG |
+| Bảo vệ các chức năng đã nghiệm thu | Exact app inverse vềBASE; helper đảo riêng LANDING_MESSAGES, giữ prefix/suffix và các historical stage khác | Không thay fixture/hash/assertion lịch sử để qua gate |
+
+Giữ disposition `INITIAL_FEATURE_DOC=NOT_FOUND` trong phạm vi tìm kiếm
+10tài liệu đã ghi ở mốc C06; đợt này không phát hiện tài liệu khởi tạo
+mới và không dựng lại danh sách gốc. Đối chiếu này dùng contract/feature
+đã có, không gọi tài liệu kế hoạch cũ là tài liệu khởi tạo.
+
+PR #895–#899 đã merged; main/deploy hiện hành xem report17/12.
+Các hàng pending bên dưới là lịch sử. “INP34ms” cũ là proxy; full motion
+và acceptance rộng còn mở. Bản lời giới thiệu78giátrị mới chưa phát hành.
+
+18/12: PR900CIđầu timeout45phút tại b1, không phát sinh thay đổi chức
+năng. Helper kiểm lịch sử được AG4XHigh đề xuất memo giới hạn2cặp
+thành công và ba test; giữ toàn bộ ứng dụng/fixture/assertion cũ.
+TargetNode22/consumer109/Python9đạt, chưa có CI/release/live mới.
+
 ## Đối chiếu hiện hành 16/12/2026 — Step 6 Closure Continuation Round 2 (`C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1`)
 
 | Hạng mục / Phạm vi | Hiện trạng nguồn nhánh `codex/step6-wcag-c01-h1-closure-20261216` đã đo cục bộ | Ranh giới & Blocker giữ nguyên |
