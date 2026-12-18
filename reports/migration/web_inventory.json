@@ -10700,6 +10700,7 @@
         "KIEM-THU/PHIEN-AUTH-TELEGRAM-FEEDBACK-LOCALE-20261130.md",
         "KIEM-THU/PHIEN-CUSTOMER-NATURAL-20261128.md",
         "KIEM-THU/PHIEN-DOCUMENT-TRANSLATION-COPY-20261129.md",
+        "KIEM-THU/PHIEN-RECOVERY-NATURAL-COPY-20261218.md",
         "KIEM-THU/PHIEN-SUBDUB-WALLET-READ-IDENTITY-20261202.md",
         "MAP.md",
         "README.md",
@@ -10729,10 +10730,9 @@
         "copyfast_frame_video_operations.py",
         "copyfast_free_prompt_gallery.py",
         "copyfast_governance.py",
-        "copyfast_growth_review.py",
-        "copyfast_guide_center.py"
+        "copyfast_growth_review.py"
       ],
-      "occurrences": 2567,
+      "occurrences": 2582,
       "provider": "Telegram"
     }
   ],
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 911,
-  "source_files_scanned": 911,
-  "source_fingerprint_sha256": "7b83a4f68dd5f098d5c68d57e2259ba323c70aeab7d9dc0bbae93d92fba4ac44",
+  "source_files_discovered": 914,
+  "source_files_scanned": 914,
+  "source_fingerprint_sha256": "3b34551be5ee77be3183afe528ff763411bacd8a47d2f9880cfa33da3eb06570",
   "source_root": "repository-root",
   "ui_path_references": [
     {

@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-18T02:41:19Z",
-  "local_files_refresh_scope": "LANDING-CUSTOMER-NATURAL-COPY AC-HISTORY-PERFORMANCE R1: refreshed bounded memo/test/docs LF metadata; all historical/remote fields preserved.",
+  "local_files_refreshed_at": "2026-12-18T07:46:36.357Z",
+  "local_files_refresh_scope": "RECOVERY-NATURAL-COPY finalize: portable LF metadata for 362 paths; recovery source/tester/provenance session only; all historical snapshots preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 2975,
-      "bytes": 306268,
-      "sha256": "86c5a23696ab9104296c74b682042bc6bc9c096ca012c90ccf9cb79b56710c7d"
+      "lines": 2988,
+      "bytes": 307490,
+      "sha256": "402962c09a869ab688aa0669ca49e32731990cf16752b3e3a4212e162ca6aff7"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2631,6 +2631,12 @@
       "sha256": "6ac1e5e1d165e788e1139b984ec12a55daab5e44d75bcd4947cd64a3656f9c1b"
     },
     {
+      "path": "KIEM-THU/PHIEN-RECOVERY-NATURAL-COPY-20261218.md",
+      "lines": 33,
+      "bytes": 3180,
+      "sha256": "775406858f7f6b7b9b6ed533537a51467dbe3a915b60d749efe0a8d656e743db"
+    },
+    {
       "path": "KIEM-THU/PHIEN-VOICE-FLOW-NATURAL-20261202.md",
       "lines": 69,
       "bytes": 4683,
@@ -2692,15 +2698,15 @@
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5892,
-      "bytes": 443205,
-      "sha256": "aad6bf35d7d8e49ccf60f61b5135b8bef490277d207672878b45cfb6cae44052"
+      "lines": 5900,
+      "bytes": 444451,
+      "sha256": "badb38798a672ce471e6d6ee4887c2a0e64eef7fd25997cafd33ba7074d8b218"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4518,
-      "bytes": 398512,
-      "sha256": "92da0286e9d762be875564c8567527b0c12b2efabec0bed8f68d8ee8b364ec06"
+      "lines": 4529,
+      "bytes": 399758,
+      "sha256": "891f9e0fe35365f52ca98ff2fa18946e229427394a1d58f9d537d2ce3ed192bb"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2755,6 +2761,18 @@
       "lines": 94,
       "bytes": 5236,
       "sha256": "963e23e6763c286e0e121b1fc190c5dfb8fd66aa463579f8aaa4accf1f7341e2"
+    },
+    {
+      "path": "docs/reports/recovery-natural-copy-prepush-20261218.md",
+      "lines": 63,
+      "bytes": 5911,
+      "sha256": "5f4c9dfd3461d8aa15fac36463c563a4789bb1f1e08b031f02d94c52f4fcc5a1"
+    },
+    {
+      "path": "docs/reports/recovery-natural-copy-tester-20261218.md",
+      "lines": 72,
+      "bytes": 5397,
+      "sha256": "ec71c86d089d9b2305a6d0b66d15438e73e65bc4b6b6c873a075223199bc3f42"
     },
     {
       "path": "docs/reports/voice-flow-natural-guidance-prepush-20261202.md",
@@ -2938,9 +2956,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 341,
-      "bytes": 34659,
-      "sha256": "dc1f5dd7d07c1765ce5a5b3874bf70c6b4c2547ed2586d4dd8259e1a7fb7d22b"
+      "lines": 355,
+      "bytes": 36205,
+      "sha256": "ad1fb78871079b9dbe5dbb277601a4b7d443020fbcbe800456bdde1f678eb3fa"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3189,6 +3207,12 @@
       "sha256": "7c65a5e2988db57c2334d64e1b455db38bebff1adcf19a767999d708a8998ddf"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-18-recovery-natural-copy.md",
+      "lines": 52,
+      "bytes": 5219,
+      "sha256": "573ba5b7925b7233622303f6e1bef27cf31e33c7d132e7cf0ab47303f9acff8b"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
       "lines": 4036,
       "bytes": 320150,
@@ -3400,9 +3424,9 @@
     },
     {
       "path": "static/portal/portal-i18n.js",
-      "lines": 26919,
-      "bytes": 2890910,
-      "sha256": "25fdd0a2501e3a928b60b51e52519d140045f3179a45465b819b46260296f4a1"
+      "lines": 26925,
+      "bytes": 2891379,
+      "sha256": "9ae7b436d42a05d4514e7f0d0df474d7da15e6f7b6706fb0560c4676ccc60e96"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3413,8 +3437,8 @@
     {
       "path": "static/portal/portal.js",
       "lines": 44342,
-      "bytes": 4620602,
-      "sha256": "7dfdb35d3454470799d6ed447c34287c141b4563f0d81ecec886ee7ebb09a4b9"
+      "bytes": 4620844,
+      "sha256": "3b0fb181867bf42ec87daac154fc3683bed6b08143fd0f0a2cefc91b1ba6cc2b"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3663,6 +3687,12 @@
       "sha256": "9726482724e3c2a48c5439f3d29b0af2ab588f6d9c59af14fa4760d53bd683fe"
     },
     {
+      "path": "tests/fixtures/recovery-natural-copy-source.json",
+      "lines": 90,
+      "bytes": 8375,
+      "sha256": "2b61dd7ce4d267742ec3dc6a8f8ce4edd4cffc5485aefa6ec35155614531ee0e"
+    },
+    {
       "path": "tests/fixtures/voice-flow-natural-guidance-history.json",
       "lines": 441,
       "bytes": 33214,
@@ -3909,16 +3939,28 @@
       "sha256": "184dd060f1adf1632b03caaab837837c1eb59a3f909ac70ce7001350c1b33bfe"
     },
     {
+      "path": "tests/helpers/recovery-natural-historical.mjs",
+      "lines": 230,
+      "bytes": 10696,
+      "sha256": "4e2a28b84fdd2a1737f4abdac02df1448a23fb96477d5587fd7dc394001c5abe"
+    },
+    {
+      "path": "tests/helpers/recovery_natural_historical.py",
+      "lines": 238,
+      "bytes": 11503,
+      "sha256": "d9098fcd69960704512812b5f0d9d0d949f63a60b1cd84af72aecd70717b1aae"
+    },
+    {
       "path": "tests/helpers/step6-closure-historical.mjs",
-      "lines": 124,
-      "bytes": 5346,
-      "sha256": "099867a3863c6f7ac631bc01aad72b919dc3c7e9174986fd0c6672792be786e7"
+      "lines": 126,
+      "bytes": 5489,
+      "sha256": "22bff29039754a59745c5154a725cf287441090c582ab1bc46f5dd8611347ea5"
     },
     {
       "path": "tests/helpers/step6_closure_historical.py",
-      "lines": 143,
-      "bytes": 5884,
-      "sha256": "125104561a305076a6d26f7c37ba6955cc52c221cfd46f7301614f74fc05d4d5"
+      "lines": 145,
+      "bytes": 6022,
+      "sha256": "9c16e60a6e5f13786138c6a75c5b43ea168dc81f24287241ba83eb51929ee6ac"
     },
     {
       "path": "tests/helpers/voice-flow-natural-guidance-historical.mjs",
@@ -4108,9 +4150,9 @@
     },
     {
       "path": "tests/landing-customer-natural-copy.test.mjs",
-      "lines": 282,
-      "bytes": 16803,
-      "sha256": "2743376d27cdb0bf9bee8f121a18be894750ca59a8c67c9deea2f07f47be2422"
+      "lines": 287,
+      "bytes": 17047,
+      "sha256": "69ee7aaca487a0540f846272f0ff66858447afa89c27b722541e619d64366026"
     },
     {
       "path": "tests/landing-customer-natural-history-pressure.test.mjs",
@@ -4120,9 +4162,9 @@
     },
     {
       "path": "tests/landing-hero-emphasis-locale.test.mjs",
-      "lines": 161,
-      "bytes": 9477,
-      "sha256": "f6b8ea153915f8274d0f4faef67db0b757756e2c4d43ed9567331d251b346a2a"
+      "lines": 162,
+      "bytes": 9520,
+      "sha256": "2e60461ccdfedce9de55f8e4ab1cb15c5712b0d2159dc17702a13bbf7b9ad021"
     },
     {
       "path": "tests/landing-workflow-plain-language.test.mjs",
@@ -4203,6 +4245,12 @@
       "sha256": "e95dabcf16fb7bbcee349e7ff7c0249b120b46ea1adae41f8cf3e441bbafca85"
     },
     {
+      "path": "tests/recovery-natural-copy.test.mjs",
+      "lines": 300,
+      "bytes": 25231,
+      "sha256": "8a2425df40402025290994ace7d660f025889c9d893731a3ed82394cb2eb4c04"
+    },
+    {
       "path": "tests/test_account_center_locale_contracts.py",
       "lines": 239,
       "bytes": 7832,
@@ -4276,9 +4324,9 @@
     },
     {
       "path": "tests/test_landing_customer_natural_copy.py",
-      "lines": 273,
-      "bytes": 17446,
-      "sha256": "51fbf80930912fa0075c0893e06acbef6077dad458ed0c8e844c5e30fb089f7d"
+      "lines": 278,
+      "bytes": 17709,
+      "sha256": "055964cf7c32f97dc93e078f01164767b2e831de6833d81ef8e519e126409781"
     },
     {
       "path": "tests/test_logout_locale_historical.py",
@@ -4305,6 +4353,12 @@
       "sha256": "7c7775f8b4b12bd17c49f3680fdb51e26ceeb5f1be99f936073696abcc5c1c8b"
     },
     {
+      "path": "tests/test_recovery_natural_history.py",
+      "lines": 199,
+      "bytes": 13931,
+      "sha256": "ed483cf886ec3eb484ab97b07d0ac5ab1aeb86c3615b8cde2297e4c1218b59be"
+    },
+    {
       "path": "tests/test_shared_select_historical_static.py",
       "lines": 59,
       "bytes": 2813,
@@ -4318,9 +4372,9 @@
     },
     {
       "path": "tests/test_step6_closure_historical.py",
-      "lines": 97,
-      "bytes": 5066,
-      "sha256": "7e21465ca2f50df79203ea8963ecc100d32910e1f61ac50ccc7539298cf7e317"
+      "lines": 103,
+      "bytes": 5475,
+      "sha256": "f1853bdeef851d1e20dd60572b245fa551f297f1778aa80a053c2ba69a4f6f16"
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
@@ -7325,5 +7379,145 @@
     "provider_calls": 0,
     "wallet_mutations": 0,
     "production_data_writes": 0
+  },
+  "latest_recovery_natural_copy_session": {
+    "id": "RECOVERY-NATURAL-COPY",
+    "project_id": "RECOVERY-NATURAL-COPY-TESTER-20261218",
+    "base_sha": "bd2cddbd9c02577a63a77140c3992cf935c6e9c2",
+    "source_checkpoint": "ea50b5331016cc4f1229234c3279af898c49a3ed",
+    "source_tree": "5a490fda5af6c025910b1cc617a27e0cf66a1e44",
+    "branch": "codex/recovery-natural-copy-20261218",
+    "tracker_issue": 689,
+    "tracker_comment": 7809959498,
+    "manifest": "KIEM-THU/PHIEN-RECOVERY-NATURAL-COPY-20261218.md",
+    "spec": "docs/superpowers/specs/2026-12-18-recovery-natural-copy.md",
+    "prepush_report": "docs/reports/recovery-natural-copy-prepush-20261218.md",
+    "tester_report": "docs/reports/recovery-natural-copy-tester-20261218.md",
+    "status": "PREPUSH_SOURCE_READY_CI_PENDING",
+    "push_gate": "READY",
+    "case_ids": [
+      "RN-COPY",
+      "RN-GUARDS",
+      "RN-HISTORY",
+      "RN-BASELINE",
+      "RN-BROWSER",
+      "RN-DELIVERY"
+    ],
+    "application_files": 2,
+    "application_records": 13,
+    "locale_values": 15,
+    "application_pins": {
+      "static/portal/portal-i18n.js": {
+        "lf_sha256": "9ae7b436d42a05d4514e7f0d0df474d7da15e6f7b6706fb0560c4676ccc60e96",
+        "bytes": 2891379
+      },
+      "static/portal/portal.js": {
+        "lf_sha256": "3b0fb181867bf42ec87daac154fc3683bed6b08143fd0f0a2cefc91b1ba6cc2b",
+        "bytes": 4620844
+      }
+    },
+    "application_author": "ANTIGRAVITY",
+    "root_functional_repairs": 0,
+    "root_mechanical_formatting": "10 empty lines removed and missing final LF canonicalized; nonblank identity",
+    "historical_input_files": 8,
+    "historical_input_records": 16,
+    "old_pins_assertions_fixtures_held": true,
+    "independent_source_review": {
+      "status": "ACCEPTABLE_SOURCE_FOR_PREPUSH_CI",
+      "findings": 0,
+      "verification": "NOT_RUN_BY_TESTER",
+      "result_sha256": "251e45dce18a8c260abb7cadc9f85b86a8a82fbee31dd8f4b42667c92cd25b28"
+    },
+    "root_terminal_evidence": {
+      "red": {
+        "node": "26P/3F of29",
+        "python": "9P/1F of10",
+        "application_writes": 0
+      },
+      "postcopy": {
+        "node": "28P/1F of29",
+        "python": "9P/1F of10",
+        "all_new_node_pass": 7,
+        "all_new_python_pass": 3
+      },
+      "focused_old_input_rerun": {
+        "node": "1P/0F",
+        "python": "1P/0F",
+        "source_unchanged": true
+      },
+      "retention": "Held28Node/9Py plus focused1/1; NOT fresh29/29 or10/10",
+      "consumers": {
+        "node": "153P/0F",
+        "python": "93P/0F",
+        "source_unchanged": true
+      },
+      "public_auth_static": {
+        "base": "5P/1F",
+        "candidate": "5P/1F",
+        "same_id_and_cause": true,
+        "new_failures": 0,
+        "failure": "missing notice.defaultProfileTitle"
+      }
+    },
+    "metadata_files_measured": 362,
+    "browser_after_change": "NOT_TESTED",
+    "pr": null,
+    "ci": null,
+    "deploy": "NO",
+    "live_pass": "NOT_TESTED",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "final_head_verifier_required": true,
+    "final_head_policy": "Exact final metadata commit SHA recorded externally in receipt/PR/Issue; source_checkpoint is the audited ancestor with identical eligible source.",
+    "provenance": {
+      "status": "VERIFIED_SOURCE_CHECKPOINT",
+      "expected_sha": "ea50b5331016cc4f1229234c3279af898c49a3ed",
+      "recorded_audit_sha": "ea50b5331016cc4f1229234c3279af898c49a3ed",
+      "recorded_revision_relation": "ancestor",
+      "source_fingerprint_sha256": "3b34551be5ee77be3183afe528ff763411bacd8a47d2f9880cfa33da3eb06570"
+    },
+    "metadata_unit": {
+      "task": "RECOVERY-NATURAL-COPY",
+      "commandExit": 1,
+      "tests": 33,
+      "pass": 32,
+      "fail": 1,
+      "skipped": 0,
+      "unexpectedFailures": 0,
+      "platformEquivalentFailures": 1,
+      "disposition": "WINDOWS_MODE_SEMANTICS_REPRODUCED_IN_SOURCE_INDEPENDENT_QA_TEMP_FILE",
+      "unchangedBaseWitnesses": [
+        {
+          "file": "scripts/tester_case_sync.py",
+          "sameAsBase": true,
+          "lfSha256": "7f621362e137ee6d2db3518da0ca8ad84c8e368c792b25faec8d6450a42f43c6"
+        },
+        {
+          "file": "tests/test_p0_05d_tester_workspace.py",
+          "sameAsBase": true,
+          "lfSha256": "33edaabf3c31e006f72638e0eb6f38473fb68572b8716b3e10f36d6b4e764b46"
+        }
+      ],
+      "empirical": {
+        "platform": "win32",
+        "os_name": "nt",
+        "requested_mode": "0o600",
+        "effective_mode": "0o666",
+        "matches_request": false,
+        "temp_file_cleaned": true,
+        "tests": 33,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test": "test_owner_authorized_write_uses_private_temp_file_and_cleans_it"
+      },
+      "baselineTestRerun": "NOT_RUN; test and sync source exact BASE, independent temp chmod reproduces same mode mismatch",
+      "testSkipOrPermissionWorkaroundAdded": false,
+      "productionPermissionsChanged": false,
+      "requiredNextEvidence": "Ubuntu PR/main CI must pass the unchanged mode assertion; do not claim local whole-module PASS.",
+      "finishedAt": "2026-12-18T07:44:07.288Z"
+    }
   }
 }
