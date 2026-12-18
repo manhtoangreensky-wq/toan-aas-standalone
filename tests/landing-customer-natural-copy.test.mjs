@@ -19,6 +19,7 @@ import {
   validateLandingNaturalFixture,
 } from "./helpers/landing-customer-natural-historical.mjs";
 import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
+import "./landing-customer-natural-history-pressure.test.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixturePath = path.join(root, "tests", "fixtures", "landing-customer-natural-copy.json");

@@ -12,7 +12,8 @@ Phiên riêng `PHIEN-LANDING-CUSTOMER-NATURAL-COPY-20261217.md`.
 | LNC-02 | nặng | Chỉ78dòng ứng dụng đổi; ngoài delta raw-byte giữ; renderer/auth/route/API/motion không đổi | Exact proposal transfer + raw inverse, gitdiff scope; chờ prepush seal |
 | LNC-03 | nặng | Helper đảo đúng khối LANDING_MESSAGES, reject owned mutation/duplicate/partial/locale/EOL; giữ foreign bytes/historical stages | JS/Py target; hai regression6b/i18n trước2FAIL→sau2PASS, không sửa test cũ |
 | LNC-04 | vừa | Locale/theme/nhãn đúng và không tràn ngang390/1440; replay còn hoạt động | Native public localhost12tổhợp; click replay ZH/tối/1440; không signedLIVE |
-| LNC-05 | nặng | CI/main/merge/Webdeploy/runtime/LIVE được chứng minh riêng | OPEN; chưa push/merge/deploy bản78giátrị |
+| LNC-05 | nặng | CI/main/merge/Webdeploy/runtime/LIVE được chứng minh riêng | PR900CIđầu50201469869 b1timeout45phút; chưamerge/deploy; cầnnewCI6 |
+| LNC-PERF | nặng | MemoJShelper giới hạn2exactsuccesspairs; fixturevalidate trướchit, negative/foreignbytes không suy yếu | AG4XHighR1/Rootdelta-review; RED2/3→targetNode22/consumer109/Python9đạt; chưaCIbudgetproof |
 | EVIDENCE-TRUTH-17 | nặng | Không đóng108/36 bằng7bước,11×3UI bằng14HTTP200, fullWCAG bằnglowCount0, INP bằnghoverproxy | Report17/12 + checklist C01–C14/Motion; whole goal vẫn mở |
 
 ## Step 6 Closure Continuation Round 2 — `C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1` (16/12/2026)

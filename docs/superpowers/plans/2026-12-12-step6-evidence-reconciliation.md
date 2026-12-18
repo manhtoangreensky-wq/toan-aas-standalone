@@ -14,7 +14,12 @@ không dispatch lại hoặc chạy lại suite chỉ để nối ngữ cảnh.
 Trang giới thiệu vẫn còn implementation prose: spec
 `LANDING-CUSTOMER-NATURAL-COPY` đã exact transfer78giátrị; targetNode19,
 Node109phụ thuộc/Python9liên quan và nativepubliclocal12tổhợp đạt.
-Tester/prepush/CI/release còn mở; không suy local thành production.
+ReviewTester/prepush gốc đã đạt; PR900CIđầu bị hủy do b1vượt45phút.
+Phụ lục18/12 cùngspec: memoJShelper giới hạn2cặp thành công do
+Antigravity4XHighR1, không đổi app/oldassertions/CIcommands;
+targetNode22/consumer109/Python9đạt và Rootdelta-review đã đọc.
+Metadata/provenance mới/newCI6/release còn mở, không suy local
+hoặc microbenchmark thành production/CIbudgetPASS.
 
 Xem `docs/reports/webapp-live-followup-20261217.md` cho ma trận C01–C14
 và Motion đã hòa giải. Các test endpoint/layout/font-stack/proxy timing

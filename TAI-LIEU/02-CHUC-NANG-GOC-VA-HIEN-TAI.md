@@ -18,6 +18,11 @@ PR #895–#899 đã merged; main/deploy hiện hành xem report17/12.
 Các hàng pending bên dưới là lịch sử. “INP34ms” cũ là proxy; full motion
 và acceptance rộng còn mở. Bản lời giới thiệu78giátrị mới chưa phát hành.
 
+18/12: PR900CIđầu timeout45phút tại b1, không phát sinh thay đổi chức
+năng. Helper kiểm lịch sử được AG4XHigh đề xuất memo giới hạn2cặp
+thành công và ba test; giữ toàn bộ ứng dụng/fixture/assertion cũ.
+TargetNode22/consumer109/Python9đạt, chưa có CI/release/live mới.
+
 ## Đối chiếu hiện hành 16/12/2026 — Step 6 Closure Continuation Round 2 (`C09` WCAG 31 tuyến Light/Dark, `.portal-eyebrow`, `C01` & `C06-H1`)
 
 | Hạng mục / Phạm vi | Hiện trạng nguồn nhánh `codex/step6-wcag-c01-h1-closure-20261216` đã đo cục bộ | Ranh giới & Blocker giữ nguyên |

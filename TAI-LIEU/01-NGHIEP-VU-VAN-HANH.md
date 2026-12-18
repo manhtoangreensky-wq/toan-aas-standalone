@@ -21,6 +21,11 @@ Native localhost12tổhợp VI/EN/ZH × sáng/tối ×390/1440 không tràn ngan
 bản câu chữ mới; trạng thái production không được suy từ local PASS.
 Chi tiết: `docs/reports/webapp-live-followup-20261217.md`.
 
+Mốc tiếp18/12: PR #900 đã mở nhưng CI đầu b1vượt45phút; chưa merge/
+deploy. Bổ sung tối ưu giới hạn chi phí kiểm lịch sử bằng memoJShelper,
+không đổi hành vi khách hàng hoặc ứng dụng. Target22/consumer109/
+Python9đạt; cần CI mới đủ6nhóm và kiểm live riêng trước nhận đã giao.
+
 Hiệu chỉnh bằng chứng cũ: “INP34ms” bên dưới là synthetic-hover/two-frame
 proxy, không phải phép đo INP. `lowCount=0` chỉ thuộc tập màu/phần tử mà
 parser kiểm được, không phải full WCAG. C01/C04/C07/C09/C12/Motion vẫn

@@ -18,8 +18,13 @@
 - [x] Hai regression boundary helper đã sửa bởi Antigravity; trên mã
   cuối target Node19, Node109 phụ thuộc và Python9 liên quan đều đạt.
   Giữ163ca Python cũ theo phạm vi report, không gọi là full165mới.
-- [ ] Tester/prepush metadata/provenance/CI/release/live còn mở.
-  Chưa đưa bản sửa lên web; không đổi fixture/hash/test cũ để qua cổng.
+- [x] Tester nguồn gốc/prepush đã đạt, hai commit lên PR #900 draft.
+  CI50201469869 bị hủy do b1vượt45phút, Verify/Auth chưa chạy.
+- [x] Cùng spec bổ sung memoJShelper từ Antigravity4XHighR1, giữ
+  fixture/oldassertions/app/CIcommands; RED đúng trướchelper,
+  targetNode22/consumer109/Python9sauđạt, Rootdelta-review hoàn tất.
+- [ ] Metadata/provenance mới, newCI6/release/live còn mở. Chưa đưa
+  bản sửa lên web; không nhận microbenchmark là CIbudgetđãđạt.
 - [ ] Đối chiếu đầy đủ C01/C04/C07/C09/C12 và Motion: bốn blocker
   phần cứng/phiên/cấu hình/idle không phải mọi acceptance còn thiếu.
   Không thay 108 trạng thái/36 ảnh bằng 7 bước hoặc 11 action×3 locale

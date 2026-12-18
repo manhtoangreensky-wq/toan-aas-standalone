@@ -115,6 +115,31 @@ provenance và commit candidate được chốt riêng trước push.
 
 ## Hòa giải acceptance, không thu hẹp tiêu chuẩn
 
+### Phụ lục phát hành 18/12 — PR #900, CI đầu vượt thời gian
+
+Đã push source `e6f12c2f` và provenance `6c17c740`, mở PR #900 draft.
+Run `50201469869`: a1/a2/b2SUCCESS, b1 vượt45phút và bị hủy,
+Verify/AuthSKIPPED. Không có phát hành mới và không gọi hủy là lỗi
+assertion của ứng dụng. Giữ nguyên workflow/bốn shard/172lệnh/45phút.
+
+Cùng spec bổ sung AC-HISTORY-PERFORMANCE, phiếu Antigravity4XHigh R1:
+JS helper giữ tối đa hai cặp exactsource/kếtquả thành công nhưng vẫn
+đọc/validatefixture trước mọi lookup; thêm ba ca pressure/negative và
+một import. Source ứng dụng/fixture/Python/oldassertions giữ nguyên.
+Root exact-transfer theo RED→GREEN, không tự sửa logic.
+
+Mã sau memo: targetNode22/22, consumerNode109/109, Python9/9đạt.
+Diagnostic current10lần từ465.0648ms→2.8872ms; legacy10lần từ
+408.7922ms→49.2086ms. Đây không là bằng chứng CI45phút đã sửa.
+Nguyên bài Image trên BASE và candidate cùng chạm180giây diagnostic,
+chưa có assertionoutput, nên đối chiếu đóINDETERMINATE.
+
+Root đã đọc delta/helper/ba test, kiểm cache và giữ boundary/tamper
+fail-closed; review độc lập trước vẫn đúng phạm vi gốc, không giả nó
+đã review memo mới. Chi tiết:
+`docs/superpowers/specs/2026-12-18-landing-history-performance-amendment.md`.
+Metadata/provenance/newCI6 rồi main/deploy/runtime/live vẫn là gate riêng.
+
 | ID | Phần được giữ | Phần còn cần chứng minh |
 |---|---|---|
 | C01 | Guard upload và hướng dẫn Clone đã có bằng chứng theo scope | 108 trạng thái/36 ảnh gốc; không thay bằng phép đếm 7 bước |

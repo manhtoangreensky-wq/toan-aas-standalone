@@ -5,7 +5,7 @@
 TESTER_PROJECT_ID=`LNC-20261217`
 TESTER_PROJECT_STATUS=`SCOPED_REVIEW_ACCEPTED_PREPUSH_CI_PENDING`
 BASE_SHA=`41166e08aec971593246eb57baab662e437c28c2`
-HEAD_SHA=`BASE_WITH_SCOPED_UNCOMMITTED_DIFF`
+HEAD_SHA=`6c17c740a880d39544c0b0c2f383926be0b4b1e3_WITH_SCOPED_UNCOMMITTED_PERFORMANCE_DIFF`
 APPLICATION_LF_SHA256=`25fdd0a2501e3a928b60b51e52519d140045f3179a45465b819b46260296f4a1`
 
 Nguồn case duy nhất: `DANH-SACH-CASE.md`, mục LNC-01..05.
@@ -59,3 +59,15 @@ lặp kiểm thử; target19 do Root báo, không nhận Tester đã tự đọc
 AC05 mới đạt phần review cục bộ, còn CI. AC06 giữ PARTIAL/unchecked:
 12 trạng thái public và một lần replay không chứng minh mọi liên kết
 hoặc đủ12 tương tác replay. AC07 còn mở đến phát hành và kiểm live.
+
+## Delta sau PRCI timeout
+
+PR #900 đã mở; PRCI50201469869 bị hủy do b1vượt45phút, không là
+application assertionFAIL. Cùng spec thêm AC-HISTORY-PERFORMANCE,
+AntigravityR1 trả ba tệp test/helper; Root exact-transfer và kiểm delta.
+Ứng dụng78giátrị/native/review nguồn gốc giữ theo hash không đổi.
+Memo chỉ lưu hai cặp exactsource/cùng compiledfixture, fixture vẫn
+đọc/validate trước hit, lỗi khôngcache. Thêm test trước cho RED2/3,
+sau helper targetNode22/22,consumer109/109,Python9/9đạt.
+Root review delta độc lập với Builder; không gán review Tester cũ cho
+memo mới. Chưa có CI mới đạt, chưa merge/deploy/live.

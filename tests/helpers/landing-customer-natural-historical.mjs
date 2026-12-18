@@ -21,6 +21,11 @@ const hasLineBoundary = (text, start, len) =>
   (start + len === text.length || text[start + len] === "\n" || text[start + len] === "\r");
 let cachedRaw = null;
 let cachedCompiled = null;
+let recentSuccesses = [];
+function rememberSuccess(compiled, source, result) {
+  const kept = recentSuccesses.filter((entry) => entry.compiled === compiled && entry.source !== source);
+  recentSuccesses = [{ compiled, source, result }, ...kept].slice(0, 2);
+}
 function countOccurrences(haystack, needle) {
   let count = 0;
   let pos = 0;
@@ -164,8 +169,21 @@ export function applyLandingCustomerNaturalHistorical(source, file) {
   }
   if (file !== LANDING_NATURAL_TARGET_FILE || source === "") return source;
   const compiled = loadCompiled();
+  for (let i = 0; i < recentSuccesses.length; i += 1) {
+    const entry = recentSuccesses[i];
+    if (entry.compiled === compiled && entry.source === source) {
+      if (i !== 0) {
+        recentSuccesses.splice(i, 1);
+        recentSuccesses.unshift(entry);
+      }
+      return entry.result;
+    }
+  }
   const hasSignal = compiled.signals.some((sig) => source.includes(sig));
-  if (!hasSignal) return source;
+  if (!hasSignal) {
+    rememberSuccess(compiled, source, source);
+    return source;
+  }
   const { blockStart, blockEnd } = findOwnedBlockBounds(source);
   const prefix = source.slice(0, blockStart);
   const blockText = source.slice(blockStart, blockEnd);
@@ -205,5 +223,7 @@ export function applyLandingCustomerNaturalHistorical(source, file) {
   }
   if (compiled.signals.some((sig) => outBlockLf.includes(sig))) throw fail("residual owned signal after inversion");
   const outBlock = blockEol === "\r\n" ? outBlockLf.replace(/\n/g, "\r\n") : outBlockLf;
-  return prefix + outBlock + suffix;
+  const result = prefix + outBlock + suffix;
+  rememberSuccess(compiled, source, result);
+  return result;
 }
