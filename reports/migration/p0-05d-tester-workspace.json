@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-19T03:26:56.252Z",
-  "local_files_refresh_scope": "Public caption19Dec: mechanical portableLF metadata refresh380paths; oldcasecatalogue/historicalfieldsheld.",
+  "local_files_refreshed_at": "2026-12-19T09:14:41.264Z",
+  "local_files_refresh_scope": "C02 single-label19Dec: mechanical portableLF refresh390paths; historical metadata/cases preserved.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 3018,
-      "bytes": 309087,
-      "sha256": "15b6684d731e1b0a25a5210e55cb14d18d23f0479abae0a05c8678cf561d6dc7"
+      "lines": 3034,
+      "bytes": 310316,
+      "sha256": "a0fe035b1d207b42b24fcddefd581a534af3389156513825a9a767210255aa89"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2698,21 +2698,21 @@
     },
     {
       "path": "MAP.md",
-      "lines": 141,
-      "bytes": 16586,
-      "sha256": "5b98ea57ca3bd91dc4b1284b66601edad935fc7836967bb9e6961729c06d1de7"
+      "lines": 147,
+      "bytes": 17516,
+      "sha256": "60e9750dfa9a28395f27b68b6316112947885e7418a66dfc77ef442fae6f7ea0"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5918,
-      "bytes": 445734,
-      "sha256": "ba646b0b8716edd90c515334d096aae9e8df5b5eb53ae94c34efaf1314825b6d"
+      "lines": 5926,
+      "bytes": 446831,
+      "sha256": "3f7a24524d0ab0d0d83f8a340f5c0811e80628de0d7ee7756b920ba9f42e679a"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4557,
-      "bytes": 401995,
-      "sha256": "8afb15736576c3bba312fc81f449ca6963927c7d84000a1a1f1fb0fd1293a2f2"
+      "lines": 4570,
+      "bytes": 403363,
+      "sha256": "c6a2c0be54ba08834fd9b75c5c8a836d63a07a563f8448fe2eda509e773c1aaa"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2821,6 +2821,24 @@
       "lines": 205,
       "bytes": 12334,
       "sha256": "a981f0a526470d15c1a59512214435aabc9cb31caa6777c2fc07135eafa4fdc2"
+    },
+    {
+      "path": "docs/reports/voice-studio-default-single-label-native-20261219.json",
+      "lines": 231,
+      "bytes": 6470,
+      "sha256": "9bd62469611b616364b4b0af14cf3aaabd05f5c6832335605a9e8b0ccc9f04d8"
+    },
+    {
+      "path": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
+      "lines": 83,
+      "bytes": 4865,
+      "sha256": "c3d4fcde93e3310b759dc7708f725084f2ad99163149aeb28686b5ffb9c2f5ae"
+    },
+    {
+      "path": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
+      "lines": 29,
+      "bytes": 1656,
+      "sha256": "cd1c5fe0f02b73b0e21fc436ff921fcbaa43cca1a9aeeb65c3499aabba2ad98f"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -2986,9 +3004,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 385,
-      "bytes": 38262,
-      "sha256": "f9d1f0fe47df962bb9ce658702db6e95667e05fa3f7c1bd734b45d404639879a"
+      "lines": 401,
+      "bytes": 39712,
+      "sha256": "a0f80279d8c92ac6a4297a48ce909ee50d186791ab02366379acda1db01823fc"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3255,6 +3273,18 @@
       "sha256": "260f53a285cb5726929757812b79164730f137bc81c7b231872daddc7edade6b"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
+      "lines": 99,
+      "bytes": 5503,
+      "sha256": "14ecea0db30ee7b3566e9564325ed82dd40fc07baa2fab4027ad6b75e93ef3b4"
+    },
+    {
+      "path": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
+      "lines": 41,
+      "bytes": 2519,
+      "sha256": "521e9e2b20047538fcb58e05f42c5e497e3c9bdc521a090460dea9ea033f54d0"
+    },
+    {
       "path": "docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md",
       "lines": 31,
       "bytes": 1856,
@@ -3484,9 +3514,9 @@
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 44342,
-      "bytes": 4620853,
-      "sha256": "fd7c3cb0e2c316d7a72db066027a1c0a8552bd70efd8aa07e42decd2c2febfd3"
+      "lines": 44344,
+      "bytes": 4621030,
+      "sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -4018,15 +4048,15 @@
     },
     {
       "path": "tests/helpers/recovery-natural-historical.mjs",
-      "lines": 232,
-      "bytes": 10846,
-      "sha256": "1959500190de5f4c106273bc1e6e941dd4f59b7f4ca5cfe97ebfbee4c3e19e23"
+      "lines": 234,
+      "bytes": 11015,
+      "sha256": "6791a8ce17798bb750046a2259c076baf2b37a3d5d49e49018654b40a4a31807"
     },
     {
       "path": "tests/helpers/recovery_natural_historical.py",
-      "lines": 241,
-      "bytes": 11651,
-      "sha256": "796f7d204e8a7c041429b1d0b5cbc0337b65bcb5a3fb06db62d711b7436aed7e"
+      "lines": 243,
+      "bytes": 11819,
+      "sha256": "5f9733e5a84f02de9ca445ec0e9143b08d05a449b000bfe0b25c800b35a58fd1"
     },
     {
       "path": "tests/helpers/step6-closure-historical.mjs",
@@ -4107,6 +4137,18 @@
       "sha256": "d6de7960e4afe9118d4ff32a5bcc72f833c18a0ed2bc91c190b74d26189eb82f"
     },
     {
+      "path": "tests/helpers/voice-studio-default-label-historical.mjs",
+      "lines": 149,
+      "bytes": 5927,
+      "sha256": "123e12cf685b0bd6a807b1f093a3d00d5cbc1b359d6c50a03092c7555ad388df"
+    },
+    {
+      "path": "tests/helpers/voice-studio-default-single-label-subject.mjs",
+      "lines": 137,
+      "bytes": 6398,
+      "sha256": "bfa6aa94d377d117c6c8bb79bfa90892c65006c71c861818adaf9ac5189eb9b4"
+    },
+    {
       "path": "tests/helpers/voice-upload-selection-historical.mjs",
       "lines": 209,
       "bytes": 11820,
@@ -4147,6 +4189,12 @@
       "lines": 196,
       "bytes": 10531,
       "sha256": "7967aefb99f978e8679801b153a97ebea6f36bc173517c6a3888d75263410db1"
+    },
+    {
+      "path": "tests/helpers/voice_studio_default_label_historical.py",
+      "lines": 149,
+      "bytes": 6223,
+      "sha256": "54ebe36182f2cf38f428e6750e56c64a08283f1789423b1fa90577a739579a29"
     },
     {
       "path": "tests/helpers/voice_upload_selection_historical.py",
@@ -4240,9 +4288,9 @@
     },
     {
       "path": "tests/landing-hero-emphasis-locale.test.mjs",
-      "lines": 164,
-      "bytes": 9626,
-      "sha256": "f8fd7df1148e14150725658ddac93fc8b525b5422bd075a3b78f5e01163774df"
+      "lines": 165,
+      "bytes": 9681,
+      "sha256": "e444e8d67051ec1f962011ebe85d515a37217900b7ca68c5b0338fe1add28f94"
     },
     {
       "path": "tests/landing-workflow-plain-language.test.mjs",
@@ -4306,9 +4354,9 @@
     },
     {
       "path": "tests/public-auth-caption-consistency.test.mjs",
-      "lines": 310,
-      "bytes": 20081,
-      "sha256": "848ee994e18670705297ec61842d2c1ba443d3b93a3ec52a3a336230f9b02eee"
+      "lines": 311,
+      "bytes": 20238,
+      "sha256": "bf00fd07c059f6f7a9aba57f99779fa6708d73b4701adca130ff1ed7b7a2ae82"
     },
     {
       "path": "tests/public-auth-natural-copy.test.mjs",
@@ -4336,9 +4384,9 @@
     },
     {
       "path": "tests/recovery-natural-copy.test.mjs",
-      "lines": 301,
-      "bytes": 25423,
-      "sha256": "4239a6fe217e8fc7bdcb9bbb71ddcdfbef8c59c7387865c509a2c56ce36714c1"
+      "lines": 302,
+      "bytes": 25588,
+      "sha256": "ef1d7063a184d2d3f1ec315569e5804080ed7a03effaa1e9842f2d05b02724f7"
     },
     {
       "path": "tests/test_account_center_locale_contracts.py",
@@ -4432,9 +4480,9 @@
     },
     {
       "path": "tests/test_public_auth_caption_consistency.py",
-      "lines": 267,
-      "bytes": 14355,
-      "sha256": "88088f98df9121ef82a1b7a999ea6b5c657ddda4ab8a6c71d2e3e45b2cfcac91"
+      "lines": 273,
+      "bytes": 14552,
+      "sha256": "7029da57ace5c0945991257fc17fec7423875d1c7f35e9320ce9313c57068ed2"
     },
     {
       "path": "tests/test_public_auth_natural_historical.py",
@@ -4462,9 +4510,9 @@
     },
     {
       "path": "tests/test_recovery_natural_history.py",
-      "lines": 206,
-      "bytes": 14208,
-      "sha256": "cd835bef664bcd2a36bcae0bf0738c20b7539b89ba290f1f7c35fb2ee27160bc"
+      "lines": 210,
+      "bytes": 14423,
+      "sha256": "c922694837d8d7b798782a85590f83784fabda973a0c6821c476c49eedc72c17"
     },
     {
       "path": "tests/test_shared_select_historical_static.py",
@@ -4480,9 +4528,9 @@
     },
     {
       "path": "tests/test_step6_closure_historical.py",
-      "lines": 109,
-      "bytes": 5872,
-      "sha256": "bc8fe4e02a953b6ecaf0e40a0f450edd56ae663eb8d3aa480d61fac31dc01e9f"
+      "lines": 110,
+      "bytes": 5963,
+      "sha256": "ce1a697f62fa80740bb2383470ae821bde03bdca464c2f3e913e49af09ca9245"
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
@@ -4525,6 +4573,12 @@
       "lines": 204,
       "bytes": 9149,
       "sha256": "087466585ed0695da5db951cae6ef92a23dc7e092ef08c45890061060e92df17"
+    },
+    {
+      "path": "tests/test_voice_studio_default_single_label.py",
+      "lines": 266,
+      "bytes": 14696,
+      "sha256": "1784af820e6d11551ba4c155b5d13a12daf394abf176579dbc151fa0935fe4d7"
     },
     {
       "path": "tests/test_voice_upload_selection_historical.py",
@@ -4675,6 +4729,12 @@
       "lines": 117,
       "bytes": 8144,
       "sha256": "a7f4f53c5e455059692170c557445583a10adcdbc1fcde1bd713cc98680b1c05"
+    },
+    {
+      "path": "tests/voice-studio-default-single-label.test.mjs",
+      "lines": 313,
+      "bytes": 20285,
+      "sha256": "123db0a2a2aaf36de9de212cb06036b530b0097e98d26b0c299e6aa73979a785"
     },
     {
       "path": "tests/voice-studio-logout-currentness.test.mjs",
@@ -7766,6 +7826,161 @@
       "fullMetadataModuleRerun": false,
       "permissionWorkaroundOrSkipAdded": false
     }
+  },
+  "latest_voice_studio_default_single_label_session": {
+    "id": "C02-SINGLE-DEFAULT-LABEL-20261219",
+    "project_id": "C02-TESTER-20261219-R1",
+    "base_sha": "382155fba311069f344975661cc7b73627f70578",
+    "application_checkpoint": "c38731b23334c56aa7e5c2ad975e07b0310fb92f",
+    "source_checkpoint": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+    "source_tree": "974c1fb2ebfe709c8630c37b61b1c3403f9f1807",
+    "branch": "codex/voice-default-single-label-20261219",
+    "tracker_issue": 689,
+    "tracker_comment": 7809959498,
+    "manifest": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
+    "spec": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
+    "prepush_report": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
+    "tester_report": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
+    "native_receipt": "docs/reports/voice-studio-default-single-label-native-20261219.json",
+    "application_author": "ANTIGRAVITY_HELIUM_XHIGH",
+    "model": "gemini-helium-xhigh",
+    "effort": "xhigh",
+    "application_files": 1,
+    "application_records": 3,
+    "application_pin": {
+      "file": "static/portal/portal.js",
+      "lf_sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+      "bytes": 4621030
+    },
+    "root_functional_repairs": 0,
+    "source_test_files": 14,
+    "reporting_files": 10,
+    "generated_metadata_files": 3,
+    "size_ac_failures": 1,
+    "size_ac_resolved": true,
+    "legacy_raw_input_ac_handoffs": 1,
+    "root_missing_consumer_scope": true,
+    "old_assertions_pins_fixtures_held": true,
+    "tests": {
+      "red": {
+        "node": "1P4F",
+        "python": "2P1F"
+      },
+      "green": {
+        "node": 5,
+        "python": 3
+      },
+      "consumers": {
+        "baseline_node": 59,
+        "baseline_python": 31,
+        "initial_branch_node": "58P1F",
+        "initial_branch_python": "29P2F",
+        "initial_python_failures_same_imported_raw_case": true,
+        "final_node": 59,
+        "final_python": 31,
+        "deselected": 3,
+        "new_failures": 0
+      },
+      "focused_raw": {
+        "node": 1,
+        "python": 1
+      },
+      "syntax": "8JS/6PyAST PASS",
+      "full_pytest_pass_claimed": false,
+      "ci_entry": [
+        {
+          "id": "ci-node-entry",
+          "exit": 0,
+          "summary": [
+            "# Subtest: vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 20 - vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 21 - vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 27 - vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 28 - vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 38 - en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 39 - en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 45 - en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 46 - en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 56 - zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 57 - zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 63 - zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+            "# Subtest: zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "ok 64 - zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+            "# tests 398",
+            "# pass 398",
+            "# fail 0",
+            "# duration_ms 128542.2619"
+          ]
+        },
+        {
+          "id": "ci-python-collector",
+          "exit": 0,
+          "summary": [
+            "19 passed in 18.24s\r"
+          ]
+        }
+      ]
+    },
+    "native": {
+      "states": 32,
+      "control_observations": 832,
+      "observations_are_tests": false,
+      "local_synthetic_only": true,
+      "one_label_all_states": true,
+      "duplicate_ids": 0,
+      "horizontal_overflow": 0,
+      "captured_warnings_errors": 0,
+      "vi_create_detail_click_tab_space": true,
+      "full_c02_pass": false,
+      "exact701": "OBSERVER_GAP",
+      "screenshots_inline": 2,
+      "screenshots_exported": 0,
+      "host_stopped": true,
+      "browser_closed_viewport_reset": true
+    },
+    "independent_review": {
+      "reviewer": "INTERNAL_CODEX_READ_ONLY",
+      "blocking": 0,
+      "important": 0,
+      "minor": 0,
+      "helium_dispatch": "DENIED_BEFORE_EXECUTION_NO_TRANSMISSION",
+      "verification": "ROOT_TERMINAL_AND_NATIVE_SEPARATE"
+    },
+    "push_gate": "READY",
+    "source_status": "PREPUSH_READY_CI_PENDING",
+    "deploy": "NO",
+    "live_pass": "NOT_TESTED_FOR_CANDIDATE",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "final_head_verifier_required": true,
+    "final_head_policy": "Final metadata HEAD bound externally; source checkpoint is audited ancestor.",
+    "metadata_files_measured": 390,
+    "provenance": {
+      "status": "VERIFIED_SOURCE_CHECKPOINT",
+      "expected_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+      "recorded_audit_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+      "recorded_revision_relation": "ancestor",
+      "source_fingerprint_sha256": "2170704fd1dcb504a28dfed2c70bf2d01cd0f17240038dc30e1b8e28db9be852"
+    },
+    "metadata_checks": [
+      {
+        "id": "portable390-and-original48case-semantics",
+        "exit": 0,
+        "summary": "...                                                                      [100%]\r\n3 passed in 1.65s"
+      }
+    ]
   },
   "latest_public_auth_caption_session": {
     "id": "PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219",
