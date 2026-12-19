@@ -7948,7 +7948,7 @@
         {
           "id": "actual-ci-node-entry",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--test",
             "--test-reporter=tap",
             "tests/account-product-emphasis.test.mjs",
@@ -7974,7 +7974,7 @@
         {
           "id": "python-collector",
           "command": [
-            "D:/TOANAAS/TOAN_AAS_WEB_APP/GitHub/.venv/Scripts/python.exe",
+            "python",
             "-B",
             "-m",
             "pytest",
@@ -8694,7 +8694,7 @@
         {
           "id": "shared-voice-form-node",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--test",
             "--test-reporter=tap",
             "tests/voice-studio-validation-locale.test.mjs",
@@ -8724,7 +8724,7 @@
         {
           "id": "same-consumers-node",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--test",
             "--test-reporter=tap",
             "tests/public-auth-caption-consistency.test.mjs",
@@ -8754,7 +8754,7 @@
         {
           "id": "actual-ci-node-entry",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--test",
             "--test-reporter=tap",
             "tests/account-product-emphasis.test.mjs",
@@ -8780,7 +8780,7 @@
         {
           "id": "python-collector",
           "command": [
-            "D:/TOANAAS/TOAN_AAS_WEB_APP/GitHub/.venv/Scripts/python.exe",
+            "python",
             "-B",
             "-m",
             "pytest",
@@ -8808,7 +8808,7 @@
         {
           "id": "syntax-0",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--check",
             "tests/helpers/voice-studio-default-label-historical.mjs"
           ],
@@ -8825,7 +8825,7 @@
         {
           "id": "syntax-1",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--check",
             "tests/voice-studio-default-label-pressure.test.mjs"
           ],
@@ -8842,7 +8842,7 @@
         {
           "id": "syntax-2",
           "command": [
-            "C:\\Program Files\\nodejs\\node.exe",
+            "node",
             "--check",
             "tests/voice-studio-default-single-label.test.mjs"
           ],
@@ -8888,7 +8888,7 @@
     "metadata_checks": [
       {
         "command": [
-          "D:/TOANAAS/TOAN_AAS_WEB_APP/GitHub/.venv/Scripts/python.exe",
+          "python",
           "-B",
           "-m",
           "pytest",

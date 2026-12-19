@@ -1,5 +1,14 @@
 # C02 nhãn hồ sơ ưu tiên — hồ sơ trước phát hành, 19/12/2026
 
+## C02 R8 — điều chỉnh báo cáo ngày 19/12/2026
+
+CI50487129241 tại76316664: bốn presentationPASS; VerifyWeb criticalcontracts253P1F/67.75s/maxfail1; AuthQASKIP. Lỗi duy nhất đã thấy là đường dẫn executable Windows tuyệt đối trong JSON báo cáo do Root sao chép, không phải Helium app/helper fail. Mọi thất bại/log cũ được giữ; không rerun đến xanh, không nhận artifact/merge/deploy.
+
+Root chỉ đổi10command[0] hiện hành thành node/python, giữ tham số/kết quả/thời gian/lịch sử/48case/392metadata và toàn app/tests. ExactfailedtestRED1F2.20s -> GREEN cùng3metadata gates:4P0F3.08s. R6/R7 nguồn đã đạt được giữ nguyên, không chạy lại cho context; cùngperformanceACfail1/secondhandoffPASS, không vòng3Helium/Rootfunctionalrepair. Prepush chỉ mở sau finalprovenance/newHEADseal, rồi SAMEPR904/newCI6/artifacts/main/Web/runtime/scopedLIVE.
+
+Yêu cầu mới testlive toàn bộ đang mở: public7surfaces mới kiểm một phần, signed cần Owner đăng nhập cùngtab; không suy loginredirect làfunctionPASS. Đã thấy mấtlangZH khi điLegal vàanchorworkflow bịfixedheaderche; pháp lý chưa có nội dung chính thức. Không gộp publicaudit thànhwholeLIVE. Provider/wallet/productionwrites0;motion7a->7bCUỐI.
+
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.
