@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-19T12:21:18.115Z",
-  "local_files_refresh_scope": "C02 R6/R7: portableLF392; one new pressure test, original48case semantics/risk/history held.",
+  "local_files_refreshed_at": "2026-12-19T13:38:37.924Z",
+  "local_files_refresh_scope": "C02 R8: portable392files refreshed after exact10 command executable display corrections; original48cases/history held.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2830,15 +2830,15 @@
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
-      "lines": 107,
-      "bytes": 9502,
-      "sha256": "b7933723aafd4295a8d21a5c1792833ffa64896dbdd89167cfda48b874c630ce"
+      "lines": 116,
+      "bytes": 10845,
+      "sha256": "3d059e3efc2abf7a0118b591e5b34f8ceaca313146e94e4bcc058c5eea4ab3f2"
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
-      "lines": 82,
-      "bytes": 7424,
-      "sha256": "01cf1a18641269759ded6c8ae145659ea846fee6390de21ec9c836081c697c89"
+      "lines": 91,
+      "bytes": 8767,
+      "sha256": "a553aa7ae8c4b79d8750782bcb8b57bb7b6f3e812da150a718dad87a17af2bf4"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3280,9 +3280,9 @@
     },
     {
       "path": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
-      "lines": 65,
-      "bytes": 6989,
-      "sha256": "5f9b44daf76f1eec0deb7a1c828a9c91d5145df3b3c06562b3a75ac9f1d484ab"
+      "lines": 74,
+      "bytes": 8332,
+      "sha256": "0c378204122362b69b7bb1ed2537b3c9d15f0926323b2ca1d034696087fc0dc2"
     },
     {
       "path": "docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md",
@@ -7844,8 +7844,8 @@
     "project_id": "C02-TESTER-20261219-R1",
     "base_sha": "382155fba311069f344975661cc7b73627f70578",
     "application_checkpoint": "d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97",
-    "source_checkpoint": "8c3dd42b0e30572fa015251e5595cf77e7e599a1",
-    "source_tree": "f3acb441972c04c05fa9c05efe155a24f63db41d",
+    "source_checkpoint": "d8578265ff5fc03c6b2ae48c1cc8066b0c902cff",
+    "source_tree": "6f7df45f2e815391abc6b5aa0b7197641e396caa",
     "branch": "codex/voice-default-single-label-20261219",
     "tracker_issue": 689,
     "tracker_comment": 7809959498,
@@ -8040,7 +8040,7 @@
       "verification": "Root actual terminal/native bridge separate"
     },
     "push_gate": "READY",
-    "source_status": "PREPUSH_READY_NEW_HEAD_CI_PENDING",
+    "source_status": "R8_PORTABLE_REPORT_NEW_HEAD_CI_PENDING",
     "deploy": "NO",
     "live_pass": "NOT_TESTED_FOR_CANDIDATE",
     "whole_goal_complete": false,
@@ -8880,10 +8880,10 @@
     },
     "provenance": {
       "status": "VERIFIED_FRESH_SOURCE_CHECKPOINT",
-      "expected_sha": "8c3dd42b0e30572fa015251e5595cf77e7e599a1",
-      "recorded_audit_sha": "8c3dd42b0e30572fa015251e5595cf77e7e599a1",
+      "expected_sha": "d8578265ff5fc03c6b2ae48c1cc8066b0c902cff",
+      "recorded_audit_sha": "d8578265ff5fc03c6b2ae48c1cc8066b0c902cff",
       "recorded_revision_relation": "ancestor",
-      "source_fingerprint_sha256": "ecc97b735a2e640e92955610b49976690f5a2efdba6d1e7de54d5025c4decfef"
+      "source_fingerprint_sha256": "601dd82a1532f1042b6a2d54e4329e6b0d3c89ecbcfa0a9abb486e50463708a3"
     },
     "metadata_checks": [
       {
@@ -8899,14 +8899,45 @@
           "no:cacheprovider",
           "--tb=short",
           "-q",
+          "tests/test_migration_audit.py::test_current_migration_evidence_records_frozen_baseline_and_historical_bridge",
           "tests/test_p0_05d_tester_workspace.py::test_readiness_json_has_explicit_truth_and_file_metadata",
           "tests/test_p0_05d_tester_workspace.py::test_source_has_exact_sequential_48_cases",
           "tests/test_p0_05d_tester_workspace.py::test_original_case_semantics_and_risk_are_preserved"
         ],
         "exit": 0,
-        "summary": "...                                                                      [100%]\r\n3 passed in 0.57s"
+        "summary": "R8 exact guard plus3metadata gates4PASS3.08s; original terminal receipt retained"
       }
-    ]
+    ],
+    "reporting_portability_correction": {
+      "origin": "ROOT_REPORTING_ERROR_NOT_HELIUM_FAILURE",
+      "previousCi": 50487129241,
+      "previousHead": "76316664fc0d799dcf539c21b9f92061d6d762e6",
+      "presentationJobs": 4,
+      "verifyCritical": {
+        "pass": 253,
+        "fail": 1,
+        "seconds": 67.75,
+        "maxfail": 1
+      },
+      "authQa": "SKIPPED",
+      "exactLeafChanges": 10,
+      "red": {
+        "pass": 0,
+        "fail": 1,
+        "seconds": 2.2
+      },
+      "green": {
+        "pass": 4,
+        "fail": 0,
+        "seconds": 3.08
+      },
+      "oldFailureReceiptsRetained": true,
+      "noTestAssertionChanges": true,
+      "noApplicationChanges": true,
+      "metadataFiles": 392,
+      "heliumAcCounterUnchanged": "R6fail1/R7secondPASS",
+      "newHeadCiRequired": true
+    }
   },
   "latest_public_auth_caption_session": {
     "id": "PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219",
