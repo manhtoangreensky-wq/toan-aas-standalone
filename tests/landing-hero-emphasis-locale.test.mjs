@@ -4,6 +4,7 @@ import './landing-customer-natural-copy.test.mjs';
 import './recovery-natural-copy.test.mjs';
 import './public-auth-caption-consistency.test.mjs';
 import './public-auth-placeholder-history.test.mjs';
+import './voice-studio-default-single-label.test.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";

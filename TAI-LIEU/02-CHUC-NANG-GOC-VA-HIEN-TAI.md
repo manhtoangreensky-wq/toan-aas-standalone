@@ -1,5 +1,49 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Hiện hành C02 R6/R7 — 19/12/2026
+
+Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.
+
+Helium Extra R6 thêm memo riêng tối đa hai cặp file/source/result đầy đủ vào helper lịch sử JS, chỉ nhớ inversion đã qua mọi kiểm tra; primitive type guard trước tra cứu, no-op/foreign/error không ghi/đẩy/đổi thứ tự cache. Literal/validator/Python/app/fixtures/172lệnh CI/timeout/shards giữ nguyên. R6 RED0P5F (100lần2180.79ms) →4P1F; R7 sửa riêng phép kiểm quoted-array, cuối target10P0F. Root sửa chức năng0.
+
+Lượt kiểm tra gộp thực tế: shared79Node/66645.7993ms, cùngconsumer59Node/12678.8893ms, entry403Node/124622.6511ms, Pythoncollector19/17.74s, baJSsyntax đều exit0. Entry403=398cũ+5bài mới; các nhóm chồng nhau, không cộng thành coverage. Rà soát nội bộ Codex0finding/0edits/0suites, không gọi là Heliumreview. Áp lực100warm<500ms chỉ chứng minh helper cục bộ, không chứng minh cảCI hết45phút.
+
+Phạm vi29tệp=16source/test+10docs+3metadata; chỉ một test mới làm danh sách portable391→392. Native32states/832observations giữ ởc387/2707 qua HTMLbridge, không đo native mới. FullC01–C14/signed/Admin/hardware/exact701/PWAfalse/24hidle/G3trace/motion7a→7bCUỐI còn mở. Chỉ phát hành khi metadata/provenance đúng HEAD và PRCI6/artifact/mainCI6/Webdeploy/runtime/scopedLIVE đủ bằng chứng.
+
+Đối chiếu: chức năng hồ sơ ưu tiên vẫn một nhãn và cùng payload; điều kiện required/hybrid vẫn BASE; phần thêm chỉ giảm lặp trong kiểm thử lịch sử. INITIAL_FEATURE_DOC=NOT_FOUND kế thừa phạm vi tìm10nguồn đã lưu; không bịa chức năng gốc hoặc coi cache test là tính năng mới cho khách.
+
+## Hiện hành C02 R4/R5 — 19/12/2026
+
+Ứng viên cục bộ mới d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97; PR904 vẫn draft, CI50469965869 tại1f053925 FAILED ở6ca oldlane (cùng6ca lặp4shards, không24ca). Không retry/merge/deploy; mốc27file/2707pin/prepushREADY phía dưới là lịch sử checkpoint cũ, không trạng thái phát hành hiện tại.
+
+HeliumExtra sửa đúng2guard để cờ một nhãn chỉ áp dụng checkbox không bắt buộc, không bị controltextarea/select ưu tiên; solecaller thực không đổi. Finalportal01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9/4621142B. FiniteJS/Pyinverse chặn postimage nằm sau comment/string hoặc thêm chữ cùngdòng; oldlane chỉ2import/readseams, mọioldpins/assertions/fixtures giữ. R5 bỏ mandatoryfeatureGit1f khỏi3testfiles, dựng snapshot2707/4621030 từ stablemainBASE382 +3literalpublicđộclập, khônginverseoracle.
+
+R4 targetRED3P2FNode/2P1FPy->GREEN5Node/3Py; sharedgroup79Node/50Py, cùngconsumers59Node/31Py+3deselected đạt. R5 process-localGitguardchỉchoBASE382: trướcNode2P3F/Py3setupERROR->sauNode5/Py3 đạt; finalCIentry398Node/collector19Py và syntax đạt (không cộngthànhcoverage mới). R4shared/consumers giữ trênbyteskhôngđổi, khônggọi freshwholepytestPASS. Rootfunctionalrepair0.
+
+FreshHeliumTester1important4minor2evidencegaps retained; R4 đóng required/hybrid/biêndòng/unusedimport; internalreview thêm1important Gitdurability, R5 đãđóng,0unresolvedsourcefinding. Review nội bộkhônggiảlàHelium. Cumulative28paths=15source/test+10docs+3Webmetadata. Native32states/832observations giữ tạic387/2707, finaloptionalHTML==actualGit1f ởR4 và==stableliteralv1 ởR5; khôngphảilầnnative32state mới. FullC01–C14/signed/Admin/hardware/exact701/PWAfalse/24hidle/G3trace/motion7a->7bLAST giữOPEN.
+
+| Điều kiện chức năng giữ | Bản cuối | Bằng chứng |
+|---|---|---|
+| Hồ sơ ưu tiên optional | Một nhãn đầyđủ, solecallerkhôngđổi |finalraw5Node/3Py+HTMLbridge|
+| Checkbox bắtbuộc/hybrid |ToànHTML trởvềBASE,giữdấu/help|R4fullBASEnegatives|
+| Ngônngữ/nộidungkhách |3locale label, nộidungkháchkhôngdịch|heldnative32states+sameoptionalHTML|
+| Kiểmthử sau squash |Chỉcần stablemainBASE382,giữv1pin|process-localGitguardGREEN|
+
+INITIAL_FEATURE_DOC=NOT_FOUND kếthừa bounded10-source search đãghi; khôngtìm mới toànrepo/tựbịa featurelist. Khôngthêm/xóa chức năng ngoài nhãn.
+
+## C02 — đối chiếu nhãn hồ sơ ưu tiên, 19/12/2026
+
+PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+| Chức năng hiện hữu | Bản sửa đã đo | Giữ nguyên/giới hạn |
+|---|---|---|
+| Tạo/sửa hồ sơ có lựa chọn ưu tiên | Một nhãn đầy đủ, chỉis_default opt-in | id/name/value/checked/disabled/help/action/payload giữ |
+| VI/EN/ZH riêng nội dung khách | Nhãn theo ngôn ngữ tài khoản; native32states | Nội dung mẫuVI vẫn giữ trongEN/ZH; khôngdịch dữ liệu khách |
+| Kiểm thử nguồn và lịch sử | BASE+3literaloracle độc lập; finiteinverse; oldpins giữ | Không đổi assertions/fixtures hoặc coi832observations là832tests |
+| Bàn phím/bấm nhãn | False->true, Tab đến tags rõ,Space vềfalse | NativeVI đãđo; không hardware/fullWCAG/signedLIVEclaim |
+
+INITIAL_FEATURE_DOC=NOT_FOUND kế thừa bounded10-source search đã ghi tại mục1/2 bên dưới. Không tìm lại toànrepo/tự tạo featurelist gốc. Chỉ đối chiếu chức năng hiện hữu; không thêm audio/engine/provider. Fullgoal còn mở.
+
 ## Hiện hành 19/12/2026 — nhãn truy cập công khai, ứng viên cục bộ
 
 PR902 đã MERGE/DEPLOY/scopedLIVE tại main94a52616 theo receipt giữ; các dòng “chưa phát hành”18/12 phía dưới là lịch sử, không chạy lại pipeline để viết đoạn này.

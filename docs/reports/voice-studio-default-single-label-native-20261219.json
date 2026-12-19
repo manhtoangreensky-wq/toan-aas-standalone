@@ -1,0 +1,257 @@
+{
+  "spec": "C02-SINGLE-DEFAULT-LABEL-20261219",
+  "head": "c38731b23334c56aa7e5c2ad975e07b0310fb92f",
+  "evidenceKind": "ACTUAL_CUA_LOCAL_SYNTHETIC_RUNTIME",
+  "sourceAppSha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+  "renderStates": 32,
+  "controlObservations": 832,
+  "observationsAreUniqueTests": false,
+  "groups": [
+    {
+      "locale": "vi",
+      "htmlLang": "vi",
+      "form": "detail",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "requestedAndInnerWidths": [
+        320,
+        390,
+        700,
+        1440
+      ],
+      "states": 8,
+      "formsPerState": 4,
+      "controlsPerState": 38,
+      "singleNativeLabel": "Ưu tiên hồ sơ này trong phòng thu"
+    },
+    {
+      "locale": "vi",
+      "htmlLang": "vi",
+      "form": "create",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "requestedAndInnerWidths": [
+        320,
+        390,
+        700,
+        1440
+      ],
+      "states": 8,
+      "formsPerState": 2,
+      "controlsPerState": 14,
+      "singleNativeLabel": "Ưu tiên hồ sơ này trong phòng thu"
+    },
+    {
+      "locale": "en",
+      "htmlLang": "en",
+      "form": "create",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "requestedAndInnerWidths": [
+        390,
+        1440
+      ],
+      "states": 4,
+      "formsPerState": 2,
+      "controlsPerState": 14,
+      "singleNativeLabel": "Prefer this profile in Voice Studio"
+    },
+    {
+      "locale": "en",
+      "htmlLang": "en",
+      "form": "detail",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "requestedAndInnerWidths": [
+        390,
+        1440
+      ],
+      "states": 4,
+      "formsPerState": 4,
+      "controlsPerState": 38,
+      "singleNativeLabel": "Prefer this profile in Voice Studio"
+    },
+    {
+      "locale": "zh",
+      "htmlLang": "zh-CN",
+      "form": "create",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "requestedAndInnerWidths": [
+        390,
+        1440
+      ],
+      "states": 4,
+      "formsPerState": 2,
+      "controlsPerState": 14,
+      "singleNativeLabel": "在语音工作室优先使用此档案"
+    },
+    {
+      "locale": "zh",
+      "htmlLang": "zh-CN",
+      "form": "detail",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "requestedAndInnerWidths": [
+        390,
+        1440
+      ],
+      "states": 4,
+      "formsPerState": 4,
+      "controlsPerState": 38,
+      "singleNativeLabel": "在语音工作室优先使用此档案"
+    }
+  ],
+  "allStates": {
+    "nativeLabelCount": 1,
+    "ariaLabel": null,
+    "ariaLabelledBy": null,
+    "value": "true",
+    "checked": false,
+    "disabled": false,
+    "helpIdPreserved": true,
+    "labelRectPositive": true,
+    "duplicateIds": 0,
+    "horizontalOverflow": 0,
+    "requestedThemeMatchedObservedThemeButton": true,
+    "siblingLabelSignaturesEqualWithinLocaleForm": true,
+    "nonCheckboxFonts": {
+      "atOrBelow700": "16px",
+      "at1440": "15px"
+    },
+    "layoutWidthNote": "At inner/client390, actual layout width390.3999938964844 was retained; no claim every physical width is integer."
+  },
+  "interactions": [
+    {
+      "form": "detail",
+      "locale": "vi",
+      "theme": "light",
+      "innerWidth": 700,
+      "beforeChecked": false,
+      "labelClickChecked": true,
+      "labelClickFocusedCheckbox": true,
+      "nextTabName": "tags",
+      "nextTabFocusVisible": true,
+      "nextTabInViewport": true,
+      "nextTabOutline": "2.4px solid rgb(3, 105, 161)",
+      "spaceRestoredChecked": false,
+      "finalFocusVisible": true
+    },
+    {
+      "form": "create",
+      "locale": "vi",
+      "theme": "light",
+      "innerWidth": 1440,
+      "beforeChecked": false,
+      "labelClickChecked": true,
+      "labelClickFocusedCheckbox": true,
+      "nextTabName": "tags",
+      "nextTabFocusVisible": true,
+      "nextTabInViewport": true,
+      "spaceRestoredChecked": false,
+      "finalFocusVisible": true
+    },
+    {
+      "form": "detail",
+      "locale": "vi",
+      "theme": "dark",
+      "innerWidth": 390,
+      "labelClickThenSpace": true,
+      "finalChecked": false,
+      "finalLabelCount": 1
+    }
+  ],
+  "actualAX": {
+    "viDetail": "checkbox \"Ưu tiên hồ sơ này trong phòng thu\"",
+    "viCreate": "checkbox \"Ưu tiên hồ sơ này trong phòng thu\"",
+    "zhDetail": "checkbox \"在语音工作室优先使用此档案\"",
+    "englishLimit": "Native DOM labels measured; a separate English AX snapshot was not captured."
+  },
+  "warningsErrorsCaptured": [],
+  "screenshots": {
+    "inlineCount": 2,
+    "states": [
+      "vi/detail/light/700 focus",
+      "vi/detail/dark/390 focus"
+    ],
+    "exported": false
+  },
+  "localChanges": {
+    "syntheticAccountOnly": true,
+    "browserNormalLogin": true,
+    "languageSavedViaExistingUI": [
+      "vi->en",
+      "en->zh",
+      "zh->vi"
+    ],
+    "languageRestored": "vi",
+    "voiceFormsSubmitted": 0,
+    "productionFormsSubmitted": 0
+  },
+  "observerAndHostIssuesRetained": [
+    "First sandbox fixture55580 READY locally but host browser timed out; explicitly stopped with stop_command. Not an application failure or native PASS.",
+    "Second fixture26437 outside sandbox was reachable by existing browser2; no server/app/config modification.",
+    "Initial query lang=en did not override signed synthetic account language; used existing local language UI, then measured actual html.lang.",
+    "First zh observer expected html[lang=zh]; actual page uses zh-CN. Selector corrected only; no application change.",
+    "Restoring Vietnamese via radio.check did not latch twice. Actual displayed label click selected vi, existing Save succeeded; no root cause or product fix claimed."
+  ],
+  "cleanup": {
+    "browserTemporaryTabClosed": true,
+    "viewportReset": true,
+    "ownedLauncherExit": 0,
+    "stopCommandSent": true,
+    "runtimeFinalState": "STOPPED",
+    "childExitCode": 1,
+    "guardOnlyActiveZero": true
+  },
+  "limits": [
+    "exact701 remains observer gap",
+    "no production signed UI mutation",
+    "no fullC02/fullWCAG/hardware/auth success claim",
+    "motion7a then7b remain last",
+    "no output/provider/wallet or engine proof"
+  ],
+  "providerCalls": 0,
+  "walletMutations": 0,
+  "productionDataWrites": 0,
+  "rootFunctionalRepairs": 0,
+  "scope": "Compact public report of actual local CUA observations; full tool transcript remains chat/local QA. No credentials/local machine path.",
+  "finalCandidateBridge": {
+    "applicationCheckpoint": "d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97",
+    "applicationSha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
+    "applicationBytes": 4621142,
+    "actualNativeSourceHeld": "c38731b2/2707pin above; not relabelled as fresh native",
+    "r4ActualPublishedGitHtmlParity": true,
+    "r5IndependentStableBaseLiteralV1HtmlParity": true,
+    "locales": [
+      "vi",
+      "en",
+      "zh"
+    ],
+    "forms": [
+      "create",
+      "detail"
+    ],
+    "optionalActualFieldHtmlUnchanged": true,
+    "requiredHybridMocksReturnBase": true,
+    "featureGitGuardGreen": {
+      "node": 5,
+      "python": 3
+    },
+    "bridgeIsNewNativeRun": false,
+    "productionSignedLive": "NOT_TESTED",
+    "sourceReviewFindingsUnresolved": 0
+  }
+}

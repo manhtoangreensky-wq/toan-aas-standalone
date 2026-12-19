@@ -1,5 +1,54 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## Hiện hành C02 R6/R7 — 19/12/2026
+
+Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.
+
+Helium Extra R6 thêm memo riêng tối đa hai cặp file/source/result đầy đủ vào helper lịch sử JS, chỉ nhớ inversion đã qua mọi kiểm tra; primitive type guard trước tra cứu, no-op/foreign/error không ghi/đẩy/đổi thứ tự cache. Literal/validator/Python/app/fixtures/172lệnh CI/timeout/shards giữ nguyên. R6 RED0P5F (100lần2180.79ms) →4P1F; R7 sửa riêng phép kiểm quoted-array, cuối target10P0F. Root sửa chức năng0.
+
+Lượt kiểm tra gộp thực tế: shared79Node/66645.7993ms, cùngconsumer59Node/12678.8893ms, entry403Node/124622.6511ms, Pythoncollector19/17.74s, baJSsyntax đều exit0. Entry403=398cũ+5bài mới; các nhóm chồng nhau, không cộng thành coverage. Rà soát nội bộ Codex0finding/0edits/0suites, không gọi là Heliumreview. Áp lực100warm<500ms chỉ chứng minh helper cục bộ, không chứng minh cảCI hết45phút.
+
+Phạm vi29tệp=16source/test+10docs+3metadata; chỉ một test mới làm danh sách portable391→392. Native32states/832observations giữ ởc387/2707 qua HTMLbridge, không đo native mới. FullC01–C14/signed/Admin/hardware/exact701/PWAfalse/24hidle/G3trace/motion7a→7bCUỐI còn mở. Chỉ phát hành khi metadata/provenance đúng HEAD và PRCI6/artifact/mainCI6/Webdeploy/runtime/scopedLIVE đủ bằng chứng.
+
+- [x] C02 R6/R7 RED→exacttransfer→target10GREEN, sameACsecondhandoff passed, Rootrepair0.
+- [x] Shared79/same59/entry403/collector19/3syntax và independentdelta0finding.
+- [ ] Seal392metadata/provenance rồi push SAMEPR904; không tạo PR/comment mới.
+- [ ] NewHEADPRCI6/actualartifacts/mainCI6/ONEWebdeploy/runtime/actualscopedLIVE.
+- [ ] Các yêu cầu toàn goal vẫn mở; motion7a rồi7b cuối.
+
+## Hiện hành C02 R4/R5 — 19/12/2026
+
+Ứng viên cục bộ mới d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97; PR904 vẫn draft, CI50469965869 tại1f053925 FAILED ở6ca oldlane (cùng6ca lặp4shards, không24ca). Không retry/merge/deploy; mốc27file/2707pin/prepushREADY phía dưới là lịch sử checkpoint cũ, không trạng thái phát hành hiện tại.
+
+HeliumExtra sửa đúng2guard để cờ một nhãn chỉ áp dụng checkbox không bắt buộc, không bị controltextarea/select ưu tiên; solecaller thực không đổi. Finalportal01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9/4621142B. FiniteJS/Pyinverse chặn postimage nằm sau comment/string hoặc thêm chữ cùngdòng; oldlane chỉ2import/readseams, mọioldpins/assertions/fixtures giữ. R5 bỏ mandatoryfeatureGit1f khỏi3testfiles, dựng snapshot2707/4621030 từ stablemainBASE382 +3literalpublicđộclập, khônginverseoracle.
+
+R4 targetRED3P2FNode/2P1FPy->GREEN5Node/3Py; sharedgroup79Node/50Py, cùngconsumers59Node/31Py+3deselected đạt. R5 process-localGitguardchỉchoBASE382: trướcNode2P3F/Py3setupERROR->sauNode5/Py3 đạt; finalCIentry398Node/collector19Py và syntax đạt (không cộngthànhcoverage mới). R4shared/consumers giữ trênbyteskhôngđổi, khônggọi freshwholepytestPASS. Rootfunctionalrepair0.
+
+FreshHeliumTester1important4minor2evidencegaps retained; R4 đóng required/hybrid/biêndòng/unusedimport; internalreview thêm1important Gitdurability, R5 đãđóng,0unresolvedsourcefinding. Review nội bộkhônggiảlàHelium. Cumulative28paths=15source/test+10docs+3Webmetadata. Native32states/832observations giữ tạic387/2707, finaloptionalHTML==actualGit1f ởR4 và==stableliteralv1 ởR5; khôngphảilầnnative32state mới. FullC01–C14/signed/Admin/hardware/exact701/PWAfalse/24hidle/G3trace/motion7a->7bLAST giữOPEN.
+
+- [x] R4 meaningfulRED->GREEN,7source/testscope,shared79/50/same59/31.
+- [x] R5 durablepublishedoracle/process-localGitguardGREEN;finalCIentry398/19.
+- [x] Sourcefindingsclosed; nativeevidence bridge giữtrungthực.
+- [ ] Refreshexistingdocs/391metadata/Webprovenance/finalHEAD vàpushsamePR904.
+- [ ] NewPRCI6+actualartifacts/main6/oneWebdeploy/runtime/scopedLIVE.
+- [ ] ToànC01–C14 vàMotion7a->7bCUỐI cònmở; khôngđónggoalvìboundedchecks.
+
+## CURRENT 19/12/2026 — C02 một nhãn; fullgoal ACTIVE
+
+PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+- [x] C02 lỗi hai nhãn đã đo; sameSPEC/3exactapprecords từHeliumExtra,Rootrepair0.
+- [x] Tests-first meaningfulRED ->Node5/Py3GREEN; strictflag/locale/attrs/help/siblings giữ.
+- [x] R3 bổsung4oldRAWinputseams sauRootscopegap; focused1Node/1Py, sameconsumers59Node/31Py PASS; giữ originalfailures.
+- [x] Native32states/832observations tạo/chi tiết3locale sáng/tối;0dupIDs/overflow; VIlabelclick/Tab/Space thực.
+- [x] Internalindependent source review0finding; không giả Heliumreview khi dispatchdenied.
+- [ ] C02 docs/featurecrosswalk/Tester/Webprovenance seal, một draftPR/requiredCI6/main6.
+- [ ] Một Webdeploy/runtime/byteparity/scopedactualLIVE; signedproduction không được thay bằng publicHTTP200.
+- [ ] Exact701observergap/fullC02/C01–C14 signed/Admin/hardware/PWAflagfalse/real24hidle/G3trace cònmở.
+- [ ] Motion7a rồi7b CUỐI, đo actualinteraction, không nhận proxy34ms làINP.
+
+Các đoạn pending trước checkpoint này chỉ là lịch sử, không restart releases/workers. Spec/report/projectC02-19/12 là nguồn scoped hiện hành.
+
 ## Tiếp tục19/12/2026 — publicauth captions / fullgoal còn mở
 
 - [x] PR902scopedLIVE/main94a giữ nguyên; không chạy lại CI/artifacts/deploy/màu cũ.

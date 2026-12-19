@@ -12,6 +12,9 @@ from tests.helpers.public_auth_caption_historical import (
 from tests.helpers.recovery_natural_historical import (
     recovery_natural_historical_source,
 )
+from tests.helpers.voice_studio_default_label_historical import (
+    voice_studio_default_label_historical_source,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = "94a52616168455a9463e8b9815f9855c761eef16"
@@ -67,7 +70,10 @@ def _git_show_lf(rel_path: str) -> str:
 
 
 def _read_physical_lf(rel_path: str) -> str:
-    return (ROOT / rel_path).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    return voice_studio_default_label_historical_source(
+        (ROOT / rel_path).read_bytes().decode("utf-8"),
+        rel_path,
+    ).replace("\r\n", "\n")
 
 
 NON_APP_RELEASE_DOCS = frozenset({
