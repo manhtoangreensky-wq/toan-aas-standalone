@@ -1,5 +1,21 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## Tiếp tục19/12/2026 — publicauth captions / fullgoal còn mở
+
+- [x] PR902scopedLIVE/main94a giữ nguyên; không chạy lại CI/artifacts/deploy/màu cũ.
+- [x] G1 keyboard12VIstates/170forward+170reverse, G2EN/ZH12lightstates/62mobiletargets; không hidden/overflowbug trong scopeđo.
+- [x] Toggle12states/18controls/72observations, Enter/Space+localeđúng, contrastmin5.33245; không value/submit, không72tests/fullWCAG.
+- [x] Captiondefect thực desktop -> HeliumExtra4apprecords -> rawRED -> Node5/Py3GREEN.
+- [x] Consumer22NodePASS/Py31P1FsameBASE/samecause; NEWFAIL0 finite scope.
+- [x] IndependentTester sourceeligible;2importantasks closed by exactCIentry393Node/16Python, source/docs held.
+- [ ] Provenance, sourcecommit/push/PRCI/mainCI.
+- [ ] Một Webdeploy, runtime/captionlive3locale; không signedfunctionclaim.
+- [ ] G3querynotices/authPOSTtrace còn thiếu; sourcequerypure không thay networkproof.
+- [ ] FullC01-C14/signed/hardware/PWAflagfalse/24hidle và motion7a->7bLAST giữ nguyên.
+
+Spec2026-12-19-public-auth-caption-consistency; report/projectcaption19/12. Các mốcpending18/12 dưới đây là lịch sử; không thu nhỏ hoặc đónggoal.
+
+
 ## C09 public placeholder — 18/12/2026
 
 - [x] Hold recoveryPR901 runtimee896afbb delivered evidence; no repeated pipeline.

@@ -2,11 +2,21 @@
 
 from pathlib import Path
 
+from tests.helpers.public_auth_caption_historical import (
+    public_auth_caption_historical_source,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
-PORTAL = (ROOT / "static" / "portal" / "portal.js").read_text(encoding="utf-8")
+PORTAL = public_auth_caption_historical_source(
+    (ROOT / "static" / "portal" / "portal.js").read_text(encoding="utf-8"),
+    "static/portal/portal.js",
+)
 THEME = (ROOT / "static" / "portal" / "portal-theme.css").read_text(encoding="utf-8")
-I18N = (ROOT / "static" / "portal" / "portal-i18n.js").read_text(encoding="utf-8")
+I18N = public_auth_caption_historical_source(
+    (ROOT / "static" / "portal" / "portal-i18n.js").read_text(encoding="utf-8"),
+    "static/portal/portal-i18n.js",
+)
 
 
 def _auth_renderer() -> str:

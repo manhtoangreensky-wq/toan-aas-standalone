@@ -7,6 +7,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
+from tests.helpers import public_auth_caption_historical as caption_helper
 from tests.helpers import recovery_natural_historical as helper
 from tests.helpers import step6_closure_historical as step6_helper
 
@@ -49,9 +50,15 @@ class TestRecoveryNaturalHistory(unittest.TestCase):
         cls.fixture = json.loads(cls.fixture_lf)
         cls.git_base_i18n_lf = _git_show_lf(I18N_FILE)
         cls.git_base_portal_lf = _git_show_lf(PORTAL_FILE)
-        cls.physical_i18n_raw = (ROOT / I18N_FILE).read_bytes().decode("utf-8")
+        cls.physical_i18n_raw = caption_helper.public_auth_caption_historical_source(
+            (ROOT / I18N_FILE).read_bytes().decode("utf-8"),
+            I18N_FILE,
+        )
         cls.physical_i18n_lf = cls.physical_i18n_raw.replace("\r\n", "\n")
-        cls.physical_portal_raw = (ROOT / PORTAL_FILE).read_bytes().decode("utf-8")
+        cls.physical_portal_raw = caption_helper.public_auth_caption_historical_source(
+            (ROOT / PORTAL_FILE).read_bytes().decode("utf-8"),
+            PORTAL_FILE,
+        )
         cls.physical_portal_lf = cls.physical_portal_raw.replace("\r\n", "\n")
 
     def test_raw_physical_hashes_and_exact_13_record_delta_from_git_base(self) -> None:

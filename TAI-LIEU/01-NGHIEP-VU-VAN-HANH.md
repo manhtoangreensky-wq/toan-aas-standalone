@@ -1,5 +1,12 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hiện hành 19/12/2026 — nhãn truy cập công khai, ứng viên cục bộ
+
+PR902 đã MERGE/DEPLOY/scopedLIVE tại main94a52616 theo receipt giữ; các dòng “chưa phát hành”18/12 phía dưới là lịch sử, không chạy lại pipeline để viết đoạn này.
+
+Ứng viên mới từ94a chỉ4record/2appfiles: recovery dùng “Không gian làm việc / Workspace / 工作空间” giống login/register, kèm fallbackVI. Không đổi Admin/auth/backend/CSS/motion. Node5/Py3 mục tiêu đạt sau rawRED; consumersNode22đạt, Py31P1F giốngBASE/sameID, không lỗi mới trong tập đã chạy. Chưa commit/push/deploy/LIVE ứng viên.
+
+
 ## C09 public placeholder — 18/12/2026
 
 Current candidate from BASE e896afbb (recoveryPR901 held delivered):

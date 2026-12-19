@@ -14,6 +14,7 @@ import {
   recoveryNaturalHistoricalSource,
   validateRecoveryNaturalFixture,
 } from "./helpers/recovery-natural-historical.mjs";
+import { publicAuthCaptionHistoricalSource } from "./helpers/public-auth-caption-historical.mjs";
 import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
 import { renderPlainLanguage } from "./helpers/account-plain-language-render.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,9 +27,9 @@ const fixture = JSON.parse(rawFixtureLf);
 const gitShow = (rel) => execFileSync("git", ["show", `${RECOVERY_NATURAL_BASE_SHA}:${rel}`], { cwd: root, encoding: "utf8", maxBuffer: 12e6 }).replace(/\r\n/g, "\n");
 const gitBaseI18nLf = gitShow(I18N_FILE);
 const gitBasePortalLf = gitShow(PORTAL_FILE);
-const physicalI18nRaw = fs.readFileSync(path.join(root, I18N_FILE), "utf8");
+const physicalI18nRaw = publicAuthCaptionHistoricalSource(fs.readFileSync(path.join(root, I18N_FILE), "utf8"), I18N_FILE);
 const physicalI18nLf = physicalI18nRaw.replace(/\r\n/g, "\n");
-const physicalPortalRaw = fs.readFileSync(path.join(root, PORTAL_FILE), "utf8");
+const physicalPortalRaw = publicAuthCaptionHistoricalSource(fs.readFileSync(path.join(root, PORTAL_FILE), "utf8"), PORTAL_FILE);
 const physicalPortalLf = physicalPortalRaw.replace(/\r\n/g, "\n");
 const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

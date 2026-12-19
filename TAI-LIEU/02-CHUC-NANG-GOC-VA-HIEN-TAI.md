@@ -1,5 +1,20 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Hiện hành 19/12/2026 — nhãn truy cập công khai, ứng viên cục bộ
+
+PR902 đã MERGE/DEPLOY/scopedLIVE tại main94a52616 theo receipt giữ; các dòng “chưa phát hành”18/12 phía dưới là lịch sử, không chạy lại pipeline để viết đoạn này.
+
+Ứng viên mới từ94a chỉ4record/2appfiles: recovery dùng “Không gian làm việc / Workspace / 工作空间” giống login/register, kèm fallbackVI. Không đổi Admin/auth/backend/CSS/motion. Node5/Py3 mục tiêu đạt sau rawRED; consumersNode22đạt, Py31P1F giốngBASE/sameID, không lỗi mới trong tập đã chạy. Chưa commit/push/deploy/LIVE ứng viên.
+
+| Chức năng/điều kiện giữ | Bản sửa nhãn đã đo | Không được suy ra |
+|---|---|---|
+| Truy cập công khai VI/EN/ZH | Genericheader3locale thống nhất, chỉ4record; rawVM/Admin/fallback giữ | Không thử đăng nhập/gửi thư/chức năng có tài khoản |
+| Chữ tự nhiên | VI Không gian làm việc / EN Workspace / ZH 工作空间 | Không dịch nội dung khách hoặc đổi tên riêng |
+| Kiểm thử lịch sử | Chỉinput/importseams, oldpins/fixtures/assertionsgiữ; finiteinverse +independentraworacle | Không coi bộ kiểm thử chọn lọc là toàn bộ hệ thống đạt |
+
+INITIAL_FEATURE_DOC=NOT_FOUND kế thừa phạm vi10tài liệu trước; không có tìm mới/tự bịa danh sách khởi tạo. Đây là đối chiếu chức năng hiện hữu theo contract, không thêm khả năng hệ thống.
+
+
 ## C09 public placeholder — 18/12/2026
 
 Current candidate from BASE e896afbb (recoveryPR901 held delivered):
