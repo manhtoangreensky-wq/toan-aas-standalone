@@ -11761,9 +11761,11 @@
         control = `<select class="portal-select" id="${id}" name="${safeText(field.name)}"${required}${ariaRequired}${describedBy}${controlData}${disabled}>${empty}${optionMarkup}</select>`;
       } else if (field.type === "checkbox") {
         const checked = rawValue === true || rawValue === "true" || rawValue === 1 || rawValue === "1" ? " checked" : "";
-        const checkboxLabel = field.checkboxLabelKey
-          ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")
-          : (field.checkboxLabel || "Tôi xác nhận");
+        const checkboxLabel = field.singleCheckboxLabel === true && !hasRequiredIndicator
+          ? fieldLabel
+          : field.checkboxLabelKey
+            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")
+            : (field.checkboxLabel || "Tôi xác nhận");
         control = `<label class="portal-checkbox" for="${id}"><input id="${id}" name="${safeText(field.name)}" type="checkbox" value="true"${checked}${required}${ariaRequired}${describedBy}${disabled}><span>${safeText(checkboxLabel)}</span></label>`;
       } else {
         const type = ["email", "password", "file", "number", "text", "datetime-local"].includes(field.type) ? field.type : "text";
@@ -11851,7 +11853,7 @@
         ? `<span class="portal-required-mark" data-portal-required-mark aria-hidden="true"${field.required === true || field.requiredUpload === true ? "" : " hidden"}>*</span><span class="portal-sr-only" data-portal-required-message${field.required === true || field.requiredUpload === true ? "" : " hidden"}> ${safeText(uiText("chrome.required", "Bắt buộc"))}</span>`
         : "";
       const referencePicker = field.referencePicker ? renderOperationAssetReferencePicker(context, field.referencePicker) : "";
-      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}><label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>${control}${help}${staged}${referencePicker}</div>`;
+      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true && !hasRequiredIndicator && field.control !== "textarea" && field.control !== "select" ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;
     }).join("")}</div>`;
   }
 
@@ -19035,7 +19037,7 @@ function renderAutoPostHub(page, context) {
       { name: "use_context", label: voiceStudioText("field.context.label", "Ngữ cảnh sử dụng"), control: "textarea", placeholder: voiceStudioText("field.context.placeholder", ""), maxLength: 1600, wide: true },
       { name: "consent_status", label: voiceStudioText("field.consent.label", "Xác nhận quyền sử dụng"), control: "select", required: true, options: VOICE_STUDIO_CONSENT_STATUSES.map(([value]) => [value, voiceStudioConsentLabel(value)]), help: voiceStudioText("field.consent.help", "") },
       { name: "consent_note", label: voiceStudioText("field.consentNote.label", "Ghi chú xác nhận quyền"), control: "textarea", placeholder: voiceStudioText("field.consentNote.placeholder", ""), maxLength: 1400, wide: true },
-      { name: "is_default", label: voiceStudioText("field.isDefault.label", "Ưu tiên hồ sơ này"), type: "checkbox", checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: voiceStudioText("field.isDefault.help", "") },
+      { name: "is_default", label: voiceStudioText("field.isDefault.label", "Ưu tiên hồ sơ này"), type: "checkbox", singleCheckboxLabel: true, checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: voiceStudioText("field.isDefault.help", "") },
       { name: "tags", label: voiceStudioText("field.tags.label", "Từ khóa"), placeholder: voiceStudioText("field.tags.placeholder", ""), maxLength: 1000 },
       { name: "project_id", label: voiceStudioText("field.project.label", "Dự án"), control: "select", options: voiceStudioReferenceOptions(context, "project_id"), emptyLabel: voiceStudioText("field.project.empty", "") },
       { name: "content_brief_id", label: voiceStudioText("field.contentBrief.label", "Đề cương nội dung"), control: "select", options: voiceStudioReferenceOptions(context, "content_brief_id"), emptyLabel: voiceStudioText("field.contentBrief.empty", "") }

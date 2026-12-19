@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { publicAuthCaptionHistoricalSource } from "./public-auth-caption-historical.mjs";
+import { voiceStudioDefaultLabelHistoricalSource } from "./voice-studio-default-label-historical.mjs";
 export const RECOVERY_NATURAL_FAILURE_PREFIX = "FAIL:";
 export const RECOVERY_NATURAL_SCHEMA = "recovery-natural-copy-source.v1";
 export const RECOVERY_NATURAL_SPEC_ID = "RECOVERY-NATURAL-COPY";
@@ -184,6 +185,7 @@ export function recoveryNaturalHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") {
     throw new TypeError(`${RECOVERY_NATURAL_FAILURE_PREFIX} source and file must be primitive strings`);
   }
+  source = voiceStudioDefaultLabelHistoricalSource(source, file);
   source = publicAuthCaptionHistoricalSource(source, file);
   if (!KNOWN_FILES.has(file) || source === "" || !hasOwnedSignal(source, file)) {
     return source;

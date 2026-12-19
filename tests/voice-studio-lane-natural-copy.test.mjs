@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
+import { voiceStudioDefaultLabelHistoricalSource } from './helpers/voice-studio-default-label-historical.mjs';
 
 const BASE_SHA = 'eebc8bbe3f39c90604b7b8496d7d0e4c44d4057f';
 const PROFILE_ID = '00000000-0000-4000-8000-000000000001';
@@ -15,7 +16,7 @@ const EXPECTED = {
   zh: ['选择默认语音、重复使用已保存的语音，或了解如何添加语音。', '查看保存在您账户中的语音档案。'],
 };
 
-const readCurrent = (rel) => fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
+const readCurrent = (rel) => voiceStudioDefaultLabelHistoricalSource(fs.readFileSync(path.join(process.cwd(), rel), 'utf8'), rel);
 const readGitBase = (rel) => execFileSync('git', ['show', `${BASE_SHA}:${rel}`], { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const fixedText = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const section = (src, start, end) => { const a = src.indexOf(start), b = src.indexOf(end, a + start.length); assert.ok(a >= 0 && b > a, start); return src.slice(a, b); };
