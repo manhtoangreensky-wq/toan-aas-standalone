@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-19T10:12:06.648Z",
-  "local_files_refresh_scope": "C02 R4/R5: mechanical portableLF391paths; oldlane input seam added, original48cases/history held.",
+  "local_files_refreshed_at": "2026-12-19T12:21:18.115Z",
+  "local_files_refresh_scope": "C02 R6/R7: portableLF392; one new pressure test, original48case semantics/risk/history held.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 3046,
-      "bytes": 312519,
-      "sha256": "e4b5064f1bb514bdfccbd5ac7f9149baa26297c3681a8118116661ec2eb1fe08"
+      "lines": 3058,
+      "bytes": 314532,
+      "sha256": "0a74955b6830364c85edcc6fd335567f484df496e4f0a539e3f21edc1c680362"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2698,21 +2698,21 @@
     },
     {
       "path": "MAP.md",
-      "lines": 157,
-      "bytes": 19414,
-      "sha256": "113e56d7a2fdde340a0e3dfb141b15e49adbb02734b557fbde133e9b93e7201c"
+      "lines": 167,
+      "bytes": 21175,
+      "sha256": "aa15a5b25d48d730586acc3bcf5ab442ba60b23d663bf203fed257936de49751"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5938,
-      "bytes": 449036,
-      "sha256": "bf2cb0c099abc341cf1471edb75213e85e88d49ff3efa2b35b3a570f0de4456e"
+      "lines": 5950,
+      "bytes": 451114,
+      "sha256": "727cad60d711a174c442c20f4bb0ecee73cf56e248b473188020d99e3039b7e8"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4589,
-      "bytes": 405922,
-      "sha256": "403c1d53f91f6eaa6a6da6778fa20be9ac7647ccde03b4908dc17309fd1f2aa1"
+      "lines": 4601,
+      "bytes": 408041,
+      "sha256": "a12291048ad8f997ce59943efd3a40d281ea1006ca409f9b60486e6d24c97e43"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2830,15 +2830,15 @@
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
-      "lines": 95,
-      "bytes": 7156,
-      "sha256": "bcb5048ac814fea2154b16159d0c515f8c6ad72e38b0b7149f1c3cd7c19bddf4"
+      "lines": 107,
+      "bytes": 9502,
+      "sha256": "b7933723aafd4295a8d21a5c1792833ffa64896dbdd89167cfda48b874c630ce"
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
-      "lines": 70,
-      "bytes": 5261,
-      "sha256": "61ed4ef8e2d44d0f6edfe2ec91bb8ab6656463e4ee1f84af0e8942c8613dd5d8"
+      "lines": 82,
+      "bytes": 7424,
+      "sha256": "01cf1a18641269759ded6c8ae145659ea846fee6390de21ec9c836081c697c89"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3004,9 +3004,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 418,
-      "bytes": 42066,
-      "sha256": "a2509f4d3c48553cd76adef3908ad43a255edf7923438b80317b04c928b5d15c"
+      "lines": 434,
+      "bytes": 44241,
+      "sha256": "120c62612291859be1c85cf96ca2a0dfa268342b35351987abd55c570eedda98"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3274,15 +3274,15 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
-      "lines": 109,
-      "bytes": 7634,
-      "sha256": "50e068d69c155ead8c9b6d4010959511b26414c2f08595115769a56b6ac325ea"
+      "lines": 123,
+      "bytes": 10136,
+      "sha256": "e44f647859333343b355aec88378639fcf23fa9e897085c16aca553f54ab912a"
     },
     {
       "path": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
-      "lines": 53,
-      "bytes": 4822,
-      "sha256": "10fd90116d81e18bbeafe34ba448cba07c300eae8fa334d03c7c20a36c67612b"
+      "lines": 65,
+      "bytes": 6989,
+      "sha256": "5f9b44daf76f1eec0deb7a1c828a9c91d5145df3b3c06562b3a75ac9f1d484ab"
     },
     {
       "path": "docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md",
@@ -4138,9 +4138,9 @@
     },
     {
       "path": "tests/helpers/voice-studio-default-label-historical.mjs",
-      "lines": 159,
-      "bytes": 6354,
-      "sha256": "5a1c9aa61c39033a1c3bec19bf4daa341217757804ebace6c0d83e5901041ac1"
+      "lines": 180,
+      "bytes": 6966,
+      "sha256": "ea4c6f5d4800c0eaf63c3a50805b230ec7e66d96f7590dc94aa3f5fcc9162541"
     },
     {
       "path": "tests/helpers/voice-studio-default-single-label-subject.mjs",
@@ -4731,10 +4731,16 @@
       "sha256": "a7f4f53c5e455059692170c557445583a10adcdbc1fcde1bd713cc98680b1c05"
     },
     {
+      "path": "tests/voice-studio-default-label-pressure.test.mjs",
+      "lines": 286,
+      "bytes": 15567,
+      "sha256": "4e2197459468901dbd768d9b08fba0871316282822102e5e44f4f22e48c792c8"
+    },
+    {
       "path": "tests/voice-studio-default-single-label.test.mjs",
-      "lines": 338,
-      "bytes": 23333,
-      "sha256": "cc41490d739934d93dd9bcd69423ea896eb39d98a669934e690b4e832d125d9b"
+      "lines": 339,
+      "bytes": 23390,
+      "sha256": "8d5b1618daded5907f351fe98ef48f138d89b1c567856d820479ee81327bb1f2"
     },
     {
       "path": "tests/voice-studio-lane-natural-copy.test.mjs",
@@ -7838,8 +7844,8 @@
     "project_id": "C02-TESTER-20261219-R1",
     "base_sha": "382155fba311069f344975661cc7b73627f70578",
     "application_checkpoint": "d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97",
-    "source_checkpoint": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
-    "source_tree": "76338b5af49fd931f42fed3459d48b4dfdad6416",
+    "source_checkpoint": "8c3dd42b0e30572fa015251e5595cf77e7e599a1",
+    "source_tree": "f3acb441972c04c05fa9c05efe155a24f63db41d",
     "branch": "codex/voice-default-single-label-20261219",
     "tracker_issue": 689,
     "tracker_comment": 7809959498,
@@ -7859,7 +7865,7 @@
       "bytes": 4621142
     },
     "root_functional_repairs": 0,
-    "source_test_files": 15,
+    "source_test_files": 16,
     "reporting_files": 10,
     "generated_metadata_files": 3,
     "size_ac_failures": 1,
@@ -7940,25 +7946,62 @@
       ],
       "final_ci_entry": [
         {
-          "id": "r5-final-ci-node-entry",
-          "exit": 0,
+          "id": "actual-ci-node-entry",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/account-product-emphasis.test.mjs",
+            "tests/account-profile-locale-purity.test.mjs",
+            "tests/account-support-locale-r1-red.test.mjs",
+            "tests/landing-hero-emphasis-locale.test.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": 403,
+          "fail": 0,
+          "expectedPass": 403,
+          "elapsedMs": 124722,
+          "stdout": "actual-ci-node-entry.stdout.log",
+          "stderr": "actual-ci-node-entry.stderr.log",
           "summary": [
-            "# tests 398",
-            "# pass 398",
+            "# tests 403",
+            "# pass 403",
             "# fail 0",
-            "# duration_ms 126002.594"
+            "# duration_ms 124622.6511"
           ]
         },
         {
-          "id": "r5-final-ci-python-collector",
-          "exit": 0,
+          "id": "python-collector",
+          "command": [
+            "D:/TOANAAS/TOAN_AAS_WEB_APP/GitHub/.venv/Scripts/python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "--noconftest",
+            "-o",
+            "addopts=",
+            "-p",
+            "no:cacheprovider",
+            "--tb=short",
+            "-q",
+            "tests/test_step6_closure_historical.py"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": 19,
+          "fail": 0,
+          "expectedPass": 19,
+          "elapsedMs": 18603,
+          "stdout": "python-collector.stdout.log",
+          "stderr": "python-collector.stderr.log",
           "summary": [
-            "19 passed in 17.66s\r"
+            "19 passed in 17.74s\r"
           ]
         }
       ],
       "full_pytest_pass_claimed": false,
-      "coveragePolicy": "Latest distinct gates, no summing repeated imports/matrices. R4 shared79/50 and consumer59/31 held; final R5 target/entry run separately."
+      "coveragePolicy": "R7 entry403=398existing+5newpressure; shared79/same59/target10 overlap and are not additive coverage. Python other suites held, not fresh."
     },
     "native": {
       "states": 32,
@@ -7988,7 +8031,7 @@
       }
     },
     "independent_review": {
-      "status": "R4_R5_SOURCE_FINDINGS_CLOSED",
+      "status": "R4_R7_SOURCE_FINDINGS_CLOSED",
       "reviewer": "INTERNAL_CODEX_READ_ONLY",
       "helium_original_findings_retained": true,
       "helium_public_review_completed": true,
@@ -8006,7 +8049,7 @@
     "production_data_writes": 0,
     "final_head_verifier_required": true,
     "final_head_policy": "Final metadata HEAD bound externally; source checkpoint is audited ancestor.",
-    "metadata_files_measured": 391,
+    "metadata_files_measured": 392,
     "prior_publication_1f_snapshot": {
       "id": "C02-SINGLE-DEFAULT-LABEL-20261219",
       "project_id": "C02-TESTER-20261219-R1",
@@ -8163,7 +8206,7 @@
       ]
     },
     "pr": 904,
-    "prior_pr_head": "1f0539253aada98de27977112cb98dfc3b5cbdd7",
+    "prior_pr_head": "1e7f6b6aa297a4d877139320121d58b6a0e8c811",
     "prior_ci": {
       "run": 50469965869,
       "status": "FAILURE",
@@ -8202,17 +8245,650 @@
       "commentOwnershipCorrectionPassed": true,
       "rootLegacyConsumerAndDurabilityContractGapsNotWorkerFailures": true
     },
+    "r5_publication_snapshot": {
+      "id": "C02-SINGLE-DEFAULT-LABEL-20261219",
+      "project_id": "C02-TESTER-20261219-R1",
+      "base_sha": "382155fba311069f344975661cc7b73627f70578",
+      "application_checkpoint": "d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97",
+      "source_checkpoint": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
+      "source_tree": "76338b5af49fd931f42fed3459d48b4dfdad6416",
+      "branch": "codex/voice-default-single-label-20261219",
+      "tracker_issue": 689,
+      "tracker_comment": 7809959498,
+      "manifest": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
+      "spec": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
+      "prepush_report": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
+      "tester_report": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
+      "native_receipt": "docs/reports/voice-studio-default-single-label-native-20261219.json",
+      "application_author": "ANTIGRAVITY_HELIUM_XHIGH",
+      "model": "gemini-helium-xhigh",
+      "effort": "xhigh",
+      "application_files": 1,
+      "application_records": 3,
+      "application_pin": {
+        "file": "static/portal/portal.js",
+        "lf_sha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
+        "bytes": 4621142
+      },
+      "root_functional_repairs": 0,
+      "source_test_files": 15,
+      "reporting_files": 10,
+      "generated_metadata_files": 3,
+      "size_ac_failures": 1,
+      "size_ac_resolved": true,
+      "legacy_raw_input_ac_handoffs": 1,
+      "root_missing_consumer_scope": true,
+      "old_assertions_pins_fixtures_held": true,
+      "tests": {
+        "r4_meaningful_red": {
+          "node": "3P2F",
+          "python": "2P1F"
+        },
+        "r4_target_green": {
+          "node": 5,
+          "python": 3
+        },
+        "r4_shared_comparators": [
+          {
+            "id": "green-shared-voice-form-node",
+            "exit": 0,
+            "summary": [
+              "# tests 79",
+              "# pass 79",
+              "# fail 0",
+              "# duration_ms 72101.5193"
+            ]
+          },
+          {
+            "id": "green-same-consumers-node",
+            "exit": 0,
+            "summary": [
+              "# tests 59",
+              "# pass 59",
+              "# fail 0",
+              "# duration_ms 13597.4691"
+            ]
+          },
+          {
+            "id": "green-shared-voice-form-python",
+            "exit": 0,
+            "summary": [
+              "50 passed in 253.63s (0:04:13)\r"
+            ]
+          },
+          {
+            "id": "green-same-consumers-python",
+            "exit": 0,
+            "summary": [
+              "31 passed, 3 deselected in 28.55s\r"
+            ]
+          }
+        ],
+        "r5_feature_git_guard": [
+          {
+            "id": "node",
+            "exit": 0,
+            "featureObjectRejected": false,
+            "summary": [
+              "✔ raw portal.js matches independent 3-record BASE oracle, pins, unchanged i18n, and 1-file app scope (652.9498ms)",
+              "✔ Voice Studio is_default renders one canonical label across VI/EN/ZH create and detail permutations (901.3636ms)",
+              "✔ strict opt-in negatives, non-checkboxes, required mocks, and unrelated checkboxes stay byte-equal BASE (279.7596ms)",
+              "✔ actual /voice-studio/new and detail routes render single canonical label with all other HTML held (855.8218ms)",
+              "✔ finite default-label adapter handles positives, foreign bytes, prose, types, zero I/O, and negatives (1042.3477ms)",
+              "ℹ tests 5",
+              "ℹ pass 5",
+              "ℹ fail 0",
+              "ℹ duration_ms 3742.2694"
+            ]
+          },
+          {
+            "id": "python",
+            "exit": 0,
+            "featureObjectRejected": false,
+            "summary": [
+              "3 passed in 4.01s\r"
+            ]
+          }
+        ],
+        "final_ci_entry": [
+          {
+            "id": "r5-final-ci-node-entry",
+            "exit": 0,
+            "summary": [
+              "# tests 398",
+              "# pass 398",
+              "# fail 0",
+              "# duration_ms 126002.594"
+            ]
+          },
+          {
+            "id": "r5-final-ci-python-collector",
+            "exit": 0,
+            "summary": [
+              "19 passed in 17.66s\r"
+            ]
+          }
+        ],
+        "full_pytest_pass_claimed": false,
+        "coveragePolicy": "Latest distinct gates, no summing repeated imports/matrices. R4 shared79/50 and consumer59/31 held; final R5 target/entry run separately."
+      },
+      "native": {
+        "states": 32,
+        "control_observations": 832,
+        "observations_are_tests": false,
+        "local_synthetic_only": true,
+        "one_label_all_states": true,
+        "duplicate_ids": 0,
+        "horizontal_overflow": 0,
+        "captured_warnings_errors": 0,
+        "vi_create_detail_click_tab_space": true,
+        "full_c02_pass": false,
+        "exact701": "OBSERVER_GAP",
+        "screenshots_inline": 2,
+        "screenshots_exported": 0,
+        "host_stopped": true,
+        "browser_closed_viewport_reset": true,
+        "final_candidate_bridge": {
+          "applicationSha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
+          "actualMeasuredSource": "c38731b2/2707",
+          "r4ActualGit1fHtmlEqual": true,
+          "r5IndependentV1LiteralsHtmlEqual": true,
+          "actualNativeRerun": false,
+          "heldNativeStates": 32,
+          "heldControlObservations": 832,
+          "notFullC02": true
+        }
+      },
+      "independent_review": {
+        "status": "R4_R5_SOURCE_FINDINGS_CLOSED",
+        "reviewer": "INTERNAL_CODEX_READ_ONLY",
+        "helium_original_findings_retained": true,
+        "helium_public_review_completed": true,
+        "original_denied_before_publication_preserved": true,
+        "unresolved": 0,
+        "verification": "Root actual terminal/native bridge separate"
+      },
+      "push_gate": "READY",
+      "source_status": "PREPUSH_READY_NEW_HEAD_CI_PENDING",
+      "deploy": "NO",
+      "live_pass": "NOT_TESTED_FOR_CANDIDATE",
+      "whole_goal_complete": false,
+      "provider_calls": 0,
+      "wallet_mutations": 0,
+      "production_data_writes": 0,
+      "final_head_verifier_required": true,
+      "final_head_policy": "Final metadata HEAD bound externally; source checkpoint is audited ancestor.",
+      "metadata_files_measured": 391,
+      "prior_publication_1f_snapshot": {
+        "id": "C02-SINGLE-DEFAULT-LABEL-20261219",
+        "project_id": "C02-TESTER-20261219-R1",
+        "base_sha": "382155fba311069f344975661cc7b73627f70578",
+        "application_checkpoint": "c38731b23334c56aa7e5c2ad975e07b0310fb92f",
+        "source_checkpoint": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+        "source_tree": "974c1fb2ebfe709c8630c37b61b1c3403f9f1807",
+        "branch": "codex/voice-default-single-label-20261219",
+        "tracker_issue": 689,
+        "tracker_comment": 7809959498,
+        "manifest": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
+        "spec": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
+        "prepush_report": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
+        "tester_report": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
+        "native_receipt": "docs/reports/voice-studio-default-single-label-native-20261219.json",
+        "application_author": "ANTIGRAVITY_HELIUM_XHIGH",
+        "model": "gemini-helium-xhigh",
+        "effort": "xhigh",
+        "application_files": 1,
+        "application_records": 3,
+        "application_pin": {
+          "file": "static/portal/portal.js",
+          "lf_sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+          "bytes": 4621030
+        },
+        "root_functional_repairs": 0,
+        "source_test_files": 14,
+        "reporting_files": 10,
+        "generated_metadata_files": 3,
+        "size_ac_failures": 1,
+        "size_ac_resolved": true,
+        "legacy_raw_input_ac_handoffs": 1,
+        "root_missing_consumer_scope": true,
+        "old_assertions_pins_fixtures_held": true,
+        "tests": {
+          "red": {
+            "node": "1P4F",
+            "python": "2P1F"
+          },
+          "green": {
+            "node": 5,
+            "python": 3
+          },
+          "consumers": {
+            "baseline_node": 59,
+            "baseline_python": 31,
+            "initial_branch_node": "58P1F",
+            "initial_branch_python": "29P2F",
+            "initial_python_failures_same_imported_raw_case": true,
+            "final_node": 59,
+            "final_python": 31,
+            "deselected": 3,
+            "new_failures": 0
+          },
+          "focused_raw": {
+            "node": 1,
+            "python": 1
+          },
+          "syntax": "8JS/6PyAST PASS",
+          "full_pytest_pass_claimed": false,
+          "ci_entry": [
+            {
+              "id": "ci-node-entry",
+              "exit": 0,
+              "summary": [
+                "# Subtest: vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 20 - vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 21 - vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 27 - vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 28 - vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 38 - en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 39 - en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 45 - en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 46 - en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 56 - zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 57 - zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 63 - zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+                "# Subtest: zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "ok 64 - zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+                "# tests 398",
+                "# pass 398",
+                "# fail 0",
+                "# duration_ms 128542.2619"
+              ]
+            },
+            {
+              "id": "ci-python-collector",
+              "exit": 0,
+              "summary": [
+                "19 passed in 18.24s\r"
+              ]
+            }
+          ]
+        },
+        "native": {
+          "states": 32,
+          "control_observations": 832,
+          "observations_are_tests": false,
+          "local_synthetic_only": true,
+          "one_label_all_states": true,
+          "duplicate_ids": 0,
+          "horizontal_overflow": 0,
+          "captured_warnings_errors": 0,
+          "vi_create_detail_click_tab_space": true,
+          "full_c02_pass": false,
+          "exact701": "OBSERVER_GAP",
+          "screenshots_inline": 2,
+          "screenshots_exported": 0,
+          "host_stopped": true,
+          "browser_closed_viewport_reset": true
+        },
+        "independent_review": {
+          "reviewer": "INTERNAL_CODEX_READ_ONLY",
+          "blocking": 0,
+          "important": 0,
+          "minor": 0,
+          "helium_dispatch": "DENIED_BEFORE_EXECUTION_NO_TRANSMISSION",
+          "verification": "ROOT_TERMINAL_AND_NATIVE_SEPARATE"
+        },
+        "push_gate": "READY",
+        "source_status": "PREPUSH_READY_CI_PENDING",
+        "deploy": "NO",
+        "live_pass": "NOT_TESTED_FOR_CANDIDATE",
+        "whole_goal_complete": false,
+        "provider_calls": 0,
+        "wallet_mutations": 0,
+        "production_data_writes": 0,
+        "final_head_verifier_required": true,
+        "final_head_policy": "Final metadata HEAD bound externally; source checkpoint is audited ancestor.",
+        "metadata_files_measured": 390,
+        "provenance": {
+          "status": "VERIFIED_SOURCE_CHECKPOINT",
+          "expected_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+          "recorded_audit_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+          "recorded_revision_relation": "ancestor",
+          "source_fingerprint_sha256": "2170704fd1dcb504a28dfed2c70bf2d01cd0f17240038dc30e1b8e28db9be852"
+        },
+        "metadata_checks": [
+          {
+            "id": "portable390-and-original48case-semantics",
+            "exit": 0,
+            "summary": "...                                                                      [100%]\r\n3 passed in 1.65s"
+          }
+        ]
+      },
+      "pr": 904,
+      "prior_pr_head": "1f0539253aada98de27977112cb98dfc3b5cbdd7",
+      "prior_ci": {
+        "run": 50469965869,
+        "status": "FAILURE",
+        "head": "1f0539253aada98de27977112cb98dfc3b5cbdd7",
+        "distinct_failed_tests": 6,
+        "repeated_shards": 4,
+        "node_shared": "73P6F/79",
+        "verify_auth": "SKIPPED",
+        "failuresRetained": true,
+        "reruns": 0,
+        "newHeadCiRequired": true
+      },
+      "review_corrections": {
+        "helium_original": {
+          "blocking": 0,
+          "important": 1,
+          "minor": 4,
+          "evidenceGaps": 2,
+          "retained": true
+        },
+        "r4_closed": [
+          "requiredMark",
+          "control-hybrid",
+          "JS-owned-line-boundary",
+          "Python-owned-line-boundary",
+          "unused-vm"
+        ],
+        "internal_r4_additional_important": "mandatory feature Git object after squash",
+        "r5_important_closed": true,
+        "unresolvedSourceFindings": 0,
+        "reviewer": "INTERNAL_CODEX_READ_ONLY_DELTA",
+        "builder": "HELIUM_EXTRA_SAME_CONVERSATION",
+        "conversation": "b427adfa-1f41-4e11-9e5d-512f5acd1daf",
+        "rootFunctionalRepair": 0,
+        "commentOwnershipGenuineFailures": 1,
+        "commentOwnershipCorrectionPassed": true,
+        "rootLegacyConsumerAndDurabilityContractGapsNotWorkerFailures": true
+      },
+      "provenance": {
+        "status": "VERIFIED_FRESH_SOURCE_CHECKPOINT",
+        "expected_sha": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
+        "recorded_audit_sha": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
+        "recorded_revision_relation": "ancestor",
+        "source_fingerprint_sha256": "7ab5b60f9a649217c9b724a35d60a26ed849827d95ccc13f489da600dd930229"
+      },
+      "metadata_checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "pytest",
+            "--noconftest",
+            "-o",
+            "addopts=",
+            "-p",
+            "no:cacheprovider",
+            "--tb=short",
+            "-q",
+            "tests/test_p0_05d_tester_workspace.py::test_readiness_json_has_explicit_truth_and_file_metadata",
+            "tests/test_p0_05d_tester_workspace.py::test_source_has_exact_sequential_48_cases",
+            "tests/test_p0_05d_tester_workspace.py::test_original_case_semantics_and_risk_are_preserved"
+          ],
+          "exit": 0,
+          "paths": 391,
+          "summary": "...                                                                      [100%]\r\n3 passed in 1.63s"
+        }
+      ]
+    },
+    "latest_cancelled_ci": {
+      "run": 50475313669,
+      "head": "1e7f6b6aa297a4d877139320121d58b6a0e8c811",
+      "conclusion": "CANCELLED",
+      "officialAnnotation": "The job has exceeded the maximum execution time of 45m0s",
+      "success": [
+        "a1",
+        "a2",
+        "b2"
+      ],
+      "cancelled": [
+        "b1"
+      ],
+      "skipped": [
+        "Verify Web",
+        "Authenticated QA"
+      ],
+      "artifactsAccepted": false,
+      "reruns": 0,
+      "newHeadCiRequired": true
+    },
+    "r6_r7": {
+      "model": "gemini-helium-xhigh",
+      "effort": "xhigh",
+      "conversation": "b427adfa-1f41-4e11-9e5d-512f5acd1daf",
+      "ac": "HISTORICAL_REPEATED_INPUT_COST",
+      "genuineFailures": 1,
+      "secondHandoffPassed": true,
+      "rootFunctionalRepair": 0,
+      "red": {
+        "pass": 0,
+        "fail": 5,
+        "warm100Ms": 2180.79,
+        "originalObserverCountsAmendedWithoutRerun": true
+      },
+      "firstCandidate": {
+        "pass": 4,
+        "fail": 1,
+        "failedAssertion": "R0 runtime multiline vs quoted source array"
+      },
+      "finalTarget": {
+        "pass": 10,
+        "fail": 0,
+        "elapsedMs": 5441
+      },
+      "finalGroupedGates": [
+        {
+          "id": "shared-voice-form-node",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/voice-studio-validation-locale.test.mjs",
+            "tests/voice-studio-lane-natural-copy.test.mjs",
+            "tests/voice-studio-form-copy-history.test.mjs",
+            "tests/voice-lane-readability-history.test.mjs",
+            "tests/voice-studio-action-feedback.test.mjs",
+            "tests/voice-studio-action-feedback-history.test.mjs",
+            "tests/voice-studio-logout-currentness.test.mjs",
+            "tests/voice-studio-logout-fence-history.test.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": 79,
+          "fail": 0,
+          "expectedPass": 79,
+          "elapsedMs": 66757,
+          "stdout": "shared-voice-form-node.stdout.log",
+          "stderr": "shared-voice-form-node.stderr.log",
+          "summary": [
+            "# tests 79",
+            "# pass 79",
+            "# fail 0",
+            "# duration_ms 66645.7993"
+          ]
+        },
+        {
+          "id": "same-consumers-node",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/public-auth-caption-consistency.test.mjs",
+            "tests/recovery-natural-copy.test.mjs",
+            "tests/landing-customer-natural-copy.test.mjs",
+            "tests/landing-customer-natural-history-pressure.test.mjs",
+            "tests/step6-closure-historical.test.mjs",
+            "tests/voice-studio-locale-presentation.test.mjs",
+            "tests/voice-studio-detail-label-history.test.mjs",
+            "tests/voice-controls-contract.test.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": 59,
+          "fail": 0,
+          "expectedPass": 59,
+          "elapsedMs": 12783,
+          "stdout": "same-consumers-node.stdout.log",
+          "stderr": "same-consumers-node.stderr.log",
+          "summary": [
+            "# tests 59",
+            "# pass 59",
+            "# fail 0",
+            "# duration_ms 12678.8893"
+          ]
+        },
+        {
+          "id": "actual-ci-node-entry",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--test",
+            "--test-reporter=tap",
+            "tests/account-product-emphasis.test.mjs",
+            "tests/account-profile-locale-purity.test.mjs",
+            "tests/account-support-locale-r1-red.test.mjs",
+            "tests/landing-hero-emphasis-locale.test.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": 403,
+          "fail": 0,
+          "expectedPass": 403,
+          "elapsedMs": 124722,
+          "stdout": "actual-ci-node-entry.stdout.log",
+          "stderr": "actual-ci-node-entry.stderr.log",
+          "summary": [
+            "# tests 403",
+            "# pass 403",
+            "# fail 0",
+            "# duration_ms 124622.6511"
+          ]
+        },
+        {
+          "id": "python-collector",
+          "command": [
+            "D:/TOANAAS/TOAN_AAS_WEB_APP/GitHub/.venv/Scripts/python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "--noconftest",
+            "-o",
+            "addopts=",
+            "-p",
+            "no:cacheprovider",
+            "--tb=short",
+            "-q",
+            "tests/test_step6_closure_historical.py"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": 19,
+          "fail": 0,
+          "expectedPass": 19,
+          "elapsedMs": 18603,
+          "stdout": "python-collector.stdout.log",
+          "stderr": "python-collector.stderr.log",
+          "summary": [
+            "19 passed in 17.74s\r"
+          ]
+        },
+        {
+          "id": "syntax-0",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--check",
+            "tests/helpers/voice-studio-default-label-historical.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": null,
+          "fail": null,
+          "expectedPass": null,
+          "elapsedMs": 83,
+          "stdout": "syntax-0.stdout.log",
+          "stderr": "syntax-0.stderr.log",
+          "summary": []
+        },
+        {
+          "id": "syntax-1",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--check",
+            "tests/voice-studio-default-label-pressure.test.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": null,
+          "fail": null,
+          "expectedPass": null,
+          "elapsedMs": 81,
+          "stdout": "syntax-1.stdout.log",
+          "stderr": "syntax-1.stderr.log",
+          "summary": []
+        },
+        {
+          "id": "syntax-2",
+          "command": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "--check",
+            "tests/voice-studio-default-single-label.test.mjs"
+          ],
+          "code": 0,
+          "signal": null,
+          "pass": null,
+          "fail": null,
+          "expectedPass": null,
+          "elapsedMs": 78,
+          "stdout": "syntax-2.stdout.log",
+          "stderr": "syntax-2.stderr.log",
+          "summary": []
+        }
+      ],
+      "cache": {
+        "maxSuccessfulExactPairs": 2,
+        "private": true,
+        "typeBeforeHit": true,
+        "noOpErrorForeignMutation": false
+      },
+      "pressureIsNotWholeCIBudgetProof": true,
+      "canonicalGuardsAppPythonCiHeld": true,
+      "review": {
+        "type": "INTERNAL_CODEX_READ_ONLY_DELTA",
+        "findings": 0,
+        "edits": 0,
+        "suitesRun": 0,
+        "notHeliumReview": true
+      },
+      "nativeRerun": false,
+      "heldNativeStates": 32,
+      "heldControlObservations": 832,
+      "fullGoalComplete": false,
+      "motionOrder": "7a then7b LAST"
+    },
     "provenance": {
       "status": "VERIFIED_FRESH_SOURCE_CHECKPOINT",
-      "expected_sha": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
-      "recorded_audit_sha": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
+      "expected_sha": "8c3dd42b0e30572fa015251e5595cf77e7e599a1",
+      "recorded_audit_sha": "8c3dd42b0e30572fa015251e5595cf77e7e599a1",
       "recorded_revision_relation": "ancestor",
-      "source_fingerprint_sha256": "7ab5b60f9a649217c9b724a35d60a26ed849827d95ccc13f489da600dd930229"
+      "source_fingerprint_sha256": "ecc97b735a2e640e92955610b49976690f5a2efdba6d1e7de54d5025c4decfef"
     },
     "metadata_checks": [
       {
         "command": [
-          "python",
+          "D:/TOANAAS/TOAN_AAS_WEB_APP/GitHub/.venv/Scripts/python.exe",
           "-B",
           "-m",
           "pytest",
@@ -8228,8 +8904,7 @@
           "tests/test_p0_05d_tester_workspace.py::test_original_case_semantics_and_risk_are_preserved"
         ],
         "exit": 0,
-        "paths": 391,
-        "summary": "...                                                                      [100%]\r\n3 passed in 1.63s"
+        "summary": "...                                                                      [100%]\r\n3 passed in 0.57s"
       }
     ]
   },
