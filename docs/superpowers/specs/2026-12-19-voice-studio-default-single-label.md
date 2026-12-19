@@ -1,5 +1,15 @@
 # C02 — một nhãn cho lựa chọn hồ sơ ưu tiên
 
+## Hiện hành C02 R4/R5 — 19/12/2026
+
+Ứng viên cục bộ mới d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97; PR904 vẫn draft, CI50469965869 tại1f053925 FAILED ở6ca oldlane (cùng6ca lặp4shards, không24ca). Không retry/merge/deploy; mốc27file/2707pin/prepushREADY phía dưới là lịch sử checkpoint cũ, không trạng thái phát hành hiện tại.
+
+HeliumExtra sửa đúng2guard để cờ một nhãn chỉ áp dụng checkbox không bắt buộc, không bị controltextarea/select ưu tiên; solecaller thực không đổi. Finalportal01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9/4621142B. FiniteJS/Pyinverse chặn postimage nằm sau comment/string hoặc thêm chữ cùngdòng; oldlane chỉ2import/readseams, mọioldpins/assertions/fixtures giữ. R5 bỏ mandatoryfeatureGit1f khỏi3testfiles, dựng snapshot2707/4621030 từ stablemainBASE382 +3literalpublicđộclập, khônginverseoracle.
+
+R4 targetRED3P2FNode/2P1FPy->GREEN5Node/3Py; sharedgroup79Node/50Py, cùngconsumers59Node/31Py+3deselected đạt. R5 process-localGitguardchỉchoBASE382: trướcNode2P3F/Py3setupERROR->sauNode5/Py3 đạt; finalCIentry398Node/collector19Py và syntax đạt (không cộngthànhcoverage mới). R4shared/consumers giữ trênbyteskhôngđổi, khônggọi freshwholepytestPASS. Rootfunctionalrepair0.
+
+FreshHeliumTester1important4minor2evidencegaps retained; R4 đóng required/hybrid/biêndòng/unusedimport; internalreview thêm1important Gitdurability, R5 đãđóng,0unresolvedsourcefinding. Review nội bộkhônggiảlàHelium. Cumulative28paths=15source/test+10docs+3Webmetadata. Native32states/832observations giữ tạic387/2707, finaloptionalHTML==actualGit1f ởR4 và==stableliteralv1 ởR5; khôngphảilầnnative32state mới. FullC01–C14/signed/Admin/hardware/exact701/PWAfalse/24hidle/G3trace/motion7a->7bLAST giữOPEN.
+
 Đang đọc và áp dụng skill owner-governed-codex cho task này.
 
 SPEC_ID=C02-SINGLE-DEFAULT-LABEL-20261219.
@@ -23,8 +33,8 @@ bàn phím/focus/help/giá trị/payload và các field khác không thay đổi
 
 Chỉ static/portal/portal.js:
 
-1. Nhánh checkbox dùng fieldLabel khi singleCheckboxLabel === true.
-2. Bỏ outer label chỉ khi type checkbox và cờ strict true.
+1. Nhánh checkbox dùng fieldLabel khi singleCheckboxLabel === true và !hasRequiredIndicator.
+2. Bỏ outer label chỉ khi checkbox/cờstricttrue/khôngbắtbuộc/controlkhôngtextarea hoặcselect; mọiunsupportedoptin giữBASE.
 3. Chỉ VoiceStudio is_default opt-in bằng singleCheckboxLabel: true.
 
 Absent/false/string/number flag và mọi non-checkbox giữ nguyên HTML BASE.
@@ -34,8 +44,8 @@ Input id/name/value/checked/required/disabled/describedby/help giữ nguyên.
 
 Application LF SHA256:
 before fd7c3cb0e2c316d7a72db066027a1c0a8552bd70efd8aa07e42decd2c2febfd3;
-after2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da.
-Bytes4620853 ->4621030. i18n unchanged
+final01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9.
+Bytes4620853 ->4621142; v1published2707/4621030 đượcgiữ làmbridge độc lập. i18n unchanged
 ea226b5e794c0970542ed24b66e8749396d72c0a64a4dcc48c46db12dcd0b79f.
 
 ## Nguồn tác giả và lịch sử giao việc
@@ -48,9 +58,9 @@ thiếu allowlist/context của hai bài RAW cũ, không phải worker fail ch�
 lần hai. Chỉ thêm bốn import/input seams; không thay assertion/pin/fixture.
 Root functional repairs=0. Worker/transport errors không reset bộ đếm.
 
-Five new test/helper files, eight existing test/helper seams và một app file:
-14source/testpaths. Docs/reporting amendment adds10paths, generated Web-only
-provenance adds3; max27paths. No dependencies/workflow/CIcommand change.
+Five new test/helper files, nine existing test/helper seam paths và một app file:
+15source/testpaths. Docs/reporting adds10paths, generated Web-only provenance
+adds3; max28paths. Original27pathcheckpoint giữlịchsử,oldlane làpathbổsungduynhất. No dependencies/workflow/CIcommand change.
 
 ## Acceptance/checklist
 

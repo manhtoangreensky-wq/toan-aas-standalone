@@ -227,5 +227,31 @@
   "walletMutations": 0,
   "productionDataWrites": 0,
   "rootFunctionalRepairs": 0,
-  "scope": "Compact public report of actual local CUA observations; full tool transcript remains chat/local QA. No credentials/local machine path."
+  "scope": "Compact public report of actual local CUA observations; full tool transcript remains chat/local QA. No credentials/local machine path.",
+  "finalCandidateBridge": {
+    "applicationCheckpoint": "d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97",
+    "applicationSha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
+    "applicationBytes": 4621142,
+    "actualNativeSourceHeld": "c38731b2/2707pin above; not relabelled as fresh native",
+    "r4ActualPublishedGitHtmlParity": true,
+    "r5IndependentStableBaseLiteralV1HtmlParity": true,
+    "locales": [
+      "vi",
+      "en",
+      "zh"
+    ],
+    "forms": [
+      "create",
+      "detail"
+    ],
+    "optionalActualFieldHtmlUnchanged": true,
+    "requiredHybridMocksReturnBase": true,
+    "featureGitGuardGreen": {
+      "node": 5,
+      "python": 3
+    },
+    "bridgeIsNewNativeRun": false,
+    "productionSignedLive": "NOT_TESTED",
+    "sourceReviewFindingsUnresolved": 0
+  }
 }
