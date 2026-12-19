@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-19T09:14:41.264Z",
-  "local_files_refresh_scope": "C02 single-label19Dec: mechanical portableLF refresh390paths; historical metadata/cases preserved.",
+  "local_files_refreshed_at": "2026-12-19T10:12:06.648Z",
+  "local_files_refresh_scope": "C02 R4/R5: mechanical portableLF391paths; oldlane input seam added, original48cases/history held.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 3034,
-      "bytes": 310316,
-      "sha256": "a0fe035b1d207b42b24fcddefd581a534af3389156513825a9a767210255aa89"
+      "lines": 3046,
+      "bytes": 312519,
+      "sha256": "e4b5064f1bb514bdfccbd5ac7f9149baa26297c3681a8118116661ec2eb1fe08"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2698,21 +2698,21 @@
     },
     {
       "path": "MAP.md",
-      "lines": 147,
-      "bytes": 17516,
-      "sha256": "60e9750dfa9a28395f27b68b6316112947885e7418a66dfc77ef442fae6f7ea0"
+      "lines": 157,
+      "bytes": 19414,
+      "sha256": "113e56d7a2fdde340a0e3dfb141b15e49adbb02734b557fbde133e9b93e7201c"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5926,
-      "bytes": 446831,
-      "sha256": "3f7a24524d0ab0d0d83f8a340f5c0811e80628de0d7ee7756b920ba9f42e679a"
+      "lines": 5938,
+      "bytes": 449036,
+      "sha256": "bf2cb0c099abc341cf1471edb75213e85e88d49ff3efa2b35b3a570f0de4456e"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4570,
-      "bytes": 403363,
-      "sha256": "c6a2c0be54ba08834fd9b75c5c8a836d63a07a563f8448fe2eda509e773c1aaa"
+      "lines": 4589,
+      "bytes": 405922,
+      "sha256": "403c1d53f91f6eaa6a6da6778fa20be9ac7647ccde03b4908dc17309fd1f2aa1"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2824,21 +2824,21 @@
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-native-20261219.json",
-      "lines": 231,
-      "bytes": 6470,
-      "sha256": "9bd62469611b616364b4b0af14cf3aaabd05f5c6832335605a9e8b0ccc9f04d8"
+      "lines": 257,
+      "bytes": 7280,
+      "sha256": "36f3b96693f482f1b4f019e2863f8ca9a20f666c77158b1a876af26e8ca800a1"
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
-      "lines": 83,
-      "bytes": 4865,
-      "sha256": "c3d4fcde93e3310b759dc7708f725084f2ad99163149aeb28686b5ffb9c2f5ae"
+      "lines": 95,
+      "bytes": 7156,
+      "sha256": "bcb5048ac814fea2154b16159d0c515f8c6ad72e38b0b7149f1c3cd7c19bddf4"
     },
     {
       "path": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
-      "lines": 29,
-      "bytes": 1656,
-      "sha256": "cd1c5fe0f02b73b0e21fc436ff921fcbaa43cca1a9aeeb65c3499aabba2ad98f"
+      "lines": 70,
+      "bytes": 5261,
+      "sha256": "61ed4ef8e2d44d0f6edfe2ec91bb8ab6656463e4ee1f84af0e8942c8613dd5d8"
     },
     {
       "path": "docs/reports/voice-upload-selection-prepush-20261202.md",
@@ -3004,9 +3004,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 401,
-      "bytes": 39712,
-      "sha256": "a0f80279d8c92ac6a4297a48ce909ee50d186791ab02366379acda1db01823fc"
+      "lines": 418,
+      "bytes": 42066,
+      "sha256": "a2509f4d3c48553cd76adef3908ad43a255edf7923438b80317b04c928b5d15c"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3274,15 +3274,15 @@
     },
     {
       "path": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
-      "lines": 99,
-      "bytes": 5503,
-      "sha256": "14ecea0db30ee7b3566e9564325ed82dd40fc07baa2fab4027ad6b75e93ef3b4"
+      "lines": 109,
+      "bytes": 7634,
+      "sha256": "50e068d69c155ead8c9b6d4010959511b26414c2f08595115769a56b6ac325ea"
     },
     {
       "path": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
-      "lines": 41,
-      "bytes": 2519,
-      "sha256": "521e9e2b20047538fcb58e05f42c5e497e3c9bdc521a090460dea9ea033f54d0"
+      "lines": 53,
+      "bytes": 4822,
+      "sha256": "10fd90116d81e18bbeafe34ba448cba07c300eae8fa334d03c7c20a36c67612b"
     },
     {
       "path": "docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md",
@@ -3515,8 +3515,8 @@
     {
       "path": "static/portal/portal.js",
       "lines": 44344,
-      "bytes": 4621030,
-      "sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da"
+      "bytes": 4621142,
+      "sha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -4138,15 +4138,15 @@
     },
     {
       "path": "tests/helpers/voice-studio-default-label-historical.mjs",
-      "lines": 149,
-      "bytes": 5927,
-      "sha256": "123e12cf685b0bd6a807b1f093a3d00d5cbc1b359d6c50a03092c7555ad388df"
+      "lines": 159,
+      "bytes": 6354,
+      "sha256": "5a1c9aa61c39033a1c3bec19bf4daa341217757804ebace6c0d83e5901041ac1"
     },
     {
       "path": "tests/helpers/voice-studio-default-single-label-subject.mjs",
-      "lines": 137,
-      "bytes": 6398,
-      "sha256": "bfa6aa94d377d117c6c8bb79bfa90892c65006c71c861818adaf9ac5189eb9b4"
+      "lines": 171,
+      "bytes": 8348,
+      "sha256": "ee47725ddc2b95c705cdb527e66471676b79a5907bb65f691458a34790e68524"
     },
     {
       "path": "tests/helpers/voice-upload-selection-historical.mjs",
@@ -4192,9 +4192,9 @@
     },
     {
       "path": "tests/helpers/voice_studio_default_label_historical.py",
-      "lines": 149,
-      "bytes": 6223,
-      "sha256": "54ebe36182f2cf38f428e6750e56c64a08283f1789423b1fa90577a739579a29"
+      "lines": 156,
+      "bytes": 6636,
+      "sha256": "2958a9ac23f72c806d8e7a13dced54d578e38993b3c113b403aee796b599758a"
     },
     {
       "path": "tests/helpers/voice_upload_selection_historical.py",
@@ -4576,9 +4576,9 @@
     },
     {
       "path": "tests/test_voice_studio_default_single_label.py",
-      "lines": 266,
-      "bytes": 14696,
-      "sha256": "1784af820e6d11551ba4c155b5d13a12daf394abf176579dbc151fa0935fe4d7"
+      "lines": 297,
+      "bytes": 17374,
+      "sha256": "1ad1e7df3ee73fd937861abb076ec65a0d02fcdb319647121369ed513509a74d"
     },
     {
       "path": "tests/test_voice_upload_selection_historical.py",
@@ -4732,9 +4732,15 @@
     },
     {
       "path": "tests/voice-studio-default-single-label.test.mjs",
-      "lines": 313,
-      "bytes": 20285,
-      "sha256": "123db0a2a2aaf36de9de212cb06036b530b0097e98d26b0c299e6aa73979a785"
+      "lines": 338,
+      "bytes": 23333,
+      "sha256": "cc41490d739934d93dd9bcd69423ea896eb39d98a669934e690b4e832d125d9b"
+    },
+    {
+      "path": "tests/voice-studio-lane-natural-copy.test.mjs",
+      "lines": 125,
+      "bytes": 9333,
+      "sha256": "25d965d4b68da01b1a7e7f5feefefd9d97b93e33a2f67e3555fbe3a06ddc9998"
     },
     {
       "path": "tests/voice-studio-logout-currentness.test.mjs",
@@ -7831,9 +7837,9 @@
     "id": "C02-SINGLE-DEFAULT-LABEL-20261219",
     "project_id": "C02-TESTER-20261219-R1",
     "base_sha": "382155fba311069f344975661cc7b73627f70578",
-    "application_checkpoint": "c38731b23334c56aa7e5c2ad975e07b0310fb92f",
-    "source_checkpoint": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
-    "source_tree": "974c1fb2ebfe709c8630c37b61b1c3403f9f1807",
+    "application_checkpoint": "d2fb3006e804f70b1ffc2c3ee17acffd9f9f5d97",
+    "source_checkpoint": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
+    "source_tree": "76338b5af49fd931f42fed3459d48b4dfdad6416",
     "branch": "codex/voice-default-single-label-20261219",
     "tracker_issue": 689,
     "tracker_comment": 7809959498,
@@ -7849,11 +7855,11 @@
     "application_records": 3,
     "application_pin": {
       "file": "static/portal/portal.js",
-      "lf_sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
-      "bytes": 4621030
+      "lf_sha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
+      "bytes": 4621142
     },
     "root_functional_repairs": 0,
-    "source_test_files": 14,
+    "source_test_files": 15,
     "reporting_files": 10,
     "generated_metadata_files": 3,
     "size_ac_failures": 1,
@@ -7862,74 +7868,97 @@
     "root_missing_consumer_scope": true,
     "old_assertions_pins_fixtures_held": true,
     "tests": {
-      "red": {
-        "node": "1P4F",
+      "r4_meaningful_red": {
+        "node": "3P2F",
         "python": "2P1F"
       },
-      "green": {
+      "r4_target_green": {
         "node": 5,
         "python": 3
       },
-      "consumers": {
-        "baseline_node": 59,
-        "baseline_python": 31,
-        "initial_branch_node": "58P1F",
-        "initial_branch_python": "29P2F",
-        "initial_python_failures_same_imported_raw_case": true,
-        "final_node": 59,
-        "final_python": 31,
-        "deselected": 3,
-        "new_failures": 0
-      },
-      "focused_raw": {
-        "node": 1,
-        "python": 1
-      },
-      "syntax": "8JS/6PyAST PASS",
-      "full_pytest_pass_claimed": false,
-      "ci_entry": [
+      "r4_shared_comparators": [
         {
-          "id": "ci-node-entry",
+          "id": "green-shared-voice-form-node",
           "exit": 0,
           "summary": [
-            "# Subtest: vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 20 - vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 21 - vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 27 - vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 28 - vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 38 - en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 39 - en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 45 - en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 46 - en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 56 - zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 57 - zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 63 - zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
-            "# Subtest: zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "ok 64 - zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
-            "# tests 398",
-            "# pass 398",
+            "# tests 79",
+            "# pass 79",
             "# fail 0",
-            "# duration_ms 128542.2619"
+            "# duration_ms 72101.5193"
           ]
         },
         {
-          "id": "ci-python-collector",
+          "id": "green-same-consumers-node",
           "exit": 0,
           "summary": [
-            "19 passed in 18.24s\r"
+            "# tests 59",
+            "# pass 59",
+            "# fail 0",
+            "# duration_ms 13597.4691"
+          ]
+        },
+        {
+          "id": "green-shared-voice-form-python",
+          "exit": 0,
+          "summary": [
+            "50 passed in 253.63s (0:04:13)\r"
+          ]
+        },
+        {
+          "id": "green-same-consumers-python",
+          "exit": 0,
+          "summary": [
+            "31 passed, 3 deselected in 28.55s\r"
           ]
         }
-      ]
+      ],
+      "r5_feature_git_guard": [
+        {
+          "id": "node",
+          "exit": 0,
+          "featureObjectRejected": false,
+          "summary": [
+            "✔ raw portal.js matches independent 3-record BASE oracle, pins, unchanged i18n, and 1-file app scope (652.9498ms)",
+            "✔ Voice Studio is_default renders one canonical label across VI/EN/ZH create and detail permutations (901.3636ms)",
+            "✔ strict opt-in negatives, non-checkboxes, required mocks, and unrelated checkboxes stay byte-equal BASE (279.7596ms)",
+            "✔ actual /voice-studio/new and detail routes render single canonical label with all other HTML held (855.8218ms)",
+            "✔ finite default-label adapter handles positives, foreign bytes, prose, types, zero I/O, and negatives (1042.3477ms)",
+            "ℹ tests 5",
+            "ℹ pass 5",
+            "ℹ fail 0",
+            "ℹ duration_ms 3742.2694"
+          ]
+        },
+        {
+          "id": "python",
+          "exit": 0,
+          "featureObjectRejected": false,
+          "summary": [
+            "3 passed in 4.01s\r"
+          ]
+        }
+      ],
+      "final_ci_entry": [
+        {
+          "id": "r5-final-ci-node-entry",
+          "exit": 0,
+          "summary": [
+            "# tests 398",
+            "# pass 398",
+            "# fail 0",
+            "# duration_ms 126002.594"
+          ]
+        },
+        {
+          "id": "r5-final-ci-python-collector",
+          "exit": 0,
+          "summary": [
+            "19 passed in 17.66s\r"
+          ]
+        }
+      ],
+      "full_pytest_pass_claimed": false,
+      "coveragePolicy": "Latest distinct gates, no summing repeated imports/matrices. R4 shared79/50 and consumer59/31 held; final R5 target/entry run separately."
     },
     "native": {
       "states": 32,
@@ -7946,18 +7975,29 @@
       "screenshots_inline": 2,
       "screenshots_exported": 0,
       "host_stopped": true,
-      "browser_closed_viewport_reset": true
+      "browser_closed_viewport_reset": true,
+      "final_candidate_bridge": {
+        "applicationSha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
+        "actualMeasuredSource": "c38731b2/2707",
+        "r4ActualGit1fHtmlEqual": true,
+        "r5IndependentV1LiteralsHtmlEqual": true,
+        "actualNativeRerun": false,
+        "heldNativeStates": 32,
+        "heldControlObservations": 832,
+        "notFullC02": true
+      }
     },
     "independent_review": {
+      "status": "R4_R5_SOURCE_FINDINGS_CLOSED",
       "reviewer": "INTERNAL_CODEX_READ_ONLY",
-      "blocking": 0,
-      "important": 0,
-      "minor": 0,
-      "helium_dispatch": "DENIED_BEFORE_EXECUTION_NO_TRANSMISSION",
-      "verification": "ROOT_TERMINAL_AND_NATIVE_SEPARATE"
+      "helium_original_findings_retained": true,
+      "helium_public_review_completed": true,
+      "original_denied_before_publication_preserved": true,
+      "unresolved": 0,
+      "verification": "Root actual terminal/native bridge separate"
     },
     "push_gate": "READY",
-    "source_status": "PREPUSH_READY_CI_PENDING",
+    "source_status": "PREPUSH_READY_NEW_HEAD_CI_PENDING",
     "deploy": "NO",
     "live_pass": "NOT_TESTED_FOR_CANDIDATE",
     "whole_goal_complete": false,
@@ -7966,19 +8006,230 @@
     "production_data_writes": 0,
     "final_head_verifier_required": true,
     "final_head_policy": "Final metadata HEAD bound externally; source checkpoint is audited ancestor.",
-    "metadata_files_measured": 390,
+    "metadata_files_measured": 391,
+    "prior_publication_1f_snapshot": {
+      "id": "C02-SINGLE-DEFAULT-LABEL-20261219",
+      "project_id": "C02-TESTER-20261219-R1",
+      "base_sha": "382155fba311069f344975661cc7b73627f70578",
+      "application_checkpoint": "c38731b23334c56aa7e5c2ad975e07b0310fb92f",
+      "source_checkpoint": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+      "source_tree": "974c1fb2ebfe709c8630c37b61b1c3403f9f1807",
+      "branch": "codex/voice-default-single-label-20261219",
+      "tracker_issue": 689,
+      "tracker_comment": 7809959498,
+      "manifest": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
+      "spec": "docs/superpowers/specs/2026-12-19-voice-studio-default-single-label.md",
+      "prepush_report": "docs/reports/voice-studio-default-single-label-prepush-20261219.md",
+      "tester_report": "docs/reports/voice-studio-default-single-label-tester-20261219.md",
+      "native_receipt": "docs/reports/voice-studio-default-single-label-native-20261219.json",
+      "application_author": "ANTIGRAVITY_HELIUM_XHIGH",
+      "model": "gemini-helium-xhigh",
+      "effort": "xhigh",
+      "application_files": 1,
+      "application_records": 3,
+      "application_pin": {
+        "file": "static/portal/portal.js",
+        "lf_sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+        "bytes": 4621030
+      },
+      "root_functional_repairs": 0,
+      "source_test_files": 14,
+      "reporting_files": 10,
+      "generated_metadata_files": 3,
+      "size_ac_failures": 1,
+      "size_ac_resolved": true,
+      "legacy_raw_input_ac_handoffs": 1,
+      "root_missing_consumer_scope": true,
+      "old_assertions_pins_fixtures_held": true,
+      "tests": {
+        "red": {
+          "node": "1P4F",
+          "python": "2P1F"
+        },
+        "green": {
+          "node": 5,
+          "python": 3
+        },
+        "consumers": {
+          "baseline_node": 59,
+          "baseline_python": 31,
+          "initial_branch_node": "58P1F",
+          "initial_branch_python": "29P2F",
+          "initial_python_failures_same_imported_raw_case": true,
+          "final_node": 59,
+          "final_python": 31,
+          "deselected": 3,
+          "new_failures": 0
+        },
+        "focused_raw": {
+          "node": 1,
+          "python": 1
+        },
+        "syntax": "8JS/6PyAST PASS",
+        "full_pytest_pass_claimed": false,
+        "ci_entry": [
+          {
+            "id": "ci-node-entry",
+            "exit": 0,
+            "summary": [
+              "# Subtest: vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 20 - vi//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 21 - vi//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 27 - vi//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 28 - vi//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 38 - en//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 39 - en//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 45 - en//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 46 - en//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 56 - zh//documents-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 57 - zh//documents-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 63 - zh//documents/pdf-failed-false: only approved root header/access text changes, data and all other markup remain exact",
+              "# Subtest: zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "ok 64 - zh//documents/pdf-failed-true: only approved root header/access text changes, data and all other markup remain exact",
+              "# tests 398",
+              "# pass 398",
+              "# fail 0",
+              "# duration_ms 128542.2619"
+            ]
+          },
+          {
+            "id": "ci-python-collector",
+            "exit": 0,
+            "summary": [
+              "19 passed in 18.24s\r"
+            ]
+          }
+        ]
+      },
+      "native": {
+        "states": 32,
+        "control_observations": 832,
+        "observations_are_tests": false,
+        "local_synthetic_only": true,
+        "one_label_all_states": true,
+        "duplicate_ids": 0,
+        "horizontal_overflow": 0,
+        "captured_warnings_errors": 0,
+        "vi_create_detail_click_tab_space": true,
+        "full_c02_pass": false,
+        "exact701": "OBSERVER_GAP",
+        "screenshots_inline": 2,
+        "screenshots_exported": 0,
+        "host_stopped": true,
+        "browser_closed_viewport_reset": true
+      },
+      "independent_review": {
+        "reviewer": "INTERNAL_CODEX_READ_ONLY",
+        "blocking": 0,
+        "important": 0,
+        "minor": 0,
+        "helium_dispatch": "DENIED_BEFORE_EXECUTION_NO_TRANSMISSION",
+        "verification": "ROOT_TERMINAL_AND_NATIVE_SEPARATE"
+      },
+      "push_gate": "READY",
+      "source_status": "PREPUSH_READY_CI_PENDING",
+      "deploy": "NO",
+      "live_pass": "NOT_TESTED_FOR_CANDIDATE",
+      "whole_goal_complete": false,
+      "provider_calls": 0,
+      "wallet_mutations": 0,
+      "production_data_writes": 0,
+      "final_head_verifier_required": true,
+      "final_head_policy": "Final metadata HEAD bound externally; source checkpoint is audited ancestor.",
+      "metadata_files_measured": 390,
+      "provenance": {
+        "status": "VERIFIED_SOURCE_CHECKPOINT",
+        "expected_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+        "recorded_audit_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+        "recorded_revision_relation": "ancestor",
+        "source_fingerprint_sha256": "2170704fd1dcb504a28dfed2c70bf2d01cd0f17240038dc30e1b8e28db9be852"
+      },
+      "metadata_checks": [
+        {
+          "id": "portable390-and-original48case-semantics",
+          "exit": 0,
+          "summary": "...                                                                      [100%]\r\n3 passed in 1.65s"
+        }
+      ]
+    },
+    "pr": 904,
+    "prior_pr_head": "1f0539253aada98de27977112cb98dfc3b5cbdd7",
+    "prior_ci": {
+      "run": 50469965869,
+      "status": "FAILURE",
+      "head": "1f0539253aada98de27977112cb98dfc3b5cbdd7",
+      "distinct_failed_tests": 6,
+      "repeated_shards": 4,
+      "node_shared": "73P6F/79",
+      "verify_auth": "SKIPPED",
+      "failuresRetained": true,
+      "reruns": 0,
+      "newHeadCiRequired": true
+    },
+    "review_corrections": {
+      "helium_original": {
+        "blocking": 0,
+        "important": 1,
+        "minor": 4,
+        "evidenceGaps": 2,
+        "retained": true
+      },
+      "r4_closed": [
+        "requiredMark",
+        "control-hybrid",
+        "JS-owned-line-boundary",
+        "Python-owned-line-boundary",
+        "unused-vm"
+      ],
+      "internal_r4_additional_important": "mandatory feature Git object after squash",
+      "r5_important_closed": true,
+      "unresolvedSourceFindings": 0,
+      "reviewer": "INTERNAL_CODEX_READ_ONLY_DELTA",
+      "builder": "HELIUM_EXTRA_SAME_CONVERSATION",
+      "conversation": "b427adfa-1f41-4e11-9e5d-512f5acd1daf",
+      "rootFunctionalRepair": 0,
+      "commentOwnershipGenuineFailures": 1,
+      "commentOwnershipCorrectionPassed": true,
+      "rootLegacyConsumerAndDurabilityContractGapsNotWorkerFailures": true
+    },
     "provenance": {
-      "status": "VERIFIED_SOURCE_CHECKPOINT",
-      "expected_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
-      "recorded_audit_sha": "29631ed680a6cdd58d960b9fc6d5cbea9ecfee9a",
+      "status": "VERIFIED_FRESH_SOURCE_CHECKPOINT",
+      "expected_sha": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
+      "recorded_audit_sha": "7cc0b9c873b4285b0b910d7b1e516a05b792e9b7",
       "recorded_revision_relation": "ancestor",
-      "source_fingerprint_sha256": "2170704fd1dcb504a28dfed2c70bf2d01cd0f17240038dc30e1b8e28db9be852"
+      "source_fingerprint_sha256": "7ab5b60f9a649217c9b724a35d60a26ed849827d95ccc13f489da600dd930229"
     },
     "metadata_checks": [
       {
-        "id": "portable390-and-original48case-semantics",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "-o",
+          "addopts=",
+          "-p",
+          "no:cacheprovider",
+          "--tb=short",
+          "-q",
+          "tests/test_p0_05d_tester_workspace.py::test_readiness_json_has_explicit_truth_and_file_metadata",
+          "tests/test_p0_05d_tester_workspace.py::test_source_has_exact_sequential_48_cases",
+          "tests/test_p0_05d_tester_workspace.py::test_original_case_semantics_and_risk_are_preserved"
+        ],
         "exit": 0,
-        "summary": "...                                                                      [100%]\r\n3 passed in 1.65s"
+        "paths": 391,
+        "summary": "...                                                                      [100%]\r\n3 passed in 1.63s"
       }
     ]
   },
