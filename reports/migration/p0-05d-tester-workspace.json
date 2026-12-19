@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-18T11:52:38.468Z",
-  "local_files_refresh_scope": "C09 public placeholder finalize: portable LF metadata for372paths; only new scoped session and measured localfiles; historical snapshots preserved.",
+  "local_files_refreshed_at": "2026-12-19T03:26:56.252Z",
+  "local_files_refresh_scope": "Public caption19Dec: mechanical portableLF metadata refresh380paths; oldcasecatalogue/historicalfieldsheld.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 3001,
-      "bytes": 308238,
-      "sha256": "d56d14876b57c7f1f74c424b9e1b5a43b7e77100c7dba1eedbd1145923c4b41a"
+      "lines": 3018,
+      "bytes": 309087,
+      "sha256": "15b6684d731e1b0a25a5210e55cb14d18d23f0479abae0a05c8678cf561d6dc7"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2698,21 +2698,21 @@
     },
     {
       "path": "MAP.md",
-      "lines": 136,
-      "bytes": 16166,
-      "sha256": "a2c025dabf1c527dbd40c9deaf6f72505fea37d0330e7650826e8350851ccbde"
+      "lines": 141,
+      "bytes": 16586,
+      "sha256": "5b98ea57ca3bd91dc4b1284b66601edad935fc7836967bb9e6961729c06d1de7"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5911,
-      "bytes": 445059,
-      "sha256": "b73d0ed227efeb3b62c0dfc16c10d5d93fd98fe0501873b227c40605ccc04dfc"
+      "lines": 5918,
+      "bytes": 445734,
+      "sha256": "ba646b0b8716edd90c515334d096aae9e8df5b5eb53ae94c34efaf1314825b6d"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4542,
-      "bytes": 400441,
-      "sha256": "666c160f0bc25d83a4b4c6ca67729fc40fa312cd804930fbd818cac9848652d1"
+      "lines": 4557,
+      "bytes": 401995,
+      "sha256": "8afb15736576c3bba312fc81f449ca6963927c7d84000a1a1f1fb0fd1293a2f2"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2767,6 +2767,18 @@
       "lines": 94,
       "bytes": 5236,
       "sha256": "963e23e6763c286e0e121b1fc190c5dfb8fd66aa463579f8aaa4accf1f7341e2"
+    },
+    {
+      "path": "docs/reports/public-auth-caption-prepush-20261219.md",
+      "lines": 69,
+      "bytes": 4084,
+      "sha256": "c25ca5b3013d71c01bc108160f80489295d58236374ea2cd62e715189cceb7c4"
+    },
+    {
+      "path": "docs/reports/public-auth-caption-tester-20261219.md",
+      "lines": 62,
+      "bytes": 3360,
+      "sha256": "9de446346f8c6e91af7f0ba3b741b1e48afdca70b3fd666b371b702251f4c76b"
     },
     {
       "path": "docs/reports/public-auth-placeholder-prepush-20261218.md",
@@ -2974,9 +2986,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 369,
-      "bytes": 37069,
-      "sha256": "1d82de356dec0edb613bc5c75e8a5fdbde533177840ff54ed649d775065b7489"
+      "lines": 385,
+      "bytes": 38262,
+      "sha256": "f9d1f0fe47df962bb9ce658702db6e95667e05fa3f7c1bd734b45d404639879a"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3237,6 +3249,18 @@
       "sha256": "573ba5b7925b7233622303f6e1bef27cf31e33c7d132e7cf0ab47303f9acff8b"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-19-public-auth-caption-consistency.md",
+      "lines": 67,
+      "bytes": 3818,
+      "sha256": "260f53a285cb5726929757812b79164730f137bc81c7b231872daddc7edade6b"
+    },
+    {
+      "path": "docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md",
+      "lines": 31,
+      "bytes": 1856,
+      "sha256": "ec0bad239c27d0ceb483722e6aed50f55c54c79a3cac080e2dbd5c569abe4430"
+    },
+    {
       "path": "reports/audit/WEBAPP-BOT-PARITY-UIUX-MASTER-CHECKLIST-R218.md",
       "lines": 4036,
       "bytes": 320150,
@@ -3449,8 +3473,8 @@
     {
       "path": "static/portal/portal-i18n.js",
       "lines": 26925,
-      "bytes": 2891379,
-      "sha256": "9ae7b436d42a05d4514e7f0d0df474d7da15e6f7b6706fb0560c4676ccc60e96"
+      "bytes": 2891382,
+      "sha256": "ea226b5e794c0970542ed24b66e8749396d72c0a64a4dcc48c46db12dcd0b79f"
     },
     {
       "path": "static/portal/portal-theme.css",
@@ -3461,8 +3485,8 @@
     {
       "path": "static/portal/portal.js",
       "lines": 44342,
-      "bytes": 4620844,
-      "sha256": "3b0fb181867bf42ec87daac154fc3683bed6b08143fd0f0a2cefc91b1ba6cc2b"
+      "bytes": 4620853,
+      "sha256": "fd7c3cb0e2c316d7a72db066027a1c0a8552bd70efd8aa07e42decd2c2febfd3"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3945,6 +3969,12 @@
       "sha256": "a0dec5954af16e47c6dab42b5bc1dbbe9417372bd0b1e6b3d65b5cea389ad6e7"
     },
     {
+      "path": "tests/helpers/public-auth-caption-historical.mjs",
+      "lines": 141,
+      "bytes": 5017,
+      "sha256": "519b5de2dae933a89e2b0103f7b51cc49b0fd19ef11b00218876507224c3ab3d"
+    },
+    {
       "path": "tests/helpers/public-auth-natural-historical.mjs",
       "lines": 35,
       "bytes": 1953,
@@ -3961,6 +3991,12 @@
       "lines": 230,
       "bytes": 10093,
       "sha256": "d6ef53d31093769dd011cf03129b4665b9803b96ef4a921bc84c66dd68d42ea3"
+    },
+    {
+      "path": "tests/helpers/public_auth_caption_historical.py",
+      "lines": 158,
+      "bytes": 5349,
+      "sha256": "fe3e771f1d6378864833a46bafcd405e527d2b55f994414f952e17beb250c28c"
     },
     {
       "path": "tests/helpers/public_auth_natural_historical.py",
@@ -3982,15 +4018,15 @@
     },
     {
       "path": "tests/helpers/recovery-natural-historical.mjs",
-      "lines": 230,
-      "bytes": 10696,
-      "sha256": "4e2a28b84fdd2a1737f4abdac02df1448a23fb96477d5587fd7dc394001c5abe"
+      "lines": 232,
+      "bytes": 10846,
+      "sha256": "1959500190de5f4c106273bc1e6e941dd4f59b7f4ca5cfe97ebfbee4c3e19e23"
     },
     {
       "path": "tests/helpers/recovery_natural_historical.py",
-      "lines": 238,
-      "bytes": 11503,
-      "sha256": "d9098fcd69960704512812b5f0d9d0d949f63a60b1cd84af72aecd70717b1aae"
+      "lines": 241,
+      "bytes": 11651,
+      "sha256": "796f7d204e8a7c041429b1d0b5cbc0337b65bcb5a3fb06db62d711b7436aed7e"
     },
     {
       "path": "tests/helpers/step6-closure-historical.mjs",
@@ -4204,9 +4240,9 @@
     },
     {
       "path": "tests/landing-hero-emphasis-locale.test.mjs",
-      "lines": 163,
-      "bytes": 9573,
-      "sha256": "a070895a0be3e4c57a04b50c569c61d8998688635cccad7d34cb1295a27d7f9a"
+      "lines": 164,
+      "bytes": 9626,
+      "sha256": "f8fd7df1148e14150725658ddac93fc8b525b5422bd075a3b78f5e01163774df"
     },
     {
       "path": "tests/landing-workflow-plain-language.test.mjs",
@@ -4269,6 +4305,12 @@
       "sha256": "c347f8f7049354ac6b4fb267eda042d558f9636493c1b5133af0f522ec6f56a4"
     },
     {
+      "path": "tests/public-auth-caption-consistency.test.mjs",
+      "lines": 310,
+      "bytes": 20081,
+      "sha256": "848ee994e18670705297ec61842d2c1ba443d3b93a3ec52a3a336230f9b02eee"
+    },
+    {
       "path": "tests/public-auth-natural-copy.test.mjs",
       "lines": 65,
       "bytes": 4081,
@@ -4294,9 +4336,9 @@
     },
     {
       "path": "tests/recovery-natural-copy.test.mjs",
-      "lines": 300,
-      "bytes": 25231,
-      "sha256": "8a2425df40402025290994ace7d660f025889c9d893731a3ed82394cb2eb4c04"
+      "lines": 301,
+      "bytes": 25423,
+      "sha256": "4239a6fe217e8fc7bdcb9bbb71ddcdfbef8c59c7387865c509a2c56ce36714c1"
     },
     {
       "path": "tests/test_account_center_locale_contracts.py",
@@ -4389,6 +4431,12 @@
       "sha256": "33edaabf3c31e006f72638e0eb6f38473fb68572b8716b3e10f36d6b4e764b46"
     },
     {
+      "path": "tests/test_public_auth_caption_consistency.py",
+      "lines": 267,
+      "bytes": 14355,
+      "sha256": "88088f98df9121ef82a1b7a999ea6b5c657ddda4ab8a6c71d2e3e45b2cfcac91"
+    },
+    {
       "path": "tests/test_public_auth_natural_historical.py",
       "lines": 65,
       "bytes": 3142,
@@ -4414,9 +4462,9 @@
     },
     {
       "path": "tests/test_recovery_natural_history.py",
-      "lines": 199,
-      "bytes": 13931,
-      "sha256": "ed483cf886ec3eb484ab97b07d0ac5ab1aeb86c3615b8cde2297e4c1218b59be"
+      "lines": 206,
+      "bytes": 14208,
+      "sha256": "cd835bef664bcd2a36bcae0bf0738c20b7539b89ba290f1f7c35fb2ee27160bc"
     },
     {
       "path": "tests/test_shared_select_historical_static.py",
@@ -4432,9 +4480,9 @@
     },
     {
       "path": "tests/test_step6_closure_historical.py",
-      "lines": 108,
-      "bytes": 5784,
-      "sha256": "bc4aae71e069ee95f36128bb4a60e30a93588859910802d276b3af7505a3d3d0"
+      "lines": 109,
+      "bytes": 5872,
+      "sha256": "bc8fe4e02a953b6ecaf0e40a0f450edd56ae663eb8d3aa480d61fac31dc01e9f"
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
@@ -7718,5 +7766,88 @@
       "fullMetadataModuleRerun": false,
       "permissionWorkaroundOrSkipAdded": false
     }
+  },
+  "latest_public_auth_caption_session": {
+    "id": "PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219",
+    "project_id": "PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219-TESTER",
+    "base_sha": "94a52616168455a9463e8b9815f9855c761eef16",
+    "source_checkpoint": "151a4edb89c8ed18ef39be3a2ec38abde113eb10",
+    "source_tree": "a2f325d356264ae8558912dbe411cb1e52b3209b",
+    "branch": "codex/public-auth-caption-20261219",
+    "tracker_issue": 689,
+    "tracker_comment": 7809959498,
+    "manifest": "docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md",
+    "spec": "docs/superpowers/specs/2026-12-19-public-auth-caption-consistency.md",
+    "prepush_report": "docs/reports/public-auth-caption-prepush-20261219.md",
+    "tester_report": "docs/reports/public-auth-caption-tester-20261219.md",
+    "application_author": "ANTIGRAVITY_HELIUM_XHIGH",
+    "model": "gemini-helium-xhigh",
+    "effort": "xhigh",
+    "application_files": 2,
+    "application_records": 4,
+    "application_pins": [
+      {
+        "file": "static/portal/portal-i18n.js",
+        "lf_sha256": "ea226b5e794c0970542ed24b66e8749396d72c0a64a4dcc48c46db12dcd0b79f",
+        "bytes": 2891382
+      },
+      {
+        "file": "static/portal/portal.js",
+        "lf_sha256": "fd7c3cb0e2c316d7a72db066027a1c0a8552bd70efd8aa07e42decd2c2febfd3",
+        "bytes": 4620853
+      }
+    ],
+    "source_test_files": 13,
+    "root_functional_repairs": 0,
+    "old_assertions_pins_fixtures_held": true,
+    "independent_review": {
+      "recommendation": "SOURCE_ELIGIBLE",
+      "verification": "NOT_RUN_BY_REVIEWER",
+      "blocking": 0,
+      "important": 2,
+      "minor": 3,
+      "important_closed_by_root": 2,
+      "unresolved_important": 0,
+      "source_delta_after_review": "two CI imports and two finite provenance-path literals only; app held",
+      "result_sha256": "2727a999c738c536e3cad70dc5cd19eeef59f658b012bb6b8d235a6136e5a84b"
+    },
+    "tests": {
+      "red": {
+        "node": "2P3F",
+        "python": "2P1F"
+      },
+      "green_final": {
+        "node": "5P0F",
+        "python_ci_collector": "16P0F includes3newdistinctcases"
+      },
+      "node_ci_entry": "393P0F before final2metadata-path-only test edit; held, not fresh393finalrun",
+      "consumers": {
+        "node_base": "22P0F",
+        "node_branch": "22P0F",
+        "python_base": "31P1F/3deselected",
+        "python_branch": "31P1F/3deselected",
+        "same_failure": "test_public_auth_locale_copy_is_complete_without_new_browser_authority",
+        "new_failures": 0
+      }
+    },
+    "metadata_files_measured": 380,
+    "source_status": "PREPUSH_READY_CI_PENDING",
+    "push_gate": "READY",
+    "deploy": "NO",
+    "live_pass": "NOT_TESTED_FOR_CANDIDATE",
+    "whole_goal_complete": false,
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "final_head_verifier_required": true,
+    "final_head_policy": "FinalmetadataHEAD recorded externally; sourcecheckpoint is auditedancestor with identical eligible source.",
+    "provenance": {
+      "status": "VERIFIED_SOURCE_CHECKPOINT",
+      "expected_sha": "151a4edb89c8ed18ef39be3a2ec38abde113eb10",
+      "recorded_audit_sha": "151a4edb89c8ed18ef39be3a2ec38abde113eb10",
+      "recorded_revision_relation": "ancestor",
+      "source_fingerprint_sha256": "0be1dbf57b75056e8f031b5d71bf24f53086c7558bcfc75cb505b6b130eb0e56"
+    },
+    "metadata_checks": "3 focused original48case/portableLF/380pathreadiness gates PASS; terminal receipt"
   }
 }
