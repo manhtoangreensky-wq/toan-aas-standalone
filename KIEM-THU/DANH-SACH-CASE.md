@@ -1,5 +1,21 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## C02-SINGLE-DEFAULT-LABEL — 19/12/2026
+
+BASE382155fb; sourcec38731b2; docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md; soleIssue689/comment7809959498. PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+| Case | Kết quả bắt buộc | Bằng chứng |
+|---|---|---|
+| VDL-01 | 3apprecords/1strictcaller | physicalrawNode5/Py3GREEN |
+| VDL-02 | một nhãn native đầy đủ tạo/chi tiết3locale |32states/832observations,0dupIDs/overflow |
+| VDL-03 | bấmnhãn/Tab/Space/attrs/help/siblings giữ |VI2form thực +VM comparators |
+| VDL-04 | oldpins/fixtures/assertions/history giữ |meaningfulRED +same59Node/31PyconsumersPASS |
+| VDL-05 | review độc lập không lỗi cần sửa |internalCodex0findings; Heliumdispatchnotrun |
+| VDL-06 | tài liệu/provenance |docs prepared; Webprovenancepending |
+| VDL-07 | PRCI/mainCI/Webdeploy/runtime/scopedLIVE |OPEN |
+
+Không đóng wholeC02/fullgoal; exact701/hardware/signed/PWAfalse/24hidle/G3trace/motionlast còn mở.
+
 ## PUBLIC-AUTH-CAPTION-CONSISTENCY — 19/12/2026
 
 BASE94a52616; project docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md; cùngIssue689/comment7809959498.

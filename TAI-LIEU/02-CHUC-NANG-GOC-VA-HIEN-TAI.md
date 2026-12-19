@@ -1,5 +1,18 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## C02 — đối chiếu nhãn hồ sơ ưu tiên, 19/12/2026
+
+PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+| Chức năng hiện hữu | Bản sửa đã đo | Giữ nguyên/giới hạn |
+|---|---|---|
+| Tạo/sửa hồ sơ có lựa chọn ưu tiên | Một nhãn đầy đủ, chỉis_default opt-in | id/name/value/checked/disabled/help/action/payload giữ |
+| VI/EN/ZH riêng nội dung khách | Nhãn theo ngôn ngữ tài khoản; native32states | Nội dung mẫuVI vẫn giữ trongEN/ZH; khôngdịch dữ liệu khách |
+| Kiểm thử nguồn và lịch sử | BASE+3literaloracle độc lập; finiteinverse; oldpins giữ | Không đổi assertions/fixtures hoặc coi832observations là832tests |
+| Bàn phím/bấm nhãn | False->true, Tab đến tags rõ,Space vềfalse | NativeVI đãđo; không hardware/fullWCAG/signedLIVEclaim |
+
+INITIAL_FEATURE_DOC=NOT_FOUND kế thừa bounded10-source search đã ghi tại mục1/2 bên dưới. Không tìm lại toànrepo/tự tạo featurelist gốc. Chỉ đối chiếu chức năng hiện hữu; không thêm audio/engine/provider. Fullgoal còn mở.
+
 ## Hiện hành 19/12/2026 — nhãn truy cập công khai, ứng viên cục bộ
 
 PR902 đã MERGE/DEPLOY/scopedLIVE tại main94a52616 theo receipt giữ; các dòng “chưa phát hành”18/12 phía dưới là lịch sử, không chạy lại pipeline để viết đoạn này.

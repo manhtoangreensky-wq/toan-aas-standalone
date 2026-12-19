@@ -1,5 +1,11 @@
 # MAP — TOAN AAS standalone WebApp
 
+## C02 nhãn hồ sơ ưu tiên — 19/12/2026, ứng viên cục bộ
+
+PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+Chỉ3record portal.js: strictboolean singleCheckboxLabel opt-in duy nhất is_default trong VoiceStudio; create/detail dùng một nhãn đầy đủ, mọi field khác/attrs/help/payload giữ. Không đổi i18n/CSS/auth/integration/backend/motion. TargetNode5/Py3; sameconsumers59Node/31Py+3deselected đạt sau4oldRAWseams. Native32states/832observations,0dupIDs/overflow; không832tests. InternalTester0finding, không gọi làHeliumreview (dispatch bị chặn). Spec/report/project C02-19/12; provenance/release còn mở. FullC01–C14 active, motionlast.
+
 ## Nhãn truy cập công khai — 19/12/2026
 
 PR902 placeholder đã delivered tại main94a theo receipt giữ; pending18/12 bên dưới là lịch sử. Candidate mới chỉ3access.brand.subtitle +1VIrenderfallback trong2appfiles, không đổi kiến trúc/auth/CSS/motion. Node5/Py3GREEN; consumer22Node/Py31P1FsameBASE. FullgoalACTIVE/motionlast. Spec/report/project caption19/12; chưa phát hành candidate.

@@ -1,5 +1,13 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## C02 — lựa chọn hồ sơ ưu tiên, 19/12/2026
+
+PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+Trong bản cục bộc38731b2, tạo và sửa hồ sơ giọng dùng một nhãn “Ưu tiên hồ sơ này trong phòng thu” (Anh/Trung theo ngôn ngữ tài khoản). Bấm nhãn hoặc phímSpace vẫn đổi ô chọn; Tab đi tới Từ khóa, focus rõ. Ý nghĩa lưu ưu tiên, API, quyền, giá trị, trợ giúp và các checkbox khác không đổi.
+
+Chỉ3record/1appfile. Native32states tạo/chi tiết VI/EN/ZH sáng/tối,832observations,0duplicateIDs/overflow; fonts16px<=700/15px1440. Target5Node/3Py; cùngconsumer59Node/31Py đạt. Chưa test signedproduction hoặc nhận fullC02/WCAG; exact701/hardware/PWAfalse/24hidle/G3trace/motion giữmở. Không thay ENV/Bot/provider/ví/data. Xem spec/report/project C02-19/12.
+
 ## Hiện hành 19/12/2026 — nhãn truy cập công khai, ứng viên cục bộ
 
 PR902 đã MERGE/DEPLOY/scopedLIVE tại main94a52616 theo receipt giữ; các dòng “chưa phát hành”18/12 phía dưới là lịch sử, không chạy lại pipeline để viết đoạn này.

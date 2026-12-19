@@ -1,5 +1,21 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## CURRENT 19/12/2026 — C02 một nhãn; fullgoal ACTIVE
+
+PR903 đã delivered tại main382155fb theo receipt giữ (PRCI6/mainCI6, một Webdeploy50459558825, scoped publicLIVE). Không chạy lại pipeline cũ; các đoạn pending publiccaption phía dưới là lịch sử. C02 mới chỉ local tại sourcec38731b2, chưa push/PR/deploy.
+
+- [x] C02 lỗi hai nhãn đã đo; sameSPEC/3exactapprecords từHeliumExtra,Rootrepair0.
+- [x] Tests-first meaningfulRED ->Node5/Py3GREEN; strictflag/locale/attrs/help/siblings giữ.
+- [x] R3 bổsung4oldRAWinputseams sauRootscopegap; focused1Node/1Py, sameconsumers59Node/31Py PASS; giữ originalfailures.
+- [x] Native32states/832observations tạo/chi tiết3locale sáng/tối;0dupIDs/overflow; VIlabelclick/Tab/Space thực.
+- [x] Internalindependent source review0finding; không giả Heliumreview khi dispatchdenied.
+- [ ] C02 docs/featurecrosswalk/Tester/Webprovenance seal, một draftPR/requiredCI6/main6.
+- [ ] Một Webdeploy/runtime/byteparity/scopedactualLIVE; signedproduction không được thay bằng publicHTTP200.
+- [ ] Exact701observergap/fullC02/C01–C14 signed/Admin/hardware/PWAflagfalse/real24hidle/G3trace cònmở.
+- [ ] Motion7a rồi7b CUỐI, đo actualinteraction, không nhận proxy34ms làINP.
+
+Các đoạn pending trước checkpoint này chỉ là lịch sử, không restart releases/workers. Spec/report/projectC02-19/12 là nguồn scoped hiện hành.
+
 ## Tiếp tục19/12/2026 — publicauth captions / fullgoal còn mở
 
 - [x] PR902scopedLIVE/main94a giữ nguyên; không chạy lại CI/artifacts/deploy/màu cũ.

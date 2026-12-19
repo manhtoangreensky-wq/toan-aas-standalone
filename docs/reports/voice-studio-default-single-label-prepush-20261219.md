@@ -1,0 +1,83 @@
+# C02 nhãn hồ sơ ưu tiên — hồ sơ trước phát hành, 19/12/2026
+
+Đang đọc và áp dụng skill owner-governed-codex cho task này.
+
+TASK=C02-SINGLE-DEFAULT-LABEL-20261219; LOCAL_BOUNDED_VERIFIED_RELEASE_PENDING.
+BASE_SHA=382155fba311069f344975661cc7b73627f70578.
+SOURCE_CHECKPOINT=c38731b23334c56aa7e5c2ad975e07b0310fb92f.
+FILES_CHANGED=14source/testpaths;10reportingdocs;3Webmetadata planned separately.
+HEAD_SHA=final reporting/provenance commit to be bound externally.
+
+## Thay đổi thực tế
+
+Chỉ ba record portal.js, one strict-boolean opt-in cho VoiceStudio is_default.
+Tạo mới/chi tiết cùng fieldlist: một nhãn đầy đủ thay vì hai nhãn khác chữ.
+Các checkbox khác, noncheckbox, inputattrs/help/actions/payload giữ nguyên.
+No i18n/CSS/auth/backend/integration/motion/Bot/engine/provider/ví changes.
+Application SHA2562707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da,
+4621030bytes. All appbytes after source review/native held.
+
+## Terminal evidence
+
+| Gate | BASE/before | Final actual |
+|---|---|---|
+| Node new raw/render/history5tests |1P4F exit1|5P0F exit0,3055.4293ms|
+| Python new raw/history3tests |2P1F exit1|3P0F exit0,2.54s|
+| Same Node consumers8files |59P0F|59P0F exit0,12014.6082ms|
+| Same Python consumers5files |31P0F/3deselected|31P0F/3deselected exit0,29.99s|
+| Focused oldRAW after R3 |earlier newfailure retained|Node1/Py1 exit0|
+| Syntax/scope/diffcheck |N/A|8JSchecks +6PyASTpaths,14pathscope,protected unchanged|
+
+Node command:
+`node --test --test-reporter=tap tests/public-auth-caption-consistency.test.mjs tests/recovery-natural-copy.test.mjs tests/landing-customer-natural-copy.test.mjs tests/landing-customer-natural-history-pressure.test.mjs tests/step6-closure-historical.test.mjs tests/voice-studio-locale-presentation.test.mjs tests/voice-studio-detail-label-history.test.mjs tests/voice-controls-contract.test.mjs`.
+
+Python command:
+`python -B -m pytest --noconftest -o addopts= -p no:cacheprovider --tb=short -q -k "not TestVoiceStudioDefaultSingleLabel" tests/test_public_auth_caption_consistency.py tests/test_recovery_natural_history.py tests/test_landing_customer_natural_copy.py tests/test_step6_closure_historical.py tests/test_voice_studio_detail_label_history.py`.
+
+Original branch consumer58P1FNode/29P2FPy not erased: two old physical RAW
+reads missed new inverse. R1 Root did not allow/provide these two files;
+R3 adds four exact seams, not weaker pins/assertions or skipped tests.
+BASELINE_FAILURES=0; FINAL_BRANCH_FAILURES=0; NEW_FAILURES=0 only in same
+declared consumer comparison. Not fullpytestPASS.
+
+## Native and independent review
+
+Actual existing native browser on isolated runtime at sourcecheckpoint:
+32states,832controlobservations (not832tests); one full label allstates,
+0duplicateIDs/overflow, siblings preserved. VI320/390/700/1440 and
+EN/ZH390/1440 xlight/dark xcreate/detail. Actualhtml vi/en/zh-CN and
+theme button confirmed. Noncheckbox fonts16px<=700/15px1440.
+VI labelclick/focus/Tab/Space restoration actual on create/detail; finalfalse.
+Two inline screenshots viewed; no exported artifact claim. Captured logs0.
+See compact native receipt; exact701 and separate English AXsnapshot not claimed.
+
+Independent internal Codex read-only review found0blocking/important/minor.
+No app repair by Root/reviewer. Intended fresh Helium Extra review was blocked
+before transmission by auto-review; do not call internal review Helium.
+Reviewer report and project identify the alternative explicitly.
+
+## Three-part prepush gate
+
+1. Current behavior updated in TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md.
+2. Crosswalk in TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md.
+   INITIAL_FEATURE_DOC=NOT_FOUND inherited documented bounded10-source search;
+   do not claim a fresh whole-repo search or invent original functionality.
+3. Independent project docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md
+   at fixed sourcecheckpoint; read-only review complete, release ACs retained.
+
+PUSH_GATE=BLOCKED_PENDING_GENERATED_PROVENANCE_AND_PUBLICATION.
+PROVIDER_CALLS=0; WALLET_MUTATIONS=0; PRODUCTION_DATA_WRITES=0.
+DEPLOY=NO; LIVE_PASS=NOT_TESTED_FOR_CANDIDATE; WHOLE_GOAL_COMPLETE=false.
+PR903 delivered at BASE remains protected; do not rerun old release.
+
+## Truthful limits
+
+No production form mutation/login/profile/cookie change. Fixture only:
+one synthetic account/onevault/twoscripts, child-only dummy secret, SQLite/
+assets temp, outboundguardactive0 only. Both fixtures STOPPED by explicitstop;
+browser localtabclosed/viewportreset. Sandboxhost timeout not appfailure.
+Signed language came from actual profile; querylang alone not proof. Local
+normal language controls savedVI->EN->ZH->VI; user content untouched.
+
+Full C01–C14, signed/Admin/hardware, PWAflagfalse, real24hidle, G3trace and
+motion7a then7b LAST remain open. No global lesson promotion.
