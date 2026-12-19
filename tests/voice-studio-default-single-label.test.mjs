@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import "./voice-studio-default-label-pressure.test.mjs";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import {

@@ -28,8 +28,15 @@ const R2_OLD =
 const R2_NEW =
   '      { name: "is_default", label: voiceStudioText("field.isDefault.label", "Ưu tiên hồ sơ này"), type: "checkbox", singleCheckboxLabel: true, checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: voiceStudioText("field.isDefault.help", "") },';
 
+let recentSuccesses = [];
+
 const fail = (reason) => new Error(`${FAILURE_PREFIX} ${reason}`);
 const hasOwnedSignal = (source) => EXPECTED_MARKER_COUNTS.some(([marker]) => source.includes(marker));
+
+function rememberSuccess(file, source, result) {
+  const kept = recentSuccesses.filter((entry) => !(entry.file === file && entry.source === source));
+  recentSuccesses = [{ file, source, result }, ...kept].slice(0, 2);
+}
 
 function countLiteral(source, needle) {
   let count = 0;
@@ -117,7 +124,20 @@ export function voiceStudioDefaultLabelHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") {
     throw new TypeError(`${FAILURE_PREFIX} source and file must be primitive strings`);
   }
-  if (file !== PORTAL_FILE || source === "" || !hasOwnedSignal(source)) {
+  if (file !== PORTAL_FILE || source === "") {
+    return source;
+  }
+  for (let i = 0; i < recentSuccesses.length; i += 1) {
+    const entry = recentSuccesses[i];
+    if (entry.file === file && entry.source === source) {
+      if (i !== 0) {
+        recentSuccesses.splice(i, 1);
+        recentSuccesses.unshift(entry);
+      }
+      return entry.result;
+    }
+  }
+  if (!hasOwnedSignal(source)) {
     return source;
   }
   for (const [marker, expected] of EXPECTED_MARKER_COUNTS) {
@@ -155,5 +175,6 @@ export function voiceStudioDefaultLabelHistoricalSource(source, file) {
   if (hasOwnedSignal(out)) {
     throw fail("residual owned default-label signal after inversion");
   }
+  rememberSuccess(file, source, out);
   return out;
 }
