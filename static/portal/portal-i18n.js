@@ -182,7 +182,7 @@
 
       "access.locale.label": "Ngôn ngữ giao diện",
       "access.nav.backWelcome": "Giới thiệu",
-      "access.brand.subtitle": "Không gian AI",
+      "access.brand.subtitle": "Không gian làm việc",
       "access.admin.action": "Đăng nhập quản trị",
       "access.admin.backCustomer": "Quay lại đăng nhập khách hàng",
       "access.admin.heading": "Đăng nhập quản trị",
@@ -536,7 +536,7 @@
 
       "access.locale.label": "Interface language",
       "access.nav.backWelcome": "Overview",
-      "access.brand.subtitle": "AI workspace",
+      "access.brand.subtitle": "Workspace",
       "access.admin.action": "Sign in to administration",
       "access.admin.backCustomer": "Back to customer sign-in",
       "access.admin.heading": "Administration sign-in",
@@ -890,7 +890,7 @@
 
       "access.locale.label": "界面语言",
       "access.nav.backWelcome": "产品介绍",
-      "access.brand.subtitle": "AI 工作空间",
+      "access.brand.subtitle": "工作空间",
       "access.admin.action": "登录管理中心",
       "access.admin.backCustomer": "返回客户登录",
       "access.admin.heading": "管理中心登录",

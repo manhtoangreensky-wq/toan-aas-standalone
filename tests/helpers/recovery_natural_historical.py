@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from .public_auth_caption_historical import public_auth_caption_historical_source
+
 RECOVERY_NATURAL_FAILURE_PREFIX = "FAIL:"
 RECOVERY_NATURAL_SCHEMA = "recovery-natural-copy-source.v1"
 RECOVERY_NATURAL_SPEC_ID = "RECOVERY-NATURAL-COPY"
@@ -208,6 +210,7 @@ def recovery_natural_historical_source(source: str, file: str) -> str:
     """Revert approved RECOVERY-NATURAL-COPY R1 spans back to BASE."""
     if type(source) is not str or type(file) is not str:
         raise TypeError(f"{RECOVERY_NATURAL_FAILURE_PREFIX} source and file must be primitive strings")
+    source = public_auth_caption_historical_source(source, file)
     if file not in _KNOWN_FILES or source == "" or not _has_owned_signal(source, file):
         return source
     compiled = _load_compiled()

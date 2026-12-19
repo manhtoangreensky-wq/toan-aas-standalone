@@ -1,5 +1,22 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## PUBLIC-AUTH-CAPTION-CONSISTENCY — 19/12/2026
+
+BASE94a52616; project docs/testing/PUBLIC-AUTH-CAPTION-CONSISTENCY-20261219.md; cùngIssue689/comment7809959498.
+
+| Case | Kết quả bắt buộc | Hiện trạng |
+|---|---|---|
+| PAC-01 | raw4record/2fileđúngscope | localPASS |
+| PAC-02 | generic3locale/Adminheld | VMpass/livepending |
+| PAC-03 | VIfallback/otherHTMLheld | localPASS |
+| PAC-04 | finitehistory/negative/thểloạibyte | Node5/Py3targetsPASS |
+| PAC-05 | consumerbaselineequivalent | Node22PASS/Py31P1FsameBASE |
+| PAC-06 | independentreview/docs/provenance | sourceeligible/Rootclosure; provenanceOPEN |
+| PAC-07 | PR/main/Webdeploy/runtime/live | OPEN |
+
+PR902 placeholder delivery đã có bằng chứng giữ; trạng tháiOPEN của mốc18/12 dưới đây chỉ là lịch sử. Không phải đóngwholeC09/goal.
+
+
 ## C09 public placeholder — 18/12/2026
 
 Project KIEM-THU/PHIEN-PUBLIC-AUTH-PLACEHOLDER-20261218.md; BASE e896afbb; sameIssue689/comment7809959498.
