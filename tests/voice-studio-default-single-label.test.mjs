@@ -1,25 +1,13 @@
 import assert from "node:assert/strict";
-import crypto from "node:crypto";
-import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import vm from "node:vm";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import {
-  VAULT_ID,
-  replaceOnce,
-  applyExpectedEdits,
-  swapOnce,
-  loadPortalHarness,
-  splitFieldBlocks,
-  extractLabelsFor,
-  extractFieldBlockById,
-  makeRouteRaw,
-  measureNoIo,
-  baseBlocksInner,
+  VAULT_ID, replaceOnce, applyExpectedEdits, swapOnce, loadPortalHarness,
+  splitFieldBlocks, extractLabelsFor, extractFieldBlockById, makeRouteRaw,
+  measureNoIo, baseBlocksInner, isNonAppPath, gitOut, readRaw, toLf, sha256Hex, byteLen, PUBLISHED_POSTIMAGES,
 } from "./helpers/voice-studio-default-single-label-subject.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,9 +16,11 @@ const PORTAL_FILE = "static/portal/portal.js";
 const I18N_FILE = "static/portal/portal-i18n.js";
 const PORTAL_PIN = {
   before_lf_sha256: "fd7c3cb0e2c316d7a72db066027a1c0a8552bd70efd8aa07e42decd2c2febfd3",
-  after_lf_sha256: "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+  published_lf_sha256: "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+  after_lf_sha256: "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
   before_bytes: 4620853,
-  after_bytes: 4621030,
+  published_bytes: 4621030,
+  after_bytes: 4621142,
   records: 3,
 };
 const I18N_PIN_SHA256 = "ea226b5e794c0970542ed24b66e8749396d72c0a64a4dcc48c46db12dcd0b79f";
@@ -42,7 +32,7 @@ const EDITS = [
       '          ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")\n' +
       '          : (field.checkboxLabel || "Tôi xác nhận");',
     new:
-      '        const checkboxLabel = field.singleCheckboxLabel === true\n' +
+      '        const checkboxLabel = field.singleCheckboxLabel === true && !hasRequiredIndicator\n' +
       '          ? fieldLabel\n' +
       '          : field.checkboxLabelKey\n' +
       '            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")\n' +
@@ -53,7 +43,7 @@ const EDITS = [
     old:
       '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}><label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>${control}${help}${staged}${referencePicker}</div>`;',
     new:
-      '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;',
+      '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true && !hasRequiredIndicator && field.control !== "textarea" && field.control !== "select" ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;',
   },
   {
     file: PORTAL_FILE,
@@ -78,54 +68,50 @@ const HELP_TEXT = {
   en: "This preference applies only in this workspace and does not update settings in other tools or services.",
   zh: "此偏好设置仅适用于当前工作区，不会更改其他工具或服务中的设置。",
 };
-const NON_APP_RELEASE_DOCS = new Set([
-  "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-  "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-  "KIEM-THU/DANH-SACH-CASE.md",
-  "reports/migration/preflight.json",
-  "reports/migration/p0-05d-tester-workspace.json",
-  "reports/migration/web_inventory.json",
-  "PROGRESS.md",
-]);
-const isNonAppPath = (rel) =>
-  rel.startsWith("tests/") || rel.startsWith("docs/") || rel === "MAP.md" || NON_APP_RELEASE_DOCS.has(rel);
-const gitOut = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16e6 }).replace(/\r\n/g, "\n");
-const gitShowLf = (rel) => gitOut(["show", `${BASE_SHA}:${rel}`]);
-const readRaw = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
-const toLf = (text) => text.replace(/\r\n/g, "\n");
-const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
-const byteLen = (text) => Buffer.byteLength(text, "utf8");
+const gitShowLf = (rel) => gitOut(root, ["show", `${BASE_SHA}:${rel}`]);
+const buildPublishedPortalLf = (basePortalLf) => {
+  assert.equal(EDITS.length, PORTAL_PIN.records);
+  assert.equal(PUBLISHED_POSTIMAGES.length, PORTAL_PIN.records);
+  return applyExpectedEdits(basePortalLf, EDITS.map((edit, idx) => ({ file: edit.file, old: edit.old, new: PUBLISHED_POSTIMAGES[idx] })));
+};
+const readLocal = (rel) => readRaw(root, rel);
 
 test("raw portal.js matches independent 3-record BASE oracle, pins, unchanged i18n, and 1-file app scope", () => {
   const basePortalLf = gitShowLf(PORTAL_FILE);
-  const physPortalLf = toLf(readRaw(PORTAL_FILE));
+  const publishedPortalLf = buildPublishedPortalLf(basePortalLf);
+  const physPortalLf = toLf(readLocal(PORTAL_FILE));
   const baseI18nLf = gitShowLf(I18N_FILE);
-  const physI18nLf = toLf(readRaw(I18N_FILE));
+  const physI18nLf = toLf(readLocal(I18N_FILE));
   assert.equal(EDITS.length, PORTAL_PIN.records);
   const expectedPortalLf = applyExpectedEdits(basePortalLf, EDITS);
   assert.equal(sha256Hex(basePortalLf), PORTAL_PIN.before_lf_sha256);
   assert.equal(byteLen(basePortalLf), PORTAL_PIN.before_bytes);
+  assert.equal(sha256Hex(publishedPortalLf), PORTAL_PIN.published_lf_sha256);
+  assert.equal(byteLen(publishedPortalLf), PORTAL_PIN.published_bytes);
   assert.equal(sha256Hex(expectedPortalLf), PORTAL_PIN.after_lf_sha256);
   assert.equal(byteLen(expectedPortalLf), PORTAL_PIN.after_bytes);
   assert.equal(physPortalLf, expectedPortalLf);
   assert.equal(sha256Hex(physPortalLf), PORTAL_PIN.after_lf_sha256);
   assert.equal(physI18nLf, baseI18nLf);
   assert.equal(sha256Hex(physI18nLf), I18N_PIN_SHA256);
-  const appChanged = gitOut(["diff", "--name-only", BASE_SHA]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p)).sort();
+  const appChanged = gitOut(root, ["diff", "--name-only", BASE_SHA]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p)).sort();
   assert.deepEqual(appChanged, [PORTAL_FILE]);
-  const untrackedApp = gitOut(["ls-files", "--others", "--exclude-standard"]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p));
+  const untrackedApp = gitOut(root, ["ls-files", "--others", "--exclude-standard"]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p));
   assert.deepEqual(untrackedApp, []);
 });
 
 test("Voice Studio is_default renders one canonical label across VI/EN/ZH create and detail permutations", () => {
-  const actualPortal = readRaw(PORTAL_FILE);
+  const actualPortal = readLocal(PORTAL_FILE);
   const basePortal = gitShowLf(PORTAL_FILE);
-  const i18n = readRaw(I18N_FILE);
+  const publishedPortal = buildPublishedPortalLf(basePortal);
+  const i18n = readLocal(I18N_FILE);
   for (const locale of ["vi", "en", "zh"]) {
     const actual = loadPortalHarness(locale, actualPortal, i18n);
     const base = loadPortalHarness(locale, basePortal, i18n);
+    const published = loadPortalHarness(locale, publishedPortal, i18n);
     const actualFields = actual.voiceStudioVaultFields({});
     const baseFields = base.voiceStudioVaultFields({});
+    const publishedFields = published.voiceStudioVaultFields({});
     const defaultIdx = actualFields.findIndex((f) => f.name === "is_default");
     assert.ok(defaultIdx >= 0);
     assert.equal(actualFields[defaultIdx].singleCheckboxLabel, true);
@@ -141,6 +127,8 @@ test("Voice Studio is_default renders one canonical label across VI/EN/ZH create
           const vals = actual.voiceStudioVaultValues({ is_default: isDefault });
           const actualHtml = actual.renderFields(actualFields, enabled, {}, vals, ns);
           const baseHtml = base.renderFields(baseFields, enabled, {}, vals, ns);
+          const publishedHtml = published.renderFields(publishedFields, enabled, {}, vals, ns);
+          assert.equal(actualHtml, publishedHtml, `${locale} ${ns} published parity enabled=${enabled} default=${isDefault}`);
           const aBlocks = splitFieldBlocks(actualHtml);
           const bBlocks = splitFieldBlocks(baseHtml);
           assert.equal(aBlocks.length, 11);
@@ -169,9 +157,9 @@ test("Voice Studio is_default renders one canonical label across VI/EN/ZH create
   }
 });
 
-test("strict opt-in negatives, non-checkboxes, and unrelated checkboxes stay byte-equal BASE", () => {
-  const actual = loadPortalHarness("vi", readRaw(PORTAL_FILE), readRaw(I18N_FILE));
-  const base = loadPortalHarness("vi", gitShowLf(PORTAL_FILE), readRaw(I18N_FILE));
+test("strict opt-in negatives, non-checkboxes, required mocks, and unrelated checkboxes stay byte-equal BASE", () => {
+  const actual = loadPortalHarness("vi", readLocal(PORTAL_FILE), readLocal(I18N_FILE));
+  const base = loadPortalHarness("vi", gitShowLf(PORTAL_FILE), readLocal(I18N_FILE));
   for (const flag of [undefined, false, "true", 1, {}, [], null]) {
     const spec = { name: "consent_ok", label: "Full label", type: "checkbox", checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: "Help" };
     if (flag !== undefined) spec.singleCheckboxLabel = flag;
@@ -184,6 +172,8 @@ test("strict opt-in negatives, non-checkboxes, and unrelated checkboxes stay byt
     { name: "t", label: "Text", type: "text", pattern: "[a-z]+" },
     { name: "ta", label: "Area", control: "textarea", maxLength: 100, wide: true },
     { name: "sel", label: "Sel", control: "select", emptyLabel: "Pick", options: [["a", "Alpha"], ["b", "Beta"]] },
+    { name: "ta_cb", label: "Area Checkbox", control: "textarea", type: "checkbox", maxLength: 100, wide: true },
+    { name: "sel_cb", label: "Sel Checkbox", control: "select", type: "checkbox", emptyLabel: "Pick", options: [["a", "Alpha"], ["b", "Beta"]] },
     { name: "num", label: "Num", type: "number", min: 1, max: 10, step: 1, inputMode: "numeric" },
     { name: "em", label: "Email", type: "email" },
     { name: "pw", label: "Pass", type: "password", autocomplete: "current-password" },
@@ -196,7 +186,7 @@ test("strict opt-in negatives, non-checkboxes, and unrelated checkboxes stay byt
     const ah = actual.renderFields([optIn], true, {}, vals, "nc");
     const bh = base.renderFields([optIn], true, {}, vals, "nc");
     assert.equal(ah, bh, spec.name);
-    assert.equal(extractLabelsFor(ah, `portal-field-nc-${spec.name}`).length, 1);
+    assert.deepEqual(extractLabelsFor(ah, `portal-field-nc-${spec.name}`).map((l) => l.text), [spec.label]);
   }
   for (const required of [false, true]) {
     for (const enabled of [true, false]) {
@@ -206,17 +196,36 @@ test("strict opt-in negatives, non-checkboxes, and unrelated checkboxes stay byt
       }
     }
   }
-  const mockOptIn = { name: "opt_cb", labelKey: "customerVoiceStudio.field.isDefault.label", label: "Fallback", type: "checkbox", singleCheckboxLabel: true, required: true, checkboxLabel: "Old", help: "H" };
-  const mockHtml = actual.renderFields([mockOptIn], false, {}, { opt_cb: true }, "opt");
-  assert.equal(extractLabelsFor(mockHtml, "portal-field-opt-opt_cb").map((l) => l.text).join("|"), CANONICAL_LABEL.vi);
-  assert.match(mockHtml, /type="checkbox" value="true" checked required aria-required="true" aria-describedby="portal-field-opt-opt_cb-help" disabled/);
+  const requiredCases = [
+    ["required", ' required aria-required="true"', ""],
+    ["requiredUpload", ' aria-required="true"', ""],
+    ["dynamicRequired", ' aria-required="false"', " hidden"],
+  ];
+  for (const [reqKey, expectedAttrs, hiddenAttr] of requiredCases) {
+    for (const enabled of [true, false]) {
+      for (const checked of [false, true]) {
+        const spec = { name: "opt_cb", labelKey: "customerVoiceStudio.field.isDefault.label", label: "Fallback", type: "checkbox", singleCheckboxLabel: true, [reqKey]: true, checkboxLabel: "Old", help: "H" };
+        const ah = actual.renderFields([spec], enabled, {}, { opt_cb: checked }, "opt");
+        const bh = base.renderFields([spec], enabled, {}, { opt_cb: checked }, "opt");
+        assert.equal(ah, bh, `${reqKey} enabled=${enabled} checked=${checked}`);
+        const labels = extractLabelsFor(ah, "portal-field-opt-opt_cb");
+        assert.equal(labels.length, 2, `${reqKey} labels`);
+        assert.ok(labels[0].text.startsWith(`${CANONICAL_LABEL.vi}*`), `${reqKey} outer label`);
+        assert.equal(labels[1].text, "Old", `${reqKey} inner label`);
+        assert.ok(ah.includes(`<span class="portal-required-mark" data-portal-required-mark aria-hidden="true"${hiddenAttr}>*</span>`), `${reqKey} mark`);
+        assert.ok(ah.includes(`<span class="portal-sr-only" data-portal-required-message${hiddenAttr}>`), `${reqKey} sr`);
+        assert.ok(ah.includes(`type="checkbox" value="true"${checked ? " checked" : ""}${expectedAttrs} aria-describedby="portal-field-opt-opt_cb-help"${enabled ? "" : " disabled"}`), `${reqKey} attrs`);
+      }
+    }
+  }
 });
 
 test("actual /voice-studio/new and detail routes render single canonical label with all other HTML held", () => {
-  const actualPortal = readRaw(PORTAL_FILE), basePortal = gitShowLf(PORTAL_FILE), i18n = readRaw(I18N_FILE);
+  const actualPortal = readLocal(PORTAL_FILE), basePortal = gitShowLf(PORTAL_FILE), publishedPortal = buildPublishedPortalLf(basePortal), i18n = readLocal(I18N_FILE);
   for (const locale of ["vi", "en", "zh"]) {
     const actual = loadPortalHarness(locale, actualPortal, i18n);
     const base = loadPortalHarness(locale, basePortal, i18n);
+    const published = loadPortalHarness(locale, publishedPortal, i18n);
     const cases = [
       ["/voice-studio/new", "portal-field-is_default", "voice-vault-create", false, true],
       ["/voice-studio/new", "portal-field-is_default", "voice-vault-create", false, false],
@@ -227,9 +236,12 @@ test("actual /voice-studio/new and detail routes render single canonical label w
     for (const [route, id, action, isDefault, canWrite] of cases) {
       const aCtx = actual.normalizeBootstrap(makeRouteRaw(locale, route, isDefault, canWrite));
       const bCtx = base.normalizeBootstrap(makeRouteRaw(locale, route, isDefault, canWrite));
+      const pCtx = published.normalizeBootstrap(makeRouteRaw(locale, route, isDefault, canWrite));
       assert.equal(JSON.stringify(aCtx.capabilities), JSON.stringify(bCtx.capabilities));
       const aHtml = actual.renderPage(actual.window.TOANAASPortal.resolvePage(route), aCtx);
       const bHtml = base.renderPage(base.window.TOANAASPortal.resolvePage(route), bCtx);
+      const pHtml = published.renderPage(published.window.TOANAASPortal.resolvePage(route), pCtx);
+      assert.equal(aHtml, pHtml, `${locale} ${route} published route parity`);
       assert.ok(aHtml.includes(`data-portal-action="${action}"`), `${locale} ${route} missing ${action}`);
       const af = extractFieldBlockById(aHtml, id), bf = extractFieldBlockById(bHtml, id);
       assert.deepEqual(extractLabelsFor(af.block, id).map((l) => l.text), [CANONICAL_LABEL[locale]]);
@@ -273,18 +285,31 @@ test("finite default-label adapter handles positives, foreign bytes, prose, type
     assert.notEqual(partial, postLf);
     assert.throws(() => voiceStudioDefaultLabelHistoricalSource(partial, PORTAL_FILE), failRe);
   }
+  const boundaryNegatives = [e0.new, e1.new, e2.new].flatMap((rec) => [
+    replaceOnce(postLf, rec, `//${rec}`), replaceOnce(postLf, rec, `/*${rec}`),
+    replaceOnce(postLf, rec, `// ${rec}`), replaceOnce(postLf, rec, `/* ${rec}`),
+    replaceOnce(postLf, rec, `${rec} // trailing`), replaceOnce(postLf, rec, `${rec} /* trailing */`),
+  ]);
   const negatives = [
+    ...boundaryNegatives,
+    replaceOnce(postLf, e0.new, `const s = \`${e0.new}\`;`),
+    replaceOnce(postLf, e1.new, `const s = '${e1.new}';`),
+    replaceOnce(postLf, e2.new, `const s = \`${e2.new}\`;`),
     replaceOnce(postLf, e0.new, replaceOnce(e0.new, "field.singleCheckboxLabel === true", "field.singleCheckboxLabel === false")),
     replaceOnce(postLf, e0.new, replaceOnce(e0.new, "field.singleCheckboxLabel === true", "field.singleCheckboxLabel == true")),
+    replaceOnce(postLf, e0.new, replaceOnce(e0.new, " && !hasRequiredIndicator", "")),
     replaceOnce(postLf, e0.new, replaceOnce(e0.new, "? fieldLabel", '? "Other"')),
     replaceOnce(postLf, e0.new, e0.new.slice(0, -1)),
     replaceOnce(postLf, e0.new, replaceOnce(e0.new, "= field.", "=  field.")),
     replaceOnce(postLf, e0.new, replaceOnce(e0.new, "const checkboxLabel", "// const checkboxLabel")),
     `${e0.new}\n`, `${e1.new}\n`, `${e2.new}\n`,
     replaceOnce(postLf, e1.new, replaceOnce(e1.new, "field.singleCheckboxLabel === true", "field.singleCheckboxLabel === false")),
+    replaceOnce(postLf, e1.new, replaceOnce(e1.new, " && !hasRequiredIndicator", "")),
+    replaceOnce(postLf, e1.new, replaceOnce(e1.new, ' && field.control !== "textarea"', "")),
+    replaceOnce(postLf, e1.new, replaceOnce(e1.new, ' && field.control !== "select"', "")),
     replaceOnce(postLf, e1.new, replaceOnce(e1.new, '? "" :', '? "x" :')),
     replaceOnce(postLf, e1.new, replaceOnce(e1.new, 'field.type === "checkbox" && ', "")),
-    replaceOnce(postLf, e1.new, replaceOnce(e1.new, "&& field.", "&&  field.")),
+    replaceOnce(postLf, e1.new, replaceOnce(e1.new, "&& field.singleCheckboxLabel", "&&  field.singleCheckboxLabel")),
     replaceOnce(postLf, e2.new, replaceOnce(e2.new, "singleCheckboxLabel: true", "singleCheckboxLabel: false")),
     replaceOnce(postLf, e2.new, replaceOnce(e2.new, "singleCheckboxLabel: true", 'singleCheckboxLabel: "true"')),
     replaceOnce(postLf, e2.new, replaceOnce(e2.new, "singleCheckboxLabel: true", "singleCheckboxLabel: 1")),

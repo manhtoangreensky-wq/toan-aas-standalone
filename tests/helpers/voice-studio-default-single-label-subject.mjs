@@ -1,9 +1,36 @@
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
 
 const VAULT_ID = "00000000-0000-4000-8000-000000000001";
+const PUBLISHED_POSTIMAGES = Object.freeze([
+  '        const checkboxLabel = field.singleCheckboxLabel === true\n' +
+  '          ? fieldLabel\n' +
+  '          : field.checkboxLabelKey\n' +
+  '            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")\n' +
+  '            : (field.checkboxLabel || "Tôi xác nhận");',
+  '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;',
+  '      { name: "is_default", label: voiceStudioText("field.isDefault.label", "Ưu tiên hồ sơ này"), type: "checkbox", singleCheckboxLabel: true, checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: voiceStudioText("field.isDefault.help", "") },',
+]);
+const NON_APP_RELEASE_DOCS = new Set([
+  "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
+  "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
+  "KIEM-THU/DANH-SACH-CASE.md",
+  "reports/migration/preflight.json",
+  "reports/migration/p0-05d-tester-workspace.json",
+  "reports/migration/web_inventory.json",
+  "PROGRESS.md",
+]);
+const isNonAppPath = (rel) =>
+  rel.startsWith("tests/") || rel.startsWith("docs/") || rel === "MAP.md" || NON_APP_RELEASE_DOCS.has(rel);
+const gitOut = (root, args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16e6 }).replace(/\r\n/g, "\n");
+const readRaw = (root, rel) => fs.readFileSync(path.join(root, rel), "utf8");
+const toLf = (text) => text.replace(/\r\n/g, "\n");
+const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
+const byteLen = (text) => Buffer.byteLength(text, "utf8");
 
 function replaceOnce(text, search, replacement) {
   const idx = text.indexOf(search);
@@ -124,6 +151,7 @@ const baseBlocksInner = (html) => html.slice('<div class="portal-fields">'.lengt
 
 export {
   VAULT_ID,
+  PUBLISHED_POSTIMAGES,
   replaceOnce,
   applyExpectedEdits,
   swapOnce,
@@ -134,4 +162,10 @@ export {
   makeRouteRaw,
   measureNoIo,
   baseBlocksInner,
+  isNonAppPath,
+  gitOut,
+  readRaw,
+  toLf,
+  sha256Hex,
+  byteLen,
 };

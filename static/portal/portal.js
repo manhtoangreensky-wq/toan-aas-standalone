@@ -11761,7 +11761,7 @@
         control = `<select class="portal-select" id="${id}" name="${safeText(field.name)}"${required}${ariaRequired}${describedBy}${controlData}${disabled}>${empty}${optionMarkup}</select>`;
       } else if (field.type === "checkbox") {
         const checked = rawValue === true || rawValue === "true" || rawValue === 1 || rawValue === "1" ? " checked" : "";
-        const checkboxLabel = field.singleCheckboxLabel === true
+        const checkboxLabel = field.singleCheckboxLabel === true && !hasRequiredIndicator
           ? fieldLabel
           : field.checkboxLabelKey
             ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")
@@ -11853,7 +11853,7 @@
         ? `<span class="portal-required-mark" data-portal-required-mark aria-hidden="true"${field.required === true || field.requiredUpload === true ? "" : " hidden"}>*</span><span class="portal-sr-only" data-portal-required-message${field.required === true || field.requiredUpload === true ? "" : " hidden"}> ${safeText(uiText("chrome.required", "Bắt buộc"))}</span>`
         : "";
       const referencePicker = field.referencePicker ? renderOperationAssetReferencePicker(context, field.referencePicker) : "";
-      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;
+      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true && !hasRequiredIndicator && field.control !== "textarea" && field.control !== "select" ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;
     }).join("")}</div>`;
   }
 

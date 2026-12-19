@@ -18,9 +18,11 @@ PORTAL_FILE = "static/portal/portal.js"
 I18N_FILE = "static/portal/portal-i18n.js"
 PORTAL_PIN = {
     "before_lf_sha256": "fd7c3cb0e2c316d7a72db066027a1c0a8552bd70efd8aa07e42decd2c2febfd3",
-    "after_lf_sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+    "published_lf_sha256": "2707b89eed9756eaa62a80fff8f796b3ba5a5fcdce66605088500c749ff964da",
+    "after_lf_sha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9",
     "before_bytes": 4620853,
-    "after_bytes": 4621030,
+    "published_bytes": 4621030,
+    "after_bytes": 4621142,
     "records": 3,
 }
 I18N_PIN_SHA256 = "ea226b5e794c0970542ed24b66e8749396d72c0a64a4dcc48c46db12dcd0b79f"
@@ -30,7 +32,7 @@ EDITS = (
         '        const checkboxLabel = field.checkboxLabelKey\n'
         '          ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")\n'
         '          : (field.checkboxLabel || "Tôi xác nhận");',
-        '        const checkboxLabel = field.singleCheckboxLabel === true\n'
+        '        const checkboxLabel = field.singleCheckboxLabel === true && !hasRequiredIndicator\n'
         '          ? fieldLabel\n'
         '          : field.checkboxLabelKey\n'
         '            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")\n'
@@ -42,7 +44,8 @@ EDITS = (
         '<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>'
         '${control}${help}${staged}${referencePicker}</div>`;',
         '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>'
-        '${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : '
+        '${field.type === "checkbox" && field.singleCheckboxLabel === true && !hasRequiredIndicator '
+        '&& field.control !== "textarea" && field.control !== "select" ? "" : '
         '`<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}'
         '${control}${help}${staged}${referencePicker}</div>`;',
     ),
@@ -55,6 +58,15 @@ EDITS = (
         'type: "checkbox", singleCheckboxLabel: true, checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", '
         'help: voiceStudioText("field.isDefault.help", "") },',
     ),
+)
+PUBLISHED_POSTIMAGES = (
+    '        const checkboxLabel = field.singleCheckboxLabel === true\n'
+    '          ? fieldLabel\n'
+    '          : field.checkboxLabelKey\n'
+    '            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")\n'
+    '            : (field.checkboxLabel || "Tôi xác nhận");',
+    '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;',
+    '      { name: "is_default", label: voiceStudioText("field.isDefault.label", "Ưu tiên hồ sơ này"), type: "checkbox", singleCheckboxLabel: true, checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: voiceStudioText("field.isDefault.help", "") },',
 )
 NON_APP_RELEASE_DOCS = frozenset({
     "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
@@ -120,6 +132,10 @@ class TestVoiceStudioDefaultSingleLabel(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.base_portal_lf = _git_show_lf(PORTAL_FILE)
+        if len(EDITS) != PORTAL_PIN["records"] or len(PUBLISHED_POSTIMAGES) != PORTAL_PIN["records"]:
+            raise AssertionError("expected exactly 3 published postimage records")
+        published_edits = tuple((rel, old, post) for (rel, old, _new), post in zip(EDITS, PUBLISHED_POSTIMAGES))
+        cls.published_portal_lf = _apply_expected_edits(cls.base_portal_lf, published_edits)
         cls.phys_portal_lf = _read_raw_lf(PORTAL_FILE)
         cls.base_i18n_lf = _git_show_lf(I18N_FILE)
         cls.phys_i18n_lf = _read_raw_lf(I18N_FILE)
@@ -129,6 +145,8 @@ class TestVoiceStudioDefaultSingleLabel(unittest.TestCase):
         expected_lf = _apply_expected_edits(self.base_portal_lf, EDITS)
         self.assertEqual(_sha256_hex(self.base_portal_lf), PORTAL_PIN["before_lf_sha256"])
         self.assertEqual(_byte_len(self.base_portal_lf), PORTAL_PIN["before_bytes"])
+        self.assertEqual(_sha256_hex(self.published_portal_lf), PORTAL_PIN["published_lf_sha256"])
+        self.assertEqual(_byte_len(self.published_portal_lf), PORTAL_PIN["published_bytes"])
         self.assertEqual(_sha256_hex(expected_lf), PORTAL_PIN["after_lf_sha256"])
         self.assertEqual(_byte_len(expected_lf), PORTAL_PIN["after_bytes"])
         self.assertEqual(self.phys_portal_lf, expected_lf)
@@ -211,18 +229,31 @@ class TestVoiceStudioDefaultSingleLabel(unittest.TestCase):
             self.assertNotEqual(partial, post_lf)
             with self.assertRaisesRegex(ValueError, "^FAIL:"):
                 voice_studio_default_label_historical_source(partial, PORTAL_FILE)
+        boundary_negatives = tuple(
+            _replace_once(post_lf, rec, variant)
+            for rec in (e0[2], e1[2], e2[2])
+            for variant in (f"//{rec}", f"/*{rec}", f"// {rec}", f"/* {rec}", f"{rec} // trailing", f"{rec} /* trailing */")
+        )
         negatives = (
+            *boundary_negatives,
+            _replace_once(post_lf, e0[2], f"const s = `{e0[2]}`;"),
+            _replace_once(post_lf, e1[2], f"const s = '{e1[2]}';"),
+            _replace_once(post_lf, e2[2], f"const s = `{e2[2]}`;"),
             _replace_once(post_lf, e0[2], _replace_once(e0[2], "field.singleCheckboxLabel === true", "field.singleCheckboxLabel === false")),
             _replace_once(post_lf, e0[2], _replace_once(e0[2], "field.singleCheckboxLabel === true", "field.singleCheckboxLabel == true")),
+            _replace_once(post_lf, e0[2], _replace_once(e0[2], " && !hasRequiredIndicator", "")),
             _replace_once(post_lf, e0[2], _replace_once(e0[2], "? fieldLabel", '? "Other"')),
             _replace_once(post_lf, e0[2], e0[2][:-1]),
             _replace_once(post_lf, e0[2], _replace_once(e0[2], "= field.", "=  field.")),
             _replace_once(post_lf, e0[2], _replace_once(e0[2], "const checkboxLabel", "// const checkboxLabel")),
             f"{e0[2]}\n", f"{e1[2]}\n", f"{e2[2]}\n",
             _replace_once(post_lf, e1[2], _replace_once(e1[2], "field.singleCheckboxLabel === true", "field.singleCheckboxLabel === false")),
+            _replace_once(post_lf, e1[2], _replace_once(e1[2], " && !hasRequiredIndicator", "")),
+            _replace_once(post_lf, e1[2], _replace_once(e1[2], ' && field.control !== "textarea"', "")),
+            _replace_once(post_lf, e1[2], _replace_once(e1[2], ' && field.control !== "select"', "")),
             _replace_once(post_lf, e1[2], _replace_once(e1[2], '? "" :', '? "x" :')),
             _replace_once(post_lf, e1[2], _replace_once(e1[2], 'field.type === "checkbox" && ', "")),
-            _replace_once(post_lf, e1[2], _replace_once(e1[2], "&& field.", "&&  field.")),
+            _replace_once(post_lf, e1[2], _replace_once(e1[2], "&& field.singleCheckboxLabel", "&&  field.singleCheckboxLabel")),
             _replace_once(post_lf, e2[2], _replace_once(e2[2], "singleCheckboxLabel: true", "singleCheckboxLabel: false")),
             _replace_once(post_lf, e2[2], _replace_once(e2[2], "singleCheckboxLabel: true", 'singleCheckboxLabel: "true"')),
             _replace_once(post_lf, e2[2], _replace_once(e2[2], "singleCheckboxLabel: true", "singleCheckboxLabel: 1")),

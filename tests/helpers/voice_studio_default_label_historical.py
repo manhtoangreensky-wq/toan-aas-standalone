@@ -13,7 +13,7 @@ _R0_OLD_LINES = (
     '          : (field.checkboxLabel || "Tôi xác nhận");',
 )
 _R0_NEW_LINES = (
-    '        const checkboxLabel = field.singleCheckboxLabel === true',
+    '        const checkboxLabel = field.singleCheckboxLabel === true && !hasRequiredIndicator',
     '          ? fieldLabel',
     '          : field.checkboxLabelKey',
     '            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")',
@@ -28,7 +28,8 @@ _R1_OLD = (
 )
 _R1_NEW = (
     '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>'
-    '${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : '
+    '${field.type === "checkbox" && field.singleCheckboxLabel === true && !hasRequiredIndicator '
+    '&& field.control !== "textarea" && field.control !== "select" ? "" : '
     '`<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}'
     '${control}${help}${staged}${referencePicker}</div>`;'
 )
@@ -61,11 +62,17 @@ def _count_literal(source: str, needle: str) -> int:
     return count
 
 
-def _check_boundary_cr(source: str, start: int, end: int) -> None:
-    if start > 0 and source[start - 1] == "\r":
-        raise _fail("lone CR before owned default-label block")
-    if source[end : end + 1] == "\r" and source[end : end + 2] != "\r\n":
-        raise _fail("bad CR after owned default-label block")
+def _check_line_boundary(source: str, start: int, end: int) -> None:
+    if start > 0:
+        if source[start - 1] == "\r":
+            raise _fail("lone CR before owned default-label block")
+        if source[start - 1] != "\n":
+            raise _fail("owned default-label block must start at line boundary")
+    if end < len(source):
+        if source[end : end + 1] == "\r" and source[end : end + 2] != "\r\n":
+            raise _fail("bad CR after owned default-label block")
+        if source[end] not in ("\n", "\r"):
+            raise _fail("owned default-label block must end at line boundary")
 
 
 def _find_multiline_matches(source: str, lines: tuple[str, ...]) -> list[tuple[int, int, str | None]]:
@@ -96,7 +103,7 @@ def _find_multiline_matches(source: str, lines: tuple[str, ...]) -> list[tuple[i
                 raise _fail("mixed or invalid EOL inside owned default-label block")
             pos += len(line)
         if matched:
-            _check_boundary_cr(source, start, pos)
+            _check_line_boundary(source, start, pos)
             hits.append((start, pos, eol))
         idx = start + 1
     return hits
@@ -107,7 +114,7 @@ def _find_single_line_matches(source: str, target: str) -> list[tuple[int, int, 
     idx = 0
     while (start := source.find(target, idx)) != -1:
         end = start + len(target)
-        _check_boundary_cr(source, start, end)
+        _check_line_boundary(source, start, end)
         hits.append((start, end, None))
         idx = start + 1
     return hits

@@ -11,7 +11,7 @@ const R0_OLD_LINES = Object.freeze([
   '          : (field.checkboxLabel || "Tôi xác nhận");',
 ]);
 const R0_NEW_LINES = Object.freeze([
-  '        const checkboxLabel = field.singleCheckboxLabel === true',
+  '        const checkboxLabel = field.singleCheckboxLabel === true && !hasRequiredIndicator',
   '          ? fieldLabel',
   '          : field.checkboxLabelKey',
   '            ? uiText(field.checkboxLabelKey, field.checkboxLabel || "Tôi xác nhận")',
@@ -22,7 +22,7 @@ const R0_OLD_CRLF = R0_OLD_LINES.join("\r\n");
 const R1_OLD =
   '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}><label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>${control}${help}${staged}${referencePicker}</div>`;';
 const R1_NEW =
-  '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;';
+  '      return `<div class="portal-field${wide ? " portal-field--wide" : ""}"${wrapperData}>${field.type === "checkbox" && field.singleCheckboxLabel === true && !hasRequiredIndicator && field.control !== "textarea" && field.control !== "select" ? "" : `<label for="${id}">${safeText(fieldLabel)}${requiredMark}</label>`}${control}${help}${staged}${referencePicker}</div>`;';
 const R2_OLD =
   '      { name: "is_default", label: voiceStudioText("field.isDefault.label", "Ưu tiên hồ sơ này"), type: "checkbox", checkboxLabelKey: "customerVoiceStudio.field.isDefault.confirm", help: voiceStudioText("field.isDefault.help", "") },';
 const R2_NEW =
@@ -41,12 +41,22 @@ function countLiteral(source, needle) {
   return count;
 }
 
-function checkBoundaryCr(source, start, end) {
-  if (start > 0 && source[start - 1] === "\r") {
-    throw fail("lone CR before owned default-label block");
+function checkLineBoundary(source, start, end) {
+  if (start > 0) {
+    if (source[start - 1] === "\r") {
+      throw fail("lone CR before owned default-label block");
+    }
+    if (source[start - 1] !== "\n") {
+      throw fail("owned default-label block must start at line boundary");
+    }
   }
-  if (source[end] === "\r" && source[end + 1] !== "\n") {
-    throw fail("bad CR after owned default-label block");
+  if (end < source.length) {
+    if (source[end] === "\r" && source[end + 1] !== "\n") {
+      throw fail("bad CR after owned default-label block");
+    }
+    if (source[end] !== "\n" && source[end] !== "\r") {
+      throw fail("owned default-label block must end at line boundary");
+    }
   }
 }
 
@@ -83,7 +93,7 @@ function findMultilineMatches(source, lines) {
       pos += lines[i].length;
     }
     if (matched) {
-      checkBoundaryCr(source, idx, pos);
+      checkLineBoundary(source, idx, pos);
       hits.push({ start: idx, end: pos, eol });
     }
     idx += 1;
@@ -96,7 +106,7 @@ function findSingleLineMatches(source, target) {
   let idx = 0;
   while ((idx = source.indexOf(target, idx)) !== -1) {
     const end = idx + target.length;
-    checkBoundaryCr(source, idx, end);
+    checkLineBoundary(source, idx, end);
     hits.push({ start: idx, end, eol: null });
     idx += 1;
   }
