@@ -1,0 +1,67 @@
+{
+  "schema": "admin-customer-create-dialog.native.v1",
+  "spec_id": "ADMIN-CUSTOMER-CREATE-DIALOG-20261219",
+  "base_sha": "379e8a6b662048c9d180cdf4f800929bb137501f",
+  "environment": "Synthetic static localhost, actual Chrome native mouse and keyboard; GET/HEAD only",
+  "application_pins": [
+    {
+      "file": "static/portal/portal.js",
+      "sha256": "b7df0788974e09b6d788fd03d64c0e09ff4d29ba7fe45b3412adebd622283ea6"
+    },
+    {
+      "file": "static/portal/portal-theme.css",
+      "sha256": "6f95c51db5c3e12ed82874c35be408d75e353a9338d1e9ffc3414461277da8e7"
+    }
+  ],
+  "runner_pins": [
+    {
+      "file": "tests/test_admin_customer_dialog_visual.py",
+      "sha256": "a626c25c3cb476d13c21c37375bec7f783b7a1697b0bef5df7b9a56315c4597f"
+    },
+    {
+      "file": "tests/fixtures/admin-customer-dialog-browser.cjs",
+      "sha256": "fab4fc928ff7e91dee816aa815e82f3344ac5de96303ddbe46a28854ff196040"
+    }
+  ],
+  "native_command": [
+    "python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_admin_customer_dialog_visual.py"
+  ],
+  "native_exit_code": 0,
+  "native_pytest_pass": 2,
+  "native_seconds": 56.16,
+  "state_count": 12,
+  "states_are_unique_test_count": false,
+  "editing_controls_font_px": 16,
+  "route_away_while_open_no_stale_focus": true,
+  "native_rapid_cycles_total": 36,
+  "native_open_remounts_total": 12,
+  "errors": [],
+  "states": [
+    {"locale":"vi","theme":"light","viewport":[390,844],"dialog_background":"rgb(255, 255, 255)","min_text_contrast":5.473,"min_placeholder_contrast":5.797,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"vi-light-390x844.png","screenshot_sha256":"df5353c876ccdd1346a2ae697a264d6bc0bb7efe503b5115a9b286be741bf7e9","issues":[]},
+    {"locale":"vi","theme":"light","viewport":[1440,900],"dialog_background":"rgb(255, 255, 255)","min_text_contrast":5.473,"min_placeholder_contrast":5.797,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"vi-light-1440x900.png","screenshot_sha256":"e2f17e44a2230517de102e941beca2f950c5750f8041410e499cb7be3000c3ad","issues":[]},
+    {"locale":"vi","theme":"dark","viewport":[390,844],"dialog_background":"rgb(10, 45, 53)","min_text_contrast":5.522,"min_placeholder_contrast":5.522,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"vi-dark-390x844.png","screenshot_sha256":"0bcb77418757b858aa7d686aae0c86b403de7a22ef74217f97f9339f7a3f1e80","issues":[]},
+    {"locale":"vi","theme":"dark","viewport":[1440,900],"dialog_background":"rgb(10, 45, 53)","min_text_contrast":5.522,"min_placeholder_contrast":5.522,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"vi-dark-1440x900.png","screenshot_sha256":"5fc30b1df3f2756a7d510a23eabe304c9752281dcfb55144f5220bde161a444f","issues":[]},
+    {"locale":"en","theme":"light","viewport":[390,844],"dialog_background":"rgb(255, 255, 255)","min_text_contrast":5.473,"min_placeholder_contrast":5.797,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"en-light-390x844.png","screenshot_sha256":"ed5ea88f700abfacf5e4f56d810b5d692d4fd6334dcf11552ba73117e11be1b9","issues":[]},
+    {"locale":"en","theme":"light","viewport":[1440,900],"dialog_background":"rgb(255, 255, 255)","min_text_contrast":5.473,"min_placeholder_contrast":5.797,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"en-light-1440x900.png","screenshot_sha256":"138be718e2a0a7eb8559d05f9884a8f3d6ea6c4f33dd886b809dc656d8a74b44","issues":[]},
+    {"locale":"en","theme":"dark","viewport":[390,844],"dialog_background":"rgb(10, 45, 53)","min_text_contrast":5.522,"min_placeholder_contrast":5.522,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"en-dark-390x844.png","screenshot_sha256":"064f67d490d62fa73d44935505fc4cac0c515f3473ad12fee6bb9298ef35fd75","issues":[]},
+    {"locale":"en","theme":"dark","viewport":[1440,900],"dialog_background":"rgb(10, 45, 53)","min_text_contrast":5.522,"min_placeholder_contrast":5.522,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"en-dark-1440x900.png","screenshot_sha256":"cab3dd8b22b50ea1e0e45402c60303ac8aef9525252bcc57700901f3c1420eaf","issues":[]},
+    {"locale":"zh","theme":"light","viewport":[390,844],"dialog_background":"rgb(255, 255, 255)","min_text_contrast":5.473,"min_placeholder_contrast":5.797,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"zh-light-390x844.png","screenshot_sha256":"c2e2e00f532b515512e58341e05e9855293f5808018d4accb31e33947bcec151","issues":[]},
+    {"locale":"zh","theme":"light","viewport":[1440,900],"dialog_background":"rgb(255, 255, 255)","min_text_contrast":5.473,"min_placeholder_contrast":5.797,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"zh-light-1440x900.png","screenshot_sha256":"993ca21d8c4817c272d298e0843e1b0cd4c6abef55f70caf5ad4198fe8398f4f","issues":[]},
+    {"locale":"zh","theme":"dark","viewport":[390,844],"dialog_background":"rgb(10, 45, 53)","min_text_contrast":5.522,"min_placeholder_contrast":5.522,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"zh-dark-390x844.png","screenshot_sha256":"1f09353e37f3a11ccd69bbfb7539a83d73a786bd70dfcf495beec60a7464fe2a","issues":[]},
+    {"locale":"zh","theme":"dark","viewport":[1440,900],"dialog_background":"rgb(10, 45, 53)","min_text_contrast":5.522,"min_placeholder_contrast":5.522,"close_size":[44,44],"blank_value_missing":true,"invalid_type_mismatch":true,"rapid_cycles":3,"remount_open":{"open":true,"emailOk":true,"replaced":true,"oldDead":true},"dispatch_counts":{"open":9,"close":8,"create":0,"other":0,"total":17},"screenshot":"zh-dark-1440x900.png","screenshot_sha256":"0c54d47dbbbfac2006adc47df2c1b24c1772242e95c9626fe99397eb4d599b15","issues":[]}
+  ],
+  "production_data_writes": 0,
+  "provider_calls": 0,
+  "wallet_mutations": 0,
+  "limits": [
+    "Not productionLIVE",
+    "No customer creation or DBwrite tested",
+    "No full-site/function/hardware/screenreader/speed claim",
+    "PNG files retained locally; hashes and reproducible native runner are included"
+  ],
+  "at": "2026-12-20T01:23:37.359Z"
+}

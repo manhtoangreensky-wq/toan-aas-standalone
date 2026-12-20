@@ -1,5 +1,92 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## Trạng thái hiện hành — 20/12/2026; toàn goal còn mở
+
+Mốc này thay trạng thái “pending” của các đoạn lịch sử phía dưới, không xóa
+bằng chứng lỗi hoặc biến kiểm tra hẹp thành nghiệm thu toàn sản phẩm.
+PR904 đã phát hành tại `379e8a6b662048c9d180cdf4f800929bb137501f`:
+PR CI50494440505 và Main50500928376 đủ6nhóm đạt; một Webdeploy50505686801
+thành công, runtime/7tệp đối chiếu byte và nhãn VI có đăng nhập đã kiểm.
+Issue689/comment7809959498 giữ bằng chứng; không chạy lại đợt cũ để nối ngữ cảnh.
+
+Phần đang làm là `ADMIN-CUSTOMER-CREATE-DIALOG-20261219`, cùng Issue689/
+contract7869624652, chưa commit/PR/deploy. Bốn thay đổi JS do Helium giữ tại
+SHA256`b7df0788…`; kiểm tra liên quan117Node đạt,63Python đạt và một lỗi cũ
+`test_public_auth_locale_copy_is_complete_without_new_browser_authority`
+đã đối chiếu cùng đầu vào lịch sử với BASE379. Không gọi là full-suitePASS.
+Root chỉ sửa4đối số kỳ vọng trong2bài kiểm tra mới sau hai đầu ra chưa đạt
+cùng tiêu chí; không sửa chức năng ứng dụng.
+
+Bổ sung cùngspec20/12: exactCSS1160byte đãápdụng; native12trạngthái thật
+VI/EN/ZH sáng/tối390×844/1440×900 đạt, chữ≥5.473/gợiý≥5.522/X44/input16,
+36rapidcycles/12open-remount+route-away-open. Node56/Admin28/Pyvisual2
+đạt riêng; không cộng số bài trùng. Root chỉ tiếp quản V04nativeproof
+sau hai đầu ra không đủ cùngAC, sửa2test/fixture, không sửa ứng dụng.
+Hai reader/scope cũ gây32P2F1deselected đã được HeliumR1 sửa10hunk/6tệp:
+Nodeentry55đạt, Pycollector24đủ3historical+2visual/Pyhistory23đạt+1native
+deselected vì đã có freshPASS; partition21đạt trênhost, lần sandbox16P5F
+doTEMP/Bash giữ lịch sử. App/helper/native bytes giữ, chưaPR/deploy/LIVE.
+
+### Yêu cầu toàn diện phải giữ
+
+- Mỗi trang/role/ngôn ngữ/kích thước/giao diện/trạng thái dữ liệu/điều khiển
+  phải có thao tác, kết quả hữu ích thực tế và bằng chứng riêng.
+- Nút, liên kết, nhóm gấp mở, tab, bộ lọc, phân trang, ô nhập, công tắc và
+  trạng thái không dùng được đều phải có dòng kiểm tra; không chỉ đếm nút.
+- 127mục danh mục đã mở,48đích menu quản trị và456bản ghi trạng thái trang
+  không đồng nghĩa số chức năng đã hoạt động. Mẫu số chức năng còn đang lập.
+- Tiếng Việt/Anh/Trung phải tự nhiên, không lộ câu kỹ thuật; giữ danh từ
+  riêng và nội dung do người dùng nhập. Rà nội dung thực sau các lớp ghi đè.
+- Tốc độ: ít nhất3lượt tương đương cho điều hướng/tìm/mở đóng, đo thao tác
+  thật đến kết quả hữu ích; cuộn không khựng, không nhảy bố cục/mất con trỏ.
+  Không gọi số hover/hai khung hình34ms cũ là INP.
+- Không thao tác ghi trên dữ liệu khách thật, không gọi tạo đầu ra trả phí,
+  không đổi Bot/SubDub/route-engine/provider/ví/PayOS/ENV/quyền/đăng nhập.
+  Kiểm thao tác tạo/sửa bằng môi trường giả cô lập, không gọi là LIVE.
+
+### Hàng đợi hiện hành và cổng chuyển
+
+| Thứ tự | Phạm vi / kết quả cần đạt | Trạng thái và bằng chứng |
+|---|---|---|
+| 1 | Hộp tạo khách hàng: focus/Tab/đóng/hủy/validation + nền đặc/chữ rõ/ô16px/X44px | Localnative12states/Py2PASS, Node56/Admin28; reader+CIentry55Node/23Py/collector24/partition21 đạt; không sửa hộp nạp tiền |
+| 2 | Hoàn tất kiểm tra bảo toàn/Tester/tài liệu/provenance, phát hành và thử đúng thao tác đã sửa trên web | IndependentTester0unresolvedfinding, đủtài liệu/projectREADY; metadata/provenance/PR/live cònmở; không coi CI/merge/deploy là bằng chứng cuối |
+| 3 | Chẩn đoán tải dữ liệu Tổng quan/giá/gói và các trang chờ kéo dài | Lỗi đọc+retryTổng quan đã thấy nhưng endpointgây lỗi chưa xác định; không thay cấu hình hoặc bịa dữ liệu |
+| 4 | Gom chữ kỹ thuật/pha ngôn ngữ theo chủ nguồn; sửa từng nhóm, kiểm cả trạng thái lỗi/kết quả | CreativeFlowcatalogVI tự nhiên nhưng trangtrong cònEnglish/technical; có sourceowner và oldpin cần bảo toàn |
+| 5 | Rà từng điều khiển và luồng dữ liệu trên mọi family còn lại; responsive/contrast/accessibility | Mỗi case có route/role/locale/viewport/theme/state/action/expected/actual/evidence/disposition; không dùng entrysweep thay kiểm chức năng |
+| 6 | Auth lifecycle/currentness/draft/24hidle, phần cứng/PWA và các khoảng trống C01–C14 | Giữ từng nghĩa vụ và chốt thực tế; không xin session mới khi phiên hiện hữu còn dùng được |
+| 7a rồi7b CUỐI | Hiệu ứng điều hướng/cuộn và tốc độ phản hồi thật, giảm chuyển động,3lượt tương đương | Chưa đủ bằng chứng; giữ mã đã phát hành, không ép hiện nội dung/đổi motion để che lỗi |
+
+Đã xác nhận thêm trên trang thật: hộp khách hàng nền trong suốt/chữ chìm.
+Tại Tổng quan có quan sát mụcDự ánđược đánh dấu đang mở; cần tái hiện trực tiếp
+sau khi trang ổn định trước khi quy lỗi. Thử nhóm gấp mở chưa cho kết quả
+đủ tin cậy, không đánh dấu đạt.
+
+- [x] Thêm bằng chứngLIVEVIThưviệncâulệnh:chitiếtmẫusẵn/phântrang1↔2/
+      lọcngành7kếtquả/khôngcókếtquả/xóalọc140vàBack/Forwardtừlinkthật;
+      khôngbấmlưu/copy,khôngnhậnđạttoànfamilyhaytốcđộ.
+- [x] Đối soát PR904 đã giao; giữ receipt và không chạy lại pipeline.
+- [x] Kiểm tra nhóm tương thích117Node/63Python+cùng1lỗiBASE, không nới pin cũ.
+- [x] Mở rộng phạm vi kiểm từng điều khiển/tốc độ/ngôn ngữ và ghi vào cùngIssue689.
+- [x] Local visual/native và reader/CIentry của hộp khách hàng có output đạt;
+      full12states thật, giữmọioldpins/assertions, khôngthêmapprepair.
+- [x] IndependentTester0unresolvedsourcefinding; operation/crosswalk/projectREADY.
+- [ ] Đóng portablemetadata/nguồn/provenance và prepush cuối của hộp khách hàng.
+- [ ] PR CI/Main CI/Webdeploy/runtime/LIVE cho đúng phần sửa hiện tại.
+- [ ] Hoàn tất mọi dòng hành động/đầu ra trên toàn family, bao gồm dữ liệu giả khi cần.
+- [ ] Rà VI/EN/ZH và các trạng thái động, không còn chữ kỹ thuật ngoài danh từ riêng.
+- [ ] Đủ bằng chứng tốc độ và motion7a→7b, không thay bằng proxy.
+- [ ] Hoàn tất đối soát yêu cầu C01–C14; giữ các phần cứng/cấu hình chưa kiểm
+      ở trạng thái thật, không đánh dấu hoàn thành toàn goal.
+
+Kiểm thêm webthật20/12:VI/tối535×686, Côngcụ→Xưởngsángtạo→Danhmục;
+tìm khôngkhớp0→xóalọc135 qua3lượt đồngnhất.49/59/80ms tìm và311/314/335ms
+xóa là thời gian có cảđiềukhiểntựđộng, KHÔNGPHẢIINP. Input16px/khôngtràn/
+consoleerrors0 trongluồng này. CònchữOCRởplaceholder và thiếu hướngdẫn
+khôngcókếtquả; cầnmap chủnguồn rồi giaoHelium, khôngsửaké modal.
+Chưa đủ tốcđộmọitrang/cuộn/mởđóng hoặc hoànthànhC01–C14.
+
+## Lịch sử checkpoint trước 20/12 — không phải trạng thái worker/release hiện tại
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

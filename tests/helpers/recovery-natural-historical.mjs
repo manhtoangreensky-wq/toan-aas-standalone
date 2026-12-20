@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
+import { adminCustomerCreateDialogHistoricalSource } from "./admin-customer-create-dialog-historical.mjs";
+import { adminCustomerDialogVisualHistoricalSource } from "./admin-customer-dialog-visual-historical.mjs";
 import { publicAuthCaptionHistoricalSource } from "./public-auth-caption-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./voice-studio-default-label-historical.mjs";
 export const RECOVERY_NATURAL_FAILURE_PREFIX = "FAIL:";
@@ -185,6 +187,8 @@ export function recoveryNaturalHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") {
     throw new TypeError(`${RECOVERY_NATURAL_FAILURE_PREFIX} source and file must be primitive strings`);
   }
+  source = adminCustomerDialogVisualHistoricalSource(source, file);
+  source = adminCustomerCreateDialogHistoricalSource(source, file);
   source = voiceStudioDefaultLabelHistoricalSource(source, file);
   source = publicAuthCaptionHistoricalSource(source, file);
   if (!KNOWN_FILES.has(file) || source === "" || !hasOwnedSignal(source, file)) {

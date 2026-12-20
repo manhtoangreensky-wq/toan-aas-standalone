@@ -15,6 +15,8 @@ from tests.test_public_auth_placeholder_history import TestPublicAuthPlaceholder
 from tests.test_recovery_natural_history import TestRecoveryNaturalHistory
 from tests.test_public_auth_caption_consistency import TestPublicAuthCaptionConsistency
 from tests.test_voice_studio_default_single_label import TestVoiceStudioDefaultSingleLabel
+from tests.test_admin_customer_create_dialog_historical import TestAdminCustomerCreateDialogHistorical
+from tests.test_admin_customer_dialog_visual import TestAdminCustomerDialogVisual
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "step6-closure-history.json"

@@ -1,5 +1,26 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## ADMIN-CUSTOMER-CREATE-DIALOG-20261219 — 20/12/2026
+
+BASE379e8a6b; project`docs/testing/ADMIN-CUSTOMER-CREATE-DIALOG-20261219.md`;
+cùngIssue689/comment7869624652. PR904 đã giao, không chạy lại pipeline cũ.
+
+| Case | Kết quả bắt buộc | Bằng chứng hiện tại |
+|---|---|---|
+| ACD-01 | Mở→emailfocus, Tab/ShiftTab đúng điều khiển dùng được | Target5Node và nhóm liên quan117Node giữ theo receipt |
+| ACD-02 | Hủy/X/Escape/nền đóng khi invalid; submit vẫn kiểm hợp lệ | Native12states/blank+invalid,0create/0other; không ghi DB |
+| ACD-03 | Đóng/mở nhanh, remount khi mở, route-away không stalefocus |36rapidcycles+12open-remount/route-away-open |
+| ACD-04 | Nền đặc/chữ≥4.5/input16/X44, VIENZH×lightdark×390/1440 | Native2pytestPASS/12states,0issues/mintext5.473 |
+| ACD-05 | Finite inverse/oldpins/assertions/outsidebytes giữ | Node56 và prior117 giữ; mớiNodeentry55/Pyhistory23PASS |
+| ACD-06 | CI thực sự tìm và chạy test mới,172commands/shards giữ | Nodeentry55PASS; collector24đủ3+2mới; partitionhost21PASS |
+| ACD-07 | IndependentTester/docs/crosswalk/portablemetadata | ProjectREADY; review/provenance chưa hoàn tất |
+| ACD-08 | PRCI6/Main6/Webdeploy/runtime/signedscopedLIVE | OPEN, chưa PR/deploy/LIVE |
+
+Không đổi48case/risk/semantics gốc. Các nhóm thử có thể trùng bài, không cộng
+counts thành số chức năng;12states không phải12test độc lập. Tất cả thao tác
+tạo dữ liệu thật/provider/ví=0. Toàn C01–C14/every-control/speed/copy vẫn mở;
+hiệu ứng7a→7bCUỐI.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

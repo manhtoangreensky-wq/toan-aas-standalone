@@ -24608,3 +24608,30 @@ html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="ad
 html:not([data-portal-theme="dark"]) .portal-shell:not([data-portal-app-kind="admin"]) .portal-page :is(.portal-capability-hub-audit, .portal-capability-family-summary)[open] > summary {
   border-bottom-color: var(--portal-border);
 }
+
+/* ADMIN-CUSTOMER-DIALOG-VISUAL-20261220: customer dialog only. */
+:root .portal-shell[data-portal-app-kind="admin"] [data-customer-create-modal] .portal-admin-manual-topup-dialog {
+  background: var(--portal-surface-light);
+  color: var(--portal-ink);
+}
+:root .portal-shell[data-portal-app-kind="admin"] [data-customer-create-modal] :is(.portal-section-kicker, .portal-button--quiet) {
+  color: var(--portal-ink) !important;
+}
+:root .portal-shell[data-portal-app-kind="admin"] [data-customer-create-modal] :is(input, select, textarea) {
+  font-size: 16px;
+}
+:root .portal-shell[data-portal-app-kind="admin"] [data-customer-create-modal] :is(input, textarea)::placeholder {
+  color: var(--portal-muted) !important;
+  opacity: 1;
+}
+:root .portal-shell[data-portal-app-kind="admin"] [data-customer-create-modal] .portal-card-header > div {
+  min-width: 0;
+}
+:root .portal-shell[data-portal-app-kind="admin"] [data-customer-create-modal] .portal-card-header > button[data-portal-action="admin-customer-create-close"] {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  padding-inline: 0;
+}
+/* END ADMIN-CUSTOMER-DIALOG-VISUAL-20261220 */

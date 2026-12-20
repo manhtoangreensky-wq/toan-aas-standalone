@@ -4,6 +4,7 @@ import path from "node:path";
 import { performance } from "node:perf_hooks";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { adminCustomerCreateDialogHistoricalSource } from "./helpers/admin-customer-create-dialog-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import {
   replaceOnce, swapOnce, measureNoIo, gitOut, readRaw, toLf,
@@ -16,7 +17,7 @@ const HELPER_URL = new URL("./helpers/voice-studio-default-label-historical.mjs"
 const HELPER_SOURCE = fs.readFileSync(HELPER_URL, "utf8");
 const baseLf = gitOut(root, ["show", `${BASE_SHA}:${PORTAL_FILE}`]);
 const baseCrlf = baseLf.replace(/\n/g, "\r\n");
-const currentPhys = readRaw(root, PORTAL_FILE);
+const currentPhys = adminCustomerCreateDialogHistoricalSource(readRaw(root, PORTAL_FILE), PORTAL_FILE);
 const currentLf = toLf(currentPhys);
 const currentCrlf = currentLf.replace(/\n/g, "\r\n");
 const expectedPhys = currentPhys === currentCrlf ? baseCrlf : baseLf;

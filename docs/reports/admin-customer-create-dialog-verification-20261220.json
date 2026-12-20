@@ -1,0 +1,203 @@
+{
+  "schema": "admin-customer-dialog.verify.v1",
+  "spec_id": "ADMIN-CUSTOMER-CREATE-DIALOG-20261219",
+  "base_sha": "379e8a6b662048c9d180cdf4f800929bb137501f",
+  "application_pins": [
+    {
+      "file": "static/portal/portal.js",
+      "sha256": "b7df0788974e09b6d788fd03d64c0e09ff4d29ba7fe45b3412adebd622283ea6"
+    },
+    {
+      "file": "static/portal/portal-theme.css",
+      "sha256": "6f95c51db5c3e12ed82874c35be408d75e353a9338d1e9ffc3414461277da8e7"
+    }
+  ],
+  "grouped": [
+    {
+      "name": "node-entry",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/landing-hero-emphasis-locale.test.mjs"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMs": 64520,
+      "counts": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 64385.2195
+      },
+      "summary": null,
+      "failures": [],
+      "log": "node-entry.log"
+    },
+    {
+      "name": "python-collector",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "--noconftest",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "--collect-only",
+        "-q",
+        "tests/test_step6_closure_historical.py"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMs": 1958,
+      "counts": {},
+      "summary": "24 tests collected in 0.97s",
+      "failures": [],
+      "log": "python-collector.log"
+    },
+    {
+      "name": "python-history",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "--noconftest",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "tests/test_step6_closure_historical.py",
+        "-k",
+        "not test_visual_readability_12_states"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMs": 47379,
+      "counts": {},
+      "summary": "23 passed, 1 deselected in 46.32s",
+      "failures": [],
+      "log": "python-history.log"
+    },
+    {
+      "name": "partition",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/webapp-presentation-partition.test.mjs",
+        "tests/presentation-shard-routing.test.mjs"
+      ],
+      "exitCode": 1,
+      "error": null,
+      "elapsedMs": 2480,
+      "counts": {
+        "tests": 21,
+        "pass": 16,
+        "fail": 5,
+        "skipped": 0,
+        "duration_ms": 2403.548
+      },
+      "summary": null,
+      "failures": [
+        "not ok 3 - CLI --list outputs exact JSON arrays for all four shards without executing commands",
+        "not ok 7 - runCommands executes normal fixture commands sequentially in real Bash preserving env and cwd",
+        "not ok 8 - runCommands stops on first nonzero exit code and never creates later marker",
+        "not ok 9 - runCommands fails closed on real Bash false, pipefail, and unset variable without creating sentinel",
+        "not ok 15 - 6. actual script headers fail fast on false and failing pipeline without sentinel"
+      ],
+      "log": "partition.log"
+    }
+  ],
+  "python_discovery": {
+    "historical": 3,
+    "visual": 2
+  },
+  "partition_host": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/webapp-presentation-partition.test.mjs",
+      "tests/presentation-shard-routing.test.mjs"
+    ],
+    "exitCode": 0,
+    "error": null,
+    "elapsedMs": 2628,
+    "counts": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 2546.7693
+    },
+    "environment": "Authorized host; existing Git Bash; child-only TEMP/TMP to same QA packet; no global ENV changes",
+    "protectedUnchanged": [
+      {
+        "file": "scripts/ci/presentation-a.sh",
+        "sha256": "81aeb6b1ca71441942f7efd4cdea7caa8d7b3dac170597886d542dfee131bc04"
+      },
+      {
+        "file": "scripts/ci/presentation-b.sh",
+        "sha256": "0188cdc74c25021f4793cecf52cb57ad89a41618b9874fedbc950620756ebba5"
+      },
+      {
+        "file": "scripts/ci/run-presentation-shard.mjs",
+        "sha256": "266749a8a6110acba05b7edb1f1251dd4bcf96f502a87d72c1b56d30129205a9"
+      },
+      {
+        "file": ".github/workflows/webapp-quality.yml",
+        "sha256": "9e5e2fe511947a455eeb254a6e67cd131b80fea08b354c8c9ba6948e401df124"
+      },
+      {
+        "file": "tests/webapp-presentation-partition.test.mjs",
+        "sha256": "4fc2635ef130e7fe411005ae9a2d88ed304e4a82fbdd7dabe314dfee4ac6e214"
+      },
+      {
+        "file": "tests/presentation-shard-routing.test.mjs",
+        "sha256": "8925324b6fd916419bd403f0710a5e154ce4532c96772f5b973f16dda83568c1"
+      }
+    ],
+    "initialSandboxResult": {
+      "pass": 16,
+      "fail": 5,
+      "issues": [
+        "recursive sandbox TEMP pathname missing",
+        "Bash loader3221225794"
+      ]
+    },
+    "failures": [],
+    "log": "partition-host.log",
+    "at": "2026-12-20T01:22:03.911Z"
+  },
+  "node_entry_names_proven": true,
+  "source_transfer": {
+    "files": 6,
+    "hunks": 10,
+    "author": "Antigravity Helium Extra",
+    "model": "gemini-helium-xhigh",
+    "effort": "xhigh",
+    "application_repairs": 0
+  },
+  "old_assertion_lines_preserved": true,
+  "protected_unchanged": true,
+  "native12states_held": true,
+  "baseline_failures": [
+    {
+      "test": "test_public_auth_locale_copy_is_complete_without_new_browser_authority",
+      "status": "CONFIRMED_IDENTICAL_BASE379_HISTORICAL_INPUT_AND_TEST",
+      "count": 1
+    }
+  ],
+  "full_pytest_pass_claimed": false,
+  "whole_goal_complete": false,
+  "provider_calls": 0,
+  "wallet_mutations": 0,
+  "production_data_writes": 0,
+  "at": "2026-12-20T01:23:37.362Z"
+}

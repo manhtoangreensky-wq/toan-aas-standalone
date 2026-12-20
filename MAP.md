@@ -1,5 +1,33 @@
 # MAP — TOAN AAS standalone WebApp
 
+## Hiện hành — 20/12/2026
+
+PR904 đã giao tại main379e8a6b, PRCI/Main đủ6nhóm và mộtWebdeploy50505686801
+đạt; runtime/7asset byteparity/scoped signedVIlabel córeceipt giữ trênIssue689.
+Mọi đoạn “PR904 draft/pending” phía dưới là lịch sử, không tự chạy lại.
+
+Ứng viên mới `ADMIN-CUSTOMER-CREATE-DIALOG-20261219` chỉlocal trênBASE379:
+portal.js4hunkHeliumfocus/close tạib7df0788, nhóm liênquan117Nodeđạt/
+63Pythonđạt+1sameBASEpublicAuthnotice. Không full-suitePASS, không release.
+Phần nền/chữ/16px/X44 của đúngmodal đã áp dụng đúng1160byteCSS doHelium;
+native12trạngthái VI/EN/ZH sáng/tối390/1440 đạt, chữtốithiểu5.473:1.
+Node56/nhómAdmin28/Pythonvisual2 đạt riêng, không cộng thành số chức năng.
+Reader/CIentryR1 doHelium chỉ10hunk/6testfiles đãápdụng: Nodeentry55đạt,
+Pycollector24đủ3historical+2visual/Pyhistory23đạt+1deselectednativeheld,
+partitionhost21đạt; lần sandbox16đạt5lỗiTEMP/Bash giữ trongreceipt.
+mọipin/assertion/helper/native/applicationkhóagiữ. Không đổi hộp nạp tiền,
+auth, backend, Bot/SubDub, provider/ví/ENV. Chưa modalPR/deploy/LIVE.
+
+Spec `docs/superpowers/specs/2026-12-19-admin-customer-create-dialog.md`,
+Tester `docs/testing/ADMIN-CUSTOMER-CREATE-DIALOG-20261219.md`, cùngIssue689/
+contract7869624652. Bằng chứng local không thay kiểm đúng thao tác sau deploy.
+
+Planmẹ `docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md`
+có mốc20/12 và ledger từngđiềukhiển/tốcđộ/ngônngữ. Số entryviews/456record
+không functionalPASS. ToànC01–C14 cònmở, motion7a→7bCUỐI.
+
+## Lịch sử checkpoint — không phải trạng thái phát hành hiện tại
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

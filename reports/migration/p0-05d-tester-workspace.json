@@ -44,8 +44,354 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-19T13:38:37.924Z",
-  "local_files_refresh_scope": "C02 R8: portable392files refreshed after exact10 command executable display corrections; original48cases/history held.",
+  "local_files_refreshed_at": "2026-12-20T01:35:11.837Z",
+  "local_files_refresh_scope": "Modal39source/test/docs paths; portable410files refreshed; original48cases and all historical sessions/tracker fields held.",
+  "latest_admin_customer_create_dialog_session": {
+    "id": "ADMIN-CUSTOMER-CREATE-DIALOG-20261219",
+    "project_id": "ADMIN-CUSTOMER-DIALOG-TESTER-20261219-R1",
+    "base_sha": "379e8a6b662048c9d180cdf4f800929bb137501f",
+    "application_checkpoint": "8452643de27594c18440787f649fc095018fdd45",
+    "source_checkpoint": "8452643de27594c18440787f649fc095018fdd45",
+    "source_tree": "b3aee8fdd400e859b8c3d84d46ec2135d8cc8e31",
+    "branch": "codex/admin-customer-create-dialog-20261219",
+    "tracker_issue": 689,
+    "tracker_comment": 7869624652,
+    "manifest": "docs/testing/ADMIN-CUSTOMER-CREATE-DIALOG-20261219.md",
+    "spec": "docs/superpowers/specs/2026-12-19-admin-customer-create-dialog.md",
+    "prepush_report": "docs/reports/admin-customer-create-dialog-prepush-20261220.md",
+    "tester_report": "docs/reports/admin-customer-create-dialog-tester-20261220.md",
+    "native_receipt": "docs/reports/admin-customer-create-dialog-native-20261220.json",
+    "verification_receipt": "docs/reports/admin-customer-create-dialog-verification-20261220.json",
+    "application_author": "ANTIGRAVITY_HELIUM_XHIGH",
+    "model": "gemini-helium-xhigh",
+    "effort": "xhigh",
+    "application_files": 2,
+    "application_js_hunks": 4,
+    "application_css_append_bytes": 1160,
+    "application_pins": [
+      {
+        "file": "static/portal/portal-theme.css",
+        "bytes": 892213,
+        "sha256": "6f95c51db5c3e12ed82874c35be408d75e353a9338d1e9ffc3414461277da8e7"
+      },
+      {
+        "file": "static/portal/portal.js",
+        "bytes": 4630075,
+        "sha256": "b7df0788974e09b6d788fd03d64c0e09ff4d29ba7fe45b3412adebd622283ea6"
+      }
+    ],
+    "root_functional_repairs": 0,
+    "root_test_takeovers": [
+      "Four expected-anchor arguments in two new tests after two failed outside-byte proofs",
+      "V04 native proof: two test/fixture artifacts after two insufficient visual deliveries; no application changes"
+    ],
+    "source_test_files": 28,
+    "reporting_files": 11,
+    "generated_metadata_files": 3,
+    "handoffs": {
+      "original_output": {
+        "round": 2,
+        "failed_deliveries": 1,
+        "resolved": true
+      },
+      "compatibility_outside_byte_proof": {
+        "round": 2,
+        "failed_deliveries": 2,
+        "resolved_by": "BOUNDED_ROOT_TEST_ARGUMENT_CORRECTION"
+      },
+      "visual_native_artifact": {
+        "round": 2,
+        "failed_deliveries": 2,
+        "resolved_by": "BOUNDED_ROOT_V04_NATIVE_PROOF"
+      },
+      "history_reader_ci_entry": {
+        "round": 1,
+        "failed_deliveries": 0,
+        "resolved": true
+      }
+    },
+    "old_assertions_pins_fixtures_held": true,
+    "tests": [
+      {
+        "name": "node-entry",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/landing-hero-emphasis-locale.test.mjs"
+        ],
+        "exitCode": 0,
+        "error": null,
+        "elapsedMs": 64520,
+        "counts": {
+          "tests": 55,
+          "pass": 55,
+          "fail": 0,
+          "skipped": 0,
+          "duration_ms": 64385.2195
+        },
+        "summary": null,
+        "failures": [],
+        "log": "node-entry.log"
+      },
+      {
+        "name": "python-collector",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "-o",
+          "addopts=",
+          "-p",
+          "no:cacheprovider",
+          "--collect-only",
+          "-q",
+          "tests/test_step6_closure_historical.py"
+        ],
+        "exitCode": 0,
+        "error": null,
+        "elapsedMs": 1958,
+        "counts": {},
+        "summary": "24 tests collected in 0.97s",
+        "failures": [],
+        "log": "python-collector.log"
+      },
+      {
+        "name": "python-history",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "--noconftest",
+          "-o",
+          "addopts=",
+          "-p",
+          "no:cacheprovider",
+          "-q",
+          "tests/test_step6_closure_historical.py",
+          "-k",
+          "not test_visual_readability_12_states"
+        ],
+        "exitCode": 0,
+        "error": null,
+        "elapsedMs": 47379,
+        "counts": {},
+        "summary": "23 passed, 1 deselected in 46.32s",
+        "failures": [],
+        "log": "python-history.log"
+      },
+      {
+        "name": "partition",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/webapp-presentation-partition.test.mjs",
+          "tests/presentation-shard-routing.test.mjs"
+        ],
+        "exitCode": 1,
+        "error": null,
+        "elapsedMs": 2480,
+        "counts": {
+          "tests": 21,
+          "pass": 16,
+          "fail": 5,
+          "skipped": 0,
+          "duration_ms": 2403.548
+        },
+        "summary": null,
+        "failures": [
+          "not ok 3 - CLI --list outputs exact JSON arrays for all four shards without executing commands",
+          "not ok 7 - runCommands executes normal fixture commands sequentially in real Bash preserving env and cwd",
+          "not ok 8 - runCommands stops on first nonzero exit code and never creates later marker",
+          "not ok 9 - runCommands fails closed on real Bash false, pipefail, and unset variable without creating sentinel",
+          "not ok 15 - 6. actual script headers fail fast on false and failing pipeline without sentinel"
+        ],
+        "log": "partition.log"
+      }
+    ],
+    "python_discovery": {
+      "historical": 3,
+      "visual": 2
+    },
+    "partition_host": {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/webapp-presentation-partition.test.mjs",
+        "tests/presentation-shard-routing.test.mjs"
+      ],
+      "exitCode": 0,
+      "error": null,
+      "elapsedMs": 2628,
+      "counts": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 2546.7693
+      },
+      "environment": "Authorized host; existing Git Bash; child-only TEMP/TMP to same QA packet; no global ENV changes",
+      "protectedUnchanged": [
+        {
+          "file": "scripts/ci/presentation-a.sh",
+          "sha256": "81aeb6b1ca71441942f7efd4cdea7caa8d7b3dac170597886d542dfee131bc04"
+        },
+        {
+          "file": "scripts/ci/presentation-b.sh",
+          "sha256": "0188cdc74c25021f4793cecf52cb57ad89a41618b9874fedbc950620756ebba5"
+        },
+        {
+          "file": "scripts/ci/run-presentation-shard.mjs",
+          "sha256": "266749a8a6110acba05b7edb1f1251dd4bcf96f502a87d72c1b56d30129205a9"
+        },
+        {
+          "file": ".github/workflows/webapp-quality.yml",
+          "sha256": "9e5e2fe511947a455eeb254a6e67cd131b80fea08b354c8c9ba6948e401df124"
+        },
+        {
+          "file": "tests/webapp-presentation-partition.test.mjs",
+          "sha256": "4fc2635ef130e7fe411005ae9a2d88ed304e4a82fbdd7dabe314dfee4ac6e214"
+        },
+        {
+          "file": "tests/presentation-shard-routing.test.mjs",
+          "sha256": "8925324b6fd916419bd403f0710a5e154ce4532c96772f5b973f16dda83568c1"
+        }
+      ],
+      "initialSandboxResult": {
+        "pass": 16,
+        "fail": 5,
+        "issues": [
+          "recursive sandbox TEMP pathname missing",
+          "Bash loader3221225794"
+        ]
+      },
+      "failures": [],
+      "log": "partition-host.log",
+      "at": "2026-12-20T01:22:03.911Z"
+    },
+    "prior_test_groups": {
+      "node117": {
+        "pass": 117,
+        "fail": 0,
+        "skip": 0,
+        "exit": 0,
+        "duration_ms": 47281.9698
+      },
+      "python63": {
+        "pass": 63,
+        "fail": 1,
+        "exit": 1,
+        "seconds": 126.38,
+        "baseline_same_input_confirmed": true
+      },
+      "visual_node56": {
+        "pass": 56,
+        "fail": 0,
+        "skip": 0,
+        "exit": 0,
+        "duration_ms": 14974.4631
+      },
+      "admin_node28": {
+        "pass": 28,
+        "fail": 0,
+        "skip": 0,
+        "exit": 0,
+        "duration_ms": 2035.7268
+      },
+      "python_protected_before_readers": {
+        "pass": 32,
+        "fail": 2,
+        "deselected": 1,
+        "exit": 1,
+        "seconds": 68.85
+      }
+    },
+    "native": {
+      "local_synthetic_only": true,
+      "state_count": 12,
+      "states_are_unique_test_count": false,
+      "pytest_pass": 2,
+      "exit": 0,
+      "seconds": 56.16,
+      "min_text_contrast": 5.473,
+      "min_placeholder_contrast": 5.522,
+      "close_size": [
+        44,
+        44
+      ],
+      "input_font_px": 16,
+      "completed_rapid_cycles": 36,
+      "concurrent_network_race_claimed": false,
+      "open_remounts": 12,
+      "issues": 0,
+      "errors": 0,
+      "screenshots": 12,
+      "summary_sha256": "8ea3bc87d80eb9306053e1fa16b936297a98049b4cd71f9e13d6f41db88c0185",
+      "ime_and_manual_topup_priority": "UNIT_HARNESS_ONLY",
+      "static_get_head_write_invariant": true,
+      "db_write_proof": false
+    },
+    "review": {
+      "reviewer": "Independent internal Codex read-only Tester",
+      "is_helium_review": false,
+      "status": "ELIGIBLE_FOR_PROVENANCE_AND_CI",
+      "p0": 0,
+      "p1": 0,
+      "p2": 0,
+      "minor_code": 0,
+      "unresolved_source_findings": 0,
+      "suites_rerun": 0
+    },
+    "initial_feature_doc": "NOT_FOUND_INHERITED_BOUNDED_10_SOURCE_SEARCH",
+    "existing_function_contracts": [
+      "docs/superpowers/specs/2026-10-16-r217-09-admin-customer-visibility.md",
+      "docs/superpowers/specs/2026-12-10-admin-customer-locale-5b.md"
+    ],
+    "full_pytest_pass_claimed": false,
+    "whole_goal_complete": false,
+    "source_status": "SOURCE_VERIFIED_FINAL_HEAD_CHECK_REQUIRED_CI_PENDING",
+    "push_gate": "READY_AFTER_FINAL_HEAD_VERIFY",
+    "pr": null,
+    "deploy": "NO",
+    "live_pass": "NOT_TESTED_FOR_CANDIDATE",
+    "provider_calls": 0,
+    "wallet_mutations": 0,
+    "production_data_writes": 0,
+    "final_head_verifier_required": true,
+    "final_head_policy": "Final metadata HEAD recorded externally in receipt/PR/Issue; sourcecheckpoint is committed audited ancestor with identical eligible source.",
+    "updated_at": "2026-12-20T01:38:01.208Z",
+    "provenance": {
+      "status": "REFRESHED_COMMITTED_WEB_ONLY_SOURCE",
+      "expected_sha": "8452643de27594c18440787f649fc095018fdd45",
+      "source_fingerprint_sha256": "91589a8c36ad6bc05f5460d80c09a060811ab20f945ac15ed0103bef7b177144"
+    },
+    "metadata_checks": {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "pytest",
+        "--noconftest",
+        "-o",
+        "addopts=",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "tests/test_p0_05d_tester_workspace.py::test_readiness_json_has_explicit_truth_and_file_metadata",
+        "tests/test_p0_05d_tester_workspace.py::test_source_has_exact_sequential_48_cases",
+        "tests/test_p0_05d_tester_workspace.py::test_original_case_semantics_and_risk_are_preserved"
+      ],
+      "exit": 0,
+      "pass": 3,
+      "fail": 0,
+      "seconds": 1.63
+    }
+  },
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2840,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 3058,
-      "bytes": 314532,
-      "sha256": "0a74955b6830364c85edcc6fd335567f484df496e4f0a539e3f21edc1c680362"
+      "lines": 3079,
+      "bytes": 316168,
+      "sha256": "8329428786857d7d6712245d2727cc70e8a1c751c523a46d4ca266f121a5c3e4"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2698,27 +3044,51 @@
     },
     {
       "path": "MAP.md",
-      "lines": 167,
-      "bytes": 21175,
-      "sha256": "aa15a5b25d48d730586acc3bcf5ab442ba60b23d663bf203fed257936de49751"
+      "lines": 195,
+      "bytes": 22963,
+      "sha256": "007070eddccaf4131120bb77419c8e1b209fa35281932d98b4c5a8ab0612cf06"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5950,
-      "bytes": 451114,
-      "sha256": "727cad60d711a174c442c20f4bb0ecee73cf56e248b473188020d99e3039b7e8"
+      "lines": 5979,
+      "bytes": 453079,
+      "sha256": "3715201c28276809a5116b897268b1f48bae28839069f3278aebe082850b7f19"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4601,
-      "bytes": 408041,
-      "sha256": "a12291048ad8f997ce59943efd3a40d281ea1006ca409f9b60486e6d24c97e43"
+      "lines": 4625,
+      "bytes": 409963,
+      "sha256": "f2c407efc753f9064dddf12a23eb8cd6a4d6fc694fad109c52d4bc3abde6a827"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
       "lines": 130,
       "bytes": 9824,
       "sha256": "73c2782cc8a381c9fd92c83d707e18f67dac3e5400110907ea27ba9dd4d09fa0"
+    },
+    {
+      "path": "docs/reports/admin-customer-create-dialog-native-20261220.json",
+      "lines": 67,
+      "bytes": 8106,
+      "sha256": "285d06a0ad85da24b6f0ae1c0916b5ace86ce8ce2d3388f169bb66786d3ec51e"
+    },
+    {
+      "path": "docs/reports/admin-customer-create-dialog-prepush-20261220.md",
+      "lines": 98,
+      "bytes": 5620,
+      "sha256": "6891f65841c723e34b7ff450db6534ae9db3102e18b69fdd004e074ab06018cb"
+    },
+    {
+      "path": "docs/reports/admin-customer-create-dialog-tester-20261220.md",
+      "lines": 65,
+      "bytes": 3427,
+      "sha256": "b7ce8f18c3f16c62168ba720282ccdab3c86eb8fafdf2218273533d259951dd3"
+    },
+    {
+      "path": "docs/reports/admin-customer-create-dialog-verification-20261220.json",
+      "lines": 203,
+      "bytes": 5694,
+      "sha256": "909e1473f7cca8be9f8c59eb566121449fbec98f4d8ef4e917938a1568c77c67"
     },
     {
       "path": "docs/reports/admin-guard-prepush-20261127.md",
@@ -3004,9 +3374,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 434,
-      "bytes": 44241,
-      "sha256": "120c62612291859be1c85cf96ca2a0dfa268342b35351987abd55c570eedda98"
+      "lines": 521,
+      "bytes": 51936,
+      "sha256": "42d02b004c4df48f0baf56d06b8e68cd21db178759b793bccfe03067c43f36f1"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",
@@ -3267,6 +3637,12 @@
       "sha256": "573ba5b7925b7233622303f6e1bef27cf31e33c7d132e7cf0ab47303f9acff8b"
     },
     {
+      "path": "docs/superpowers/specs/2026-12-19-admin-customer-create-dialog.md",
+      "lines": 124,
+      "bytes": 7112,
+      "sha256": "742db5d6fcccdcb87c3576e5df88a3fc6136029c8875cb84ddc28cde0c95b903"
+    },
+    {
       "path": "docs/superpowers/specs/2026-12-19-public-auth-caption-consistency.md",
       "lines": 67,
       "bytes": 3818,
@@ -3277,6 +3653,12 @@
       "lines": 123,
       "bytes": 10136,
       "sha256": "e44f647859333343b355aec88378639fcf23fa9e897085c16aca553f54ab912a"
+    },
+    {
+      "path": "docs/testing/ADMIN-CUSTOMER-CREATE-DIALOG-20261219.md",
+      "lines": 95,
+      "bytes": 4939,
+      "sha256": "98c54fd74b1743b2baeda16e9bb3c8f9667c303dc2dea5c80de17099b971b346"
     },
     {
       "path": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
@@ -3508,15 +3890,15 @@
     },
     {
       "path": "static/portal/portal-theme.css",
-      "lines": 24610,
-      "bytes": 891053,
-      "sha256": "178c43c9d4c52e23c3ea9767c8f2b34cb874ec4901859d058faf993e84ff27a5"
+      "lines": 24637,
+      "bytes": 892213,
+      "sha256": "6f95c51db5c3e12ed82874c35be408d75e353a9338d1e9ffc3414461277da8e7"
     },
     {
       "path": "static/portal/portal.js",
-      "lines": 44344,
-      "bytes": 4621142,
-      "sha256": "01a31bec47cd6c5019efe81c0de715e8690eeccdac7eabf26060c92fe86157b9"
+      "lines": 44486,
+      "bytes": 4630075,
+      "sha256": "b7df0788974e09b6d788fd03d64c0e09ff4d29ba7fe45b3412adebd622283ea6"
     },
     {
       "path": "tests/account-control-level-contract.test.mjs",
@@ -3541,6 +3923,24 @@
       "lines": 189,
       "bytes": 8160,
       "sha256": "1498e443e72f66351f9573c825ff63b85af992b962d000a05be85f728eac676b"
+    },
+    {
+      "path": "tests/admin-customer-create-dialog-history.test.mjs",
+      "lines": 188,
+      "bytes": 23287,
+      "sha256": "ca7c48e16fa8906918fcc92e1bb0ad85462119bfb7f5400aeeae506765647c4b"
+    },
+    {
+      "path": "tests/admin-customer-create-dialog.test.mjs",
+      "lines": 292,
+      "bytes": 22277,
+      "sha256": "f8e62a90bad0ff3a8ecb97a218141bdf6dee3e6d06bc0757fc4e08bff3166c32"
+    },
+    {
+      "path": "tests/admin-customer-dialog-visual.test.mjs",
+      "lines": 179,
+      "bytes": 10841,
+      "sha256": "a60a746a42b339221616cd8f9882c8c6c4eecaafaf072ef90cad299cceba49ff"
     },
     {
       "path": "tests/auth-login-error-history.test.mjs",
@@ -3693,6 +4093,18 @@
       "sha256": "304a013891a1ef061f372bc2054e1656fce5f415c98bf0e13d7368af3bbdccc3"
     },
     {
+      "path": "tests/fixtures/admin-customer-create-dialog-history.json",
+      "lines": 36,
+      "bytes": 13297,
+      "sha256": "3b193dc07daafacdc79f99344307ef2021e02c1dff0c85222f32f148c7268087"
+    },
+    {
+      "path": "tests/fixtures/admin-customer-dialog-browser.cjs",
+      "lines": 272,
+      "bytes": 16459,
+      "sha256": "fab4fc928ff7e91dee816aa815e82f3344ac5de96303ddbe46a28854ff196040"
+    },
+    {
       "path": "tests/fixtures/auth-login-error-history.json",
       "lines": 36,
       "bytes": 2415,
@@ -3835,6 +4247,30 @@
       "lines": 55,
       "bytes": 4154,
       "sha256": "599342ecf021c034083cfeaf5e69127d726aed458cb32f8637fb8d9ba548b698"
+    },
+    {
+      "path": "tests/helpers/admin-customer-create-dialog-historical.mjs",
+      "lines": 290,
+      "bytes": 28071,
+      "sha256": "660da3d2100493f57cdcbaa4d92946dd28606af76f0950b51e7f7f4dd59b9b29"
+    },
+    {
+      "path": "tests/helpers/admin-customer-dialog-visual-historical.mjs",
+      "lines": 117,
+      "bytes": 5748,
+      "sha256": "855450702c8c3f009cd13fb610b8ad6e880010c9de7aca2e9d7d81ec6333eb6f"
+    },
+    {
+      "path": "tests/helpers/admin_customer_create_dialog_historical.py",
+      "lines": 208,
+      "bytes": 27555,
+      "sha256": "9c0818ff72649819c2dfd4c1004426d29e290cae4501bc3fd7b1099e0c909c82"
+    },
+    {
+      "path": "tests/helpers/admin_customer_dialog_visual_historical.py",
+      "lines": 113,
+      "bytes": 5266,
+      "sha256": "fa7c479edc80dfbbcf776831eb7b1da5f0b373349cabe51818e9d744f6dc09e3"
     },
     {
       "path": "tests/helpers/auth-login-error-historical.mjs",
@@ -4048,15 +4484,15 @@
     },
     {
       "path": "tests/helpers/recovery-natural-historical.mjs",
-      "lines": 234,
-      "bytes": 11015,
-      "sha256": "6791a8ce17798bb750046a2259c076baf2b37a3d5d49e49018654b40a4a31807"
+      "lines": 238,
+      "bytes": 11365,
+      "sha256": "24cd3c104dcc9a831781f059b2ce8a09ac91d898bb868f3c1573d98cdf70887e"
     },
     {
       "path": "tests/helpers/recovery_natural_historical.py",
-      "lines": 243,
-      "bytes": 11819,
-      "sha256": "5f9733e5a84f02de9ca445ec0e9143b08d05a449b000bfe0b25c800b35a58fd1"
+      "lines": 247,
+      "bytes": 12167,
+      "sha256": "2e3078eadca8868dfa91b1c3048943df10f48222ed2175de60308e11fc687c44"
     },
     {
       "path": "tests/helpers/step6-closure-historical.mjs",
@@ -4288,9 +4724,9 @@
     },
     {
       "path": "tests/landing-hero-emphasis-locale.test.mjs",
-      "lines": 165,
-      "bytes": 9681,
-      "sha256": "e444e8d67051ec1f962011ebe85d515a37217900b7ca68c5b0338fe1add28f94"
+      "lines": 168,
+      "bytes": 9839,
+      "sha256": "9434c4f8169f9f3ac6bdfea126092dce1f2138d980e34924a53e427b6685234f"
     },
     {
       "path": "tests/landing-workflow-plain-language.test.mjs",
@@ -4335,6 +4771,12 @@
       "sha256": "96e62e72d2fc9b6285b3462607264d7da5e9cc3d9957a2593675b01cf6c62264"
     },
     {
+      "path": "tests/motion-focus-continuation.test.mjs",
+      "lines": 130,
+      "bytes": 6274,
+      "sha256": "3b1066d7471ee18c4071c864118fbd1165f1521d9128414a1bf3c2a42ee8754b"
+    },
+    {
       "path": "tests/pdf-utilities-customer-copy.test.mjs",
       "lines": 139,
       "bytes": 12030,
@@ -4354,9 +4796,9 @@
     },
     {
       "path": "tests/public-auth-caption-consistency.test.mjs",
-      "lines": 311,
-      "bytes": 20238,
-      "sha256": "bf00fd07c059f6f7a9aba57f99779fa6708d73b4701adca130ff1ed7b7a2ae82"
+      "lines": 323,
+      "bytes": 21140,
+      "sha256": "bafc631aa45e3c31c5ca82129f13f287f56b9f4e6e5d184bda39203f25dc4594"
     },
     {
       "path": "tests/public-auth-natural-copy.test.mjs",
@@ -4372,9 +4814,9 @@
     },
     {
       "path": "tests/public-auth-placeholder-history.test.mjs",
-      "lines": 203,
-      "bytes": 9598,
-      "sha256": "a091ca88eaae7b5a5f04307181d1dbad9aa9c1e08144cf22fa15f9448daa985e"
+      "lines": 213,
+      "bytes": 10209,
+      "sha256": "3c0f64333a39a3b17ccc0ed0cac4e8f0cd131b0b759b7d9b8f0624a68857f730"
     },
     {
       "path": "tests/public-legal-privacy-clarity-6b-history.test.mjs",
@@ -4384,15 +4826,27 @@
     },
     {
       "path": "tests/recovery-natural-copy.test.mjs",
-      "lines": 302,
-      "bytes": 25588,
-      "sha256": "ef1d7063a184d2d3f1ec315569e5804080ed7a03effaa1e9842f2d05b02724f7"
+      "lines": 303,
+      "bytes": 25759,
+      "sha256": "aefa048506e5265f78d67445c1690b3cd501618d619da290fa40ac022db24e96"
     },
     {
       "path": "tests/test_account_center_locale_contracts.py",
       "lines": 239,
       "bytes": 7832,
       "sha256": "ff683b3bc1317db6d5c787335be93da9c1c6a5e4c8114c00fd2708cdb8276e2b"
+    },
+    {
+      "path": "tests/test_admin_customer_create_dialog_historical.py",
+      "lines": 220,
+      "bytes": 25183,
+      "sha256": "8d1a97fbbc0d71793fa858e730df42f3046b0a6e66a6b228d95119a5cd0a6e40"
+    },
+    {
+      "path": "tests/test_admin_customer_dialog_visual.py",
+      "lines": 288,
+      "bytes": 31209,
+      "sha256": "a626c25c3cb476d13c21c37375bec7f783b7a1697b0bef5df7b9a56315c4597f"
     },
     {
       "path": "tests/test_auth_bundle_split_contracts.py",
@@ -4480,9 +4934,9 @@
     },
     {
       "path": "tests/test_public_auth_caption_consistency.py",
-      "lines": 273,
-      "bytes": 14552,
-      "sha256": "7029da57ace5c0945991257fc17fec7423875d1c7f35e9320ce9313c57068ed2"
+      "lines": 294,
+      "bytes": 15717,
+      "sha256": "616964af91ea7004e3e18fab5d1a7fbd015ff8fa4b0cc4561ae2c8f0aedcdf62"
     },
     {
       "path": "tests/test_public_auth_natural_historical.py",
@@ -4498,9 +4952,9 @@
     },
     {
       "path": "tests/test_public_auth_placeholder_history.py",
-      "lines": 174,
-      "bytes": 8849,
-      "sha256": "b6853a043588e3a014586df1f4eba9aaf1a50df2413c8eb69f772ae70712ffa6"
+      "lines": 183,
+      "bytes": 9424,
+      "sha256": "4ba40340046564fa68d3ab8110456c80f6d4f7a7d9b24b18deacfa86c9595614"
     },
     {
       "path": "tests/test_public_legal_privacy_clarity_6b_historical.py",
@@ -4510,9 +4964,9 @@
     },
     {
       "path": "tests/test_recovery_natural_history.py",
-      "lines": 210,
-      "bytes": 14423,
-      "sha256": "c922694837d8d7b798782a85590f83784fabda973a0c6821c476c49eedc72c17"
+      "lines": 214,
+      "bytes": 14656,
+      "sha256": "b8dc2ad26a3f5c5f1e5b9fc233ec2f38d942ac96d26833be61eaef43f8c8c111"
     },
     {
       "path": "tests/test_shared_select_historical_static.py",
@@ -4528,9 +4982,9 @@
     },
     {
       "path": "tests/test_step6_closure_historical.py",
-      "lines": 110,
-      "bytes": 5963,
-      "sha256": "ce1a697f62fa80740bb2383470ae821bde03bdca464c2f3e913e49af09ca9245"
+      "lines": 112,
+      "bytes": 6148,
+      "sha256": "b298248d97484ac5a217d98ff23a2d45e62c5b2a9b13c59d69fc83f2af7dbc3f"
     },
     {
       "path": "tests/test_voice_flow_natural_guidance_historical.py",
@@ -4576,9 +5030,9 @@
     },
     {
       "path": "tests/test_voice_studio_default_single_label.py",
-      "lines": 297,
-      "bytes": 17374,
-      "sha256": "1ad1e7df3ee73fd937861abb076ec65a0d02fcdb319647121369ed513509a74d"
+      "lines": 312,
+      "bytes": 18272,
+      "sha256": "a339199ed676eaf6b0068618175ad453a0b3952df5944ca9a182b4ef364958e0"
     },
     {
       "path": "tests/test_voice_upload_selection_historical.py",
@@ -4732,21 +5186,21 @@
     },
     {
       "path": "tests/voice-studio-default-label-pressure.test.mjs",
-      "lines": 286,
-      "bytes": 15567,
-      "sha256": "4e2197459468901dbd768d9b08fba0871316282822102e5e44f4f22e48c792c8"
+      "lines": 287,
+      "bytes": 15738,
+      "sha256": "6da435d8bf86668eeae55db20e9c6d2eb2d0a6a7b9b97b301a5f38917447b459"
     },
     {
       "path": "tests/voice-studio-default-single-label.test.mjs",
-      "lines": 339,
-      "bytes": 23390,
-      "sha256": "8d5b1618daded5907f351fe98ef48f138d89b1c567856d820479ee81327bb1f2"
+      "lines": 350,
+      "bytes": 24118,
+      "sha256": "28064d97842bb1da71df8a02b0b2b02a8bc642d4a46b524aeabf680d12fd2f79"
     },
     {
       "path": "tests/voice-studio-lane-natural-copy.test.mjs",
-      "lines": 125,
-      "bytes": 9333,
-      "sha256": "25d965d4b68da01b1a7e7f5feefefd9d97b93e33a2f67e3555fbe3a06ddc9998"
+      "lines": 126,
+      "bytes": 9496,
+      "sha256": "9d232fda66ed0a90af407e703f084f3dfc55eb91de6a045a70f338015d0a1a7d"
     },
     {
       "path": "tests/voice-studio-logout-currentness.test.mjs",

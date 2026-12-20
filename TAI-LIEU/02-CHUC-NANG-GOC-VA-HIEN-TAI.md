@@ -1,5 +1,29 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## Hiện hành — đối chiếu hộp tạo khách hàng, 20/12/2026
+
+PR904 đã giao tại main379e8a6b; các trạng thái draft bên dưới là lịch sử.
+Ứng viên `ADMIN-CUSTOMER-CREATE-DIALOG-20261219` chưa phát hành.
+
+| Chức năng có sẵn | Lỗi đã thấy / thay đổi hẹp | Bằng chứng và ranh giới |
+|---|---|---|
+| Mở hộp tạo khách hàng | Focus email và giữ Tab trong hộp | Target/lifecycle và native12states; không tạo khách thật |
+| Hủy/X/Escape/bấm nền | Đóng được dù email không hợp lệ, trả focus đúng nút | Native từng cách đóng; không bỏ qua validation của nút tạo |
+| Thay nội dung/chuyển trang | Không lấy lại focus từ DOM hoặc trang cũ |12open-remount/route-away-open; guard generation/route |
+| Chữ/nền/kích thước | Nền đặc,16px, X44×44 chỉ customer modal | Mintext5.473/minplaceholder5.522, sáng/tối390/1440 |
+| Nhãn VI/EN/ZH và dữ liệu | Không thêm/đổi nhãn hoặc dịch dữ liệu khách | Application delta chỉ lifecycleJS+CSS; i18n/auth/backend giữ |
+| Hộp nạp tiền và luồng khác | Giữ nguyên | Comparators Admin/shared/history; không coi là toàn hệ thống đạt |
+
+Contract có sẵn: `docs/superpowers/specs/2026-10-16-r217-09-admin-customer-visibility.md`
+và `docs/superpowers/specs/2026-12-10-admin-customer-locale-5b.md`.
+Đây là nguồn đối chiếu chức năng đang có, không phải tài liệu khởi tạo.
+`INITIAL_FEATURE_DOC=NOT_FOUND` kế thừa giới hạn tìm10nguồn đã ghi ở mốc
+C06 và `docs/reports/webapp-live-followup-20261217.md`; không dựng danh sách
+gốc mới. Không thêm tính năng backend, quyền hoặc gọi provider.
+
+Spec/project/receipt cùng tên modal19/12–20/12 là nguồn hiện hành.
+Native local không thay bằng chứng LIVE sau deploy; C01–C14/toàn goal còn mở.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

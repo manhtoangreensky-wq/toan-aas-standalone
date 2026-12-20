@@ -10479,7 +10479,7 @@
         "admin.html",
         "admin_capability_matrix.json"
       ],
-      "occurrences": 1310,
+      "occurrences": 1313,
       "provider": "PayOS"
     },
     {
@@ -10565,6 +10565,7 @@
         "copyfast_db.py",
         "copyfast_provider_policy.py",
         "docs/AGY-DISPATCH-POINT-20261107.md",
+        "docs/reports/admin-customer-create-dialog-verification-20261220.json",
         "docs/reports/document-convert-customer-copy-20261119.md",
         "docs/reports/document-ocr-customer-copy-20261119.md",
         "docs/reports/image-studio-validation-copy-prepush-20261123.md",
@@ -10592,10 +10593,9 @@
         "reports/audit/R218-MUSIC-PRESENTATION-D2-QA-20261023.json",
         "reports/audit/R218-MUSIC-PRODUCT-READABILITY-E-QA-20261023.json",
         "reports/audit/R218-MUSIC-SFX-INTERACTION-QA-20261023.json",
-        "reports/audit/R218-PR661-MAIN-COMPAT-QA-20261023.json",
-        "reports/audit/R218-SUBDUB-AUTHORING-READINESS-QA-20261024.json"
+        "reports/audit/R218-PR661-MAIN-COMPAT-QA-20261023.json"
       ],
-      "occurrences": 111,
+      "occurrences": 112,
       "provider": "Gemini"
     },
     {
@@ -18884,9 +18884,9 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 924,
-  "source_files_scanned": 924,
-  "source_fingerprint_sha256": "601dd82a1532f1042b6a2d54e4329e6b0d3c89ecbcfa0a9abb486e50463708a3",
+  "source_files_discovered": 929,
+  "source_files_scanned": 929,
+  "source_fingerprint_sha256": "91589a8c36ad6bc05f5460d80c09a060811ab20f945ac15ed0103bef7b177144",
   "source_root": "repository-root",
   "ui_path_references": [
     {

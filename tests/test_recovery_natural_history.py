@@ -7,6 +7,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
+from tests.helpers.admin_customer_create_dialog_historical import admin_customer_create_dialog_historical_source
 from tests.helpers import public_auth_caption_historical as caption_helper
 from tests.helpers.voice_studio_default_label_historical import voice_studio_default_label_historical_source
 from tests.helpers import recovery_natural_historical as helper
@@ -58,7 +59,10 @@ class TestRecoveryNaturalHistory(unittest.TestCase):
         cls.physical_i18n_lf = cls.physical_i18n_raw.replace("\r\n", "\n")
         cls.physical_portal_raw = caption_helper.public_auth_caption_historical_source(
             voice_studio_default_label_historical_source(
-                (ROOT / PORTAL_FILE).read_bytes().decode("utf-8"),
+                admin_customer_create_dialog_historical_source(
+                    (ROOT / PORTAL_FILE).read_bytes().decode("utf-8"),
+                    PORTAL_FILE,
+                ),
                 PORTAL_FILE,
             ),
             PORTAL_FILE,

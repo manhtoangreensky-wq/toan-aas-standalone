@@ -7,6 +7,12 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
+from tests.helpers.admin_customer_create_dialog_historical import (
+    admin_customer_create_dialog_historical_source,
+)
+from tests.helpers.admin_customer_dialog_visual_historical import (
+    admin_customer_dialog_visual_historical_source,
+)
 from tests.helpers.recovery_natural_historical import recovery_natural_historical_source
 from tests.helpers.voice_studio_default_label_historical import (
     voice_studio_default_label_historical_source,
@@ -136,7 +142,7 @@ class TestVoiceStudioDefaultSingleLabel(unittest.TestCase):
             raise AssertionError("expected exactly 3 published postimage records")
         published_edits = tuple((rel, old, post) for (rel, old, _new), post in zip(EDITS, PUBLISHED_POSTIMAGES))
         cls.published_portal_lf = _apply_expected_edits(cls.base_portal_lf, published_edits)
-        cls.phys_portal_lf = _read_raw_lf(PORTAL_FILE)
+        cls.phys_portal_lf = admin_customer_create_dialog_historical_source(_read_raw_lf(PORTAL_FILE), PORTAL_FILE)
         cls.base_i18n_lf = _git_show_lf(I18N_FILE)
         cls.phys_i18n_lf = _read_raw_lf(I18N_FILE)
 
@@ -164,8 +170,17 @@ class TestVoiceStudioDefaultSingleLabel(unittest.TestCase):
             '["field.isDefault.help","Tùy chọn này chỉ áp dụng trong không gian làm việc này, không làm thay đổi cài đặt ở các công cụ hoặc dịch vụ khác.","This preference applies only in this workspace and does not update settings in other tools or services.","此偏好设置仅适用于当前工作区，不会更改其他工具或服务中的设置。"],',
         ):
             self.assertEqual(self.phys_i18n_lf.count(row), 1)
+        theme_file = "static/portal/portal-theme.css"
         changed = [line.strip() for line in _git_out(["diff", "--name-only", BASE_SHA]).splitlines() if line.strip()]
-        self.assertEqual(sorted(p for p in changed if not _is_non_app_path(p)), [PORTAL_FILE])
+        app_changed = sorted(p for p in changed if not _is_non_app_path(p))
+        if theme_file in app_changed:
+            base_theme_lf = _git_show_lf(theme_file)
+            phys_theme_raw = (ROOT / theme_file).read_bytes().decode("utf-8")
+            inverted_theme_lf = admin_customer_dialog_visual_historical_source(phys_theme_raw, theme_file).replace("\r\n", "\n")
+            self.assertEqual(inverted_theme_lf, base_theme_lf)
+            if phys_theme_raw.replace("\r\n", "\n") != base_theme_lf:
+                app_changed = [p for p in app_changed if p != theme_file]
+        self.assertEqual(app_changed, [PORTAL_FILE])
         untracked = [
             line.strip()
             for line in _git_out(["ls-files", "--others", "--exclude-standard"]).splitlines()
