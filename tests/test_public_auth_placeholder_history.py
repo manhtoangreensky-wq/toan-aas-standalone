@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tests.helpers import public_auth_placeholder_historical as helper
+from tests.helpers.admin_customer_dialog_visual_historical import admin_customer_dialog_visual_historical_source
 
 BASE_SHA = "e896afbb0a5a90edef75f96564a49f4de42e8eaf"
 CSS_FILE = "static/portal/portal-theme.css"
@@ -51,8 +52,16 @@ def _read_validated_fixture() -> dict:
 class TestPublicAuthPlaceholderHistory(unittest.TestCase):
     def test_raw_current_css_and_git_base_roundtrip_lf_crlf(self) -> None:
         rec = _read_validated_fixture()["records"][0]
-        raw_bytes = (ROOT / CSS_FILE).read_bytes()
-        raw_css = raw_bytes.decode("utf-8", errors="strict")
+        current_bytes = (ROOT / CSS_FILE).read_bytes()
+        current_css = current_bytes.decode("utf-8", errors="strict")
+        self.assertNotIn("\r", current_css)
+        raw_css = admin_customer_dialog_visual_historical_source(current_css, CSS_FILE)
+        visual_base_css = subprocess.check_output(
+            ["git", "show", f"379e8a6b662048c9d180cdf4f800929bb137501f:{CSS_FILE}"],
+            cwd=ROOT,
+        ).decode("utf-8", errors="strict").replace("\r\n", "\n")
+        self.assertEqual(raw_css, visual_base_css)
+        raw_bytes = raw_css.encode("utf-8")
         self.assertNotIn("\r", raw_css)
         self.assertEqual(len(raw_bytes), AFTER_BYTES)
         self.assertEqual(hashlib.sha256(raw_bytes).hexdigest(), AFTER_LF_SHA256)

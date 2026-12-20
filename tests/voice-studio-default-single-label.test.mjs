@@ -3,6 +3,8 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import "./voice-studio-default-label-pressure.test.mjs";
+import { adminCustomerCreateDialogHistoricalSource } from "./helpers/admin-customer-create-dialog-historical.mjs";
+import { adminCustomerDialogVisualHistoricalSource } from "./helpers/admin-customer-dialog-visual-historical.mjs";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import {
@@ -80,7 +82,7 @@ const readLocal = (rel) => readRaw(root, rel);
 test("raw portal.js matches independent 3-record BASE oracle, pins, unchanged i18n, and 1-file app scope", () => {
   const basePortalLf = gitShowLf(PORTAL_FILE);
   const publishedPortalLf = buildPublishedPortalLf(basePortalLf);
-  const physPortalLf = toLf(readLocal(PORTAL_FILE));
+  const physPortalLf = toLf(adminCustomerCreateDialogHistoricalSource(readLocal(PORTAL_FILE), PORTAL_FILE));
   const baseI18nLf = gitShowLf(I18N_FILE);
   const physI18nLf = toLf(readLocal(I18N_FILE));
   assert.equal(EDITS.length, PORTAL_PIN.records);
@@ -95,7 +97,16 @@ test("raw portal.js matches independent 3-record BASE oracle, pins, unchanged i1
   assert.equal(sha256Hex(physPortalLf), PORTAL_PIN.after_lf_sha256);
   assert.equal(physI18nLf, baseI18nLf);
   assert.equal(sha256Hex(physI18nLf), I18N_PIN_SHA256);
-  const appChanged = gitOut(root, ["diff", "--name-only", BASE_SHA]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p)).sort();
+  const themeFile = "static/portal/portal-theme.css";
+  const rawAppChanged = gitOut(root, ["diff", "--name-only", BASE_SHA]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p)).sort();
+  const appChanged = rawAppChanged.filter((p) => {
+    if (p !== themeFile) return true;
+    const baseThemeLf = gitShowLf(themeFile);
+    const physThemeRaw = readLocal(themeFile);
+    const invertedThemeLf = toLf(adminCustomerDialogVisualHistoricalSource(physThemeRaw, themeFile));
+    assert.equal(invertedThemeLf, baseThemeLf);
+    return toLf(physThemeRaw) === baseThemeLf;
+  });
   assert.deepEqual(appChanged, [PORTAL_FILE]);
   const untrackedApp = gitOut(root, ["ls-files", "--others", "--exclude-standard"]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p));
   assert.deepEqual(untrackedApp, []);

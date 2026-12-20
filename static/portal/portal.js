@@ -41265,6 +41265,10 @@ function renderAutoPostHub(page, context) {
       );
       return;
     }
+    if (action === "admin-customer-create-close") {
+      dispatchAdminCustomerCreateClose(source.getAttribute("data-portal-route") || (context && context.path) || "");
+      return;
+    }
     const confirmation = source.getAttribute("data-portal-confirm") || "";
     const route = source.getAttribute("data-portal-route") || context.path;
     const formId = source.getAttribute("data-portal-form-id") || "";
@@ -41760,6 +41764,132 @@ function renderAutoPostHub(page, context) {
       if (control && typeof control.focus === "function") { control.focus({ preventScroll: true }); return; }
       const fallback = main && main.querySelector('[data-portal-action="admin-manual-topup-filter"][aria-pressed="true"]');
       if (fallback && typeof fallback.focus === "function") fallback.focus({ preventScroll: true });
+    });
+  }
+
+  let adminCustomerCreateFocusGeneration = 0;
+  let adminCustomerCreateWasOpen = false;
+  let adminCustomerCreateReturnPending = false;
+
+  function isAdminCustomerCreateElementVisibleAndEnabled(element) {
+    if (!element || element.isConnected === false || element.disabled || element.hidden || element.inert) return false;
+    if (typeof element.hasAttribute === "function" && (element.hasAttribute("disabled") || element.hasAttribute("hidden"))) return false;
+    if (typeof element.getAttribute === "function") {
+      if (element.getAttribute("aria-hidden") === "true" || element.getAttribute("aria-disabled") === "true") return false;
+      if (String(element.tagName || "").toUpperCase() === "INPUT" && String(element.getAttribute("type") || "").toLowerCase() === "hidden") return false;
+      const rawTabIndex = element.getAttribute("tabindex");
+      if (rawTabIndex !== null && rawTabIndex !== "" && Number(rawTabIndex) < 0) return false;
+    }
+    if (typeof element.closest === "function" && element.closest('[hidden], [aria-hidden="true"], [inert]')) return false;
+    if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+      try {
+        const style = window.getComputedStyle(element);
+        if (style && (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse")) return false;
+      } catch (_) { /* ignore non-element stubs */ }
+    }
+    if (typeof element.getClientRects === "function" && element.getClientRects().length === 0) return false;
+    return true;
+  }
+
+  function adminCustomerCreateDialogFocusables(dialog) {
+    if (!dialog || typeof dialog.querySelectorAll !== "function") return [];
+    return Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter(isAdminCustomerCreateElementVisibleAndEnabled);
+  }
+
+  function findAdminCustomerCreateOpener(main) {
+    if (!main || typeof main.querySelectorAll !== "function") return null;
+    return Array.from(main.querySelectorAll('[data-portal-action="admin-customer-create-open"]'))
+      .find(isAdminCustomerCreateElementVisibleAndEnabled) || null;
+  }
+
+  function currentAdminCustomerCreateRoute() {
+    const bootstrap = typeof getBootstrap === "function" ? getBootstrap() : null;
+    return normalizePath((bootstrap && bootstrap.path) || (typeof window !== "undefined" && window.location ? window.location.pathname : ""));
+  }
+
+  function isAdminCustomerCreateListRoute(expectedPathname) {
+    if (currentAdminCustomerCreateRoute() !== "/admin/customers") return false;
+    if (expectedPathname && typeof window !== "undefined" && window.location && typeof window.location.pathname === "string") {
+      return normalizePath(window.location.pathname) === expectedPathname;
+    }
+    return true;
+  }
+
+  function dispatchAdminCustomerCreateClose(route) {
+    const bootstrap = !route && typeof getBootstrap === "function" ? getBootstrap() : null;
+    const closeRoute = route || (bootstrap && bootstrap.path) || "/admin/customers";
+    window.dispatchEvent(new CustomEvent(ACTION_EVENT, {
+      detail: Object.freeze({ action: "admin-customer-create-close", route: closeRoute, fields: Object.freeze({}) })
+    }));
+  }
+
+  function handleAdminCustomerCreateDialogTab(dialog, event) {
+    if (!dialog || !event) return false;
+    const focusables = adminCustomerCreateDialogFocusables(dialog);
+    if (!focusables.length) {
+      event.preventDefault();
+      if (typeof dialog.focus === "function") dialog.focus({ preventScroll: true });
+      return true;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = typeof document !== "undefined" ? document.activeElement : null;
+    const activeIndex = active && typeof dialog.contains === "function" && dialog.contains(active) ? focusables.indexOf(active) : -1;
+    if (event.shiftKey && activeIndex <= 0) {
+      event.preventDefault();
+      if (typeof last.focus === "function") last.focus({ preventScroll: true });
+      return true;
+    }
+    if (!event.shiftKey && (activeIndex === -1 || activeIndex === focusables.length - 1)) {
+      event.preventDefault();
+      if (typeof first.focus === "function") first.focus({ preventScroll: true });
+      return true;
+    }
+    return false;
+  }
+
+  function syncAdminCustomerCreateDialog(main, actualPath, mountId, hadDialogBeforeReplace) {
+    const dialog = main && typeof main.querySelector === "function" ? main.querySelector("[data-customer-create-modal] [role=dialog]") : null;
+    const normalizedPath = normalizePath(actualPath || "");
+    const onListRoute = normalizedPath === "/admin/customers";
+    const expectedPathname = typeof window !== "undefined" && window.location && typeof window.location.pathname === "string" ? normalizePath(window.location.pathname) : "";
+    const schedule = typeof window !== "undefined" && typeof window.requestAnimationFrame === "function" ? (fn) => window.requestAnimationFrame(fn) : (fn) => fn();
+    if (dialog) {
+      adminCustomerCreateReturnPending = false;
+      adminCustomerCreateWasOpen = onListRoute;
+      const focusGen = ++adminCustomerCreateFocusGeneration;
+      schedule(() => {
+        if (mountGeneration !== mountId || adminCustomerCreateFocusGeneration !== focusGen) return;
+        if (!main || main.isConnected === false || !dialog || dialog.isConnected === false) return;
+        if (currentAdminCustomerCreateRoute() !== normalizedPath) return;
+        if (expectedPathname && typeof window !== "undefined" && window.location && typeof window.location.pathname === "string" && normalizePath(window.location.pathname) !== expectedPathname) return;
+        if (typeof main.querySelector === "function" && main.querySelector("[data-customer-create-modal] [role=dialog]") !== dialog) return;
+        const active = typeof document !== "undefined" ? document.activeElement : null;
+        if (active && active !== dialog && typeof dialog.contains === "function" && dialog.contains(active) && isAdminCustomerCreateElementVisibleAndEnabled(active)) return;
+        const emailInput = typeof dialog.querySelector === "function" ? dialog.querySelector("#new-cust-email") : null;
+        const target = (emailInput && isAdminCustomerCreateElementVisibleAndEnabled(emailInput)) ? emailInput : (adminCustomerCreateDialogFocusables(dialog)[0] || dialog);
+        if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
+      });
+      return;
+    }
+    if (!onListRoute) {
+      adminCustomerCreateWasOpen = false;
+      adminCustomerCreateReturnPending = false;
+      adminCustomerCreateFocusGeneration += 1;
+      return;
+    }
+    if (!adminCustomerCreateWasOpen && !hadDialogBeforeReplace && !adminCustomerCreateReturnPending) return;
+    adminCustomerCreateWasOpen = false;
+    adminCustomerCreateReturnPending = true;
+    const focusGen = ++adminCustomerCreateFocusGeneration;
+    schedule(() => {
+      if (mountGeneration !== mountId || adminCustomerCreateFocusGeneration !== focusGen) return;
+      if (!isAdminCustomerCreateListRoute(expectedPathname) || !main || main.isConnected === false) { adminCustomerCreateReturnPending = false; return; }
+      if (typeof main.querySelector === "function" && main.querySelector("[data-customer-create-modal] [role=dialog]")) { adminCustomerCreateReturnPending = false; return; }
+      const opener = findAdminCustomerCreateOpener(main);
+      if (opener && typeof opener.focus === "function") { adminCustomerCreateReturnPending = false; opener.focus({ preventScroll: true }); return; }
+      if (!(typeof main.querySelector === "function" && main.querySelector('article[aria-busy="true"]'))) adminCustomerCreateReturnPending = false;
     });
   }
 
@@ -43162,6 +43292,16 @@ function renderAutoPostHub(page, context) {
         else if (!event.shiftKey && (document.activeElement === last || !manualAdminDialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
         return;
       }
+      const customerCreateDialog = document.querySelector("[data-customer-create-modal] [role=dialog]");
+      if (customerCreateDialog && event.key === "Escape" && !event.isComposing) {
+        event.preventDefault();
+        dispatchAdminCustomerCreateClose("");
+        return;
+      }
+      if (customerCreateDialog && event.key === "Tab" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        handleAdminCustomerCreateDialogTab(customerCreateDialog, event);
+        return;
+      }
       const installModal = document.querySelector("[data-portal-install-modal]");
       const installModalOpen = Boolean(installModal);
       if (installModalOpen && event.target && event.target.matches("[data-portal-install-tab]")
@@ -43655,16 +43795,18 @@ function renderAutoPostHub(page, context) {
         } else activateCustomerEntry();
       }
     }
+    const hadAdminCustomerCreateDialog = Boolean(main.querySelector("[data-customer-create-modal] [role=dialog]"));
     const replaceResult = featureCatalogRoute
       ? motion.replace(shell, main, renderShell, { animate: false })
       : motion.replace(shell, main, renderShell);
     if (replaceResult && typeof replaceResult.then === "function") {
       replaceResult.then(
-        () => { if (mountGeneration === mountId) restoreFocus(focus); },
-        () => { if (mountGeneration === mountId) restoreFocus(focus); }
+        () => { if (mountGeneration === mountId) { restoreFocus(focus); syncAdminCustomerCreateDialog(main, actualPath, mountId, hadAdminCustomerCreateDialog); } },
+        () => { if (mountGeneration === mountId) { restoreFocus(focus); syncAdminCustomerCreateDialog(main, actualPath, mountId, hadAdminCustomerCreateDialog); } }
       );
     } else {
       restoreFocus(focus);
+      syncAdminCustomerCreateDialog(main, actualPath, mountId, hadAdminCustomerCreateDialog);
     }
   }
 

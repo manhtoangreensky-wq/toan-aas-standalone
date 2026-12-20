@@ -20,6 +20,7 @@ import {
   getPublicAuthPlaceholderMemoSize,
   publicAuthPlaceholderHistoricalSource,
 } from "./helpers/public-auth-placeholder-historical.mjs";
+import { adminCustomerDialogVisualHistoricalSource } from "./helpers/admin-customer-dialog-visual-historical.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_SHA = "e896afbb0a5a90edef75f96564a49f4de42e8eaf";
@@ -57,7 +58,16 @@ function readValidatedFixture() {
 test("Public auth placeholder raw CSS matches after pin and roundtrips against Git BASE", () => {
   const parsed = readValidatedFixture();
   const rec = parsed.records[0];
-  const rawCss = fs.readFileSync(path.join(REPO_ROOT, CSS_FILE), "utf8");
+  const currentCss = fs.readFileSync(path.join(REPO_ROOT, CSS_FILE), "utf8");
+  assert.equal(currentCss.includes("\r"), false, "static/portal/portal-theme.css must stay uniform LF");
+  const rawCss = adminCustomerDialogVisualHistoricalSource(currentCss, CSS_FILE);
+  const visualBaseCss = toLf(
+    execFileSync("git", ["show", `379e8a6b662048c9d180cdf4f800929bb137501f:${CSS_FILE}`], {
+      cwd: REPO_ROOT,
+      maxBuffer: 16 * 1024 * 1024,
+    }).toString("utf8")
+  );
+  assert.equal(rawCss, visualBaseCss, "inverted current CSS must equal immutable BASE 379 CSS");
   assert.equal(rawCss.includes("\r"), false, "static/portal/portal-theme.css must stay uniform LF");
   assert.equal(Buffer.byteLength(rawCss, "utf8"), AFTER_BYTES);
   assert.equal(sha256(Buffer.from(rawCss, "utf8")), AFTER_LF_SHA256);

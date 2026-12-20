@@ -6,6 +6,12 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
+from tests.helpers.admin_customer_create_dialog_historical import (
+    admin_customer_create_dialog_historical_source,
+)
+from tests.helpers.admin_customer_dialog_visual_historical import (
+    admin_customer_dialog_visual_historical_source,
+)
 from tests.helpers.public_auth_caption_historical import (
     public_auth_caption_historical_source,
 )
@@ -71,7 +77,10 @@ def _git_show_lf(rel_path: str) -> str:
 
 def _read_physical_lf(rel_path: str) -> str:
     return voice_studio_default_label_historical_source(
-        (ROOT / rel_path).read_bytes().decode("utf-8"),
+        admin_customer_create_dialog_historical_source(
+            (ROOT / rel_path).read_bytes().decode("utf-8"),
+            rel_path,
+        ),
         rel_path,
     ).replace("\r\n", "\n")
 
@@ -142,8 +151,20 @@ class TestPublicAuthCaptionConsistency(unittest.TestCase):
         self.assertEqual(_byte_len(self.phys_auth_lf), AUTH_PIN["bytes"])
         self.assertEqual(self.phys_auth_lf, self.base_auth_lf)
 
+        visual_css_file = "static/portal/portal-theme.css"
+        visual_base_sha = "379e8a6b662048c9d180cdf4f800929bb137501f"
         changed = [line.strip() for line in _git_out(["diff", "--name-only", BASE_SHA]).splitlines() if line.strip()]
         app_changed = sorted(p for p in changed if not _is_non_app_path(p))
+        if visual_css_file in app_changed:
+            phys_css_raw = (ROOT / visual_css_file).read_bytes().decode("utf-8", errors="strict")
+            visual_base_css = subprocess.check_output(
+                ["git", "show", f"{visual_base_sha}:{visual_css_file}"],
+                cwd=ROOT,
+            ).decode("utf-8", errors="strict").replace("\r\n", "\n")
+            inverted_css = admin_customer_dialog_visual_historical_source(phys_css_raw, visual_css_file).replace("\r\n", "\n")
+            self.assertEqual(inverted_css, visual_base_css)
+            if phys_css_raw.replace("\r\n", "\n") != visual_base_css:
+                app_changed = [p for p in app_changed if p != visual_css_file]
         self.assertEqual(app_changed, sorted([I18N_FILE, PORTAL_FILE]))
         untracked_app = [
             line.strip()

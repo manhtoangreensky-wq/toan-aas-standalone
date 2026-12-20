@@ -1,5 +1,34 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## Hiện hành — hộp tạo khách hàng, 20/12/2026
+
+PR904 đã phát hành tại `379e8a6b662048c9d180cdf4f800929bb137501f`;
+các đoạn PR904 còn draft phía dưới là lịch sử. Không chạy lại đợt cũ.
+Ứng viên hiện tại cùngBASE379, chưa commit/PR/deploy/LIVE.
+
+Trong danh sách khách hàng, mở hộp tạo mới đưa con trỏ vào ô thư điện tử.
+Tab/Shift+Tab nằm trong các điều khiển còn nhìn thấy và dùng được. Hủy,
+nút X, Escape và bấm phần nền ngoài đóng hộp ngay cả khi thư điện tử chưa
+hợp lệ; quay về đúng nút mở còn hiện trên trang. Nếu trang đã đổi hoặc
+nội dung cũ đã bị thay, không chuyển con trỏ về phần cũ. Tạo khách hàng
+vẫn dùng kiểm tra hợp lệ sẵn có, không bỏ qua ô bắt buộc.
+
+Chỉ hộp tạo khách hàng có nền đặc, chữ và lời gợi ý đủ rõ theo sáng/tối,
+ô nhập16px, nút X44×44px. Không sửa hộp nạp tiền hoặc thêm chữ cho khách.
+VI/EN/ZH, quyền, dữ liệu gửi, API, nội dung khách nhập, xác thực và dữ liệu
+thật giữ nguyên. Không tạo khách hàng thật để kiểm chứng.
+
+Bằng chứng cục bộ: native12trạngthái=3ngônngữ×2giao diện×2kíchthước,
+0lỗi quan sát, chữ≥5.473:1, gợi ý≥5.522:1;2pytest đạt; các nhóm56Node/
+28AdminNode đạt riêng. 36lượt đóng/mở nhanh và12lượt thay nội dung khi
+hộp còn mở đã đo. Đây là bằng chứng môi trường giả tĩnh, không phải ghi DB
+hay LIVE. Kiểm tra lịch sử/đưa bài mới vào CI, Tester, nguồn phát hành và
+kiểm trực tiếp sau triển khai vẫn theo project
+`docs/testing/ADMIN-CUSTOMER-CREATE-DIALOG-20261219.md`.
+
+Toàn goal C01–C14/từng điều khiển/ngôn ngữ/tốc độ còn mở; motion7a→7bCUỐI.
+Bot/SubDub/engine/provider/ví/PayOS/ENV và productiondata không đổi.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

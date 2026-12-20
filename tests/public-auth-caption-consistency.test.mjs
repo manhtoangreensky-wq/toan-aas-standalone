@@ -6,6 +6,8 @@ import test from "node:test";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { adminCustomerCreateDialogHistoricalSource } from "./helpers/admin-customer-create-dialog-historical.mjs";
+import { adminCustomerDialogVisualHistoricalSource } from "./helpers/admin-customer-dialog-visual-historical.mjs";
 import { publicAuthCaptionHistoricalSource } from "./helpers/public-auth-caption-historical.mjs";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
@@ -44,7 +46,7 @@ const ADMIN_CAPTION = { vi: "Trung tâm quản trị", en: "Administration cente
 const GENERIC_ROUTES = [["/password-recovery", "auth-password-recovery-start"], ["/login", "auth-login"], ["/register", "auth-register"]];
 const gitOut = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16e6 }).replace(/\r\n/g, "\n");
 const gitShowLf = (rel) => gitOut(["show", `${BASE_SHA}:${rel}`]);
-const readRaw = (rel) => voiceStudioDefaultLabelHistoricalSource(fs.readFileSync(path.join(root, rel), "utf8"), rel);
+const readRaw = (rel) => voiceStudioDefaultLabelHistoricalSource(adminCustomerCreateDialogHistoricalSource(fs.readFileSync(path.join(root, rel), "utf8"), rel), rel);
 const toLf = (text) => text.replace(/\r\n/g, "\n");
 const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 const byteLen = (text) => Buffer.byteLength(text, "utf8");
@@ -139,7 +141,17 @@ test("raw physical source matches independent 4-record BASE oracle, pins, portal
   assert.equal(sha256Hex(physAuthLf), AUTH_PIN.sha256);
   assert.equal(byteLen(physAuthLf), AUTH_PIN.bytes);
   assert.equal(physAuthLf, baseAuthLf);
-  const appChanged = gitOut(["diff", "--name-only", BASE_SHA]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p)).sort();
+  const visualCssFile = "static/portal/portal-theme.css";
+  const visualBaseSha = "379e8a6b662048c9d180cdf4f800929bb137501f";
+  const rawAppChanged = gitOut(["diff", "--name-only", BASE_SHA]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p)).sort();
+  const appChanged = rawAppChanged.filter((p) => {
+    if (p !== visualCssFile) return true;
+    const physCssRaw = new TextDecoder("utf-8", { fatal: true }).decode(fs.readFileSync(path.join(root, visualCssFile)));
+    const visualBaseCss = gitOut(["show", `${visualBaseSha}:${visualCssFile}`]);
+    const invertedCss = toLf(adminCustomerDialogVisualHistoricalSource(physCssRaw, visualCssFile));
+    assert.equal(invertedCss, visualBaseCss);
+    return toLf(physCssRaw) === visualBaseCss;
+  });
   assert.deepEqual(appChanged, [I18N_FILE, PORTAL_FILE].sort());
   const untrackedApp = gitOut(["ls-files", "--others", "--exclude-standard"]).split("\n").map((s) => s.trim()).filter((p) => p && !isNonAppPath(p));
   assert.deepEqual(untrackedApp, []);
