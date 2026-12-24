@@ -1,5 +1,21 @@
 # MAP — TOAN AAS standalone WebApp
 
+## 24/12/2026 — utility current output, local candidate
+
+SameSPEC `UTILITY-CURRENT-OUTPUT-L23-02-03`, Issue689/comment7996886144.
+Exactly3portal.js hunks clear stale JSON/URLdecode output; existing localized
+JSON error replaces native exception text. App SHA1edb16c1/4621236B.
+No dictionary/route/auth/backend/integration/CSS/motion/provider/wallet change.
+Twelve historical input/collection seams plus eight new test/helper/fixture
+files retain old pins; RAW current behavior is unprojected.
+RAW60GREEN from BASE33P27F; baseline readers41Node/15Py, candidate109Node
+plus one retained host-temp error separately resolved by F1PASS,24Py.
+Independent static review no open material finding in scope; source/provenance/
+CI/release/runtime/scopedLIVE still pending. Native16states held on identical
+app bytes, not full-app or production proof. FullgoalOPEN; motionlast.
+Spec/report/Tester project dated24/12 govern this candidate; older entries
+below are historical checkpoints, not current release status.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

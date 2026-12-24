@@ -15,6 +15,7 @@ import {
   validateRecoveryNaturalFixture,
 } from "./helpers/recovery-natural-historical.mjs";
 import { publicAuthCaptionHistoricalSource } from "./helpers/public-auth-caption-historical.mjs";
+import { utilityCurrentOutputHistoricalSource } from "./helpers/utility-current-output-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import { applyStep6ClosureHistorical } from "./helpers/step6-closure-historical.mjs";
 import { renderPlainLanguage } from "./helpers/account-plain-language-render.mjs";
@@ -30,7 +31,7 @@ const gitBaseI18nLf = gitShow(I18N_FILE);
 const gitBasePortalLf = gitShow(PORTAL_FILE);
 const physicalI18nRaw = publicAuthCaptionHistoricalSource(fs.readFileSync(path.join(root, I18N_FILE), "utf8"), I18N_FILE);
 const physicalI18nLf = physicalI18nRaw.replace(/\r\n/g, "\n");
-const physicalPortalRaw = publicAuthCaptionHistoricalSource(voiceStudioDefaultLabelHistoricalSource(fs.readFileSync(path.join(root, PORTAL_FILE), "utf8"), PORTAL_FILE), PORTAL_FILE);
+const physicalPortalRaw = publicAuthCaptionHistoricalSource(voiceStudioDefaultLabelHistoricalSource(utilityCurrentOutputHistoricalSource(fs.readFileSync(path.join(root, PORTAL_FILE), "utf8"), PORTAL_FILE), PORTAL_FILE), PORTAL_FILE);
 const physicalPortalLf = physicalPortalRaw.replace(/\r\n/g, "\n");
 const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { publicAuthCaptionHistoricalSource } from "./helpers/public-auth-caption-historical.mjs";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
+import { utilityCurrentOutputHistoricalSource } from "./helpers/utility-current-output-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import { renderPlainLanguage } from "./helpers/account-plain-language-render.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,7 +45,7 @@ const ADMIN_CAPTION = { vi: "Trung tâm quản trị", en: "Administration cente
 const GENERIC_ROUTES = [["/password-recovery", "auth-password-recovery-start"], ["/login", "auth-login"], ["/register", "auth-register"]];
 const gitOut = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 16e6 }).replace(/\r\n/g, "\n");
 const gitShowLf = (rel) => gitOut(["show", `${BASE_SHA}:${rel}`]);
-const readRaw = (rel) => voiceStudioDefaultLabelHistoricalSource(fs.readFileSync(path.join(root, rel), "utf8"), rel);
+const readRaw = (rel) => voiceStudioDefaultLabelHistoricalSource(utilityCurrentOutputHistoricalSource(fs.readFileSync(path.join(root, rel), "utf8"), rel), rel);
 const toLf = (text) => text.replace(/\r\n/g, "\n");
 const sha256Hex = (text) => crypto.createHash("sha256").update(text, "utf8").digest("hex");
 const byteLen = (text) => Buffer.byteLength(text, "utf8");

@@ -1,5 +1,22 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 24/12/2026 — kết quả công cụ hiện tại, chưa phát hành
+
+Ứng viên local: khi nội dung JSON đang nhập sai, phần kết quả cũ được xóa
+và hiển thị câu lỗi đã dịch theo ngôn ngữ đang chọn; không đưa lỗi JavaScript
+thô ra cho khách. Giải mã địa chỉ cũng xóa kết quả cũ khi ô nhập rỗng hoặc
+chuỗi sai. Dữ liệu hợp lệ, Unicode và thử lại sau lỗi vẫn được giữ đúng.
+
+Chỉ3hunk/1appfile, không đổi nguồn nhập, tên ô, tuyến, bản dịch, quyền,
+API/backend, ví, provider hay dữ liệu thật. Các adapter lịch sử chỉ thuộc tests,
+không nạp vào trang. SHA ứng viên1edb16c1/4621236B; chưa deploy/LIVE.
+RAW60GREEN; so sánh reader41→109Node+1hosterror đã xử lý riêng,15→24Py.
+Không cộng các nhóm chồng nhau thành số chức năng đã thử. Báo cáo
+`docs/reports/utility-current-output-readiness-20261224.md` giữ lỗi và giới hạn.
+
+Các ghi chép release cũ bên dưới chỉ là lịch sử. Không dùng bản sửa local
+để mô tả hành vi production đã thay đổi trước khi có runtime/live receipt.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

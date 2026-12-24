@@ -8,6 +8,9 @@ import unittest
 from unittest.mock import patch
 
 from tests.helpers.recovery_natural_historical import recovery_natural_historical_source
+from tests.helpers.utility_current_output_historical import (
+    utility_current_output_historical_source,
+)
 from tests.helpers.voice_studio_default_label_historical import (
     voice_studio_default_label_historical_source,
 )
@@ -100,7 +103,10 @@ def _git_show_lf(rel_path: str) -> str:
 
 
 def _read_raw_lf(rel_path: str) -> str:
-    return (ROOT / rel_path).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    return utility_current_output_historical_source(
+        (ROOT / rel_path).read_bytes().decode("utf-8"),
+        rel_path,
+    ).replace("\r\n", "\n")
 
 
 def _is_non_app_path(rel_path: str) -> bool:

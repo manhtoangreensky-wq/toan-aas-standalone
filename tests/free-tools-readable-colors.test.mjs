@@ -6,6 +6,9 @@ import {createHash} from "node:crypto";
 import {freeToolsReadableColorsHistoricalSource, upstreamRealtimeBannerHistoricalSource, upstreamRealtimeProtectedHistoricalSource} from "./helpers/free-tools-readable-colors-historical.mjs";
 import * as historical from "./helpers/free-tools-readable-colors-historical.mjs";
 import {imageComposerNativeLocaleHistoricalSource} from "./helpers/image-composer-native-locale-historical.mjs";
+import "./utility-current-output-raw.test.mjs";
+import "./utility-current-output-history.test.mjs";
+import "./utility-current-output-frontier.test.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = file => imageComposerNativeLocaleHistoricalSource(fs.readFileSync(new URL(file, root), "utf8").replace(/\r\n/g, "\n"), file);

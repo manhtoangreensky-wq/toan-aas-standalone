@@ -1,5 +1,22 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 24/12/2026 — đối chiếu đầu ra tiện ích, ứng viên chưa phát hành
+
+Không tự dựng tài liệu yêu cầu ban đầu: INITIAL_FEATURE_DOC=NOT_FOUND theo
+phạm vi10nguồn đã ghi ở các mốc trước, không nhận đây là một lượt tìm mới.
+Bảng dưới đối chiếu source BASE379e8a6b và ứng viên1edb16c1 đã đo:
+
+| Chức năng hiện hữu | Bản BASE quan sát/kiểm | Ứng viên và giới hạn |
+|---|---|---|
+|Định dạng JSON2/4khoảng trắng, thu gọn|Dữ liệu sai có thể giữ kết quả lần trước và lộ lỗi thô|Xóa kết quả cũ, dùng câu lỗi VI/EN/ZH có sẵn;60RAWcases gồm chức năng giải mã|
+|Giải mã địa chỉ|Chuỗi sai/rỗng có thể giữ đầu ra trước|Xóa đầu ra sai ngữ cảnh; Unicode và khôi phục giữ|
+|Đầu vào/thành công/IDs/tuyến/quyền|Luồng có sẵn|Không đổi; exact3hunk inverse giữ toàn bộ byte ngoài phạm vi|
+|Kiểm thử lịch sử|Khóa source/pin cũ|Chỉ project input theo delta hữu hạn; kiểm RAW mới không qua adapter|
+
+Không thêm dịch vụ xử lý hay gọi provider. Chưa deploy/LIVE; lỗi alias,
+Unicode sentence case, locale heading và các mục khác không được ghi là đã
+sửa bởi gói này. Xem spec/readiness/Tester project24/12 để biết evidence.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.
