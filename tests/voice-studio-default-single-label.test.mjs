@@ -4,6 +4,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import "./voice-studio-default-label-pressure.test.mjs";
 import { recoveryNaturalHistoricalSource } from "./helpers/recovery-natural-historical.mjs";
+import { utilityCurrentOutputHistoricalSource } from "./helpers/utility-current-output-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./helpers/voice-studio-default-label-historical.mjs";
 import {
   VAULT_ID, replaceOnce, applyExpectedEdits, swapOnce, loadPortalHarness,
@@ -75,7 +76,7 @@ const buildPublishedPortalLf = (basePortalLf) => {
   assert.equal(PUBLISHED_POSTIMAGES.length, PORTAL_PIN.records);
   return applyExpectedEdits(basePortalLf, EDITS.map((edit, idx) => ({ file: edit.file, old: edit.old, new: PUBLISHED_POSTIMAGES[idx] })));
 };
-const readLocal = (rel) => readRaw(root, rel);
+const readLocal = (rel) => utilityCurrentOutputHistoricalSource(readRaw(root, rel), rel);
 
 test("raw portal.js matches independent 3-record BASE oracle, pins, unchanged i18n, and 1-file app scope", () => {
   const basePortalLf = gitShowLf(PORTAL_FILE);

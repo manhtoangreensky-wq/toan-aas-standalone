@@ -10479,7 +10479,7 @@
         "admin.html",
         "admin_capability_matrix.json"
       ],
-      "occurrences": 1310,
+      "occurrences": 1311,
       "provider": "PayOS"
     },
     {
@@ -18884,39 +18884,39 @@
     }
   ],
   "schema_version": "2.0",
-  "source_files_discovered": 924,
-  "source_files_scanned": 924,
-  "source_fingerprint_sha256": "601dd82a1532f1042b6a2d54e4329e6b0d3c89ecbcfa0a9abb486e50463708a3",
+  "source_files_discovered": 927,
+  "source_files_scanned": 927,
+  "source_fingerprint_sha256": "51319cf35939665dab9028e9e5632fb6716f85b681d426c158153ad24c785615",
   "source_root": "repository-root",
   "ui_path_references": [
     {
       "file": "static/portal/portal.js",
-      "line": 36994,
+      "line": 36997,
       "path": "/api/admin/commercial/packages"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 37310,
+      "line": 37313,
       "path": "/api/admin/commercial/packages/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36658,
+      "line": 36661,
       "path": "/api/admin/commercial/pricing"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36907,
+      "line": 36910,
       "path": "/api/admin/commercial/pricing/"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36279,
+      "line": 36282,
       "path": "/api/admin/commercial/products"
     },
     {
       "file": "static/portal/portal.js",
-      "line": 36571,
+      "line": 36574,
       "path": "/api/admin/commercial/products/"
     },
     {
@@ -19156,7 +19156,7 @@
     },
     {
       "file": "static/portal/portal.js",
-      "line": 38430,
+      "line": 38433,
       "path": "/features"
     },
     {

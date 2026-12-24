@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { publicAuthCaptionHistoricalSource } from "./public-auth-caption-historical.mjs";
+import { utilityCurrentOutputHistoricalSource } from "./utility-current-output-historical.mjs";
 import { voiceStudioDefaultLabelHistoricalSource } from "./voice-studio-default-label-historical.mjs";
 export const RECOVERY_NATURAL_FAILURE_PREFIX = "FAIL:";
 export const RECOVERY_NATURAL_SCHEMA = "recovery-natural-copy-source.v1";
@@ -184,6 +185,9 @@ function findMatches(source, rec) {
 export function recoveryNaturalHistoricalSource(source, file) {
   if (typeof source !== "string" || typeof file !== "string") {
     throw new TypeError(`${RECOVERY_NATURAL_FAILURE_PREFIX} source and file must be primitive strings`);
+  }
+  if (file === "static/portal/portal.js" && (source.includes('status.textContent = freeToolsText("json.toast.invalid"') || source.includes('if (!inp) { if (out) out.value = ""; showToast(freeToolsText("codec.toast.emptyUrlDecode"'))) {
+    source = utilityCurrentOutputHistoricalSource(source, file);
   }
   source = voiceStudioDefaultLabelHistoricalSource(source, file);
   source = publicAuthCaptionHistoricalSource(source, file);

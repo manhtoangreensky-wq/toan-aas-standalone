@@ -1,5 +1,102 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## Hiện hành — 24/12/2026; L23-02/03 đang chốt cổng cục bộ
+
+Owner đã ra lệnh tiếp tục sau publication tài liệu23/12; điều kiện chờ lệnh
+ở các đoạn lịch sử phía dưới đã được đáp ứng, không tái dựng thành blocker.
+Giữ toàn bộ19finding/C01–C14/motion7a→7b cuối và cùng Issue689.
+
+Đối soát runtime23/12 đã có bằng chứng riêng: VPS/main379e8a6b, web/nginx
+active, bốn asset public khớp VPS. Đây là phép đo23/12, không phải một lượt
+kiểm runtime mới24/12. PR905 và benchmark thất bại giữ riêng, không chạy lại.
+
+L23-02/03 ứng viên chỉ3portal.js hunks do Antigravity; app1edb16c1/4621236B.
+RAW thực60cases: BASE33P27F→60GREEN. Reader BASE41Node/15Py; candidate
+109Node+1host-temp-error, riêngcaF chạy nguyên mã trênhost đạt;24Py.
+Review độc lập0materialfinding trong phạm vi ghép; không suy ra toàn app.
+
+- [x] Runtime/source identity23/12 được ghi nhận riêng, không lấy CI thay live.
+- [x] Ba hunk utility và5finiteleaf exact,12reader/collection seams đúngphiếu.
+- [x] RAWRED/GREEN, nhóm liên quan và mộtR2linefix có bằng chứng; Rootrepair0.
+- [ ] Finalmetadata/provenance/Tester prepush; mộtPRcho đúng gói.
+- [ ] PRCI6/artifacts/mainCI/Webdeploy/runtime/scopedLIVE choL23-02/03.
+- [ ] L23-01/04..19 và toànC01–C14 theo bảng23/12 vẫn mở.
+
+Spec [utility24/12](../specs/2026-12-24-utility-current-output-l23-02-03.md),
+[readiness](../../reports/utility-current-output-readiness-20261224.md),
+[Tester](../../testing/UTILITY-CURRENT-OUTPUT-L23-02-03-20261224.md).
+Các native16states giữ trên appbyte không đổi, không chạy lại để lấyngữcảnh.
+Chưa push source/merge/deploy hoặc nhận LIVE cho ứng viên này.
+
+## Hiện hành — 23/12/2026; kiểm trực tiếp đã có kết quả, toàn goal còn mở
+
+Chỉ cập nhật tài liệu trên BASE `379e8a6b662048c9d180cdf4f800929bb137501f`.
+Giữ plan mẹ này, cùng Issue #689 và toàn bộ C01–C14; không tạo tracker
+hoặc kế hoạch mẹ cạnh tranh. Các checkpoint bên dưới là lịch sử theo ngày,
+không phải trạng thái PR/worker/runtime hiện tại.
+
+- Báo cáo: [kiểm trực tiếp 23/12](../../reports/webapp-direct-live-audit-20261223.md).
+- Tiêu chí bổ sung: [live follow-up acceptance](../specs/2026-12-23-live-followup-acceptance.md).
+- GitHub main đã đọc trực tiếp ở `379e8a6b`; PR #905 vẫn OPEN, head
+  `2b6b087447af77c13bf556a3f3e0dcb6fb3cf833`, merge state UNSTABLE.
+  Không suy ra SHA đang chạy từ main/PR hoặc receipt cũ.
+- Các bản sửa Content/Project/Admin đang ở local hoặc PR chưa phát hành
+  phải được đối soát trước khi giao lại. Lỗi còn thấy trên web không tự
+  biến thành lần worker sửa sai tiếp theo.
+- Codex tự kiểm live; chỉ giao Antigravity khi cần sửa. Không dùng worker
+  cho lượt kiểm tra vừa hoàn tất. Không đổi model/transport để gửi lại
+  payload đã bị chặn; không mở đăng nhập mới khi phiên cũ đang dùng được.
+
+### Bằng chứng mới — không phải toàn bộ chức năng đạt
+
+135 URL danh mục đã mở, 131 đường dẫn đích duy nhất. Menu nhanh có230URL,
+trong đó97không nằm trong danh mục; hợp hai danh sách là232URL được liệt kê.
+Giữ riêng snapshot93entrybổ sung, các ca thao tác đã ghi và SubDub là đích
+alias đã quan sát. Không gọi232là số lần điều hướng độc lập hay số chức năng
+đạt; không dùng1473control candidates ban đầu làm mẫu số nút đã thử.
+
+58nhóm thao tác có kết quả;19mục cần xử lý gồm lỗi thật và thiếu nội dung
+chính thức. Tác vụ có7bộ lọc đã thử với dữ liệu thật; thư viện140mẫu có
+phân trang/lọc/xem toàn văn; sao chép và tệp tải giả được đọc lại đúng.
+12mẫu responsive ở390/768không tràn ngang toàn trang nhưng vẫn có lỗi
+khung con/cỡ chữ/focus.336mẫu chữ đo được ở8nhóm sáng/tối không dưới
+ngưỡng áp dụng;2mẫu bỏ qua. Không suy thành sitewide WCAG/INP/FPS.
+
+### Hàng đợi tiếp theo và điều kiện chuyển
+
+| Thứ tự | Việc cần làm | Điều kiện chuyển |
+|---|---|---|
+|0|Đối soát bản live với main, PR905 và các bản local đã có|Có source/runtime identity đúng thời điểm; không giao lại patch đã đạt chỉ vì chưa deploy|
+|1|Khép các cổng còn thiếu của bản hộp khách hàng hiện có|Giữ mọi lỗi CI/benchmark cũ, chỉ kiểm phần thay đổi; không merge bản còn cổng thất bại|
+|2|Các lỗi thao tác chưa có bản sửa: điều hướng/đầu ra tiện ích/Unicode/nhập sớm; Image nhãn và bản gõ; tìm khách hàng|Mỗi lỗi có contract source-bound riêng, RED đúng hành vi và không nới quyền/phạm vi dữ liệu|
+|3|Khung lọc Nội dung, cỡ chữ và ô focus bị che|Đo khung con, bàn phím và viewport thật; không lấy document overflow=false làm đủ|
+|4|Câu chữ tự nhiên và phân tách VI/EN/ZH|Giữ tên riêng, dữ liệu người dùng và ý nghĩa giới hạn; rà cả trạng thái tải/lỗi/kết quả|
+|5|Phần C01–C14 chưa đủ bằng chứng, chức năng/role/state còn thiếu|Nối từng yêu cầu với kết quả đúng phạm vi; dùng dữ liệu giả cô lập cho thao tác ghi|
+|7a→7b cuối|Hiệu ứng/điều hướng/cuộn rồi hiệu năng thực|Giữ chuẩn gốc, trace đúng công cụ; số chưa đo ghi UNKNOWN, không tắt motion để che lỗi|
+
+Các nhóm độc lập có thể giao proposal-only song song, nhưng không để worker
+cùng ghi một file. Codex kiểm một lần cho nhóm đã xong, tích hợp tuần tự.
+Chỉ tự sửa sau hai lần sai thực chất cùng tiêu chí; lỗi phiếu/transport không tính.
+
+- [x] Kiểm live trực tiếp, lưu bước/expected/actual/disposition, không tạo dữ liệu thật.
+- [x] Gom19mục với tiêu chí nghiệm thu và nối C01–C14, không nhận toàn goal hoàn tất.
+- [ ] Đối soát SHA live/nguồn và dùng lại các bản sửa còn chưa phát hành.
+- [ ] Khép từng lỗi L23-01..19 theo spec; không tick toàn nhóm bằng một ca hẹp.
+- [ ] Đủ bằng chứng từng control/state/locale/viewport/theme và các chuyển tiếp.
+- [ ] Auth first-paint/lifecycle, C06 idle thật, C08 chi tiết, thiết bị thật/PWA còn thiếu.
+- [ ] Đủ motion7a→7b và hiệu năng theo chuẩn gốc, không dùng thời gian điều khiển thay INP.
+- [ ] Đủ mọi yêu cầu gốc trước khi đóng C14/toàn goal.
+
+L23-15/16 là thiếu nội dung pháp lý chính thức, không phải bản6B hiển thị
+trung thực bị hồi quy. Chưa có nội dung do Owner cung cấp/phê duyệt thì giữ
+UNAVAILABLE; không giao AI tự bịa điều khoản. Không bật cờ/engine/provider
+hoặc thao tác tiền/dữ liệu production để đánh dấu chức năng đã chạy.
+
+Gói này chỉ là tài liệu; sau khi push, tiếp tục thi công theo checklist khi
+Owner ra lệnh. Không có quyền phát sinh app build/merge/deploy từ bản cập nhật.
+
+## Checkpoint lịch sử — 19/12/2026, không phải trạng thái phát hành hiện tại
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.

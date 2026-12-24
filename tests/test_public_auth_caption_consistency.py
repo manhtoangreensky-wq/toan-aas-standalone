@@ -12,6 +12,9 @@ from tests.helpers.public_auth_caption_historical import (
 from tests.helpers.recovery_natural_historical import (
     recovery_natural_historical_source,
 )
+from tests.helpers.utility_current_output_historical import (
+    utility_current_output_historical_source,
+)
 from tests.helpers.voice_studio_default_label_historical import (
     voice_studio_default_label_historical_source,
 )
@@ -71,7 +74,10 @@ def _git_show_lf(rel_path: str) -> str:
 
 def _read_physical_lf(rel_path: str) -> str:
     return voice_studio_default_label_historical_source(
-        (ROOT / rel_path).read_bytes().decode("utf-8"),
+        utility_current_output_historical_source(
+            (ROOT / rel_path).read_bytes().decode("utf-8"),
+            rel_path,
+        ),
         rel_path,
     ).replace("\r\n", "\n")
 

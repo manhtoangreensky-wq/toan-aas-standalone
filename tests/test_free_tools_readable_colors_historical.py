@@ -10,6 +10,19 @@ from tests.helpers.image_studio_locale_copy_historical import (
     free_tools_readable_colors_historical_source,
     image_studio_validation_historical_source,
 )
+from tests.test_utility_current_output_history import (
+    test_a_fixture_pins_row_caps_and_complete_inverse,
+    test_b_lf_crlf_outside_preservation_and_optional_full_base_379,
+    test_c_types_foreign_empty_noop_context_zero_io_hash_regex,
+    test_d_context_disambiguation_inverts_real_handler_only,
+    test_e_missing_partial_mutated_dup_reorder_unknown_bad_eol_and_bounds,
+    test_f_validator_and_cold_subprocess_fixture_tamper_rejection,
+)
+from tests.test_utility_current_output_frontier import (
+    test_frontier_recovery_matches_leaf_on_candidate_and_preserves_outside_bytes,
+    test_frontier_recovery_rejects_partial_and_unknown_handler_mutations,
+    test_frontier_recovery_skips_leaf_on_before_and_older_inputs_with_io_spy,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = json.loads((ROOT / "tests/fixtures/free-tools-readable-colors-contract.json").read_bytes())

@@ -14988,8 +14988,9 @@
         }
         showToast(freeToolsText("json.toast.formatted", "Đã định dạng JSON thành công!"));
       } catch (err) {
+        if (out) out.value = "";
         if (status) {
-          status.textContent = `${freeToolsText("json.status.invalidPrefix", "❌ Lỗi cú pháp: ")} ${err.message}`;
+          status.textContent = freeToolsText("json.toast.invalid", "Cú pháp JSON không hợp lệ.");
           status.style.color = "#ff6b6b";
         }
         showToast(freeToolsText("json.toast.invalid", "Cú pháp JSON không hợp lệ."), "warning");
@@ -15016,8 +15017,9 @@
         }
         showToast(freeToolsText("json.toast.minified", "Đã thu gọn JSON!"));
       } catch (err) {
+        if (out) out.value = "";
         if (status) {
-          status.textContent = `${freeToolsText("json.status.invalidPrefix", "❌ Lỗi cú pháp: ")} ${err.message}`;
+          status.textContent = freeToolsText("json.toast.invalid", "Cú pháp JSON không hợp lệ.");
           status.style.color = "#ff6b6b";
         }
         showToast(freeToolsText("json.toast.invalid", "Cú pháp JSON không hợp lệ."), "warning");
@@ -15179,11 +15181,12 @@
     if (action === "url-decode") {
       const inp = document.getElementById("free-tools-codec-input")?.value || "";
       const out = document.getElementById("free-tools-codec-output");
-      if (!inp) { showToast(freeToolsText("codec.toast.emptyUrlDecode", "Vui lòng nhập chuỗi cần giải mã URL."), "warning"); return; }
+      if (!inp) { if (out) out.value = ""; showToast(freeToolsText("codec.toast.emptyUrlDecode", "Vui lòng nhập chuỗi cần giải mã URL."), "warning"); return; }
       try {
         if (out) out.value = decodeURIComponent(inp);
         showToast(freeToolsText("codec.toast.urlDecoded", "Đã giải mã URL thành công!"));
       } catch (err) {
+        if (out) out.value = "";
         showToast(freeToolsText("codec.toast.urlInvalid", "Chuỗi URL không hợp lệ."), "warning");
       }
       return;

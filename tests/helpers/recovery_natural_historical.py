@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from .public_auth_caption_historical import public_auth_caption_historical_source
+from .utility_current_output_historical import utility_current_output_historical_source
 from .voice_studio_default_label_historical import voice_studio_default_label_historical_source
 
 RECOVERY_NATURAL_FAILURE_PREFIX = "FAIL:"
@@ -211,6 +212,8 @@ def recovery_natural_historical_source(source: str, file: str) -> str:
     """Revert approved RECOVERY-NATURAL-COPY R1 spans back to BASE."""
     if type(source) is not str or type(file) is not str:
         raise TypeError(f"{RECOVERY_NATURAL_FAILURE_PREFIX} source and file must be primitive strings")
+    if file == "static/portal/portal.js" and ('status.textContent = freeToolsText("json.toast.invalid"' in source or 'if (!inp) { if (out) out.value = ""; showToast(freeToolsText("codec.toast.emptyUrlDecode"' in source):
+        source = utility_current_output_historical_source(source, file)
     source = voice_studio_default_label_historical_source(source, file)
     source = public_auth_caption_historical_source(source, file)
     if file not in _KNOWN_FILES or source == "" or not _has_owned_signal(source, file):

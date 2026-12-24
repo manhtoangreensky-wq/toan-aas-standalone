@@ -1,5 +1,23 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## 24/12/2026 — UCO L23-02/03, còn cổng phát hành
+
+Project `UTILITY-L23-02-03-20261224`, Issue689/comment7996886144; case gốc48
+và mọi nhãn/risk lịch sử giữ nguyên. Những hàng bổ sung không được đổi số48
+trong metadata lịch sử thành một số chức năng sitewide mới.
+
+|Case|Cần đạt|Bằng chứng hiện có / còn thiếu|
+|---|---|---|
+|UCO01|JSON sai không giữ kết quả trước; câu lỗi đúng ngôn ngữ|RAW60BASE33P27F→GREEN; native16states giữ đúngscope|
+|UCO02|Giải mã sai/rỗng xóa đầu ra; Unicode/thử lại đúng|CùngRAWsuite, không cộng thành nhóm coverage riêng|
+|UCO03|Oldpins không nới; unknown/partial handler bị chặn|Leaf/frontier và grouped readers; R1error/R2linefix giữ|
+|UCO04|Older source bỏ qua leaf, positive control thực sự chạy|JS/Pyfrontier spies; primitiveguards giữ|
+|UCO05|Thu thập CI qua entry có sẵn, bảo vệ source ngoài phạm vi|Node/Pycollectors+independentstaticreview; metadata/finalHEADpending|
+|UCO06|Web sau deploy xử lý đúng chuỗi nhập hiện tại|OPEN: PRCI/artifact/mainCI/Webdeploy/runtime/scopedLIVE|
+
+Không tạo job, gọi provider, thay ví hay dữ liệu production để đánh dấu đạt.
+Chi tiết và lệnh ở `docs/testing/UTILITY-CURRENT-OUTPUT-L23-02-03-20261224.md`.
+
 ## Hiện hành C02 R6/R7 — 19/12/2026
 
 Checkpoint kiểm thử `c8e8bae9bc12dbb677624eeb2a93db2732c18cff`; ứng dụng vẫn `01a31bec…/4621142B`. PR904 còn draft, chưa merge/deploy. Các mục R4/R5 phía dưới là lịch sử; lần CI50475313669 tại1e7 bị b1 vượt45phút, a1/a2/b2 đạt, Verify/Auth bỏ qua. Giữ nguyên lần lỗi50469965869, không chạy lại đến xanh.
