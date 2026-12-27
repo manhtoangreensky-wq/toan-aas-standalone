@@ -35,10 +35,10 @@
   "webapp": {
     "entrypoint_present": true,
     "revision": {
-      "checkout_sha": "0aff7fa072345a852acc2c3faa2dd825e1f0707d",
+      "checkout_sha": "96f32615c36e12b723a0ef72a20c5cbd80e6f77b",
       "requested_relation": "exact",
-      "requested_sha": "0aff7fa072345a852acc2c3faa2dd825e1f0707d",
-      "source_fingerprint_sha256": "51319cf35939665dab9028e9e5632fb6716f85b681d426c158153ad24c785615",
+      "requested_sha": "96f32615c36e12b723a0ef72a20c5cbd80e6f77b",
+      "source_fingerprint_sha256": "748b781eb1d228846def8cb2c663f3012371acad1abf90e99aa2c42fd3339798",
       "working_tree_state": "clean"
     },
     "root": "repository-root"
