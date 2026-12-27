@@ -179,6 +179,98 @@ async def _probe(ws_url: str, css_variants: dict[str, str]) -> tuple[dict, list[
     return obs, external
 
 
+def _stop_owned_chrome(process: subprocess.Popen, ws_url: str | None, port: int) -> None:
+    if process.poll() is not None:
+        return
+
+    close_sent = False
+    graceful_ack = False
+    valid_url = False
+    if (
+        isinstance(port, int)
+        and not isinstance(port, bool)
+        and 1 <= port <= 65535
+        and isinstance(ws_url, str)
+    ):
+        prefix = f"ws://127.0.0.1:{port}/devtools/browser/"
+        if ws_url.startswith(prefix):
+            browser_id = ws_url[len(prefix):]
+            valid_url = (
+                0 < len(browser_id) <= 128
+                and all(
+                    ch in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"
+                    for ch in browser_id
+                )
+            )
+
+    if valid_url:
+        async def _send_browser_close() -> bool:
+            nonlocal close_sent
+            connector = websockets.connect(
+                ws_url,
+                open_timeout=2,
+                close_timeout=2,
+                max_size=64 * 1024,
+            )
+            ws = await asyncio.wait_for(connector.__aenter__(), timeout=2)
+            close_exc = (None, None, None)
+            acked = False
+            try:
+                await asyncio.wait_for(
+                    ws.send(json.dumps({"id": 1, "method": "Browser.close"})),
+                    timeout=2,
+                )
+                close_sent = True
+                deadline = asyncio.get_running_loop().time() + 2.0
+                for _ in range(32):
+                    remaining = deadline - asyncio.get_running_loop().time()
+                    if remaining <= 0:
+                        break
+                    msg = json.loads(await asyncio.wait_for(ws.recv(), timeout=remaining))
+                    if not isinstance(msg, dict):
+                        break
+                    msg_id = msg.get("id")
+                    if isinstance(msg_id, int) and not isinstance(msg_id, bool) and msg_id == 1:
+                        acked = "error" not in msg
+                        break
+                return acked
+            except BaseException as exc:
+                close_exc = (type(exc), exc, exc.__traceback__)
+                raise
+            finally:
+                await asyncio.wait_for(connector.__aexit__(*close_exc), timeout=2)
+
+        try:
+            graceful_ack = asyncio.run(_send_browser_close())
+        except Exception:
+            graceful_ack = False
+
+    if graceful_ack:
+        try:
+            process.wait(timeout=8)
+            return
+        except subprocess.TimeoutExpired:
+            pass
+
+    if process.poll() is not None:
+        return
+
+    if close_sent and not graceful_ack:
+        try:
+            process.wait(timeout=8)
+            return
+        except subprocess.TimeoutExpired:
+            if process.poll() is not None:
+                return
+
+    process.terminate()
+    try:
+        process.wait(timeout=8)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=5)
+
+
 def test_public_auth_placeholder_contrast_matrix() -> None:
     cand_portal = (ROOT / "static/portal/portal.css").read_text(encoding="utf-8")
     cand_theme = (ROOT / "static/portal/portal-theme.css").read_text(encoding="utf-8")
@@ -200,8 +292,9 @@ def test_public_auth_placeholder_contrast_matrix() -> None:
                 "--no-first-run", "--no-default-browser-check", f"--remote-debugging-port={port}",
                 f"--user-data-dir={directory / 'profile'}", "about:blank",
             ], stdout=subprocess.DEVNULL, stderr=log)
+            ws_url = None
             try:
-                deadline, ws_url = time.monotonic() + 25, None
+                deadline = time.monotonic() + 25
                 while time.monotonic() < deadline and process.poll() is None:
                     try:
                         with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1) as resp:
@@ -212,12 +305,7 @@ def test_public_auth_placeholder_contrast_matrix() -> None:
                 assert ws_url, "Owned headless Chrome did not become ready"
                 obs, external = asyncio.run(_probe(ws_url, {"base": base_css, "candidate": cand_css}))
             finally:
-                process.terminate()
-                try:
-                    process.wait(timeout=8)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait(timeout=5)
+                _stop_owned_chrome(process, ws_url, port)
 
     assert external == [], f"External requests blocked: {external}"
     public_keys = [k for k in obs if k[0] == "candidate" and k[1] == "public"]
