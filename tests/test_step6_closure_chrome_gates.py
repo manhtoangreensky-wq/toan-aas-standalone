@@ -355,6 +355,18 @@ def test_step6_closure_batch1_chrome_e2e() -> None:
 
 from tests.test_step6_c01_c13_closure_chrome_e2e import test_step6_c01_c13_closure_chrome_e2e  # noqa: E402,F401
 from tests.test_public_auth_placeholder_contrast import test_public_auth_placeholder_contrast_matrix  # noqa: E402,F401
+from tests.test_public_auth_placeholder_cleanup import (  # noqa: E402,F401
+    test_graceful_browser_close_waits_without_signals,
+    test_already_exited_process_never_connects_or_signals,
+    test_invalid_url_or_port_never_connects_and_uses_fallback,
+    test_pre_send_failures_fall_back_immediately_to_terminate,
+    test_post_send_lost_ack_or_error_waits_and_skips_signals_if_exited,
+    test_post_send_lost_ack_or_error_timeout_falls_back_to_terminate,
+    test_post_send_lost_ack_timeout_escalates_kill_and_propagates,
+    test_no_signal_if_process_exits_during_protocol_error,
+    test_wait_timeouts_escalate_terminate_kill_and_propagate_final_failure,
+    test_caller_initializes_ws_url_and_always_calls_cleanup,
+)
 
 
 if __name__ == "__main__":

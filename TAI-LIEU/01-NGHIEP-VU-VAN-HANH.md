@@ -1,5 +1,18 @@
 # Nghiệp vụ vận hành hiện tại — TOAN AAS Web App
 
+## 27/12/2026 — tách lỗi bộ kiểm khỏi thay đổi website
+
+PR907 chỉ cập nhật tài liệu tại286af6b2; không triển khai runtime. MainCI
+52104357143 thất bại khi dọn profile Chrome tạm (OSError39 Default), không
+phải một phép đo màu đã hoàn tất. Lượt lỗi giữ nguyên, không retry.
+Bản sửa đang cục bộ chỉ3tệp tests;49fake cases/module thực đạt, entry hiện
+thu thập52case. Chưa có bằng chứng Linux hoàn tất dọn profile và các assert
+tương phản cuối; review giữ rủi ro tiến trình con để kiểm ở CI.
+Không có thay đổi chức năng/role/API/provider/ví/DB/ENV/dữ liệu thật hoặc
+phiên đăng nhập. Không quét dữ liệu production để viết báo cáo test-only.
+Mốc runtime xác minh gần nhất vẫn f723877f; không gọi đây là LIVE mới.
+Chi tiết: `docs/reports/ci-owned-chrome-cleanup-20261227.md`.
+
 ## 24/12/2026 — kết quả công cụ hiện tại, chưa phát hành
 
 Ứng viên local: khi nội dung JSON đang nhập sai, phần kết quả cũ được xóa

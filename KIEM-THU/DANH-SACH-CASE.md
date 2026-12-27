@@ -1,5 +1,23 @@
 # Danh sách case TOAN AAS Web App — nguồn Tester
 
+## 27/12/2026 — CI-OWNED-CHROME-CLEANUP, chưa hoàn tất Linux
+
+Project `TESTER-CI-OWNED-CHROME-20261227`, BASE286af6b2; Issue689 receipt
+8120018628. Đây là kiểm vòng đời tài nguyên test, không thêm chức năng site
+hay đổi số48case lịch sử trong metadata. Không có thao tác production.
+
+|Case|Kết quả cần đạt|Bằng chứng hiện có / cổng mở|
+|---|---|---|
+|CI-CHROME01|Chỉ đóng Chrome do test sở hữu, không nối URL khác|49fake case/module thực đạt; source/inverse/AST riêng|
+|CI-CHROME02|Đã gửi đóng nhưng mất ACK vẫn chờ trước signal|Fake counterexample RED→GREEN; không chứng minh OS thật|
+|CI-CHROME03|Caller lỗi vẫn dọn, mock giữ DEVNULL, timeout truyền lỗi|Cùng49case, không cộng trùng thành coverage mới|
+|CI-CHROME04|Entry CI có đủ case mới và giữ case cũ|collect-only52=3cũ+49mới; workflow giữ nguyên|
+|CI-CHROME05|Linux dọn profile không lỗi và assert tương phản hoàn tất|OPEN; CI52104357143 cũFAIL giữ, không retry|
+|CI-CHROME06|Rủi ro tiến trình con/review được đối soát bằng chứng|OPEN_VERIFY_LINUX; không tự thêm kill nhóm hay nuốt lỗi|
+
+Tester project: `docs/reports/ci-owned-chrome-cleanup-tester-20261227.md`.
+Không dùng những case này để đóng L23/C01–C14/motion hay signed LIVE.
+
 ## 24/12/2026 — UCO L23-02/03, còn cổng phát hành
 
 Project `UTILITY-L23-02-03-20261224`, Issue689/comment7996886144; case gốc48

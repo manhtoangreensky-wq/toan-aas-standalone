@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-27T10:44:39.194Z",
-  "local_files_refresh_scope": "WEBAPP-PROGRESS-RECONCILE-20261227: portable407files; update MAP/master-plan metadata and add current progress report/exact761 transcript only; old48cases/remote/history and all unaffected rows held. CI52092469746 metadata failure retained; no test assertion changed.",
+  "local_files_refreshed_at": "2026-12-27T12:50:57.489Z",
+  "local_files_refresh_scope": "CI-OWNED-CHROME-CLEANUP-20261227: ten owned test/document rows only; keep historical48cases/remote/rules and all other rows exact. No application/workflow/provider/wallet/profile changes.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2494,9 +2494,9 @@
     },
     {
       "path": "KIEM-THU/DANH-SACH-CASE.md",
-      "lines": 3076,
-      "bytes": 315888,
-      "sha256": "5229b21f317eaf62915714e136ae09dda8e720b7c21ba05387045b17cef0f84a"
+      "lines": 3094,
+      "bytes": 317265,
+      "sha256": "641cf8bc27ff9374015cab1f9612bf8efae788b43ea9fe701dcb463951ad5b6f"
     },
     {
       "path": "KIEM-THU/HUONG-DAN-TESTER.md",
@@ -2698,21 +2698,21 @@
     },
     {
       "path": "MAP.md",
-      "lines": 198,
-      "bytes": 23314,
-      "sha256": "c486df6f36984b2aa8e4d7719122b99b0b1d4560ad0989c758e3d828894dc9e8"
+      "lines": 210,
+      "bytes": 24152,
+      "sha256": "68032d98c6ad640e197946f26707c5539f4379e4252dd9b332c8e5333abae90b"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
-      "lines": 5967,
-      "bytes": 452295,
-      "sha256": "2ac5f8b5d341d45fc4d0568de787cd23152ed83221acefd8d368629788cec1ec"
+      "lines": 5980,
+      "bytes": 453232,
+      "sha256": "f0f3d06edf07b1545be3e2346c859e71050d1f7d8d1c341ed7d9ff82c0db3c29"
     },
     {
       "path": "TAI-LIEU/02-CHUC-NANG-GOC-VA-HIEN-TAI.md",
-      "lines": 4618,
-      "bytes": 409411,
-      "sha256": "ac6661105e98c61463cb907498fb40f1fbca1a92ad56a171e64346b3a196623a"
+      "lines": 4629,
+      "bytes": 410247,
+      "sha256": "f4675ce333a2a83eac69ee130c9bb56fd69d8b132324bccc309dcdb9861fce28"
     },
     {
       "path": "docs/AGY-DISPATCH-POINT-20261107.md",
@@ -2725,6 +2725,18 @@
       "lines": 55,
       "bytes": 2852,
       "sha256": "5e6815819b7f9f93e7d7b8e1c18c2bab77d080d10c01f9c9b6e5e1a661fe455d"
+    },
+    {
+      "path": "docs/reports/ci-owned-chrome-cleanup-20261227.md",
+      "lines": 73,
+      "bytes": 4046,
+      "sha256": "96d145816817a4cda8141dd7bc0cfe6afebacd572361b53a19473694479a4696"
+    },
+    {
+      "path": "docs/reports/ci-owned-chrome-cleanup-tester-20261227.md",
+      "lines": 56,
+      "bytes": 3972,
+      "sha256": "7744a47cc9f8da408eb5ddcfaf419a233df0f216e019043e1cb7dfb5524a8ea2"
     },
     {
       "path": "docs/reports/evidence/2026-12-27-utility-font-exact761.json",
@@ -3313,6 +3325,12 @@
       "lines": 88,
       "bytes": 4660,
       "sha256": "342fd1862ac01cb1630679df5bf967f0bb89213f47aa96a45a9aa602fcecdccc"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-27-owned-chrome-test-cleanup.md",
+      "lines": 66,
+      "bytes": 3564,
+      "sha256": "d1ff0b79e06bf1153834f2a3e14dc5665a064cc0fa8bf3c40c12a4f4b43a5541"
     },
     {
       "path": "docs/testing/C02-SINGLE-DEFAULT-LABEL-20261219.md",
@@ -4551,10 +4569,16 @@
       "sha256": "333673d43cbe92f969bf8df62223b9089301bd2e6da84d18d7fbda6f7986d4a8"
     },
     {
+      "path": "tests/test_public_auth_placeholder_cleanup.py",
+      "lines": 257,
+      "bytes": 12950,
+      "sha256": "66b5ba008aa25a8592fcac4ba2038b0ac14d6e4593d1d27feae40b19735f612e"
+    },
+    {
       "path": "tests/test_public_auth_placeholder_contrast.py",
-      "lines": 263,
-      "bytes": 14950,
-      "sha256": "e2412cb2ab3a26dfa8acf73d573fde4018fe7796e70f4865d2bcf220f10d3c28"
+      "lines": 351,
+      "bytes": 17817,
+      "sha256": "da079bf02dadac7289238844ed703aa79f0dc25e7f966392469d8154eaaed87f"
     },
     {
       "path": "tests/test_public_auth_placeholder_history.py",
@@ -4585,6 +4609,12 @@
       "lines": 306,
       "bytes": 22573,
       "sha256": "a864c3b7bc2fb35d1c3373b61bd2b74d7e0d2aa9162332866046b1dcc5c8cb04"
+    },
+    {
+      "path": "tests/test_step6_closure_chrome_gates.py",
+      "lines": 374,
+      "bytes": 20264,
+      "sha256": "40e712aa8aa7bd5572e1f3dab51a4e58eabd08e206f54eb6fa46b1ffef43d32f"
     },
     {
       "path": "tests/test_step6_closure_historical.py",

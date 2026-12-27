@@ -1,5 +1,17 @@
 # MAP — TOAN AAS standalone WebApp
 
+## 27/12/2026 — bản sửa bộ kiểm Chrome, chỉ chuẩn bị CI
+
+BASE286af6b2 sau PR907 tài liệu. MainCI52104357143 giữ FAILURE:
+3presentation đạt,b1 lỗi dọn profile tạm,Verify/Auth bỏ qua; không retry/deploy.
+Chỉ3tệp tests: đóng Chrome do test sở hữu bằng Browser.close/wait trước
+fallback;49fake cases qua10tên import vào entry Step6 có sẵn. Workflow,
+ứng dụng, auth/backend, dữ liệu và runtime không đổi. Đã kiểm49case trên
+module thực/1.26s; entry thu thập52case=3cũ+49mới, không chạy Chrome local.
+Review độc lập chỉ READY_FOR_LINUX_CI; rủi ro tiến trình con vẫn mở, không
+coi fake pass là Linux cleanup/contrast PASS. Spec/report/Tester27/12 ghi rõ
+cổng còn thiếu. Không cài các proposal ứng dụng L23; toàn goal vẫn ACTIVE.
+
 ## 27/12/2026 — đối soát tiến độ; toàn goal chưa hoàn thành
 
 PR906 đã merge/deploy tại `f723877fe42e4cdf098f1600a3fe006cab2282a3`;

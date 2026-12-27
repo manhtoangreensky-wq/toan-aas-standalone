@@ -1,5 +1,16 @@
 # Chức năng gốc và hiện tại — TOAN AAS Web App
 
+## 27/12/2026 — đối chiếu phạm vi sửa bộ kiểm, không đổi tính năng App
+
+Không tìm lại/bịa tài liệu lúc mới xây: INITIAL_FEATURE_DOC=NOT_FOUND là
+disposition lịch sử với phạm vi10nguồn phía dưới, không phải tìm mới hôm nay.
+Gói test-only từBASE286af6b2 giữ ứng dụng/workflow byte-exact. Không thêm/
+bớt chức năng khách hàng, API, role hay cổng dịch vụ. Chỉ bổ sung49fake case
+và đóng tiến trình Chrome do bài kiểm sở hữu trước khi dọn thư mục tạm.
+Hành vi sản phẩm/nhãn/locale/motion của bản chạy thật không đổi. Các dòng
+chưa nghiệm thu trong plan mẹ vẫn mở; không dùng sửa bộ kiểm để đóng chúng.
+Bằng chứng và giới hạn Linux ở report/tester27/12, không giả thành LIVE.
+
 ## 24/12/2026 — đối chiếu đầu ra tiện ích, ứng viên chưa phát hành
 
 Không tự dựng tài liệu yêu cầu ban đầu: INITIAL_FEATURE_DOC=NOT_FOUND theo
