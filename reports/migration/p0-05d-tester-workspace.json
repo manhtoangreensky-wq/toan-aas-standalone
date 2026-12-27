@@ -44,8 +44,8 @@
     "note": "Earlier tracker/remote_revalidation fields are historical snapshots; no issue was reopened or created."
   },
   "partial_remote_revalidated_at": "2026-09-12",
-  "local_files_refreshed_at": "2026-12-24T01:14:57.068Z",
-  "local_files_refresh_scope": "UTILITY-CURRENT-OUTPUT-L23-02-03: portable405files; exact3apphunks,12input/collector seams,8new test artifacts and scoped dossier; old48cases/remote/history held.",
+  "local_files_refreshed_at": "2026-12-27T10:44:39.194Z",
+  "local_files_refresh_scope": "WEBAPP-PROGRESS-RECONCILE-20261227: portable407files; update MAP/master-plan metadata and add current progress report/exact761 transcript only; old48cases/remote/history and all unaffected rows held. CI52092469746 metadata failure retained; no test assertion changed.",
   "latest_auth_lifecycle_4abc_session": {
     "id": "AUTH-LIFECYCLE-4ABC",
     "base_sha": "70f6fe1293c958c48142959b5ba65cac3254c198",
@@ -2698,9 +2698,9 @@
     },
     {
       "path": "MAP.md",
-      "lines": 183,
-      "bytes": 22181,
-      "sha256": "07f8318898db8328ea17603b5a27aba543216b0fdd1e1f6ab5efdc8d311fc2f3"
+      "lines": 198,
+      "bytes": 23314,
+      "sha256": "c486df6f36984b2aa8e4d7719122b99b0b1d4560ad0989c758e3d828894dc9e8"
     },
     {
       "path": "TAI-LIEU/01-NGHIEP-VU-VAN-HANH.md",
@@ -2725,6 +2725,12 @@
       "lines": 55,
       "bytes": 2852,
       "sha256": "5e6815819b7f9f93e7d7b8e1c18c2bab77d080d10c01f9c9b6e5e1a661fe455d"
+    },
+    {
+      "path": "docs/reports/evidence/2026-12-27-utility-font-exact761.json",
+      "lines": 56,
+      "bytes": 3226,
+      "sha256": "7dcbb74c04f31ab943ce531c2da5fc67fc6c7ac5638656ee4d7943084ef5a99c"
     },
     {
       "path": "docs/reports/feature-catalog-descriptions108-prepush-20261126.md",
@@ -2851,6 +2857,12 @@
       "lines": 123,
       "bytes": 7222,
       "sha256": "2ad309123fbae8732f0a1db5acb5842ddf6507c9a087e4c3c0f26217c127695b"
+    },
+    {
+      "path": "docs/reports/webapp-current-progress-20261227.md",
+      "lines": 159,
+      "bytes": 11133,
+      "sha256": "91300a2073855a2784d66f6317f21b7e1f975344c14b9bdfca162c9c52391dfc"
     },
     {
       "path": "docs/reports/webapp-direct-live-audit-20261223.md",
@@ -3016,9 +3028,9 @@
     },
     {
       "path": "docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md",
-      "lines": 531,
-      "bytes": 51719,
-      "sha256": "7fd9702231a0c96df8bf698a817397ffeacfaddf2470efede80f2bc603895f55"
+      "lines": 581,
+      "bytes": 55874,
+      "sha256": "0cf1106eb2a8fa51b985c5d8b23903147928fc6d4e19903c81880a478aaa9708"
     },
     {
       "path": "docs/superpowers/plans/2026-12-12-step6-evidence-reconciliation.md",

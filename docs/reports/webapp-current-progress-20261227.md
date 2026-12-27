@@ -129,8 +129,9 @@ Không tắt motion/ép opacity hoặc nới ngưỡng để đóng mục.
 
 ## Báo cáo phạm vi
 
-FILES_CHANGED=MAP, plan mẹ, báo cáo này, transcript JSON và hai tệp đối soát
-Web sinh bởi công cụ có sẵn (preflight.json/web_inventory.json).
+FILES_CHANGED=MAP, plan mẹ, báo cáo này, transcript JSON, hai tệp đối soát
+Web sinh bởi công cụ có sẵn (preflight.json/web_inventory.json) và bảng kê
+tài liệu p0-05d-tester-workspace.json được cập nhật đúng số đo.
 TESTS=Kiểm tài liệu/JSON/diff/link đã exit0;19L23/14C, lịch sử giữ nguyên,
 link mới hợp lệ, transcript công khai khớp phép đo. Không chạy lại suite
 ứng dụng trên byte không đổi. Cổng dấu kiểm nguồn sẽ chạy đúng HEAD cuối
@@ -138,9 +139,21 @@ sau khi sinh hai tệp Web; kết quả phát hành ghi ở cùng sổ bằng ch
 BASELINE_FAILURES=Giữ nguyên lịch sử timeout/assertion/thiếu evidence.
 BRANCH_FAILURES=Không tuyên bố trước output kiểm tài liệu.
 NEW_FAILURES=Không suy từ tài liệu sang ứng dụng.
-PROTECTED_COMPARATORS=Diff ngoài4tệp tài liệu và2tệp đối soát Web phải rỗng;
-mọi phần ngoài webapp trong preflight và5report migration khác giữ nguyên.
+PROTECTED_COMPARATORS=Diff ngoài4tệp tài liệu và3tệp metadata phải rỗng;
+mọi phần ngoài webapp trong preflight và4report migration khác giữ nguyên.
+Trong bảng kê chỉ metadata tài liệu sở hữu và2trường refresh cục bộ đổi;
+48case/remote/history cùng các dòng không liên quan giữ nguyên.
 PROVIDER_CALLS=0;WALLET_MUTATIONS=0;PROFILE_SAVES=0;LOGOUTS=0.
 DEPLOY=NO;LIVE_PASS=NOT_RUN_FOR_THIS_DOCUMENTATION_BATCH.
 BLOCKERS=Những dòng còn mở phía trên; không thu hẹp goal.
 LESSON_CANDIDATE=NONE.
+
+### Phụ lục lỗi CI thực tế và sửa hồ sơ kiểm
+
+PR907 CI52092469746 đã kết thúc FAILURE. Bốn nhóm presentation đạt;
+critical contracts dừng ở1FAIL301PASS: bảng kê MAP còn183dòng thay vì198
+ở test_readiness_json_has_explicit_truth_and_file_metadata. Auth QA bỏ qua.
+Đây là thiếu cập nhật metadata của người điều phối, không phải lỗi ứng
+dụng hoặc worker. Giữ run lỗi, không retry nguyên bản hoặc sửa assertion.
+Phụ lục mở đúng1tệp bảng kê: cập nhật2dòng sẵn có và thêm2dòng mới, tổng
+4tài liệu; rồi verify/provenance và push HEAD sửa lên cùng PR. Không deploy.
