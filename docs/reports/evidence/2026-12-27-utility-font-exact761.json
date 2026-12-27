@@ -1,0 +1,56 @@
+{
+  "kind": "NORMALIZED_TRANSCRIPTION_OF_CUA_READ_ONLY_COMPUTED_STYLE_OBSERVATIONS",
+  "spec": "UTILITY-MOBILE-EDITOR-FONT-L23-12",
+  "acceptance": "EXACT_761_STYLE_FIXTURE_ONLY",
+  "date": "2026-12-27",
+  "sourceBase": "f723877fe42e4cdf098f1600a3fe006cab2282a3",
+  "candidateThemeSha256": "bbfef11d3d62eb1f6a3f89c6c76746350a6859ed10ad81592819f8ed9e032d30",
+  "method": "CUA frameLocator/getByLabel/evaluateAll, DOM-backed read-only",
+  "observations": [
+    {"variant":"base","theme":"light","innerWidth":761,"clientWidth":746,"maxWidth760Matches":false,"controls":27},
+    {"variant":"candidate","theme":"light","innerWidth":761,"clientWidth":746,"maxWidth760Matches":false,"controls":27},
+    {"variant":"base","theme":"dark","innerWidth":761,"clientWidth":746,"maxWidth760Matches":false,"controls":27},
+    {"variant":"candidate","theme":"dark","innerWidth":761,"clientWidth":746,"maxWidth760Matches":false,"controls":27}
+  ],
+  "baseCandidateFullControlArraysExact": {"light":true,"dark":true},
+  "fontSizesAllFourObservations": [
+    ["free-tools-sub-input","12px"],["free-tools-sub-output","13px"],
+    ["free-tools-yt-url","15px"],["free-tools-yt-embed","12px"],
+    ["free-tools-qr-bank","15px"],["free-tools-qr-account","15px"],
+    ["free-tools-qr-name","15px"],["free-tools-qr-amount","15px"],
+    ["free-tools-qr-memo","15px"],["free-tools-qr-template","15px"],
+    ["free-tools-avatar-style","15px"],["free-tools-avatar-brief","15px"],
+    ["free-tools-rate-usd","15px"],["free-tools-rate-vnd","15px"],
+    ["free-tools-rate-xu","15px"],["free-tools-weather-location","15px"],
+    ["free-tools-weather-unit","15px"],["free-tools-downloader-source","15px"],
+    ["free-tools-downloader-url","15px"],["free-tools-json-input","12px"],
+    ["free-tools-json-output","12px"],["free-tools-text-input","13px"],
+    ["free-tools-codec-input","12px"],["free-tools-codec-output","12px"],
+    ["outside-free-tools-yt-url","15px"],["outside-free-tools-avatar-style","15px"],
+    ["outside-free-tools-json-input","12px"]
+  ],
+  "comparedAttributes": ["id","tag","type","readOnly","className","inlineStyle","value"],
+  "comparedComputedProperties": [
+    "fontSize","fontFamily","fontWeight","minHeight","maxHeight","color","backgroundColor",
+    "paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopWidth",
+    "borderRightWidth","borderBottomWidth","borderLeftWidth","textTransform",
+    "letterSpacing","lineHeight"
+  ],
+  "ownedComparisons":48,
+  "outsideComparisons":6,
+  "unexpectedDifferences":0,
+  "consoleWarnError":[],
+  "priorEvidence":"HELD_NOT_RERUN; prior requested761_actual762 remains historical insufficient measurement",
+  "hostLimitationsRetained":[
+    "Initial sandbox-hosted fixture timed out; verified task process stopped.",
+    "Readonly browser direct iframe.contentDocument unsupported; documented frameLocator used.",
+    "Final fixture served four states and stopped gracefully with exit0; successful task tab closed."
+  ],
+  "scopeLimits":"Not full application, locale, physical device, accessibility, installation, release or production LIVE proof",
+  "applicationEdits":0,
+  "productionRequests":0,
+  "profileSaves":0,
+  "logouts":0,
+  "providerCalls":0,
+  "walletMutations":0
+}

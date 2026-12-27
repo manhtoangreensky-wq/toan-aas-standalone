@@ -1,5 +1,55 @@
 # WebApp — kế hoạch và checklist tiếp tục, 03/12/2026
 
+## Hiện hành — 27/12/2026; đối soát trạng thái, giữ nguyên toàn phạm vi
+
+Toàn goal vẫn ACTIVE/CHƯA HOÀN THÀNH. Checkpoint mới này thay trạng thái
+hiện hành của các đoạn lịch sử bên dưới, không xóa yêu cầu hoặc bằng chứng cũ.
+Giữ cùng plan mẹ, spec nghiệm thu23/12 và Issue689/comment7996886144.
+
+- PR906 đã merge/deploy tại `f723877fe42e4cdf098f1600a3fe006cab2282a3`.
+  PRCI51481502335/MainCI51489745516 đều6SUCCESS; một Webdeploy51955448785
+  SUCCESS và receipt runtime/source đã có. Không chạy lại các cổng cũ.
+- Tiếng Việt đã quan sát18trạng thái đầu ra. Đây không phải một lần chạy
+  mới18/18zero-failure: một lỗi kỳ vọng của người kiểm đã được giữ riêng.
+  EN/ZH production NOT_RUN; L23-02/03 chưa được nghiệm thu toàn phạm vi.
+- Unicode R2/nav/font đã có bằng chứng riêng nhưng chưa cài vào bản phát hành.
+  Nav có một assertion cũ lỗi giống BASE; giữ nguyên và ghi riêng.
+- Khoảng trống exact761 của font fixture nay có đo thật: BASE/candidate,
+  sáng/tối, innerWidth761 và media760=false;48so sánh ô thuộc phạm vi +
+  6đối chứng không khác thuộc tính. Không chạy lại390/760/762/1280 đã đạt.
+  Đây không phải full-app/thiết bị thật/production hoặc toàn L23-12.
+- GitHub main vừa đọc vẫn `f723877f…`; PR905 vẫn OPEN/DRAFT tại
+  `2b6b087447af77c13bf556a3f3e0dcb6fb3cf833`, không suy ra CI hiện tại đạt.
+- Phiên đăng nhập được giữ; ngôn ngữ lưu hiện vẫn VI. Không tự ghi profile,
+  giả locale bằng storage/query, đăng xuất hoặc hỏi lại quyền thường lệ.
+  Phụ thuộc này chặn matrix EN/ZH và phát hành kế tiếp, không chặn các
+  phép đối soát tài liệu/nguồn độc lập.
+
+### Hàng đợi và cổng chuyển hiện tại
+
+| Thứ tự | Phạm vi | Trạng thái và cổng còn thiếu |
+|---|---|---|
+|1|PR906, L23-02/03|Đã phát hành; còn EN/ZH output LIVE qua lựa chọn ngôn ngữ thật, giữ cùng tài khoản. Không redeploy để lấy ngữ cảnh.|
+|2|L23-04 Unicode|Bản riêng đã nghiệm thu theo phạm vi; cài và phát hành sau cổng1, không gọi worker lại cho byte đã đạt.|
+|3|L23-01 điều hướng|Source/helper riêng đã kiểm; native link/app integration/Tester/provenance/release/LIVE vẫn mở, sau Unicode.|
+|4|L23-12 cỡ chữ|FreeTools CSS/helper và exact761 fixture đã kiểm theo phạm vi; còn editor Content/Projects/Image và full-app/install/release/LIVE.|
+|5|L23-05/06/07/19 và08/09/10|Đọc đúng source/candidate trước khi lập phiếu; PR905 còn cổng lỗi, không dùng lỗi live chưa deploy để tính worker sai thêm lần.|
+|6|L23-11/13/14/17/18|Giữ sửa khung con/câu chữ/no-match/phân trang riêng; có thể chuẩn bị proposal độc lập, ghép shared file tuần tự.|
+|7|L23-15/16|Thiếu nội dung pháp lý chính thức được Owner phê duyệt; không tự viết cam kết để đóng ô.|
+|8|C01–C14, motion7a→7b CUỐI|Giữ mọi AC gốc và thiếu hụt; không thay toàn matrix bằng các mẫu vừa đạt.|
+
+- [x] Đối soát PR906 phát hành với trạng thái còn thiếu và giữ failure history.
+- [x] Khép riêng phép đo CSS exact761 bằng trình duyệt, không sửa ứng dụng.
+- [ ] L23-02/03 EN/ZH production acceptance và các cổng cài/phát hành kế tiếp.
+- [ ] L23-01/04..19 theo từng tiêu chí; không tick cả nhóm bằng một ca hẹp.
+- [ ] C01–C14 theo AC gốc; thiết bị thật/offline/idle/role giữ thiếu nếu chưa chứng minh.
+- [ ] Motion7a rồi7b, trace thật và mọi yêu cầu gốc còn lại.
+
+Bảng đầy đủ L23-01..19/C01..C14, nguồn bằng chứng, giới hạn và bước tiếp:
+[báo cáo27/12](../../reports/webapp-current-progress-20261227.md).
+Lượt này chỉ cập nhật tài liệu; không đổi source/test/workflow/ENV/data,
+không merge bản ứng dụng chưa đạt, không deploy production.
+
 ## Hiện hành — 24/12/2026; L23-02/03 đang chốt cổng cục bộ
 
 Owner đã ra lệnh tiếp tục sau publication tài liệu23/12; điều kiện chờ lệnh
