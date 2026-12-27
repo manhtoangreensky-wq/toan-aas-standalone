@@ -1,5 +1,20 @@
 # MAP — TOAN AAS standalone WebApp
 
+## 27/12/2026 — đối soát tiến độ; toàn goal chưa hoàn thành
+
+PR906 đã merge/deploy tại `f723877fe42e4cdf098f1600a3fe006cab2282a3`;
+receipt runtime và ba asset public đã đối soát riêng. Đây là bằng chứng
+được giữ, không phải lần chạy lại pipeline. Tiếng Việt đã quan sát18trạng
+thái đầu ra; EN/ZH production chưa kiểm đủ, không đóng toàn L23-02/03.
+Unicode/nav/font mới chỉ có bản riêng và bằng chứng theo phạm vi, chưa cài
+vào bản phát hành. Mốc761px của bộ kiểm CSS đã đo đúng ở cả sáng/tối:
+24ô thuộc phạm vi +3ô đối chứng giữ nguyên thuộc tính so với BASE.
+Không dùng kết quả này để đóng toàn L23-12, toàn thiết bị hoặc LIVE.
+PR905 vừa đọc vẫn OPEN/DRAFT; không bỏ qua cổng cũ để merge.
+Xem [báo cáo hiện hành](docs/reports/webapp-current-progress-20261227.md)
+và [plan mẹ](docs/superpowers/plans/2026-12-03-webapp-reconciled-uiux-checklist.md).
+Các checkpoint24/12 trở về trước bên dưới là lịch sử, không trạng thái hiện tại.
+
 ## 24/12/2026 — utility current output, local candidate
 
 SameSPEC `UTILITY-CURRENT-OUTPUT-L23-02-03`, Issue689/comment7996886144.
